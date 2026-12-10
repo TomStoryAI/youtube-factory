@@ -22,6 +22,13 @@ describe('motionStyle', () => {
     const match = /translateX\((-?[\d.]+)%\)/.exec(String(end.transform))!;
     expect(Number(match[1])).toBeLessThan(0);
   });
+
+  it('pans overscan so the frame edge is never exposed', () => {
+    for (const type of ['panLeft', 'panRight', 'panUp', 'panDown'] as const) {
+      const end = motionStyle(89, 30, 90, { type });
+      expect(String(end.transform)).toMatch(/scale\(1\.08\)/);
+    }
+  });
 });
 
 describe('activeCaption', () => {

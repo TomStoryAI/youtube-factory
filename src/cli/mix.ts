@@ -15,6 +15,7 @@ async function main() {
     music: episode.music?.file,
     sfx: episode.shots.flatMap((shot) => shot.sfx ?? []),
     out,
+    duration: episode.shots[episode.shots.length - 1].end,
   };
 
   mkdirSync(dirname(out), { recursive: true });

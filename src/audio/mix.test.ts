@@ -21,6 +21,15 @@ describe('buildMixArgs', () => {
     const args = buildMixArgs(inputs);
     expect(args).toEqual(expect.arrayContaining(['-c:v', 'copy', '-c:a', 'aac', '-ar', '48000']));
   });
+
+  it('bounds the audio to the episode duration instead of the VO length', () => {
+    const args = buildMixArgs({ ...inputs, duration: 58 });
+    const graph = args.join(' ');
+    expect(graph).toContain('apad=whole_dur=58');
+    expect(graph).toContain('amix=inputs=3:normalize=0:duration=longest');
+    expect(args).toEqual(expect.arrayContaining(['-t', '58']));
+    expect(args).not.toContain('-shortest');
+  });
 });
 
 describe('parseLoudnorm', () => {

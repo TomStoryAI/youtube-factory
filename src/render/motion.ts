@@ -23,6 +23,9 @@ export function motionStyle(
   const intensity = motion.intensity ?? 1;
   const zoom = DEFAULT_ZOOM * intensity;
   const pan = DEFAULT_PAN_PERCENT * intensity;
+  // Panning a cover-fitted image exposes the frame edge unless the image is
+  // scaled up by twice the pan distance (pan 4% -> scale 1.08).
+  const overscan = 1 + (2 * pan) / 100;
 
   switch (motion.type) {
     case 'zoomIn':
@@ -30,12 +33,12 @@ export function motionStyle(
     case 'zoomOut':
       return { transform: `scale(${1 + zoom * (1 - p)})` };
     case 'panRight':
-      return { transform: `translateX(${-pan * p}%)` };
+      return { transform: `scale(${overscan}) translateX(${-pan * p}%)` };
     case 'panLeft':
-      return { transform: `translateX(${pan * p}%)` };
+      return { transform: `scale(${overscan}) translateX(${pan * p}%)` };
     case 'panUp':
-      return { transform: `translateY(${-pan * p}%)` };
+      return { transform: `scale(${overscan}) translateY(${-pan * p}%)` };
     case 'panDown':
-      return { transform: `translateY(${pan * p}%)` };
+      return { transform: `scale(${overscan}) translateY(${pan * p}%)` };
   }
 }

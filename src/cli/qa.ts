@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { checkProbe, parseLoudness, type ExpectedSpec } from '../qa/check';
 
@@ -19,6 +20,18 @@ const spec: ExpectedSpec = {
 async function main() {
   const episode = process.argv[2] ?? '001';
   const file = process.argv[3] ?? `renders/${episode}/die-arche-des-bizeps_v1.mp4`;
+
+  let expectedDurationSec: number | undefined;
+  try {
+    const manifest = JSON.parse(
+      readFileSync(`episodes/${episode}/episode.json`, 'utf8'),
+    ) as { shots: { end: number }[] };
+    expectedDurationSec = manifest.shots[manifest.shots.length - 1].end;
+  } catch {
+    // No manifest (e.g. an ad-hoc file): keep the 60 s cap only.
+  }
+
+  const expectedSpec = { ...spec, expectedDurationSec };
 
   const { stdout } = await execFileAsync('ffprobe', [
     '-v',
@@ -46,7 +59,7 @@ async function main() {
     loudness: parseLoudness(measurement.stderr ?? ''),
   };
 
-  const result = checkProbe(probe, spec);
+  const result = checkProbe(probe, expectedSpec);
   if (result.ok) {
     console.log(`QA ok: ${file}`);
     return;

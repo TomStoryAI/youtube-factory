@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Episode } from '../episodes/schema';
 
@@ -51,13 +51,35 @@ export function prepareAssets(episode: Episode): string[] {
   return prepared;
 }
 
+/**
+ * Production renders need real captions; an empty placeholder must not ship a
+ * captioned-by-design video with no captions.
+ */
+export function assertProductionCaptions(captionsFile: string | undefined): void {
+  if (!captionsFile) {
+    throw new Error('captions are missing from the manifest - run npm run transcribe -- <episode>');
+  }
+  if (!existsSync(captionsFile)) {
+    throw new Error(
+      `captions file ${captionsFile} is missing - run npm run transcribe -- <episode>`,
+    );
+  }
+  const pages = JSON.parse(readFileSync(captionsFile, 'utf8'));
+  if (!Array.isArray(pages) || pages.length === 0) {
+    throw new Error(
+      `captions in ${captionsFile} are empty - run npm run transcribe -- <episode> before rendering`,
+    );
+  }
+}
+
 const isDirectRun = process.argv[1]?.replace(/\\/g, '/').endsWith('/src/cli/prepare-assets.ts');
 
 if (isDirectRun) {
   const manifest = process.argv[2] ?? 'episodes/001/episode.json';
-  import('node:fs').then(async ({ readFileSync }) => {
+  import('node:fs').then(async ({ readFileSync: read }) => {
     const { parseEpisode } = await import('../episodes/schema');
-    const episode = parseEpisode(JSON.parse(readFileSync(manifest, 'utf8')));
+    const episode = parseEpisode(JSON.parse(read(manifest, 'utf8')));
+    assertProductionCaptions(episode.captionsFile);
     const copied = prepareAssets(episode);
     console.log(`prepared ${copied.length} assets for episode ${episode.id}`);
   });

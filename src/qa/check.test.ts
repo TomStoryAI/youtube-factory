@@ -40,6 +40,13 @@ describe('checkProbe', () => {
     expect(checkProbe(probe, spec).failures.some((f) => /duration/.test(f))).toBe(true);
   });
 
+  it('fails a render shorter than the manifest duration', () => {
+    const probe = structuredClone(good);
+    probe.format.duration = '55.0';
+    const withExpected = { ...spec, expectedDurationSec: 58 };
+    expect(checkProbe(probe, withExpected).failures.some((f) => /duration/.test(f))).toBe(true);
+  });
+
   it('fails loudness outside tolerance', () => {
     const probe = structuredClone(good);
     probe.loudness.input_i = -16;

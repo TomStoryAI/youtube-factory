@@ -83,6 +83,7 @@ async function main() {
     music: episode.music?.file,
     sfx: [],
     out,
+    duration,
   });
   console.log('dry-run: audio mixed');
 
@@ -110,7 +111,7 @@ async function main() {
     ...JSON.parse(stdout),
     loudness: parseLoudness(measurement.stderr ?? ''),
   };
-  const result = checkProbe(probe, spec);
+  const result = checkProbe(probe, { ...spec, expectedDurationSec: duration });
 
   if (!result.ok) {
     console.error('dry-run: QA failed');

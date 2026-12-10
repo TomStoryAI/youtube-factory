@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { parseEpisode } from '../episodes/schema';
-import { prepareAssets } from './prepare-assets';
+import { assertProductionCaptions, prepareAssets } from './prepare-assets';
 
 const base = {
   id: '001',
@@ -21,5 +24,24 @@ describe('prepareAssets', () => {
     });
 
     expect(() => prepareAssets(episode)).toThrow(/07/);
+  });
+});
+
+describe('assertProductionCaptions', () => {
+  it('rejects a missing or empty caption file and accepts pages', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'captions-'));
+    try {
+      expect(() => assertProductionCaptions(undefined)).toThrow(/caption/i);
+
+      const empty = join(dir, 'empty.json');
+      writeFileSync(empty, '[]');
+      expect(() => assertProductionCaptions(empty)).toThrow(/caption/i);
+
+      const pages = join(dir, 'pages.json');
+      writeFileSync(pages, JSON.stringify([{ text: 'a', startMs: 0, endMs: 500, tokens: [] }]));
+      expect(() => assertProductionCaptions(pages)).not.toThrow();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

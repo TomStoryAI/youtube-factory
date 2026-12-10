@@ -407,7 +407,8 @@ export function parseLoudness(stderr: string): { input_i: number; input_tp: numb
 - `upload/001.md` — title options, description with keywords, 3–5 hashtags, cover frame timestamp, category Comedy, language German, not made for kids, altered/synthetic content disclosure = Yes, schedule.
 - Final render `renders/001/die-arche-des-bizeps_v1.mp4` passing QA.
 
-- [ ] **Step 1: Run the production pipeline** — prepare → render → transcribe → mix → qa.
+- [ ] **Step 1: Run the production pipeline** — transcribe → prepare → render → mix → qa.
+  Captions must exist before the visual renders: `npm run transcribe -- 001`, then render.
 - [ ] **Step 2: HUMAN GATE G4 — cut review** — watch the file; fix timing/lines/images as needed; re-render.
 - [ ] **Step 3: Write `upload/001.md`**
 - [ ] **Step 4: HUMAN GATE G5 — upload** — upload in Studio, set the 9:16 cover in the mobile app, enable the AI disclosure, schedule.

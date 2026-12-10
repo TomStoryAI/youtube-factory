@@ -6,6 +6,8 @@ export interface ExpectedSpec {
   audioCodec: string;
   sampleRate: number;
   maxDurationSec: number;
+  /** Expected episode length from the manifest; a short render fails. */
+  expectedDurationSec?: number;
   targetLufs: number;
   toleranceLufs: number;
 }
@@ -74,6 +76,13 @@ export function checkProbe(
   const duration = Number(data.format?.duration);
   if (!Number.isFinite(duration) || duration > spec.maxDurationSec) {
     failures.push(`duration ${data.format?.duration ?? 'unknown'}s, max ${spec.maxDurationSec}s`);
+  } else if (
+    spec.expectedDurationSec !== undefined &&
+    Math.abs(duration - spec.expectedDurationSec) > 0.5
+  ) {
+    failures.push(
+      `duration ${duration.toFixed(1)}s, expected ${spec.expectedDurationSec}s +/- 0.5`,
+    );
   }
 
   const loudness = data.loudness;

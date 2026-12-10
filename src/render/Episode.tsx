@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   AbsoluteFill,
+  cancelRender,
   continueRender,
   delayRender,
   Sequence,
@@ -28,10 +29,19 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
 
     const src = staticFile(episode.captionsFile.replace(/^public\//, ''));
     fetch(src)
-      .then((response) => (response.ok ? response.json() : []))
-      .then((pages: CaptionPage[]) => setCaptions(pages))
-      .catch(() => setCaptions([]))
-      .finally(() => continueRender(handle));
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`could not load captions ${src}: HTTP ${response.status}`);
+        }
+        return response.json() as Promise<CaptionPage[]>;
+      })
+      .then((pages) => {
+        setCaptions(pages);
+        continueRender(handle);
+      })
+      .catch((error: unknown) => {
+        cancelRender(error instanceof Error ? error : new Error(String(error)));
+      });
   }, [episode.captions, episode.captionsFile, handle]);
 
   const allOverlays = episode.shots.flatMap((shot) => shot.overlays ?? []);
