@@ -1,0 +1,42 @@
+{
+  "name": "kirche-des-bizeps",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "contact": "tsx src/cli/contact-sheet.ts",
+    "pick": "tsx src/cli/pick.ts",
+    "transcribe": "tsx src/cli/transcribe.ts",
+    "render": "tsx src/cli/prepare-assets.ts episodes/001/episode.json && remotion render src/render/index.ts Episode out/001-visual.mp4 --props=episodes/001/episode.json",
+    "mix": "tsx src/cli/mix.ts",
+    "qa": "tsx src/cli/qa.ts",
+    "dry-run": "tsx src/cli/dry-run.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@remotion/captions": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/install-whisper-cpp": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
