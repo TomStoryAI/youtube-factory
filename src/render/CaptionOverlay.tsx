@@ -16,7 +16,8 @@ export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) =>
       <div
         style={{
           position: 'absolute',
-          top: `${SAFE.maxHeightPercent - 12}%`,
+          top: '50%',
+          transform: 'translateY(-50%)',
           left: '6%',
           width: `${SAFE.maxWidthPercent - 12}%`,
           textAlign: 'center',

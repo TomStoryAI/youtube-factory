@@ -18,22 +18,7 @@
       "image": "public/shots/001/picked/01.png",
       "motion": {
         "type": "zoomIn"
-      },
-      "overlays": [
-        {
-          "text": "GOTT SPRACH: „NOAH. PUMP MIR EINE ARCHE.\"",
-          "start": 0.2,
-          "end": 4,
-          "style": "hook"
-        }
-      ],
-      "sfx": [
-        {
-          "file": "public/audio/001/sfx/thunder.mp3",
-          "at": 0.5,
-          "gainDb": -6
-        }
-      ]
+      }
     },
     {
       "id": "02",
@@ -59,14 +44,6 @@
       "motion": {
         "type": "zoomOut"
       },
-      "overlays": [
-        {
-          "text": "SEIN BIZEPS WAR DIE ARCHE.",
-          "start": 7.6,
-          "end": 11.2,
-          "style": "title"
-        }
-      ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/choir.mp3",
@@ -83,14 +60,6 @@
       "motion": {
         "type": "zoomIn"
       },
-      "overlays": [
-        {
-          "text": "SALAT SCHRUMPFT DEN BIZEPS.",
-          "start": 11.7,
-          "end": 15,
-          "style": "title"
-        }
-      ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/slap.mp3",
@@ -123,14 +92,6 @@
       "motion": {
         "type": "panLeft"
       },
-      "overlays": [
-        {
-          "text": "2 VON JEDEM TIER.\n1 FÜR DIE ARCHE.\n1 FÜR DIE MASSE.",
-          "start": 18.1,
-          "end": 23,
-          "style": "title"
-        }
-      ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/sizzle.mp3",
@@ -171,15 +132,7 @@
       "image": "public/shots/001/picked/04.png",
       "motion": {
         "type": "zoomIn"
-      },
-      "overlays": [
-        {
-          "text": "NOAH",
-          "start": 29.7,
-          "end": 31,
-          "style": "label"
-        }
-      ]
+      }
     },
     {
       "id": "10",
@@ -206,14 +159,7 @@
       "image": "public/shots/001/picked/12.png",
       "motion": {
         "type": "panUp"
-      },
-      "sfx": [
-        {
-          "file": "public/audio/001/sfx/flood.mp3",
-          "at": 34.8,
-          "gainDb": -6
-        }
-      ]
+      }
     },
     {
       "id": "13",
@@ -241,20 +187,6 @@
       "motion": {
         "type": "zoomOut"
       },
-      "overlays": [
-        {
-          "text": "KEINE POSE. NUR HINGABE.",
-          "start": 53.5,
-          "end": 57.6,
-          "style": "cta"
-        },
-        {
-          "text": "NEVER SKIP LEG DAY.",
-          "start": 54.4,
-          "end": 57.8,
-          "style": "label"
-        }
-      ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/bass-drop.mp3",
