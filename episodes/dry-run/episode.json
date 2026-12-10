@@ -1,0 +1,27 @@
+{
+  "id": "dry-run",
+  "title": "Dry Run",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "audio/dry-run/vo/vo.mp3",
+  "music": { "file": "audio/dry-run/music/organ.mp3", "gainDb": -18 },
+  "captionsFile": "episodes/dry-run/captions.json",
+  "shots": [
+    { "id": "01", "start": 0, "end": 3, "image": "public/shots/dry-run/picked/01.png", "motion": { "type": "zoomIn" } },
+    { "id": "02", "start": 3, "end": 7, "image": "public/shots/dry-run/picked/02.png", "motion": { "type": "zoomIn" } },
+    { "id": "03", "start": 7, "end": 12, "image": "public/shots/dry-run/picked/03.png", "motion": { "type": "zoomOut" } },
+    { "id": "04", "start": 12, "end": 15.5, "image": "public/shots/dry-run/picked/04.png", "motion": { "type": "panRight" } },
+    { "id": "05", "start": 15.5, "end": 19, "image": "public/shots/dry-run/picked/05.png", "motion": { "type": "panDown" } },
+    { "id": "06", "start": 19, "end": 23.5, "image": "public/shots/dry-run/picked/06.png", "motion": { "type": "panLeft" } },
+    { "id": "07", "start": 23.5, "end": 27.5, "image": "public/shots/dry-run/picked/07.png", "motion": { "type": "zoomIn" } },
+    { "id": "08", "start": 27.5, "end": 31.5, "image": "public/shots/dry-run/picked/08.png", "motion": { "type": "panRight" } },
+    { "id": "09", "start": 31.5, "end": 35, "image": "public/shots/dry-run/picked/09.png", "motion": { "type": "zoomIn" } },
+    { "id": "10", "start": 35, "end": 38, "image": "public/shots/dry-run/picked/10.png", "motion": { "type": "zoomIn" } },
+    { "id": "11", "start": 38, "end": 41, "image": "public/shots/dry-run/picked/11.png", "motion": { "type": "zoomIn" } },
+    { "id": "12", "start": 41, "end": 44.5, "image": "public/shots/dry-run/picked/12.png", "motion": { "type": "panLeft" } },
+    { "id": "13", "start": 44.5, "end": 50.5, "image": "public/shots/dry-run/picked/13.png", "motion": { "type": "panUp" } },
+    { "id": "14", "start": 50.5, "end": 54.5, "image": "public/shots/dry-run/picked/14.png", "motion": { "type": "zoomIn" } },
+    { "id": "15", "start": 54.5, "end": 58, "image": "public/shots/dry-run/picked/15.png", "motion": { "type": "zoomOut" } }
+  ]
+}
