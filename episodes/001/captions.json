@@ -1,1 +1,1006 @@
-[]
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 90,
+    "endMs": 1200,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 90,
+        "endMs": 400
+      },
+      {
+        "text": "sprach",
+        "startMs": 400,
+        "endMs": 990
+      },
+      {
+        "text": "zu",
+        "startMs": 1000,
+        "endMs": 1200
+      }
+    ]
+  },
+  {
+    "text": "Noah, Noah,",
+    "startMs": 1200,
+    "endMs": 2390,
+    "tokens": [
+      {
+        "text": "Noah,",
+        "startMs": 1200,
+        "endMs": 1680
+      },
+      {
+        "text": "Noah,",
+        "startMs": 1750,
+        "endMs": 2390
+      }
+    ]
+  },
+  {
+    "text": "pump mir eine",
+    "startMs": 2640,
+    "endMs": 3690,
+    "tokens": [
+      {
+        "text": "pump",
+        "startMs": 2640,
+        "endMs": 2880
+      },
+      {
+        "text": "mir",
+        "startMs": 3000,
+        "endMs": 3230
+      },
+      {
+        "text": "eine",
+        "startMs": 3260,
+        "endMs": 3690
+      }
+    ]
+  },
+  {
+    "text": "Arche und",
+    "startMs": 3690,
+    "endMs": 4540,
+    "tokens": [
+      {
+        "text": "Arche",
+        "startMs": 3690,
+        "endMs": 4300
+      },
+      {
+        "text": "und",
+        "startMs": 4380,
+        "endMs": 4540
+      }
+    ]
+  },
+  {
+    "text": "Noah",
+    "startMs": 4650,
+    "endMs": 5000,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 4650,
+        "endMs": 5000
+      }
+    ]
+  },
+  {
+    "text": "pumpte.",
+    "startMs": 5000,
+    "endMs": 6100,
+    "tokens": [
+      {
+        "text": "pumpte.",
+        "startMs": 5000,
+        "endMs": 6100
+      }
+    ]
+  },
+  {
+    "text": "Sieben Tage,",
+    "startMs": 6110,
+    "endMs": 7290,
+    "tokens": [
+      {
+        "text": "Sieben",
+        "startMs": 6110,
+        "endMs": 6700
+      },
+      {
+        "text": "Tage,",
+        "startMs": 6700,
+        "endMs": 7290
+      }
+    ]
+  },
+  {
+    "text": "sieben Nächte,",
+    "startMs": 7510,
+    "endMs": 8640,
+    "tokens": [
+      {
+        "text": "sieben",
+        "startMs": 7510,
+        "endMs": 7900
+      },
+      {
+        "text": "Nächte,",
+        "startMs": 7900,
+        "endMs": 8640
+      }
+    ]
+  },
+  {
+    "text": "bis sein Bizeps",
+    "startMs": 8890,
+    "endMs": 10030,
+    "tokens": [
+      {
+        "text": "bis",
+        "startMs": 8890,
+        "endMs": 9130
+      },
+      {
+        "text": "sein",
+        "startMs": 9130,
+        "endMs": 9470
+      },
+      {
+        "text": "Bizeps",
+        "startMs": 9580,
+        "endMs": 10030
+      }
+    ]
+  },
+  {
+    "text": "eine Arche",
+    "startMs": 10080,
+    "endMs": 10930,
+    "tokens": [
+      {
+        "text": "eine",
+        "startMs": 10080,
+        "endMs": 10460
+      },
+      {
+        "text": "Arche",
+        "startMs": 10460,
+        "endMs": 10930
+      }
+    ]
+  },
+  {
+    "text": "war.",
+    "startMs": 10930,
+    "endMs": 11380,
+    "tokens": [
+      {
+        "text": "war.",
+        "startMs": 10930,
+        "endMs": 11380
+      }
+    ]
+  },
+  {
+    "text": "Salat?",
+    "startMs": 11630,
+    "endMs": 12140,
+    "tokens": [
+      {
+        "text": "Salat?",
+        "startMs": 11630,
+        "endMs": 12140
+      }
+    ]
+  },
+  {
+    "text": "Nein.",
+    "startMs": 12440,
+    "endMs": 13080,
+    "tokens": [
+      {
+        "text": "Nein.",
+        "startMs": 12440,
+        "endMs": 13080
+      }
+    ]
+  },
+  {
+    "text": "Salat schrumpft",
+    "startMs": 13330,
+    "endMs": 14250,
+    "tokens": [
+      {
+        "text": "Salat",
+        "startMs": 13330,
+        "endMs": 13660
+      },
+      {
+        "text": "schrumpft",
+        "startMs": 13660,
+        "endMs": 14250
+      }
+    ]
+  },
+  {
+    "text": "den Bizeps.",
+    "startMs": 14410,
+    "endMs": 15220,
+    "tokens": [
+      {
+        "text": "den",
+        "startMs": 14410,
+        "endMs": 14600
+      },
+      {
+        "text": "Bizeps.",
+        "startMs": 14640,
+        "endMs": 15220
+      }
+    ]
+  },
+  {
+    "text": "Noah aß nur,",
+    "startMs": 15460,
+    "endMs": 16500,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 15460,
+        "endMs": 15780
+      },
+      {
+        "text": "aß",
+        "startMs": 15780,
+        "endMs": 16050
+      },
+      {
+        "text": "nur,",
+        "startMs": 16050,
+        "endMs": 16500
+      }
+    ]
+  },
+  {
+    "text": "was Masse",
+    "startMs": 16500,
+    "endMs": 17220,
+    "tokens": [
+      {
+        "text": "was",
+        "startMs": 16500,
+        "endMs": 16760
+      },
+      {
+        "text": "Masse",
+        "startMs": 16760,
+        "endMs": 17220
+      }
+    ]
+  },
+  {
+    "text": "macht.",
+    "startMs": 17220,
+    "endMs": 17830,
+    "tokens": [
+      {
+        "text": "macht.",
+        "startMs": 17220,
+        "endMs": 17830
+      }
+    ]
+  },
+  {
+    "text": "Von jedem Tier nahm",
+    "startMs": 18080,
+    "endMs": 19280,
+    "tokens": [
+      {
+        "text": "Von",
+        "startMs": 18080,
+        "endMs": 18220
+      },
+      {
+        "text": "jedem",
+        "startMs": 18220,
+        "endMs": 18630
+      },
+      {
+        "text": "Tier",
+        "startMs": 18630,
+        "endMs": 18960
+      },
+      {
+        "text": "nahm",
+        "startMs": 18960,
+        "endMs": 19280
+      }
+    ]
+  },
+  {
+    "text": "er zwei.",
+    "startMs": 19280,
+    "endMs": 19880,
+    "tokens": [
+      {
+        "text": "er",
+        "startMs": 19280,
+        "endMs": 19370
+      },
+      {
+        "text": "zwei.",
+        "startMs": 19430,
+        "endMs": 19880
+      }
+    ]
+  },
+  {
+    "text": "Eins für die",
+    "startMs": 20110,
+    "endMs": 20880,
+    "tokens": [
+      {
+        "text": "Eins",
+        "startMs": 20110,
+        "endMs": 20360
+      },
+      {
+        "text": "für",
+        "startMs": 20360,
+        "endMs": 20660
+      },
+      {
+        "text": "die",
+        "startMs": 20660,
+        "endMs": 20880
+      }
+    ]
+  },
+  {
+    "text": "Arche, eins für",
+    "startMs": 20880,
+    "endMs": 22000,
+    "tokens": [
+      {
+        "text": "Arche,",
+        "startMs": 20880,
+        "endMs": 21400
+      },
+      {
+        "text": "eins",
+        "startMs": 21430,
+        "endMs": 21700
+      },
+      {
+        "text": "für",
+        "startMs": 21710,
+        "endMs": 22000
+      }
+    ]
+  },
+  {
+    "text": "die Massephase.",
+    "startMs": 22000,
+    "endMs": 23030,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 22000,
+        "endMs": 22220
+      },
+      {
+        "text": "Massephase.",
+        "startMs": 22220,
+        "endMs": 23030
+      }
+    ]
+  },
+  {
+    "text": "Dann kam die",
+    "startMs": 23270,
+    "endMs": 24290,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 23270,
+        "endMs": 23640
+      },
+      {
+        "text": "kam",
+        "startMs": 23660,
+        "endMs": 23960
+      },
+      {
+        "text": "die",
+        "startMs": 23960,
+        "endMs": 24290
+      }
+    ]
+  },
+  {
+    "text": "Pumper",
+    "startMs": 24290,
+    "endMs": 24750,
+    "tokens": [
+      {
+        "text": "Pumper",
+        "startMs": 24290,
+        "endMs": 24750
+      }
+    ]
+  },
+  {
+    "text": "und die",
+    "startMs": 24990,
+    "endMs": 25320,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 24990,
+        "endMs": 25090
+      },
+      {
+        "text": "die",
+        "startMs": 25140,
+        "endMs": 25320
+      }
+    ]
+  },
+  {
+    "text": "Weightlifting-Girls.",
+    "startMs": 25320,
+    "endMs": 26580,
+    "tokens": [
+      {
+        "text": "Weightlifting-Girls.",
+        "startMs": 25320,
+        "endMs": 26580
+      }
+    ]
+  },
+  {
+    "text": "Noah prüfte nur",
+    "startMs": 26820,
+    "endMs": 27980,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 26820,
+        "endMs": 27140
+      },
+      {
+        "text": "prüfte",
+        "startMs": 27140,
+        "endMs": 27770
+      },
+      {
+        "text": "nur",
+        "startMs": 27770,
+        "endMs": 27980
+      }
+    ]
+  },
+  {
+    "text": "eines,",
+    "startMs": 28060,
+    "endMs": 28590,
+    "tokens": [
+      {
+        "text": "eines,",
+        "startMs": 28060,
+        "endMs": 28590
+      }
+    ]
+  },
+  {
+    "text": "die Beine.",
+    "startMs": 28800,
+    "endMs": 29530,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 28800,
+        "endMs": 28940
+      },
+      {
+        "text": "Beine.",
+        "startMs": 29060,
+        "endMs": 29530
+      }
+    ]
+  },
+  {
+    "text": "Zeig mir die Beine,",
+    "startMs": 29770,
+    "endMs": 30910,
+    "tokens": [
+      {
+        "text": "Zeig",
+        "startMs": 29770,
+        "endMs": 30040
+      },
+      {
+        "text": "mir",
+        "startMs": 30100,
+        "endMs": 30300
+      },
+      {
+        "text": "die",
+        "startMs": 30300,
+        "endMs": 30530
+      },
+      {
+        "text": "Beine,",
+        "startMs": 30530,
+        "endMs": 30910
+      }
+    ]
+  },
+  {
+    "text": "ich hab heute Push,",
+    "startMs": 31120,
+    "endMs": 32250,
+    "tokens": [
+      {
+        "text": "ich",
+        "startMs": 31120,
+        "endMs": 31290
+      },
+      {
+        "text": "hab",
+        "startMs": 31290,
+        "endMs": 31520
+      },
+      {
+        "text": "heute",
+        "startMs": 31520,
+        "endMs": 31910
+      },
+      {
+        "text": "Push,",
+        "startMs": 31910,
+        "endMs": 32250
+      }
+    ]
+  },
+  {
+    "text": "keine Beine.",
+    "startMs": 32470,
+    "endMs": 33380,
+    "tokens": [
+      {
+        "text": "keine",
+        "startMs": 32470,
+        "endMs": 32760
+      },
+      {
+        "text": "Beine.",
+        "startMs": 32760,
+        "endMs": 33380
+      }
+    ]
+  },
+  {
+    "text": "Kein Boot,",
+    "startMs": 33620,
+    "endMs": 34460,
+    "tokens": [
+      {
+        "text": "Kein",
+        "startMs": 33620,
+        "endMs": 33920
+      },
+      {
+        "text": "Boot,",
+        "startMs": 33920,
+        "endMs": 34460
+      }
+    ]
+  },
+  {
+    "text": "dann kam die",
+    "startMs": 34730,
+    "endMs": 35460,
+    "tokens": [
+      {
+        "text": "dann",
+        "startMs": 34730,
+        "endMs": 34890
+      },
+      {
+        "text": "kam",
+        "startMs": 34890,
+        "endMs": 35170
+      },
+      {
+        "text": "die",
+        "startMs": 35170,
+        "endMs": 35460
+      }
+    ]
+  },
+  {
+    "text": "Flut.",
+    "startMs": 35470,
+    "endMs": 36040,
+    "tokens": [
+      {
+        "text": "Flut.",
+        "startMs": 35470,
+        "endMs": 36040
+      }
+    ]
+  },
+  {
+    "text": "Noah konnte keine",
+    "startMs": 36290,
+    "endMs": 37340,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 36290,
+        "endMs": 36520
+      },
+      {
+        "text": "konnte",
+        "startMs": 36520,
+        "endMs": 36970
+      },
+      {
+        "text": "keine",
+        "startMs": 36970,
+        "endMs": 37340
+      }
+    ]
+  },
+  {
+    "text": "Pose machen.",
+    "startMs": 37340,
+    "endMs": 38170,
+    "tokens": [
+      {
+        "text": "Pose",
+        "startMs": 37340,
+        "endMs": 37640
+      },
+      {
+        "text": "machen.",
+        "startMs": 37640,
+        "endMs": 38170
+      }
+    ]
+  },
+  {
+    "text": "Sein Bizeps war",
+    "startMs": 38420,
+    "endMs": 39430,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 38420,
+        "endMs": 38670
+      },
+      {
+        "text": "Bizeps",
+        "startMs": 38770,
+        "endMs": 39170
+      },
+      {
+        "text": "war",
+        "startMs": 39170,
+        "endMs": 39430
+      }
+    ]
+  },
+  {
+    "text": "die Arche,",
+    "startMs": 39430,
+    "endMs": 40150,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 39430,
+        "endMs": 39680
+      },
+      {
+        "text": "Arche,",
+        "startMs": 39680,
+        "endMs": 40150
+      }
+    ]
+  },
+  {
+    "text": "er blieb zurück,",
+    "startMs": 40370,
+    "endMs": 41380,
+    "tokens": [
+      {
+        "text": "er",
+        "startMs": 40370,
+        "endMs": 40440
+      },
+      {
+        "text": "blieb",
+        "startMs": 40440,
+        "endMs": 40790
+      },
+      {
+        "text": "zurück,",
+        "startMs": 40800,
+        "endMs": 41380
+      }
+    ]
+  },
+  {
+    "text": "er opferte sich.",
+    "startMs": 41540,
+    "endMs": 42680,
+    "tokens": [
+      {
+        "text": "er",
+        "startMs": 41540,
+        "endMs": 41630
+      },
+      {
+        "text": "opferte",
+        "startMs": 41630,
+        "endMs": 42200
+      },
+      {
+        "text": "sich.",
+        "startMs": 42230,
+        "endMs": 42680
+      }
+    ]
+  },
+  {
+    "text": "Für seine Bros,",
+    "startMs": 42940,
+    "endMs": 43940,
+    "tokens": [
+      {
+        "text": "Für",
+        "startMs": 42940,
+        "endMs": 43120
+      },
+      {
+        "text": "seine",
+        "startMs": 43120,
+        "endMs": 43490
+      },
+      {
+        "text": "Bros,",
+        "startMs": 43490,
+        "endMs": 43940
+      }
+    ]
+  },
+  {
+    "text": "für die",
+    "startMs": 44200,
+    "endMs": 44460,
+    "tokens": [
+      {
+        "text": "für",
+        "startMs": 44200,
+        "endMs": 44240
+      },
+      {
+        "text": "die",
+        "startMs": 44250,
+        "endMs": 44460
+      }
+    ]
+  },
+  {
+    "text": "Weightlifting-Girls.",
+    "startMs": 44460,
+    "endMs": 45900,
+    "tokens": [
+      {
+        "text": "Weightlifting-Girls.",
+        "startMs": 44460,
+        "endMs": 45900
+      }
+    ]
+  },
+  {
+    "text": "Noah wurde nicht",
+    "startMs": 45990,
+    "endMs": 47130,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 45990,
+        "endMs": 46260
+      },
+      {
+        "text": "wurde",
+        "startMs": 46260,
+        "endMs": 46690
+      },
+      {
+        "text": "nicht",
+        "startMs": 46700,
+        "endMs": 47130
+      }
+    ]
+  },
+  {
+    "text": "geskippt,",
+    "startMs": 47130,
+    "endMs": 48060,
+    "tokens": [
+      {
+        "text": "geskippt,",
+        "startMs": 47130,
+        "endMs": 48060
+      }
+    ]
+  },
+  {
+    "text": "Noah blieb",
+    "startMs": 48090,
+    "endMs": 48870,
+    "tokens": [
+      {
+        "text": "Noah",
+        "startMs": 48090,
+        "endMs": 48420
+      },
+      {
+        "text": "blieb",
+        "startMs": 48420,
+        "endMs": 48870
+      }
+    ]
+  },
+  {
+    "text": "freiwillig. Denn",
+    "startMs": 48960,
+    "endMs": 50120,
+    "tokens": [
+      {
+        "text": "freiwillig.",
+        "startMs": 48960,
+        "endMs": 49800
+      },
+      {
+        "text": "Denn",
+        "startMs": 49890,
+        "endMs": 50120
+      }
+    ]
+  },
+  {
+    "text": "wer Leg Day",
+    "startMs": 50120,
+    "endMs": 50840,
+    "tokens": [
+      {
+        "text": "wer",
+        "startMs": 50120,
+        "endMs": 50360
+      },
+      {
+        "text": "Leg Day",
+        "startMs": 50360,
+        "endMs": 50840
+      }
+    ]
+  },
+  {
+    "text": "skippt,",
+    "startMs": 50840,
+    "endMs": 51380,
+    "tokens": [
+      {
+        "text": "skippt,",
+        "startMs": 50840,
+        "endMs": 51380
+      }
+    ]
+  },
+  {
+    "text": "wird von Gott",
+    "startMs": 51620,
+    "endMs": 52280,
+    "tokens": [
+      {
+        "text": "wird",
+        "startMs": 51620,
+        "endMs": 51720
+      },
+      {
+        "text": "von",
+        "startMs": 51720,
+        "endMs": 51960
+      },
+      {
+        "text": "Gott",
+        "startMs": 51960,
+        "endMs": 52280
+      }
+    ]
+  },
+  {
+    "text": "geskippt.",
+    "startMs": 52280,
+    "endMs": 53070,
+    "tokens": [
+      {
+        "text": "geskippt.",
+        "startMs": 52280,
+        "endMs": 53070
+      }
+    ]
+  },
+  {
+    "text": "Wer nie skippt,",
+    "startMs": 53280,
+    "endMs": 54250,
+    "tokens": [
+      {
+        "text": "Wer",
+        "startMs": 53280,
+        "endMs": 53440
+      },
+      {
+        "text": "nie",
+        "startMs": 53440,
+        "endMs": 53680
+      },
+      {
+        "text": "skippt,",
+        "startMs": 53680,
+        "endMs": 54250
+      }
+    ]
+  },
+  {
+    "text": "trägt die",
+    "startMs": 54250,
+    "endMs": 54920,
+    "tokens": [
+      {
+        "text": "trägt",
+        "startMs": 54250,
+        "endMs": 54740
+      },
+      {
+        "text": "die",
+        "startMs": 54740,
+        "endMs": 54920
+      }
+    ]
+  },
+  {
+    "text": "anderen.",
+    "startMs": 55000,
+    "endMs": 55710,
+    "tokens": [
+      {
+        "text": "anderen.",
+        "startMs": 55000,
+        "endMs": 55710
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 55930,
+    "endMs": 56660,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 55930,
+        "endMs": 56660
+      }
+    ]
+  }
+]

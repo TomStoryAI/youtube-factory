@@ -19,11 +19,11 @@ describe('prepareAssets', () => {
     const episode = parseEpisode({
       ...base,
       shots: [
-        { id: '07', start: 0, end: 3, image: 'public/shots/001/picked/07.png', motion: { type: 'zoomIn' } },
+        { id: '99', start: 0, end: 3, image: 'public/shots/001/picked/99.png', motion: { type: 'zoomIn' } },
       ],
     });
 
-    expect(() => prepareAssets(episode)).toThrow(/07/);
+    expect(() => prepareAssets(episode)).toThrow(/99/);
   });
 });
 

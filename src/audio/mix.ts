@@ -29,10 +29,10 @@ function dbToVolume(db: number): string {
 
 function loudnormTarget(measured?: Loudness): string {
   if (!measured) {
-    return 'loudnorm=I=-14:TP=-1:LRA=11:print_format=json';
+    return 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json';
   }
   return [
-    'loudnorm=I=-14:TP=-1:LRA=11',
+    'loudnorm=I=-14:TP=-1.5:LRA=11',
     `measured_I=${measured.input_i}`,
     `measured_TP=${measured.input_tp}`,
     `measured_LRA=${measured.input_lra}`,

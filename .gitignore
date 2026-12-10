@@ -8,3 +8,10 @@ audio/dry-run/
 shots/dry-run/picked/
 *.log
 .openverse-tmp/
+audio/001/vo/*.mp3
+shots/001/raw/
+shots/001/picked/
+shots/001/contact-picked.png
+.review-frames/
+bible/noah/*.png
+bible/spargel/

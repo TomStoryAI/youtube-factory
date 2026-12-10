@@ -14,7 +14,7 @@
     {
       "id": "01",
       "start": 0,
-      "end": 3,
+      "end": 4.3,
       "image": "public/shots/001/picked/01.png",
       "motion": {
         "type": "zoomIn"
@@ -22,8 +22,8 @@
       "overlays": [
         {
           "text": "GOTT SPRACH: „NOAH. PUMP MIR EINE ARCHE.\"",
-          "start": 0.4,
-          "end": 2.8,
+          "start": 0.2,
+          "end": 4,
           "style": "hook"
         }
       ],
@@ -37,8 +37,8 @@
     },
     {
       "id": "02",
-      "start": 3,
-      "end": 7,
+      "start": 4.3,
+      "end": 7.4,
       "image": "public/shots/001/picked/02.png",
       "motion": {
         "type": "zoomIn"
@@ -46,15 +46,15 @@
       "sfx": [
         {
           "file": "public/audio/001/sfx/grunt.mp3",
-          "at": 3.5,
+          "at": 4.5,
           "gainDb": -8
         }
       ]
     },
     {
       "id": "03",
-      "start": 7,
-      "end": 12,
+      "start": 7.4,
+      "end": 11.4,
       "image": "public/shots/001/picked/03.png",
       "motion": {
         "type": "zoomOut"
@@ -62,47 +62,47 @@
       "overlays": [
         {
           "text": "SEIN BIZEPS WAR DIE ARCHE.",
-          "start": 7.4,
-          "end": 11.6,
+          "start": 7.6,
+          "end": 11.2,
           "style": "title"
         }
       ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/choir.mp3",
-          "at": 7.4,
+          "at": 10.2,
           "gainDb": -8
         }
       ]
     },
     {
       "id": "04",
-      "start": 12,
-      "end": 15.5,
+      "start": 11.4,
+      "end": 15.3,
       "image": "public/shots/001/picked/04.png",
       "motion": {
-        "type": "panRight"
+        "type": "zoomIn"
       },
       "overlays": [
         {
           "text": "SALAT SCHRUMPFT DEN BIZEPS.",
-          "start": 12.3,
-          "end": 15.2,
+          "start": 11.7,
+          "end": 15,
           "style": "title"
         }
       ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/slap.mp3",
-          "at": 12.8,
+          "at": 11.9,
           "gainDb": -6
         }
       ]
     },
     {
       "id": "05",
-      "start": 15.5,
-      "end": 19,
+      "start": 15.3,
+      "end": 17.9,
       "image": "public/shots/001/picked/05.png",
       "motion": {
         "type": "panDown"
@@ -110,15 +110,15 @@
       "sfx": [
         {
           "file": "public/audio/001/sfx/sizzle.mp3",
-          "at": 15.7,
+          "at": 15.5,
           "gainDb": -10
         }
       ]
     },
     {
       "id": "06",
-      "start": 19,
-      "end": 23.5,
+      "start": 17.9,
+      "end": 23.2,
       "image": "public/shots/001/picked/06.png",
       "motion": {
         "type": "panLeft"
@@ -126,32 +126,23 @@
       "overlays": [
         {
           "text": "2 VON JEDEM TIER.\n1 FÜR DIE ARCHE.\n1 FÜR DIE MASSE.",
-          "start": 19.3,
-          "end": 23.3,
+          "start": 18.1,
+          "end": 23,
           "style": "title"
         }
-      ]
-    },
-    {
-      "id": "07",
-      "start": 23.5,
-      "end": 27.5,
-      "image": "public/shots/001/picked/07.png",
-      "motion": {
-        "type": "zoomIn"
-      },
+      ],
       "sfx": [
         {
           "file": "public/audio/001/sfx/sizzle.mp3",
-          "at": 23.8,
+          "at": 18,
           "gainDb": -10
         }
       ]
     },
     {
-      "id": "08",
-      "start": 27.5,
-      "end": 31.5,
+      "id": "07",
+      "start": 23.2,
+      "end": 26.7,
       "image": "public/shots/001/picked/08.png",
       "motion": {
         "type": "panRight"
@@ -159,49 +150,50 @@
       "sfx": [
         {
           "file": "public/audio/001/sfx/footsteps.mp3",
-          "at": 28,
+          "at": 23.3,
           "gainDb": -6
         }
       ]
     },
     {
-      "id": "09",
-      "start": 31.5,
-      "end": 35,
+      "id": "08",
+      "start": 26.7,
+      "end": 29.6,
       "image": "public/shots/001/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "09",
+      "start": 29.6,
+      "end": 31.1,
+      "image": "public/shots/001/picked/04.png",
       "motion": {
         "type": "zoomIn"
       },
       "overlays": [
         {
           "text": "NOAH",
-          "start": 31.6,
-          "end": 34.8,
+          "start": 29.7,
+          "end": 31,
           "style": "label"
         }
       ]
     },
     {
       "id": "10",
-      "start": 35,
-      "end": 38,
+      "start": 31.1,
+      "end": 32.5,
       "image": "public/shots/001/picked/10.png",
       "motion": {
-        "type": "zoomIn"
-      },
-      "overlays": [
-        {
-          "text": "SPARGEL",
-          "start": 35.1,
-          "end": 37.8,
-          "style": "label"
-        }
-      ]
+        "type": "panLeft"
+      }
     },
     {
       "id": "11",
-      "start": 38,
-      "end": 41,
+      "start": 32.5,
+      "end": 34.7,
       "image": "public/shots/001/picked/11.png",
       "motion": {
         "type": "zoomIn"
@@ -209,41 +201,41 @@
     },
     {
       "id": "12",
-      "start": 41,
-      "end": 44.5,
+      "start": 34.7,
+      "end": 36.2,
       "image": "public/shots/001/picked/12.png",
-      "motion": {
-        "type": "panLeft"
-      }
-    },
-    {
-      "id": "13",
-      "start": 44.5,
-      "end": 50.5,
-      "image": "public/shots/001/picked/13.png",
       "motion": {
         "type": "panUp"
       },
       "sfx": [
         {
           "file": "public/audio/001/sfx/flood.mp3",
-          "at": 44.6,
+          "at": 34.8,
           "gainDb": -6
         }
       ]
     },
     {
-      "id": "14",
-      "start": 50.5,
-      "end": 54.5,
-      "image": "public/shots/001/picked/14.png",
+      "id": "13",
+      "start": 36.2,
+      "end": 41.6,
+      "image": "public/shots/001/picked/13.png",
       "motion": {
-        "type": "zoomIn"
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "14",
+      "start": 41.6,
+      "end": 53.3,
+      "image": "public/shots/001/picked/16.png",
+      "motion": {
+        "type": "zoomOut"
       }
     },
     {
       "id": "15",
-      "start": 54.5,
+      "start": 53.3,
       "end": 58,
       "image": "public/shots/001/picked/15.png",
       "motion": {
@@ -252,13 +244,13 @@
       "overlays": [
         {
           "text": "KEINE POSE. NUR HINGABE.",
-          "start": 54.7,
-          "end": 57.8,
+          "start": 53.5,
+          "end": 57.6,
           "style": "cta"
         },
         {
           "text": "NEVER SKIP LEG DAY.",
-          "start": 55.6,
+          "start": 54.4,
           "end": 57.8,
           "style": "label"
         }
@@ -266,7 +258,7 @@
       "sfx": [
         {
           "file": "public/audio/001/sfx/bass-drop.mp3",
-          "at": 57,
+          "at": 55.9,
           "gainDb": -4
         }
       ]

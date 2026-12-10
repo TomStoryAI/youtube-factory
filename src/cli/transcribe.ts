@@ -1,10 +1,12 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   downloadWhisperModel,
   installWhisperCpp,
   transcribe,
 } from '@remotion/install-whisper-cpp';
-import { groupWords, type Word } from '../captions/group';
+import { groupWords } from '../captions/group';
+import { tokensToWords, type RawToken } from '../captions/words';
 import { toWhisperWav } from './whisper-input';
 
 const WHISPER_VERSION = '1.5.5';
@@ -25,30 +27,25 @@ async function main() {
   await downloadWhisperModel({ model: 'small', folder: WHISPER_FOLDER, printOutput: false });
 
   mkdirSync(WHISPER_FOLDER, { recursive: true });
-  const wav = await toWhisperWav(vo, `${WHISPER_FOLDER}/vo-${episode}.wav`);
+  const wav = await toWhisperWav(vo, resolve(WHISPER_FOLDER, `vo-${episode}.wav`));
 
   const result = await transcribe({
-    inputPath: wav,
-    whisperPath: WHISPER_FOLDER,
+    // The package runs the binary with cwd=whisperPath, so paths must be absolute.
+    inputPath: resolve(wav),
+    whisperPath: resolve(WHISPER_FOLDER),
     whisperCppVersion: WHISPER_VERSION,
     model: 'small',
-    modelFolder: WHISPER_FOLDER,
+    modelFolder: resolve(WHISPER_FOLDER),
     language: 'de',
     tokenLevelTimestamps: true,
     printOutput: false,
   });
 
-  const words: Word[] = result.transcription.flatMap((item) =>
-    item.tokens
-      .map((token) => ({
-        text: token.text.trim(),
-        startMs: token.offsets.from,
-        endMs: token.offsets.to,
-      }))
-      .filter((word) => word.text.length > 0 && word.endMs > word.startMs),
+  const words = tokensToWords(
+    result.transcription.flatMap((item) => item.tokens as RawToken[]),
   );
 
-  const pages = groupWords(words);
+  const pages = groupWords(words, { maxGapMs: 150 });
   mkdirSync(`episodes/${episode}`, { recursive: true });
   const out = `episodes/${episode}/captions.json`;
   writeFileSync(out, JSON.stringify(pages, null, 2));

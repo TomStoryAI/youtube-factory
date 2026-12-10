@@ -7,14 +7,16 @@ function workingPath(publicPath: string): string {
   return publicPath.startsWith('public/') ? publicPath.slice('public/'.length) : publicPath;
 }
 
-function ensureAsset(publicPath: string, label: string): string {
+function ensureAsset(publicPath: string, label: string, allowPublicOnly = false): string {
   const source = workingPath(publicPath);
   if (existsSync(source)) {
     mkdirSync(dirname(publicPath), { recursive: true });
     copyFileSync(source, publicPath);
     return publicPath;
   }
-  if (existsSync(publicPath)) {
+  // Shot images must come from the working folder; a stale public copy could
+  // mask a deleted pick. Audio/captions may be saved directly into public/.
+  if (allowPublicOnly && existsSync(publicPath)) {
     return publicPath;
   }
   throw new Error(`missing asset ${label}: ${source}`);
@@ -32,20 +34,20 @@ export function prepareAssets(episode: Episode): string[] {
     prepared.push(ensureAsset(shot.image, `for shot ${shot.id}`));
   }
 
-  prepared.push(ensureAsset(episode.vo, 'voice-over'));
+  prepared.push(ensureAsset(episode.vo, 'voice-over', true));
 
   if (episode.music) {
-    prepared.push(ensureAsset(episode.music.file, 'music bed'));
+    prepared.push(ensureAsset(episode.music.file, 'music bed', true));
   }
 
   for (const shot of episode.shots) {
     for (const sfx of shot.sfx ?? []) {
-      prepared.push(ensureAsset(sfx.file, `sfx for shot ${shot.id}`));
+      prepared.push(ensureAsset(sfx.file, `sfx for shot ${shot.id}`, true));
     }
   }
 
   if (episode.captionsFile) {
-    prepared.push(ensureAsset(`public/${episode.captionsFile}`, 'captions'));
+    prepared.push(ensureAsset(`public/${episode.captionsFile}`, 'captions', true));
   }
 
   return prepared;
