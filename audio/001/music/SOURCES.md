@@ -15,16 +15,17 @@ least 58 s; the mix pads/trims it to the episode length.
 
 ## Sound effects — `audio/001/sfx/*.mp3`
 
-Not sourced yet. The manifest currently cues:
-`thunder` (01), `grunt` (02), `choir` (03), `slap` (04), `sizzle` (05, 07), `footsteps` (08),
-`flood` (13), `bass-drop` (15).
+Sourced separately: all eight cues are CC0 from Freesound via the Openverse public API.
+See `audio/001/sfx/SOURCES.md` for the track list, authors, and licenses. Files are trimmed,
+faded, peak-normalized to -3 dBFS, 48 kHz stereo.
 
-Pixabay has no audio API and its terms disallow automated collection, so these must be either
-downloaded manually, fetched through a licensed API such as Freesound (CC0 filter), or the cues
-removed for the v1 render.
+Cues in the manifest: `thunder` (01), `grunt` (02), `choir` (03), `slap` (04), `sizzle`
+(05, 07), `footsteps` (08), `flood` (13), `bass-drop` (15). Regenerate with
+`node tools/fetch-sfx.mjs`.
 
 ## License summary
 
 | Asset | License | Attribution |
 |---|---|---|
 | organ.mp3 | Public domain | Not required |
+| sfx/*.mp3 | CC0 1.0 | Not required |

@@ -7,3 +7,4 @@ public/
 audio/dry-run/
 shots/dry-run/picked/
 *.log
+.openverse-tmp/
