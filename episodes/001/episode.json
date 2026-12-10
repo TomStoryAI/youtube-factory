@@ -104,7 +104,7 @@
       "id": "07",
       "start": 23.2,
       "end": 26.7,
-      "image": "public/shots/001/picked/08.png",
+      "image": "public/shots/001/picked/07.png",
       "motion": {
         "type": "panRight"
       },
@@ -120,7 +120,7 @@
       "id": "08",
       "start": 26.7,
       "end": 29.6,
-      "image": "public/shots/001/picked/09.png",
+      "image": "public/shots/001/picked/08.png",
       "motion": {
         "type": "zoomIn"
       }
@@ -129,7 +129,7 @@
       "id": "09",
       "start": 29.6,
       "end": 31.1,
-      "image": "public/shots/001/picked/04.png",
+      "image": "public/shots/001/picked/09.png",
       "motion": {
         "type": "zoomIn"
       }

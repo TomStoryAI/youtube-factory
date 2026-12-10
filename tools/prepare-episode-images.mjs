@@ -22,6 +22,8 @@ const sources = {
   dead: 'Noah died.jpeg',
   pump1: 'Noah_First_Pump.jpeg',
   pump2: 'NOAH_second_pump.jpeg',
+  spar1: 'Gemini_Generated_Image_ohtj5johtj5johtj.jpeg',
+  spar2: 'Noah_keine_spargel.jpeg',
 };
 
 for (const [name, file] of Object.entries(sources)) {
@@ -43,17 +45,17 @@ for (const [name, file] of Object.entries(sources)) {
 }
 
 const shots = [
-  { id: '01', source: 'arm', label: 'arm / hook' },
-  { id: '02', source: 'pump1', label: 'curl' },
+  { id: '01', source: 'front', label: 'front hook' },
+  { id: '02', source: 'arm', label: 'pump' },
   { id: '03', source: 'arm', label: 'reveal' },
   { id: '04', source: 'angry', label: 'salad' },
-  { id: '05', source: 'pump2', label: 'mass food' },
+  { id: '05', source: 'pump1', label: 'mass food' },
   { id: '06', source: 'grilling', label: 'animals' },
-  { id: '07', source: 'grilling', crop: [0, 1300, 750, 1333], label: 'grill' },
+  { id: '07', source: 'pump2', label: 'second pump' },
   { id: '08', source: 'arm', crop: [700, 600, 750, 1333], label: 'boarding' },
-  { id: '09', source: 'front', label: 'NOAH line' },
-  { id: '10', source: 'profile', label: 'Spargel line' },
-  { id: '11', source: 'arm', crop: [700, 1350, 750, 1333], label: 'bones' },
+  { id: '09', source: 'angry', label: 'NOAH line' },
+  { id: '10', source: 'spar1', crop: [500, 900, 1000, 1778], label: 'Spargel line' },
+  { id: '11', source: 'spar2', crop: [500, 800, 1000, 1778], label: 'no legs' },
   { id: '12', source: 'arm', crop: [700, 250, 750, 1333], label: 'carried' },
   { id: '13', source: 'flood', label: 'flood' },
   { id: '14', source: 'flood', crop: [378, 0, 756, 1344], label: 'fist' },
