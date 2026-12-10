@@ -24,6 +24,10 @@ const sources = {
   pump2: 'NOAH_second_pump.jpeg',
   spar1: 'Gemini_Generated_Image_ohtj5johtj5johtj.jpeg',
   spar2: 'Noah_keine_spargel.jpeg',
+  boot: 'Noah_pumpt_Boot.jpeg',
+  salat: 'Noah_pumpt_salat.jpeg',
+  dicker: 'Noahs_dicker_bizeps.jpeg',
+  himmel: 'Noah_in_den_Himmel.jpeg',
 };
 
 for (const [name, file] of Object.entries(sources)) {
@@ -61,6 +65,10 @@ const shots = [
   { id: '14', source: 'flood', crop: [378, 0, 756, 1344], label: 'fist' },
   { id: '15', source: 'flood', label: 'moral' },
   { id: '16', source: 'dead', label: 'sacrifice' },
+  { id: '17', source: 'boot', label: 'pump boot' },
+  { id: '18', source: 'salat', label: 'pump salat' },
+  { id: '19', source: 'dicker', label: 'thick biceps' },
+  { id: '20', source: 'himmel', label: 'heaven' },
 ];
 
 const tiles = [];
