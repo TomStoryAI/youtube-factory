@@ -21,7 +21,7 @@ export interface Loudness {
   input_thresh: number;
 }
 
-const MUSIC_GAIN_DB = -18;
+const MUSIC_GAIN_DB = -12;
 
 function dbToVolume(db: number): string {
   return Math.pow(10, db / 20).toFixed(3);

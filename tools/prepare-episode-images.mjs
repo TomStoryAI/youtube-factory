@@ -69,6 +69,7 @@ const shots = [
   { id: '18', source: 'salat', label: 'pump salat' },
   { id: '19', source: 'dicker', label: 'thick biceps' },
   { id: '20', source: 'himmel', label: 'heaven' },
+  { id: '21', source: 'profile', label: 'leg check' },
 ];
 
 const tiles = [];
