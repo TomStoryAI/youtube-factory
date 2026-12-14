@@ -20,6 +20,7 @@
     "episode:voice": "tsx src/cli/episode-voice.ts",
     "episode:captions": "tsx src/cli/episode-captions.ts",
     "episode:timeline": "tsx src/cli/episode-timeline.ts",
+    "episode:build": "tsx src/cli/episode-build.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts"
   },
   "keywords": [],
