@@ -17,6 +17,7 @@
     "episode:new": "tsx src/cli/episode-new.ts",
     "episode:check": "tsx src/cli/episode-check.ts",
     "episode:images": "tsx src/cli/episode-images.ts",
+    "episode:voice": "tsx src/cli/episode-voice.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts"
   },
   "keywords": [],
