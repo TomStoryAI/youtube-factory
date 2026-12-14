@@ -14,6 +14,7 @@
     "mix": "tsx src/cli/mix.ts",
     "qa": "tsx src/cli/qa.ts",
     "dry-run": "tsx src/cli/dry-run.ts",
+    "episode:new": "tsx src/cli/episode-new.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts"
   },
   "keywords": [],
