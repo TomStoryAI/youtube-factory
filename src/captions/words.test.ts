@@ -10,7 +10,7 @@ describe('tokensToWords', () => {
   it('merges subword tokens into whole words', () => {
     const words = tokensToWords([tok(' Bez', 0, 100), tok('eps', 100, 200)]);
     expect(words).toHaveLength(1);
-    expect(words[0]).toEqual({ text: 'Bizeps', startMs: 0, endMs: 200 });
+    expect(words[0]).toEqual({ text: 'Bezeps', startMs: 0, endMs: 200 });
   });
 
   it('strips quotes at word edges', () => {
@@ -18,13 +18,13 @@ describe('tokensToWords', () => {
     expect(words.map((word) => word.text)).toEqual(['Noah,', 'Arche']);
   });
 
-  it('corrects known German mishearings', () => {
+  it('leaves misheard words unchanged for script alignment to fix', () => {
     const words = tokensToWords([
       tok(' legday', 0, 100),
       tok(' skipt,', 200, 300),
       tok(' pumpt', 400, 500),
     ]);
-    expect(words.map((word) => word.text)).toEqual(['Leg Day', 'skippt,', 'pump']);
+    expect(words.map((word) => word.text)).toEqual(['legday', 'skipt,', 'pumpt']);
   });
 
   it('drops special tokens', () => {

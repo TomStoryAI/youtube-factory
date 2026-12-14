@@ -7,19 +7,8 @@ export interface RawToken {
 
 const SPECIAL_TOKEN = /^\[_/;
 
-const CORRECTIONS: [RegExp, string][] = [
-  [/\bBezeps\b/gi, 'Bizeps'],
-  [/\blegday\b/gi, 'Leg Day'],
-  [/\bskipt\b/gi, 'skippt'],
-  [/\bpumpt\b/gi, 'pump'],
-];
-
 function clean(text: string): string {
-  let corrected = text.trim().replace(/^["„“]+|["“”]+$/g, '');
-  for (const [pattern, replacement] of CORRECTIONS) {
-    corrected = corrected.replace(pattern, replacement);
-  }
-  return corrected;
+  return text.trim().replace(/^["„“]+|["“”]+$/g, '');
 }
 
 /**
