@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { mixAudio, type MixInputs } from '../audio/mix';
+import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 import { parseEpisode } from '../episodes/schema';
 
@@ -8,6 +9,7 @@ async function main() {
   const episodeId = process.argv[2] ?? '001';
   const paths = episodePaths(episodeId, resolveEpisodeSlug(episodeId));
   const episode = parseEpisode(JSON.parse(readFileSync(paths.manifest, 'utf8')));
+  assertEpisodeOwnership(episodeId, episode, paths, paths.manifest);
 
   const out = paths.final;
   const inputs: MixInputs = {

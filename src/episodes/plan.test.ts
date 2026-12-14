@@ -53,6 +53,22 @@ describe('checkPlanFiles', () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it('treats the raw VO and music as pending until media is required', () => {
+    const root = mkdtempSync(join(tmpdir(), 'plan-media-'));
+    try {
+      mkdirSync(join(root, 'scripts'), { recursive: true });
+      mkdirSync(join(root, 'audio/002/vo'), { recursive: true });
+      writeFileSync(join(root, 'scripts/002-test.md'), '# Test');
+      writeFileSync(join(root, 'audio/002/vo/script.md'), 'Hallo');
+      const p = plan();
+
+      expect(checkPlanFiles(p, root).join('\n')).not.toMatch(/raw VO|music bed/);
+      expect(checkPlanFiles(p, root, { requireMedia: true }).join('\n')).toMatch(/raw VO/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('formatPlanTable', () => {

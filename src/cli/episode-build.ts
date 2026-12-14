@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { mixAudio } from '../audio/mix';
 import { remotionRenderArgs } from '../episodes/build';
+import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths } from '../episodes/paths';
 import { loadPlan } from '../episodes/plan';
 import { parseEpisode } from '../episodes/schema';
@@ -50,6 +51,7 @@ async function main() {
   }
 
   const episode = parseEpisode(JSON.parse(readFileSync(paths.manifest, 'utf8')));
+  assertEpisodeOwnership(id, episode, paths, paths.manifest);
   const duration = episode.shots[episode.shots.length - 1].end;
 
   await stage('prepare', () => {

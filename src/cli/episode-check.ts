@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths } from '../episodes/paths';
 import { checkPlanFiles, formatPlanTable, loadPlan } from '../episodes/plan';
 import { parseEpisode } from '../episodes/schema';
@@ -13,11 +14,13 @@ if (!id) {
 try {
   const plan = loadPlan(id);
   const failures = checkPlanFiles(plan);
-  const manifestPath = episodePaths(id, plan.slug).manifest;
+  const paths = episodePaths(id, plan.slug);
+  const manifestPath = paths.manifest;
 
   if (existsSync(manifestPath)) {
     try {
-      parseEpisode(JSON.parse(readFileSync(manifestPath, 'utf8')));
+      const manifest = parseEpisode(JSON.parse(readFileSync(manifestPath, 'utf8')));
+      assertEpisodeOwnership(id, manifest, paths, manifestPath);
     } catch (error) {
       failures.push(
         `manifest ${manifestPath}: ${error instanceof Error ? error.message : String(error)}`,

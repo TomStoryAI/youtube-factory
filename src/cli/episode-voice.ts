@@ -1,6 +1,7 @@
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { normalizeVoice } from '../audio/voice';
+import { readSpokenScript } from '../captions/spoken-script';
 import { episodePaths } from '../episodes/paths';
 import { loadPlan } from '../episodes/plan';
 
@@ -54,10 +55,10 @@ try {
     force,
   });
 
-  const lines = readFileSync(paths.spokenScript, 'utf8')
-    .split(/\r?\n/)
+  const lines = readSpokenScript(paths.spokenScript)
+    .split('\n')
     .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith('#') && !line.startsWith('<!--'));
+    .filter((line) => line.length > 0);
 
   console.log(`raw ${before.toFixed(2)}s -> vo ${after.toFixed(2)}s (target ${plan.targetDuration}s)`);
   console.log(`first: ${lines[0] ?? '(empty spoken script)'}`);

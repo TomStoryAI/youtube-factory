@@ -119,15 +119,21 @@ export function parsePlan(input: unknown): EpisodePlan {
  * Checks the files the plan points at. Returns every failure instead of
  * throwing so the CLI can show all missing assets at once.
  */
-export function checkPlanFiles(plan: EpisodePlan, root = '.'): string[] {
+export function checkPlanFiles(
+  plan: EpisodePlan,
+  root = '.',
+  options: { requireMedia?: boolean } = {},
+): string[] {
   const failures: string[] = [];
   const exists = (path: string) => existsSync(join(root, path));
 
   if (!exists(plan.sourceScript)) failures.push(`missing source script: ${plan.sourceScript}`);
   if (!exists(plan.script)) failures.push(`missing spoken script: ${plan.script}`);
-  if (!exists(plan.audio.vo)) failures.push(`missing raw VO: ${plan.audio.vo}`);
-  if (plan.audio.music && !exists(plan.audio.music)) {
-    failures.push(`missing music bed: ${plan.audio.music}`);
+  if (options.requireMedia) {
+    if (!exists(plan.audio.vo)) failures.push(`missing raw VO: ${plan.audio.vo}`);
+    if (plan.audio.music && !exists(plan.audio.music)) {
+      failures.push(`missing music bed: ${plan.audio.music}`);
+    }
   }
 
   for (const [key, files] of Object.entries(plan.refs)) {

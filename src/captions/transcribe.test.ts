@@ -46,3 +46,30 @@ it('falls back to raw Whisper text when no script is supplied', async () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+it('ignores headings and comments in the spoken script', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'captions-clean-'));
+  try {
+    const script = join(dir, 'script.md');
+    writeFileSync(
+      script,
+      '# Titel — Sprechtext\n\n<!--\nProduction note, not narration.\n-->\n\nDer Bizeps wächst',
+    );
+    const out = join(dir, 'captions.json');
+    const result = await transcribeEpisode({
+      episodeId: '002', voPath: 'vo.mp3', scriptPath: script, outPath: out, force: true,
+      deps: {
+        prepare: async () => {},
+        toWav: async () => 'x.wav',
+        transcribe: async () => [
+          { text: ' Der', offsets: { from: 0, to: 200 } },
+          { text: ' Bizeps', offsets: { from: 200, to: 500 } },
+          { text: ' wächst', offsets: { from: 500, to: 900 } },
+        ],
+      },
+    });
+    expect(result.captions[0].text).toBe('Der Bizeps wächst');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

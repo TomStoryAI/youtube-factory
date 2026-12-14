@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
   downloadWhisperModel,
@@ -9,6 +9,7 @@ import { toWhisperWav } from '../cli/whisper-input';
 import { loadPlan } from '../episodes/plan';
 import { alignWords, splitScript } from './align';
 import { groupWords, type CaptionPage } from './group';
+import { readSpokenScript } from './spoken-script';
 import { tokensToWords, type RawToken } from './words';
 
 const WHISPER_VERSION = '1.5.5';
@@ -102,7 +103,7 @@ export async function transcribeEpisode(
   const heard = tokensToWords(await deps.transcribe(wav));
   const words = opts.scriptPath
     ? alignWords(
-        splitScript(readFileSync(opts.scriptPath, 'utf8')),
+        splitScript(readSpokenScript(opts.scriptPath)),
         heard,
         heard.at(-1)?.endMs ?? 0,
       )

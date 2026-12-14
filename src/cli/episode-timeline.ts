@@ -17,7 +17,7 @@ if (!id) {
 
 try {
   const plan = loadPlan(id);
-  const failures = checkPlanFiles(plan);
+  const failures = checkPlanFiles(plan, '.', { requireMedia: true });
   if (failures.length > 0) {
     console.error(`plan check failed for episode ${id}:`);
     for (const failure of failures) console.error(`  - ${failure}`);

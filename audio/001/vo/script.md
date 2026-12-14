@@ -1,7 +1,9 @@
 # Die Arche des Bizeps — VO script
 
+<!--
 One deadpan narrator reads every line below, including the quoted dialogue. Slow, solemn, dry,
 slight church reverb. No stage directions are read aloud.
+-->
 
 Gott sprach zu Noah: „Noah. Pump mir eine Arche."
 Und Noah pumpte.

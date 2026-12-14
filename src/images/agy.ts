@@ -102,6 +102,7 @@ export async function runAgy(args: string[], timeoutMs: number): Promise<AgyRunR
  */
 export async function generateWithAgy(opts: GenerateWithAgyOptions): Promise<void> {
   const timeoutMs = opts.timeoutMs ?? 180_000;
+  const since = opts.now();
 
   let result: AgyRunResult;
   try {
@@ -114,7 +115,7 @@ export async function generateWithAgy(opts: GenerateWithAgyOptions): Promise<voi
 
   if (existsSync(opts.outputPath)) return;
 
-  const newest = findNewestImage(opts.brainRoot, opts.now());
+  const newest = findNewestImage(opts.brainRoot, since);
   if (newest) {
     mkdirSync(dirname(opts.outputPath), { recursive: true });
     copyFileSync(newest, opts.outputPath);

@@ -125,12 +125,13 @@ Show the MP4 path and the QA result. Stop for approval or a change list.
 ## Stage 9 — Upload (G5)
 
 ```bash
-npm run episode:upload -- <id>
+npm run episode:upload -- <id> --force
 ```
 
-Add `--force` to refresh. Fill the title options, description, hashtags, cover
-timestamps, and recommended title in German. The human uploads manually in
-YouTube Studio; there is no API upload.
+`episode:new` already created `upload/<id>.md`, so the first refresh needs
+`--force`. Fill the title options, description, hashtags, cover timestamps, and
+recommended title in German. The human uploads manually in YouTube Studio; there
+is no API upload.
 
 ## Rules
 
