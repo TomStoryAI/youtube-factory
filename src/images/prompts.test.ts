@@ -10,7 +10,7 @@ const suffix = 'vertical 9:16, no text';
 const plan = {
   id: '002', title: 'Test', slug: 'test', imageOptions: 2, styleSuffix: suffix,
   shots: [{ id: '01', beat: 'Hook', scriptLine: 'Gott sprach', keywords: ['Gott'], prompt: `Szene. ${suffix}`, refs: [], motion: 'zoomIn' }],
-} as EpisodePlan;
+} as unknown as EpisodePlan;
 
 it('lists both options per shot with exact save paths', () => {
   const paths = episodePaths('002', 'test');

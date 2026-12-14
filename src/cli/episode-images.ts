@@ -1,18 +1,25 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { loadPlan } from '../episodes/plan';
 import { episodePaths } from '../episodes/paths';
-import { renderPromptSheet, verifyImages } from '../images/prompts';
+import {
+  buildAgyPrompt,
+  defaultBrainRoot,
+  generateWithAgy,
+  resolveImageProvider,
+  runAgy,
+} from '../images/agy';
+import { expectedImages, renderPromptSheet, verifyImages } from '../images/prompts';
 
 const args = process.argv.slice(2);
 const positional: string[] = [];
-let manual = false;
 let force = false;
 let options: number | undefined;
 
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
   if (arg === '--manual') {
-    manual = true;
+    continue;
   } else if (arg === '--force') {
     force = true;
   } else if (arg === '--options') {
@@ -36,6 +43,8 @@ if (!id) {
   process.exit(1);
 }
 
+const provider = resolveImageProvider(args, process.env);
+
 try {
   const plan = loadPlan(id);
   const paths = episodePaths(id, plan.slug);
@@ -45,7 +54,7 @@ try {
   writeFileSync(promptsPath, renderPromptSheet(plan, paths, options));
   console.log(`${promptsPath} written`);
 
-  if (manual || process.env.FACTORY_IMAGE_PROVIDER === 'manual') {
+  if (provider === 'manual') {
     const result = verifyImages(plan, paths, options);
     console.log(
       result.missing.length === 0
@@ -55,10 +64,54 @@ try {
     process.exit(0);
   }
 
-  console.error(
-    'auto image mode needs the Antigravity adapter; rerun with --manual to generate prompts instead',
+  const brainRoot = defaultBrainRoot();
+  let generated = 0;
+  let skipped = 0;
+
+  for (const image of expectedImages(plan, paths, options)) {
+    const base = image.path.replace(/\.png$/i, '');
+    const existing = ['.png', '.jpg', '.jpeg'].some((extension) =>
+      existsSync(`${base}${extension}`),
+    );
+    if (existing && !force) {
+      skipped += 1;
+      continue;
+    }
+
+    const shot = plan.shots.find((candidate) => candidate.id === image.shotId);
+    if (!shot) throw new Error(`no plan shot ${image.shotId}`);
+
+    const refs = shot.refs.flatMap((key) => plan.refs[key] ?? []).map((ref) => resolve(ref));
+    const outputPath = resolve(image.path);
+    const prompt = buildAgyPrompt(shot, refs, outputPath);
+    const label = `${image.shotId}${image.option}`;
+
+    try {
+      await generateWithAgy({
+        label,
+        prompt,
+        refs,
+        outputPath,
+        brainRoot,
+        run: runAgy,
+        now: () => Date.now(),
+      });
+      generated += 1;
+    } catch (error) {
+      console.error(
+        `shot ${image.shotId} option ${image.option}: ${error instanceof Error ? error.message : error}`,
+      );
+      process.exit(1);
+    }
+  }
+
+  const result = verifyImages(plan, paths, options);
+  console.log(`generated ${generated}, skipped ${skipped}`);
+  console.log(
+    result.missing.length === 0
+      ? `all ${result.present} options present`
+      : `missing: ${result.missing.join(' ')}`,
   );
-  process.exit(1);
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
