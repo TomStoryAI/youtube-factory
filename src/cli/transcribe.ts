@@ -1,59 +1,46 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import {
-  downloadWhisperModel,
-  installWhisperCpp,
-  transcribe,
-} from '@remotion/install-whisper-cpp';
-import { groupWords } from '../captions/group';
-import { tokensToWords, type RawToken } from '../captions/words';
-import { toWhisperWav } from './whisper-input';
+import { existsSync } from 'node:fs';
+import { resolveScriptPath, transcribeEpisode } from '../captions/transcribe';
+import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 
-const WHISPER_VERSION = '1.5.5';
-const WHISPER_FOLDER = '.whisper';
+const args = process.argv.slice(2);
+const positional: string[] = [];
+let scriptArg: string | undefined;
 
-async function main() {
-  const episode = process.argv[2] ?? '001';
-  const workingVo = `audio/${episode}/vo/vo.mp3`;
-  const publicVo = `public/audio/${episode}/vo/vo.mp3`;
-  const vo = existsSync(workingVo) ? workingVo : publicVo;
-
-  if (!existsSync(vo)) {
-    console.error(`missing ${workingVo} - save the ElevenLabs download there first`);
+for (let i = 0; i < args.length; i++) {
+  const arg = args[i];
+  if (arg === '--script') {
+    scriptArg = args[++i];
+    if (!scriptArg) {
+      console.error('--script needs a path');
+      process.exit(1);
+    }
+  } else if (arg.startsWith('--')) {
+    console.error(`unknown option ${arg}`);
     process.exit(1);
+  } else {
+    positional.push(arg);
   }
-
-  await installWhisperCpp({ to: WHISPER_FOLDER, version: WHISPER_VERSION, printOutput: false });
-  await downloadWhisperModel({ model: 'small', folder: WHISPER_FOLDER, printOutput: false });
-
-  mkdirSync(WHISPER_FOLDER, { recursive: true });
-  const wav = await toWhisperWav(vo, resolve(WHISPER_FOLDER, `vo-${episode}.wav`));
-
-  const result = await transcribe({
-    // The package runs the binary with cwd=whisperPath, so paths must be absolute.
-    inputPath: resolve(wav),
-    whisperPath: resolve(WHISPER_FOLDER),
-    whisperCppVersion: WHISPER_VERSION,
-    model: 'small',
-    modelFolder: resolve(WHISPER_FOLDER),
-    language: 'de',
-    tokenLevelTimestamps: true,
-    printOutput: false,
-  });
-
-  const words = tokensToWords(
-    result.transcription.flatMap((item) => item.tokens as RawToken[]),
-  );
-
-  const pages = groupWords(words, { maxGapMs: 150 });
-  mkdirSync(`episodes/${episode}`, { recursive: true });
-  const out = `episodes/${episode}/captions.json`;
-  writeFileSync(out, JSON.stringify(pages, null, 2));
-
-  console.log(`wrote ${out}: ${words.length} words, ${pages.length} caption pages`);
 }
 
-main().catch((error) => {
-  console.error(error);
+const episode = positional[0] ?? '001';
+
+try {
+  const paths = episodePaths(episode, resolveEpisodeSlug(episode));
+  if (!existsSync(paths.vo)) {
+    throw new Error(`missing ${paths.vo} - save the ElevenLabs download there first`);
+  }
+
+  const scriptPath = scriptArg ?? resolveScriptPath(episode);
+  const result = await transcribeEpisode({
+    episodeId: episode,
+    voPath: paths.vo,
+    scriptPath,
+    outPath: paths.captions,
+    force: true,
+  });
+
+  console.log(`wrote ${paths.captions}: ${result.words} words, ${result.pages} caption pages`);
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
   process.exit(1);
-});
+}
