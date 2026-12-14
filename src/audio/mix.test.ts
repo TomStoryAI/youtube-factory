@@ -30,6 +30,12 @@ describe('buildMixArgs', () => {
     expect(args).toEqual(expect.arrayContaining(['-t', '58']));
     expect(args).not.toContain('-shortest');
   });
+
+  it('limits the premix before loudness normalization so -14 LUFS is reachable', () => {
+    const graph = buildMixArgs(inputs).join(' ');
+    expect(graph).toContain('alimiter=limit=0.8:level=0');
+    expect(graph.indexOf('alimiter')).toBeLessThan(graph.indexOf('loudnorm=I=-14'));
+  });
 });
 
 describe('parseLoudnorm', () => {

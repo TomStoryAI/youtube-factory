@@ -80,7 +80,8 @@ function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
   parts.push(
     `${mixInputs.join('')}amix=inputs=${mixInputs.length}:normalize=0:duration=longest[premix]`,
   );
-  parts.push(`[premix]${loudnormTarget(measured)}[aout]`);
+  parts.push('[premix]alimiter=limit=0.8:level=0[limited]');
+  parts.push(`[limited]${loudnormTarget(measured)}[aout]`);
   return parts.join(';');
 }
 
