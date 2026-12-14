@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import type { EpisodePaths } from '../episodes/paths';
 import type { EpisodePlan } from '../episodes/plan';
 
@@ -33,6 +34,33 @@ export function expectedImages(
   }
 
   return result;
+}
+
+/**
+ * Reports which expected options are already on disk. Any of `.png`, `.jpg`
+ * or `.jpeg` counts, because Gemini and Antigravity disagree on extensions.
+ */
+export function verifyImages(
+  plan: EpisodePlan,
+  paths: EpisodePaths,
+  options?: number,
+): { missing: string[]; present: number } {
+  const missing: string[] = [];
+  let present = 0;
+
+  for (const image of expectedImages(plan, paths, options)) {
+    const base = image.path.replace(/\.png$/i, '');
+    const found = ['.png', '.jpg', '.jpeg'].some((extension) =>
+      existsSync(`${base}${extension}`),
+    );
+    if (found) {
+      present += 1;
+    } else {
+      missing.push(`${image.shotId}${image.option}`);
+    }
+  }
+
+  return { present, missing };
 }
 
 /**
