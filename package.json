@@ -13,7 +13,8 @@
     "render": "tsx src/cli/prepare-assets.ts episodes/001/episode.json && remotion render src/render/index.ts Episode out/001-visual.mp4 --props=episodes/001/episode.json",
     "mix": "tsx src/cli/mix.ts",
     "qa": "tsx src/cli/qa.ts",
-    "dry-run": "tsx src/cli/dry-run.ts"
+    "dry-run": "tsx src/cli/dry-run.ts",
+    "episode:upload": "tsx src/cli/episode-upload.ts"
   },
   "keywords": [],
   "author": "",
