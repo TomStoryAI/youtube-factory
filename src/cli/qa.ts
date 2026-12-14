@@ -1,6 +1,7 @@
 import { execFile } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { promisify } from 'node:util';
+import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 import { checkProbe, parseLoudness, type ExpectedSpec } from '../qa/check';
 
 const execFileAsync = promisify(execFile);
@@ -19,7 +20,19 @@ const spec: ExpectedSpec = {
 
 async function main() {
   const episode = process.argv[2] ?? '001';
-  const file = process.argv[3] ?? `renders/${episode}/die-arche-des-bizeps_v1.mp4`;
+
+  let defaultFile: string | undefined;
+  try {
+    defaultFile = episodePaths(episode, resolveEpisodeSlug(episode)).final;
+  } catch {
+    defaultFile = undefined;
+  }
+  const file = process.argv[3] ?? defaultFile;
+
+  if (!file) {
+    console.error(`usage: npm run qa -- <episode> <file>`);
+    process.exit(1);
+  }
 
   let expectedDurationSec: number | undefined;
   try {
