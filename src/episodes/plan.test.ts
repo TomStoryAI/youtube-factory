@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkPlanFiles, parsePlan, type EpisodePlan } from './plan';
+import { checkPlanFiles, formatPlanTable, parsePlan, type EpisodePlan } from './plan';
 
 const suffix = 'vertical 9:16, classical biblical oil painting, no text, no watermark';
 const shot = (id: string) => ({
@@ -52,5 +52,14 @@ describe('checkPlanFiles', () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe('formatPlanTable', () => {
+  it('prints one table row per shot', () => {
+    const table = formatPlanTable(plan());
+    expect(table.split('\n')).toHaveLength(15); // header + 14 shots
+    expect(table).toContain('01');
+    expect(table).toContain('Hook');
   });
 });

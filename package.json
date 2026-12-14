@@ -15,6 +15,7 @@
     "qa": "tsx src/cli/qa.ts",
     "dry-run": "tsx src/cli/dry-run.ts",
     "episode:new": "tsx src/cli/episode-new.ts",
+    "episode:check": "tsx src/cli/episode-check.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts"
   },
   "keywords": [],
