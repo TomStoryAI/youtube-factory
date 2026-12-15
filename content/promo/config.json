@@ -1,0 +1,14 @@
+{
+  "humanId": "owner",
+  "ownChannelId": "UCDYuYD2jEMrWHX7BQssVc0w",
+  "queries": ["gym humor deutsch", "bodybuilding humor", "gymtok deutsch", "fitness meme deutsch", "bibel parody", "kreatin meme"],
+  "lookbackDays": 14,
+  "minViews": 1000,
+  "blocklistChannels": [],
+  "blocklistVideos": [],
+  "maxCommentsPerDay": 3,
+  "minMinutesBetweenPosts": 20,
+  "requireApproval": true,
+  "bannedPhrases": ["mein kanal", "meinen kanal", "abonnier", "pumper papst", "predigt 0", "schau vorbei"],
+  "maxLength": 200
+}
