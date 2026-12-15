@@ -1,5 +1,5 @@
 {
-  "name": "kirche-des-bizeps",
+  "name": "pumper-papst",
   "version": "1.0.0",
   "main": "index.js",
   "directories": {
@@ -7,21 +7,24 @@
   },
   "scripts": {
     "test": "vitest run",
+    "episodes": "tsx src/cli/episodes-status.ts",
     "contact": "tsx src/cli/contact-sheet.ts",
     "pick": "tsx src/cli/pick.ts",
     "transcribe": "tsx src/cli/transcribe.ts",
-    "render": "tsx src/cli/prepare-assets.ts episodes/001/episode.json && remotion render src/render/index.ts Episode out/001-visual.mp4 --props=episodes/001/episode.json",
+    "render": "tsx src/cli/prepare-assets.ts episodes/001-die-arche-des-bizeps/work/episode.json && remotion render src/render/index.ts Episode build/out/001-visual.mp4 --props=episodes/001-die-arche-des-bizeps/work/episode.json",
     "mix": "tsx src/cli/mix.ts",
     "qa": "tsx src/cli/qa.ts",
     "dry-run": "tsx src/cli/dry-run.ts",
     "episode:new": "tsx src/cli/episode-new.ts",
     "episode:check": "tsx src/cli/episode-check.ts",
+    "episode:prompts": "tsx src/cli/episode-prompts.ts",
     "episode:images": "tsx src/cli/episode-images.ts",
     "episode:voice": "tsx src/cli/episode-voice.ts",
     "episode:captions": "tsx src/cli/episode-captions.ts",
     "episode:timeline": "tsx src/cli/episode-timeline.ts",
     "episode:build": "tsx src/cli/episode-build.ts",
-    "episode:upload": "tsx src/cli/episode-upload.ts"
+    "episode:upload": "tsx src/cli/episode-upload.ts",
+    "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts"
   },
   "keywords": [],
   "author": "",
@@ -37,6 +40,7 @@
     "react-dom": "^19.3.1",
     "remotion": "^4.0.549",
     "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
