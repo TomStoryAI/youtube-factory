@@ -1,0 +1,50 @@
+---
+okf_version: "0.3"
+title: Pumper Papst — Humor-Wiki
+description: Wie Pumper Papst klingt, denkt und kommentiert — gespeist aus den Predigt-Skripten und menschlichen Entscheidungen.
+---
+
+# Pumper Papst — Humor-Wiki
+
+Dieses Wiki hält fest, was den Humor von Pumper Papst ausmacht: Ton, Rhythmus,
+Wortschatz, Running Gags, Figuren, Predigten und die Regeln für Kommentare.
+Es ist aus den Skripten und Kanal-Dokumenten gebaut und wird aus den
+Entscheidungen des Menschen zu Kommentarvorschlägen weiterentwickelt.
+
+## Stimme
+
+* [Ton](voice/tone.md) - Trockener, ernster Prediger-Ton, der nie zwinkert
+* [Rhythmus](voice/rhythm.md) - Kurze Sätze, Aufzählungen, klare Zäsuren
+* [Wortschatz](voice/vocabulary.md) - Prediger-Register trifft Gym-Slang
+* [Kommentar-Form](voice/comment-format.md) - Wie ein guter Pumper-Papst-Kommentar aussieht
+
+## Running Gags
+
+* [Wheymen](gags/wheymen.md) - Der Segensgruß statt Amen
+* [Keine Pose. Nur Hingabe.](gags/keine-pose-nur-hingabe.md) - Der Kanal-Leitspruch
+* [Iss Rind. Viel Rind.](gags/iss-rind-viel-rind.md) - Gottes Gebot an Broses
+* [Wer Leg Day skippt, wird von Gott geskippt](gags/wer-leg-day-skippt.md) - Die härteste Regel der Bibel
+* [Salat schrumpft den Bizeps](gags/salat-schrumpft-den-bizeps.md) - Die Lehre vom Salat
+* [Brosianer](gags/brosianer.md) - Das Volk des Broses
+
+## Figuren
+
+* [Noah](characters/noah.md) - Der erste Bodybuilder und Erbauer der Arche
+* [Broses](characters/broses.md) - Der Führer der Brosianer aus dem Land der Veganer
+* [Die Pumper, Weightlifting-Girls, Veganer, Spargel und Gott](characters/die-pumper.md) - Die wiederkehrenden Gruppen und Stimmen
+
+## Predigten
+
+* [Predigt 001 — Die Arche des Bizeps](episodes/001-die-arche-des-bizeps.md) - Noah pumpt eine Arche
+* [Predigt 002 — Broses und die Kreatinisierung der Muskeln](episodes/002-broses-und-die-kreatinisierung-der-muskeln.md) - Der Auszug ins gelobte Land Fitland
+
+## Regeln für Kommentare
+
+* [Keine Eigenwerbung](rules/no-self-promo.md) - Keine Links, keine Kanal-Aufrufe
+* [Keine Wiederholungen](rules/no-repetition.md) - Kein Spruch zweimal, keine Fast-Kopien
+* [Was zu vermeiden ist](rules/avoid.md) - Grenzen des Tons
+
+## Entscheidungen
+
+Die Entscheidungen des Menschen zu Kommentarvorschlägen liegen unter
+`decisions/` — siehe [Entscheidungen](decisions/index.md).
