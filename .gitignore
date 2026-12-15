@@ -5,13 +5,13 @@ build/
 *.log
 .openverse-tmp/
 episodes/*/final.mp4
-episodes/001-die-arche-des-bizeps/work/audio/vo/*.mp3
-episodes/001-die-arche-des-bizeps/work/shots/raw/
-episodes/001-die-arche-des-bizeps/work/shots/picked/
-episodes/001-die-arche-des-bizeps/work/shots/contact-picked.png
+episodes/*/work/audio/vo/*.mp3
+episodes/*/work/shots/raw/
+episodes/*/work/shots/picked/
+episodes/*/work/shots/contact-picked.png
 episodes/dry-run/work/audio/
 episodes/dry-run/work/shots/
-content/bible/noah/*.png
+content/bible/*/*.png
 content/bible/spargel/
 
 .secrets/
