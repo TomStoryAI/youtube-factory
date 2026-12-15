@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { mixAudio, type MixInputs } from '../audio/mix';
 import { assertEpisodeOwnership } from '../episodes/ownership';
-import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
+import { episodePaths, resolveEpisodeSlug, stagedPath } from '../episodes/paths';
 import { parseEpisode } from '../episodes/schema';
 
 async function main() {
@@ -14,9 +14,11 @@ async function main() {
   const out = paths.final;
   const inputs: MixInputs = {
     video: paths.outVisual,
-    vo: episode.vo,
-    music: episode.music?.file,
-    sfx: episode.shots.flatMap((shot) => shot.sfx ?? []),
+    vo: stagedPath(episode.vo),
+    music: episode.music ? stagedPath(episode.music.file) : undefined,
+    sfx: episode.shots.flatMap((shot) =>
+      (shot.sfx ?? []).map((sfx) => ({ ...sfx, file: stagedPath(sfx.file) })),
+    ),
     out,
     duration: episode.shots[episode.shots.length - 1].end,
   };

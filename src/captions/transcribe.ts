@@ -7,13 +7,14 @@ import {
 } from '@remotion/install-whisper-cpp';
 import { toWhisperWav } from '../cli/whisper-input';
 import { loadPlan } from '../episodes/plan';
+import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 import { alignWords, splitScript } from './align';
 import { groupWords, type CaptionPage } from './group';
 import { readSpokenScript } from './spoken-script';
 import { tokensToWords, type RawToken } from './words';
 
 const WHISPER_VERSION = '1.5.5';
-const WHISPER_FOLDER = '.whisper';
+const WHISPER_FOLDER = '.cache/whisper';
 
 export interface TranscribeDeps {
   prepare(): Promise<void>;
@@ -45,8 +46,13 @@ export function resolveScriptPath(
     // No valid plan yet; fall through to the template path.
   }
 
-  const spoken = join(root, 'audio', id, 'vo', 'script.md');
-  return existsSync(spoken) ? spoken : undefined;
+  try {
+    const paths = episodePaths(id, resolveEpisodeSlug(id, root));
+    const spoken = join(root, paths.spokenScript);
+    return existsSync(spoken) ? spoken : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const defaultDeps: TranscribeDeps = {

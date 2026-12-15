@@ -11,7 +11,7 @@ const base = {
   width: 1080,
   height: 1920,
   fps: 30,
-  vo: 'public/audio/001/vo/vo.mp3',
+  vo: 'public/episodes/001-die-arche-des-bizeps/work/audio/vo/vo.mp3',
 };
 
 describe('prepareAssets', () => {
@@ -19,7 +19,13 @@ describe('prepareAssets', () => {
     const episode = parseEpisode({
       ...base,
       shots: [
-        { id: '99', start: 0, end: 3, image: 'public/shots/001/picked/99.png', motion: { type: 'zoomIn' } },
+        {
+          id: '99',
+          start: 0,
+          end: 3,
+          image: 'public/episodes/001-die-arche-des-bizeps/work/shots/picked/99.png',
+          motion: { type: 'zoomIn' },
+        },
       ],
     });
 

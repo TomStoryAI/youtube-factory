@@ -8,6 +8,7 @@ export interface MixInputs {
   video: string;
   vo: string;
   music?: string;
+  musicGainDb?: number;
   sfx: Sfx[];
   out: string;
   /** Episode length in seconds. Bounds the audio so -shortest cannot cut the video. */
@@ -56,7 +57,9 @@ function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
     // The VO feeds both the sidechain key and the mix, so it must be split.
     parts.push(`[1:a]volume=1${bound},asplit=2[vo][voKey]`);
     mixInputs.push('[vo]');
-    parts.push(`[${nextInput}:a]volume=${dbToVolume(MUSIC_GAIN_DB)}${bound}[musicraw]`);
+    parts.push(
+      `[${nextInput}:a]volume=${dbToVolume(inputs.musicGainDb ?? MUSIC_GAIN_DB)}${bound}[musicraw]`,
+    );
     parts.push(
       '[musicraw][voKey]sidechaincompress=threshold=0.05:ratio=6:attack=5:release=300[musicduck]',
     );

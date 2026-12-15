@@ -1,4 +1,5 @@
 import { pickShot } from '../contact/build';
+import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 
 const [episode = '001', ...choices] = process.argv.slice(2);
 
@@ -7,10 +8,9 @@ if (choices.length === 0) {
   process.exit(1);
 }
 
-const rawDir = `shots/${episode}/raw`;
-const pickedDir = `shots/${episode}/picked`;
+const paths = episodePaths(episode, resolveEpisodeSlug(episode));
 
 for (const choice of choices) {
-  const dest = pickShot(rawDir, pickedDir, choice);
+  const dest = pickShot(paths.rawShots, paths.pickedShots, choice);
   console.log(`${choice} -> ${dest}`);
 }

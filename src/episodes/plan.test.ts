@@ -10,10 +10,15 @@ const shot = (id: string) => ({
   prompt: `Szene ${id}. ${suffix}`, refs: [], motion: 'zoomIn' as const, durationHint: 3,
 });
 const plan = (count = 14): EpisodePlan => ({
-  id: '002', title: 'Test', slug: 'test', sourceScript: 'scripts/002-test.md',
-  script: 'audio/002/vo/script.md', targetDuration: 58, imageOptions: 2,
+  id: '002', title: 'Test', slug: 'test',
+  sourceScript: 'episodes/002-test/script.md',
+  script: 'episodes/002-test/spoken.md', targetDuration: 58, imageOptions: 2,
   styleSuffix: suffix, refs: {}, shots: Array.from({ length: count }, (_, i) => shot(String(i + 1).padStart(2, '0'))),
-  audio: { vo: 'audio/002/vo/raw.mp3', music: 'audio/002/music/organ.mp3', sfxDir: 'audio/002/sfx' },
+  audio: {
+    vo: 'episodes/002-test/work/audio/vo/raw.mp3',
+    music: 'episodes/002-test/work/audio/music/organ.mp3',
+    sfxDir: 'episodes/002-test/work/audio/sfx',
+  },
 });
 
 describe('parsePlan', () => {
@@ -29,8 +34,12 @@ describe('parsePlan', () => {
     const p = plan(); p.shots[0].prompt = 'no style here';
     expect(() => parsePlan(p)).toThrow(/style suffix/i);
   });
-  it('rejects a target outside 55–60 seconds', () => {
-    expect(() => parsePlan({ ...plan(), targetDuration: 61 })).toThrow(/55/);
+  it('rejects a target outside 55–180 seconds', () => {
+    expect(() => parsePlan({ ...plan(), targetDuration: 181 })).toThrow(/55/);
+    expect(() => parsePlan({ ...plan(), targetDuration: 54 })).toThrow(/55/);
+  });
+  it('accepts a target up to 180 seconds', () => {
+    expect(parsePlan({ ...plan(), targetDuration: 69 }).targetDuration).toBe(69);
   });
 });
 
@@ -38,16 +47,15 @@ describe('checkPlanFiles', () => {
   it('names missing ref files and unknown shot ref keys', () => {
     const root = mkdtempSync(join(tmpdir(), 'plan-'));
     try {
-      mkdirSync(join(root, 'scripts'), { recursive: true });
-      mkdirSync(join(root, 'audio/002/vo'), { recursive: true });
-      writeFileSync(join(root, 'scripts/002-test.md'), '# Test');
-      writeFileSync(join(root, 'audio/002/vo/script.md'), 'Hallo');
-      writeFileSync(join(root, 'audio/002/vo/raw.mp3'), '');
+      mkdirSync(join(root, 'episodes/002-test/work/audio/vo'), { recursive: true });
+      writeFileSync(join(root, 'episodes/002-test/script.md'), '# Test');
+      writeFileSync(join(root, 'episodes/002-test/spoken.md'), 'Hallo');
+      writeFileSync(join(root, 'episodes/002-test/work/audio/vo/raw.mp3'), '');
       const p = plan();
-      p.refs = { broses: ['bible/broses/01-front.png'] };
+      p.refs = { broses: ['content/bible/broses/01-front.png'] };
       p.shots[0].refs = ['missing/key'];
       const failures = checkPlanFiles(p, root);
-      expect(failures.join('\n')).toMatch(/bible\/broses\/01-front\.png/);
+      expect(failures.join('\n')).toMatch(/content\/bible\/broses\/01-front\.png/);
       expect(failures.join('\n')).toMatch(/missing\/key/);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -57,10 +65,9 @@ describe('checkPlanFiles', () => {
   it('treats the raw VO and music as pending until media is required', () => {
     const root = mkdtempSync(join(tmpdir(), 'plan-media-'));
     try {
-      mkdirSync(join(root, 'scripts'), { recursive: true });
-      mkdirSync(join(root, 'audio/002/vo'), { recursive: true });
-      writeFileSync(join(root, 'scripts/002-test.md'), '# Test');
-      writeFileSync(join(root, 'audio/002/vo/script.md'), 'Hallo');
+      mkdirSync(join(root, 'episodes/002-test/work/audio/vo'), { recursive: true });
+      writeFileSync(join(root, 'episodes/002-test/script.md'), '# Test');
+      writeFileSync(join(root, 'episodes/002-test/spoken.md'), 'Hallo');
       const p = plan();
 
       expect(checkPlanFiles(p, root).join('\n')).not.toMatch(/raw VO|music bed/);

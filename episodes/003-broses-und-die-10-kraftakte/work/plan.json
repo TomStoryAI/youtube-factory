@@ -1,0 +1,18 @@
+{
+  "id": "003",
+  "title": "Broses und die 10 Kraftakte",
+  "slug": "broses-und-die-10-kraftakte",
+  "sourceScript": "episodes/003-broses-und-die-10-kraftakte/script.md",
+  "script": "episodes/003-broses-und-die-10-kraftakte/spoken.md",
+  "targetDuration": 58,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {},
+  "shots": [],
+  "audio": {
+    "vo": "episodes/003-broses-und-die-10-kraftakte/work/audio/vo/raw.mp3",
+    "music": "episodes/003-broses-und-die-10-kraftakte/work/audio/music/organ.mp3",
+    "musicGainDb": -40,
+    "sfxDir": "episodes/003-broses-und-die-10-kraftakte/work/audio/sfx"
+  }
+}

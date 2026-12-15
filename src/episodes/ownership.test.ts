@@ -9,17 +9,17 @@ const make = (overrides: Partial<Episode> = {}): Episode => ({
   width: 1080,
   height: 1920,
   fps: 30,
-  vo: 'public/audio/002/vo/vo.mp3',
-  music: { file: 'public/audio/002/music/organ.mp3', gainDb: -18 },
-  captionsFile: 'episodes/002/captions.json',
+  vo: 'public/episodes/002-test/work/audio/vo/vo.mp3',
+  music: { file: 'public/episodes/002-test/work/audio/music/organ.mp3', gainDb: -18 },
+  captionsFile: 'episodes/002-test/work/captions.json',
   shots: [
     {
       id: '01',
       start: 0,
       end: 3,
-      image: 'public/shots/002/picked/01.png',
+      image: 'public/episodes/002-test/work/shots/picked/01.png',
       motion: { type: 'zoomIn' },
-      sfx: [{ file: 'public/audio/002/sfx/slap.mp3', at: 1 }],
+      sfx: [{ file: 'public/episodes/002-test/work/audio/sfx/slap.mp3', at: 1 }],
     },
   ],
   ...overrides,
@@ -42,16 +42,28 @@ it('rejects 001 images, audio, or captions in a 002 manifest', () => {
   expect(() =>
     assertEpisodeOwnership(
       '002',
-      make({ shots: [{ ...owned.shots[0], image: 'public/shots/001/picked/01.png' }] }),
+      make({
+        shots: [
+          { ...owned.shots[0], image: 'public/episodes/001-other/work/shots/picked/01.png' },
+        ],
+      }),
       paths,
     ),
   ).toThrow(/outside/);
 
   expect(() =>
-    assertEpisodeOwnership('002', make({ vo: 'public/audio/001/vo/vo.mp3' }), paths),
+    assertEpisodeOwnership(
+      '002',
+      make({ vo: 'public/episodes/001-other/work/audio/vo/vo.mp3' }),
+      paths,
+    ),
   ).toThrow(/outside/);
 
   expect(() =>
-    assertEpisodeOwnership('002', make({ captionsFile: 'episodes/001/captions.json' }), paths),
+    assertEpisodeOwnership(
+      '002',
+      make({ captionsFile: 'episodes/001-other/work/captions.json' }),
+      paths,
+    ),
   ).toThrow(/outside/);
 });

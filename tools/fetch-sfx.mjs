@@ -4,18 +4,25 @@
  *
  * Openverse's public audio API returns direct Freesound preview MP3 URLs for
  * CC0 sounds. Each preview is trimmed/faded to the cue length, converted to
- * 48 kHz stereo, and written to audio/001/sfx/<cue>.mp3. Source/license data
- * goes to audio/001/sfx/SOURCES.md.
+ * 48 kHz stereo, and written to episodes/<id>-<slug>/work/audio/sfx/<cue>.mp3.
+ * Source/license data goes to that folder's SOURCES.md.
  *
  * Usage: node tools/fetch-sfx.mjs [episode]
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const API = 'https://api.openverse.org/v1/audio/';
 const EPISODE = process.argv[2] ?? '001';
-const OUT_DIR = `audio/${EPISODE}/sfx`;
+const episodeFolder = readdirSync('episodes', { withFileTypes: true })
+  .filter((e) => e.isDirectory() && (e.name === EPISODE || e.name.startsWith(`${EPISODE}-`)))
+  .map((e) => e.name)[0];
+if (!episodeFolder) {
+  console.error(`no episode folder for ${EPISODE}`);
+  process.exit(1);
+}
+const OUT_DIR = `episodes/${episodeFolder}/work/audio/sfx`;
 const TMP = '.openverse-tmp';
 
 const ffmpeg = existsSync('node_modules/.bin/ffmpeg.exe')
@@ -103,7 +110,7 @@ for (const { cue, query, min, max, out, prefer } of cues) {
   });
 
   const response = await fetch(`${API}?${params}`, {
-    headers: { 'User-Agent': 'KircheDesBizepsAssetFetch/1.0 (local video project)' },
+    headers: { 'User-Agent': 'PumperPapstAssetFetch/1.0 (local video project)' },
   });
 
   if (!response.ok) {

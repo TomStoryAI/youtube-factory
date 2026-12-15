@@ -1,0 +1,331 @@
+{
+  "id": "002",
+  "title": "Broses und die Kreatinisierung der Muskeln",
+  "slug": "broses-und-die-kreatinisierung-der-muskeln",
+  "sourceScript": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/script.md",
+  "script": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md",
+  "targetDuration": 69,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "moses": [
+      "content/bible/moses/01-front.png",
+      "content/bible/moses/03-profile.png",
+      "content/bible/moses/06-laughing.png",
+      "content/bible/moses/07-furious.png",
+      "content/bible/moses/08-hero.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Das alte Land",
+      "scriptLine": "Broses führte sein Volk aus dem Land der Veganer.",
+      "keywords": [
+        "Broses führte sein Volk",
+        "Land der Veganer"
+      ],
+      "prompt": "Ein super schäbiges, heruntergekommenes Freiluft-Gym im Land der Veganer, gemalt wie eine Bibelillustration des 19. Jahrhunderts: Broses, ein massiver, geölter, grauhaariger Bodybuilder, steht mit seinem Volk zwischen rissigen Steinbänken, verbogenen Kunststoffstangen und schlaffen, ausgeleierten Gummihanteln. Überall bröselt Schaumgummi, Hanteln sind mit Klebeband geflickt, Gummiringe hängen schlapp herunter, die Stangen sind krumm — alles ist billiges, kaputtes Gummi und Plastik, kein Metall. Im Hintergrund verlässt das Volk das alte Gym in Richtung eines staubigen Horizonts. Die Gesichter sind ernst und unbefriedigt. Der Anführer ist derselbe Mann wie auf den Referenzbildern, mit dem hölzernen Stab mit Bronzekappe. Vordergrundfigur, verlassene Geräte im Mittelgrund, gemalter Himmel dahinter. Die Figur füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panRight",
+      "durationHint": 2.9
+    },
+    {
+      "id": "02",
+      "beat": "Die Gummihanteln",
+      "scriptLine": "Männer. Frauen.",
+      "keywords": [
+        "Männer",
+        "Frauen"
+      ],
+      "prompt": "Nahaufnahme in Malerei: Eine super schäbige, schlaffe graue Gummihantel biegt sich wie weiches Gummi in der massiven geölten Hand eines Bodybuilders; poröser Schaumgummi bröselt ab, die Hantel ist rissig, ausgeleiert und mit Klebeband geflickt, die Enden hängen schlapp herunter — eindeutig Gummi, kein Metall. Daneben sein angespanntes Gesicht und ein Bizeps, der trotz Anstrengung kaum anschwillt. Die Stimmung ist ernst und frustriert, kein Spott. Warmes Hauptlicht von links oben, tiefe Umbraschatten, sichtbarer Pinselstrich. Der Mann ist dieselbe Figur wie auf den Referenzbildern. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "grunt",
+          "at": "+0.5"
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "03",
+      "beat": "Das Volk",
+      "scriptLine": "Alle mit Pump dank gebratener Wüstenschlange.",
+      "keywords": [
+        "Pump",
+        "Wüstenschlange"
+      ],
+      "prompt": "Feierliches gemaltes Gruppenporträt des Volks im alten Land: muskulöse Männer und Frauen mit gewaltigem Pump und Stiernacken stehen zwischen super schäbigen, rissigen Gummihanteln, bröselndem Schaumgummi, verbogenen Plastikstangen und mit Klebeband geflickten Geräten — alles billiges, kaputtes Gummi und Plastik, kein Metall. Geölte Haut mit einem einzigen breiten Varnish-Cream-Highlight, einfache Gewänder und Lendenschurze, ernste und unbefriedigte Gesichter; im Vordergrund liegt eine gebratene Wüstenschlange auf einem Holzspieß. Der grauhaarige Anführer steht vorn, derselbe Mann wie auf den Referenzbildern, mit dem hölzernen Stab mit Bronzekappe. Gesichter im oberen Drittel, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panRight",
+      "durationHint": 3.2
+    },
+    {
+      "id": "04",
+      "beat": "Der Salatangriff",
+      "scriptLine": "Die Veganer warfen Salat.",
+      "keywords": [
+        "Veganer warfen Salat"
+      ],
+      "prompt": "Eine Menge hagerer Veganer in groben Gewändern steht auf einem staubigen Grat und schleudert Kohlköpfe, Salatköpfe und Karotten; das Gemüse fliegt durch warmes Chiaroscuro-Licht wie Geschosse, mit sichtbarem Pinselstrich gemalt. Sakrale Komposition, staubiger Ockergrund, gedämpft blauer Himmel, tiefe Umbraschatten. Werfer im Vordergrund, fliegendes Gemüse im Mittelgrund, gemalter Himmel dahinter. Die Menge füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panLeft",
+      "durationHint": 2.8
+    },
+    {
+      "id": "05",
+      "beat": "Salatsorten",
+      "scriptLine": "Kopfsalat. Bataviasalat.",
+      "keywords": [
+        "Kopfsalat",
+        "Bataviasalat"
+      ],
+      "prompt": "Nahaufnahme in Malerei: Ein Hagel aus Salatköpfen, Batavia-Blättern und Karotten trifft die breite geölte Brust eines massiven Bodybuilders, Blätter zerplatzen an seinen Brustmuskeln, Varnish-Cream-Highlights auf geölter Haut, tiefe Umbraschatten dahinter. Der Mann ist dieselbe Figur wie auf den Referenzbildern; sein Gesicht ist ruhig und ernst. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "slap",
+          "at": "+0.2",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "06",
+      "beat": "Die Flucht",
+      "scriptLine": "Und Broses und seine Brosianer flohen.",
+      "keywords": [
+        "Brosianer flohen"
+      ],
+      "prompt": "Die muskulöse Kolonne rennt vom Betrachter weg über eine staubige Ebene, geölte Rücken und Staubwolken, Salatblätter in der Luft hinter ihnen, der grauhaarige Anführer voran. Dynamisch, aber feierlich, mit breitem sichtbarem Pinselstrich gemalt, warmes Hauptlicht von links oben und kühles Himmelsfülllicht von hinten. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "footsteps",
+          "at": "+0.1"
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "07",
+      "beat": "Das große Wasser",
+      "scriptLine": "Dann kamen sie an ein großes Wasser. Kein Weg. Keine Brücke. Nur Wellen.",
+      "keywords": [
+        "großes Wasser",
+        "Kein Weg",
+        "Keine Brücke",
+        "Nur Wellen"
+      ],
+      "prompt": "Die muskulöse Kolonne steht dicht gedrängt am Ufer eines weiten, stillen Gewässers unter einem schweren, gedämpft blauen Himmel: kein Weg, keine Brücke, nur endlose Wellen bis zum Horizont. Im Hintergrund drängt sich eine große Menge muskulöser, geölter Pumper und Weightlifting-Frauen mit breiten Schultern, Stiernacken und Lendenschurzen — viele kräftige Menschen füllen das ganze Ufer bis zum Bildrand. Vorn der grauhaarige Anführer mit dem hölzernen Stab mit Bronzekappe am Rand, den Rücken halb zum Betrachter. Gemalte biblische Landschaft, dramatisches weiches Chiaroscuro, warmer Randlichtschein auf den Figuren. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 5.6
+    },
+    {
+      "id": "08",
+      "beat": "Die Spargel",
+      "scriptLine": "Doch Sie wurden gejagt. Von Spargeln.",
+      "keywords": [
+        "gejagt",
+        "Spargeln"
+      ],
+      "prompt": "Nur eine Gruppe extrem dünner, schlaksiger, spindeldürrer Spargel-Männer, die wie Hippies aussehen: langes strähniges Haar, Stirnbänder, bunte Patchwork-Westen, ausgefranste Hemden, enge Jeans und Sandalen. Sie hetzen mit erhobenen Fäusten los, aufgeregt und komisch, aber lebendig und eindeutig menschenähnlich, mit wachen Augen und komischer Ernsthaftigkeit — keine Zombies, keine Monster. Aus ihren Westentaschen und Stoffbeuteln schauen große Karotten und Salatblätter heraus. Kein Broses und keine muskulösen Bodybuilder im Bild — nur die Spargel. Altes biblisches Setting: staubiger Weg, gemalte Hügel, warmes Ockerlicht, gedämpft blauer Himmel, sakrale Malweise. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "durationHint": 2.8
+    },
+    {
+      "id": "09",
+      "beat": "Gott erscheint",
+      "scriptLine": "Da sprach Gott zu Broses: „Broses.",
+      "keywords": [
+        "sprach Gott zu Broses"
+      ],
+      "prompt": "Der grauhaarige, geölte Bodybuilder kniet am Ufer und hebt einen Arm, während ein Strahl warmen goldenen göttlichen Lichts durch Gewitterwolken bricht und auf seinen Bizeps fällt; keine Figur Gottes sichtbar, nur Licht und Wolken. Der Mann ist dieselbe Figur wie auf den Referenzbildern. Gesicht im oberen Drittel, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "thunder",
+          "at": "+0.2"
+        },
+        {
+          "cue": "choir",
+          "at": "+0.4"
+        }
+      ],
+      "durationHint": 3.7
+    },
+    {
+      "id": "10",
+      "beat": "Iss Rind",
+      "scriptLine": "Nimm dein Volk und iss Rind. Viel Rind. Am besten Steak.",
+      "keywords": [
+        "Nimm dein Volk",
+        "iss Rind",
+        "Viel Rind",
+        "Steak"
+      ],
+      "prompt": "Unter einem Strahl heiligen goldenen Lichts steht eine kleine Herde gemalter Rinder auf einer steinernen Erhebung, und ein großes Stück rohes Steak liegt im Vordergrund auf einem flachen Felsen wie eine Opfergabe; der grauhaarige Bodybuilder beobachtet von der Seite. Feierliches biblisches Stillleben, warmes Ocker und gebranntes Rot, tiefe Umbraschatten, sichtbarer Pinselstrich. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "sizzle",
+          "at": "+0.5",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.7
+    },
+    {
+      "id": "11",
+      "beat": "Das Kreatin",
+      "scriptLine": "Und du wirst Kreatin erhalten.",
+      "keywords": [
+        "Kreatin erhalten"
+      ],
+      "prompt": "Nahaufnahme in Malerei von Arm und Schulter des grauhaarigen Bodybuilders, während goldenes Licht in die anschwellenden Adern und Muskeln fließt; geölte Haut mit einem einzigen breiten Varnish-Cream-Highlight, tiefe Umbraschatten, warmes Ocker und gealtertes Gold. Der Arm gehört derselben Figur wie auf den Referenzbildern. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 2.6
+    },
+    {
+      "id": "12",
+      "beat": "Die Botschaft",
+      "scriptLine": "Broses verkündete die frohe Botschaft seinem Volk.",
+      "keywords": [
+        "verkündete die frohe Botschaft"
+      ],
+      "prompt": "Der grauhaarige Bodybuilder steht auf einem Felsen vor seinem versammelten Volk und verkündet die frohe Botschaft: Er hält eine Handvoll großer, warm glänzender Kreatin-Kapseln hoch, die aus Rind gemacht sind, und die Kapseln werden wie Manna unter das Volk gemischt und von Hand zu Hand gereicht. Die muskulösen Männer und Frauen in gemalten Gewändern und Lendenschurzen strecken die Hände aus und empfangen die Kreatin-Kapseln; im Hintergrund weiden Rinder unter einem Gewitterhimmel, ein großes Stück Steak liegt auf einem Stein. Die Kapseln leuchten wie kleine goldene Pillen. Komisch-ernst, sakral gemalt. Der Mann ist dieselbe Figur wie auf den Referenzbildern. Gesicht im oberen Drittel, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 2.8
+    },
+    {
+      "id": "13",
+      "beat": "Das Trinken",
+      "scriptLine": "Und sein Volk trank. Es trank zuerst ein Rinnsal. Dann einen ganzen Kanal.",
+      "keywords": [
+        "Volk trank",
+        "Rinnsal",
+        "ganzen Kanal"
+      ],
+      "prompt": "Das muskulöse Volk kniet am Ufer und SCHLÜRFT gierig mit dem Kopf tief im Wasser: die Gesichter stecken fast im Wasser, die Wangen werden dick, Wasser spritzt, sie schlürfen wie Verdurstende. Jeder von ihnen hält und füllt außerdem einen alten dickbauchigen Ton-Amphoren-Becher, der wie ein antiker Old-School-Fitness-Shaker aussieht — Amphore mit Deckel und Trinkhalm, antikes Ton als Shaker. Der grauhaarige Anführer kniet vorn und schlürft mit dem Kopf im Wasser, neben sich eine randvolle Amphoren-Shaker-Tasse. Komisch-ernst, kein Spott, gemalte Gewänder und geölte Rücken, Wasser fängt das warme Licht. Der Anführer ist dieselbe Figur wie auf den Referenzbildern. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panDown",
+      "durationHint": 3.8
+    },
+    {
+      "id": "14",
+      "beat": "Der Glaube",
+      "scriptLine": "Sie glaubten. Glaubten an Rinder und an Gott.",
+      "keywords": [
+        "Sie glaubten",
+        "Rinder und an Gott"
+      ],
+      "prompt": "Nahe gemalte Gesichter der muskulösen Gemeinde, die Augen zum Himmel erhoben, die Hände auf die geölten Brüste gepresst, warmes Hauptlicht von links oben und kühles Himmelsfülllicht von hinten, tiefe Umbraschatten, gealterter Firnis. Kein Anführer, nur das Volk und sein Glaube. Gesichter im oberen Drittel, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panRight",
+      "durationHint": 2.7
+    },
+    {
+      "id": "15",
+      "beat": "Jeder Schritt",
+      "scriptLine": "Jeder Schritt ein Schluck. Jeder Muskel noch massiver.",
+      "keywords": [
+        "Jeder Schritt ein Schluck",
+        "Muskel noch massiver"
+      ],
+      "prompt": "Die muskulöse Kolonne geht durch ein geteiltes Meer, zwei aufragende gläserne Wasserwände zu beiden Seiten. JEDER trinkt übertrieben gierig im Gehen direkt aus der Wasserwand — alle riesigen Bodybuilder und Weightlifter, Männer wie Frauen, mit schrägen Köpfen in der Wand, aufgeblasenen Wangen und spritzendem Wasser, die Muskeln schwellen mit jedem Schluck. Und auch der grauhaarige Anführer vorn trinkt mit: den Stab in einer Hand, den Mund an der Wasserwand, die Wangen dick, genauso gierig wie alle anderen. Komisch-ernst, übertrieben, gemaltes biblisches Epos, warmer Randlichtschein und kaltes blaues Wasser. Der Anführer ist dieselbe Figur wie auf den Referenzbildern. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panRight",
+      "durationHint": 3.8
+    },
+    {
+      "id": "16",
+      "beat": "Die Wellen",
+      "scriptLine": "Die Lappen kamen nicht hinterher.",
+      "keywords": [
+        "Lappen kamen nicht hinterher",
+        "Lappen",
+        "hinterher"
+      ],
+      "prompt": "Die geteilten Wasser stürzen hinter der Kolonne in einer Wand aus Gischt und dunkelblauem Sprühnebel zusammen und verschlingen die dünnen Verfolger am fernen Ufer; die muskulösen Menschen sind im Vordergrund sicher, von hinten gesehen, mit breitem Pinselstrich gemalt. Gemalte Katastrophe, gedämpftes Blau und Olivschatten, ein warmer Lichtrand, gealterter Firnis. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "durationHint": 3.6
+    },
+    {
+      "id": "17",
+      "beat": "Fitland",
+      "scriptLine": "Hinter dem Wasser lag das gelobte Land. Fitland. Ein Gym. Viele Hanteln.",
+      "keywords": [
+        "gelobte Land",
+        "Fitland",
+        "Viele Hanteln"
+      ],
+      "prompt": "Das ferne Ufer offenbart Fitland: ein prunkvolles antikes Open-Air-Gym unter freiem Himmel, ohne Wasser und ohne Fluss — nur das neue großartige Gym. Gemalte Marmorsäulen, monumentale bronzene und eiserne Hanteln, schwere Langhanteln, Bizepscurl-Stangen, Steinbänke, Gewichtsstapel, Amphoren voller Kreide; die Geräte sind prachtvoll, massiv und begehrenswert, wie heilige Reliquien aus Stein, Bronze und Eisen im Gras verteilt, warmes Licht wie in einer Kathedrale. Die muskulöse Kolonne nähert sich klein im Vordergrund auf einem trockenen Weg. Kein Gewässer, kein Fluss, kein Meer im Bild. Keine Beschilderung und keine Schrift auf irgendeinem Gegenstand. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "durationHint": 3
+    },
+    {
+      "id": "18",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Wheymen"
+      ],
+      "prompt": "Der grauhaarige Bodybuilder und seine muskulösen Männer und Frauen stehen vor dem goldenen Gym, von hinten gesehen, die Arme in einer letzten stillen Pose erhoben, warmes göttliches Licht vor ihnen, tiefer Umbra-Vordergrund, mit breitem sichtbarem Pinselstrich gemalt. Der Anführer ist dieselbe Figur wie auf den Referenzbildern. Klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.2",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 2
+    }
+  ],
+  "audio": {
+    "vo": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/vo/raw.mp3",
+    "music": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/music/organ.mp3",
+    "musicGainDb": -40,
+    "sfxDir": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx"
+  }
+}

@@ -31,6 +31,11 @@ describe('buildMixArgs', () => {
     expect(args).not.toContain('-shortest');
   });
 
+  it('honors the music gain from the manifest', () => {
+    const graph = buildMixArgs({ ...inputs, musicGainDb: -26 }).join(' ');
+    expect(graph).toContain('volume=0.050');
+  });
+
   it('limits the premix before loudness normalization so -14 LUFS is reachable', () => {
     const graph = buildMixArgs(inputs).join(' ');
     expect(graph).toContain('alimiter=limit=0.8:level=0');

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { episodePaths, resolveEpisodeSlug, slugify } from './paths';
+import { episodePaths, resolveEpisodeSlug, slugify, stagedPath } from './paths';
 
 describe('slugify', () => {
   it('keeps German titles readable in filenames', () => {
@@ -14,29 +14,37 @@ describe('slugify', () => {
 });
 
 describe('episodePaths', () => {
-  it('keeps episode 001 output names exactly as before', () => {
+  it('puts human files at the episode root and machine files under work/', () => {
     const p = episodePaths('001', 'die-arche-des-bizeps');
-    expect(p.final).toBe('renders/001/die-arche-des-bizeps_v1.mp4');
-    expect(p.outVisual).toBe('out/001-visual.mp4');
-    expect(p.plan).toBe('episodes/001/plan.json');
-    expect(p.rawShots).toBe('shots/001/raw');
-    expect(p.vo).toBe('audio/001/vo/vo.mp3');
+    expect(p.dir).toBe('episodes/001-die-arche-des-bizeps');
+    expect(p.script).toBe('episodes/001-die-arche-des-bizeps/script.md');
+    expect(p.spokenScript).toBe('episodes/001-die-arche-des-bizeps/spoken.md');
+    expect(p.prompts).toBe('episodes/001-die-arche-des-bizeps/prompts.md');
+    expect(p.upload).toBe('episodes/001-die-arche-des-bizeps/upload.md');
+    expect(p.final).toBe('episodes/001-die-arche-des-bizeps/final.mp4');
+    expect(p.plan).toBe('episodes/001-die-arche-des-bizeps/work/plan.json');
+    expect(p.rawShots).toBe('episodes/001-die-arche-des-bizeps/work/shots/raw');
+    expect(p.vo).toBe('episodes/001-die-arche-des-bizeps/work/audio/vo/vo.mp3');
+    expect(p.outVisual).toBe('build/out/001-visual.mp4');
+  });
+
+  it('stages logical public paths under build/public', () => {
+    expect(stagedPath('public/episodes/002-test/work/shots/picked/01.png'))
+      .toBe('build/public/episodes/002-test/work/shots/picked/01.png');
   });
 });
 
 describe('resolveEpisodeSlug', () => {
-  it('prefers plan.slug, then the manifest title, then fails', () => {
+  it('reads the slug from the episode folder name and fails for unknown ids', () => {
     const root = mkdtempSync(join(tmpdir(), 'paths-'));
     try {
-      mkdirSync(join(root, 'episodes/002'), { recursive: true });
-      writeFileSync(join(root, 'episodes/002/plan.json'), JSON.stringify({ slug: 'from-plan' }));
-      expect(resolveEpisodeSlug('002', root)).toBe('from-plan');
+      mkdirSync(join(root, 'episodes/002-broses'), { recursive: true });
+      expect(resolveEpisodeSlug('002', root)).toBe('broses');
 
-      mkdirSync(join(root, 'episodes/001'), { recursive: true });
-      writeFileSync(join(root, 'episodes/001/episode.json'), JSON.stringify({ title: 'Die Arche des Bizeps' }));
-      expect(resolveEpisodeSlug('001', root)).toBe('die-arche-des-bizeps');
+      mkdirSync(join(root, 'episodes/dry-run'), { recursive: true });
+      expect(resolveEpisodeSlug('dry-run', root)).toBe('');
 
-      expect(() => resolveEpisodeSlug('003', root)).toThrow(/no plan\.json or episode\.json/);
+      expect(() => resolveEpisodeSlug('003', root)).toThrow(/no folder/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

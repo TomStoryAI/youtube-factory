@@ -5,13 +5,13 @@ import { qaFile } from '../qa/run';
 async function main() {
   const episode = process.argv[2] ?? '001';
 
-  let defaultFile: string | undefined;
+  let paths: ReturnType<typeof episodePaths> | undefined;
   try {
-    defaultFile = episodePaths(episode, resolveEpisodeSlug(episode)).final;
+    paths = episodePaths(episode, resolveEpisodeSlug(episode));
   } catch {
-    defaultFile = undefined;
+    paths = undefined;
   }
-  const file = process.argv[3] ?? defaultFile;
+  const file = process.argv[3] ?? paths?.final;
 
   if (!file) {
     console.error('usage: npm run qa -- <episode> <file>');
@@ -20,12 +20,13 @@ async function main() {
 
   let expectedDurationSec: number | undefined;
   try {
-    const manifest = JSON.parse(
-      readFileSync(`episodes/${episode}/episode.json`, 'utf8'),
-    ) as { shots: { end: number }[] };
+    if (!paths) throw new Error('no episode');
+    const manifest = JSON.parse(readFileSync(paths.manifest, 'utf8')) as {
+      shots: { end: number }[];
+    };
     expectedDurationSec = manifest.shots[manifest.shots.length - 1].end;
   } catch {
-    // No manifest (e.g. an ad-hoc file): keep the 60 s cap only.
+    // No manifest (e.g. an ad-hoc file): keep the 180 s cap only.
   }
 
   const result = await qaFile(file, expectedDurationSec);

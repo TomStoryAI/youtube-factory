@@ -15,10 +15,11 @@ const plan = {
 it('lists both options per shot with exact save paths', () => {
   const paths = episodePaths('002', 'test');
   expect(expectedImages(plan, paths).map((x) => x.path)).toEqual([
-    'shots/002/raw/01a.png', 'shots/002/raw/01b.png',
+    'episodes/002-test/work/shots/raw/01a.png',
+    'episodes/002-test/work/shots/raw/01b.png',
   ]);
   const sheet = renderPromptSheet(plan, paths);
-  expect(sheet).toContain('shots/002/raw/01a.png');
+  expect(sheet).toContain('episodes/002-test/work/shots/raw/01a.png');
   expect(sheet).toContain('Gott sprach');
   expect(sheet).toContain('vertical 9:16, no text');
 });
@@ -26,9 +27,9 @@ it('lists both options per shot with exact save paths', () => {
 it('accepts jpg variants and reports missing shots', () => {
   const root = mkdtempSync(join(tmpdir(), 'imgs-'));
   try {
-    mkdirSync(join(root, 'shots/002/raw'), { recursive: true });
-    writeFileSync(join(root, 'shots/002/raw/01a.jpg'), 'x');
     const paths = episodePaths('002', 'test', root);
+    mkdirSync(paths.rawShots, { recursive: true });
+    writeFileSync(join(paths.rawShots, '01a.jpg'), 'x');
     expect(verifyImages(plan, paths, 2)).toEqual({ present: 1, missing: ['01b'] });
   } finally {
     rmSync(root, { recursive: true, force: true });

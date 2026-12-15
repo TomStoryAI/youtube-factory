@@ -25,15 +25,21 @@ describe('parseEpisode', () => {
     expect(() => parseEpisode(bad)).toThrow(/gap/i);
   });
 
-  it('rejects an episode longer than 60 seconds', () => {
+  it('rejects an episode longer than 180 seconds', () => {
     const bad = structuredClone(base);
-    bad.shots[1].end = 61;
-    expect(() => parseEpisode(bad)).toThrow(/60/);
+    bad.shots[1].end = 181;
+    expect(() => parseEpisode(bad)).toThrow(/180/);
   });
 
-  it('rejects a shot image outside public/shots', () => {
+  it('accepts an episode longer than 60 seconds', () => {
+    const longer = structuredClone(base);
+    longer.shots[1].end = 69;
+    expect(parseEpisode(longer).shots[1].end).toBe(69);
+  });
+
+  it('rejects a shot image outside public/', () => {
     const bad = structuredClone(base);
     bad.shots[0].image = 'C:/tmp/01.png';
-    expect(() => parseEpisode(bad)).toThrow(/public\/shots/);
+    expect(() => parseEpisode(bad)).toThrow(/public\//);
   });
 });

@@ -17,9 +17,9 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 
 ## Description
 
-<!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt ${plan.id} der Kirche des Bizeps." -->
+<!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt ${plan.id} des Pumper Papstes." -->
 
-#KircheDesBizeps #Bodybuilding #GymHumor #Shorts
+#PumperPapst #Bodybuilding #GymHumor #Shorts
 
 ## Settings
 
@@ -36,7 +36,7 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 ## Checklist before upload
 
 - [ ] Final render passes (1080×1920, 30 fps, ≤60 s, −14 LUFS, true peak ≤ −1 dBTP)
-- [ ] \`episodes/${plan.id}/captions.json\` is non-empty and checked by eye against the audio
+- [ ] \`work/captions.json\` is non-empty and checked by eye against the audio
 - [ ] No text artifacts inside any image; all text comes from Remotion
 - [ ] Characters consistent across shots; reference sheets respected
 - [ ] First frame readable as a hook without sound

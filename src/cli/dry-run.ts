@@ -5,6 +5,7 @@ import { promisify } from 'node:util';
 import { prepareAssets } from './prepare-assets';
 import { makePlaceholderImage } from './placeholders';
 import { parseEpisode } from '../episodes/schema';
+import { episodePaths, stagedPath } from '../episodes/paths';
 import { mixAudio } from '../audio/mix';
 import { checkProbe, parseLoudness, type ExpectedSpec } from '../qa/check';
 
@@ -18,7 +19,7 @@ const spec: ExpectedSpec = {
   codec: 'h264',
   audioCodec: 'aac',
   sampleRate: 48000,
-  maxDurationSec: 60,
+  maxDurationSec: 180,
   targetLufs: -14,
   toleranceLufs: 1,
 };
@@ -41,7 +42,8 @@ async function tone(out: string, frequency: number, seconds: number): Promise<vo
 }
 
 async function main() {
-  const manifestPath = 'episodes/dry-run/episode.json';
+  const paths = episodePaths('dry-run', '');
+  const manifestPath = paths.manifest;
   const episode = parseEpisode(JSON.parse(readFileSync(manifestPath, 'utf8')));
   const duration = episode.shots[episode.shots.length - 1].end;
 
@@ -50,17 +52,18 @@ async function main() {
     await makePlaceholderImage(Number(shot.id), 1080, 1920, source);
   }
 
-  await tone('audio/dry-run/vo/vo.mp3', 180, duration);
-  await tone('audio/dry-run/music/organ.mp3', 110, duration);
+  await tone(`${paths.voDir}/vo.mp3`, 180, duration);
+  await tone(`${paths.musicDir}/organ.mp3`, 110, duration);
 
-  const captionsPath = 'episodes/dry-run/captions.json';
-  if (!existsSync(captionsPath)) {
-    writeFileSync(captionsPath, '[]');
+  if (!existsSync(paths.captions)) {
+    mkdirSync(dirname(paths.captions), { recursive: true });
+    writeFileSync(paths.captions, '[]');
   }
 
   prepareAssets(episode);
   console.log('dry-run: assets prepared');
 
+  mkdirSync(dirname(paths.outVisual), { recursive: true });
   await execFileAsync(
     process.execPath,
     [
@@ -68,19 +71,19 @@ async function main() {
       'render',
       'src/render/index.ts',
       'Episode',
-      'out/dry-run-visual.mp4',
+      paths.outVisual,
       `--props=${manifestPath}`,
     ],
     { maxBuffer: 64 * 1024 * 1024 },
   );
   console.log('dry-run: visual rendered');
 
-  const out = 'renders/dry-run/dry-run.mp4';
+  const out = 'build/renders/dry-run/dry-run.mp4';
   mkdirSync(dirname(out), { recursive: true });
   await mixAudio({
-    video: 'out/dry-run-visual.mp4',
-    vo: episode.vo,
-    music: episode.music?.file,
+    video: paths.outVisual,
+    vo: stagedPath(episode.vo),
+    music: episode.music ? stagedPath(episode.music.file) : undefined,
     sfx: [],
     out,
     duration,

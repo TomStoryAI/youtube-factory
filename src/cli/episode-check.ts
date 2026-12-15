@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths } from '../episodes/paths';
-import { checkPlanFiles, formatPlanTable, loadPlan } from '../episodes/plan';
+import { checkPlanFiles, formatPlanTable, loadPlan, parsePlan } from '../episodes/plan';
 import { parseEpisode } from '../episodes/schema';
+import { syncPromptsFromSheet } from '../images/prompt-source';
 
 const id = process.argv[2];
 
@@ -12,9 +13,14 @@ if (!id) {
 }
 
 try {
-  const plan = loadPlan(id);
+  const loaded = loadPlan(id);
+  const paths = episodePaths(id, loaded.slug);
+  const synced = syncPromptsFromSheet(loaded, paths);
+  const plan = synced.changed.length > 0 ? parsePlan(synced.plan) : loaded;
+  if (synced.changed.length > 0) {
+    console.log(`synced prompts.md -> ${paths.plan}: ${synced.changed.join(' ')}`);
+  }
   const failures = checkPlanFiles(plan);
-  const paths = episodePaths(id, plan.slug);
   const manifestPath = paths.manifest;
 
   if (existsSync(manifestPath)) {

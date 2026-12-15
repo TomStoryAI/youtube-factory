@@ -1,10 +1,11 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { promisify } from 'node:util';
 import { mixAudio } from '../audio/mix';
 import { remotionRenderArgs } from '../episodes/build';
 import { assertEpisodeOwnership } from '../episodes/ownership';
-import { episodePaths } from '../episodes/paths';
+import { episodePaths, stagedPath } from '../episodes/paths';
 import { loadPlan } from '../episodes/plan';
 import { parseEpisode } from '../episodes/schema';
 import { qaFile } from '../qa/run';
@@ -59,6 +60,7 @@ async function main() {
     prepareAssets(episode);
   });
 
+  mkdirSync(dirname(paths.outVisual), { recursive: true });
   await stage('render', () =>
     execFileAsync(
       process.execPath,
@@ -67,14 +69,17 @@ async function main() {
     ),
   );
 
-  mkdirSync(paths.renderDir, { recursive: true });
+  mkdirSync(dirname(paths.final), { recursive: true });
 
   await stage('mix', () =>
     mixAudio({
       video: paths.outVisual,
-      vo: episode.vo,
-      music: episode.music?.file,
-      sfx: episode.shots.flatMap((shot) => shot.sfx ?? []),
+      vo: stagedPath(episode.vo),
+      music: episode.music ? stagedPath(episode.music.file) : undefined,
+      musicGainDb: episode.music?.gainDb,
+      sfx: episode.shots.flatMap((shot) =>
+        (shot.sfx ?? []).map((sfx) => ({ ...sfx, file: stagedPath(sfx.file) })),
+      ),
       out: paths.final,
       duration,
     }),

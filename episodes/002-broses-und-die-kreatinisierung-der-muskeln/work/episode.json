@@ -1,0 +1,224 @@
+{
+  "id": "002",
+  "title": "Broses und die Kreatinisierung der Muskeln",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/music/organ.mp3",
+    "gainDb": -40
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.84,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/01.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "02",
+      "start": 3.84,
+      "end": 5.76,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/grunt.mp3",
+          "at": 4.34,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.76,
+      "end": 9.36,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/03.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.36,
+      "end": 11.44,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/04.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "05",
+      "start": 11.44,
+      "end": 14.08,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/05.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/slap.mp3",
+          "at": 11.64,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 14.08,
+      "end": 17.68,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/06.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/footsteps.mp3",
+          "at": 14.18,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17.68,
+      "end": 23.92,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "08",
+      "start": 23.92,
+      "end": 27.28,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "09",
+      "start": 27.28,
+      "end": 30.64,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/thunder.mp3",
+          "at": 27.48,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/choir.mp3",
+          "at": 27.68,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 30.64,
+      "end": 35.6,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/10.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/sizzle.mp3",
+          "at": 31.14,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 35.6,
+      "end": 38.8,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "12",
+      "start": 38.8,
+      "end": 42.32,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/12.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "13",
+      "start": 42.32,
+      "end": 48.88,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/13.png",
+      "motion": {
+        "type": "panDown"
+      }
+    },
+    {
+      "id": "14",
+      "start": 48.88,
+      "end": 53.04,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/14.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "15",
+      "start": 53.04,
+      "end": 57.28,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/15.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "16",
+      "start": 57.28,
+      "end": 60.24,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/16.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "17",
+      "start": 60.24,
+      "end": 66.24,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "18",
+      "start": 66.24,
+      "end": 69,
+      "image": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/shots/picked/18.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/audio/sfx/bass-drop.mp3",
+          "at": 66.44,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/002-broses-und-die-kreatinisierung-der-muskeln/work/captions.json"
+}

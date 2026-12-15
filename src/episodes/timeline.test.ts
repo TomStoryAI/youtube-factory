@@ -13,7 +13,11 @@ const mkPlan = (hints: number[]): EpisodePlan => ({
     id: String(i + 1).padStart(2, '0'), beat: 'Beat', scriptLine: `zeile${i + 1}`,
     keywords: [`wort${i + 1}`], prompt: `p. ${suffix}`, refs: [], motion: 'zoomIn', durationHint,
   })),
-  audio: { vo: 'audio/002/vo/raw.mp3', music: 'audio/002/music/organ.mp3', sfxDir: 'audio/002/sfx' },
+  audio: {
+    vo: 'episodes/002-test/work/audio/vo/raw.mp3',
+    music: 'episodes/002-test/work/audio/music/organ.mp3',
+    sfxDir: 'episodes/002-test/work/audio/sfx',
+  },
 });
 
 const page = (tokens: [string, number, number][]): CaptionPage => ({
@@ -55,14 +59,17 @@ it('builds a manifest that passes the episode schema', () => {
   const caps = [page([['wort1', 0, 500], ['wort2', 2400, 2800], ['wort3', 4800, 5200], ['wort4', 7200, 7600], ['wort5', 9600, 10000]])];
   const manifest = buildManifest(plan, caps, episodePaths('002', 'test'));
   expect(() => parseEpisode(manifest)).not.toThrow();
-  expect(manifest.shots[0].image).toBe('public/shots/002/picked/01.png');
-  expect(manifest.vo).toBe('public/audio/002/vo/vo.mp3');
-  expect(manifest.music).toEqual({ file: 'public/audio/002/music/organ.mp3', gainDb: -18 });
-  expect(manifest.captionsFile).toBe('episodes/002/captions.json');
+  expect(manifest.shots[0].image).toBe('public/episodes/002-test/work/shots/picked/01.png');
+  expect(manifest.vo).toBe('public/episodes/002-test/work/audio/vo/vo.mp3');
+  expect(manifest.music).toEqual({
+    file: 'public/episodes/002-test/work/audio/music/organ.mp3',
+    gainDb: -18,
+  });
+  expect(manifest.captionsFile).toBe('episodes/002-test/work/captions.json');
   expect(manifest.shots[0].sfx).toEqual([
-    { file: 'public/audio/002/sfx/thunder.mp3', at: 0.5, gainDb: -6 },
+    { file: 'public/episodes/002-test/work/audio/sfx/thunder.mp3', at: 0.5, gainDb: -6 },
   ]);
   expect(manifest.shots[1].sfx).toEqual([
-    { file: 'public/audio/002/sfx/grunt.mp3', at: 4, gainDb: -8 },
+    { file: 'public/episodes/002-test/work/audio/sfx/grunt.mp3', at: 4, gainDb: -8 },
   ]);
 });

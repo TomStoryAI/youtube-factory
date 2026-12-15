@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { resolveEpisodeFolder } from './paths';
 import type { MotionType } from './schema';
 
 export interface PlanSfx {
@@ -32,7 +33,7 @@ export interface EpisodePlan {
   styleSuffix: string;
   refs: Record<string, string[]>;
   shots: PlanShot[];
-  audio: { vo: string; music?: string; sfxDir: string };
+  audio: { vo: string; music?: string; musicGainDb?: number; sfxDir: string };
 }
 
 const MOTIONS = [
@@ -70,8 +71,8 @@ const planSchema = z.object({
   script: z.string().min(1),
   targetDuration: z
     .number()
-    .min(55, { message: 'targetDuration must be 55–60 seconds' })
-    .max(60, { message: 'targetDuration must be 55–60 seconds' }),
+    .min(55, { message: 'targetDuration must be 55–180 seconds' })
+    .max(180, { message: 'targetDuration must be 55–180 seconds' }),
   imageOptions: z.number().int().min(1).max(4),
   styleSuffix: z.string().min(1),
   refs: z.record(z.string(), z.array(z.string().min(1))),
@@ -82,6 +83,7 @@ const planSchema = z.object({
   audio: z.object({
     vo: z.string().min(1),
     music: z.string().min(1).optional(),
+    musicGainDb: z.number().optional(),
     sfxDir: z.string().min(1),
   }),
 });
@@ -168,9 +170,10 @@ export function formatPlanTable(plan: EpisodePlan): string {
   return [header, ...rows].join('\n');
 }
 
-/** Reads and validates episodes/<id>/plan.json. */
+/** Reads and validates episodes/<id>-<slug>/work/plan.json. */
 export function loadPlan(id: string, root = '.'): EpisodePlan {
-  const path = join(root, 'episodes', id, 'plan.json');
+  const folder = resolveEpisodeFolder(id, root);
+  const path = join(root, 'episodes', folder, 'work', 'plan.json');
   if (!existsSync(path)) {
     throw new Error(`missing ${path} - run npm run episode:new -- ${id} "<Titel>" first`);
   }

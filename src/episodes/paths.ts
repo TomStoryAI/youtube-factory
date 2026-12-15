@@ -1,13 +1,20 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { posix } from 'node:path';
 
 export interface EpisodePaths {
   id: string;
   slug: string;
+  /** Episode folder: `episodes/<id>-<slug>` (or `episodes/<id>` when slug is empty). */
+  dir: string;
+  /** Machine-owned subtree inside the episode folder. */
+  workDir: string;
+  /** Human-owned files at the episode root. */
   script: string;
   spokenScript: string;
-  rawVo: string;
-  vo: string;
+  prompts: string;
+  upload: string;
+  final: string;
+  /** Machine files under work/. */
   plan: string;
   manifest: string;
   captions: string;
@@ -16,12 +23,14 @@ export interface EpisodePaths {
   rawShots: string;
   pickedShots: string;
   contact: string;
+  audioDir: string;
+  voDir: string;
+  rawVo: string;
+  vo: string;
   musicDir: string;
   sfxDir: string;
+  /** Derived intermediates live under build/. */
   outVisual: string;
-  renderDir: string;
-  final: string;
-  upload: string;
 }
 
 /**
@@ -44,51 +53,72 @@ export function slugify(title: string): string {
 export function episodePaths(id: string, slug: string, root = ''): EpisodePaths {
   const base = root.replace(/\\/g, '/');
   const at = (...parts: string[]) => posix.join(base, ...parts);
+  const folder = slug ? `${id}-${slug}` : id;
+  const dir = at('episodes', folder);
+  const work = posix.join(dir, 'work');
+  const audio = posix.join(work, 'audio');
+  const voDir = posix.join(audio, 'vo');
+  const shots = posix.join(work, 'shots');
 
   return {
     id,
     slug,
-    script: at('scripts', `${id}-${slug}.md`),
-    spokenScript: at('audio', id, 'vo', 'script.md'),
-    rawVo: at('audio', id, 'vo', 'raw.mp3'),
-    vo: at('audio', id, 'vo', 'vo.mp3'),
-    plan: at('episodes', id, 'plan.json'),
-    manifest: at('episodes', id, 'episode.json'),
-    captions: at('episodes', id, 'captions.json'),
-    shortlist: at('episodes', id, 'shortlist.json'),
-    shotsDir: at('shots', id),
-    rawShots: at('shots', id, 'raw'),
-    pickedShots: at('shots', id, 'picked'),
-    contact: at('shots', id, 'contact.html'),
-    musicDir: at('audio', id, 'music'),
-    sfxDir: at('audio', id, 'sfx'),
-    outVisual: at('out', `${id}-visual.mp4`),
-    renderDir: at('renders', id),
-    final: at('renders', id, `${slug}_v1.mp4`),
-    upload: at('upload', `${id}.md`),
+    dir,
+    workDir: work,
+    script: posix.join(dir, 'script.md'),
+    spokenScript: posix.join(dir, 'spoken.md'),
+    prompts: posix.join(dir, 'prompts.md'),
+    upload: posix.join(dir, 'upload.md'),
+    final: posix.join(dir, 'final.mp4'),
+    plan: posix.join(work, 'plan.json'),
+    manifest: posix.join(work, 'episode.json'),
+    captions: posix.join(work, 'captions.json'),
+    shortlist: posix.join(work, 'shortlist.json'),
+    shotsDir: shots,
+    rawShots: posix.join(shots, 'raw'),
+    pickedShots: posix.join(shots, 'picked'),
+    contact: posix.join(shots, 'contact.html'),
+    audioDir: audio,
+    voDir,
+    rawVo: posix.join(voDir, 'raw.mp3'),
+    vo: posix.join(voDir, 'vo.mp3'),
+    musicDir: posix.join(audio, 'music'),
+    sfxDir: posix.join(audio, 'sfx'),
+    outVisual: at('build', 'out', `${id}-visual.mp4`),
   };
 }
 
 /**
- * The slug for an existing episode: the plan's slug when present,
- * otherwise the manifest title, otherwise there is nothing to derive it from.
+ * Maps a logical manifest asset path (`public/...`) to its physical staging
+ * location under `build/public/`. Remotion serves that folder as its public
+ * dir; ffmpeg uses the physical path.
  */
-export function resolveEpisodeSlug(id: string, root = ''): string {
+export function stagedPath(publicPath: string): string {
+  const normalized = publicPath.replace(/\\/g, '/');
+  return normalized.startsWith('public/') ? `build/${normalized}` : normalized;
+}
+
+/** Finds the single episode folder matching `<id>` or `<id>-<slug>`. */
+export function resolveEpisodeFolder(id: string, root = ''): string {
   const base = root.replace(/\\/g, '/');
-  const planPath = posix.join(base, 'episodes', id, 'plan.json');
-
-  if (existsSync(planPath)) {
-    const plan = JSON.parse(readFileSync(planPath, 'utf8')) as { slug?: unknown };
-    if (typeof plan.slug === 'string' && plan.slug.length > 0) return plan.slug;
+  const episodesDir = posix.join(base, 'episodes');
+  if (!existsSync(episodesDir)) {
+    throw new Error(`episode ${id}: no episodes/ folder`);
   }
+  const matches = readdirSync(episodesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && (entry.name === id || entry.name.startsWith(`${id}-`)))
+    .map((entry) => entry.name)
+    .sort();
 
-  const manifestPath = posix.join(base, 'episodes', id, 'episode.json');
-  if (existsSync(manifestPath)) {
-    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as { title?: unknown };
-    if (typeof manifest.title === 'string' && manifest.title.length > 0) {
-      return slugify(manifest.title);
-    }
+  if (matches.length === 0) throw new Error(`episode ${id}: no folder in episodes/`);
+  if (matches.length > 1) {
+    throw new Error(`episode ${id}: multiple folders match (${matches.join(', ')})`);
   }
+  return matches[0];
+}
 
-  throw new Error(`episode ${id}: no plan.json or episode.json to derive a slug`);
+/** The slug encoded in the episode folder name (`<id>-<slug>`). */
+export function resolveEpisodeSlug(id: string, root = ''): string {
+  const folder = resolveEpisodeFolder(id, root);
+  return folder === id ? '' : folder.slice(id.length + 1);
 }

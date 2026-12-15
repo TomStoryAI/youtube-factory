@@ -10,15 +10,15 @@ export function assertEpisodeOwnership(
   id: string,
   episode: Episode,
   paths: EpisodePaths,
-  manifestPath = `episodes/${id}/episode.json`,
+  manifestPath = paths.manifest,
 ): void {
   if (episode.id !== id) {
     throw new Error(`${manifestPath} belongs to episode ${episode.id}, not ${id}`);
   }
 
   const imagePrefix = `public/${paths.pickedShots}/`;
-  const audioPrefix = `public/audio/${id}/`;
-  const captionsPrefix = `episodes/${id}/`;
+  const audioPrefix = `public/${paths.audioDir}/`;
+  const captionsPrefix = `${paths.workDir}/`;
 
   for (const shot of episode.shots) {
     if (!shot.image.startsWith(imagePrefix)) {

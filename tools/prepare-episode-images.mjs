@@ -37,9 +37,9 @@ for (const [name, file] of Object.entries(sources)) {
   }
 }
 
-const RAW = 'shots/001/raw';
-const PICKED = 'shots/001/picked';
-const REFS = 'bible/noah';
+const RAW = 'episodes/001-die-arche-des-bizeps/work/shots/raw';
+const PICKED = 'episodes/001-die-arche-des-bizeps/work/shots/picked';
+const REFS = 'content/bible/noah';
 mkdirSync(RAW, { recursive: true });
 mkdirSync(PICKED, { recursive: true });
 mkdirSync(REFS, { recursive: true });
@@ -130,5 +130,5 @@ tiles.forEach((tile, index) => {
   composites.push({ input: label, left, top });
 });
 
-await canvas.composite(composites).png().toFile('shots/001/contact-picked.png');
-console.log('wrote shots/001/contact-picked.png');
+await canvas.composite(composites).png().toFile(`${RAW}/../contact-picked.png`);
+console.log(`wrote ${RAW}/../contact-picked.png`);

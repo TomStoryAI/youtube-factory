@@ -1,6 +1,6 @@
 import { normalizeWord } from '../captions/align';
 import type { CaptionPage } from '../captions/group';
-import type { EpisodePaths } from './paths';
+import { episodePaths, type EpisodePaths } from './paths';
 import type { EpisodePlan, PlanShot } from './plan';
 import type { Episode, Shot } from './schema';
 
@@ -101,7 +101,11 @@ function findMatch(
  * match are interpolated by their durationHint. The last shot ends exactly at
  * plan.targetDuration.
  */
-export function buildTimeline(plan: EpisodePlan, captions: CaptionPage[]): Shot[] {
+export function buildTimeline(
+  plan: EpisodePlan,
+  captions: CaptionPage[],
+  paths: EpisodePaths = episodePaths(plan.id, plan.slug),
+): Shot[] {
   const overrun = lastCaptionEndMs(captions) / 1000;
   if (overrun > plan.targetDuration + 0.05) {
     throw new Error(
@@ -169,7 +173,7 @@ export function buildTimeline(plan: EpisodePlan, captions: CaptionPage[]): Shot[
       id: shot.id,
       start,
       end,
-      image: `public/shots/${plan.id}/picked/${shot.id}.png`,
+      image: `public/${paths.pickedShots}/${shot.id}.png`,
       motion: { type: shot.motion },
     };
 
@@ -185,7 +189,7 @@ export function buildTimeline(plan: EpisodePlan, captions: CaptionPage[]): Shot[
         at = Number(cue.at);
       }
       return {
-        file: `public/audio/${plan.id}/sfx/${cue.cue}.mp3`,
+        file: `public/${paths.sfxDir}/${cue.cue}.mp3`,
         at,
         gainDb: cue.gainDb ?? -8,
       };
@@ -196,7 +200,7 @@ export function buildTimeline(plan: EpisodePlan, captions: CaptionPage[]): Shot[
   });
 }
 
-/** Builds the render manifest for episodes/<id>/episode.json. */
+/** Builds the render manifest for episodes/<id>/work/episode.json. */
 export function buildManifest(
   plan: EpisodePlan,
   captions: CaptionPage[],
@@ -210,9 +214,9 @@ export function buildManifest(
     fps: 30,
     vo: `public/${paths.vo}`,
     ...(plan.audio.music
-      ? { music: { file: `public/${plan.audio.music}`, gainDb: -18 } }
+      ? { music: { file: `public/${plan.audio.music}`, gainDb: plan.audio.musicGainDb ?? -18 } }
       : {}),
-    shots: buildTimeline(plan, captions),
+    shots: buildTimeline(plan, captions, paths),
     captionsFile: paths.captions,
   };
 }

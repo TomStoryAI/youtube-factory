@@ -1,0 +1,226 @@
+{
+  "id": "001",
+  "title": "Die Arche des Bizeps",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/001-die-arche-des-bizeps/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/001-die-arche-des-bizeps/work/audio/music/organ.mp3",
+    "gainDb": -18
+  },
+  "captionsFile": "episodes/001-die-arche-des-bizeps/work/captions.json",
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.3,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "02",
+      "start": 4.3,
+      "end": 6.1,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/grunt.mp3",
+          "at": 4.5,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.1,
+      "end": 8.9,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/18.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "04",
+      "start": 8.9,
+      "end": 11.4,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/19.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/choir.mp3",
+          "at": 10.2,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 11.4,
+      "end": 15.3,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/04.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/slap.mp3",
+          "at": 11.9,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 15.3,
+      "end": 17.9,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/05.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/sizzle.mp3",
+          "at": 15.5,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17.9,
+      "end": 21.43,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/06.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/sizzle.mp3",
+          "at": 18,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 21.43,
+      "end": 23.2,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/07.png",
+      "motion": {
+        "type": "panDown"
+      }
+    },
+    {
+      "id": "09",
+      "start": 23.2,
+      "end": 26.7,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/03.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/footsteps.mp3",
+          "at": 23.4,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 26.7,
+      "end": 29.6,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/21.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "11",
+      "start": 29.6,
+      "end": 31.1,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "12",
+      "start": 31.1,
+      "end": 32.5,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/10.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "13",
+      "start": 32.5,
+      "end": 34.7,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "14",
+      "start": 34.7,
+      "end": 36.2,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/12.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "15",
+      "start": 36.2,
+      "end": 41.6,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/13.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "16",
+      "start": 41.6,
+      "end": 48.5,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/16.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "17",
+      "start": 48.5,
+      "end": 53.3,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/20.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "18",
+      "start": 53.3,
+      "end": 58,
+      "image": "public/episodes/001-die-arche-des-bizeps/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-die-arche-des-bizeps/work/audio/sfx/bass-drop.mp3",
+          "at": 55.9,
+          "gainDb": -4
+        }
+      ]
+    }
+  ]
+}

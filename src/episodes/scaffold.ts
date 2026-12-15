@@ -37,7 +37,7 @@ interface MusicBed {
 }
 
 function chooseMusicBed(root: string, explicit?: string): MusicBed | undefined {
-  const libraryDir = join(root, 'audio', 'library', 'music');
+  const libraryDir = join(root, 'content', 'library', 'audio', 'music');
 
   if (explicit) {
     const direct = join(root, explicit);
@@ -46,7 +46,10 @@ function chooseMusicBed(root: string, explicit?: string): MusicBed | undefined {
     }
     const inLibrary = join(libraryDir, explicit);
     if (existsSync(inLibrary)) {
-      return { source: posixPath(`audio/library/music/${explicit}`), basename: basename(explicit) };
+      return {
+        source: posixPath(`content/library/audio/music/${explicit}`),
+        basename: basename(explicit),
+      };
     }
     throw new Error(`music bed not found: ${explicit}`);
   }
@@ -56,14 +59,16 @@ function chooseMusicBed(root: string, explicit?: string): MusicBed | undefined {
   if (available.length === 0) return undefined;
 
   const usage = new Map<string, number>();
-  const audioDir = join(root, 'audio');
-  for (const entry of readdirSync(audioDir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name === 'library') continue;
-    const musicDir = join(audioDir, entry.name, 'music');
-    if (!existsSync(musicDir)) continue;
-    for (const file of readdirSync(musicDir)) {
-      if (!file.toLowerCase().endsWith('.mp3')) continue;
-      usage.set(file, (usage.get(file) ?? 0) + 1);
+  const episodesDir = join(root, 'episodes');
+  if (existsSync(episodesDir)) {
+    for (const entry of readdirSync(episodesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const musicDir = join(episodesDir, entry.name, 'work', 'audio', 'music');
+      if (!existsSync(musicDir)) continue;
+      for (const file of readdirSync(musicDir)) {
+        if (!file.toLowerCase().endsWith('.mp3')) continue;
+        usage.set(file, (usage.get(file) ?? 0) + 1);
+      }
     }
   }
 
@@ -72,7 +77,7 @@ function chooseMusicBed(root: string, explicit?: string): MusicBed | undefined {
     return used !== 0 ? used : a.localeCompare(b);
   })[0];
 
-  return { source: posixPath(`audio/library/music/${chosen}`), basename: chosen };
+  return { source: posixPath(`content/library/audio/music/${chosen}`), basename: chosen };
 }
 
 /**
@@ -86,12 +91,15 @@ export function scaffoldEpisode(opts: ScaffoldOptions): ScaffoldResult {
   if (!/^\d{3}$/.test(id)) throw new Error('episode id must be three digits');
   if (!title.trim()) throw new Error('title is required');
 
-  const scriptsDir = join(root, 'scripts');
-  const existingScript =
-    existsSync(scriptsDir) &&
-    readdirSync(scriptsDir).some((name) => name.startsWith(`${id}-`) && name.endsWith('.md'));
+  const episodesDir = join(root, 'episodes');
+  const existingFolder =
+    existsSync(episodesDir) &&
+    readdirSync(episodesDir, { withFileTypes: true }).some(
+      (entry) =>
+        entry.isDirectory() && (entry.name === id || entry.name.startsWith(`${id}-`)),
+    );
 
-  if (!opts.force && (existsSync(join(root, 'episodes', id)) || existingScript)) {
+  if (!opts.force && existingFolder) {
     throw new Error(`episode ${id} exists - pass --force to create only missing files`);
   }
 
@@ -124,20 +132,20 @@ export function scaffoldEpisode(opts: ScaffoldOptions): ScaffoldResult {
   };
 
   for (const dir of [
-    `audio/${id}/vo`,
-    `audio/${id}/music`,
-    `audio/${id}/sfx`,
-    `episodes/${id}`,
-    `shots/${id}/raw`,
-    `shots/${id}/picked`,
-    `renders/${id}`,
-    'out',
-    'upload',
+    paths.dir,
+    paths.workDir,
+    paths.voDir,
+    paths.musicDir,
+    paths.sfxDir,
+    paths.shotsDir,
+    paths.rawShots,
+    paths.pickedShots,
+    'build/out',
   ]) {
     ensureDir(dir);
   }
 
-  const styleSuffix = readStyleSuffix(join(root, 'bible', 'look.md'));
+  const styleSuffix = readStyleSuffix(join(root, 'content', 'bible', 'look.md'));
   const bed = chooseMusicBed(root, opts.music);
 
   const script = `# ${title}
@@ -159,7 +167,7 @@ export function scaffoldEpisode(opts: ScaffoldOptions): ScaffoldResult {
 
 ## Notizen
 
-- Look: \`bible/look.md\` — ${styleSuffix}
+- Look: \`content/bible/look.md\` — ${styleSuffix}
 `;
 
   const spokenScript = `# ${title} — Sprechtext
@@ -174,13 +182,14 @@ export function scaffoldEpisode(opts: ScaffoldOptions): ScaffoldResult {
     sourceScript: paths.script,
     script: paths.spokenScript,
     targetDuration: 58,
-    imageOptions: 2,
+    imageOptions: 1,
     styleSuffix,
     refs: {},
     shots: [],
     audio: {
       vo: paths.rawVo,
-      ...(bed ? { music: `audio/${id}/music/${bed.basename}` } : {}),
+      ...(bed ? { music: `${paths.musicDir}/${bed.basename}` } : {}),
+      musicGainDb: -40,
       sfxDir: paths.sfxDir,
     },
   };
@@ -190,16 +199,16 @@ export function scaffoldEpisode(opts: ScaffoldOptions): ScaffoldResult {
   writeIfMissing(paths.plan, `${JSON.stringify(planShell, null, 2)}\n`);
   writeIfMissing(paths.upload, buildUploadSheet(planShell));
 
-  const librarySfx = join(root, 'audio', 'library', 'sfx');
+  const librarySfx = join(root, 'content', 'library', 'audio', 'sfx');
   if (existsSync(librarySfx)) {
     for (const name of readdirSync(librarySfx)) {
       if (!name.toLowerCase().endsWith('.mp3') && name !== 'SOURCES.md') continue;
-      copyIfMissing(`audio/library/sfx/${name}`, `audio/${id}/sfx/${name}`);
+      copyIfMissing(`content/library/audio/sfx/${name}`, `${paths.sfxDir}/${name}`);
     }
   }
 
   if (bed) {
-    copyIfMissing(bed.source, `audio/${id}/music/${bed.basename}`);
+    copyIfMissing(bed.source, `${paths.musicDir}/${bed.basename}`);
   }
 
   return { paths, created };

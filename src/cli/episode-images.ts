@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadPlan } from '../episodes/plan';
+import { loadPlan, parsePlan } from '../episodes/plan';
 import { episodePaths } from '../episodes/paths';
+import { ensurePromptSheet } from '../images/prompt-source';
 import {
   buildAgyPrompt,
   defaultBrainRoot,
@@ -9,7 +10,7 @@ import {
   resolveImageProvider,
   runAgy,
 } from '../images/agy';
-import { expectedImages, renderPromptSheet, verifyImages } from '../images/prompts';
+import { expectedImages, verifyImages } from '../images/prompts';
 
 const args = process.argv.slice(2);
 const positional: string[] = [];
@@ -46,13 +47,18 @@ if (!id) {
 const provider = resolveImageProvider(args, process.env);
 
 try {
-  const plan = loadPlan(id);
-  const paths = episodePaths(id, plan.slug);
-  mkdirSync(paths.rawShots, { recursive: true });
+  const loaded = loadPlan(id);
+  const paths = episodePaths(id, loaded.slug);
+  const promptResult = ensurePromptSheet(loaded, paths, options);
+  const plan = parsePlan(promptResult.plan);
 
-  const promptsPath = `${paths.shotsDir}/prompts.md`;
-  writeFileSync(promptsPath, renderPromptSheet(plan, paths, options));
-  console.log(`${promptsPath} written`);
+  if (promptResult.created) {
+    console.log(`${paths.prompts} written`);
+  } else if (promptResult.changed.length > 0) {
+    console.log(`synced ${paths.prompts} -> ${paths.plan}: ${promptResult.changed.join(' ')}`);
+  }
+
+  mkdirSync(paths.rawShots, { recursive: true });
 
   if (provider === 'manual') {
     const result = verifyImages(plan, paths, options);

@@ -84,8 +84,9 @@ const episodeSchema = z.object({
 
 /**
  * Validates an episode manifest. Enforces the production constraints the render
- * relies on: contiguous shots from zero, a 60 s hard cap, image paths inside
- * public/shots, and overlays inside their shot window.
+ * relies on: contiguous shots from zero, a 180 s hard cap (YouTube Shorts max),
+ * image paths inside the staged public namespace, and overlays inside their
+ * shot window.
  */
 export function parseEpisode(input: unknown): Episode {
   const result = episodeSchema.safeParse(input);
@@ -111,13 +112,13 @@ export function parseEpisode(input: unknown): Episode {
   }
 
   const last = shots[shots.length - 1];
-  if (last.end > 60) {
-    throw new Error(`episode must not exceed 60 seconds, last shot ends at ${last.end}`);
+  if (last.end > 180) {
+    throw new Error(`episode must not exceed 180 seconds, last shot ends at ${last.end}`);
   }
 
   for (const shot of shots) {
-    if (!shot.image.startsWith('public/shots/')) {
-      throw new Error(`shot ${shot.id} image must be under public/shots/, got ${shot.image}`);
+    if (!shot.image.startsWith('public/')) {
+      throw new Error(`shot ${shot.id} image must be under public/, got ${shot.image}`);
     }
     if (shot.end <= shot.start) {
       throw new Error(`shot ${shot.id} ends before it starts`);

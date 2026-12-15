@@ -11,7 +11,7 @@ export const QA_SPEC: ExpectedSpec = {
   codec: 'h264',
   audioCodec: 'aac',
   sampleRate: 48000,
-  maxDurationSec: 60,
+  maxDurationSec: 180,
   targetLufs: -14,
   toleranceLufs: 1,
 };
