@@ -27,7 +27,8 @@
     "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts",
     "promo:auth": "tsx src/cli/promo-auth.ts",
     "promo:find": "tsx src/cli/promo-find.ts",
-    "promo:context": "tsx src/cli/promo-context.ts"
+    "promo:context": "tsx src/cli/promo-context.ts",
+    "promo:post": "tsx src/cli/promo-post.ts"
   },
   "keywords": [],
   "author": "",
