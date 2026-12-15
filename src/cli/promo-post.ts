@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import { ensureToken } from '../promo/auth';
 import { loadConfig } from '../promo/config';
 import { appendHistory, readHistory } from '../promo/history';
@@ -39,6 +40,8 @@ async function main(): Promise<void> {
     process.exit(preview.blocked.length > 0 ? 1 : 0);
   }
 
+  accessSync(paths.queue, constants.W_OK);
+  accessSync(dirname(paths.history), constants.W_OK);
   const token = await ensureToken(paths.tokenFile);
   const client = createYouTubeClient();
   const result = await processQueue({
@@ -58,8 +61,10 @@ async function main(): Promise<void> {
     },
   });
 
-  writeFileSync(paths.queue, renderQueue(result.entries));
+  // History first: if the queue write fails afterwards, the next run reconciles
+  // the still-pending entry from history instead of posting a duplicate.
   appendHistory(paths.history, result.records);
+  writeFileSync(paths.queue, renderQueue(result.entries));
 
   for (const item of result.posted) {
     const entry = result.entries.find((candidate) => candidate.id === item.entryId);

@@ -227,6 +227,53 @@ describe('processQueue', () => {
     expect(result.report.blocked[0].entryId).toBe('c-banned');
   });
 
+  it('reconciles queue entries already recorded in history without posting again', async () => {
+    const history: HistoryRecord[] = [posted({ entryId: 'c-approve', commentId: 'c-old' })];
+    const preview = previewQueue([entry({ id: 'c-approve' })], history, config, now);
+    expect(preview.toPost).toEqual([]);
+    expect(preview.pending).toBe(0);
+
+    let calls = 0;
+    const result = await processQueue({
+      entries: [entry({ id: 'c-approve' })],
+      history,
+      config,
+      now,
+      postComment: async () => {
+        calls += 1;
+        return 'c-new';
+      },
+    });
+    expect(calls).toBe(0);
+    expect(result.posted).toEqual([]);
+    expect(result.records).toEqual([]);
+    expect(result.entries[0].status).toBe('posted');
+    expect(result.entries[0].commentId).toBe('c-old');
+  });
+
+  it('reconciles an already recorded rejection without duplicating history', async () => {
+    const history: HistoryRecord[] = [
+      {
+        kind: 'decision',
+        at: '2026-12-15T09:00:00Z',
+        entryId: 'c-reject',
+        videoId: 'abcDEF12345',
+        verdict: 'reject',
+        proposedText: 'Iss Rind. Viel Rind.',
+        reason: 'passt nicht',
+      },
+    ];
+    const result = await processQueue({
+      entries: [entry({ id: 'c-reject', verdict: { kind: 'reject', reason: 'passt nicht' } })],
+      history,
+      config,
+      now,
+      postComment: async () => 'c-new',
+    });
+    expect(result.records).toEqual([]);
+    expect(result.entries[0].status).toBe('recorded');
+  });
+
   it('blocks the post when checkTarget reports a problem', async () => {
     let calls = 0;
     const blocked = await processQueue({

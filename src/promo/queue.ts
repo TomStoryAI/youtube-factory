@@ -94,15 +94,35 @@ export function parseQueue(md: string): QueueEntry[] {
     });
   };
 
+  const allowedFields = new Set(['target', 'title', 'text', 'verdict', 'status']);
   for (const line of md.replace(/\r\n/g, '\n').split('\n')) {
+    if (line.trim() === '') continue;
     if (line.startsWith('## ')) {
+      const id = line.slice(3).trim();
+      if (!id) throw new Error(`queue: malformed entry heading "${line}"`);
       flush();
-      current = { id: line.slice(3).trim(), fields: new Map() };
+      current = { id, fields: new Map() };
       continue;
     }
-    if (!current) continue;
+    if (line.startsWith('#')) {
+      if (!current && /^# [^#]/.test(line)) continue;
+      throw new Error(`queue: malformed entry heading "${line}"`);
+    }
+    if (!current) {
+      throw new Error(`queue: unexpected line before first entry: ${line}`);
+    }
     const field = /^-\s+([A-Za-z]+):\s?(.*)$/.exec(line);
-    if (field) current!.fields.set(field[1].toLowerCase(), field[2]);
+    if (!field) {
+      throw new Error(`queue entry ${current.id}: unrecognized line "${line}"`);
+    }
+    const key = field[1].toLowerCase();
+    if (!allowedFields.has(key)) {
+      throw new Error(`queue entry ${current.id}: unknown field "${key}"`);
+    }
+    if (current.fields.has(key)) {
+      throw new Error(`queue entry ${current.id}: duplicate field "${key}"`);
+    }
+    current.fields.set(key, field[2]);
   }
   flush();
   return entries;

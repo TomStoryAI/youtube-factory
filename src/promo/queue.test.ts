@@ -105,4 +105,25 @@ describe('parseQueue', () => {
     expect(() => parseQueue(section({ ...BASE, verdict: 'edit:' }))).toThrow(/edit needs text/i);
     expect(() => parseQueue(section({ ...BASE, verdict: 'reject:' }))).toThrow(/reject needs reason/i);
   });
+
+  it('fails loudly on malformed headings instead of merging entries', () => {
+    const second = section({ ...BASE, target: 'https://www.youtube.com/shorts/xyzXYZ98765', text: 'Zweiter Text' }, 'c-2');
+    for (const badHeading of ['### c-2', '##c-2', '# c-2']) {
+      const md = `${section(BASE, 'c-1')}\n${second.replace('## c-2', badHeading)}`;
+      expect(() => parseQueue(md)).toThrow(/c-2|heading/i);
+    }
+    const indented = `${section(BASE, 'c-1')}\n  ## c-2\n- text: x\n`;
+    expect(() => parseQueue(indented)).toThrow(/c-1|c-2/);
+  });
+
+  it('fails loudly on wrapped continuations, indented fields and duplicate fields', () => {
+    const wrapped = `${section(BASE, 'c-1')}eingewickelte Zeile\n`;
+    expect(() => parseQueue(wrapped)).toThrow(/c-1/);
+    const indented = section(BASE, 'c-1').replace('- text: Iss Rind. Viel Rind.', '  - text: Iss Rind. Viel Rind.');
+    expect(() => parseQueue(indented)).toThrow(/c-1/);
+    const duplicate = `${section(BASE, 'c-1')}- text: Zweiter Text\n`;
+    expect(() => parseQueue(duplicate)).toThrow(/c-1.*duplicate/i);
+    const junk = `# Promo Queue\n\nzufälliger Text\n`;
+    expect(() => parseQueue(junk)).toThrow(/unexpected|zufälliger/i);
+  });
 });

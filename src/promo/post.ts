@@ -11,6 +11,15 @@ export interface QueuePreview {
   pending: number;
 }
 
+function existingDecision(history: HistoryRecord[], entryId: string): DecisionRecord | undefined {
+  return history.find(
+    (record): record is DecisionRecord =>
+      record.kind === 'decision' &&
+      record.entryId === entryId &&
+      (Boolean(record.commentId) || record.verdict === 'reject'),
+  );
+}
+
 export function previewQueue(
   entries: QueueEntry[],
   history: HistoryRecord[],
@@ -24,6 +33,7 @@ export function previewQueue(
 
   for (const entry of entries) {
     if (entry.status !== 'pending') continue;
+    if (existingDecision(history, entry.id)) continue;
     if (entry.verdict.kind === 'pending') {
       pending += 1;
       continue;
@@ -81,6 +91,18 @@ export async function processQueue(opts: ProcessQueueOptions): Promise<ProcessQu
   const posted: ProcessQueueResult['posted'] = [];
   const blocked = [...preview.blocked];
   let toPost = [...preview.toPost];
+
+  for (const entry of next) {
+    if (entry.status !== 'pending') continue;
+    const existing = existingDecision(history, entry.id);
+    if (!existing) continue;
+    if (existing.commentId) {
+      entry.status = 'posted';
+      entry.commentId = existing.commentId;
+    } else if (existing.verdict === 'reject') {
+      entry.status = 'recorded';
+    }
+  }
 
   for (const entryId of preview.rejected) {
     const entry = next.find((item) => item.id === entryId)!;
