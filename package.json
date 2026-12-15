@@ -28,7 +28,8 @@
     "promo:auth": "tsx src/cli/promo-auth.ts",
     "promo:find": "tsx src/cli/promo-find.ts",
     "promo:context": "tsx src/cli/promo-context.ts",
-    "promo:post": "tsx src/cli/promo-post.ts"
+    "promo:post": "tsx src/cli/promo-post.ts",
+    "promo:stats": "tsx src/cli/promo-stats.ts"
   },
   "keywords": [],
   "author": "",
