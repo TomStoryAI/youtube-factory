@@ -1,10 +1,18 @@
 import { postedDecisions, type HistoryRecord } from '../promo/history';
-import type { PromoCommentStats } from './types';
+import { createYouTubeClient } from '../promo/youtube';
+import type { PromoCommentStats, PromoStats } from './types';
 
 export interface PromoTarget {
   videoId: string;
   title?: string;
   url?: string;
+}
+
+export interface PromoClient {
+  getCommentStats(
+    token: string,
+    commentId: string,
+  ): Promise<{ likeCount: number; replyCount: number }>;
 }
 
 export function buildPromoComments(
@@ -35,4 +43,33 @@ export function buildPromoComments(
     });
   }
   return [...rows.values()];
+}
+
+export async function collectPromoStats(input: {
+  history: HistoryRecord[];
+  targets: PromoTarget[];
+  token: string | null;
+  client?: PromoClient;
+}): Promise<PromoStats> {
+  const comments = buildPromoComments(input.history, input.targets);
+  const warnings: string[] = [];
+  if (!input.token) return { comments, warnings };
+
+  const client = input.client ?? createYouTubeClient();
+  const token = input.token;
+  await Promise.all(
+    comments.map(async (row) => {
+      try {
+        const stats = await client.getCommentStats(token, row.commentId);
+        row.likes = stats.likeCount;
+        row.replies = stats.replyCount;
+        row.live = true;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        warnings.push(`Promo comment ${row.commentId}: ${message}`);
+      }
+    }),
+  );
+  warnings.sort();
+  return { comments, warnings };
 }

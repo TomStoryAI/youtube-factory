@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import type { HistoryRecord } from '../promo/history';
-import { buildPromoComments } from './promo';
+import { buildPromoComments, collectPromoStats } from './promo';
 
 const history: HistoryRecord[] = [
   {
@@ -88,4 +88,48 @@ it('builds one promo row per posted comment with target title and latest stats',
 it('ignores decisions without a commentId', () => {
   const rows = buildPromoComments(history, []);
   expect(rows.map((row) => row.commentId)).toEqual(['c1', 'c2']);
+});
+
+it('overwrites promo counts with live comment stats when the client succeeds', async () => {
+  const promo = await collectPromoStats({
+    history,
+    targets: [],
+    token: 'tok',
+    client: {
+      getCommentStats: async () => ({ likeCount: 9, replyCount: 3 }),
+    },
+  });
+
+  expect(promo.comments.every((row) => row.live)).toBe(true);
+  expect(promo.comments.map((row) => [row.commentId, row.likes, row.replies])).toEqual([
+    ['c1', 9, 3],
+    ['c2', 9, 3],
+  ]);
+  expect(promo.warnings).toEqual([]);
+});
+
+it('keeps history counts and warns when live promo stats fail', async () => {
+  const promo = await collectPromoStats({
+    history,
+    targets: [],
+    token: 'tok',
+    client: {
+      getCommentStats: async () => {
+        throw new Error('quota exceeded');
+      },
+    },
+  });
+
+  expect(promo.comments.map((row) => [row.commentId, row.likes, row.replies, row.live])).toEqual([
+    ['c1', 4, 2, false],
+    ['c2', 0, 0, false],
+  ]);
+  expect(promo.warnings[0]).toContain('Promo comment c1');
+  expect(promo.warnings[0]).toContain('quota exceeded');
+});
+
+it('returns history promo counts untouched without a YouTube token', async () => {
+  const promo = await collectPromoStats({ history, targets: [], token: null });
+  expect(promo.comments.every((row) => row.live === false)).toBe(true);
+  expect(promo.warnings).toEqual([]);
 });
