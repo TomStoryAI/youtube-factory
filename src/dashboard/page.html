@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pumper Papst Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f4f7;
+      --surface-1: #ffffff;
+      --surface-2: #f8f9fb;
+      --border: #e3e6eb;
+      --text-primary: #191919;
+      --text-secondary: #666666;
+      --text-muted: #8a8a8a;
+      --accent: #257de0;
+      --accent-strong: #1b64be;
+      --youtube: #ec4647;
+      --instagram: #ee7fac;
+      --promo: #008a17;
+      --warning: #fbb315;
+      --critical: #dc3c3d;
+      --scrim: rgba(255, 255, 255, 0.8);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #111214;
+        --surface-1: #191919;
+        --surface-2: #202124;
+        --border: #2c2e33;
+        --text-primary: #efefef;
+        --text-secondary: #9c9c9c;
+        --text-muted: #767676;
+        --accent: #338ced;
+        --accent-strong: #6aabf1;
+        --youtube: #eb6263;
+        --instagram: #e24d8b;
+        --promo: #0aac23;
+        --warning: #fbb315;
+        --critical: #dc3c3d;
+        --scrim: rgba(17, 18, 20, 0.8);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: var(--bg);
+      color: var(--text-primary);
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header.top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .brand .eyebrow {
+      margin: 0 0 2px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #updated { font-size: 13px; color: var(--text-secondary); }
+    button#refresh {
+      font: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+    button#refresh:hover:not(:disabled) { background: var(--accent-strong); }
+    button#refresh:disabled { opacity: 0.6; cursor: progress; }
+    button#refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #fatal { margin-bottom: 16px; }
+    .sections { display: flex; flex-direction: column; gap: 20px; }
+    section.section {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { margin: 0; font-size: 18px; font-weight: 650; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex: none;
+      align-self: center;
+    }
+    .dot--youtube { background: var(--youtube); }
+    .dot--instagram { background: var(--instagram); }
+    .dot--promo { background: var(--promo); }
+    .meta { font-size: 13px; color: var(--text-secondary); }
+    .loading, .empty {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .tile-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
+    .tile-value { font-size: 26px; font-weight: 650; line-height: 1.15; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:hover td { background: var(--surface-2); }
+    tbody tr:last-child td { border-bottom: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .title-link { font-weight: 550; }
+    .reel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+      color: var(--text-primary);
+      font-weight: 550;
+    }
+    .reel-link:hover { color: var(--accent); text-decoration: none; }
+    .reel-link:hover .reel-caption { text-decoration: underline; }
+    .thumb {
+      width: 40px;
+      height: 56px;
+      flex: none;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .thumb--empty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .reel-caption {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.3;
+    }
+    .promo-text { max-width: 460px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .badge--live { color: var(--text-primary); }
+    .badge--live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--promo);
+    }
+    .banner {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warning);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 0 0 12px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .banner--error { border-left-color: var(--critical); }
+    .banner-icon { flex: none; font-weight: 700; }
+    .banner-title { font-weight: 650; }
+    [hidden] { display: none !important; }
+    footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      body { padding: 18px 10px 36px; }
+      section.section { padding: 14px 14px 16px; border-radius: 12px; }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tile-value { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">Pumper Papst</p>
+        <h1>Pumper Papst Dashboard</h1>
+      </div>
+      <div class="toolbar">
+        <span id="updated">Loading…</span>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <div id="fatal" class="banner banner--error" role="alert" hidden></div>
+
+    <main class="sections">
+      <section id="youtube" class="section">
+        <div class="section-head">
+          <span class="dot dot--youtube" aria-hidden="true"></span>
+          <h2>YouTube</h2>
+          <span class="meta" id="youtube-meta"></span>
+        </div>
+        <div class="section-body"><p class="loading">Loading…</p></div>
+      </section>
+
+      <section id="instagram" class="section">
+        <div class="section-head">
+          <span class="dot dot--instagram" aria-hidden="true"></span>
+          <h2>Instagram</h2>
+          <span class="meta" id="instagram-meta"></span>
+        </div>
+        <div class="section-body"><p class="loading">Loading…</p></div>
+      </section>
+
+      <section id="promo" class="section">
+        <div class="section-head">
+          <span class="dot dot--promo" aria-hidden="true"></span>
+          <h2>Promo comments</h2>
+          <span class="meta" id="promo-meta"></span>
+        </div>
+        <div class="section-body"><p class="loading">Loading…</p></div>
+      </section>
+    </main>
+
+    <footer>Local dashboard · YouTube Data API + Instagram Graph API</footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var numberFormat = new Intl.NumberFormat('de-DE');
+      var dateFormat = new Intl.DateTimeFormat('de-DE', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+      });
+      var dateTimeFormat = new Intl.DateTimeFormat('de-DE', {
+        dateStyle: 'medium', timeStyle: 'short'
+      });
+      var DASH = '–';
+
+      var updatedEl = document.getElementById('updated');
+      var refreshBtn = document.getElementById('refresh');
+      var fatalEl = document.getElementById('fatal');
+      var hasRendered = false;
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function isSafeUrl(url) {
+        return typeof url === 'string' && /^https?:\/\//i.test(url);
+      }
+
+      function externalLink(href, text, className) {
+        var a = el('a', className || '', text);
+        a.href = isSafeUrl(href) ? href : '#';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+      }
+
+      function num(value) {
+        return typeof value === 'number' && Number.isFinite(value) ? numberFormat.format(value) : DASH;
+      }
+
+      function formatDate(value) {
+        if (!value) return DASH;
+        var parsed = new Date(value);
+        return Number.isNaN(parsed.getTime()) ? DASH : dateFormat.format(parsed);
+      }
+
+      function firstLine(text) {
+        if (!text) return '';
+        return String(text).split('\n')[0];
+      }
+
+      function banner(message, kind) {
+        var div = el('div', 'banner banner--' + (kind === 'error' ? 'error' : 'warning'));
+        if (kind === 'error') div.setAttribute('role', 'alert');
+        var icon = el('span', 'banner-icon', kind === 'error' ? '⚠' : '!');
+        icon.setAttribute('aria-hidden', 'true');
+        var body = el('span', 'banner-body');
+        body.append(el('span', 'banner-title', kind === 'error' ? 'Error: ' : 'Warning: '));
+        body.append(document.createTextNode(String(message)));
+        div.append(icon, body);
+        return div;
+      }
+
+      function tile(label, value) {
+        var div = el('div', 'tile');
+        div.append(el('div', 'tile-label', label), el('div', 'tile-value', value));
+        return div;
+      }
+
+      function buildTable(columns, rows) {
+        var wrap = el('div', 'table-wrap');
+        var table = el('table');
+        var thead = el('thead');
+        var headRow = el('tr');
+        columns.forEach(function (column) {
+          headRow.append(el('th', column.numeric ? 'num' : '', column.label));
+        });
+        thead.append(headRow);
+        table.append(thead);
+        var tbody = el('tbody');
+        rows.forEach(function (cells) {
+          var row = el('tr');
+          cells.forEach(function (cell, index) {
+            var td = el('td', columns[index] && columns[index].numeric ? 'num' : '');
+            if (cell instanceof Node) td.append(cell);
+            else td.textContent = cell === undefined || cell === null ? DASH : String(cell);
+            row.append(td);
+          });
+          tbody.append(row);
+        });
+        table.append(tbody);
+        wrap.append(table);
+        return wrap;
+      }
+
+      function sectionNodes(id) {
+        var section = document.getElementById(id);
+        return {
+          body: section.querySelector('.section-body'),
+          meta: document.getElementById(id + '-meta')
+        };
+      }
+
+      function renderSectionError(nodes, message) {
+        nodes.meta.textContent = '';
+        clear(nodes.body);
+        nodes.body.append(banner(message || 'Stats unavailable', 'error'));
+      }
+
+      function renderYoutube(data, error) {
+        var nodes = sectionNodes('youtube');
+        if (!data) {
+          renderSectionError(nodes, error);
+          return;
+        }
+        nodes.meta.textContent = data.channel ? data.channel.title : '';
+        clear(nodes.body);
+        (data.warnings || []).forEach(function (warning) {
+          nodes.body.append(banner(warning, 'warning'));
+        });
+        var tiles = el('div', 'tiles');
+        tiles.append(
+          tile('Subscribers', num(data.channel.subscribers)),
+          tile('Total views', num(data.channel.views)),
+          tile('Videos', num(data.channel.videos))
+        );
+        nodes.body.append(tiles);
+        if (!data.videos || data.videos.length === 0) {
+          nodes.body.append(el('p', 'empty', 'No videos yet'));
+          return;
+        }
+        var rows = data.videos.map(function (video) {
+          return [
+            externalLink(
+              'https://www.youtube.com/watch?v=' + encodeURIComponent(video.videoId),
+              video.title || video.videoId,
+              'title-link'
+            ),
+            formatDate(video.publishedAt),
+            num(video.views),
+            num(video.likes),
+            num(video.comments)
+          ];
+        });
+        nodes.body.append(buildTable([
+          { label: 'Video' },
+          { label: 'Published' },
+          { label: 'Views', numeric: true },
+          { label: 'Likes', numeric: true },
+          { label: 'Comments', numeric: true }
+        ], rows));
+      }
+
+      function renderInstagram(data, error) {
+        var nodes = sectionNodes('instagram');
+        if (!data) {
+          renderSectionError(nodes, error);
+          return;
+        }
+        var profile = data.profile || {};
+        nodes.meta.textContent = profile.username ? '@' + profile.username : '';
+        clear(nodes.body);
+        (data.warnings || []).forEach(function (warning) {
+          nodes.body.append(banner(warning, 'warning'));
+        });
+        var tiles = el('div', 'tiles');
+        tiles.append(
+          tile('Followers', num(profile.followers)),
+          tile('Following', num(profile.following)),
+          tile('Posts', num(profile.posts))
+        );
+        nodes.body.append(tiles);
+        if (!data.reels || data.reels.length === 0) {
+          nodes.body.append(el('p', 'empty', 'No Reels yet'));
+          return;
+        }
+        var rows = data.reels.map(function (reel) {
+          var link = externalLink(reel.permalink, '', 'reel-link');
+          if (isSafeUrl(reel.thumbnailUrl)) {
+            var img = el('img', 'thumb');
+            img.src = reel.thumbnailUrl;
+            img.alt = 'Reel thumbnail';
+            img.loading = 'lazy';
+            link.append(img);
+          } else {
+            var placeholder = el('div', 'thumb thumb--empty', '▶');
+            placeholder.setAttribute('aria-hidden', 'true');
+            link.append(placeholder);
+          }
+          var caption = firstLine(reel.caption);
+          link.append(el('span', 'reel-caption', caption || 'Reel'));
+          if (reel.caption) link.title = reel.caption;
+          return [
+            link,
+            formatDate(reel.publishedAt),
+            num(reel.views),
+            num(reel.reach),
+            num(reel.likes),
+            num(reel.comments),
+            num(reel.shares),
+            num(reel.saved),
+            num(reel.interactions)
+          ];
+        });
+        nodes.body.append(buildTable([
+          { label: 'Reel' },
+          { label: 'Published' },
+          { label: 'Views', numeric: true },
+          { label: 'Reach', numeric: true },
+          { label: 'Likes', numeric: true },
+          { label: 'Comments', numeric: true },
+          { label: 'Shares', numeric: true },
+          { label: 'Saves', numeric: true },
+          { label: 'Interactions', numeric: true }
+        ], rows));
+      }
+
+      function renderPromo(data, error) {
+        var nodes = sectionNodes('promo');
+        if (!data) {
+          renderSectionError(nodes, error);
+          return;
+        }
+        nodes.meta.textContent = '';
+        clear(nodes.body);
+        (data.warnings || []).forEach(function (warning) {
+          nodes.body.append(banner(warning, 'warning'));
+        });
+        if (!data.comments || data.comments.length === 0) {
+          nodes.body.append(el('p', 'empty', 'No promo comments posted yet'));
+          return;
+        }
+        var rows = data.comments.map(function (comment) {
+          var badge = el('span', 'badge ' + (comment.live ? 'badge--live' : ''), comment.live ? 'Live' : 'Last known');
+          return [
+            el('div', 'promo-text', comment.text),
+            externalLink(comment.videoUrl, comment.videoTitle || comment.videoId, 'title-link'),
+            num(comment.likes),
+            num(comment.replies),
+            badge
+          ];
+        });
+        nodes.body.append(buildTable([
+          { label: 'Comment' },
+          { label: 'Target video' },
+          { label: 'Likes', numeric: true },
+          { label: 'Replies', numeric: true },
+          { label: 'Status' }
+        ], rows));
+      }
+
+      function render(data) {
+        hasRendered = true;
+        fatalEl.hidden = true;
+        updatedEl.textContent = 'Updated ' + dateTimeFormat.format(new Date(data.generatedAt)) +
+          (data.cached ? ' · cached' : '');
+        var errors = data.errors || {};
+        renderYoutube(data.youtube, errors.youtube);
+        renderInstagram(data.instagram, errors.instagram);
+        renderPromo(data.promo, errors.promo);
+      }
+
+      function showFatal(message) {
+        fatalEl.hidden = false;
+        clear(fatalEl);
+        fatalEl.append(banner('Could not load dashboard data: ' + message, 'error'));
+        updatedEl.textContent = 'Update failed';
+        if (!hasRendered) {
+          ['youtube', 'instagram', 'promo'].forEach(function (id) {
+            renderSectionError(sectionNodes(id), message);
+          });
+        }
+      }
+
+      function load(refresh) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = 'Loading…';
+        var url = refresh ? '/api/stats?refresh=1' : '/api/stats';
+        fetch(url, { cache: 'no-store' })
+          .then(function (response) {
+            if (!response.ok) {
+              return response.json().catch(function () { return null; }).then(function (body) {
+                throw new Error(body && body.error ? body.error : 'HTTP ' + response.status);
+              });
+            }
+            return response.json();
+          })
+          .then(function (data) {
+            render(data);
+          })
+          .catch(function (error) {
+            showFatal(error && error.message ? error.message : String(error));
+          })
+          .finally(function () {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = 'Refresh';
+          });
+      }
+
+      refreshBtn.addEventListener('click', function () { load(true); });
+      load(false);
+    })();
+  </script>
+</body>
+</html>
