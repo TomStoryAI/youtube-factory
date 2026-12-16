@@ -235,8 +235,52 @@ npm run episode:upload -- <id> --force
 `episode:new` hat `episodes/<id>-<slug>/upload.md` angelegt, daher braucht der erste Refresh
 `--force`. Das Sheet ist ein Markdown-Upload-Sheet und darf direkt bearbeitet werden.
 
-**Automatischer Release via Playwright (Chrome/CDP):** Nach G4-Freigabe des Cuts
-(„release"/„veröffentlichen") die gewählten Metadaten zusätzlich als
+### Upload-Vorbereitung (vor G5)
+
+Vor dem Upload-Trigger alles bereitlegen, damit der Trigger autonom durchläuft:
+
+- `upload.md`: **`## Instagram Reel`** und **`## TikTok`** mit Captions füllen
+  (deutsch, Predigerstimme, Hashtags; TikTok max. 2200 Zeichen; fehlt
+  `## TikTok`, nutzt das Tool die Instagram-Caption als Fallback).
+- `episodes/<id>-<slug>/work/upload.json` für YouTube anlegen (Titel,
+  Beschreibung, Tags, `language: "Deutsch"`, `category: "Comedy"`,
+  `alteredContent: true`, `visibility: "public"`).
+- Dry-Runs zeigen: `npm run episode:instagram:web -- <id> --dry-run` und
+  `npm run episode:tiktok -- <id> --dry-run`.
+- Chrome mit CDP-Port `9222` ist eingeloggt: YouTube-Markenkanal **Pumper Papst**,
+  Instagram **@pumperpapst**, TikTok **@pumperpapst** (`content/tiktok/config.json`
+  mit `{ "account": "pumperpapst" }`; falls TikTok abgemeldet ist:
+  `npm run episode:tiktok -- --login`).
+
+### Autonomer Multi-Plattform-Release (G5)
+
+Der menschliche Upload-Trigger („go", „release", „veröffentlichen", „hochladen")
+gibt **alle drei Plattformen zusammen** frei. Danach nicht nach jeder Plattform
+stoppen und nicht erneut nachfragen: nacheinander **YouTube → Instagram → TikTok**
+hochladen (Uploads laufen lange, jeweils bis zum Abschluss warten), Fehler pro
+Plattform sammeln und mit den übrigen Plattformen weitermachen.
+
+1. **YouTube:** `npm run episode:release -- <id>` → Link aus
+   `episodes/<id>-<slug>/work/release.json` (`url`) plus oEmbed-/API-Status.
+2. **Instagram:** `npm run episode:instagram:web -- <id>` → `[done] <permalink>`
+   bzw. neuester `publish`-Record in `content/instagram/history.jsonl`.
+3. **TikTok:** `npm run episode:tiktok -- <id>` → `[done] <permalink>` bzw.
+   neuester `publish`-Record in `content/tiktok/history.jsonl`.
+
+Schlägt eine Plattform fehl: Grund und Output-Tail notieren, die anderen
+Plattformen trotzdem hochladen und am Ende den Fehler samt Retry-Befehl nennen
+(z. B. `npm run episode:tiktok -- <id>`). Die Tools verweigern Doppel-Uploads;
+`--force` nur auf ausdrückliche Anweisung. Wenn ein Playwright-Prozess nach
+`[done]`/`release.json`/History-Eintrag nicht von selbst endet, Eintrag prüfen
+und den Prozess beenden, statt auf die Plattform zu warten.
+
+**Abschlussbericht (Pflicht):** Eine Tabelle mit Plattform, Status und
+vollständigem Link für **alle drei** – YouTube, Instagram, TikTok. Keine
+Plattform weglassen; bei Fehlern Status „fehlgeschlagen", Grund und Retry-Befehl
+nennen. Nach dem Release mit `npm run comments:list` prüfen, ob neue Kommentare
+auf eigenen Videos offen sind.
+
+**YouTube (automatisch via Playwright):** Die gewählten Metadaten zusätzlich als
 `episodes/<id>-<slug>/work/upload.json` ablegen (Titel, Beschreibung, Tags,
 `language: "Deutsch"`, `category: "Comedy"`, `alteredContent: true`,
 `visibility: "public"`):
@@ -301,7 +345,8 @@ CDP-Chrome-Profil wie YouTube/Gemini (`--remote-debugging-port=9222`), der als
    (deutsch, Predigerstimme, Hashtags).
 2. Dry-Run: `node tools/instagram-upload/upload.mjs <id> --dry-run` bzw.
    `npm run episode:instagram:web -- <id> --dry-run` und dem Menschen zeigen.
-3. Erst nach ausdrücklicher Freigabe (G5): `npm run episode:instagram:web -- <id>`.
+3. Bei G5-Trigger (einmal für YouTube, Instagram und TikTok, siehe oben):
+   `npm run episode:instagram:web -- <id>`.
 
 Das Tool öffnet den Instagram-Web-Composer, übergibt `final.mp4` per CDP,
 setzt die Caption, aktiviert das **KI-Label**, lässt „Auf Facebook teilen" aus,
@@ -312,6 +357,44 @@ ggf. Minuten — Seite nicht neu laden) und schreibt den Permalink in
 Die API-Variante `episode:instagram` (Instagram Login + cloudflared) ist
 weiterhin im Repo, passt aber nicht zur aktuellen Unified-Login-App
 „PumperPapst Publisher" und ist nicht der Standardweg.
+
+**TikTok (automatisch via Playwright):** Nutzt denselben CDP-Chrome-Profil wie
+YouTube/Instagram/Gemini (`--remote-debugging-port=9222`), der bei TikTok
+eingeloggt sein muss. Einmalig anmelden:
+
+```bash
+npm run episode:tiktok -- --login
+```
+
+Öffnet `https://www.tiktok.com/login` im CDP-Chrome (QR-Code mit der App,
+„Weiter mit Google" oder E-Mail/Telefon) und wartet bis zu 10 Minuten auf die
+Anmeldung. Danach pro Episode:
+
+1. Im `upload.md` den Abschnitt `## TikTok` mit der Caption füllen (Fallback:
+   `## Instagram Reel`), max. 2200 Zeichen.
+2. Dry-Run: `npm run episode:tiktok -- <id> --dry-run` und dem Menschen zeigen.
+3. Bei G5-Trigger (einmal für YouTube, Instagram und TikTok, siehe oben):
+   `npm run episode:tiktok -- <id>`.
+
+Das Tool übergibt `final.mp4` per CDP an TikTok Studio Web, wartet den Upload
+ab, setzt die Caption, aktiviert die **KI-Kennzeichnung** („Mehr anzeigen" →
+„KI-generierter Inhalt" → „Aktivieren"), klickt **Veröffentlichen**, löst den
+Permalink auf, prüft oEmbed und schreibt `content/tiktok/history.jsonl`.
+Doppel-Uploads werden verweigert (`--force` nur bewusst). Setup/Details:
+`tools/tiktok-upload/README.md`. Handle optional in
+`content/tiktok/config.json` (`{ "account": "pumperpapst" }`).
+
+**Kommentare auf eigenen Videos beantworten (YouTube):**
+
+```bash
+npm run comments:list
+npm run comments:reply -- <commentId> "Antworttext"
+```
+
+`comments:list` zeigt alle Threads der eigenen YouTube-Videos mit `OPEN` /
+`ANSWERED`; `comments:reply` antwortet auf einen Top-Level-Kommentar (verweigert
+Kommentare auf fremden Kanälen). Antworten im trockenen Prediger-Ton aus
+`docs/wiki/voice/`; keine Links, keine Eigenwerbung.
 
 Kanal-Assets liegen unter `content/channel/`: Banner-JPG (2560×1440, < 6 MB),
 Profilbild-PNG (800×800) und 98×98-Icon.

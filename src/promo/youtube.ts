@@ -19,6 +19,30 @@ export interface TopComment {
   likeCount: number;
 }
 
+export interface CommentReply {
+  commentId: string;
+  author: string;
+  authorChannelId: string;
+  text: string;
+  publishedAt: string;
+}
+
+export interface OwnChannelCommentThread {
+  commentId: string;
+  videoId: string;
+  author: string;
+  authorChannelId: string;
+  text: string;
+  publishedAt: string;
+  likeCount: number;
+  replies: CommentReply[];
+}
+
+export interface VideoComments {
+  disabled: boolean;
+  threads: OwnChannelCommentThread[];
+}
+
 export interface YouTubeClient {
   searchVideoIds(
     token: string,
@@ -28,6 +52,10 @@ export interface YouTubeClient {
   getTopComments(token: string, videoId: string): Promise<{ disabled: boolean; comments: TopComment[] }>;
   insertComment(token: string, videoId: string, text: string): Promise<string>;
   getCommentStats(token: string, commentId: string): Promise<{ likeCount: number; replyCount: number }>;
+  getUploadsVideoIds(token: string, channelId: string): Promise<string[]>;
+  getCommentChannelId(token: string, commentId: string): Promise<string>;
+  listVideoComments(token: string, videoId: string): Promise<VideoComments>;
+  replyToComment(token: string, parentId: string, text: string): Promise<string>;
 }
 
 interface ApiError {
@@ -196,6 +224,197 @@ export function createYouTubeClient(fetchImpl: FetchLike = fetch): YouTubeClient
       };
       const replyCount = Number(repliesBody.pageInfo?.totalResults ?? repliesBody.items?.length ?? 0);
       return { likeCount, replyCount };
+    },
+
+    async getUploadsVideoIds(token, channelId) {
+      const channelResponse = await fetchImpl(
+        url('/channels', { part: 'contentDetails', id: channelId }),
+        { headers: headers(token) },
+      );
+      if (!channelResponse.ok) throw apiError(channelResponse, await readError(channelResponse));
+      const channelBody = (await channelResponse.json()) as {
+        items?: Array<{ contentDetails?: { relatedPlaylists?: { uploads?: string } } }>;
+      };
+      const uploads = channelBody.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+      if (!uploads) throw new Error(`YouTube API: no uploads playlist for channel ${channelId}`);
+
+      const ids: string[] = [];
+      let pageToken: string | undefined;
+      do {
+        const params: Record<string, string> = {
+          part: 'contentDetails',
+          playlistId: uploads,
+          maxResults: '50',
+        };
+        if (pageToken) params.pageToken = pageToken;
+        const response = await fetchImpl(url('/playlistItems', params), {
+          headers: headers(token),
+        });
+        if (!response.ok) throw apiError(response, await readError(response));
+        const body = (await response.json()) as {
+          nextPageToken?: string;
+          items?: Array<{ contentDetails?: { videoId?: string } }>;
+        };
+        for (const item of body.items ?? []) {
+          const id = item.contentDetails?.videoId;
+          if (typeof id === 'string' && id) ids.push(id);
+        }
+        pageToken = body.nextPageToken;
+      } while (pageToken);
+      return ids;
+    },
+
+    async getCommentChannelId(token, commentId) {
+      const response = await fetchImpl(
+        url('/comments', { part: 'snippet', id: commentId, textFormat: 'plainText' }),
+        { headers: headers(token) },
+      );
+      if (!response.ok) throw apiError(response, await readError(response));
+      const body = (await response.json()) as {
+        items?: Array<{ snippet?: { channelId?: string } }>;
+      };
+      const channelId = body.items?.[0]?.snippet?.channelId;
+      if (!channelId) throw new Error(`YouTube API: comment ${commentId} not found`);
+      return channelId;
+    },
+
+    async listVideoComments(token, videoId) {
+      async function fetchReplies(parentId: string): Promise<CommentReply[]> {
+        const replies: CommentReply[] = [];
+        let pageToken: string | undefined;
+        do {
+          const params: Record<string, string> = {
+            part: 'snippet',
+            parentId,
+            maxResults: '100',
+            textFormat: 'plainText',
+          };
+          if (pageToken) params.pageToken = pageToken;
+          const response = await fetchImpl(url('/comments', params), { headers: headers(token) });
+          if (!response.ok) throw apiError(response, await readError(response));
+          const body = (await response.json()) as {
+            nextPageToken?: string;
+            items?: Array<{
+              id?: string;
+              snippet?: {
+                authorDisplayName?: string;
+                authorChannelId?: { value?: string };
+                textDisplay?: string;
+                publishedAt?: string;
+              };
+            }>;
+          };
+          for (const item of body.items ?? []) {
+            const snippet = item.snippet;
+            replies.push({
+              commentId: item.id ?? '',
+              author: snippet?.authorDisplayName ?? '',
+              authorChannelId: snippet?.authorChannelId?.value ?? '',
+              text: snippet?.textDisplay ?? '',
+              publishedAt: snippet?.publishedAt ?? '',
+            });
+          }
+          pageToken = body.nextPageToken;
+        } while (pageToken);
+        return replies;
+      }
+
+      const threads: OwnChannelCommentThread[] = [];
+      let pageToken: string | undefined;
+      do {
+        const params: Record<string, string> = {
+          part: 'snippet,replies',
+          videoId,
+          maxResults: '100',
+          textFormat: 'plainText',
+          order: 'time',
+        };
+        if (pageToken) params.pageToken = pageToken;
+        const response = await fetchImpl(url('/commentThreads', params), {
+          headers: headers(token),
+        });
+        if (response.status === 403) {
+          const body = await readError(response);
+          if (body.error?.errors?.some((e) => e.reason === 'commentsDisabled')) {
+            return { disabled: true, threads: [] };
+          }
+          throw apiError(response, body);
+        }
+        if (!response.ok) throw apiError(response, await readError(response));
+        const body = (await response.json()) as {
+          nextPageToken?: string;
+          items?: Array<{
+            snippet?: {
+              totalReplyCount?: number;
+              topLevelComment?: {
+                id?: string;
+                snippet?: {
+                  videoId?: string;
+                  authorDisplayName?: string;
+                  authorChannelId?: { value?: string };
+                  textDisplay?: string;
+                  publishedAt?: string;
+                  likeCount?: number;
+                };
+              };
+            };
+            replies?: {
+              comments?: Array<{
+                id?: string;
+                snippet?: {
+                  authorDisplayName?: string;
+                  authorChannelId?: { value?: string };
+                  textDisplay?: string;
+                  publishedAt?: string;
+                };
+              }>;
+            };
+          }>;
+        };
+        for (const item of body.items ?? []) {
+          const top = item.snippet?.topLevelComment;
+          const snippet = top?.snippet;
+          const commentId = top?.id ?? '';
+          const inlineReplies: CommentReply[] = (item.replies?.comments ?? []).map((reply) => ({
+            commentId: reply.id ?? '',
+            author: reply.snippet?.authorDisplayName ?? '',
+            authorChannelId: reply.snippet?.authorChannelId?.value ?? '',
+            text: reply.snippet?.textDisplay ?? '',
+            publishedAt: reply.snippet?.publishedAt ?? '',
+          }));
+          const totalReplies = Number(item.snippet?.totalReplyCount ?? inlineReplies.length);
+          const replies =
+            commentId && totalReplies > inlineReplies.length
+              ? await fetchReplies(commentId)
+              : inlineReplies;
+          threads.push({
+            commentId,
+            videoId: snippet?.videoId ?? videoId,
+            author: snippet?.authorDisplayName ?? '',
+            authorChannelId: snippet?.authorChannelId?.value ?? '',
+            text: snippet?.textDisplay ?? '',
+            publishedAt: snippet?.publishedAt ?? '',
+            likeCount: Number(snippet?.likeCount ?? 0),
+            replies,
+          });
+        }
+        pageToken = body.nextPageToken;
+      } while (pageToken);
+      return { disabled: false, threads };
+    },
+
+    async replyToComment(token, parentId, text) {
+      const response = await fetchImpl(url('/comments', { part: 'snippet' }), {
+        method: 'POST',
+        headers: headers(token, true),
+        body: JSON.stringify({
+          snippet: { parentId, textOriginal: text },
+        }),
+      });
+      if (!response.ok) throw apiError(response, await readError(response));
+      const body = (await response.json()) as { id?: string };
+      if (!body.id) throw new Error('YouTube API: reply insert returned no id');
+      return body.id;
     },
   };
 }

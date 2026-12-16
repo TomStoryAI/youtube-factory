@@ -14,6 +14,7 @@ it('builds a complete upload skeleton', () => {
   expect(md).toContain('- [ ] Final render passes');
   expect(md).toContain('Predigt 002');
   expect(md).toContain('## Instagram Reel');
+  expect(md).toContain('## TikTok');
   expect(md).toContain('**Caption:**');
   expect(md).not.toContain('die-arche-des-bizeps');
 });

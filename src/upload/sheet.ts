@@ -26,6 +26,11 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 **Caption:**
 > <!-- Claude: 2-3 sentences in German deadpan preacher voice + hashtags for the Reel; same original MP4 -->
 
+## TikTok
+
+**Caption:**
+> <!-- Claude: 2-3 sentences in German deadpan preacher voice + hashtags for TikTok (gymtok etc.); same original MP4, max. 2200 chars -->
+
 ## Settings
 
 | Field | Value |
@@ -47,6 +52,7 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 - [ ] First frame readable as a hook without sound
 - [ ] AI disclosure enabled
 - [ ] Instagram Reel caption filled in under \`## Instagram Reel\`
+- [ ] TikTok caption filled in under \`## TikTok\`
 - [ ] Licensing checked for every asset
 `;
 }

@@ -26,6 +26,14 @@ Predigt 003 des Pumper Papstes.
 > Predigt 003 des Pumper Papstes. Teil 1 von 2.
 > #bodybuilding #gymtok #bibel #zehngebote #gymhumor #broses #meme #fitnesshumor
 
+## TikTok
+
+**Caption:**
+> In Fitland hob Broses die verbotene Hantel. Darunter: Testo. Sein Volk wurde rot, laut und überpumpt — doch die Kraft blieb aus.
+> Gott sprach aus dem Grillfeuer: zehn Gebote. Broses konnte nicht lesen. Also machte er einen Wettkampf daraus.
+> Predigt 003 des Pumper Papstes. Teil 1 von 2.
+> #bodybuilding #gymtok #bibel #zehngebote #gymhumor #broses #meme #fitnesshumor
+
 ## Settings
 
 | Field | Value |

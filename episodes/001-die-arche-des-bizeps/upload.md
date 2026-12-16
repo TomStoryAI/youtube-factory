@@ -25,6 +25,13 @@ Predigt 01 des Pumper Papstes. Keine Pose. Nur Hingabe.
 > Predigt 001 des Pumper Papstes.
 > #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
 
+## TikTok
+
+**Caption:**
+> Gott sprach: „Noah. Pump mir eine Arche." Wer Leg Day skippt, wird von Gott geskippt.
+> Predigt 001 des Pumper Papstes.
+> #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
+
 ## Settings
 
 | Field | Value |

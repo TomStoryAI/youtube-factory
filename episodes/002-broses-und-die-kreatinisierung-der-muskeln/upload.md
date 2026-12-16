@@ -23,6 +23,13 @@ Predigt 002 des Pumper Papstes.
 > Predigt 002 des Pumper Papstes. Wheymen.
 > #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
 
+## TikTok
+
+**Caption:**
+> Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
+> Predigt 002 des Pumper Papstes. Wheymen.
+> #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+
 ## Settings
 
 | Field | Value |
