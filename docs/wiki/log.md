@@ -2,6 +2,12 @@
 
 ## 2026-12-16
 
+**Konzept** Promo-Erfolg in [Entscheidungsprotokoll 2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)
+festgehalten: c-2026-12-16-13 („Der Geist ist willig. Die Brust ist williger.")
+auf dem Gym-Video von @Karimeals wurde vom Creator positiv beantwortet
+(„Deine Worte sind Musik in meinen Ohren 👂 🎶"); unsere Antwort „Und deine
+sind wie Whey in meinem Bizeps! :D" ist gepostet. [Skript-Treue](/rules/skript-treue.md)
+führt den Kommentar jetzt als erfolgreiches Beispiel. `draft`.
 **Konzept** Entscheidungsprotokoll [2026-12-15 — Batch 01](/decisions/2026-12-15-batch-01.md)
 angelegt: neun von zehn Vorschlägen abgelehnt („passte nicht"), einer
 angenommen. Neue Regel [Erst das Video, dann der Witz](/rules/erst-das-video.md)
