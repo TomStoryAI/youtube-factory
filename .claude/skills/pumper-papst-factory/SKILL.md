@@ -240,6 +240,22 @@ Schritt-Anleitung mit Copy-Paste-Texte liefern; Shorts-Cover im Handy wählen,
 deutsche Primetime planen, Playlist und angepinnten Kommentar zur vorherigen
 Predigt vorschlagen.
 
+**Instagram Reel (automatisch):** Einmalig `npm run instagram:auth` (Meta-App
+mit Instagram Login für `@pumperpapst`, App-ID/Secret/Redirect-URI in
+`.secrets/instagram-client.json`) und `cloudflared` installieren
+(`winget install Cloudflare.cloudflared`). Pro Episode:
+
+1. Im `upload.md` den Abschnitt `## Instagram Reel` mit der Caption füllen
+   (deutsch, Predigerstimme, Hashtags).
+2. `npm run episode:instagram -- <id>` (Dry-Run) ausführen und dem Menschen zeigen.
+3. Erst nach ausdrücklicher Freigabe (G5): `npm run episode:instagram -- <id> -- --send`.
+
+Der Befehl lädt `final.mp4` per lokalem Server + Cloudflare-Quick-Tunnel als
+Reel hoch, setzt `is_ai_generated=true`, prüft die Veröffentlichung und verweigert
+Doppel-Uploads über `content/instagram/history.jsonl`. Bei unklarem
+Publish-Status zuerst `@pumperpapst` prüfen, `--allow-repost` nur dann bewusst
+einsetzen.
+
 Kanal-Assets liegen unter `content/channel/`: Banner-JPG (2560×1440, < 6 MB),
 Profilbild-PNG (800×800) und 98×98-Icon.
 
