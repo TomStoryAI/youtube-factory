@@ -131,5 +131,23 @@ it('keeps history counts and warns when live promo stats fail', async () => {
 it('returns history promo counts untouched without a YouTube token', async () => {
   const promo = await collectPromoStats({ history, targets: [], token: null });
   expect(promo.comments.every((row) => row.live === false)).toBe(true);
-  expect(promo.warnings).toEqual([]);
+  expect(promo.warnings).toHaveLength(1);
+  expect(promo.warnings[0]).toContain('YouTube token unavailable');
+});
+
+it('redacts the token from live promo warning messages', async () => {
+  const promo = await collectPromoStats({
+    history,
+    targets: [],
+    token: 'yt-secret-token',
+    client: {
+      getCommentStats: async () => {
+        throw new Error('failed for yt-secret-token');
+      },
+    },
+  });
+
+  const warnings = promo.warnings.join(' ');
+  expect(warnings).not.toContain('yt-secret-token');
+  expect(warnings).toContain('[redacted]');
 });

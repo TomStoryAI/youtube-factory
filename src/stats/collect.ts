@@ -108,12 +108,18 @@ export async function collectDashboard(
     promoTask,
   ]);
 
+  const redactWarnings = <T extends { warnings: string[] }>(section: T): T => ({
+    ...section,
+    warnings: section.warnings.map((warning) => safeMessage(warning, tokens)),
+  });
+
   return {
     generatedAt: now().toISOString(),
     cached: false,
-    youtube: youtubeResult.status === 'fulfilled' ? youtubeResult.value : null,
-    instagram: instagramResult.status === 'fulfilled' ? instagramResult.value : null,
-    promo: promoResult.status === 'fulfilled' ? promoResult.value : null,
+    youtube: youtubeResult.status === 'fulfilled' ? redactWarnings(youtubeResult.value) : null,
+    instagram:
+      instagramResult.status === 'fulfilled' ? redactWarnings(instagramResult.value) : null,
+    promo: promoResult.status === 'fulfilled' ? redactWarnings(promoResult.value) : null,
     errors: {
       youtube:
         youtubeResult.status === 'fulfilled'

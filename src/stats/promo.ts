@@ -53,7 +53,12 @@ export async function collectPromoStats(input: {
 }): Promise<PromoStats> {
   const comments = buildPromoComments(input.history, input.targets);
   const warnings: string[] = [];
-  if (!input.token) return { comments, warnings };
+  if (!input.token) {
+    return {
+      comments,
+      warnings: ['YouTube token unavailable: showing last known promo stats.'],
+    };
+  }
 
   const client = input.client ?? createYouTubeClient();
   const token = input.token;
@@ -65,7 +70,8 @@ export async function collectPromoStats(input: {
         row.replies = stats.replyCount;
         row.live = true;
       } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
+        const raw = error instanceof Error ? error.message : String(error);
+        const message = raw.replaceAll(token, '[redacted]');
         warnings.push(`Promo comment ${row.commentId}: ${message}`);
       }
     }),

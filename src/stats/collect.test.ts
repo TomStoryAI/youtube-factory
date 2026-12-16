@@ -9,14 +9,19 @@ function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
 }
 
-function fixtureRoot(historyLines: unknown[] = []): string {
+function fixtureRoot(
+  historyLines: unknown[] = [],
+  targetsContent: string | null = '[]',
+): string {
   const root = mkdtempSync(join(tmpdir(), 'dashboard-'));
   mkdirSync(join(root, 'content', 'promo'), { recursive: true });
   writeFileSync(
     join(root, 'content', 'promo', 'history.jsonl'),
     historyLines.map((line) => JSON.stringify(line)).join('\n') + (historyLines.length ? '\n' : ''),
   );
-  writeFileSync(join(root, 'content', 'promo', 'targets.json'), '[]');
+  if (targetsContent !== null) {
+    writeFileSync(join(root, 'content', 'promo', 'targets.json'), targetsContent);
+  }
   return root;
 }
 
@@ -131,8 +136,8 @@ it('reports a missing Instagram token without breaking YouTube or promo', async 
   expect(data.promo?.comments[0].commentId).toBe('c1');
 });
 
-it('redacts tokens echoed by API errors', async () => {
-  const root = fixtureRoot([]);
+it('redacts tokens echoed by API errors including promo warnings', async () => {
+  const root = fixtureRoot([decision]);
   const fetchImpl: FetchLike = async (input) => {
     const url = new URL(input);
     if (url.hostname === 'www.googleapis.com') {
@@ -154,4 +159,42 @@ it('redacts tokens echoed by API errors', async () => {
   expect(serialized).not.toContain('ig-secret');
   expect(data.errors.youtube).toContain('[redacted]');
   expect(data.errors.instagram).toContain('[redacted]');
+  expect(data.promo?.warnings.join(' ')).toContain('[redacted]');
+});
+
+it('falls back to videoId when targets.json is missing or malformed while YouTube token is unavailable', async () => {
+  for (const targetsContent of [null, '{ not json']) {
+    const root = fixtureRoot([decision, statsRecord], targetsContent);
+    const fetchImpl: FetchLike = async () => {
+      throw new Error('unexpected fetch');
+    };
+
+    const data = await collectDashboard({
+      root,
+      fetchImpl,
+      now: () => new Date('2026-12-16T12:00:00Z'),
+      getYouTubeToken: async () => {
+        throw new Error('refresh token expired');
+      },
+      readInstagramToken: () => 'ig-secret',
+    });
+
+    expect(data.youtube).toBeNull();
+    expect(data.errors.youtube).toContain('refresh token expired');
+    expect(data.instagram).toBeNull();
+    expect(data.promo?.comments).toEqual([
+      {
+        commentId: 'c1',
+        videoId: 'v1',
+        videoTitle: 'v1',
+        videoUrl: 'https://www.youtube.com/watch?v=v1',
+        text: 'Wheymen',
+        likes: 4,
+        replies: 2,
+        live: false,
+      },
+    ]);
+    expect(data.promo?.warnings.join(' ')).toContain('YouTube token unavailable');
+    expect(JSON.stringify(data)).not.toContain('ig-secret');
+  }
 });

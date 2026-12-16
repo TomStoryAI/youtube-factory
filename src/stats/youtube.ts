@@ -8,14 +8,15 @@ interface ApiErrorBody {
   error?: { message?: string };
 }
 
-async function apiError(response: Response): Promise<Error> {
+async function apiError(response: Response, token: string): Promise<Error> {
   let body: ApiErrorBody = {};
   try {
     body = (await response.json()) as ApiErrorBody;
   } catch {
     // non-JSON body
   }
-  return new Error(`YouTube API ${response.status}: ${body.error?.message ?? 'request failed'}`);
+  const message = (body.error?.message ?? 'request failed').replaceAll(token, '[redacted]');
+  return new Error(`YouTube API ${response.status}: ${message}`);
 }
 
 export async function collectYouTubeStats(input: {
@@ -33,7 +34,7 @@ export async function collectYouTubeStats(input: {
     url('/channels', { part: 'snippet,statistics,contentDetails', id: channelId }),
     { headers },
   );
-  if (!channelResponse.ok) throw await apiError(channelResponse);
+  if (!channelResponse.ok) throw await apiError(channelResponse, input.token);
   const channelBody = (await channelResponse.json()) as {
     items?: Array<{
       id?: string;
@@ -57,7 +58,7 @@ export async function collectYouTubeStats(input: {
     };
     if (pageToken) params.pageToken = pageToken;
     const response = await fetchImpl(url('/playlistItems', params), { headers });
-    if (!response.ok) throw await apiError(response);
+    if (!response.ok) throw await apiError(response, input.token);
     const body = (await response.json()) as {
       nextPageToken?: string;
       items?: Array<{ contentDetails?: { videoId?: string } }>;
@@ -76,7 +77,7 @@ export async function collectYouTubeStats(input: {
       url('/videos', { part: 'snippet,statistics', id: chunk.join(',') }),
       { headers },
     );
-    if (!response.ok) throw await apiError(response);
+    if (!response.ok) throw await apiError(response, input.token);
     const body = (await response.json()) as {
       items?: Array<{
         id: string;

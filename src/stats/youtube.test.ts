@@ -75,9 +75,18 @@ it('throws a readable error when the channel request fails', async () => {
   const fetchImpl: FetchLike = async () =>
     jsonResponse({ error: { message: 'bad token' } }, 401);
 
-  await expect(collectYouTubeStats({ token: 'tok', fetchImpl })).rejects.toThrow(
+  await expect(collectYouTubeStats({ token: 'yt-secret-token', fetchImpl })).rejects.toThrow(
     'YouTube API 401: bad token',
   );
+});
+
+it('redacts the token from error messages', async () => {
+  const fetchImpl: FetchLike = async () =>
+    jsonResponse({ error: { message: 'bad yt-secret-token' } }, 401);
+
+  await expect(
+    collectYouTubeStats({ token: 'yt-secret-token', fetchImpl }),
+  ).rejects.toThrow('YouTube API 401: bad [redacted]');
 });
 
 it('throws when the channel has no uploads playlist', async () => {

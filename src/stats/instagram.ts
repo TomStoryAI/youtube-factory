@@ -3,6 +3,7 @@ import type { InstagramStats } from './types';
 
 export const GRAPH_FACEBOOK_BASE = 'https://graph.facebook.com/v27.0';
 export const DEFAULT_INSIGHTS_LIMIT = 20;
+const EXPECTED_INSIGHT_METRICS = ['views', 'reach', 'saved', 'shares', 'total_interactions'] as const;
 
 interface ApiErrorBody {
   error?: { message?: string };
@@ -118,6 +119,10 @@ export async function collectInstagramStats(input: {
         reel.saved = values.get('saved') ?? null;
         reel.shares = values.get('shares') ?? null;
         reel.interactions = values.get('total_interactions') ?? null;
+        const missing = EXPECTED_INSIGHT_METRICS.filter((name) => !values.has(name));
+        if (missing.length > 0) {
+          warnings.push(`Reel ${reel.id}: missing insights ${missing.join(', ')}`);
+        }
       } catch (error) {
         const message = redact(error instanceof Error ? error.message : String(error));
         warnings.push(`Reel ${reel.id}: ${message}`);

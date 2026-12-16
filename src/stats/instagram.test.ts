@@ -158,6 +158,35 @@ it('keeps a Reel with null insights and warns when its insights call fails', asy
   );
 });
 
+it('warns when a Reel insights response is missing metrics', async () => {
+  const { fetchImpl } = recordingFetch((url) => {
+    if (url.pathname.endsWith('/mNew/insights')) {
+      return jsonResponse({
+        data: [
+          { name: 'views', values: [{ value: 42 }] },
+          { name: 'reach', values: [{ value: 40 }] },
+        ],
+      });
+    }
+    return happyResponder(url);
+  });
+
+  const stats = await collectInstagramStats({ token: 'tok', fetchImpl });
+
+  expect(stats.reels[0].views).toBe(42);
+  expect(stats.reels[0].reach).toBe(40);
+  expect(stats.reels[0].saved).toBeNull();
+  expect(
+    stats.warnings.some(
+      (warning) =>
+        warning.includes('Reel mNew') &&
+        warning.includes('saved') &&
+        warning.includes('shares') &&
+        warning.includes('total_interactions'),
+    ),
+  ).toBe(true);
+});
+
 it('rejects an empty token with a setup error', async () => {
   await expect(collectInstagramStats({ token: '  ', fetchImpl: fetch })).rejects.toThrow(
     'Instagram token missing at .secrets/instagram-token.txt',
