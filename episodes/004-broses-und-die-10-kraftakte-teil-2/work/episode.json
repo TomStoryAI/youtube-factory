@@ -1,0 +1,257 @@
+{
+  "id": "004",
+  "title": "Broses und die heilige Spritze",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 5.04,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/jumpscare.mp3",
+          "at": 0.05,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 5.04,
+      "end": 8.72,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "03",
+      "start": 8.72,
+      "end": 12.08,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/03.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "04",
+      "start": 12.08,
+      "end": 15.6,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/04.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "05",
+      "start": 15.6,
+      "end": 19.28,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/05.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/man-kick.mp3",
+          "at": 15.65,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 19.28,
+      "end": 22.64,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "07",
+      "start": 22.64,
+      "end": 23.52,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/sheep-bleat.mp3",
+          "at": 22.74,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 23.52,
+      "end": 24.32,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/snake-hiss.mp3",
+          "at": 23.62,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 24.32,
+      "end": 25.52,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/elephant-trumpet.mp3",
+          "at": 24.42,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 25.52,
+      "end": 28.16,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/10.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/squeaky-toy.mp3",
+          "at": 25.72,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 28.16,
+      "end": 30.32,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "12",
+      "start": 30.32,
+      "end": 34.16,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/12.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "13",
+      "start": 34.16,
+      "end": 36.24,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/13.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/sniff.mp3",
+          "at": 34.26,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 36.24,
+      "end": 40.08,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/14.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "15",
+      "start": 40.08,
+      "end": 42.08,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "16",
+      "start": 42.08,
+      "end": 44.4,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/16.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "17",
+      "start": 44.4,
+      "end": 49.76,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/slap.mp3",
+          "at": 44.6,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "start": 49.76,
+      "end": 54.06,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/18.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "19",
+      "start": 54.06,
+      "end": 59,
+      "image": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/shots/picked/19.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/bass-drop.mp3",
+          "at": 54.26,
+          "gainDb": -6
+        }
+      ],
+      "overlays": [
+        {
+          "text": "TEIL 2: BROSES\nTEIL 3 FOLGT",
+          "start": 55.2,
+          "end": 59,
+          "style": "cta"
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/004-broses-und-die-10-kraftakte-teil-2/work/captions.json"
+}

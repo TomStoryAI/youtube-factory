@@ -1,0 +1,875 @@
+[
+  {
+    "text": "Broses",
+    "startMs": 0,
+    "endMs": 480,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 0,
+        "endMs": 480
+      }
+    ]
+  },
+  {
+    "text": "erstarrte",
+    "startMs": 560,
+    "endMs": 1320,
+    "tokens": [
+      {
+        "text": "erstarrte",
+        "startMs": 560,
+        "endMs": 1320
+      }
+    ]
+  },
+  {
+    "text": "und warf",
+    "startMs": 1440,
+    "endMs": 2160,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 1440,
+        "endMs": 1813
+      },
+      {
+        "text": "warf",
+        "startMs": 1840,
+        "endMs": 2160
+      }
+    ]
+  },
+  {
+    "text": "gleichzeitig die",
+    "startMs": 2240,
+    "endMs": 3040,
+    "tokens": [
+      {
+        "text": "gleichzeitig",
+        "startMs": 2240,
+        "endMs": 2960
+      },
+      {
+        "text": "die",
+        "startMs": 3000,
+        "endMs": 3040
+      }
+    ]
+  },
+  {
+    "text": "Steine durch die",
+    "startMs": 3120,
+    "endMs": 3840,
+    "tokens": [
+      {
+        "text": "Steine",
+        "startMs": 3120,
+        "endMs": 3520
+      },
+      {
+        "text": "durch",
+        "startMs": 3560,
+        "endMs": 3760
+      },
+      {
+        "text": "die",
+        "startMs": 3800,
+        "endMs": 3840
+      }
+    ]
+  },
+  {
+    "text": "Gegend.",
+    "startMs": 3920,
+    "endMs": 4400,
+    "tokens": [
+      {
+        "text": "Gegend.",
+        "startMs": 3920,
+        "endMs": 4400
+      }
+    ]
+  },
+  {
+    "text": "Eine",
+    "startMs": 5040,
+    "endMs": 5360,
+    "tokens": [
+      {
+        "text": "Eine",
+        "startMs": 5040,
+        "endMs": 5360
+      }
+    ]
+  },
+  {
+    "text": "goldene Spritze",
+    "startMs": 5520,
+    "endMs": 6640,
+    "tokens": [
+      {
+        "text": "goldene",
+        "startMs": 5520,
+        "endMs": 6000
+      },
+      {
+        "text": "Spritze",
+        "startMs": 6080,
+        "endMs": 6640
+      }
+    ]
+  },
+  {
+    "text": "auf einem Altar.",
+    "startMs": 6720,
+    "endMs": 7840,
+    "tokens": [
+      {
+        "text": "auf",
+        "startMs": 6720,
+        "endMs": 6800
+      },
+      {
+        "text": "einem",
+        "startMs": 6880,
+        "endMs": 7120
+      },
+      {
+        "text": "Altar.",
+        "startMs": 7200,
+        "endMs": 7840
+      }
+    ]
+  },
+  {
+    "text": "Seine Bros.",
+    "startMs": 8720,
+    "endMs": 9760,
+    "tokens": [
+      {
+        "text": "Seine",
+        "startMs": 8720,
+        "endMs": 9120
+      },
+      {
+        "text": "Bros.",
+        "startMs": 9200,
+        "endMs": 9760
+      }
+    ]
+  },
+  {
+    "text": "Und die",
+    "startMs": 10160,
+    "endMs": 10400,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 10160,
+        "endMs": 10240
+      },
+      {
+        "text": "die",
+        "startMs": 10320,
+        "endMs": 10400
+      }
+    ]
+  },
+  {
+    "text": "Weightlifting-Gurlz.",
+    "startMs": 10480,
+    "endMs": 11600,
+    "tokens": [
+      {
+        "text": "Weightlifting-Gurlz.",
+        "startMs": 10480,
+        "endMs": 11600
+      }
+    ]
+  },
+  {
+    "text": "Alle",
+    "startMs": 12080,
+    "endMs": 12400,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 12080,
+        "endMs": 12400
+      }
+    ]
+  },
+  {
+    "text": "blutrot.",
+    "startMs": 12560,
+    "endMs": 13360,
+    "tokens": [
+      {
+        "text": "blutrot.",
+        "startMs": 12560,
+        "endMs": 13360
+      }
+    ]
+  },
+  {
+    "text": "Alle auf Testo.",
+    "startMs": 13840,
+    "endMs": 14960,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 13840,
+        "endMs": 14080
+      },
+      {
+        "text": "auf",
+        "startMs": 14160,
+        "endMs": 14320
+      },
+      {
+        "text": "Testo.",
+        "startMs": 14400,
+        "endMs": 14960
+      }
+    ]
+  },
+  {
+    "text": "Da sprach",
+    "startMs": 15600,
+    "endMs": 16160,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 15600,
+        "endMs": 15760
+      },
+      {
+        "text": "sprach",
+        "startMs": 15880,
+        "endMs": 16160
+      }
+    ]
+  },
+  {
+    "text": "Broses:",
+    "startMs": 16240,
+    "endMs": 17040,
+    "tokens": [
+      {
+        "text": "Broses:",
+        "startMs": 16240,
+        "endMs": 17040
+      }
+    ]
+  },
+  {
+    "text": "Das ist ein",
+    "startMs": 17280,
+    "endMs": 17920,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 17280,
+        "endMs": 17520
+      },
+      {
+        "text": "ist",
+        "startMs": 17600,
+        "endMs": 17760
+      },
+      {
+        "text": "ein",
+        "startMs": 17840,
+        "endMs": 17920
+      }
+    ]
+  },
+  {
+    "text": "falscher Gott.",
+    "startMs": 18080,
+    "endMs": 18880,
+    "tokens": [
+      {
+        "text": "falscher",
+        "startMs": 18080,
+        "endMs": 18480
+      },
+      {
+        "text": "Gott.",
+        "startMs": 18560,
+        "endMs": 18880
+      }
+    ]
+  },
+  {
+    "text": "Und er griff in",
+    "startMs": 19280,
+    "endMs": 20000,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 19280,
+        "endMs": 19440
+      },
+      {
+        "text": "er",
+        "startMs": 19520,
+        "endMs": 19600
+      },
+      {
+        "text": "griff",
+        "startMs": 19640,
+        "endMs": 19840
+      },
+      {
+        "text": "in",
+        "startMs": 19920,
+        "endMs": 20000
+      }
+    ]
+  },
+  {
+    "text": "seinem Lendenschurz zu",
+    "startMs": 20080,
+    "endMs": 21280,
+    "tokens": [
+      {
+        "text": "seinem",
+        "startMs": 20080,
+        "endMs": 20320
+      },
+      {
+        "text": "Lendenschurz",
+        "startMs": 20360,
+        "endMs": 21120
+      },
+      {
+        "text": "zu",
+        "startMs": 21200,
+        "endMs": 21280
+      }
+    ]
+  },
+  {
+    "text": "Kuscheltieren.",
+    "startMs": 21360,
+    "endMs": 22360,
+    "tokens": [
+      {
+        "text": "Kuscheltieren.",
+        "startMs": 21360,
+        "endMs": 22360
+      }
+    ]
+  },
+  {
+    "text": "Schafe.",
+    "startMs": 22640,
+    "endMs": 23320,
+    "tokens": [
+      {
+        "text": "Schafe.",
+        "startMs": 22640,
+        "endMs": 23320
+      }
+    ]
+  },
+  {
+    "text": "Schlangen.",
+    "startMs": 23520,
+    "endMs": 24160,
+    "tokens": [
+      {
+        "text": "Schlangen.",
+        "startMs": 23520,
+        "endMs": 24160
+      }
+    ]
+  },
+  {
+    "text": "Elefanten.",
+    "startMs": 24320,
+    "endMs": 25120,
+    "tokens": [
+      {
+        "text": "Elefanten.",
+        "startMs": 24320,
+        "endMs": 25120
+      }
+    ]
+  },
+  {
+    "text": "Broses",
+    "startMs": 25520,
+    "endMs": 26000,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 25520,
+        "endMs": 26000
+      }
+    ]
+  },
+  {
+    "text": "warf sie",
+    "startMs": 26160,
+    "endMs": 26480,
+    "tokens": [
+      {
+        "text": "warf",
+        "startMs": 26160,
+        "endMs": 26320
+      },
+      {
+        "text": "sie",
+        "startMs": 26400,
+        "endMs": 26480
+      }
+    ]
+  },
+  {
+    "text": "mitten in die Menge.",
+    "startMs": 26640,
+    "endMs": 27600,
+    "tokens": [
+      {
+        "text": "mitten",
+        "startMs": 26640,
+        "endMs": 26960
+      },
+      {
+        "text": "in",
+        "startMs": 27000,
+        "endMs": 27040
+      },
+      {
+        "text": "die",
+        "startMs": 27120,
+        "endMs": 27200
+      },
+      {
+        "text": "Menge.",
+        "startMs": 27280,
+        "endMs": 27600
+      }
+    ]
+  },
+  {
+    "text": "Die Brosianer",
+    "startMs": 28160,
+    "endMs": 29040,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 28160,
+        "endMs": 28240
+      },
+      {
+        "text": "Brosianer",
+        "startMs": 28320,
+        "endMs": 29040
+      }
+    ]
+  },
+  {
+    "text": "kuschelten.",
+    "startMs": 29200,
+    "endMs": 30040,
+    "tokens": [
+      {
+        "text": "kuschelten.",
+        "startMs": 29200,
+        "endMs": 30040
+      }
+    ]
+  },
+  {
+    "text": "Broses",
+    "startMs": 30320,
+    "endMs": 30800,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 30320,
+        "endMs": 30800
+      }
+    ]
+  },
+  {
+    "text": "fächerte wie wild",
+    "startMs": 30960,
+    "endMs": 32000,
+    "tokens": [
+      {
+        "text": "fächerte",
+        "startMs": 30960,
+        "endMs": 31360
+      },
+      {
+        "text": "wie",
+        "startMs": 31440,
+        "endMs": 31600
+      },
+      {
+        "text": "wild",
+        "startMs": 31680,
+        "endMs": 32000
+      }
+    ]
+  },
+  {
+    "text": "Pfefferminze über seine",
+    "startMs": 32080,
+    "endMs": 33280,
+    "tokens": [
+      {
+        "text": "Pfefferminze",
+        "startMs": 32080,
+        "endMs": 32800
+      },
+      {
+        "text": "über",
+        "startMs": 32920,
+        "endMs": 33040
+      },
+      {
+        "text": "seine",
+        "startMs": 33080,
+        "endMs": 33280
+      }
+    ]
+  },
+  {
+    "text": "Jünger.",
+    "startMs": 33360,
+    "endMs": 33760,
+    "tokens": [
+      {
+        "text": "Jünger.",
+        "startMs": 33360,
+        "endMs": 33760
+      }
+    ]
+  },
+  {
+    "text": "Die Brosianer",
+    "startMs": 34160,
+    "endMs": 34960,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 34160,
+        "endMs": 34240
+      },
+      {
+        "text": "Brosianer",
+        "startMs": 34280,
+        "endMs": 34960
+      }
+    ]
+  },
+  {
+    "text": "schnupperten.",
+    "startMs": 35120,
+    "endMs": 35760,
+    "tokens": [
+      {
+        "text": "schnupperten.",
+        "startMs": 35120,
+        "endMs": 35760
+      }
+    ]
+  },
+  {
+    "text": "Broses hielt Messen",
+    "startMs": 36240,
+    "endMs": 37440,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 36240,
+        "endMs": 36720
+      },
+      {
+        "text": "hielt",
+        "startMs": 36800,
+        "endMs": 37040
+      },
+      {
+        "text": "Messen",
+        "startMs": 37120,
+        "endMs": 37440
+      }
+    ]
+  },
+  {
+    "text": "ab",
+    "startMs": 37520,
+    "endMs": 37680,
+    "tokens": [
+      {
+        "text": "ab",
+        "startMs": 37520,
+        "endMs": 37680
+      }
+    ]
+  },
+  {
+    "text": "und redete über seine",
+    "startMs": 37920,
+    "endMs": 39040,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 37920,
+        "endMs": 38080
+      },
+      {
+        "text": "redete",
+        "startMs": 38160,
+        "endMs": 38560
+      },
+      {
+        "text": "über",
+        "startMs": 38680,
+        "endMs": 38800
+      },
+      {
+        "text": "seine",
+        "startMs": 38840,
+        "endMs": 39040
+      }
+    ]
+  },
+  {
+    "text": "Gefühle.",
+    "startMs": 39120,
+    "endMs": 39680,
+    "tokens": [
+      {
+        "text": "Gefühle.",
+        "startMs": 39120,
+        "endMs": 39680
+      }
+    ]
+  },
+  {
+    "text": "Die Brosianer",
+    "startMs": 40080,
+    "endMs": 40960,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 40080,
+        "endMs": 40160
+      },
+      {
+        "text": "Brosianer",
+        "startMs": 40240,
+        "endMs": 40960
+      }
+    ]
+  },
+  {
+    "text": "weinten.",
+    "startMs": 41040,
+    "endMs": 41840,
+    "tokens": [
+      {
+        "text": "weinten.",
+        "startMs": 41040,
+        "endMs": 41840
+      }
+    ]
+  },
+  {
+    "text": "Die Weightlifting-Gurlz",
+    "startMs": 42080,
+    "endMs": 43280,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 42080,
+        "endMs": 42160
+      },
+      {
+        "text": "Weightlifting-Gurlz",
+        "startMs": 42240,
+        "endMs": 43280
+      }
+    ]
+  },
+  {
+    "text": "nickten.",
+    "startMs": 43360,
+    "endMs": 44120,
+    "tokens": [
+      {
+        "text": "nickten.",
+        "startMs": 43360,
+        "endMs": 44120
+      }
+    ]
+  },
+  {
+    "text": "Als alle",
+    "startMs": 44400,
+    "endMs": 44880,
+    "tokens": [
+      {
+        "text": "Als",
+        "startMs": 44400,
+        "endMs": 44640
+      },
+      {
+        "text": "alle",
+        "startMs": 44720,
+        "endMs": 44880
+      }
+    ]
+  },
+  {
+    "text": "runtergekommen",
+    "startMs": 44960,
+    "endMs": 45680,
+    "tokens": [
+      {
+        "text": "runtergekommen",
+        "startMs": 44960,
+        "endMs": 45680
+      }
+    ]
+  },
+  {
+    "text": "waren, gab",
+    "startMs": 45760,
+    "endMs": 46640,
+    "tokens": [
+      {
+        "text": "waren,",
+        "startMs": 45760,
+        "endMs": 46400
+      },
+      {
+        "text": "gab",
+        "startMs": 46440,
+        "endMs": 46640
+      }
+    ]
+  },
+  {
+    "text": "Broses jedem",
+    "startMs": 46680,
+    "endMs": 47680,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 46680,
+        "endMs": 47200
+      },
+      {
+        "text": "jedem",
+        "startMs": 47280,
+        "endMs": 47680
+      }
+    ]
+  },
+  {
+    "text": "eine ordentliche",
+    "startMs": 47720,
+    "endMs": 48640,
+    "tokens": [
+      {
+        "text": "eine",
+        "startMs": 47720,
+        "endMs": 48080
+      },
+      {
+        "text": "ordentliche",
+        "startMs": 48160,
+        "endMs": 48640
+      }
+    ]
+  },
+  {
+    "text": "Handkante.",
+    "startMs": 48720,
+    "endMs": 49560,
+    "tokens": [
+      {
+        "text": "Handkante.",
+        "startMs": 48720,
+        "endMs": 49560
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 49760,
+    "endMs": 50400,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 49760,
+        "endMs": 49920
+      },
+      {
+        "text": "siehe:",
+        "startMs": 50000,
+        "endMs": 50400
+      }
+    ]
+  },
+  {
+    "text": "Alle waren wieder auf",
+    "startMs": 50880,
+    "endMs": 52080,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 50880,
+        "endMs": 51120
+      },
+      {
+        "text": "waren",
+        "startMs": 51200,
+        "endMs": 51520
+      },
+      {
+        "text": "wieder",
+        "startMs": 51600,
+        "endMs": 51840
+      },
+      {
+        "text": "auf",
+        "startMs": 51920,
+        "endMs": 52080
+      }
+    ]
+  },
+  {
+    "text": "Kurs",
+    "startMs": 52160,
+    "endMs": 52480,
+    "tokens": [
+      {
+        "text": "Kurs",
+        "startMs": 52160,
+        "endMs": 52480
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 54060,
+    "endMs": 54860,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 54060,
+        "endMs": 54860
+      }
+    ]
+  }
+]
