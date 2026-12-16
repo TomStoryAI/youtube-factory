@@ -28,12 +28,16 @@
     "instagram:auth": "tsx src/cli/instagram-auth.ts",
     "episode:instagram": "tsx src/cli/episode-instagram.ts",
     "episode:instagram:web": "node tools/instagram-upload/upload.mjs",
+    "episode:tiktok": "node tools/tiktok-upload/upload.mjs",
+    "comments:list": "tsx src/cli/comments-list.ts",
+    "comments:reply": "tsx src/cli/comments-reply.ts",
     "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts",
     "promo:auth": "tsx src/cli/promo-auth.ts",
     "promo:find": "tsx src/cli/promo-find.ts",
     "promo:context": "tsx src/cli/promo-context.ts",
     "promo:post": "tsx src/cli/promo-post.ts",
-    "promo:stats": "tsx src/cli/promo-stats.ts"
+    "promo:stats": "tsx src/cli/promo-stats.ts",
+    "dashboard": "tsx src/cli/dashboard.ts"
   },
   "keywords": [],
   "author": "",
