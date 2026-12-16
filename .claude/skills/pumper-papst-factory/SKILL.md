@@ -59,7 +59,7 @@ Beide Dateien füllen:
 
 ## Stage 2 — Shot-Plan
 
-`episodes/<id>-<slug>/work/plan.json` mit 14–18 Shots aus Skript und Look-Bible schreiben.
+`episodes/<id>-<slug>/work/plan.json` mit 14–26 Shots aus Skript und Look-Bible schreiben.
 Jeder Shot braucht `id`, `beat`, `scriptLine`, `keywords`, `prompt`, `refs`,
 `motion`, optional `sfx`/`durationHint`. Jeder Prompt enthält den `styleSuffix`
 des Plans wörtlich; Prompts auf Deutsch, der Suffix bleibt englisch.
@@ -233,28 +233,85 @@ npm run episode:upload -- <id> --force
 ```
 
 `episode:new` hat `episodes/<id>-<slug>/upload.md` angelegt, daher braucht der erste Refresh
-`--force`. Wenn der CLI-Aufruf von der Umgebung blockiert wird: Die Datei ist
-nur ein Markdown-Upload-Sheet und darf direkt bearbeitet werden — der Mensch
-lädt manuell in YouTube Studio hoch, es gibt keinen API-Upload. Schritt-für-
-Schritt-Anleitung mit Copy-Paste-Texte liefern; Shorts-Cover im Handy wählen,
-deutsche Primetime planen, Playlist und angepinnten Kommentar zur vorherigen
-Predigt vorschlagen.
+`--force`. Das Sheet ist ein Markdown-Upload-Sheet und darf direkt bearbeitet werden.
 
-**Instagram Reel (automatisch):** Einmalig `npm run instagram:auth` (Meta-App
-mit Instagram Login für `@pumperpapst`, App-ID/Secret/Redirect-URI in
-`.secrets/instagram-client.json`) und `cloudflared` installieren
-(`winget install Cloudflare.cloudflared`). Pro Episode:
+**Automatischer Release via Playwright (Chrome/CDP):** Nach G4-Freigabe des Cuts
+(„release"/„veröffentlichen") die gewählten Metadaten zusätzlich als
+`episodes/<id>-<slug>/work/upload.json` ablegen (Titel, Beschreibung, Tags,
+`language: "Deutsch"`, `category: "Comedy"`, `alteredContent: true`,
+`visibility: "public"`):
+
+```json
+{
+  "title": "Broses und die 10 Kraftakte | Predigt 003",
+  "description": "…",
+  "tags": ["Pumper Papst", "Broses", "Predigt", "Shorts"],
+  "category": "Comedy",
+  "language": "Deutsch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public"
+}
+```
+
+Dann hochladen und veröffentlichen:
+
+```bash
+npm run episode:release -- <id>
+```
+
+- Nutzt `tools/youtube-upload/upload.mjs` mit `playwright-core` über
+  `chromium.connectOverCDP('http://127.0.0.1:9222')` (Setup und Details:
+  `tools/youtube-upload/README.md`). Chrome läuft mit demselben Profil wie
+  Gemini (`%TEMP%\gemini-cdp-profile`) und ist bei Google mit Zugriff auf die
+  Markenkanal-Seite **Pumper Papst** (`UCDYuYD2jEMrWHX7BQssVc0w`, aus
+  `content/promo/config.json`) angemeldet; das Tool startet Chrome bei Bedarf
+  selbst und prüft die Kanal-ID. Die Markenkanal-Seite in Studio direkt öffnen
+  (`/channel/<id>/videos/upload`) — das Profil steht sonst auf dem privaten
+  Kanal „Tom Story".
+- Große Dateien (> 50 MB) werden per CDP `DOM.setFileInputFiles` übergeben,
+  weil Playwrights `setInputFiles` über CDP bei > 50 MB abbricht.
+- Das Tool füllt Titel, Beschreibung, Zielgruppe „nicht für Kinder",
+  erweiterte Einstellungen (Tags, keine bezahlte Werbung, KI-Kennzeichnung
+  „Ja", Videosprache Deutsch), wartet Upload/Verarbeitung/Vorabprüfung ab,
+  wählt die Sichtbarkeit und klickt „Veröffentlichen"/„Speichern".
+- Danach verifiziert es per oEmbed und (mit `.secrets/youtube-oauth.json`)
+  per YouTube Data API (`privacyStatus`/`processingStatus`) und schreibt
+  `work/release.json`. Den finalen Link (Shorts-URL) und die oEmbed-/API-
+  Bestätigung berichten.
+- Existiert `work/release.json`, verweigert das Tool einen erneuten Upload
+  (Schutz vor Duplikaten); `--force` nur, wenn wirklich ein neues Video
+  hochgeladen werden soll.
+- Warum nicht YouTube Data API? Der bestehende OAuth-Token hat nur
+  `youtube.force-ssl`; `videos.insert` bräuchte `youtube.upload` und ein
+  auditiertes Google-Cloud-Projekt (unverifizierte Projekte werden von
+  YouTube auf „privat" gesperrt). Die Data API bleibt für Verifikation und Promo.
+- Danach Shorts-Cover im Handy wählen (Desktop-Studio setzt keine
+  Shorts-Cover), Playlist und angepinnten Kommentar zur vorherigen Predigt
+  setzen, sofern der Mensch es nicht schon beim Upload erledigt hat.
+- Fallback ohne Automation: In YouTube Studio (Kanal Pumper Papst) manuell
+  hochladen; `upload.md` als Copy-Paste-Vorlage nutzen.
+
+**Instagram Reel (automatisch via Playwright, Standardweg):** Nutzt denselben
+CDP-Chrome-Profil wie YouTube/Gemini (`--remote-debugging-port=9222`), der als
+`@pumperpapst` eingeloggt sein muss. Pro Episode:
 
 1. Im `upload.md` den Abschnitt `## Instagram Reel` mit der Caption füllen
    (deutsch, Predigerstimme, Hashtags).
-2. `npm run episode:instagram -- <id>` (Dry-Run) ausführen und dem Menschen zeigen.
-3. Erst nach ausdrücklicher Freigabe (G5): `npm run episode:instagram -- <id> -- --send`.
+2. Dry-Run: `node tools/instagram-upload/upload.mjs <id> --dry-run` bzw.
+   `npm run episode:instagram:web -- <id> --dry-run` und dem Menschen zeigen.
+3. Erst nach ausdrücklicher Freigabe (G5): `npm run episode:instagram:web -- <id>`.
 
-Der Befehl lädt `final.mp4` per lokalem Server + Cloudflare-Quick-Tunnel als
-Reel hoch, setzt `is_ai_generated=true`, prüft die Veröffentlichung und verweigert
-Doppel-Uploads über `content/instagram/history.jsonl`. Bei unklarem
-Publish-Status zuerst `@pumperpapst` prüfen, `--allow-repost` nur dann bewusst
-einsetzen.
+Das Tool öffnet den Instagram-Web-Composer, übergibt `final.mp4` per CDP,
+setzt die Caption, aktiviert das **KI-Label**, lässt „Auf Facebook teilen" aus,
+wartet auf die echte Bestätigung „Dein Reel wurde geteilt" (Transcoding dauert
+ggf. Minuten — Seite nicht neu laden) und schreibt den Permalink in
+`content/instagram/history.jsonl`. Doppel-Uploads werden verweigert
+(`--force` nur bewusst). Setup/Details: `tools/instagram-upload/README.md`.
+Die API-Variante `episode:instagram` (Instagram Login + cloudflared) ist
+weiterhin im Repo, passt aber nicht zur aktuellen Unified-Login-App
+„PumperPapst Publisher" und ist nicht der Standardweg.
 
 Kanal-Assets liegen unter `content/channel/`: Banner-JPG (2560×1440, < 6 MB),
 Profilbild-PNG (800×800) und 98×98-Icon.

@@ -24,8 +24,10 @@
     "episode:timeline": "tsx src/cli/episode-timeline.ts",
     "episode:build": "tsx src/cli/episode-build.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts",
+    "episode:release": "node tools/youtube-upload/upload.mjs",
     "instagram:auth": "tsx src/cli/instagram-auth.ts",
     "episode:instagram": "tsx src/cli/episode-instagram.ts",
+    "episode:instagram:web": "node tools/instagram-upload/upload.mjs",
     "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts",
     "promo:auth": "tsx src/cli/promo-auth.ts",
     "promo:find": "tsx src/cli/promo-find.ts",
@@ -54,6 +56,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

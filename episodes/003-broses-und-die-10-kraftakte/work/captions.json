@@ -1,0 +1,1339 @@
+[
+  {
+    "text": "In Fitland hob Broses",
+    "startMs": 0,
+    "endMs": 1610,
+    "tokens": [
+      {
+        "text": "In",
+        "startMs": 0,
+        "endMs": 170
+      },
+      {
+        "text": "Fitland",
+        "startMs": 250,
+        "endMs": 800
+      },
+      {
+        "text": "hob",
+        "startMs": 830,
+        "endMs": 1080
+      },
+      {
+        "text": "Broses",
+        "startMs": 1080,
+        "endMs": 1610
+      }
+    ]
+  },
+  {
+    "text": "die verbotene Hantel.",
+    "startMs": 1610,
+    "endMs": 3560,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 1610,
+        "endMs": 1820
+      },
+      {
+        "text": "verbotene",
+        "startMs": 1910,
+        "endMs": 2700
+      },
+      {
+        "text": "Hantel.",
+        "startMs": 2700,
+        "endMs": 3560
+      }
+    ]
+  },
+  {
+    "text": "Darunter lag er verbuddelt:",
+    "startMs": 3820,
+    "endMs": 5700,
+    "tokens": [
+      {
+        "text": "Darunter",
+        "startMs": 3820,
+        "endMs": 4260
+      },
+      {
+        "text": "lag",
+        "startMs": 4260,
+        "endMs": 4520
+      },
+      {
+        "text": "er",
+        "startMs": 4520,
+        "endMs": 4690
+      },
+      {
+        "text": "verbuddelt:",
+        "startMs": 4690,
+        "endMs": 5700
+      }
+    ]
+  },
+  {
+    "text": "der verbotene Nektar.",
+    "startMs": 6210,
+    "endMs": 8490,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 6210,
+        "endMs": 6400
+      },
+      {
+        "text": "verbotene",
+        "startMs": 6420,
+        "endMs": 7200
+      },
+      {
+        "text": "Nektar.",
+        "startMs": 7200,
+        "endMs": 8400
+      }
+    ]
+  },
+  {
+    "text": "Eine Spritze.",
+    "startMs": 8490,
+    "endMs": 10490,
+    "tokens": [
+      {
+        "text": "Eine",
+        "startMs": 8490,
+        "endMs": 9060
+      },
+      {
+        "text": "Spritze.",
+        "startMs": 9060,
+        "endMs": 10490
+      }
+    ]
+  },
+  {
+    "text": "Testo.",
+    "startMs": 10490,
+    "endMs": 11510,
+    "tokens": [
+      {
+        "text": "Testo.",
+        "startMs": 10490,
+        "endMs": 11440
+      }
+    ]
+  },
+  {
+    "text": "Broses gab die Spritze",
+    "startMs": 11510,
+    "endMs": 13080,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 11510,
+        "endMs": 11940
+      },
+      {
+        "text": "gab",
+        "startMs": 11960,
+        "endMs": 12220
+      },
+      {
+        "text": "die",
+        "startMs": 12220,
+        "endMs": 12480
+      },
+      {
+        "text": "Spritze",
+        "startMs": 12480,
+        "endMs": 13080
+      }
+    ]
+  },
+  {
+    "text": "seinem Volk.",
+    "startMs": 13080,
+    "endMs": 14370,
+    "tokens": [
+      {
+        "text": "seinem",
+        "startMs": 13080,
+        "endMs": 13590
+      },
+      {
+        "text": "Volk.",
+        "startMs": 13590,
+        "endMs": 14280
+      }
+    ]
+  },
+  {
+    "text": "Alle hatten schnell",
+    "startMs": 14370,
+    "endMs": 15590,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 14370,
+        "endMs": 14590
+      },
+      {
+        "text": "hatten",
+        "startMs": 14590,
+        "endMs": 15040
+      },
+      {
+        "text": "schnell",
+        "startMs": 15070,
+        "endMs": 15590
+      }
+    ]
+  },
+  {
+    "text": "einen schrecklichen Pump.",
+    "startMs": 15590,
+    "endMs": 17630,
+    "tokens": [
+      {
+        "text": "einen",
+        "startMs": 15590,
+        "endMs": 15980
+      },
+      {
+        "text": "schrecklichen",
+        "startMs": 15980,
+        "endMs": 16980
+      },
+      {
+        "text": "Pump.",
+        "startMs": 16980,
+        "endMs": 17560
+      }
+    ]
+  },
+  {
+    "text": "Sie waren Rot.",
+    "startMs": 17630,
+    "endMs": 18990,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 17630,
+        "endMs": 17890
+      },
+      {
+        "text": "waren",
+        "startMs": 17890,
+        "endMs": 18420
+      },
+      {
+        "text": "Rot.",
+        "startMs": 18420,
+        "endMs": 18990
+      }
+    ]
+  },
+  {
+    "text": "Sie waren Laut.",
+    "startMs": 18990,
+    "endMs": 20530,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 18990,
+        "endMs": 19320
+      },
+      {
+        "text": "waren",
+        "startMs": 19320,
+        "endMs": 19770
+      },
+      {
+        "text": "Laut.",
+        "startMs": 20240,
+        "endMs": 20530
+      }
+    ]
+  },
+  {
+    "text": "Sie waren Testo.",
+    "startMs": 20530,
+    "endMs": 22380,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 20530,
+        "endMs": 20830
+      },
+      {
+        "text": "waren",
+        "startMs": 21000,
+        "endMs": 21410
+      },
+      {
+        "text": "Testo.",
+        "startMs": 21410,
+        "endMs": 22320
+      }
+    ]
+  },
+  {
+    "text": "Aber die Kraft blieb aus.",
+    "startMs": 22380,
+    "endMs": 24720,
+    "tokens": [
+      {
+        "text": "Aber",
+        "startMs": 22380,
+        "endMs": 22720
+      },
+      {
+        "text": "die",
+        "startMs": 22780,
+        "endMs": 23020
+      },
+      {
+        "text": "Kraft",
+        "startMs": 23040,
+        "endMs": 23500
+      },
+      {
+        "text": "blieb",
+        "startMs": 23550,
+        "endMs": 24040
+      },
+      {
+        "text": "aus.",
+        "startMs": 24040,
+        "endMs": 24680
+      }
+    ]
+  },
+  {
+    "text": "Nur echtes Training",
+    "startMs": 24720,
+    "endMs": 26330,
+    "tokens": [
+      {
+        "text": "Nur",
+        "startMs": 24720,
+        "endMs": 24970
+      },
+      {
+        "text": "echtes",
+        "startMs": 24970,
+        "endMs": 25550
+      },
+      {
+        "text": "Training",
+        "startMs": 25550,
+        "endMs": 26330
+      }
+    ]
+  },
+  {
+    "text": "macht echte Muskeln.",
+    "startMs": 26330,
+    "endMs": 28310,
+    "tokens": [
+      {
+        "text": "macht",
+        "startMs": 26330,
+        "endMs": 26820
+      },
+      {
+        "text": "echte",
+        "startMs": 26820,
+        "endMs": 27260
+      },
+      {
+        "text": "Muskeln.",
+        "startMs": 27280,
+        "endMs": 28270
+      }
+    ]
+  },
+  {
+    "text": "Auch Broses gab sich",
+    "startMs": 28310,
+    "endMs": 29920,
+    "tokens": [
+      {
+        "text": "Auch",
+        "startMs": 28310,
+        "endMs": 28660
+      },
+      {
+        "text": "Broses",
+        "startMs": 28660,
+        "endMs": 29240
+      },
+      {
+        "text": "gab",
+        "startMs": 29240,
+        "endMs": 29530
+      },
+      {
+        "text": "sich",
+        "startMs": 29530,
+        "endMs": 29920
+      }
+    ]
+  },
+  {
+    "text": "Testo.",
+    "startMs": 29920,
+    "endMs": 30820,
+    "tokens": [
+      {
+        "text": "Testo.",
+        "startMs": 29920,
+        "endMs": 30760
+      }
+    ]
+  },
+  {
+    "text": "Er wurde rot.",
+    "startMs": 30820,
+    "endMs": 32020,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 30820,
+        "endMs": 30940
+      },
+      {
+        "text": "wurde",
+        "startMs": 30940,
+        "endMs": 31400
+      },
+      {
+        "text": "rot.",
+        "startMs": 31400,
+        "endMs": 31770
+      }
+    ]
+  },
+  {
+    "text": "Er wurde wütend.",
+    "startMs": 32020,
+    "endMs": 33420,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 32020,
+        "endMs": 32030
+      },
+      {
+        "text": "wurde",
+        "startMs": 32050,
+        "endMs": 32490
+      },
+      {
+        "text": "wütend.",
+        "startMs": 32490,
+        "endMs": 33360
+      }
+    ]
+  },
+  {
+    "text": "Die Adern traten hervor.",
+    "startMs": 33420,
+    "endMs": 35520,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 33420,
+        "endMs": 33660
+      },
+      {
+        "text": "Adern",
+        "startMs": 33660,
+        "endMs": 34150
+      },
+      {
+        "text": "traten",
+        "startMs": 34150,
+        "endMs": 34730
+      },
+      {
+        "text": "hervor.",
+        "startMs": 34750,
+        "endMs": 35400
+      }
+    ]
+  },
+  {
+    "text": "Und er brüllte",
+    "startMs": 35520,
+    "endMs": 36890,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 35520,
+        "endMs": 35740
+      },
+      {
+        "text": "er",
+        "startMs": 35740,
+        "endMs": 35890
+      },
+      {
+        "text": "brüllte",
+        "startMs": 35980,
+        "endMs": 36890
+      }
+    ]
+  },
+  {
+    "text": "die Berge an.",
+    "startMs": 36890,
+    "endMs": 38460,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 36890,
+        "endMs": 37200
+      },
+      {
+        "text": "Berge",
+        "startMs": 37220,
+        "endMs": 37800
+      },
+      {
+        "text": "an.",
+        "startMs": 37800,
+        "endMs": 38400
+      }
+    ]
+  },
+  {
+    "text": "Eines Abends grillte er",
+    "startMs": 38460,
+    "endMs": 40100,
+    "tokens": [
+      {
+        "text": "Eines",
+        "startMs": 38460,
+        "endMs": 38750
+      },
+      {
+        "text": "Abends",
+        "startMs": 38880,
+        "endMs": 39320
+      },
+      {
+        "text": "grillte",
+        "startMs": 39340,
+        "endMs": 39900
+      },
+      {
+        "text": "er",
+        "startMs": 39920,
+        "endMs": 40100
+      }
+    ]
+  },
+  {
+    "text": "wütend über offenem Feuer.",
+    "startMs": 40100,
+    "endMs": 42560,
+    "tokens": [
+      {
+        "text": "wütend",
+        "startMs": 40100,
+        "endMs": 40640
+      },
+      {
+        "text": "über",
+        "startMs": 40720,
+        "endMs": 41100
+      },
+      {
+        "text": "offenem",
+        "startMs": 41110,
+        "endMs": 41700
+      },
+      {
+        "text": "Feuer.",
+        "startMs": 41700,
+        "endMs": 42480
+      }
+    ]
+  },
+  {
+    "text": "Aus Versehen warf er",
+    "startMs": 42560,
+    "endMs": 43840,
+    "tokens": [
+      {
+        "text": "Aus",
+        "startMs": 42560,
+        "endMs": 42720
+      },
+      {
+        "text": "Versehen",
+        "startMs": 42720,
+        "endMs": 43360
+      },
+      {
+        "text": "warf",
+        "startMs": 43360,
+        "endMs": 43650
+      },
+      {
+        "text": "er",
+        "startMs": 43700,
+        "endMs": 43830
+      }
+    ]
+  },
+  {
+    "text": "einen Busch hinein.",
+    "startMs": 43840,
+    "endMs": 45480,
+    "tokens": [
+      {
+        "text": "einen",
+        "startMs": 43840,
+        "endMs": 44240
+      },
+      {
+        "text": "Busch",
+        "startMs": 44240,
+        "endMs": 44640
+      },
+      {
+        "text": "hinein.",
+        "startMs": 44640,
+        "endMs": 45400
+      }
+    ]
+  },
+  {
+    "text": "Der Busch brannte.",
+    "startMs": 45480,
+    "endMs": 47270,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 45480,
+        "endMs": 45760
+      },
+      {
+        "text": "Busch",
+        "startMs": 45760,
+        "endMs": 46350
+      },
+      {
+        "text": "brannte.",
+        "startMs": 46350,
+        "endMs": 47200
+      }
+    ]
+  },
+  {
+    "text": "Und aus der Flamme",
+    "startMs": 47270,
+    "endMs": 48250,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 47270,
+        "endMs": 47410
+      },
+      {
+        "text": "aus",
+        "startMs": 47410,
+        "endMs": 47620
+      },
+      {
+        "text": "der",
+        "startMs": 47620,
+        "endMs": 47830
+      },
+      {
+        "text": "Flamme",
+        "startMs": 47870,
+        "endMs": 48220
+      }
+    ]
+  },
+  {
+    "text": "sprach Gott: Yo.",
+    "startMs": 48250,
+    "endMs": 50040,
+    "tokens": [
+      {
+        "text": "sprach",
+        "startMs": 48250,
+        "endMs": 48590
+      },
+      {
+        "text": "Gott:",
+        "startMs": 48730,
+        "endMs": 49600
+      },
+      {
+        "text": "Yo.",
+        "startMs": 49680,
+        "endMs": 50040
+      }
+    ]
+  },
+  {
+    "text": "Ich habe zehn Gebote",
+    "startMs": 50040,
+    "endMs": 51580,
+    "tokens": [
+      {
+        "text": "Ich",
+        "startMs": 50040,
+        "endMs": 50120
+      },
+      {
+        "text": "habe",
+        "startMs": 50660,
+        "endMs": 50680
+      },
+      {
+        "text": "zehn",
+        "startMs": 50790,
+        "endMs": 51040
+      },
+      {
+        "text": "Gebote",
+        "startMs": 51040,
+        "endMs": 51580
+      }
+    ]
+  },
+  {
+    "text": "für dich niedergeschrieben.",
+    "startMs": 51580,
+    "endMs": 54130,
+    "tokens": [
+      {
+        "text": "für",
+        "startMs": 51580,
+        "endMs": 51940
+      },
+      {
+        "text": "dich",
+        "startMs": 51940,
+        "endMs": 52290
+      },
+      {
+        "text": "niedergeschrieben.",
+        "startMs": 52300,
+        "endMs": 54130
+      }
+    ]
+  },
+  {
+    "text": "Oben auf dem Berg.",
+    "startMs": 54130,
+    "endMs": 56000,
+    "tokens": [
+      {
+        "text": "Oben",
+        "startMs": 54130,
+        "endMs": 54490
+      },
+      {
+        "text": "auf",
+        "startMs": 54490,
+        "endMs": 54760
+      },
+      {
+        "text": "dem",
+        "startMs": 54760,
+        "endMs": 54990
+      },
+      {
+        "text": "Berg.",
+        "startMs": 54990,
+        "endMs": 55880
+      }
+    ]
+  },
+  {
+    "text": "Widerwillig stapfte Broses",
+    "startMs": 56000,
+    "endMs": 58150,
+    "tokens": [
+      {
+        "text": "Widerwillig",
+        "startMs": 56000,
+        "endMs": 57020
+      },
+      {
+        "text": "stapfte",
+        "startMs": 57020,
+        "endMs": 57630
+      },
+      {
+        "text": "Broses",
+        "startMs": 57630,
+        "endMs": 58150
+      }
+    ]
+  },
+  {
+    "text": "den Berg hinauf.",
+    "startMs": 58150,
+    "endMs": 59720,
+    "tokens": [
+      {
+        "text": "den",
+        "startMs": 58150,
+        "endMs": 58400
+      },
+      {
+        "text": "Berg",
+        "startMs": 58400,
+        "endMs": 58750
+      },
+      {
+        "text": "hinauf.",
+        "startMs": 58750,
+        "endMs": 59640
+      }
+    ]
+  },
+  {
+    "text": "Oben empfing er",
+    "startMs": 59720,
+    "endMs": 60670,
+    "tokens": [
+      {
+        "text": "Oben",
+        "startMs": 59720,
+        "endMs": 59960
+      },
+      {
+        "text": "empfing",
+        "startMs": 59960,
+        "endMs": 60520
+      },
+      {
+        "text": "er",
+        "startMs": 60520,
+        "endMs": 60670
+      }
+    ]
+  },
+  {
+    "text": "freudestrahlend die Tafeln.",
+    "startMs": 60670,
+    "endMs": 63340,
+    "tokens": [
+      {
+        "text": "freudestrahlend",
+        "startMs": 60670,
+        "endMs": 61860
+      },
+      {
+        "text": "die",
+        "startMs": 61930,
+        "endMs": 62160
+      },
+      {
+        "text": "Tafeln.",
+        "startMs": 62160,
+        "endMs": 63180
+      }
+    ]
+  },
+  {
+    "text": "Dann wollte er sie lesen.",
+    "startMs": 63340,
+    "endMs": 65500,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 63340,
+        "endMs": 63580
+      },
+      {
+        "text": "wollte",
+        "startMs": 63580,
+        "endMs": 64150
+      },
+      {
+        "text": "er",
+        "startMs": 64150,
+        "endMs": 64340
+      },
+      {
+        "text": "sie",
+        "startMs": 64340,
+        "endMs": 64600
+      },
+      {
+        "text": "lesen.",
+        "startMs": 64600,
+        "endMs": 65400
+      }
+    ]
+  },
+  {
+    "text": "Broses konnte nicht lesen.",
+    "startMs": 65500,
+    "endMs": 67690,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 65500,
+        "endMs": 65900
+      },
+      {
+        "text": "konnte",
+        "startMs": 65930,
+        "endMs": 66420
+      },
+      {
+        "text": "nicht",
+        "startMs": 66420,
+        "endMs": 66850
+      },
+      {
+        "text": "lesen.",
+        "startMs": 66850,
+        "endMs": 67540
+      }
+    ]
+  },
+  {
+    "text": "Er wurde richtig aggro.",
+    "startMs": 67690,
+    "endMs": 69240,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 67690,
+        "endMs": 67760
+      },
+      {
+        "text": "wurde",
+        "startMs": 67760,
+        "endMs": 68270
+      },
+      {
+        "text": "richtig",
+        "startMs": 68270,
+        "endMs": 68990
+      },
+      {
+        "text": "aggro.",
+        "startMs": 68990,
+        "endMs": 69240
+      }
+    ]
+  },
+  {
+    "text": "Und warf die Tafeln",
+    "startMs": 69640,
+    "endMs": 70800,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 69640,
+        "endMs": 69720
+      },
+      {
+        "text": "warf",
+        "startMs": 69720,
+        "endMs": 70070
+      },
+      {
+        "text": "die",
+        "startMs": 70110,
+        "endMs": 70280
+      },
+      {
+        "text": "Tafeln",
+        "startMs": 70280,
+        "endMs": 70800
+      }
+    ]
+  },
+  {
+    "text": "auf den Boden.",
+    "startMs": 70800,
+    "endMs": 72160,
+    "tokens": [
+      {
+        "text": "auf",
+        "startMs": 70800,
+        "endMs": 71060
+      },
+      {
+        "text": "den",
+        "startMs": 71060,
+        "endMs": 71320
+      },
+      {
+        "text": "Boden.",
+        "startMs": 71320,
+        "endMs": 72020
+      }
+    ]
+  },
+  {
+    "text": "Sie zerfielen in zehn Teile.",
+    "startMs": 72160,
+    "endMs": 75090,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 72160,
+        "endMs": 72370
+      },
+      {
+        "text": "zerfielen",
+        "startMs": 72370,
+        "endMs": 73370
+      },
+      {
+        "text": "in",
+        "startMs": 73370,
+        "endMs": 73590
+      },
+      {
+        "text": "zehn",
+        "startMs": 73590,
+        "endMs": 74010
+      },
+      {
+        "text": "Teile.",
+        "startMs": 74020,
+        "endMs": 74960
+      }
+    ]
+  },
+  {
+    "text": "Da hatte Broses eine Idee.",
+    "startMs": 75090,
+    "endMs": 77940,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 75090,
+        "endMs": 75190
+      },
+      {
+        "text": "hatte",
+        "startMs": 75190,
+        "endMs": 75780
+      },
+      {
+        "text": "Broses",
+        "startMs": 75780,
+        "endMs": 76480
+      },
+      {
+        "text": "eine",
+        "startMs": 76480,
+        "endMs": 76940
+      },
+      {
+        "text": "Idee.",
+        "startMs": 76940,
+        "endMs": 77800
+      }
+    ]
+  },
+  {
+    "text": "Wer alle zehn Teile",
+    "startMs": 77940,
+    "endMs": 79270,
+    "tokens": [
+      {
+        "text": "Wer",
+        "startMs": 77940,
+        "endMs": 78080
+      },
+      {
+        "text": "alle",
+        "startMs": 78080,
+        "endMs": 78450
+      },
+      {
+        "text": "zehn",
+        "startMs": 78450,
+        "endMs": 78820
+      },
+      {
+        "text": "Teile",
+        "startMs": 78820,
+        "endMs": 79270
+      }
+    ]
+  },
+  {
+    "text": "heben kann, ist der Stärkste.",
+    "startMs": 79270,
+    "endMs": 82140,
+    "tokens": [
+      {
+        "text": "heben",
+        "startMs": 79270,
+        "endMs": 79720
+      },
+      {
+        "text": "kann,",
+        "startMs": 79720,
+        "endMs": 80130
+      },
+      {
+        "text": "ist",
+        "startMs": 80330,
+        "endMs": 80500
+      },
+      {
+        "text": "der",
+        "startMs": 80570,
+        "endMs": 80820
+      },
+      {
+        "text": "Stärkste.",
+        "startMs": 80890,
+        "endMs": 81980
+      }
+    ]
+  },
+  {
+    "text": "Das kleinste Stück",
+    "startMs": 82140,
+    "endMs": 83490,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 82140,
+        "endMs": 82260
+      },
+      {
+        "text": "kleinste",
+        "startMs": 82260,
+        "endMs": 82950
+      },
+      {
+        "text": "Stück",
+        "startMs": 82960,
+        "endMs": 83490
+      }
+    ]
+  },
+  {
+    "text": "bedeutet: Lappen.",
+    "startMs": 83490,
+    "endMs": 85350,
+    "tokens": [
+      {
+        "text": "bedeutet:",
+        "startMs": 83490,
+        "endMs": 83870
+      },
+      {
+        "text": "Lappen.",
+        "startMs": 84200,
+        "endMs": 85190
+      }
+    ]
+  },
+  {
+    "text": "Das zehnte bedeutet:",
+    "startMs": 85350,
+    "endMs": 86790,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 85350,
+        "endMs": 85490
+      },
+      {
+        "text": "zehnte",
+        "startMs": 85490,
+        "endMs": 86050
+      },
+      {
+        "text": "bedeutet:",
+        "startMs": 86050,
+        "endMs": 86670
+      }
+    ]
+  },
+  {
+    "text": "von Gott erwählter Bodybuilder.",
+    "startMs": 86790,
+    "endMs": 90230,
+    "tokens": [
+      {
+        "text": "von",
+        "startMs": 86790,
+        "endMs": 87210
+      },
+      {
+        "text": "Gott",
+        "startMs": 87210,
+        "endMs": 87600
+      },
+      {
+        "text": "erwählter",
+        "startMs": 87600,
+        "endMs": 88560
+      },
+      {
+        "text": "Bodybuilder.",
+        "startMs": 88560,
+        "endMs": 90080
+      }
+    ]
+  },
+  {
+    "text": "Er schnappte die Teile",
+    "startMs": 90230,
+    "endMs": 91530,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 90230,
+        "endMs": 90240
+      },
+      {
+        "text": "schnappte",
+        "startMs": 90240,
+        "endMs": 90960
+      },
+      {
+        "text": "die",
+        "startMs": 90960,
+        "endMs": 91200
+      },
+      {
+        "text": "Teile",
+        "startMs": 91200,
+        "endMs": 91530
+      }
+    ]
+  },
+  {
+    "text": "und rannte den Berg hinunter",
+    "startMs": 91820,
+    "endMs": 93520,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 91820,
+        "endMs": 91840
+      },
+      {
+        "text": "rannte",
+        "startMs": 91840,
+        "endMs": 92300
+      },
+      {
+        "text": "den",
+        "startMs": 92330,
+        "endMs": 92550
+      },
+      {
+        "text": "Berg",
+        "startMs": 92550,
+        "endMs": 92870
+      },
+      {
+        "text": "hinunter",
+        "startMs": 92890,
+        "endMs": 93490
+      }
+    ]
+  },
+  {
+    "text": "zu seinen Brosianern.",
+    "startMs": 93520,
+    "endMs": 95420,
+    "tokens": [
+      {
+        "text": "zu",
+        "startMs": 93520,
+        "endMs": 93680
+      },
+      {
+        "text": "seinen",
+        "startMs": 93680,
+        "endMs": 94160
+      },
+      {
+        "text": "Brosianern.",
+        "startMs": 94160,
+        "endMs": 95220
+      }
+    ]
+  },
+  {
+    "text": "Doch die hatten längst",
+    "startMs": 95420,
+    "endMs": 96940,
+    "tokens": [
+      {
+        "text": "Doch",
+        "startMs": 95420,
+        "endMs": 95610
+      },
+      {
+        "text": "die",
+        "startMs": 95610,
+        "endMs": 95860
+      },
+      {
+        "text": "hatten",
+        "startMs": 95860,
+        "endMs": 96360
+      },
+      {
+        "text": "längst",
+        "startMs": 96360,
+        "endMs": 96940
+      }
+    ]
+  },
+  {
+    "text": "angefangen, Testo anzubeten.",
+    "startMs": 96940,
+    "endMs": 99540,
+    "tokens": [
+      {
+        "text": "angefangen,",
+        "startMs": 96940,
+        "endMs": 97940
+      },
+      {
+        "text": "Testo",
+        "startMs": 97940,
+        "endMs": 98350
+      },
+      {
+        "text": "anzubeten.",
+        "startMs": 98350,
+        "endMs": 99440
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 99540,
+    "endMs": 100300,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 99540,
+        "endMs": 100300
+      }
+    ]
+  }
+]

@@ -1,0 +1,311 @@
+{
+  "id": "003",
+  "title": "Broses und die 10 Kraftakte",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.82,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/iron-clank.mp3",
+          "at": 0.3,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.82,
+      "end": 8.49,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "03",
+      "start": 8.49,
+      "end": 11.51,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/03.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/shimmer.mp3",
+          "at": 8.69,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 11.51,
+      "end": 14.37,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/04.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "05",
+      "start": 14.37,
+      "end": 17.63,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/05.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "06",
+      "start": 17.63,
+      "end": 22.38,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/06.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "07",
+      "start": 22.38,
+      "end": 24.72,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/crowd-groan.mp3",
+          "at": 22.58,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 24.72,
+      "end": 28.31,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "09",
+      "start": 28.31,
+      "end": 30.82,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "10",
+      "start": 30.82,
+      "end": 33.42,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/10.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "11",
+      "start": 33.42,
+      "end": 35.52,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "12",
+      "start": 35.52,
+      "end": 38.46,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/12.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "13",
+      "start": 38.46,
+      "end": 42.56,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/13.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "14",
+      "start": 42.56,
+      "end": 47.27,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/14.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/fire-whoosh.mp3",
+          "at": 42.96,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "start": 47.27,
+      "end": 56,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/shofar.mp3",
+          "at": 47.57,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "start": 56,
+      "end": 59.72,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/16.png",
+      "motion": {
+        "type": "panUp"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/gravel-steps.mp3",
+          "at": 56.2,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "start": 59.72,
+      "end": 63.34,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "18",
+      "start": 63.34,
+      "end": 67.69,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/18.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "19",
+      "start": 67.69,
+      "end": 75.09,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/19.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/stone-shatter.mp3",
+          "at": 68.19,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "start": 75.09,
+      "end": 82.14,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/20.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "21",
+      "start": 82.14,
+      "end": 85.35,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/21.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/strain-groan.mp3",
+          "at": 82.44,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "start": 85.35,
+      "end": 90.23,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/22.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "23",
+      "start": 90.23,
+      "end": 95.42,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/23.png",
+      "motion": {
+        "type": "panDown"
+      }
+    },
+    {
+      "id": "24",
+      "start": 95.42,
+      "end": 99.54,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/24.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-broses-und-die-10-kraftakte/work/audio/sfx/cult-chant.mp3",
+          "at": 95.92,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "start": 99.54,
+      "end": 104,
+      "image": "public/episodes/003-broses-und-die-10-kraftakte/work/shots/picked/25.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "overlays": [
+        {
+          "text": "TEIL 1: BROSES\nTEIL 2 FOLGT",
+          "start": 100.35,
+          "end": 104,
+          "style": "cta"
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/003-broses-und-die-10-kraftakte/work/captions.json"
+}

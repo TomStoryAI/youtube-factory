@@ -7,14 +7,25 @@
  * 48 kHz stereo, and written to episodes/<id>-<slug>/work/audio/sfx/<cue>.mp3.
  * Source/license data goes to that folder's SOURCES.md.
  *
- * Usage: node tools/fetch-sfx.mjs [episode]
+ * Usage: node tools/fetch-sfx.mjs [episode] [--cues <cues.json>]
+ *
+ * `--cues` points at a JSON array of `{ cue, query, min, max, out, prefer }`
+ * objects; without it the default episode-001 cue list is used.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const API = 'https://api.openverse.org/v1/audio/';
-const EPISODE = process.argv[2] ?? '001';
+const args = process.argv.slice(2);
+const cuesIndex = args.indexOf('--cues');
+const cuesPath = cuesIndex >= 0 ? args[cuesIndex + 1] : undefined;
+if (cuesIndex >= 0 && !cuesPath) {
+  console.error('--cues needs a JSON file');
+
+  process.exit(1);
+}
+const EPISODE = args.find((arg, index) => index !== cuesIndex + 1 && !arg.startsWith('--')) ?? '001';
 const episodeFolder = readdirSync('episodes', { withFileTypes: true })
   .filter((e) => e.isDirectory() && (e.name === EPISODE || e.name.startsWith(`${EPISODE}-`)))
   .map((e) => e.name)[0];
@@ -32,7 +43,7 @@ const ffprobe = existsSync('node_modules/.bin/ffprobe.exe')
   ? 'node_modules/.bin/ffprobe.exe'
   : 'ffprobe';
 
-const cues = [
+const defaultCues = [
   { cue: 'thunder', query: 'thunder rumbling', min: 1, max: 25, out: 4.5, prefer: 'Thunder rumbling' },
   { cue: 'grunt', query: 'swing grunt', min: 0.3, max: 4, out: 0.9, prefer: 'Swing grunt' },
   { cue: 'choir', query: 'choir single chord', min: 2, max: 12, out: 3.5, prefer: 'Choir of Voices' },
@@ -42,6 +53,8 @@ const cues = [
   { cue: 'flood', query: 'rapidly flowing water', min: 2, max: 25, out: 4, prefer: 'Rapidly Flowing Water' },
   { cue: 'bass-drop', query: 'bass drop', min: 0.5, max: 10, out: 1.8, prefer: 'Bass Drop Huge' },
 ];
+
+const cues = cuesPath ? JSON.parse(readFileSync(cuesPath, 'utf8')) : defaultCues;
 
 mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(TMP, { recursive: true });

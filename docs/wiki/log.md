@@ -1,5 +1,24 @@
 # Log
 
+## 2026-12-16
+
+**Konzept** Entscheidungsprotokoll [2026-12-15 — Batch 01](/decisions/2026-12-15-batch-01.md)
+angelegt: neun von zehn Vorschlägen abgelehnt („passte nicht"), einer
+angenommen. Neue Regel [Erst das Video, dann der Witz](/rules/erst-das-video.md)
+aus den Lessons abgeleitet. Beide `draft`, warten auf menschliche Bestätigung.
+**Konzept** Neue Regel [Zielauswahl](/rules/target-selection.md): nur
+deutschsprachige Ziele, Mix aus Gym und allgemeiner deutscher Comedy,
+Kommentar-Erfolg laufend über `promo:stats` prüfen. `draft`.
+**Konzept** Entscheidungsprotokoll [2026-12-16 — Batch 01](/decisions/2026-12-16-batch-01.md)
+angelegt: c-2026-12-16-08 angenommen und gepostet, sieben abgelehnt.
+[Erst das Video, dann der Witz](/rules/erst-das-video.md) um das zweite gute
+Beispiel und die Regel „kurz und pointiert" ergänzt. `draft`.
+**Konzept** Entscheidungsprotokoll [2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)
+angelegt: c-2026-12-16-13 angenommen (Posting zurückgestellt), vier abgelehnt
+mit menschlichem Grund „passt nicht zu unseren Skripten". Neue Regeln
+[Skript-Treue](/rules/skript-treue.md) und [Feedback-Pflege](/rules/feedback-pflege.md).
+`draft`.
+
 ## 2026-12-15
 
 **Creation** Wiki aus den Skripten von Predigt 001 und Predigt 002 sowie den

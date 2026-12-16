@@ -2,18 +2,23 @@
 
 <!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->
 
-Die Brosianer hatten eine neue Droge gefunden.
+In Fitland hob Broses die verbotene Hantel.
+Darunter lag er verbuddelt: der verbotene Nektar.
+Eine Spritze.
 Testo.
-Und die ganzen Pumper fingen an, fett Testo zu nehmen.
-Jeder wollte plötzlich der Stärkste sein.
-Doch die Hanteln blieben unberührt.
+Broses gab die Spritze seinem Volk.
+Alle hatten schnell einen schrecklichen Pump.
+Sie waren Rot.
+Sie waren Laut.
+Sie waren Testo.
+Aber die Kraft blieb aus.
 Nur echtes Training macht echte Muskeln.
-Auch Broses probierte es.
-Und wurde übelst Testosteron-aggo.
+Auch Broses gab sich Testo.
 Er wurde rot.
+Er wurde wütend.
 Die Adern traten hervor.
 Und er brüllte die Berge an.
-Eines Abends grillte er über offenem Feuer.
+Eines Abends grillte er wütend über offenem Feuer.
 Aus Versehen warf er einen Busch hinein.
 Der Busch brannte.
 Und aus der Flamme sprach Gott:

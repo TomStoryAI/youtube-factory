@@ -13,3 +13,12 @@ This is the reusable bed `episode:new` copies into a new episode.
 No attribution is required for public-domain works; the source is recorded for provenance.
 To add another bed, drop any 48 kHz MP3 of at least 58 s into this folder. `episode:new`
 picks the least-used bed by basename (ties alphabetical), or accepts `--music <file>`.
+
+# Music bed — `epic-orchestra.mp3` (Episode 003, fresh wind)
+
+- **File:** `epic-orchestra.mp3` (130.0 s excerpt, 1 s fades, 192 kbps, 48 kHz stereo)
+- **Work:** "Epic Orchestra" by `edtijo`
+- **Source:** https://freesound.org/people/edtijo/sounds/218744 (via Openverse)
+- **License:** CC0 1.0 (public domain dedication)
+- **Retrieved:** 2026-12-15
+- **Use:** Predigt 003 (Broses und die 10 Kraftakte) statt der Mendelssohn-Orgel — cinematic strings, choir and piano, trägt die volle Episodenlänge (~110 s).

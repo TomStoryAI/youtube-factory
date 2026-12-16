@@ -1,0 +1,11 @@
+[
+  { "cue": "iron-clank", "query": "anvil hit", "min": 0.5, "max": 5, "out": 2.0, "prefer": "Anvil Hit 1" },
+  { "cue": "shimmer", "query": "shimmer chime", "min": 2, "max": 12, "out": 3.0, "prefer": "Shimmery" },
+  { "cue": "crowd-groan", "query": "disappointed crowd", "min": 1.5, "max": 10, "out": 3.0, "prefer": "disappointed" },
+  { "cue": "fire-whoosh", "query": "fire whoosh", "min": 1, "max": 8, "out": 2.8, "prefer": "fire-whoosh" },
+  { "cue": "shofar", "query": "shofar", "min": 2, "max": 10, "out": 5.0, "prefer": "shofar blast" },
+  { "cue": "gravel-steps", "query": "footsteps gravel", "min": 5, "max": 30, "out": 3.2, "prefer": "footsteps - gravel 02" },
+  { "cue": "stone-shatter", "query": "rock crumble", "min": 1, "max": 10, "out": 3.0, "prefer": "PiedraDesmoronandose" },
+  { "cue": "strain-groan", "query": "comic grunt", "min": 0.5, "max": 5, "out": 1.5, "prefer": "UEGH" },
+  { "cue": "cult-chant", "query": "low chant", "min": 5, "max": 20, "out": 4.5, "prefer": "Low chant" }
+]

@@ -43,6 +43,10 @@ Entscheidungen des Menschen zu Kommentarvorschlägen weiterentwickelt.
 * [Keine Eigenwerbung](rules/no-self-promo.md) - Keine Links, keine Kanal-Aufrufe
 * [Keine Wiederholungen](rules/no-repetition.md) - Kein Spruch zweimal, keine Fast-Kopien
 * [Was zu vermeiden ist](rules/avoid.md) - Grenzen des Tons
+* [Erst das Video, dann der Witz](rules/erst-das-video.md) - Kommentar aus dem Video-Motiv bauen, Gags sparsam, ein Vorschlag pro Video
+* [Zielauswahl](rules/target-selection.md) - Nur deutschsprachige Videos; Mix aus Gym und allgemeiner Comedy; Erfolg laufend prüfen
+* [Skript-Treue](rules/skript-treue.md) - Kommentare müssen zu unseren Predigt-Skripten passen; keine beliebigen Kirchenwitze
+* [Feedback-Pflege](rules/feedback-pflege.md) - Alles Promo-Feedback wird im Wiki hinterlegt
 
 ## Entscheidungen
 

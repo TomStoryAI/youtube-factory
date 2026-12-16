@@ -1,7 +1,20 @@
 {
   "humanId": "owner",
   "ownChannelId": "UCDYuYD2jEMrWHX7BQssVc0w",
-  "queries": ["gym humor deutsch", "bodybuilding humor", "gymtok deutsch", "fitness meme deutsch", "bibel parody", "kreatin meme"],
+  "queries": [
+    "gym humor deutsch",
+    "bodybuilding humor deutsch",
+    "gymtok deutsch",
+    "fitness meme deutsch",
+    "bibel parody deutsch",
+    "kreatin meme deutsch",
+    "comedy deutsch",
+    "stand up comedy deutsch",
+    "deutsche comedy shorts",
+    "lustige shorts deutsch",
+    "humor deutsch",
+    "alltagscomedy deutsch"
+  ],
   "lookbackDays": 14,
   "minViews": 1000,
   "blocklistChannels": [],

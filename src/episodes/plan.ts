@@ -78,8 +78,8 @@ const planSchema = z.object({
   refs: z.record(z.string(), z.array(z.string().min(1))),
   shots: z
     .array(planShotSchema)
-    .min(14, { message: 'plan needs 14–18 shots' })
-    .max(18, { message: 'plan needs 14–18 shots' }),
+    .min(14, { message: 'plan needs 14–26 shots' })
+    .max(26, { message: 'plan needs 14–26 shots' }),
   audio: z.object({
     vo: z.string().min(1),
     music: z.string().min(1).optional(),
