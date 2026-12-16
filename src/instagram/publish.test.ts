@@ -222,6 +222,14 @@ function makeHarness(): Harness {
 
   const deps: NonNullable<Parameters<typeof publishEpisode>[1]> = {
     client,
+    fetchImpl: async (url) => {
+      if (url.includes('/me')) {
+        return new Response(JSON.stringify({ user_id: 'IG123', username: 'pumperpapst' }), {
+          status: 200,
+        });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    },
     startServer: async () => {
       events.push('server-start');
       return server;
@@ -376,17 +384,37 @@ describe('publishEpisode', () => {
     expect(history[1]).toMatchObject({ mediaProductType: 'VIDEO', isAiGenerated: true });
   });
 
-  it('does not call any HTTP endpoint when the token is fresh', async () => {
+  it('validates a fresh token with /me before starting the server or tunnel', async () => {
     const fixture = makeFixture();
     const preflight = preflightEpisode('001', { root: fixture.root });
     const harness = makeHarness();
-    let fetchCalls = 0;
-    const fetchImpl: FetchLike = async () => {
-      fetchCalls += 1;
-      throw new Error('should not fetch');
+    const fetched: string[] = [];
+    const fetchImpl: FetchLike = async (url) => {
+      fetched.push(url);
+      return new Response(JSON.stringify({ user_id: 'IG123', username: 'pumperpapst' }), {
+        status: 200,
+      });
     };
-    await publishEpisode(preflight, { ...harness.deps, fetchImpl });
-    expect(fetchCalls).toBe(0);
+    const record = await publishEpisode(preflight, { ...harness.deps, fetchImpl });
+    expect(record.mediaId).toBe('MEDIA1');
+    expect(fetched).toEqual(['https://graph.instagram.com/v25.0/me?fields=user_id,username']);
+    expect(harness.events[0]).toBe('server-start');
+  });
+
+  it('fails before starting the server or tunnel when token validation returns 401', async () => {
+    const fixture = makeFixture();
+    const preflight = preflightEpisode('001', { root: fixture.root });
+    const harness = makeHarness();
+    const fetchImpl: FetchLike = async () =>
+      new Response(JSON.stringify({ error: { message: 'Invalid OAuth access token' } }), {
+        status: 401,
+      });
+
+    await expect(
+      publishEpisode(preflight, { ...harness.deps, fetchImpl }),
+    ).rejects.toThrow(/npm run instagram:auth/);
+    expect(harness.events).toEqual([]);
+    expect(readInstagramHistory(fixture.historyFile)).toEqual([]);
   });
 
   it('refreshes a near-expiry token, saves it and uses the new token', async () => {
@@ -403,18 +431,27 @@ describe('publishEpisode', () => {
     );
     const preflight = preflightEpisode('001', { root: fixture.root });
     const harness = makeHarness();
-    // Set harness clock to 2026-12-16 via now; refresh request is mocked.
+    const fetched: string[] = [];
     const fetchImpl: FetchLike = async (url) => {
-      expect(url.startsWith('https://graph.instagram.com/refresh_access_token')).toBe(true);
-      return new Response(
-        JSON.stringify({ access_token: 'new-token', expires_in: 5184000 }),
-        { status: 200 },
-      );
+      fetched.push(url);
+      if (url.startsWith('https://graph.instagram.com/refresh_access_token')) {
+        return new Response(
+          JSON.stringify({ access_token: 'new-token', expires_in: 5184000 }),
+          { status: 200 },
+        );
+      }
+      if (url.includes('/me')) {
+        return new Response(JSON.stringify({ user_id: 'IG123', username: 'pumperpapst' }), {
+          status: 200,
+        });
+      }
+      throw new Error(`unexpected fetch ${url}`);
     };
     const record = await publishEpisode(preflight, { ...harness.deps, fetchImpl });
     expect(record.mediaId).toBe('MEDIA1');
     expect(harness.containerInputs[0].accessToken).toBe('new-token');
     expect(harness.tokensUsed).toContain('new-token');
+    expect(fetched.some((url) => url.includes('/me'))).toBe(true);
     const saved = JSON.parse(
       (await import('node:fs')).readFileSync(fixture.tokenFile, 'utf8'),
     ) as { accessToken: string };

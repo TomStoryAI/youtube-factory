@@ -1,11 +1,15 @@
+import type { spawn } from 'node:child_process';
+import { EventEmitter } from 'node:events';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { PassThrough } from 'node:stream';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { FetchLike } from './config';
 import {
   findCloudflared,
   parseTunnelUrl,
+  startQuickTunnel,
   startVideoServer,
   verifyPublicUrl,
   type VideoServer,
@@ -92,6 +96,103 @@ describe('findCloudflared', () => {
 
   it('returns false when cloudflared is not on PATH', () => {
     expect(findCloudflared({ PATH: tempDir('ig-empty-') })).toBe(false);
+  });
+});
+
+interface FakeChild extends EventEmitter {
+  stdout: PassThrough;
+  stderr: PassThrough;
+  exitCode: number | null;
+  signalCode: NodeJS.Signals | null;
+  killCalls: number;
+  kill(signal?: NodeJS.Signals | number): boolean;
+}
+
+function makeFakeChild(): FakeChild {
+  const child = new EventEmitter() as FakeChild;
+  child.stdout = new PassThrough();
+  child.stderr = new PassThrough();
+  child.exitCode = null;
+  child.signalCode = null;
+  child.killCalls = 0;
+  child.kill = () => {
+    child.killCalls += 1;
+    child.exitCode = 0;
+    queueMicrotask(() => child.emit('exit', 0, null));
+    return true;
+  };
+  return child;
+}
+
+function fakeSpawn(child: FakeChild): {
+  spawnImpl: typeof spawn;
+  seen: { bin?: string; args?: string[]; opts?: { shell?: boolean; stdio?: unknown } };
+} {
+  const seen: { bin?: string; args?: string[]; opts?: { shell?: boolean; stdio?: unknown } } = {};
+  const spawnImpl = ((bin: string, args: string[], opts: typeof seen.opts) => {
+    seen.bin = bin;
+    seen.args = args;
+    seen.opts = opts;
+    return child;
+  }) as unknown as typeof spawn;
+  return { spawnImpl, seen };
+}
+
+describe('startQuickTunnel', () => {
+  it('spawns cloudflared on the local URL and resolves when the URL spans stdout and stderr chunks', async () => {
+    const child = makeFakeChild();
+    const { spawnImpl, seen } = fakeSpawn(child);
+
+    const promise = startQuickTunnel('http://127.0.0.1:1234', { spawnImpl });
+    child.stdout.write('INF | https://abc.try');
+    child.stderr.write('cloudflare.com | ready\n');
+    const handle = await promise;
+
+    expect(handle.publicUrl).toBe('https://abc.trycloudflare.com');
+    expect(seen.bin).toBe('cloudflared');
+    expect(seen.args).toEqual(['tunnel', '--url', 'http://127.0.0.1:1234', '--no-autoupdate']);
+    expect(seen.opts?.shell).toBe(false);
+  });
+
+  it('close kills the process and resolves once it exits, and is idempotent', async () => {
+    const child = makeFakeChild();
+    const { spawnImpl } = fakeSpawn(child);
+    const promise = startQuickTunnel('http://127.0.0.1:1234', { spawnImpl });
+    child.stdout.write('https://abc.trycloudflare.com\n');
+    const handle = await promise;
+
+    await handle.close();
+    expect(child.killCalls).toBe(1);
+    await handle.close();
+    expect(child.killCalls).toBe(1);
+  });
+
+  it('rejects when cloudflared exits before printing a URL', async () => {
+    const child = makeFakeChild();
+    const { spawnImpl } = fakeSpawn(child);
+    const promise = startQuickTunnel('http://127.0.0.1:1234', { spawnImpl });
+
+    child.emit('exit', 1, null);
+    await expect(promise).rejects.toThrow(/exited before providing a tunnel URL/);
+  });
+
+  it('rejects and kills cloudflared when no URL appears before the timeout', async () => {
+    const child = makeFakeChild();
+    const { spawnImpl } = fakeSpawn(child);
+
+    await expect(
+      startQuickTunnel('http://127.0.0.1:1234', { spawnImpl, timeoutMs: 20 }),
+    ).rejects.toThrow(/within 20 ms/);
+    expect(child.killCalls).toBe(1);
+  });
+
+  it('rejects cleanly when the process fails to spawn', async () => {
+    const child = makeFakeChild();
+    const { spawnImpl } = fakeSpawn(child);
+    const promise = startQuickTunnel('http://127.0.0.1:1234', { spawnImpl });
+
+    child.emit('error', new Error('ENOENT'));
+    await expect(promise).rejects.toThrow(/cloudflared failed to start: ENOENT/);
   });
 });
 

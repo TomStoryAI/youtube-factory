@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { episodePaths, resolveEpisodeFolder } from '../episodes/paths';
 import { createInstagramClient, type InstagramClient, type InstagramMedia } from './api';
-import { ensureTokenStore } from './auth';
+import { ensureTokenStore, fetchMe } from './auth';
 import { parseInstagramCaption } from './caption';
 import { MAX_VIDEO_BYTES, type FetchLike } from './config';
 import {
@@ -118,6 +118,15 @@ export async function publishEpisode(
   const pollTimeoutMs = deps.pollTimeoutMs ?? 300_000;
 
   const token = await ensureTokenStore(paths.tokenFile, fetchImpl, now());
+
+  try {
+    await fetchMe(token.accessToken, fetchImpl);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(
+      `Instagram token is invalid or revoked - run: npm run instagram:auth (${message})`,
+    );
+  }
 
   let server: VideoServer | undefined;
   let tunnel: TunnelHandle | undefined;
