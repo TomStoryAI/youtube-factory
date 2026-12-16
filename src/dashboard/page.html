@@ -19,6 +19,7 @@
       --accent-strong: #1b64be;
       --youtube: #ec4647;
       --instagram: #ee7fac;
+      --tiktok: #11a8b8;
       --promo: #008a17;
       --warning: #fbb315;
       --critical: #dc3c3d;
@@ -38,6 +39,7 @@
         --accent-strong: #6aabf1;
         --youtube: #eb6263;
         --instagram: #e24d8b;
+        --tiktok: #2bdceb;
         --promo: #0aac23;
         --warning: #fbb315;
         --critical: #dc3c3d;
@@ -52,7 +54,7 @@
       color: var(--text-primary);
       font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; }
+    .wrap { max-width: 1280px; margin: 0 auto; }
     header.top {
       display: flex;
       flex-wrap: wrap;
@@ -96,11 +98,18 @@
     button#refresh:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     #fatal { margin-bottom: 16px; }
     .sections { display: flex; flex-direction: column; gap: 20px; }
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
     section.section {
       background: var(--surface-1);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px 20px;
+      min-width: 0;
     }
     .section-head {
       display: flex;
@@ -120,7 +129,9 @@
     }
     .dot--youtube { background: var(--youtube); }
     .dot--instagram { background: var(--instagram); }
+    .dot--tiktok { background: var(--tiktok); }
     .dot--promo { background: var(--promo); }
+    .dot--comments { background: var(--accent); }
     .meta { font-size: 13px; color: var(--text-secondary); }
     .loading, .empty {
       margin: 8px 0 0;
@@ -129,25 +140,24 @@
     }
     .tiles {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
     .tile {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
     .tile-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 2px; }
-    .tile-value { font-size: 26px; font-weight: 650; line-height: 1.15; }
+    .tile-value { font-size: 24px; font-weight: 650; line-height: 1.15; }
     .table-wrap {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
     table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; }
-    #instagram table { min-width: 780px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     th {
       font-size: 12px;
@@ -163,16 +173,6 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .title-link { font-weight: 550; }
-    .reel-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      max-width: 320px;
-      color: var(--text-primary);
-      font-weight: 550;
-    }
-    .reel-link:hover { color: var(--accent); text-decoration: none; }
-    .reel-link:hover .reel-caption { text-decoration: underline; }
     .thumb {
       width: 40px;
       height: 56px;
@@ -189,14 +189,109 @@
       color: var(--text-muted);
       font-size: 13px;
     }
-    .reel-caption {
+    .video-list { display: flex; flex-direction: column; gap: 10px; }
+    .video-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .video-main {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      min-width: 0;
+      color: var(--text-primary);
+    }
+    .video-main:hover { text-decoration: none; }
+    .video-main:hover .video-title { color: var(--accent); text-decoration: underline; }
+    .video-text { min-width: 0; }
+    .video-title {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.3;
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
-      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
+    .video-date { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .metric { display: inline-flex; gap: 3px; align-items: baseline; white-space: nowrap; }
+    .metric b { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .comment-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 550;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-primary);
+    }
+    .summary-chip--warn { border-left: 3px solid var(--warning); }
+    .summary-chip--clear { color: var(--text-secondary); }
+    .comment-list { display: flex; flex-direction: column; gap: 10px; }
+    .comment-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .comment-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-size: 13px;
+    }
+    .comment-author { font-weight: 600; }
+    .comment-meta { color: var(--text-secondary); font-size: 12px; }
+    .comment-text { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+    .comment-links { font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+    }
+    .platform-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .platform-badge--youtube::before { background: var(--youtube); }
+    .platform-badge--instagram::before { background: var(--instagram); }
     .promo-text { max-width: 460px; }
     .badge {
       display: inline-flex;
@@ -242,6 +337,9 @@
       color: var(--text-muted);
       text-align: center;
     }
+    @media (max-width: 1050px) {
+      .platforms { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
       body { padding: 18px 10px 36px; }
       section.section { padding: 14px 14px 16px; border-radius: 12px; }
@@ -266,23 +364,43 @@
     <div id="fatal" class="banner banner--error" role="alert" hidden></div>
 
     <main class="sections">
-      <section id="youtube" class="section">
+      <section id="comments" class="section">
         <div class="section-head">
-          <span class="dot dot--youtube" aria-hidden="true"></span>
-          <h2>YouTube</h2>
-          <span class="meta" id="youtube-meta"></span>
+          <span class="dot dot--comments" aria-hidden="true"></span>
+          <h2>Unanswered comments</h2>
+          <span class="meta" id="comments-meta"></span>
         </div>
         <div class="section-body"><p class="loading">Loading…</p></div>
       </section>
 
-      <section id="instagram" class="section">
-        <div class="section-head">
-          <span class="dot dot--instagram" aria-hidden="true"></span>
-          <h2>Instagram</h2>
-          <span class="meta" id="instagram-meta"></span>
-        </div>
-        <div class="section-body"><p class="loading">Loading…</p></div>
-      </section>
+      <div class="platforms">
+        <section id="youtube" class="section">
+          <div class="section-head">
+            <span class="dot dot--youtube" aria-hidden="true"></span>
+            <h2>YouTube</h2>
+            <span class="meta" id="youtube-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+
+        <section id="tiktok" class="section">
+          <div class="section-head">
+            <span class="dot dot--tiktok" aria-hidden="true"></span>
+            <h2>TikTok</h2>
+            <span class="meta" id="tiktok-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+
+        <section id="instagram" class="section">
+          <div class="section-head">
+            <span class="dot dot--instagram" aria-hidden="true"></span>
+            <h2>Instagram</h2>
+            <span class="meta" id="instagram-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+      </div>
 
       <section id="promo" class="section">
         <div class="section-head">
@@ -294,7 +412,7 @@
       </section>
     </main>
 
-    <footer>Local dashboard · YouTube Data API + Instagram Graph API</footer>
+    <footer>Local dashboard · YouTube Data API + Instagram Graph API + TikTok public stats</footer>
   </div>
 
   <script>
@@ -371,6 +489,55 @@
         return div;
       }
 
+      function metric(value, label) {
+        var span = el('span', 'metric');
+        span.append(el('b', '', num(value)), document.createTextNode(' ' + label));
+        return span;
+      }
+
+      function thumbnail(url, alt, placeholder) {
+        if (isSafeUrl(url)) {
+          var img = el('img', 'thumb');
+          img.src = url;
+          img.alt = alt;
+          img.loading = 'lazy';
+          return img;
+        }
+        var empty = el('div', 'thumb thumb--empty', placeholder);
+        empty.setAttribute('aria-hidden', 'true');
+        return empty;
+      }
+
+      function videoCard(options) {
+        var card = el('article', 'video-card');
+        var main = externalLink(options.href, '', 'video-main');
+        main.append(thumbnail(options.thumbnailUrl, options.thumbnailAlt, options.placeholder || '▶'));
+        var text = el('div', 'video-text');
+        text.append(
+          el('div', 'video-title', options.title),
+          el('div', 'video-date', options.dateText)
+        );
+        main.append(text);
+        if (options.tooltip) main.title = options.tooltip;
+        card.append(main);
+        var metrics = el('div', 'metrics');
+        options.metrics.forEach(function (entry) {
+          metrics.append(metric(entry.value, entry.label));
+        });
+        card.append(metrics);
+        return card;
+      }
+
+      function videoList(nodes, items, emptyText) {
+        if (!items || items.length === 0) {
+          nodes.body.append(el('p', 'empty', emptyText));
+          return;
+        }
+        var list = el('div', 'video-list');
+        items.forEach(function (item) { list.append(item); });
+        nodes.body.append(list);
+      }
+
       function buildTable(columns, rows) {
         var wrap = el('div', 'table-wrap');
         var table = el('table');
@@ -411,6 +578,71 @@
         nodes.body.append(banner(message || 'Stats unavailable', 'error'));
       }
 
+      function renderComments(data, error) {
+        var nodes = sectionNodes('comments');
+        if (!data) {
+          renderSectionError(nodes, error);
+          return;
+        }
+        clear(nodes.body);
+        var youtubeComments = (data.youtube && data.youtube.comments) || [];
+        var instagramComments = (data.instagram && data.instagram.comments) || [];
+        var ytWarning = data.youtube ? data.youtube.warning : null;
+        var igWarning = data.instagram ? data.instagram.warning : null;
+        var tiktokWarning = data.tiktok ? data.tiktok.warning : null;
+        var total = youtubeComments.length + instagramComments.length;
+        nodes.meta.textContent = total > 0
+          ? total + ' waiting for a reply'
+          : 'No open comments on YouTube or Instagram';
+
+        if (ytWarning) nodes.body.append(banner('YouTube: ' + ytWarning, 'warning'));
+        if (igWarning) nodes.body.append(banner('Instagram: ' + igWarning, 'warning'));
+        if (tiktokWarning) nodes.body.append(banner(tiktokWarning, 'warning'));
+
+        var summary = el('div', 'comment-summary');
+        function chip(platform, label, count, warning) {
+          var div = el('div', 'summary-chip' + (warning ? ' summary-chip--warn' : count === 0 ? ' summary-chip--clear' : ''));
+          div.append(el('span', 'dot dot--' + platform));
+          div.append(document.createTextNode(label + ': ' + (warning ? 'not checked' : count + ' open')));
+          return div;
+        }
+        summary.append(
+          chip('youtube', 'YouTube', youtubeComments.length, Boolean(ytWarning)),
+          chip('instagram', 'Instagram', instagramComments.length, Boolean(igWarning)),
+          chip('tiktok', 'TikTok', 0, true)
+        );
+        nodes.body.append(summary);
+
+        var comments = youtubeComments.concat(instagramComments).sort(function (a, b) {
+          return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+        });
+        if (comments.length === 0) {
+          nodes.body.append(el('p', 'empty', 'No unanswered comments on YouTube or Instagram.'));
+          return;
+        }
+        var list = el('div', 'comment-list');
+        comments.forEach(function (comment) {
+          var card = el('article', 'comment-card');
+          var head = el('div', 'comment-head');
+          head.append(
+            el('span', 'platform-badge platform-badge--' + comment.platform, comment.platform),
+            el('span', 'comment-author', comment.author || 'Unknown'),
+            el('span', 'comment-meta', formatDate(comment.publishedAt) +
+              (comment.likeCount ? ' · ' + numberFormat.format(comment.likeCount) + ' likes' : ''))
+          );
+          card.append(head);
+          card.append(el('p', 'comment-text', comment.text || ''));
+          var links = el('div', 'comment-links');
+          links.append(
+            externalLink(comment.commentUrl, 'Open comment', ''),
+            externalLink(comment.videoUrl, firstLine(comment.videoTitle) || 'Video', '')
+          );
+          card.append(links);
+          list.append(card);
+        });
+        nodes.body.append(list);
+      }
+
       function renderYoutube(data, error) {
         var nodes = sectionNodes('youtube');
         if (!data) {
@@ -429,30 +661,23 @@
           tile('Videos', num(data.channel.videos))
         );
         nodes.body.append(tiles);
-        if (!data.videos || data.videos.length === 0) {
-          nodes.body.append(el('p', 'empty', 'No videos yet'));
-          return;
-        }
-        var rows = data.videos.map(function (video) {
-          return [
-            externalLink(
-              'https://www.youtube.com/watch?v=' + encodeURIComponent(video.videoId),
-              video.title || video.videoId,
-              'title-link'
-            ),
-            formatDate(video.publishedAt),
-            num(video.views),
-            num(video.likes),
-            num(video.comments)
-          ];
+        var cards = (data.videos || []).map(function (video) {
+          return videoCard({
+            href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(video.videoId),
+            thumbnailUrl: 'https://i.ytimg.com/vi/' + encodeURIComponent(video.videoId) + '/mqdefault.jpg',
+            thumbnailAlt: '',
+            placeholder: '▶',
+            title: video.title || video.videoId,
+            tooltip: video.title,
+            dateText: formatDate(video.publishedAt),
+            metrics: [
+              { label: 'Views', value: video.views },
+              { label: 'Likes', value: video.likes },
+              { label: 'Comments', value: video.comments }
+            ]
+          });
         });
-        nodes.body.append(buildTable([
-          { label: 'Video' },
-          { label: 'Published' },
-          { label: 'Views', numeric: true },
-          { label: 'Likes', numeric: true },
-          { label: 'Comments', numeric: true }
-        ], rows));
+        videoList(nodes, cards, 'No videos yet');
       }
 
       function renderInstagram(data, error) {
@@ -474,49 +699,68 @@
           tile('Posts', num(profile.posts))
         );
         nodes.body.append(tiles);
-        if (!data.reels || data.reels.length === 0) {
-          nodes.body.append(el('p', 'empty', 'No Reels yet'));
+        var cards = (data.reels || []).map(function (reel) {
+          return videoCard({
+            href: reel.permalink,
+            thumbnailUrl: reel.thumbnailUrl,
+            thumbnailAlt: 'Reel thumbnail',
+            placeholder: '▶',
+            title: firstLine(reel.caption) || 'Reel',
+            tooltip: reel.caption,
+            dateText: formatDate(reel.publishedAt),
+            metrics: [
+              { label: 'Views', value: reel.views },
+              { label: 'Reach', value: reel.reach },
+              { label: 'Likes', value: reel.likes },
+              { label: 'Comments', value: reel.comments },
+              { label: 'Shares', value: reel.shares },
+              { label: 'Saves', value: reel.saved },
+              { label: 'Interactions', value: reel.interactions }
+            ]
+          });
+        });
+        videoList(nodes, cards, 'No Reels yet');
+      }
+
+      function renderTikTok(data, error) {
+        var nodes = sectionNodes('tiktok');
+        if (!data) {
+          renderSectionError(nodes, error);
           return;
         }
-        var rows = data.reels.map(function (reel) {
-          var link = externalLink(reel.permalink, '', 'reel-link');
-          if (isSafeUrl(reel.thumbnailUrl)) {
-            var img = el('img', 'thumb');
-            img.src = reel.thumbnailUrl;
-            img.alt = 'Reel thumbnail';
-            img.loading = 'lazy';
-            link.append(img);
-          } else {
-            var placeholder = el('div', 'thumb thumb--empty', '▶');
-            placeholder.setAttribute('aria-hidden', 'true');
-            link.append(placeholder);
-          }
-          var caption = firstLine(reel.caption);
-          link.append(el('span', 'reel-caption', caption || 'Reel'));
-          if (reel.caption) link.title = reel.caption;
-          return [
-            link,
-            formatDate(reel.publishedAt),
-            num(reel.views),
-            num(reel.reach),
-            num(reel.likes),
-            num(reel.comments),
-            num(reel.shares),
-            num(reel.saved),
-            num(reel.interactions)
-          ];
+        var profile = data.profile || {};
+        nodes.meta.textContent = profile.username ? '@' + profile.username : '';
+        clear(nodes.body);
+        (data.warnings || []).forEach(function (warning) {
+          nodes.body.append(banner(warning, 'warning'));
         });
-        nodes.body.append(buildTable([
-          { label: 'Reel' },
-          { label: 'Published' },
-          { label: 'Views', numeric: true },
-          { label: 'Reach', numeric: true },
-          { label: 'Likes', numeric: true },
-          { label: 'Comments', numeric: true },
-          { label: 'Shares', numeric: true },
-          { label: 'Saves', numeric: true },
-          { label: 'Interactions', numeric: true }
-        ], rows));
+        var tiles = el('div', 'tiles');
+        tiles.append(
+          tile('Followers', num(profile.followers)),
+          tile('Following', num(profile.following)),
+          tile('Likes', num(profile.likes)),
+          tile('Videos', num(profile.videos))
+        );
+        nodes.body.append(tiles);
+        var cards = (data.videos || []).map(function (video) {
+          return videoCard({
+            href: video.permalink,
+            thumbnailUrl: video.thumbnailUrl,
+            thumbnailAlt: 'TikTok thumbnail',
+            placeholder: '♪',
+            title: firstLine(video.caption) || 'TikTok',
+            tooltip: video.caption,
+            dateText: formatDate(video.publishedAt),
+            metrics: [
+              { label: 'Views', value: video.views },
+              { label: 'Likes', value: video.likes },
+              { label: 'Comments', value: video.comments },
+              { label: 'Shares', value: video.shares },
+              { label: 'Saves', value: video.saves }
+            ]
+          });
+        });
+        videoList(nodes, cards, 'No TikToks yet');
       }
 
       function renderPromo(data, error) {
@@ -559,7 +803,9 @@
         updatedEl.textContent = 'Updated ' + dateTimeFormat.format(new Date(data.generatedAt)) +
           (data.cached ? ' · cached' : '');
         var errors = data.errors || {};
+        renderComments(data.comments, errors.comments);
         renderYoutube(data.youtube, errors.youtube);
+        renderTikTok(data.tiktok, errors.tiktok);
         renderInstagram(data.instagram, errors.instagram);
         renderPromo(data.promo, errors.promo);
       }
@@ -570,7 +816,7 @@
         fatalEl.append(banner('Could not load dashboard data: ' + message, 'error'));
         updatedEl.textContent = 'Update failed';
         if (!hasRendered) {
-          ['youtube', 'instagram', 'promo'].forEach(function (id) {
+          ['comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach(function (id) {
             renderSectionError(sectionNodes(id), message);
           });
         }

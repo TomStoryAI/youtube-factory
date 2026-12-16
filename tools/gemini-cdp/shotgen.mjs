@@ -200,13 +200,15 @@ async function waitForImage(timeoutMs = 360000) {
       `({
         count: [...document.querySelectorAll('img')].filter(i => (i.alt || '').includes('KI-generiert') && i.naturalWidth > 300).length,
         stop: !!document.querySelector('button[aria-label="Antwort stoppen"]'),
+        busy: !!document.querySelector('response-element .luma-veil-active'),
+        ready: [...document.querySelectorAll('response-element')].some(r => [...r.querySelectorAll('button')].some(b => /Weitere Optionen|More options|Prompt kopieren|Copy prompt/i.test(b.getAttribute('aria-label') || ''))),
         limit: /Limit erreicht|limit reached|You've reached/i.test(document.body.innerText || '')
       })`,
     );
     if (last.limit) {
       throw new Error('Gemini image limit reached - wait for reset, do not retry');
     }
-    if (last.count >= 1 && !last.stop) {
+    if (last.count >= 1 && !last.stop && !last.busy && last.ready) {
       await sleep(1000);
       return last;
     }
@@ -226,8 +228,35 @@ async function downloadImage(target) {
   const existing = new Set(
     readdirSync(DL_DIR).filter((f) => !f.endsWith('.crdownload')),
   );
+  // Gemini hides "Herunterladen" in the response's "Weitere Optionen" menu.
+  const opened = await evaluate(
+    `(() => {
+      const imgs = [...document.querySelectorAll('img')].filter(i => (i.alt || '').includes('KI-generiert') && i.naturalWidth > 300);
+      const img = imgs[imgs.length - 1];
+      if (!img) return 'no generated image';
+      let el = img;
+      while (el && el.tagName !== 'RESPONSE-ELEMENT') el = el.parentElement;
+      const scope = el || document;
+      const more = [...scope.querySelectorAll('button')].find(b => /Weitere Optionen|More options/i.test(b.getAttribute('aria-label') || ''));
+      if (more) {
+        more.click();
+        return 'menu';
+      }
+      const direct = [...document.querySelectorAll('button, [role=button]')].filter(b => /herunterladen|download/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.innerText || '')));
+      const b = direct[direct.length - 1];
+      if (b) { b.click(); return 'direct'; }
+      return 'no options button';
+    })()`,
+  );
+  if (opened === 'no generated image' || opened === 'no options button') {
+    throw new Error(`download control not found (${opened})`);
+  }
+  if (opened === 'menu') await sleep(900);
   const clicked = await evaluate(
     `(() => {
+      const items = [...document.querySelectorAll('[role=menuitem]')];
+      const dl = items.find(b => /herunterladen|download/i.test((b.innerText || '') + ' ' + (b.getAttribute('aria-label') || '')));
+      if (dl) { dl.click(); return true; }
       const els = [...document.querySelectorAll('button, [role=button]')];
       const matches = els.filter(b => /herunterladen|download/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.innerText || '')));
       const b = matches[matches.length - 1];

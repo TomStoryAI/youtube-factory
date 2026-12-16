@@ -4,8 +4,10 @@ import { ensureToken } from '../promo/auth';
 import { readHistory } from '../promo/history';
 import { promoPaths } from '../promo/paths';
 import { createYouTubeClient, type FetchLike } from '../promo/youtube';
+import { collectComments } from './comments';
 import { collectInstagramStats } from './instagram';
 import { collectPromoStats, type PromoTarget } from './promo';
+import { collectTikTokStats } from './tiktok';
 import type { DashboardData } from './types';
 import { collectYouTubeStats } from './youtube';
 
@@ -102,11 +104,16 @@ export async function collectDashboard(
     });
   })();
 
-  const [youtubeResult, instagramResult, promoResult] = await Promise.allSettled([
-    youtubeTask,
-    instagramTask,
-    promoTask,
-  ]);
+  const tiktokTask = collectTikTokStats({ root, fetchImpl });
+
+  const commentsTask = collectComments({
+    youtubeToken,
+    instagramToken,
+    fetchImpl,
+  });
+
+  const [youtubeResult, instagramResult, promoResult, tiktokResult, commentsResult] =
+    await Promise.allSettled([youtubeTask, instagramTask, promoTask, tiktokTask, commentsTask]);
 
   const redactWarnings = <T extends { warnings: string[] }>(section: T): T => ({
     ...section,
@@ -119,6 +126,8 @@ export async function collectDashboard(
     youtube: youtubeResult.status === 'fulfilled' ? redactWarnings(youtubeResult.value) : null,
     instagram:
       instagramResult.status === 'fulfilled' ? redactWarnings(instagramResult.value) : null,
+    tiktok: tiktokResult.status === 'fulfilled' ? redactWarnings(tiktokResult.value) : null,
+    comments: commentsResult.status === 'fulfilled' ? commentsResult.value : null,
     promo: promoResult.status === 'fulfilled' ? redactWarnings(promoResult.value) : null,
     errors: {
       youtube:
@@ -129,6 +138,11 @@ export async function collectDashboard(
         instagramResult.status === 'fulfilled'
           ? null
           : safeMessage(instagramResult.reason, tokens),
+      tiktok: tiktokResult.status === 'fulfilled' ? null : safeMessage(tiktokResult.reason, tokens),
+      comments:
+        commentsResult.status === 'fulfilled'
+          ? null
+          : safeMessage(commentsResult.reason, tokens),
       promo: promoResult.status === 'fulfilled' ? null : safeMessage(promoResult.reason, tokens),
     },
   };

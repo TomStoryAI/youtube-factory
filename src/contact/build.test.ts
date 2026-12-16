@@ -33,6 +33,22 @@ describe('buildContactSheet', () => {
     expect(groups[0].options.map((o) => o.label)).toEqual(['01A', '01B']);
     expect(readFileSync(out, 'utf8')).toContain('01B');
   });
+
+  it('shows the beat and spoken text for every planned shot, even before images exist', () => {
+    const raw = makeRaw();
+    const out = join(dir, 'contact.html');
+    buildContactSheet(raw, out, [
+      { id: '01', beat: 'Der Anfang', scriptLine: 'Broses erstarrte.' },
+      { id: '03', beat: 'Schon geplant', scriptLine: 'Noch kein Bild.' },
+    ]);
+
+    const html = readFileSync(out, 'utf8');
+    expect(html).toContain('Der Anfang');
+    expect(html).toContain('Broses erstarrte.');
+    expect(html).toContain('Schon geplant');
+    expect(html).toContain('Noch kein Bild.');
+    expect(html).toContain('raw/03a.png');
+  });
 });
 
 describe('pickShot', () => {

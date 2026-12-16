@@ -10,8 +10,10 @@ const sample: DashboardData = {
   cached: false,
   youtube: null,
   instagram: null,
+  tiktok: null,
+  comments: null,
   promo: null,
-  errors: { youtube: null, instagram: null, promo: null },
+  errors: { youtube: null, instagram: null, tiktok: null, comments: null, promo: null },
 };
 
 const servers: Server[] = [];

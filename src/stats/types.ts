@@ -37,6 +37,58 @@ export interface InstagramStats {
   warnings: string[];
 }
 
+export interface TikTokVideoStats {
+  videoId: string;
+  episodeId: string | null;
+  permalink: string;
+  caption: string;
+  publishedAt: string | null;
+  thumbnailUrl: string | null;
+  views: number | null;
+  likes: number | null;
+  comments: number | null;
+  shares: number | null;
+  saves: number | null;
+}
+
+export interface TikTokStats {
+  profile: {
+    username: string;
+    nickname: string;
+    followers: number;
+    following: number;
+    likes: number;
+    videos: number;
+    biography: string;
+    avatarUrl: string | null;
+  };
+  videos: TikTokVideoStats[];
+  warnings: string[];
+}
+
+export interface OpenComment {
+  id: string;
+  platform: 'youtube' | 'instagram';
+  author: string;
+  text: string;
+  publishedAt: string;
+  likeCount: number;
+  videoTitle: string;
+  videoUrl: string;
+  commentUrl: string;
+}
+
+export interface CommentsPlatformStats {
+  comments: OpenComment[];
+  warning: string | null;
+}
+
+export interface CommentsStats {
+  youtube: CommentsPlatformStats;
+  instagram: CommentsPlatformStats;
+  tiktok: { comments: null; warning: string };
+}
+
 export interface PromoCommentStats {
   commentId: string;
   videoId: string;
@@ -56,6 +108,8 @@ export interface PromoStats {
 export interface DashboardErrors {
   youtube: string | null;
   instagram: string | null;
+  tiktok: string | null;
+  comments: string | null;
   promo: string | null;
 }
 
@@ -64,6 +118,8 @@ export interface DashboardData {
   cached: boolean;
   youtube: YouTubeStats | null;
   instagram: InstagramStats | null;
+  tiktok: TikTokStats | null;
+  comments: CommentsStats | null;
   promo: PromoStats | null;
   errors: DashboardErrors;
 }
