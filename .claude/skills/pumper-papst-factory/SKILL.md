@@ -409,3 +409,7 @@ Profilbild-PNG (800×800) und 98×98-Icon.
 - Antworten und Artefakte auf Deutsch; der Mensch bearbeitet den Sprechtext selbst.
 - Das Gemini-Chrome-Fenster offen lassen; bei Limit-Reset einen Watcher setzen
   und dann weitermachen, nicht wiederholt anfragen.
+- Nach jeder Release-Runde und jedem menschlichen Feedback zur Produktion
+  Lessons in `docs/wiki/factory/` festhalten, `docs/wiki/log.md` ergänzen und
+  `npm run promo:wiki-check` ausführen (neue Konzepte `draft`, `verified` nur
+  nach ausdrücklichem menschlichem „ok").

@@ -2,6 +2,13 @@
 
 ## 2026-12-16
 
+**Konzept** Factory-Wissen ins Wiki aufgenommen: [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+(ein G5-„go“ lädt YouTube, Instagram und TikTok nacheinander hoch und
+berichtet Links für alle drei), [TikTok-Release](/factory/tiktok-release.md)
+(QR-Login, Caption erst nach Upload-Ende, KI-Label, Prüfstatus),
+[Kommentare auf eigenen Videos](/factory/own-comments.md) und
+[Factory-Lessons pflegen](/factory/lessons.md). Alle `draft`, warten auf
+menschliche Bestätigung.
 **Konzept** Promo-Erfolg in [Entscheidungsprotokoll 2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)
 festgehalten: c-2026-12-16-13 („Der Geist ist willig. Die Brust ist williger.")
 auf dem Gym-Video von @Karimeals wurde vom Creator positiv beantwortet
