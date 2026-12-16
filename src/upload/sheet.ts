@@ -21,6 +21,11 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 
 #PumperPapst #Bodybuilding #GymHumor #Shorts
 
+## Instagram Reel
+
+**Caption:**
+> <!-- Claude: 2-3 sentences in German deadpan preacher voice + hashtags for the Reel; same original MP4 -->
+
 ## Settings
 
 | Field | Value |
@@ -41,6 +46,7 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 - [ ] Characters consistent across shots; reference sheets respected
 - [ ] First frame readable as a hook without sound
 - [ ] AI disclosure enabled
+- [ ] Instagram Reel caption filled in under \`## Instagram Reel\`
 - [ ] Licensing checked for every asset
 `;
 }
