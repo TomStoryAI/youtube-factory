@@ -81,14 +81,14 @@ describe('readClientFile', () => {
 });
 
 describe('buildAuthUrl', () => {
-  it('builds the Instagram Login authorization URL with both scopes', () => {
+  it('builds the Instagram Login authorization URL with all scopes', () => {
     const url = new URL(buildAuthUrl(client, 'state-1'));
     expect(`${url.origin}${url.pathname}`).toBe('https://www.instagram.com/oauth/authorize');
     expect(url.searchParams.get('client_id')).toBe('app-id');
     expect(url.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:8723/callback');
     expect(url.searchParams.get('response_type')).toBe('code');
     expect(url.searchParams.get('scope')).toBe(
-      'instagram_business_basic,instagram_business_content_publish',
+      'instagram_business_basic,instagram_business_content_publish,instagram_business_manage_insights',
     );
     expect(url.searchParams.get('state')).toBe('state-1');
   });
@@ -199,7 +199,11 @@ describe('completeAuth', () => {
       accessToken: 'long-token',
       userId: '17841400000000000',
       username: 'pumperpapst',
-      scopes: ['instagram_business_basic', 'instagram_business_content_publish'],
+      scopes: [
+        'instagram_business_basic',
+        'instagram_business_content_publish',
+        'instagram_business_manage_insights',
+      ],
     });
   });
 });
