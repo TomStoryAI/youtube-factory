@@ -9,6 +9,7 @@ describe('instagramPaths', () => {
       secretsDir: '.secrets',
       clientFile: '.secrets/instagram-client.json',
       tokenFile: '.secrets/instagram-oauth.json',
+      unifiedTokenFile: '.secrets/instagram-token.txt',
     });
   });
 

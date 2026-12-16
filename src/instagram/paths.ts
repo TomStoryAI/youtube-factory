@@ -6,6 +6,7 @@ export interface InstagramPaths {
   secretsDir: string;
   clientFile: string;
   tokenFile: string;
+  unifiedTokenFile: string;
 }
 
 /** Every Instagram path, always with forward slashes. */
@@ -20,5 +21,6 @@ export function instagramPaths(root = ''): InstagramPaths {
     secretsDir: secrets,
     clientFile: posix.join(secrets, 'instagram-client.json'),
     tokenFile: posix.join(secrets, 'instagram-oauth.json'),
+    unifiedTokenFile: posix.join(secrets, 'instagram-token.txt'),
   };
 }
