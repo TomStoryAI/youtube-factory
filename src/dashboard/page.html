@@ -256,10 +256,72 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+      gap: 12px 16px;
+      align-items: start;
+    }
+    .comment-card--replied { opacity: 0.65; }
+    .comment-main {
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
+    .reply-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .reply-input {
+      width: 100%;
+      min-height: 72px;
+      resize: vertical;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 8px 10px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+    }
+    .reply-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .reply-input:disabled { opacity: 0.7; }
+    .reply-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .reply-actions button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--text-primary);
+    }
+    .reply-actions button:hover:not(:disabled) { background: var(--bg); }
+    .reply-actions button:disabled { opacity: 0.6; cursor: default; }
+    .reply-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .reply-actions .reply-send {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .reply-actions .reply-send:hover:not(:disabled) { background: var(--accent-strong); }
+    .reply-status {
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 1em;
+      overflow-wrap: anywhere;
+    }
+    .reply-status--error { color: var(--critical); }
+    .reply-status--ok { color: var(--promo); }
     .comment-head {
       display: flex;
       flex-wrap: wrap;
@@ -340,6 +402,9 @@
     @media (max-width: 1050px) {
       .platforms { grid-template-columns: 1fr; }
     }
+    @media (max-width: 700px) {
+      .comment-card { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
       body { padding: 18px 10px 36px; }
       section.section { padding: 14px 14px 16px; border-radius: 12px; }
@@ -369,6 +434,7 @@
           <span class="dot dot--comments" aria-hidden="true"></span>
           <h2>Unanswered comments</h2>
           <span class="meta" id="comments-meta"></span>
+          <span class="meta" id="comments-cost"></span>
         </div>
         <div class="section-body"><p class="loading">Loading…</p></div>
       </section>
@@ -431,7 +497,28 @@
       var updatedEl = document.getElementById('updated');
       var refreshBtn = document.getElementById('refresh');
       var fatalEl = document.getElementById('fatal');
+      var costEl = document.getElementById('comments-cost');
       var hasRendered = false;
+
+      function postJson(url, body) {
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify(body || {})
+        }).then(function (response) {
+          return response.json().catch(function () { return null; }).then(function (parsed) {
+            if (!response.ok) {
+              throw new Error(parsed && parsed.error ? parsed.error : 'HTTP ' + response.status);
+            }
+            return parsed || {};
+          });
+        });
+      }
+
+      function errorMessage(error) {
+        return error && error.message ? error.message : String(error);
+      }
 
       function el(tag, className, text) {
         var node = document.createElement(tag);
@@ -585,6 +672,7 @@
           return;
         }
         clear(nodes.body);
+        costEl.textContent = '';
         var youtubeComments = (data.youtube && data.youtube.comments) || [];
         var instagramComments = (data.instagram && data.instagram.comments) || [];
         var ytWarning = data.youtube ? data.youtube.warning : null;
@@ -602,8 +690,11 @@
         var summary = el('div', 'comment-summary');
         function chip(platform, label, count, warning) {
           var div = el('div', 'summary-chip' + (warning ? ' summary-chip--warn' : count === 0 ? ' summary-chip--clear' : ''));
+          div.setAttribute('data-platform', platform);
+          div.setAttribute('data-warning', warning ? '1' : '0');
           div.append(el('span', 'dot dot--' + platform));
-          div.append(document.createTextNode(label + ': ' + (warning ? 'not checked' : count + ' open')));
+          div.append(document.createTextNode(label + ': '));
+          div.append(el('span', 'chip-count', warning ? 'not checked' : count + ' open'));
           return div;
         }
         summary.append(
@@ -621,8 +712,60 @@
           return;
         }
         var list = el('div', 'comment-list');
+        var cards = [];
+
+        function setStatus(state, text, kind) {
+          state.statusEl.textContent = text || '';
+          state.statusEl.className = 'reply-status' + (kind ? ' reply-status--' + kind : '');
+        }
+
+        function setBusy(state, busy) {
+          state.busy = busy;
+          state.sendBtn.disabled = busy;
+          state.newBtn.disabled = busy;
+        }
+
+        function updateOpenCounts() {
+          var remaining = 0;
+          var byPlatform = { youtube: 0, instagram: 0 };
+          cards.forEach(function (state) {
+            if (state.replied) return;
+            remaining += 1;
+            if (byPlatform[state.comment.platform] !== undefined) {
+              byPlatform[state.comment.platform] += 1;
+            }
+          });
+          nodes.meta.textContent = remaining > 0
+            ? remaining + ' waiting for a reply'
+            : 'No open comments waiting for a reply';
+          summary.querySelectorAll('.summary-chip').forEach(function (chipEl) {
+            if (chipEl.getAttribute('data-warning') === '1') return;
+            var platform = chipEl.getAttribute('data-platform');
+            if (byPlatform[platform] === undefined) return;
+            var countEl = chipEl.querySelector('.chip-count');
+            if (countEl) countEl.textContent = byPlatform[platform] + ' open';
+          });
+        }
+
+        function updateCost(totalUsd) {
+          if (typeof totalUsd === 'number' && totalUsd > 0) {
+            costEl.textContent = 'Suggestions: $' + totalUsd.toFixed(4) + ' total';
+          }
+        }
+
         comments.forEach(function (comment) {
+          var key = comment.platform + ':' + comment.id;
+          var state = {
+            key: key,
+            comment: comment,
+            suggestion: '',
+            touched: false,
+            replied: false,
+            busy: false
+          };
+
           var card = el('article', 'comment-card');
+          var main = el('div', 'comment-main');
           var head = el('div', 'comment-head');
           head.append(
             el('span', 'platform-badge platform-badge--' + comment.platform, comment.platform),
@@ -630,17 +773,141 @@
             el('span', 'comment-meta', formatDate(comment.publishedAt) +
               (comment.likeCount ? ' · ' + numberFormat.format(comment.likeCount) + ' likes' : ''))
           );
-          card.append(head);
-          card.append(el('p', 'comment-text', comment.text || ''));
+          main.append(head);
+          main.append(el('p', 'comment-text', comment.text || ''));
           var links = el('div', 'comment-links');
           links.append(
             externalLink(comment.commentUrl, 'Open comment', ''),
             externalLink(comment.videoUrl, firstLine(comment.videoTitle) || 'Video', '')
           );
-          card.append(links);
+          main.append(links);
+
+          var panel = el('div', 'reply-panel');
+          var statusEl = el('div', 'reply-status');
+          var textarea = el('textarea', 'reply-input');
+          textarea.rows = 3;
+          textarea.placeholder = 'Reply…';
+          textarea.setAttribute('aria-label', 'Reply to ' + (comment.author || 'comment'));
+          textarea.addEventListener('input', function () {
+            state.touched = true;
+          });
+          var actions = el('div', 'reply-actions');
+          var sendBtn = el('button', 'reply-send', 'Send');
+          var newBtn = el('button', 'reply-new', 'New suggestion');
+          var copyBtn = el('button', 'reply-copy', 'Copy');
+          sendBtn.type = 'button';
+          newBtn.type = 'button';
+          copyBtn.type = 'button';
+          actions.append(sendBtn, newBtn, copyBtn);
+          panel.append(statusEl, textarea, actions);
+          card.append(main, panel);
+
+          state.card = card;
+          state.statusEl = statusEl;
+          state.textarea = textarea;
+          state.sendBtn = sendBtn;
+          state.newBtn = newBtn;
+          state.copyBtn = copyBtn;
+
+          sendBtn.addEventListener('click', function () {
+            if (state.replied || state.busy) return;
+            var text = textarea.value.trim();
+            if (!text) {
+              setStatus(state, 'Write a reply first.', 'error');
+              return;
+            }
+            if (!window.confirm('Post this reply to ' + comment.platform + '?')) return;
+            state.touched = true;
+            setBusy(state, true);
+            setStatus(state, 'Posting…');
+            postJson('/api/comments/reply', {
+              platform: comment.platform,
+              id: comment.id,
+              text: text,
+              suggestion: state.suggestion || ''
+            }).then(function () {
+              state.replied = true;
+              card.classList.add('comment-card--replied');
+              textarea.disabled = true;
+              sendBtn.disabled = true;
+              newBtn.disabled = true;
+              copyBtn.disabled = true;
+              setStatus(state, 'Replied ✓', 'ok');
+              updateOpenCounts();
+            }).catch(function (err) {
+              setStatus(state, 'Reply failed: ' + errorMessage(err), 'error');
+              setBusy(state, false);
+            });
+          });
+
+          newBtn.addEventListener('click', function () {
+            if (state.replied || state.busy) return;
+            var payload = { regenerate: {} };
+            payload.regenerate[key] = textarea.value;
+            setBusy(state, true);
+            setStatus(state, 'Drafting new suggestion…');
+            postJson('/api/comments/suggest', payload).then(function (res) {
+              var text = res.suggestions && res.suggestions[key];
+              if (text) {
+                textarea.value = text;
+                state.suggestion = text;
+                state.touched = false;
+                setStatus(state, '');
+              } else {
+                var err = res.errors && res.errors[key];
+                setStatus(state, 'Suggestion failed: ' + (err || 'No suggestion returned'), 'error');
+              }
+              updateCost(res.costTotalUsd);
+              setBusy(state, false);
+            }).catch(function (err) {
+              setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
+              setBusy(state, false);
+            });
+          });
+
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(textarea.value).then(function () {
+                setStatus(state, 'Copied');
+              }, function (err) {
+                setStatus(state, 'Copy failed: ' + errorMessage(err), 'error');
+              });
+            } else {
+              setStatus(state, 'Copy not available', 'error');
+            }
+          });
+
+          cards.push(state);
           list.append(card);
         });
         nodes.body.append(list);
+
+        cards.forEach(function (state) {
+          setStatus(state, 'Drafting reply…');
+        });
+        postJson('/api/comments/suggest', {}).then(function (res) {
+          cards.forEach(function (state) {
+            if (state.replied) return;
+            var text = res.suggestions && res.suggestions[state.key];
+            var err = res.errors && res.errors[state.key];
+            if (text && !state.touched) {
+              state.textarea.value = text;
+              state.suggestion = text;
+            }
+            if (err) {
+              setStatus(state, 'Suggestion failed: ' + err, 'error');
+            } else if (state.statusEl.textContent === 'Drafting reply…') {
+              setStatus(state, text ? '' : 'No suggestion. Write your own reply.');
+            }
+          });
+          updateCost(res.costTotalUsd);
+        }).catch(function (err) {
+          cards.forEach(function (state) {
+            if (state.statusEl.textContent === 'Drafting reply…') {
+              setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
+            }
+          });
+        });
       }
 
       function renderYoutube(data, error) {
