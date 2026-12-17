@@ -102,7 +102,10 @@ function stripFrontmatter(markdown: string): string {
 
 function extractSection(markdown: string, heading: string): string | null {
   const lines = markdown.split(/\r?\n/);
-  const start = lines.findIndex((line) => line.trim() === heading);
+  const start = lines.findIndex((line) => {
+    const trimmed = line.trim();
+    return trimmed === heading || trimmed.startsWith(heading + ' ');
+  });
   if (start === -1) return null;
   const out: string[] = [];
   for (let i = start + 1; i < lines.length; i += 1) {

@@ -761,7 +761,8 @@
             suggestion: '',
             touched: false,
             replied: false,
-            busy: false
+            busy: false,
+            requestSeq: 0
           };
 
           var card = el('article', 'comment-card');
@@ -844,22 +845,27 @@
             if (state.replied || state.busy) return;
             var payload = { regenerate: {} };
             payload.regenerate[key] = textarea.value;
+            var seq = ++state.requestSeq;
             setBusy(state, true);
             setStatus(state, 'Drafting new suggestion…');
             postJson('/api/comments/suggest', payload).then(function (res) {
+              if (state.replied || seq !== state.requestSeq) return;
+              var err = res.errors && res.errors[key];
               var text = res.suggestions && res.suggestions[key];
-              if (text) {
+              if (err) {
+                setStatus(state, 'Suggestion failed: ' + err, 'error');
+              } else if (text) {
                 textarea.value = text;
                 state.suggestion = text;
                 state.touched = false;
                 setStatus(state, '');
               } else {
-                var err = res.errors && res.errors[key];
-                setStatus(state, 'Suggestion failed: ' + (err || 'No suggestion returned'), 'error');
+                setStatus(state, 'Suggestion failed: No suggestion returned', 'error');
               }
               updateCost(res.costTotalUsd);
               setBusy(state, false);
             }).catch(function (err) {
+              if (state.replied || seq !== state.requestSeq) return;
               setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
               setBusy(state, false);
             });
@@ -883,29 +889,34 @@
         nodes.body.append(list);
 
         cards.forEach(function (state) {
+          state.requestSeq = 1;
+          setBusy(state, true);
           setStatus(state, 'Drafting reply…');
         });
         postJson('/api/comments/suggest', {}).then(function (res) {
           cards.forEach(function (state) {
-            if (state.replied) return;
+            if (state.replied || state.requestSeq !== 1) return;
             var text = res.suggestions && res.suggestions[state.key];
             var err = res.errors && res.errors[state.key];
-            if (text && !state.touched) {
-              state.textarea.value = text;
-              state.suggestion = text;
-            }
             if (err) {
               setStatus(state, 'Suggestion failed: ' + err, 'error');
+            } else if (text && !state.touched) {
+              state.textarea.value = text;
+              state.suggestion = text;
+              setStatus(state, '');
             } else if (state.statusEl.textContent === 'Drafting reply…') {
               setStatus(state, text ? '' : 'No suggestion. Write your own reply.');
             }
+            setBusy(state, false);
           });
           updateCost(res.costTotalUsd);
         }).catch(function (err) {
           cards.forEach(function (state) {
+            if (state.replied || state.requestSeq !== 1) return;
             if (state.statusEl.textContent === 'Drafting reply…') {
               setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
             }
+            setBusy(state, false);
           });
         });
       }

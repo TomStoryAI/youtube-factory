@@ -373,6 +373,96 @@ it('redacts tokens when the reply fn throws', async () => {
   expect(body.error).not.toContain('EAAsecret');
 });
 
+it('serializes concurrent suggestion requests so only one claude call runs at a time', async () => {
+  let active = 0;
+  let maxActive = 0;
+  const gates: Array<() => void> = [];
+  const base = await start(
+    createDashboardServer({
+      pageHtml,
+      collect: async () => withComments,
+      suggest: async () => {
+        active += 1;
+        maxActive = Math.max(maxActive, active);
+        await new Promise<void>((resolve) => {
+          gates.push(resolve);
+        });
+        active -= 1;
+        return {
+          suggestions: { 'youtube:c1': 'x' },
+          errors: {},
+          generatedCount: 1,
+          costUsd: 0,
+          costTotalUsd: 0,
+        };
+      },
+    }),
+  );
+
+  const first = postJson(`${base}/api/comments/suggest`, {});
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  const second = postJson(`${base}/api/comments/suggest`, {});
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(gates).toHaveLength(1);
+  gates.shift()!();
+  expect((await first).status).toBe(200);
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  expect(gates).toHaveLength(1);
+  gates.shift()!();
+  expect((await second).status).toBe(200);
+  expect(maxActive).toBe(1);
+});
+
+it('rejects non-JSON content types and cross-origin POSTs on mutating comment routes', async () => {
+  let suggestCalls = 0;
+  let replyCalls = 0;
+  const base = await start(
+    createDashboardServer({
+      pageHtml,
+      collect: async () => withComments,
+      suggest: async () => {
+        suggestCalls += 1;
+        return { suggestions: {}, errors: {}, generatedCount: 0, costUsd: 0, costTotalUsd: 0 };
+      },
+      reply: async () => {
+        replyCalls += 1;
+        return { replyId: 'r1', action: 'sent' };
+      },
+    }),
+  );
+
+  const plain = await fetch(`${base}/api/comments/suggest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: '{}',
+  });
+  expect(plain.status).toBe(415);
+
+  const crossSuggest = await fetch(`${base}/api/comments/suggest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: 'http://evil.example' },
+    body: '{}',
+  });
+  expect(crossSuggest.status).toBe(403);
+
+  const crossReply = await fetch(`${base}/api/comments/reply`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: 'http://evil.example' },
+    body: JSON.stringify({ platform: 'youtube', id: 'c1', text: 'Hi', suggestion: '' }),
+  });
+  expect(crossReply.status).toBe(403);
+  expect(suggestCalls).toBe(0);
+  expect(replyCalls).toBe(0);
+
+  const sameOrigin = await fetch(`${base}/api/comments/suggest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: base },
+    body: '{}',
+  });
+  expect(sameOrigin.status).toBe(200);
+  expect(suggestCalls).toBe(1);
+});
+
 it('returns 503 for suggestions and 404 for replies when comments are unavailable', async () => {
   const base = await start(createDashboardServer({ pageHtml, collect: async () => sample }));
 

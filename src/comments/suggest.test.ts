@@ -256,6 +256,7 @@ it('parses structuredOutput, trims and caps suggestion text', () => {
 it('builds the system prompt from wiki voice rules without frontmatter', () => {
   const prompt = buildSystemPrompt();
   expect(prompt).toContain('Wheymen');
+  expect(prompt).toContain('Genesis 1337');
   expect(prompt).not.toContain('type: Humor Rule');
   expect(prompt).toContain('JSON');
 

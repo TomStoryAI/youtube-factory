@@ -103,6 +103,37 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
+function rejectUnsafePost(req: IncomingMessage, res: ServerResponse): boolean {
+  const host = req.headers.host ?? '';
+  const hostname = host.replace(/:\d+$/, '').toLowerCase();
+  if (hostname !== '127.0.0.1' && hostname !== 'localhost') {
+    sendJson(res, 403, { error: 'forbidden' });
+    return true;
+  }
+  const origin = req.headers.origin;
+  if (origin) {
+    let originHost = '';
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      originHost = '';
+    }
+    if (originHost.toLowerCase() !== host.toLowerCase()) {
+      sendJson(res, 403, { error: 'forbidden' });
+      return true;
+    }
+  }
+  const contentType = String(req.headers['content-type'] ?? '')
+    .split(';')[0]
+    .trim()
+    .toLowerCase();
+  if (contentType !== 'application/json') {
+    sendJson(res, 415, { error: 'unsupported media type' });
+    return true;
+  }
+  return false;
+}
+
 function parseSuggestBody(
   body: unknown,
 ): { regenerate: Record<string, string> } | null {
@@ -153,6 +184,13 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     ((input: PostReplyInput) =>
       postCommentReply(input, { root, now: () => new Date(now()) }));
   let cache: { data: DashboardData; expiresAt: number } | null = null;
+  let suggestChain: Promise<void> = Promise.resolve();
+
+  function runSerializedSuggest(task: () => Promise<void>): Promise<void> {
+    const run = suggestChain.then(task, task);
+    suggestChain = run.catch(() => undefined);
+    return run;
+  }
 
   async function getData(forceRefresh = false): Promise<DashboardData> {
     if (!forceRefresh && cache && now() < cache.expiresAt) return cache.data;
@@ -198,55 +236,57 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
       sendJson(res, 400, { error: 'invalid request body' });
       return;
     }
-    try {
-      const data = await getData();
-      if (!data.comments) {
-        sendJson(res, 503, { error: 'Comments unavailable' });
-        return;
-      }
-      const comments = openComments(data);
-      const byKey = new Map(comments.map((c) => [commentKey(c.platform, c.id), c]));
-      const regenerateKeys: string[] = [];
-      for (const [key, previous] of Object.entries(parsed.regenerate)) {
-        const comment = byKey.get(key);
-        if (!comment) continue;
-        regenerateKeys.push(key);
-        const previousText = previous.trim();
-        if (!previousText) continue;
-        appendReplyHistory(commentsPaths(root).history, {
-          ts: new Date(now()).toISOString(),
+    await runSerializedSuggest(async () => {
+      try {
+        const data = await getData();
+        if (!data.comments) {
+          sendJson(res, 503, { error: 'Comments unavailable' });
+          return;
+        }
+        const comments = openComments(data);
+        const byKey = new Map(comments.map((c) => [commentKey(c.platform, c.id), c]));
+        const regenerateKeys: string[] = [];
+        for (const [key, previous] of Object.entries(parsed.regenerate)) {
+          const comment = byKey.get(key);
+          if (!comment) continue;
+          regenerateKeys.push(key);
+          const previousText = previous.trim();
+          if (!previousText) continue;
+          appendReplyHistory(commentsPaths(root).history, {
+            ts: new Date(now()).toISOString(),
+            platform: comment.platform,
+            commentId: comment.id,
+            videoTitle: comment.videoTitle,
+            videoUrl: comment.videoUrl,
+            author: comment.author,
+            commentText: comment.text,
+            suggestion: previousText,
+            finalText: null,
+            action: 'rejected',
+          });
+        }
+        const sComments: SuggestionComment[] = comments.map((comment) => ({
           platform: comment.platform,
-          commentId: comment.id,
-          videoTitle: comment.videoTitle,
-          videoUrl: comment.videoUrl,
+          id: comment.id,
           author: comment.author,
-          commentText: comment.text,
-          suggestion: previousText,
-          finalText: null,
-          action: 'rejected',
+          text: comment.text,
+          videoTitle: comment.videoTitle,
+        }));
+        const result = await suggestFn({ comments: sComments, regenerateKeys });
+        const errors: Record<string, string> = {};
+        for (const [key, value] of Object.entries(result.errors)) errors[key] = redact(value);
+        sendJson(res, 200, {
+          suggestions: result.suggestions,
+          errors,
+          generatedCount: result.generatedCount,
+          costUsd: result.costUsd,
+          costTotalUsd: result.costTotalUsd,
         });
+      } catch (error) {
+        const message = redact(error instanceof Error ? error.message : String(error));
+        sendJson(res, 500, { error: message });
       }
-      const sComments: SuggestionComment[] = comments.map((comment) => ({
-        platform: comment.platform,
-        id: comment.id,
-        author: comment.author,
-        text: comment.text,
-        videoTitle: comment.videoTitle,
-      }));
-      const result = await suggestFn({ comments: sComments, regenerateKeys });
-      const errors: Record<string, string> = {};
-      for (const [key, value] of Object.entries(result.errors)) errors[key] = redact(value);
-      sendJson(res, 200, {
-        suggestions: result.suggestions,
-        errors,
-        generatedCount: result.generatedCount,
-        costUsd: result.costUsd,
-        costTotalUsd: result.costTotalUsd,
-      });
-    } catch (error) {
-      const message = redact(error instanceof Error ? error.message : String(error));
-      sendJson(res, 500, { error: message });
-    }
+    });
   }
 
   async function handleReply(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -325,6 +365,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         methodNotAllowed(res, 'POST');
         return;
       }
+      if (rejectUnsafePost(req, res)) return;
       await handleSuggest(req, res);
       return;
     }
@@ -334,6 +375,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         methodNotAllowed(res, 'POST');
         return;
       }
+      if (rejectUnsafePost(req, res)) return;
       await handleReply(req, res);
       return;
     }
