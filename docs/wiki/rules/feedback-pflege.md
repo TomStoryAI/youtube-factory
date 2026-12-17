@@ -8,7 +8,7 @@ sources:
     resource: repo:content/promo/history.jsonl
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-16T08:32:00Z"
+  at: "2026-12-17T16:08:16Z"
 status: draft
 ---
 
@@ -32,6 +32,11 @@ im wiki zu hinterlegen."
   Wiki-Pflege) gehören ebenfalls ins Wiki, nicht nur in den Chat.
 - **Statistiken** (Likes/Replies geposteter Kommentare über `promo:stats`)
   fließen in die Decision Logs ein.
+- **Kommentar-Antworten auf eigenen Videos:** Das Roh-Log
+  `content/comments/history.jsonl` (Vorschlag, Endtext, `sent` / `edited` /
+  `rejected`) wird nach denselben Regeln in Decision Logs
+  `docs/wiki/decisions/<YYYY-MM-DD>-comments-<nn>.md` und Lessons in
+  `voice/` / `rules/` verarbeitet.
 
 ## Bisherige Decision Logs
 

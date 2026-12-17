@@ -8,11 +8,13 @@ sources:
     resource: repo:src/cli/comments-reply.ts
   - id: youtube-client
     resource: repo:src/promo/youtube.ts
+  - id: reply-history
+    resource: repo:src/comments/history.ts
   - id: wiki-voice
     resource: repo:docs/wiki/voice/tone.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-16T15:32:09Z"
+  at: "2026-12-17T16:08:16Z"
 status: draft
 ---
 
@@ -33,6 +35,30 @@ Vorgabe des Menschen vom 2026-12-16: „you should also respond to comments."
   auf Standard-Gags.
 - **Nach jedem Release:** `npm run comments:list` laufen lassen und offene
   Kommentare beantworten.
+
+## Antworten über das Dashboard
+
+- **Vorschläge:** Das Dashboard (`npm run dashboard`) schlägt pro offenem
+  Kommentar eine Antwort im Prediger-Ton vor. Die Vorschläge werden gebündelt
+  über die lokale `claude`-CLI erzeugt (günstigstes Modell, ein Aufruf für
+  alle noch nicht gecachten Kommentare) und in
+  `content/comments/suggestions.json` zwischengespeichert; „New suggestion“
+  erzeugt nur für diesen einen Kommentar neu. Kosten stehen in
+  `content/comments/cost.jsonl`.
+- **Senden:** Die Antwortbox neben dem Kommentar postet direkt über
+  `POST /api/comments/reply` (YouTube: `comments.insert`, Instagram:
+  `/{comment-id}/replies`). Vorher wird geprüft, dass der Kommentar im
+  aktuellen Lauf noch offen ist; auf YouTube zusätzlich die eigene Kanal-ID.
+- **Feedback-Log:** Jede Aktion landet roh in `content/comments/history.jsonl`
+  (`sent` = Vorschlag unverändert gesendet, `edited` = geändert gesendet mit
+  Vorschlag und Endtext, `rejected` = „New suggestion“ verworfen).
+  `npm run comments:history` zeigt die Einträge.
+- **Lernrunden:** Wenn der Mensch eine Lernrunde anstößt, destilliert der
+  Agent das Roh-Log in ein kleines Decision Log
+  `docs/wiki/decisions/<YYYY-MM-DD>-comments-<nn>.md`, arbeitet wiederkehrende
+  Lessons in `voice/` und `rules/` ein und hält sich an die Feedback-Regeln
+  (Originalwortlaut erhalten, keine Gründe erfinden, `verified` erst nach
+  ausdrücklichem „ok“). Das Dashboard schreibt nie selbst Wiki-Markdown.
 
 ## Beispiele aus der Praxis (2026-12-16)
 

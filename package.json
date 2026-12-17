@@ -31,6 +31,7 @@
     "episode:tiktok": "node tools/tiktok-upload/upload.mjs",
     "comments:list": "tsx src/cli/comments-list.ts",
     "comments:reply": "tsx src/cli/comments-reply.ts",
+    "comments:history": "tsx src/cli/comments-history.ts",
     "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts",
     "promo:auth": "tsx src/cli/promo-auth.ts",
     "promo:find": "tsx src/cli/promo-find.ts",
