@@ -2,6 +2,43 @@
 
 ## 2026-12-18
 
+**Release** Predigt 005 „Broses und die muskulöse Stirn" als **BROSES FINALE**
+auf allen drei Plattformen veröffentlicht: YouTube
+`https://www.youtube.com/shorts/LvgJW-kNfME` (public, oEmbed 200),
+Instagram `https://www.instagram.com/pumperpapst/reel/DhGZ3fdIO1p/`,
+TikTok `https://www.tiktok.com/@pumperpapst/video/7720716018695277846`.
+Lesson: YouTube-Vorabprüfungs-Dialog „Trotzdem veröffentlichen" muss im offenen
+Studio-Tab geklickt werden, sonst bleibt das Video privat →
+[Ein Go für alle Plattformen](/factory/multi-platform-release.md) ergänzt.
+`draft`.
+
+**Konzept** Fortschrittsmeldung bei Bildgenerierung: Mensch „merke dir bei der
+bildgenerierung mir immer zu sagen wie weit du bist" → in
+[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) als Regel
+ergänzt (bei jeder Statusmeldung: fertige Shots / gesamt, laufender Shot,
+Retries, Rohbild-Pfad). `draft`.
+
+**Konzept** [Charakter-Referenzen für kurze Geschichten](/factory/charakter-referenzen.md)
+angelegt: Menschliches Feedback „stop wir brauchen hier nich viele referenzen.
+lass uns unterschiedlich handeln. wenn es kurze geschichten sind wie gain und
+able reichen MAXIMAL 2 referenzbilder pro char!!!" → Für kurze
+Einzelgeschichten maximal 2 Referenzbilder pro Charakter (`01-front.png`,
+`02-double-biceps.png`), kein 8-Posen-Bogen; 8 Posen nur für wiederkehrende
+Serien-Figuren wie Broses. Predigt 006 (`Gain & Able`) auf 2 Referenzen pro
+Charakter umgestellt. `draft`.
+
+**Konzept** Parallele Gemini-Generierung abgesichert: `tools/gemini-cdp/cdp.mjs`
+(Prüfung, Tab-Locks pro `port-targetId`, Auto-Fallback: neues Chrome-Fenster mit
+eigenem Gemini-Tab im angemeldeten Chrome per CDP `Target.createTarget`
+`newWindow: true`; Chrome-Start mit angemeldetem Profil, wenn keiner läuft),
+`tools/gemini-cdp/check.mjs` (`npm run gemini:check`, `--ensure`), `gemini.mjs
+gen` für Einzelbilder; `shotgen.mjs` nutzt das automatisch. Ein zweites Chrome
+mit kopiertem Profil bleibt abgemeldet (Cookies-DB gesperrt, Google wertet die
+Kopie als ausgeloggt). Grund: 005-Watcher und 006-Charakterreferenz
+kollidierten im selben Gemini-Fenster.
+[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) ergänzt,
+`draft`.
+
 **Konzept** View-Analyse der neuesten Predigt (004, 15,5 h alt) über alle
 Plattformen: YouTube 24 Views (1,54 Views/h — höchster Start), Instagram 98
 Views, 0 Shares (001: 1056 Views/33 Shares), TikTok 253 Views, aber nur 2,0 %

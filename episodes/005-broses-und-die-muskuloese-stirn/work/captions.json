@@ -1,0 +1,1244 @@
+[
+  {
+    "text": "Broses sah:",
+    "startMs": 40,
+    "endMs": 1000,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 40,
+        "endMs": 640
+      },
+      {
+        "text": "sah:",
+        "startMs": 720,
+        "endMs": 1000
+      }
+    ]
+  },
+  {
+    "text": "Sein Volk war",
+    "startMs": 1760,
+    "endMs": 2700,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 1760,
+        "endMs": 2040
+      },
+      {
+        "text": "Volk",
+        "startMs": 2140,
+        "endMs": 2460
+      },
+      {
+        "text": "war",
+        "startMs": 2520,
+        "endMs": 2700
+      }
+    ]
+  },
+  {
+    "text": "schwach geworden.",
+    "startMs": 2780,
+    "endMs": 3740,
+    "tokens": [
+      {
+        "text": "schwach",
+        "startMs": 2780,
+        "endMs": 3160
+      },
+      {
+        "text": "geworden.",
+        "startMs": 3200,
+        "endMs": 3740
+      }
+    ]
+  },
+  {
+    "text": "Ihre Muskeln",
+    "startMs": 4400,
+    "endMs": 5200,
+    "tokens": [
+      {
+        "text": "Ihre",
+        "startMs": 4400,
+        "endMs": 4600
+      },
+      {
+        "text": "Muskeln",
+        "startMs": 4740,
+        "endMs": 5200
+      }
+    ]
+  },
+  {
+    "text": "schmolzen.",
+    "startMs": 5320,
+    "endMs": 6020,
+    "tokens": [
+      {
+        "text": "schmolzen.",
+        "startMs": 5320,
+        "endMs": 6020
+      }
+    ]
+  },
+  {
+    "text": "Ihr Gewicht",
+    "startMs": 6620,
+    "endMs": 7340,
+    "tokens": [
+      {
+        "text": "Ihr",
+        "startMs": 6620,
+        "endMs": 6720
+      },
+      {
+        "text": "Gewicht",
+        "startMs": 6760,
+        "endMs": 7340
+      }
+    ]
+  },
+  {
+    "text": "wuchs.",
+    "startMs": 7440,
+    "endMs": 7860,
+    "tokens": [
+      {
+        "text": "wuchs.",
+        "startMs": 7440,
+        "endMs": 7860
+      }
+    ]
+  },
+  {
+    "text": "Sie waren wieder",
+    "startMs": 8560,
+    "endMs": 9560,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 8560,
+        "endMs": 8700
+      },
+      {
+        "text": "waren",
+        "startMs": 8780,
+        "endMs": 9180
+      },
+      {
+        "text": "wieder",
+        "startMs": 9240,
+        "endMs": 9560
+      }
+    ]
+  },
+  {
+    "text": "Lappen.",
+    "startMs": 9740,
+    "endMs": 10080,
+    "tokens": [
+      {
+        "text": "Lappen.",
+        "startMs": 9740,
+        "endMs": 10080
+      }
+    ]
+  },
+  {
+    "text": "Richtige",
+    "startMs": 10800,
+    "endMs": 11420,
+    "tokens": [
+      {
+        "text": "Richtige",
+        "startMs": 10800,
+        "endMs": 11420
+      }
+    ]
+  },
+  {
+    "text": "Lappen.",
+    "startMs": 11620,
+    "endMs": 11980,
+    "tokens": [
+      {
+        "text": "Lappen.",
+        "startMs": 11620,
+        "endMs": 11980
+      }
+    ]
+  },
+  {
+    "text": "Sie lagen nur noch",
+    "startMs": 12740,
+    "endMs": 13600,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 12740,
+        "endMs": 12860
+      },
+      {
+        "text": "lagen",
+        "startMs": 12920,
+        "endMs": 13220
+      },
+      {
+        "text": "nur",
+        "startMs": 13280,
+        "endMs": 13420
+      },
+      {
+        "text": "noch",
+        "startMs": 13480,
+        "endMs": 13600
+      }
+    ]
+  },
+  {
+    "text": "herum und",
+    "startMs": 13640,
+    "endMs": 14460,
+    "tokens": [
+      {
+        "text": "herum",
+        "startMs": 13640,
+        "endMs": 14200
+      },
+      {
+        "text": "und",
+        "startMs": 14260,
+        "endMs": 14460
+      }
+    ]
+  },
+  {
+    "text": "aßen Kuchen.",
+    "startMs": 14600,
+    "endMs": 15540,
+    "tokens": [
+      {
+        "text": "aßen",
+        "startMs": 14600,
+        "endMs": 14940
+      },
+      {
+        "text": "Kuchen.",
+        "startMs": 15020,
+        "endMs": 15540
+      }
+    ]
+  },
+  {
+    "text": "Die Kuscheltiere",
+    "startMs": 16200,
+    "endMs": 17080,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 16200,
+        "endMs": 16300
+      },
+      {
+        "text": "Kuscheltiere",
+        "startMs": 16360,
+        "endMs": 17080
+      }
+    ]
+  },
+  {
+    "text": "lagen unbeachtet",
+    "startMs": 17140,
+    "endMs": 18280,
+    "tokens": [
+      {
+        "text": "lagen",
+        "startMs": 17140,
+        "endMs": 17500
+      },
+      {
+        "text": "unbeachtet",
+        "startMs": 17580,
+        "endMs": 18280
+      }
+    ]
+  },
+  {
+    "text": "im Dreck.",
+    "startMs": 18340,
+    "endMs": 18900,
+    "tokens": [
+      {
+        "text": "im",
+        "startMs": 18340,
+        "endMs": 18460
+      },
+      {
+        "text": "Dreck.",
+        "startMs": 18520,
+        "endMs": 18900
+      }
+    ]
+  },
+  {
+    "text": "Die Pfefferminze",
+    "startMs": 19480,
+    "endMs": 20380,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 19480,
+        "endMs": 19580
+      },
+      {
+        "text": "Pfefferminze",
+        "startMs": 19640,
+        "endMs": 20380
+      }
+    ]
+  },
+  {
+    "text": "wirkte auch nicht mehr.",
+    "startMs": 20460,
+    "endMs": 21560,
+    "tokens": [
+      {
+        "text": "wirkte",
+        "startMs": 20460,
+        "endMs": 20760
+      },
+      {
+        "text": "auch",
+        "startMs": 20860,
+        "endMs": 21000
+      },
+      {
+        "text": "nicht",
+        "startMs": 21060,
+        "endMs": 21260
+      },
+      {
+        "text": "mehr.",
+        "startMs": 21320,
+        "endMs": 21560
+      }
+    ]
+  },
+  {
+    "text": "Nicht einmal die",
+    "startMs": 22120,
+    "endMs": 22940,
+    "tokens": [
+      {
+        "text": "Nicht",
+        "startMs": 22120,
+        "endMs": 22360
+      },
+      {
+        "text": "einmal",
+        "startMs": 22420,
+        "endMs": 22760
+      },
+      {
+        "text": "die",
+        "startMs": 22800,
+        "endMs": 22940
+      }
+    ]
+  },
+  {
+    "text": "Handkante half.",
+    "startMs": 23000,
+    "endMs": 24020,
+    "tokens": [
+      {
+        "text": "Handkante",
+        "startMs": 23000,
+        "endMs": 23640
+      },
+      {
+        "text": "half.",
+        "startMs": 23700,
+        "endMs": 24020
+      }
+    ]
+  },
+  {
+    "text": "Da hatte Broses",
+    "startMs": 25020,
+    "endMs": 26200,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 25020,
+        "endMs": 25240
+      },
+      {
+        "text": "hatte",
+        "startMs": 25320,
+        "endMs": 25600
+      },
+      {
+        "text": "Broses",
+        "startMs": 25640,
+        "endMs": 26200
+      }
+    ]
+  },
+  {
+    "text": "eine Idee.",
+    "startMs": 26280,
+    "endMs": 27020,
+    "tokens": [
+      {
+        "text": "eine",
+        "startMs": 26280,
+        "endMs": 26500
+      },
+      {
+        "text": "Idee.",
+        "startMs": 26600,
+        "endMs": 27020
+      }
+    ]
+  },
+  {
+    "text": "Er nahm etwas",
+    "startMs": 27740,
+    "endMs": 28520,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 27740,
+        "endMs": 27840
+      },
+      {
+        "text": "nahm",
+        "startMs": 27900,
+        "endMs": 28140
+      },
+      {
+        "text": "etwas",
+        "startMs": 28200,
+        "endMs": 28520
+      }
+    ]
+  },
+  {
+    "text": "Petersilie.",
+    "startMs": 28580,
+    "endMs": 29400,
+    "tokens": [
+      {
+        "text": "Petersilie.",
+        "startMs": 28580,
+        "endMs": 29400
+      }
+    ]
+  },
+  {
+    "text": "Etwas",
+    "startMs": 30060,
+    "endMs": 30520,
+    "tokens": [
+      {
+        "text": "Etwas",
+        "startMs": 30060,
+        "endMs": 30520
+      }
+    ]
+  },
+  {
+    "text": "Petersilie.",
+    "startMs": 30580,
+    "endMs": 31380,
+    "tokens": [
+      {
+        "text": "Petersilie.",
+        "startMs": 30580,
+        "endMs": 31380
+      }
+    ]
+  },
+  {
+    "text": "Mehr nicht.",
+    "startMs": 31780,
+    "endMs": 32280,
+    "tokens": [
+      {
+        "text": "Mehr",
+        "startMs": 31780,
+        "endMs": 31940
+      },
+      {
+        "text": "nicht.",
+        "startMs": 32020,
+        "endMs": 32280
+      }
+    ]
+  },
+  {
+    "text": "Und päppelte sie",
+    "startMs": 32900,
+    "endMs": 33800,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 32900,
+        "endMs": 33120
+      },
+      {
+        "text": "päppelte",
+        "startMs": 33180,
+        "endMs": 33620
+      },
+      {
+        "text": "sie",
+        "startMs": 33680,
+        "endMs": 33800
+      }
+    ]
+  },
+  {
+    "text": "damit auf.",
+    "startMs": 33860,
+    "endMs": 34580,
+    "tokens": [
+      {
+        "text": "damit",
+        "startMs": 33860,
+        "endMs": 34200
+      },
+      {
+        "text": "auf.",
+        "startMs": 34340,
+        "endMs": 34580
+      }
+    ]
+  },
+  {
+    "text": "Zum ersten",
+    "startMs": 35320,
+    "endMs": 36220,
+    "tokens": [
+      {
+        "text": "Zum",
+        "startMs": 35320,
+        "endMs": 35620
+      },
+      {
+        "text": "ersten",
+        "startMs": 35720,
+        "endMs": 36220
+      }
+    ]
+  },
+  {
+    "text": "Mal half",
+    "startMs": 36300,
+    "endMs": 37080,
+    "tokens": [
+      {
+        "text": "Mal",
+        "startMs": 36300,
+        "endMs": 36680
+      },
+      {
+        "text": "half",
+        "startMs": 36760,
+        "endMs": 37080
+      }
+    ]
+  },
+  {
+    "text": "Grünzeug.",
+    "startMs": 37160,
+    "endMs": 37820,
+    "tokens": [
+      {
+        "text": "Grünzeug.",
+        "startMs": 37160,
+        "endMs": 37820
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 38340,
+    "endMs": 38880,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 38340,
+        "endMs": 38500
+      },
+      {
+        "text": "siehe:",
+        "startMs": 38600,
+        "endMs": 38880
+      }
+    ]
+  },
+  {
+    "text": "Sie wurden wieder etwas",
+    "startMs": 39460,
+    "endMs": 40620,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 39460,
+        "endMs": 39600
+      },
+      {
+        "text": "wurden",
+        "startMs": 39660,
+        "endMs": 39960
+      },
+      {
+        "text": "wieder",
+        "startMs": 40020,
+        "endMs": 40240
+      },
+      {
+        "text": "etwas",
+        "startMs": 40320,
+        "endMs": 40620
+      }
+    ]
+  },
+  {
+    "text": "fitter.",
+    "startMs": 40680,
+    "endMs": 40980,
+    "tokens": [
+      {
+        "text": "fitter.",
+        "startMs": 40680,
+        "endMs": 40980
+      }
+    ]
+  },
+  {
+    "text": "Es war wie Rocky.",
+    "startMs": 41640,
+    "endMs": 42780,
+    "tokens": [
+      {
+        "text": "Es",
+        "startMs": 41640,
+        "endMs": 41800
+      },
+      {
+        "text": "war",
+        "startMs": 41860,
+        "endMs": 42080
+      },
+      {
+        "text": "wie",
+        "startMs": 42140,
+        "endMs": 42340
+      },
+      {
+        "text": "Rocky.",
+        "startMs": 42420,
+        "endMs": 42780
+      }
+    ]
+  },
+  {
+    "text": "Nur heiliger.",
+    "startMs": 43320,
+    "endMs": 44260,
+    "tokens": [
+      {
+        "text": "Nur",
+        "startMs": 43320,
+        "endMs": 43640
+      },
+      {
+        "text": "heiliger.",
+        "startMs": 43700,
+        "endMs": 44260
+      }
+    ]
+  },
+  {
+    "text": "Broses lief die",
+    "startMs": 45280,
+    "endMs": 46300,
+    "tokens": [
+      {
+        "text": "Broses",
+        "startMs": 45280,
+        "endMs": 45840
+      },
+      {
+        "text": "lief",
+        "startMs": 45920,
+        "endMs": 46140
+      },
+      {
+        "text": "die",
+        "startMs": 46180,
+        "endMs": 46300
+      }
+    ]
+  },
+  {
+    "text": "Steintreppe hoch.",
+    "startMs": 46340,
+    "endMs": 47340,
+    "tokens": [
+      {
+        "text": "Steintreppe",
+        "startMs": 46340,
+        "endMs": 47000
+      },
+      {
+        "text": "hoch.",
+        "startMs": 47060,
+        "endMs": 47340
+      }
+    ]
+  },
+  {
+    "text": "Und alle liefen",
+    "startMs": 47760,
+    "endMs": 48720,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 47760,
+        "endMs": 48000
+      },
+      {
+        "text": "alle",
+        "startMs": 48100,
+        "endMs": 48320
+      },
+      {
+        "text": "liefen",
+        "startMs": 48400,
+        "endMs": 48720
+      }
+    ]
+  },
+  {
+    "text": "hinterher.",
+    "startMs": 48760,
+    "endMs": 49340,
+    "tokens": [
+      {
+        "text": "hinterher.",
+        "startMs": 48760,
+        "endMs": 49340
+      }
+    ]
+  },
+  {
+    "text": "Erst die kleinen.",
+    "startMs": 49920,
+    "endMs": 50760,
+    "tokens": [
+      {
+        "text": "Erst",
+        "startMs": 49920,
+        "endMs": 50100
+      },
+      {
+        "text": "die",
+        "startMs": 50140,
+        "endMs": 50240
+      },
+      {
+        "text": "kleinen.",
+        "startMs": 50300,
+        "endMs": 50760
+      }
+    ]
+  },
+  {
+    "text": "Dann die großen.",
+    "startMs": 51180,
+    "endMs": 52080,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 51180,
+        "endMs": 51380
+      },
+      {
+        "text": "die",
+        "startMs": 51440,
+        "endMs": 51540
+      },
+      {
+        "text": "großen.",
+        "startMs": 51600,
+        "endMs": 52080
+      }
+    ]
+  },
+  {
+    "text": "Zehn",
+    "startMs": 52900,
+    "endMs": 53260,
+    "tokens": [
+      {
+        "text": "Zehn",
+        "startMs": 52900,
+        "endMs": 53260
+      }
+    ]
+  },
+  {
+    "text": "heilige Steine.",
+    "startMs": 53440,
+    "endMs": 54480,
+    "tokens": [
+      {
+        "text": "heilige",
+        "startMs": 53440,
+        "endMs": 53920
+      },
+      {
+        "text": "Steine.",
+        "startMs": 54000,
+        "endMs": 54480
+      }
+    ]
+  },
+  {
+    "text": "Zehn",
+    "startMs": 55040,
+    "endMs": 55340,
+    "tokens": [
+      {
+        "text": "Zehn",
+        "startMs": 55040,
+        "endMs": 55340
+      }
+    ]
+  },
+  {
+    "text": "Kraftakte.",
+    "startMs": 55500,
+    "endMs": 56320,
+    "tokens": [
+      {
+        "text": "Kraftakte.",
+        "startMs": 55500,
+        "endMs": 56320
+      }
+    ]
+  },
+  {
+    "text": "Sie hoben die zehn",
+    "startMs": 57200,
+    "endMs": 58380,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 57200,
+        "endMs": 57360
+      },
+      {
+        "text": "hoben",
+        "startMs": 57420,
+        "endMs": 57780
+      },
+      {
+        "text": "die",
+        "startMs": 57840,
+        "endMs": 57980
+      },
+      {
+        "text": "zehn",
+        "startMs": 58100,
+        "endMs": 58380
+      }
+    ]
+  },
+  {
+    "text": "heiligen Steine.",
+    "startMs": 58440,
+    "endMs": 59380,
+    "tokens": [
+      {
+        "text": "heiligen",
+        "startMs": 58440,
+        "endMs": 58880
+      },
+      {
+        "text": "Steine.",
+        "startMs": 58940,
+        "endMs": 59380
+      }
+    ]
+  },
+  {
+    "text": "Mit jedem Stein",
+    "startMs": 59920,
+    "endMs": 60980,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 59920,
+        "endMs": 60060
+      },
+      {
+        "text": "jedem",
+        "startMs": 60180,
+        "endMs": 60540
+      },
+      {
+        "text": "Stein",
+        "startMs": 60600,
+        "endMs": 60980
+      }
+    ]
+  },
+  {
+    "text": "wurden sie stärker.",
+    "startMs": 61060,
+    "endMs": 62060,
+    "tokens": [
+      {
+        "text": "wurden",
+        "startMs": 61060,
+        "endMs": 61340
+      },
+      {
+        "text": "sie",
+        "startMs": 61400,
+        "endMs": 61520
+      },
+      {
+        "text": "stärker.",
+        "startMs": 61580,
+        "endMs": 62060
+      }
+    ]
+  },
+  {
+    "text": "Nur",
+    "startMs": 62820,
+    "endMs": 63020,
+    "tokens": [
+      {
+        "text": "Nur",
+        "startMs": 62820,
+        "endMs": 63020
+      }
+    ]
+  },
+  {
+    "text": "echtes Training",
+    "startMs": 63260,
+    "endMs": 64180,
+    "tokens": [
+      {
+        "text": "echtes",
+        "startMs": 63260,
+        "endMs": 63680
+      },
+      {
+        "text": "Training",
+        "startMs": 63740,
+        "endMs": 64180
+      }
+    ]
+  },
+  {
+    "text": "macht echte",
+    "startMs": 64239,
+    "endMs": 64900,
+    "tokens": [
+      {
+        "text": "macht",
+        "startMs": 64239,
+        "endMs": 64540
+      },
+      {
+        "text": "echte",
+        "startMs": 64620,
+        "endMs": 64900
+      }
+    ]
+  },
+  {
+    "text": "Muskeln.",
+    "startMs": 64980,
+    "endMs": 65459,
+    "tokens": [
+      {
+        "text": "Muskeln.",
+        "startMs": 64980,
+        "endMs": 65459
+      }
+    ]
+  },
+  {
+    "text": "Stein für Stein",
+    "startMs": 66160,
+    "endMs": 67360,
+    "tokens": [
+      {
+        "text": "Stein",
+        "startMs": 66160,
+        "endMs": 66620
+      },
+      {
+        "text": "für",
+        "startMs": 66680,
+        "endMs": 66880
+      },
+      {
+        "text": "Stein",
+        "startMs": 66940,
+        "endMs": 67360
+      }
+    ]
+  },
+  {
+    "text": "wurden sie wieder",
+    "startMs": 67440,
+    "endMs": 68180,
+    "tokens": [
+      {
+        "text": "wurden",
+        "startMs": 67440,
+        "endMs": 67740
+      },
+      {
+        "text": "sie",
+        "startMs": 67780,
+        "endMs": 67900
+      },
+      {
+        "text": "wieder",
+        "startMs": 67920,
+        "endMs": 68180
+      }
+    ]
+  },
+  {
+    "text": "stark.",
+    "startMs": 68240,
+    "endMs": 68680,
+    "tokens": [
+      {
+        "text": "stark.",
+        "startMs": 68240,
+        "endMs": 68680
+      }
+    ]
+  },
+  {
+    "text": "Die Muskeln kamen",
+    "startMs": 69010,
+    "endMs": 70050,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 69010,
+        "endMs": 69130
+      },
+      {
+        "text": "Muskeln",
+        "startMs": 69230,
+        "endMs": 69670
+      },
+      {
+        "text": "kamen",
+        "startMs": 69770,
+        "endMs": 70050
+      }
+    ]
+  },
+  {
+    "text": "zurück.",
+    "startMs": 70130,
+    "endMs": 70510,
+    "tokens": [
+      {
+        "text": "zurück.",
+        "startMs": 70130,
+        "endMs": 70510
+      }
+    ]
+  },
+  {
+    "text": "Alle waren wieder auf",
+    "startMs": 71110,
+    "endMs": 72310,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 71110,
+        "endMs": 71310
+      },
+      {
+        "text": "waren",
+        "startMs": 71430,
+        "endMs": 71770
+      },
+      {
+        "text": "wieder",
+        "startMs": 71810,
+        "endMs": 72070
+      },
+      {
+        "text": "auf",
+        "startMs": 72130,
+        "endMs": 72310
+      }
+    ]
+  },
+  {
+    "text": "Kurs.",
+    "startMs": 72350,
+    "endMs": 72710,
+    "tokens": [
+      {
+        "text": "Kurs.",
+        "startMs": 72350,
+        "endMs": 72710
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 73230,
+    "endMs": 73810,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 73230,
+        "endMs": 73390
+      },
+      {
+        "text": "siehe:",
+        "startMs": 73510,
+        "endMs": 73810
+      }
+    ]
+  },
+  {
+    "text": "Sie waren heilige",
+    "startMs": 74290,
+    "endMs": 75470,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 74290,
+        "endMs": 74410
+      },
+      {
+        "text": "waren",
+        "startMs": 74450,
+        "endMs": 74870
+      },
+      {
+        "text": "heilige",
+        "startMs": 74990,
+        "endMs": 75470
+      }
+    ]
+  },
+  {
+    "text": "Bodybuilder.",
+    "startMs": 75630,
+    "endMs": 76330,
+    "tokens": [
+      {
+        "text": "Bodybuilder.",
+        "startMs": 75630,
+        "endMs": 76330
+      }
+    ]
+  },
+  {
+    "text": "Und ihre Stirn wurde",
+    "startMs": 76930,
+    "endMs": 78130,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 76930,
+        "endMs": 77050
+      },
+      {
+        "text": "ihre",
+        "startMs": 77110,
+        "endMs": 77330
+      },
+      {
+        "text": "Stirn",
+        "startMs": 77390,
+        "endMs": 77810
+      },
+      {
+        "text": "wurde",
+        "startMs": 77890,
+        "endMs": 78130
+      }
+    ]
+  },
+  {
+    "text": "muskulös.",
+    "startMs": 78190,
+    "endMs": 78950,
+    "tokens": [
+      {
+        "text": "muskulös.",
+        "startMs": 78190,
+        "endMs": 78950
+      }
+    ]
+  },
+  {
+    "text": "Wie zwei",
+    "startMs": 79510,
+    "endMs": 80070,
+    "tokens": [
+      {
+        "text": "Wie",
+        "startMs": 79510,
+        "endMs": 79710
+      },
+      {
+        "text": "zwei",
+        "startMs": 79830,
+        "endMs": 80070
+      }
+    ]
+  },
+  {
+    "text": "Engelflügelchen.",
+    "startMs": 80270,
+    "endMs": 81310,
+    "tokens": [
+      {
+        "text": "Engelflügelchen.",
+        "startMs": 80270,
+        "endMs": 81310
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 82010,
+    "endMs": 82470,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 82010,
+        "endMs": 82470
+      }
+    ]
+  }
+]

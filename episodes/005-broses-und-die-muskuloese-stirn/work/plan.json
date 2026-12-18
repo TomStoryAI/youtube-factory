@@ -25,268 +25,397 @@
     ],
     "spritze": [
       "episodes/003-broses-und-die-10-kraftakte/work/shots/picked/03.png"
+    ],
+    "stirn": [
+      "episodes/005-broses-und-die-muskuloese-stirn/work/shots/raw-v1/22a.png"
     ]
   },
   "shots": [
     {
       "id": "01",
-      "beat": "Die geschmolzenen Muskeln (Hook)",
-      "scriptLine": "Nach dem Testo sind ihnen die Muskeln geschmolzen.",
-      "keywords": ["Nach dem Testo", "Muskeln geschmolzen"],
-      "prompt": "Schockierend-komische sakrale Szene in Fitland unter offenem Himmel: Eine Gruppe ehemaliger Testo-Bros und Weightlifting-Gurlz sitzt völlig aufgelöst auf dem Steinfußboden zwischen Steinsäulen — alle inzwischen sehr fett und ungesund, mit gewaltigen runden Bäuchen, Doppelkinn, geschwollenen Wangen und weichen, schlaffen Oberarmen. Die Bizepse schmelzen buchstäblich wie Butter von ihren Armen und tropfen in zähen goldenen, öligen Pfützen auf den Boden; einer hält eine winzige verbogene Eisenhantel in einer nudeligen Hand und starrt ratlos darauf, eine andere sitzt mit offenem Mund da. Staubige Eisenhanteln und weit im Hintergrund ein achtlos weggeworfener, verstaubter Rest einer goldenen Spritze. Warmes Ockerlicht, tiefer Umbra, sakral gemalt, ernst, kein Cartoon, sichtbarer Pinselstrich. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
+      "beat": "Broses sah: Sein Volk war schwach geworden (Hook)",
+      "scriptLine": "Broses sah: Sein Volk war schwach geworden.",
+      "keywords": [
+        "Broses sah",
+        "Volk war schwach"
+      ],
+      "prompt": "Einzelporträt in Fitland, RICHTIG übertrieben und sakral-komisch: NUR Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — steht allein und groß vor Steinsäulen, sonst ist niemand im Bild. Mit beiden Händen hält er sich einen absurden, riesigen, grobschlächtigen old-school Proteinriegel an den Mund: ein dicker, dunkelbrauner, ziegelsteinartiger Fleisch-Protein-Riegel aus gepresstem Fleisch von Schlange, Schaf und Elefant, grob und rustikal, mit einem riesigen Biss heraus, ein paar Fleischfasern und Krümel fliegen. Broses beißt übertrieben herzhaft hinein, die Backen sind völlig überfüllt, die Augen quellen riesig und verdutzt hervor, die Brauen sind bis unter den Haaransatz hochgezogen, das Kinn kaut angestrengt — ein einziges, mega-übertriebenes, fassungsloses Fragezeichen von einem Gesicht, als würde er seinen Augen nicht trauen. Leerer Steinboden, Steinsäulen und warmes Ockerlicht im Hintergrund. Sakral gemalt, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Figur füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
       "motion": "zoomIn",
-      "durationHint": 4.0,
+      "durationHint": 3.6,
       "sfx": [
-        { "cue": "melt-splat", "at": "+0.1", "gainDb": -10 }
+        {
+          "cue": "crunch",
+          "at": "+0.1",
+          "gainDb": -10
+        }
       ]
     },
     {
       "id": "02",
-      "beat": "Wie Butter in der Sonne",
-      "scriptLine": "Wie Butter in der Sonne.",
-      "keywords": ["Wie Butter", "Sonne"],
-      "prompt": "Extreme Nahaufnahme im sakralen Ölbild: Ein massiver, aber völlig schlaffer, fetter Oberarm eines ehemaligen Testo-Bros — die Haut ölig glänzend, der Bizeps hat seine Form verloren und läuft wie zerlassene Butter in dicken, zähen goldenen Tropfen über die Haut und den Steinboden hinab, wo sich kleine glänzende Pfützchen sammeln. Daneben angeschnitten das traurige, sehr fette Gesicht des Bro mit Doppelkinn und müden Augen. Warmes Ockerlicht von links oben, tiefer Umbra, sakral, ernst, absurd, sichtbarer Pinselstrich, kein Cartoon. Die Figur füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "beat": "Ihre Muskeln schmolzen",
+      "scriptLine": "Ihre Muskeln schmolzen.",
+      "keywords": [
+        "Muskeln schmolzen"
+      ],
+      "prompt": "Extreme sakrale Nahaufnahme in Fitland: Ein junger, fittter Brosianer — muskulöser Mann mit breiten Schultern, definierter Brust und kräftigem Bizeps in einem schmutzigen hellen Trainingsgewand — schaut entsetzt auf seinen eigenen Oberarm. Seine stolzen, harten Muskeln weichen sichtbar: der Bizeps verliert seine Form, die Haut sackt wie weiches Wachs ab und zerlöst wie Butter in der Sonne; zähe, goldene, ölige Tropfen rinnen über die schlaffe Haut und den Steinboden hinab, wo sich kleine glänzende Pfützchen sammeln. Warmes Ockerlicht von links oben, tiefer Umbra, sakral, ernst, absurd, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
       "refs": [],
       "motion": "zoomIn",
-      "durationHint": 3.0
+      "durationHint": 2.6,
+      "sfx": [
+        {
+          "cue": "melt-splat",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ]
     },
     {
       "id": "03",
-      "beat": "Die Bros. Die Weightlifting-Gurlz.",
-      "scriptLine": "Die Bros. Die Weightlifting-Gurlz.",
-      "keywords": ["Die Bros", "Weightlifting-Gurlz"],
+      "beat": "Ihr Gewicht wuchs",
+      "scriptLine": "Ihr Gewicht wuchs.",
+      "keywords": [
+        "Gewicht wuchs"
+      ],
       "prompt": "Gruppenbild in Fitland unter offenem Himmel: Die Gemeinde der Bros und Weightlifting-Gurlz ist sehr fett und ungesund geworden — gewaltige runde Bäuche, geschwollene Wangen, Doppelkinne, schlaffe wabbelnde Arme, Flecken auf den schmutzigen Lendenschurzen und Trainingskleidern, müde hängende Augen. Sie stehen und hängen lustlos zwischen leeren eisernen Hanteln und staubigen Steinstücken, Steinsäulen im Hintergrund, das goldene Licht stumpf und staubig. Sakral gemalt, ernst, sichtbarer Pinselstrich, trockene Komik durch die reine Absurdität, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
       "refs": [],
       "motion": "panRight",
-      "durationHint": 3.0
+      "durationHint": 3
     },
     {
       "id": "04",
       "beat": "Wieder Lappen",
       "scriptLine": "Sie waren wieder Lappen. Richtige Lappen.",
-      "keywords": ["wieder Lappen", "Richtige Lappen"],
+      "keywords": [
+        "wieder Lappen",
+        "Richtige Lappen"
+      ],
       "prompt": "Biblische Szene in Fitland: Mehrere sehr fette, schlaffe ehemalige Bros und Weightlifting-Gurlz hängen wie nasse Nudeln über Steinhänken und eiserne Stangen: Ein Bro versucht mit zittrigem Arm ein winziges graues Steinstück zu heben, doch sein wabbelnder Arm schlackert wie Wackelpudding und das Steinchen fällt ihm aus der Hand; eine dicke Weightlifting-Gurlz rutscht schlaff von einem Steinblock. Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — steht daneben, die Hände in die Hüften gestemmt, skeptisch und ernst. Warmes Ockerlicht, tiefer Umbra, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
+      "refs": [
+        "moses"
+      ],
       "motion": "zoomOut",
       "durationHint": 3.4
     },
     {
       "id": "05",
-      "beat": "Sehr fett. Sehr ungesund.",
-      "scriptLine": "Und sehr fett. Und sehr ungesund.",
-      "keywords": ["sehr fett", "sehr ungesund"],
+      "beat": "Sie aßen nur noch Kuchen",
+      "scriptLine": "Sie lagen nur noch herum und aßen Kuchen.",
+      "keywords": [
+        "aßen Kuchen",
+        "lagen nur noch herum"
+      ],
       "prompt": "Absurde sakrale Szene in Fitland: Mehrere sehr fette und ungesunde ehemalige Bros und Weightlifting-Gurlz liegen lang ausgestreckt auf den Steinstufen und im Staub, riesige Bäuche, außer Atem, in den Händen große Torten, Kuchenstücke, Pizza und Süßigkeiten, Krümel und Zuckerguss auf den geölten Bäuchen und Wangen. Eine Weightlifting-Gurlz mit Kuchencreme im Gesicht, ein Bro mit einer Tüte Chips in der Hand. Staubige Steinsäulen und Eisenhanteln im Hintergrund, warmes Ockerlicht, tiefer Umbra, sakral gemalt, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
       "refs": [],
       "motion": "panLeft",
-      "durationHint": 3.2
-    },
-    {
-      "id": "06",
-      "beat": "Sie aßen nur noch Kuchen",
-      "scriptLine": "Sie lagen nur noch herum und aßen Kuchen.",
-      "keywords": ["aßen Kuchen", "lagen nur noch herum"],
-      "prompt": "Weite sakrale Szene in Fitland: Die gesamte sehr fette Gemeinde der Bros und Weightlifting-Gurlz lungert auf den Steinstufen und im Staub, isst Kuchen und Gebäck, Krümel fliegen. Im Vordergrund im Staub liegen unbeachtet die antiken Kuscheltiere wie auf den Referenzbildern — ein abgewetztes geflicktes Plüschschaf, eine geringelte Plüschschlange und ein kleiner Plüsch-Elefant aus verblichenem Stoff — sowie welke vertrocknete Pfefferminzblätter. Broses — derselbe massige geölte grauhaarige Bodybuilder mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz wie auf dem Referenzbild — steht klein im Hintergrund und schaut fassungslos zu. Warmes Abendlicht, Staub, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["kuscheltiere"],
-      "motion": "zoomOut",
       "durationHint": 3.8
     },
     {
-      "id": "07",
+      "id": "06",
       "beat": "Kuscheltiere und Pfefferminze halfen nicht mehr",
       "scriptLine": "Die Kuscheltiere lagen unbeachtet im Dreck. Die Pfefferminze wirkte auch nicht mehr.",
-      "keywords": ["Kuscheltiere", "Pfefferminze"],
+      "keywords": [
+        "Kuscheltiere",
+        "Pfefferminze"
+      ],
       "prompt": "Nahaufnahme im sakralen Ölbild: Auf dem staubigen Steinboden von Fitland liegen achtlos weggeworfen die antiken Stoff-Kuscheltiere — ein abgewetztes geflicktes Plüschschaf, eine geringelte Plüschschlange und ein kleiner Plüsch-Elefant mit großen Ohren, Knopfaugen und sichtbaren Nähten — neben vertrockneten, welken grünen Pfefferminzblättern und Blattresten. Im Hintergrund beißt ein sehr fetter Bro mit Doppelkinn und schmutzigem Lendenschurz herzhaft in eine große Torte und würdigt die Kuscheltiere keines Blickes. Warmes Ockerlicht, tiefer Umbra, sakral, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Requisiten füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["kuscheltiere"],
+      "refs": [
+        "kuscheltiere"
+      ],
       "motion": "zoomIn",
-      "durationHint": 5.2
-    },
-    {
-      "id": "08",
-      "beat": "Nicht einmal die Handkante half",
-      "scriptLine": "Nicht einmal die Handkante half.",
-      "keywords": ["Handkante", "half"],
-      "prompt": "Komische sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — verpasst einem riesigen, sehr fetten Bro mit der HINTENSEITE der Hand, dem Handrücken, eine ordentliche Handkante mitten auf die Wange: Die Wange und der ganze fette Körper des Bros wabbeln wie Wackelpudding in weiten Wellen, die Speckfalten schwingen nach, die Arme wedeln, der Bro schaut nur leicht irritiert mit Doppelkinn. Andere sehr fette Bros und Weightlifting-Gurlz schauen im Hintergrund zu. Trockene Würde, sakral gemalt, ernst, sichtbarer Pinselstrich, warmes Ocker und tiefes Umbra, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
-      "motion": "zoomIn",
-      "durationHint": 3.0,
+      "durationHint": 5.2,
       "sfx": [
-        { "cue": "slap", "at": "+0.2", "gainDb": -10 }
+        {
+          "cue": "sheep-bleat",
+          "at": "+0.2",
+          "gainDb": -10
+        }
       ]
     },
     {
-      "id": "09",
+      "id": "07",
+      "beat": "Nicht einmal die Handkante half",
+      "scriptLine": "Nicht einmal die Handkante half.",
+      "keywords": [
+        "Handkante",
+        "half"
+      ],
+      "prompt": "Komische sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — verpasst einem riesigen, sehr fetten Bro mit der HINTENSEITE der Hand, dem Handrücken, eine ordentliche Handkante mitten auf die Wange: Die Wange und der ganze fette Körper des Bros wabbeln wie Wackelpudding in weiten Wellen, die Speckfalten schwingen nach, die Arme wedeln, der Bro schaut nur leicht irritiert mit Doppelkinn. Andere sehr fette Bros und Weightlifting-Gurlz schauen im Hintergrund zu. Trockene Würde, sakral gemalt, ernst, sichtbarer Pinselstrich, warmes Ocker und tiefes Umbra, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "slap",
+          "at": "+0.2",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "08",
       "beat": "Da hatte Broses eine Idee",
       "scriptLine": "Da hatte Broses eine Idee.",
-      "keywords": ["Broses eine Idee"],
+      "keywords": [
+        "Broses eine Idee"
+      ],
       "prompt": "Biblische Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart, Narbe und Leinenlendenschurz — hebt heroisch einen Zeigefinger, die Augen weit und plötzlich erleuchtet, sein Blick fällt nach unten. Auf einem kleinen Fleck zwischen zwei Steinstufen wächst ein unscheinbares kleines Büschel frische grüne Petersilie; ein schmaler goldener Lichtstrahl fällt genau darauf. Staub in der Luft, Steinsäulen, sakral, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Figur füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
+      "refs": [
+        "moses"
+      ],
       "motion": "zoomIn",
       "durationHint": 2.8
     },
     {
-      "id": "10",
+      "id": "09",
       "beat": "Etwas Petersilie",
       "scriptLine": "Er nahm etwas Petersilie. Etwas Petersilie. Mehr nicht.",
-      "keywords": ["etwas Petersilie", "Mehr nicht"],
-      "prompt": "Feierliche sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — hält mit beiden massigen, geölten Händen ein winziges Sträußchen frische grüne Petersilie hoch wie eine heilige Reliquie. Ein sanfter goldener Glorienschein und feine Lichtstrahlen umgeben das kleine Kraut, Staub und Funken schweben. Unten im Bild schauen sehr fette Bros und Weightlifting-Gurlz mit großen Augen und offenen Mündern ehrfürchtig hinauf. Warmes Goldlicht, tiefer Umbra, sakral, feierlich, ernst, absurd, sichtbarer Pinselstrich, kein Cartoon. Die Figur füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
+      "keywords": [
+        "etwas Petersilie",
+        "Mehr nicht"
+      ],
+      "prompt": "Feierliche sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steht erhöht auf einem Felsen und hält mit beiden geölten Händen ein winziges Sträußchen frische grüne Petersilie hoch wie eine heilige Reliquie; ein goldener Glorienschein und feine Lichtstrahlen umgeben das Kraut. Unten drängt sich eine Menge aus extrem fettleibigen, ungesunden, schlaffen ehemaligen Bros und Weightlifting-Gurlz: ALLE Zuschauer sind morbid dick mit riesigen runden Bäuchen, gewaltigen Speckfalten, Doppelkinn, geschwollenen Wangen und weichen Schwabbelarmen, die engen schmutzigen Gewänder platzen fast; niemand ist schlank, normal oder durchtrainiert. Sie schauen mit großen Augen und offenen Mündern ehrfürchtig zu Broses und der Petersilie hinauf. Warmes Goldlicht, tiefer Umbra, sakral, feierlich, ernst, absurd, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
       "motion": "zoomIn",
-      "durationHint": 3.8,
-      "sfx": [
-        { "cue": "shimmer", "at": "+0.1", "gainDb": -12 }
-      ]
+      "durationHint": 3.8
+    },
+    {
+      "id": "10",
+      "beat": "Aufgepäppelt",
+      "scriptLine": "Und päppelte sie damit auf.",
+      "keywords": [
+        "päppelte sie auf"
+      ],
+      "prompt": "Absurde sakrale Szene in Fitland: Die riesigen, sehr fetten ehemaligen Bros und Weightlifting-Gurlz sitzen wie große Vogeljunge im Kreis auf dem Boden, die Münder erwartungsvoll geöffnet, und Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steckt ihnen feierlich Blatt für Blatt winzige grüne Petersilie in den Mund. Ein riesiger Bro hält ein einzelnes Petersilienblatt ehrfürchtig zwischen seinen dicken Fingern. Warmes Licht, Staub, sakral gemalt, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panLeft",
+      "durationHint": 3
     },
     {
       "id": "11",
-      "beat": "Aufgepäppelt",
-      "scriptLine": "Und päppelte sie damit auf.",
-      "keywords": ["päppelte sie auf"],
-      "prompt": "Absurde sakrale Szene in Fitland: Die riesigen, sehr fetten ehemaligen Bros und Weightlifting-Gurlz sitzen wie große Vogeljunge im Kreis auf dem Boden, die Münder erwartungsvoll geöffnet, und Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steckt ihnen feierlich Blatt für Blatt winzige grüne Petersilie in den Mund. Ein riesiger Bro hält ein einzelnes Petersilienblatt ehrfürchtig zwischen seinen dicken Fingern. Warmes Licht, Staub, sakral gemalt, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
-      "motion": "panLeft",
-      "durationHint": 3.0
-    },
-    {
-      "id": "12",
       "beat": "Zum ersten Mal half Grünzeug",
       "scriptLine": "Zum ersten Mal half Grünzeug. Und siehe: Sie wurden wieder etwas fitter.",
-      "keywords": ["Grünzeug", "wieder etwas fitter"],
+      "keywords": [
+        "Grünzeug",
+        "wieder etwas fitter"
+      ],
       "prompt": "Biblische Szene in Fitland: Mehrere sehr fette ehemalige Bros und Weightlifting-Gurlz kauen schmatzend auf Petersilienblättchen; ihre gigantischen runden Bäuche wirken sichtbar etwas kleiner, die geschwollenen Wangen weniger prall, auf einem schlaffen Arm zeichnet sich erstmals wieder eine kleine harte Muskelwölbung ab. Broses — derselbe massige geölte grauhaarige Bodybuilder mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steht mit verschränkten Armen daneben, zufrieden, ein Petersiliensträußchen im Lendenschurz. Warmes Goldlicht, sakral, hoffnungsvoll, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
       "refs": [],
       "motion": "zoomIn",
       "durationHint": 4.8
     },
     {
-      "id": "13",
+      "id": "12",
       "beat": "Es war wie Rocky. Nur heiliger.",
       "scriptLine": "Es war wie Rocky. Nur heiliger.",
-      "keywords": ["wie Rocky", "Nur heiliger"],
-      "prompt": "Rocky-Hommage als sakrales Ölgemälde in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart und Narbe — steht am Fuß einer monumentalen Steintreppe, bekleidet mit einem schlichten grauen Kapuzen-Trainingsgewand über dem Leinenlendenschurz, die Fäuste geballt, das Kinn vorgeschoben, entschlossen. Hinter ihm drängen sich die noch sehr fetten, aber entschlossenen Bros und Weightlifting-Gurlz in grauen Trainingsanzügen und Lendenschurzen. Kalter Morgennebel, ein goldener Lichtstreifen am oberen Treppenrand, Steinsäulen, dramatische Orgelstimmung, sakral, ernst, trockene Rocky-Parodie, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
+      "keywords": [
+        "wie Rocky",
+        "Nur heiliger"
+      ],
+      "prompt": "Krasses Rocky-Motiv „Jetzt geht's los!\" als sakrales Ölgemälde in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steht am Fuß einer monumentalen breiten Steintreppe in einem schlichten grauen Kapuzen-Trainingsgewand über dem Lendenschurz, die Fäuste geballt, die Arme angespannt, das Kinn vorgeschoben, sprungbereit, als würde er jetzt die Treppe hinaufstürmen; das graue Haar weht. Hinter ihm drängen sich die noch sehr fetten, schlaffen, aber wild entschlossenen Bros und Weightlifting-Gurlz — alle mit dicken Bäuchen, Doppelkinn und weichen Armen, keiner muskulös — in grauen Trainingsanzügen und Lendenschurzen, die Fäuste geballt, bereit zum Aufbruch. Kalter Morgennebel, dramatische goldene Lichtstrahlen am oberen Treppenrand, Staub, Steinsäulen, Rocky-Trainingsstimmung, sakral, ernst, trockene Rocky-Parodie, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
       "motion": "zoomOut",
-      "durationHint": 3.2
+      "durationHint": 3.2,
+      "sfx": [
+        {
+          "cue": "boxing-bell",
+          "at": "+0.0",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "beat": "Broses lief die Steintreppe hoch",
+      "scriptLine": "Broses lief die Steintreppe hoch. Und alle liefen hinterher.",
+      "keywords": [
+        "Steintreppe hoch",
+        "alle liefen hinterher"
+      ],
+      "prompt": "Dynamische sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und grauem Kapuzen-Trainingsgewand über dem Leinenlendenschurz — stürmt die monumentale Steintreppe hinauf, die Arme pumpend wie ein Boxer, das Gewand flattert. Hinter ihm keuchen und wanken die sehr fetten Bros und Weightlifting-Gurlz die Treppe hinauf, die Bäuche wippen, Schweiß tropft, einer stützt sich aufs Geländer, eine Gurlz reißt die Arme hoch. Goldenes Licht am oberen Ende der Treppe, gemalte dramatische Bewegung, sakral, ernst, komisch, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "panUp",
+      "durationHint": 4
     },
     {
       "id": "14",
-      "beat": "Broses lief die Steintreppe hoch",
-      "scriptLine": "Broses lief die Steintreppe hoch. Und alle liefen hinterher.",
-      "keywords": ["Steintreppe hoch", "alle liefen hinterher"],
-      "prompt": "Dynamische sakrale Szene in Fitland: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und grauem Kapuzen-Trainingsgewand über dem Leinenlendenschurz — stürmt die monumentale Steintreppe hinauf, die Arme pumpend wie ein Boxer, das Gewand flattert. Hinter ihm keuchen und wanken die sehr fetten Bros und Weightlifting-Gurlz die Treppe hinauf, die Bäuche wippen, Schweiß tropft, einer stützt sich aufs Geländer, eine Gurlz reißt die Arme hoch. Goldenes Licht am oberen Ende der Treppe, gemalte dramatische Bewegung, sakral, ernst, komisch, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["moses"],
-      "motion": "panUp",
-      "durationHint": 4.0
+      "beat": "Erst die kleinen. Dann die großen.",
+      "scriptLine": "Erst die kleinen. Dann die großen.",
+      "keywords": [
+        "Erst die kleinen",
+        "Dann die großen"
+      ],
+      "prompt": "Trainingsszene in Fitland unter offenem Himmel: Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — geht als Trainer zwischen einer Gruppe von Brosianern umher und korrigiert mit ausgestrecktem Arm die Haltung. Die Gruppe besteht aus kleinen, schmächtigen Brosianern und großen, massigen Brosianern: Die kleinen hocken im Gras und heben mit verbissenen Gesichtern winzige graue Steine, die großen, kräftigen Brosianer stemmen daneben schwere, große graue Steinblöcke über die Schultern, Schweiß perlt, die Gesichter sind entschlossen. Warmes Ockerlicht, Steinsäulen, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "moses"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 3,
+      "sfx": []
     },
     {
       "id": "15",
-      "beat": "Erst die kleinen. Dann die großen.",
-      "scriptLine": "Erst die kleinen. Dann die großen.",
-      "keywords": ["Erst die kleinen", "Dann die großen"],
-      "prompt": "Trainingsszene in Fitland: Die ehemals sehr fetten Bros und Weightlifting-Gurlz — noch rundlich, aber schon deutlich straffer und gesünder — hocken und knien im Gras und heben mit verbissenen Gesichtern kleine graue Steinblöcke mit sauberer Technik, Schweißperlen auf der Stirn, die Arme zittern vor Anstrengung. Daneben liegen größere schwere graue Steinblöcke bereit. Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — geht als Trainer zwischen ihnen umher und korrigiert die Haltung. Warmes Ockerlicht, Steinsäulen, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "zoomIn",
-      "durationHint": 3.0,
+      "beat": "Zehn heilige Steine. Zehn Kraftakte.",
+      "scriptLine": "Zehn heilige Steine. Zehn Kraftakte.",
+      "keywords": [
+        "Zehn heilige Steine",
+        "Zehn Kraftakte"
+      ],
+      "prompt": "Sakrale weite Szene in Fitland zwischen Steinsäulen: Auf dem Steinboden liegen feierlich genau zehn eckige Steinstücke in einer Reihe wie auf dem Referenzbild — neun graue, raue Steine und das zehnte, größte, leuchtet golden. Dahinter stehen Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — und die noch rundlichen, aber entschlossenen Bros und Weightlifting-Gurlz und blicken ehrfürchtig auf die zehn Steine; Broses deutet mit ausgestrecktem Arm auf die Steine. Ein breiter goldener Lichtstrahl fällt von oben auf die zehn Steine und lässt das zehnte golden strahlen. Staub in der Luft, warmes Ockerlicht, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 3.2,
       "sfx": [
-        { "cue": "strain-groan", "at": "+0.2", "gainDb": -10 }
+        {
+          "cue": "shofar",
+          "at": "+0.1",
+          "gainDb": -10
+        }
       ]
     },
     {
       "id": "16",
-      "beat": "Mit echtem Eisen. Mit echtem Schweiß.",
-      "scriptLine": "Mit echtem Eisen. Mit echtem Schweiß.",
-      "keywords": ["echtem Eisen", "echtem Schweiß"],
-      "prompt": "Biblische Trainingsszene in Fitland: Die Gemeinde trainiert hart mit schwerem Eisen: Bros und Weightlifting-Gurlz — merklich schlanker, mit ersten harten, gezeichneten Muskeln — stemmen eiserne Langhanteln mit dicken Scheiben und schwere Kurzhanteln, Schweiß spritzt, die Gesichter verbissen und diszipliniert, die Haut geölt, keine roten Testo-Gesichter. Andere tragen große graue Steinblöcke. Goldenes Kathedralenlicht, Steinsäulen, dramatisches gemaltes Chiaroscuro, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
+      "beat": "Sie hoben die zehn heiligen Steine",
+      "scriptLine": "Sie hoben die zehn heiligen Steine.",
+      "keywords": [
+        "hoben",
+        "zehn heiligen Steine"
+      ],
+      "prompt": "Rocky-Trainingsmontage als sakrales Ölgemälde in Fitland: Die noch rundlichen, verschwitzten Bros und Weightlifting-Gurlz in schmutzigen Trainingsgewändern und Lendenschurzen stemmen und heben die zehn heiligen Steine wie auf dem Referenzbild — ein Mann wuchtet einen großen grauen Stein auf die Schulter, eine Frau drückt einen Stein über den Kopf, ein weiterer beugt sich über einen Stein am Boden, alle mit verbissenen, schweißnassen Gesichtern. Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz und grauem Kapuzen-Trainingsgewand — steht als Trainer daneben, die Fäuste geballt, und feuert sie an. Neben ihnen liegen die übrigen Steinbrocken, darunter das zehnte, größte, das golden leuchtet. Morgennebel, goldener Lichtstreifen, Staub, Steinsäulen, dramatische Orgelstimmung, sakral, ernst, trockene Rocky-Parodie, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
       "motion": "panRight",
-      "durationHint": 3.0,
+      "durationHint": 3.4,
       "sfx": [
-        { "cue": "iron-clank", "at": "+0.2", "gainDb": -10 }
+        {
+          "cue": "strain-groan",
+          "at": "+0.2",
+          "gainDb": -10
+        }
       ]
     },
     {
       "id": "17",
-      "beat": "Rohe Eier mit Petersilie",
-      "scriptLine": "Und sie tranken rohe Eier. Mit Petersilie.",
-      "keywords": ["rohe Eier", "Petersilie"],
-      "prompt": "Rocky-Montage als sakrales Ölgemälde in Fitland: Mehrere trainierende Bros und Weightlifting-Gurlz kippen große Glasbecher mit rohen Eiern in einem Zug hinunter, Eigelb läuft über Bärte und Kinn, leere Eierschalen türmen sich auf einem Stein; auf jedem Glas thront als Garnitur ein kleines Sträußchen frische Petersilie. Broses — derselbe massige geölte grauhaarige Bodybuilder mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — steht daneben und hält selbst ein Glas mit rohen Eiern und Petersilie hoch. Warmes Licht, Staub, sakral, ernst, trockene Komik, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "zoomIn",
-      "durationHint": 3.6
-    },
-    {
-      "id": "18",
-      "beat": "Beine",
-      "scriptLine": "Wer Leg Day skippt, wird von Gott geskippt. Also trainierten alle Beine.",
-      "keywords": ["Leg Day skippt", "alle Beine"],
-      "prompt": "Dramatische sakrale Szene in Fitland: Die gesamte Gemeinde der Bros und Weightlifting-Gurlz macht Kniebeugen mit großen grauen Steinen und Baumstämmen auf den Schultern: angespannte, hart trainierte Oberschenkel und Waden, Schweiß läuft in Strömen, die Gesichter verbissen und diszipliniert. Vorn steht Broses — derselbe massige geölte grauhaarige Bodybuilder mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — und deutet streng auf die Beine; über ihm ein himmlischer Lichtstrahl mit einem warnenden Blitz durch die Wolken. Steinsäulen im Hintergrund, sakral, dramatisch, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "panLeft",
-      "durationHint": 4.8,
-      "sfx": [
-        { "cue": "thunder", "at": "+0.1", "gainDb": -10 }
-      ]
-    },
-    {
-      "id": "19",
-      "beat": "Nur echtes Training macht echte Muskeln",
-      "scriptLine": "Nur echtes Training macht echte Muskeln. Stein für Stein wurden sie wieder stark.",
-      "keywords": ["Nur echtes Training", "Stein für Stein"],
-      "prompt": "Heroische sakrale Trainingsszene in Fitland: Die Bros und Weightlifting-Gurlz sind wieder krass fit und muskulös, mit harten, echt antrainierten Muskeln und Schweiß auf geölter Haut; sie heben schwere eiserne Langhanteln und große graue Steine mit konzentrierten, würdevollen Gesichtern. Im Hintergrund wächst ein hoher Steinstapel aus grauen Steinblöcken, Steinsäulen rahmen die Szene, goldenes Kathedralenlicht bricht durch die Wolken, dramatisches gemaltes Chiaroscuro, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "zoomOut",
-      "durationHint": 5.2
-    },
-    {
-      "id": "20",
-      "beat": "Die Muskeln kamen zurück",
-      "scriptLine": "Und siehe: Die Muskeln kamen zurück. Alle waren wieder auf Kurs.",
-      "keywords": ["Muskeln kamen zurück", "wieder auf Kurs"],
-      "prompt": "Triumphale weite sakrale Szene in Fitland: Die gesamte Gemeinde steht wieder kraftvoll, schlank, muskulös und geölt im goldenen Licht, die Gesichter klar und stolz, die Arme erhoben mit eisernen Hanteln und grauen Steinen; zwischen ihnen ragt ein hoher Steinstapel auf. Die goldenen Schmelz-Pfützen von einst sind verschwunden, Staub und Funken wirbeln, goldenes Licht bricht durch die Wolken. Sakral gemalt, triumphierend, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "zoomOut",
-      "durationHint": 4.8
-    },
-    {
-      "id": "21",
-      "beat": "Heilige Bodybuilder",
-      "scriptLine": "Und siehe: Sie waren heilige Bodybuilder.",
-      "keywords": ["heilige Bodybuilder"],
-      "prompt": "Verwandlung in sakralem Goldlicht in Fitland: Die Gemeinde der Bros und Weightlifting-Gurlz steht erhaben und würdevoll, über jedem Haupt ein leuchtender goldener Heiligenschein, die Körper geölt und hart antrainiert, jede Muskelgruppe klar gezeichnet, in würdigen Lendenschurzen und Trainingskleidung, die Arme erhoben, die Gesichter ruhig und ehrfurchtgebietend. In ihrer Mitte steht Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — ebenfalls mit goldenem Heiligenschein. Zu ihren Füßen liegen genau zehn eckige Steinstücke wie auf dem Referenzbild, neun graue und das zehnte, größte, leuchtet golden. Sakral, feierlich, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["steine", "moses"],
-      "motion": "zoomOut",
-      "durationHint": 4.2
-    },
-    {
-      "id": "22",
-      "beat": "Und ihre Stirn wurde muskulös",
-      "scriptLine": "Und ihre Stirn wurde muskulös.",
-      "keywords": ["Stirn wurde muskulös"],
-      "prompt": "Nahe sakrale Porträtaufnahme eines heiligen Bodybuilders in Fitland: Ein geölter, muskulöser Mann mit würdigem, ernstem Gesicht und ruhigem Blick, über seinem Haupt ein leuchtender goldener Heiligenschein. Über den Brauen wölbt sich die Stirn zu dicken, klar definierten, angespannten Muskelsträngen und Wülsten empor, die Haut spannt sich über den harten Muskeln. Goldenes Licht, dramatisches gemaltes Chiaroscuro, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Das Gesicht füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
+      "beat": "Mit jedem Stein wurden sie stärker",
+      "scriptLine": "Mit jedem Stein wurden sie stärker.",
+      "keywords": [
+        "jedem Stein",
+        "stärker"
+      ],
+      "prompt": "Transformations-Montage im sakralen Ölbild in Fitland: Mehrere Bros und Weightlifting-Gurlz heben die zehn heiligen Steine wie auf dem Referenzbild — mit jedem gehobenen Stein schwellen ihre Muskeln sichtbar an, Arme und Schultern werden härter und definierter, Schweiß spritzt, die Haut geölt, die Gesichter verbissen und stolz. Im Vordergrund hebt ein kräftig werdender Bro einen schweren grauen Steinbrocken vom Boden, die Adern treten hervor; daneben wächst ein kleiner Stapel bereits gehobener Steine, und ein Steinstück leuchtet golden. Goldenes Kathedralenlicht, Steinsäulen, Rauch und Staub, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine"
+      ],
       "motion": "zoomIn",
       "durationHint": 3.2
     },
     {
-      "id": "23",
-      "beat": "Wie zwei Engelflügelchen (Payoff)",
-      "scriptLine": "Wie zwei Engelflügelchen.",
-      "keywords": ["Engelflügelchen"],
-      "prompt": "Extreme sakrale Nahaufnahme der Stirn eines heiligen Bodybuilders mit goldenem Heiligenschein: Über den Brauen teilt sich die muskulöse Stirn symmetrisch nach links und rechts in zwei kleine, zierliche, fein gefiederte Engelflügelchen-Formen — auf jeder Stirnseite ein kleines Flügelchen aus angespannten, geölten Muskelsträngen, die wie feine Federn angeordnet sind und nach oben und außen streben. Keine echten Vogelflügel am Körper, keine Plastikfedern — die Flügelchen sind Teil der muskulösen Stirn. Goldener Heiligenschein, sakrales Licht, ehrfurchtgebietend, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Stirn füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": [],
-      "motion": "zoomIn",
-      "durationHint": 2.8
+      "id": "18",
+      "beat": "Nur echtes Training macht echte Muskeln",
+      "scriptLine": "Nur echtes Training macht echte Muskeln. Stein für Stein wurden sie wieder stark.",
+      "keywords": [
+        "echtes Training",
+        "echte Muskeln",
+        "Stein für Stein"
+      ],
+      "prompt": "Heroische sakrale Trainingsszene in Fitland: Die Bros und Weightlifting-Gurlz sind hart trainiert und muskulös, Schweiß glänzt auf geölter Haut; in ihren Händen halten und heben sie ausschließlich die heiligen Steine wie auf dem Referenzbild — schwere graue Steinbrocken auf den Schultern, über dem Kopf, im Arm, kein Eisen, keine Hanteln. Ein hoher Stapel gehobener Steine wächst im Hintergrund, das zehnte, größte Steinstück leuchtet golden. Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — steht in ihrer Mitte und nickt ernst. Goldenes Kathedralenlicht durch Steinsäulen, dramatisches Chiaroscuro, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
+      "motion": "panLeft",
+      "durationHint": 4.2
     },
     {
-      "id": "24",
+      "id": "19",
+      "beat": "Die Muskeln kamen zurück",
+      "scriptLine": "Die Muskeln kamen zurück. Alle waren wieder auf Kurs.",
+      "keywords": [
+        "Muskeln kamen zurück",
+        "auf Kurs"
+      ],
+      "prompt": "Triumphale weite sakrale Szene in Fitland: Die gesamte Gemeinde der Bros und Weightlifting-Gurlz steht wieder kraftvoll, schlank, muskulös und geölt im goldenen Licht, die Gesichter klar und stolz, die Arme triumphierend erhoben. Zwischen ihnen ragt ein monumentaler, sorgsam aufgetürmter Steinstapel aus genau zehn eckigen Steinstücken wie auf dem Referenzbild auf, gekrönt von dem zehnten, größten Stein, der golden leuchtet; Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem offenem grauem Haar, dunklem grauem Bart, Narbe quer über der linken Wange und Leinenlendenschurz — steht in ihrer Mitte, die Arme segnend erhoben. Die goldenen Schmelz-Pfützen von einst sind verschwunden, Staub und Funken wirbeln, goldenes Licht bricht durch die Wolken, Steinsäulen rahmen die Szene. Sakral, triumphierend, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 4.8
+    },
+    {
+      "id": "20",
+      "beat": "Heilige Bodybuilder",
+      "scriptLine": "Und siehe: Sie waren heilige Bodybuilder.",
+      "keywords": [
+        "heilige Bodybuilder"
+      ],
+      "prompt": "Verwandlung in sakralem Goldlicht in Fitland: Die Gemeinde der Bros und Weightlifting-Gurlz steht erhaben und würdevoll, über jedem Haupt ein leuchtender goldener Heiligenschein, die Körper geölt und hart antrainiert, jede Muskelgruppe klar gezeichnet, in würdigen Lendenschurzen und Trainingskleidung, die Arme erhoben, die Gesichter ruhig und ehrfurchtgebietend. In ihrer Mitte steht Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — ebenfalls mit goldenem Heiligenschein. Zu ihren Füßen liegen genau zehn eckige Steinstücke wie auf dem Referenzbild, neun graue und das zehnte, größte, leuchtet golden. Sakral, feierlich, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "choir",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "beat": "Und ihre Stirn wurde muskulös (Payoff)",
+      "scriptLine": "Und ihre Stirn wurde muskulös. Wie zwei Engelflügelchen.",
+      "keywords": [
+        "Stirn wurde muskulös",
+        "Engelflügelchen"
+      ],
+      "prompt": "Nahe sakrale Porträtaufnahme eines heiligen Bodybuilders in Fitland, wie auf dem Referenzbild: Ein geölter, muskulöser Mann mit würdigem, ernstem Gesicht und ruhigem Blick, über seinem Haupt ein leuchtender goldener Heiligenschein. Über den Brauen wölbt sich die Stirn zu klar definierten, angespannten Muskelsträngen empor. An den Schläfen über den Brauen sitzen symmetrisch zwei kleine, zierliche, fein gefiederte, silbrig-goldene Flügelchen wie die Flügelchen am Helm des Hermes — sauber, elegant, leicht und verspielt nach oben und außen gestreift, aus feinen Federn, klar als Hermes-artige Flügelchen erkennbar, aber kein fleischiges, groteskes Gewächs, keine Monster-Anatomie und keine großen Vogelflügel. Goldenes Licht, dramatisches gemaltes Chiaroscuro, sakral, ernst, sichtbarer Pinselstrich, kein Cartoon. Das Gesicht füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "stirn"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 4
+    },
+    {
+      "id": "22",
       "beat": "Wheymen",
       "scriptLine": "Wheymen.",
-      "keywords": ["Wheymen"],
-      "prompt": "Großes sakrales Schlusstableau in Fitland: Die heiligen Bodybuilder mit goldenen Heiligenscheinen und muskulösen Engelflügelchen-Stirnen stehen in würdevoller Reihe, Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — in der Mitte, die Arme segnend erhoben. Vor ihnen liegen genau zehn eckige Steinstücke wie auf dem Referenzbild, neun graue und das zehnte, größte, leuchtet golden, daneben steht auf einem Steinsockel ein kleines Büschel frische grüne Petersilie. Goldenes Abendlicht bricht durch die Steinsäulen, Staub glänzt in der Luft, sakral, würdevoll, triumphierend, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-      "refs": ["steine", "moses"],
+      "keywords": [
+        "Wheymen"
+      ],
+      "prompt": "Großes sakrales Schlusstableau in Fitland: Die heiligen Bodybuilder mit goldenen Heiligenscheinen und kleinen Hermes-Flügelchen an den Schläfen stehen in würdevoller Reihe, Broses — derselbe massige geölte grauhaarige Bodybuilder wie auf dem Referenzbild mit langem grauem Haar, dunklem grauem Bart und Leinenlendenschurz — in der Mitte, die Arme segnend erhoben. Vor ihnen liegen genau zehn eckige Steinstücke wie auf dem Referenzbild, neun graue und das zehnte, größte, leuchtet golden, daneben steht auf einem Steinsockel ein kleines Büschel frische grüne Petersilie. Goldenes Abendlicht bricht durch die Steinsäulen, Staub glänzt in der Luft, sakral, würdevoll, triumphierend, ernst, sichtbarer Pinselstrich, kein Cartoon. Die Figuren füllen 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "steine",
+        "moses"
+      ],
       "motion": "zoomOut",
       "durationHint": 3.8,
       "sfx": [
-        { "cue": "bass-drop", "at": "+0.75", "gainDb": -6 }
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -6
+        }
       ]
     }
   ],

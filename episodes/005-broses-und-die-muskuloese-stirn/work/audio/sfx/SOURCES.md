@@ -31,10 +31,13 @@ Same pipeline: CC0 from Freesound via the Openverse API, trimmed/faded, peak-nor
 | strain-groan | UEGH.mp3 | nomiqbomi | 0.9 s | CC0 1.0 | https://freesound.org/people/nomiqbomi/sounds/578527 |
 | cult-chant | Low chant.wav | adharca | 4.5 s | CC0 1.0 | https://freesound.org/people/adharca/sounds/319253 |
 
-## Additional cue Predigt 005 (Hook)
+## Additional cues Predigt 005
 
 Same pipeline: CC0 from Freesound via the Openverse API, trimmed/faded, peak-normalized to -3 dBFS, 48 kHz stereo MP3.
 
 | Cue | Sound | Author | Length | License | Source |
 |---|---|---|---|---|---|
 | melt-splat | Gooey Squish | editor_adp | 0.9 s | CC0 1.0 | https://freesound.org/people/editor_adp/sounds/269482 |
+| crunch | Crunchy Bite | ursenfuns | 1.5 s | CC0 1.0 | https://freesound.org/people/ursenfuns/sounds/535012 |
+| boxing-bell | Boxing Bell Signals | Mateusz_Chenc | 2.4 s | CC0 1.0 | https://freesound.org/people/Mateusz_Chenc/sounds/520998 |
+| sheep-bleat | sheep 3.mp3 | esperar | 0.8 s | CC0 1.0 | https://freesound.org/people/esperar/sounds/171149 |

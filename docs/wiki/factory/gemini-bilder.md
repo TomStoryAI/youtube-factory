@@ -53,3 +53,29 @@ Bilderzeugung läuft über Chrome mit `--remote-debugging-port=9222` und Profil
   auf Modell. Abgelehnte nach `work/shots/raw/rejected/` verschieben.
 - Chrome-Fenster offen lassen; der CDP-Chrome ist dasselbe Profil wie für
   YouTube-/Instagram-/TikTok-Upload.
+- **Fortschritt melden (2026-12-18):** Mensch: „merke dir bei der
+  bildgenerierung mir immer zu sagen wie weit du bist". Während Watcher/Shot-
+  Generierung bei jeder Statusmeldung nennen: wie viele Shots fertig sind
+  (z. B. „5/24"), welcher Shot gerade läuft und wie lange, ob ein Retry läuft
+  und wo die Rohbilder liegen (`work/shots/raw/`).
+- **Parallele Generierung / neues Chrome-Fenster (2026-12-18):** Ein laufender
+  Watcher (z. B. 005) und ein neuer Auftrag (z. B. 006-Charakterporträt) dürfen
+  sich nicht denselben Gemini-Tab teilen — sonst landen Prompt und Download im
+  falschen Chat (ein 006-Porträt-Download hatte versehentlich 005-Shot 10
+  geladen). Neu: `tools/gemini-cdp/cdp.mjs` mit `check.mjs`
+  (`npm run gemini:check`, `--ensure`), Tab-Locks in
+  `%TEMP%\gemini-cdp-locks\<port>-<targetId>.lock`, eigenem Download-Ordner pro
+  Tab (`%TEMP%\gemini-dcdl-<port>-<targetId>`) und Auto-Fallback: ist der
+  Gemini-Tab besetzt, öffnet das Tool per CDP `Target.createTarget`
+  (`newWindow: true`) ein **neues Chrome-Fenster mit eigenem Gemini-Tab** im
+  angemeldeten Chrome (Port 9222); läuft gar kein Chrome, startet es Chrome
+  mit dem angemeldeten Profil. `shotgen.mjs` und
+  `gemini.mjs gen <prompt.txt> <ziel.png> [--ref <bild>]` nutzen das
+  automatisch; selbst geöffnete Fenster werden nach der Generierung wieder
+  geschlossen. **Zweites Chrome mit kopiertem Profil funktioniert nicht:**
+  Chrome sperrt die Cookies-DB, und selbst nach Cookie-Kopie über CDP wertet
+  Google den geklonten Browser als abgemeldet — deshalb neues Fenster im
+  selben Chrome statt zweitem Prozess. Busy-Erkennung: aktiver Lock,
+  „Antwort stoppen"-Button oder laufender Nano-Banana-Schleier ohne fertige
+  Antwort-Buttons (ein hängender Schleier bei fertiger Antwort zählt nicht als
+  busy). Limit ist kontoweit — ein neues Fenster hilft dagegen nicht.

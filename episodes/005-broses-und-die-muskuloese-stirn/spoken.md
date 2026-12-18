@@ -2,14 +2,11 @@
 
 <!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->
 
-Nach dem Testo sind ihnen die Muskeln geschmolzen.
-Wie Butter in der Sonne.
-Die Bros.
-Die Weightlifting-Gurlz.
+Broses sah: Sein Volk war schwach geworden.
+Ihre Muskeln schmolzen.
+Ihr Gewicht wuchs.
 Sie waren wieder Lappen.
 Richtige Lappen.
-Und sehr fett.
-Und sehr ungesund.
 Sie lagen nur noch herum und aßen Kuchen.
 Die Kuscheltiere lagen unbeachtet im Dreck.
 Die Pfefferminze wirkte auch nicht mehr.
@@ -26,15 +23,13 @@ Broses lief die Steintreppe hoch.
 Und alle liefen hinterher.
 Erst die kleinen.
 Dann die großen.
-Mit echtem Eisen.
-Mit echtem Schweiß.
-Und sie tranken rohe Eier.
-Mit Petersilie.
-Wer Leg Day skippt, wird von Gott geskippt.
-Also trainierten alle Beine.
+Zehn heilige Steine.
+Zehn Kraftakte.
+Sie hoben die zehn heiligen Steine.
+Mit jedem Stein wurden sie stärker.
 Nur echtes Training macht echte Muskeln.
 Stein für Stein wurden sie wieder stark.
-Und siehe: Die Muskeln kamen zurück.
+Die Muskeln kamen zurück.
 Alle waren wieder auf Kurs.
 Und siehe: Sie waren heilige Bodybuilder.
 Und ihre Stirn wurde muskulös.

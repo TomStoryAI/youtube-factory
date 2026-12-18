@@ -1,0 +1,276 @@
+{
+  "id": "005",
+  "title": "Broses und die muskulöse Stirn",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.4,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/crunch.mp3",
+          "at": 0.1,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4.4,
+      "end": 6.62,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/melt-splat.mp3",
+          "at": 4.5,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.62,
+      "end": 8.56,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/03.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "04",
+      "start": 8.56,
+      "end": 12.74,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/04.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "05",
+      "start": 12.74,
+      "end": 16.2,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/05.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "06",
+      "start": 16.2,
+      "end": 22.12,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/sheep-bleat.mp3",
+          "at": 16.4,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 22.12,
+      "end": 25.02,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/slap.mp3",
+          "at": 22.32,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 25.02,
+      "end": 27.74,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "09",
+      "start": 27.74,
+      "end": 32.9,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "10",
+      "start": 32.9,
+      "end": 35.32,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/10.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "11",
+      "start": 35.32,
+      "end": 41.64,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "12",
+      "start": 41.64,
+      "end": 45.28,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/12.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/boxing-bell.mp3",
+          "at": 41.64,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 45.28,
+      "end": 49.92,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/13.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "14",
+      "start": 49.92,
+      "end": 52.9,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/14.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "15",
+      "start": 52.9,
+      "end": 57.2,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/shofar.mp3",
+          "at": 53,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "start": 57.2,
+      "end": 59.92,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/16.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/strain-groan.mp3",
+          "at": 57.4,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "start": 59.92,
+      "end": 62.82,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "18",
+      "start": 62.82,
+      "end": 69.01,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/18.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "19",
+      "start": 69.01,
+      "end": 73.23,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/19.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "20",
+      "start": 73.23,
+      "end": 76.93,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/20.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/choir.mp3",
+          "at": 73.33,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "start": 76.93,
+      "end": 82.01,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/21.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "22",
+      "start": 82.01,
+      "end": 85.4,
+      "image": "public/episodes/005-broses-und-die-muskuloese-stirn/work/shots/picked/22.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-broses-und-die-muskuloese-stirn/work/audio/sfx/bass-drop.mp3",
+          "at": 82.76,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/005-broses-und-die-muskuloese-stirn/work/captions.json"
+}

@@ -10,10 +10,9 @@ import { dirname, resolve, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { resolveAndLock, downloadDir } from './cdp.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const CDP_HTTP = `http://127.0.0.1:${process.env.GEMINI_CDP_PORT ?? 9222}`;
-const DL_DIR = resolve(join(tmpdir(), 'gemini-dcdl'));
 
 const [, , episodeId, shotId, option] = process.argv;
 if (!episodeId || !shotId || !option) {
@@ -69,19 +68,15 @@ if (existsSync(dest)) {
   process.exit(0);
 }
 
+// Pick a free Gemini Chrome (or launch a second one with a cloned profile when
+// the default Chrome is busy) and hold the lock for the whole generation.
+const lock = await resolveAndLock({ purpose: `shotgen ${episodeId}/${shotId}${option}` });
+process.on('exit', () => lock.release());
+const DL_DIR = downloadDir(lock.key);
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function getPageTarget() {
-  const res = await fetch(`${CDP_HTTP}/json/list`);
-  const targets = await res.json();
-  const page = targets.find(
-    (t) => t.type === 'page' && t.url.includes('gemini.google.com'),
-  );
-  if (!page) throw new Error('No Gemini page target on CDP port');
-  return page;
-}
-
-const page = await getPageTarget();
+const page = { webSocketDebuggerUrl: lock.wsUrl };
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((resolveOpen, reject) => {
   ws.addEventListener('open', resolveOpen, { once: true });
@@ -195,6 +190,8 @@ async function sendPrompt() {
 async function waitForImage(timeoutMs = 900000) {
   const deadline = Date.now() + timeoutMs;
   let last = null;
+  let lastSrc = null;
+  let stablePolls = 0;
   while (Date.now() < deadline) {
     last = await evaluate(
       `({
@@ -202,6 +199,7 @@ async function waitForImage(timeoutMs = 900000) {
         stop: !!document.querySelector('button[aria-label="Antwort stoppen"]'),
         busy: !!document.querySelector('response-element .luma-veil-active'),
         ready: [...document.querySelectorAll('response-element')].some(r => [...r.querySelectorAll('button')].some(b => /Weitere Optionen|More options|Prompt kopieren|Copy prompt/i.test(b.getAttribute('aria-label') || ''))),
+        lastSrc: (() => { const a = [...document.querySelectorAll('img')].filter(i => (i.alt || '').includes('KI-generiert') && i.naturalWidth > 300); const i = a[a.length - 1]; return i ? i.src + '|' + i.naturalWidth + 'x' + i.naturalHeight + '|' + i.complete : ''; })(),
         limitShown: (() => { const main = document.querySelector('main')?.innerText || ''; const overlays = [...document.querySelectorAll('mat-snack-bar-container, .cdk-overlay-container')].map(e => e.innerText || '').join(' '); return /Limit erreicht|limit reached|You've reached/i.test(main + ' ' + overlays); })()
       })`,
     );
@@ -213,7 +211,22 @@ async function waitForImage(timeoutMs = 900000) {
     // response with at least one generated image counts as finished.
     if (last.count >= 1 && !last.stop && last.ready) {
       await sleep(1000);
-      return last;
+      return { ...last, domOnly: false };
+    }
+    // The UI often never renders the option buttons while the veil hangs, but
+    // the finished image is already in the DOM. Once the generated image is
+    // loaded and unchanged for ~5 s, grab it straight from the DOM.
+    if (last.count >= 1 && !last.stop && last.lastSrc && last.lastSrc.endsWith('|true')) {
+      if (last.lastSrc === lastSrc) {
+        stablePolls++;
+        if (stablePolls >= 5) return { ...last, domOnly: true };
+      } else {
+        lastSrc = last.lastSrc;
+        stablePolls = 0;
+      }
+    } else {
+      lastSrc = null;
+      stablePolls = 0;
     }
     await sleep(1000);
   }
@@ -288,18 +301,61 @@ async function downloadImage(target) {
   unlinkSync(saved);
 }
 
+// Fallback when Nano Banana finishes the image but the "ready" buttons never
+// appear (stuck luma veil): grab the generated image straight from the DOM.
+async function recoverFromDom() {
+  const dataUrl = await evaluate(`(() => {
+    const imgs = [...document.querySelectorAll('img')].filter(i => (i.alt || '').includes('KI-generiert'));
+    const i = imgs[imgs.length - 1];
+    if (!i || !i.complete || i.naturalWidth < 300) return null;
+    const c = document.createElement('canvas');
+    c.width = i.naturalWidth; c.height = i.naturalHeight;
+    c.getContext('2d').drawImage(i, 0, 0);
+    try { return c.toDataURL('image/png'); } catch (e) { return null; }
+  })()`);
+  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64') || dataUrl.length < 200000) {
+    return false;
+  }
+  const buf = Buffer.from(dataUrl.split(',')[1], 'base64');
+  const meta = await sharp(buf).metadata();
+  const width = Math.max(meta.width ?? 0, 1512);
+  const height = Math.round((width * 16) / 9);
+  await sharp(buf).resize({ width, height, fit: 'cover', kernel: 'lanczos3' }).png().toFile(dest);
+  return true;
+}
+
 try {
   await newChat();
   await uploadFiles(refFiles);
   await typePrompt(shot.prompt);
   await sendPrompt();
-  await waitForImage();
-  await downloadImage(dest);
+  let recovered = false;
+  let domOnly = false;
+  try {
+    const done = await waitForImage();
+    domOnly = !!done.domOnly;
+  } catch (error) {
+    recovered = await recoverFromDom().catch(() => false);
+    if (!recovered) throw error;
+    domOnly = true;
+  }
+  if (domOnly) {
+    if (!recovered) recovered = await recoverFromDom();
+    if (!recovered) throw new Error('image is in the DOM but could not be recovered');
+  } else {
+    try {
+      await downloadImage(dest);
+    } catch (error) {
+      recovered = await recoverFromDom().catch(() => false);
+      if (!recovered) throw error;
+    }
+  }
   const bytes = statSync(dest).size;
-  console.log(JSON.stringify({ ok: true, episode: episodeId, shot: shotId, option, refs: refFiles.length, dest, bytes }));
+  console.log(JSON.stringify({ ok: true, episode: episodeId, shot: shotId, option, refs: refFiles.length, dest, bytes, recovered }));
 } catch (error) {
   console.error(JSON.stringify({ ok: false, episode: episodeId, shot: shotId, option, error: String(error) }));
   process.exitCode = 1;
 } finally {
   ws.close();
+  lock.release();
 }

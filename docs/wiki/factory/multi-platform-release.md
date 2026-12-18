@@ -51,6 +51,16 @@ alle 3 sources."
   erst nach dem Veröffentlichen setzen (oder im Dialog selbst ändern).
   `videos.update?part=snippet` mit dem `youtube.force-ssl`-Token funktioniert
   für Titel/Tags, `videos.update?part=status` wurde nicht gebraucht.
+- **YouTube (2026-12-18, Predigt 005):** `episode:release` meldete `[publish]
+  confirmed` + Shorts-Link, aber die Data API zeigte `private`/`processing` und
+  oEmbed 403. Grund: Nach dem Klick auf „Veröffentlichen" öffnete Studio den
+  Vorabprüfungs-Dialog („Vorabprüfung läuft noch … Trotzdem veröffentlichen").
+  Der Uploader klickt den nicht. Lösung: Studio-Tab offen lassen, per Playwright
+  `Trotzdem veröffentlichen` klicken; danach erscheint „Video ist veröffentlicht"
+  und die API meldet `public`/`processed`, oEmbed 200. Danach `release.json`
+  mit `apiStatus`/`oembedTitle` aktualisieren und prüfen, bevor man „öffentlich"
+  meldet. Instagram (235 s Wartezeit auf „Dein Reel wurde geteilt") und TikTok
+  liefen normal durch; `comments:list` direkt danach: 0 offene Threads.
 
 ## Vorbereitung vor dem Trigger
 
