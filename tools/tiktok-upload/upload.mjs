@@ -668,11 +668,16 @@ try {
   let videoId = '';
   {
     const text = await bodyText(page);
-    const m = text.match(/https:\/\/www\.tiktok\.com\/@([^/\s]+)\/video\/(\d+)/);
-    if (m) {
-      permalink = `https://www.tiktok.com/@${m[1]}/video/${m[2]}`;
+    const beforeSet = new Set(beforeLinks);
+    for (const m of text.matchAll(/https:\/\/www\.tiktok\.com\/@([^/\s]+)\/video\/(\d+)/g)) {
+      const candidate = `/@${m[1]}/video/${m[2]}`;
+      // Studio pages can show links to older videos; only accept a link that
+      // was not on the profile before this upload.
+      if (beforeSet.has(candidate)) continue;
+      permalink = `https://www.tiktok.com${candidate}`;
       videoId = m[2];
       if (!handle) handle = m[1];
+      break;
     }
   }
   if (!permalink) {

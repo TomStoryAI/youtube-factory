@@ -39,6 +39,19 @@ alle 3 sources."
 - **Keine Doppel-Uploads:** Die Tools verweigern erneute Uploads; `--force`
   nur auf ausdrückliche Anweisung.
 
+## Gelernte Fakten
+
+- **YouTube (2026-12-17, Predigt 004):** Der Uploader meldete `[publish]
+  confirmed`, aber der Studio-Dialog hing noch auf „Sichtbarkeit" mit „Als
+  ‚Privat' gespeichert"; die Data API zeigte `privacyStatus: private`, oEmbed
+  403. Lösung: im offenen Studio-Tab „Veröffentlichen" klicken und danach per
+  API/oEmbed prüfen (public + oEmbed 200). Wichtig: Titel-/Tag-Änderungen, die
+  per Data API gemacht wurden, während der Dialog noch offen war, werden beim
+  Klick auf „Veröffentlichen" auf den alten Formularstand zurückgesetzt — Titel
+  erst nach dem Veröffentlichen setzen (oder im Dialog selbst ändern).
+  `videos.update?part=snippet` mit dem `youtube.force-ssl`-Token funktioniert
+  für Titel/Tags, `videos.update?part=status` wurde nicht gebraucht.
+
 ## Vorbereitung vor dem Trigger
 
 - `upload.md` enthält gefüllte `## Instagram Reel`- und `## TikTok`-Captions

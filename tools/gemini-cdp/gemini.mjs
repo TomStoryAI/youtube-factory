@@ -132,7 +132,7 @@ try {
         `({
           count: [...document.querySelectorAll('img')].filter(i => (i.alt || '').includes('KI-generiert') && i.naturalWidth > 300).length,
           stop: !!document.querySelector('button[aria-label="Antwort stoppen"]'),
-          limit: /Limit erreicht|limit reached|You've reached/i.test(document.body.innerText || ''),
+          limit: /Limit erreicht|limit reached|You've reached/i.test((document.querySelector('main')?.innerText || '') + ' ' + [...document.querySelectorAll('mat-snack-bar-container, .cdk-overlay-container')].map(e => e.innerText || '').join(' ')),
           tail: document.body.innerText.slice(-250)
         })`,
       );

@@ -1,5 +1,66 @@
 # Log
 
+## 2026-12-18
+
+**Konzept** View-Analyse der neuesten Predigt (004, 15,5 h alt) über alle
+Plattformen: YouTube 24 Views (1,54 Views/h — höchster Start), Instagram 98
+Views, 0 Shares (001: 1056 Views/33 Shares), TikTok 253 Views, aber nur 2,0 %
+Likes (vorher 6,1–7,6 %). Befund: Reichweite ist da, Engagement/Hook nicht.
+001 ist der Ausreißer und startet als einzige Folge mit direktem Gottesspruch
+(„Gott sprach zu Noah: ‚Noah. Pump mir eine Arche.'"); 004 startet mit Bericht
+(„Sein Volk betete eine goldene Spritze an."). YouTube-Retention („Stayed to
+watch") ist mit `youtube.force-ssl` nicht abrufbar (403, braucht
+`yt-analytics.readonly`). Neues Konzept
+[Hook-Recherche und Hook-Bau](/factory/hooks.md) angelegt: Ablauf
+Hook-Recherche vor G1, Hook-Formeln, recherchierte Trendwörter/-themen
+(Dezember 2026), Newsjacking-Regeln, Checkliste und Hook-Brief-Vorlage.
+`draft`, warten auf menschliche Bestätigung.
+
+## 2026-12-17
+
+**Konzept** [Sounddesign in der Factory](/factory/sound-design.md) angelegt:
+menschliches Feedback zu Predigt 004 im Originalwortlaut (erster Sound
+`boing` ist doof; beim Sprung ein witziges „yaaaa", im zweiten Bild ein doofes
+„Huh?"), Regeln für Hook- und Aktions-Sounds sowie die Beschaffung über
+Openverse/Freesound. Predigt 004 V5 nutzt `kiss` (Shot 01), `huh` (Shot 02),
+`yaaa` + `man-kick` (Shot 04). `draft`, warten auf menschliche Bestätigung.
+**Konzept** [Sounddesign in der Factory](/factory/sound-design.md) ergänzt:
+Feedback „perfection but the wheymen is cut out just have it in one sample and
+shorten the end a bit" → `bass-drop` von +0.2 s auf +0.75 s verschoben, damit
+„Wheymen." ungestört klingt; Endcard/Video auf 53,5 s gekürzt (V6). Danach:
+künstliche 2-s-Pause vor „Wheymen." entfernt („warum ist das so auf kurs
+wheymen sofort") — VO wieder ungeschnitten (47,43 s), Wheymen bei 46,8–47,6 s,
+Shot 18 ab 46,8 s, `bass-drop` 47,55 s, Endcard 48,2–51,5 s, Video 51,5 s (V7).
+`draft`.
+**Konzept** [Sounddesign in der Factory](/factory/sound-design.md): Feedback
+„jetzt noch den stöhnsound weg. und dafür n albernes weinen bei die brosianer
+weinten" → `kiss` (Shot 01) entfernt, neuer Cue `cry` („Crying Male", 1,9 s)
+bei Shot 14 „Die Brosianer weinten." (V8). Korrektur: Der „Stöhnsound" war
+`huh` (Frauenstimme bei Shot 02) — entfernt, `kiss` wieder bei Shot 01; `cry`
+auf Wunsch „noch so 10db leiser" → −20 dB (V9). `draft`.
+**Konzept** Mensch gab Predigt 004 frei („perfection."): [Sounddesign in der
+Factory](/factory/sound-design.md) auf `stable` gesetzt (`verified` human:owner).
+Die Lessons sind in den Factory-Skill übernommen (Sounddesign-Hook-Regeln,
+Wheymen ohne Splice, Bass-Drop nach dem Wort, Overlays nur in `episode.json`,
+Nano-Banana-Schimmer in `shotgen.mjs`, Lernschleife pro Video).
+
+**Konzept** Predigt 004 auf allen drei Plattformen veröffentlicht („ok lade
+episode 004 jetzt auf alle quellen hoch"): YouTube „Broses und die unheilige
+Spritze | Predigt 004" (Titel vom Menschen vorgegeben, „broses und die
+unheilige sprite"), Instagram Reel, TikTok. [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+um den YouTube-Studio-Befund ergänzt (Uploader ließ Video zunächst „Privat",
+Dialog-Klick nötig; Dialog überschreibt API-Titeländerungen). `draft`.
+
+**Konzept** Korrektur auf Wunsch des Menschen („du hast dinge im skill
+hinterlegt anstatt sie einfach ins wiki zu legen"): Die heute in
+`.claude/skills/pumper-papst-factory/SKILL.md` eingetragenen Lessons wurden aus
+dem Skill entfernt (Skill wieder auf Stand HEAD) und ins Wiki verschoben:
+[Sounddesign in der Factory](/factory/sound-design.md) (ergänzt),
+[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) und
+[Timeline, Overlays und episode.json](/factory/timeline-und-overlays.md) (neu,
+`draft`); [Factory-Lessons pflegen](/factory/lessons.md) hält die Regel fest,
+dass Lessons ins Wiki gehören. `draft`.
+
 ## 2026-12-16
 
 **Konzept** Factory-Wissen ins Wiki aufgenommen: [Ein Go für alle Plattformen](/factory/multi-platform-release.md)

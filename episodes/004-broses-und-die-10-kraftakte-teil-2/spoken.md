@@ -1,13 +1,10 @@
-# Broses und die heilige Spritze — Sprechtext
+# Broses und die unheilige Spritze — Sprechtext
 
 <!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->
 
-Broses erstarrte und warf gleichzeitig die Steine durch die Gegend.
-Eine goldene Spritze auf einem Altar.
-Seine Bros.
-Und die Weightlifting-Gurlz.
-Alle blutrot.
-Alle auf Testo.
+Sein Volk betete eine goldene Spritze an.
+Seine Bros. Und die Weightlifting-Gurlz.
+Alle blutrot. Alle auf Testo.
 Da sprach Broses: Das ist ein falscher Gott.
 Und er griff in seinem Lendenschurz zu Kuscheltieren.
 Schafe.

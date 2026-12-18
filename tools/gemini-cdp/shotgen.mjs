@@ -192,7 +192,7 @@ async function sendPrompt() {
   }
 }
 
-async function waitForImage(timeoutMs = 360000) {
+async function waitForImage(timeoutMs = 900000) {
   const deadline = Date.now() + timeoutMs;
   let last = null;
   while (Date.now() < deadline) {
@@ -202,13 +202,16 @@ async function waitForImage(timeoutMs = 360000) {
         stop: !!document.querySelector('button[aria-label="Antwort stoppen"]'),
         busy: !!document.querySelector('response-element .luma-veil-active'),
         ready: [...document.querySelectorAll('response-element')].some(r => [...r.querySelectorAll('button')].some(b => /Weitere Optionen|More options|Prompt kopieren|Copy prompt/i.test(b.getAttribute('aria-label') || ''))),
-        limit: /Limit erreicht|limit reached|You've reached/i.test(document.body.innerText || '')
+        limitShown: (() => { const main = document.querySelector('main')?.innerText || ''; const overlays = [...document.querySelectorAll('mat-snack-bar-container, .cdk-overlay-container')].map(e => e.innerText || '').join(' '); return /Limit erreicht|limit reached|You've reached/i.test(main + ' ' + overlays); })()
       })`,
     );
-    if (last.limit) {
+    if (last.limitShown) {
       throw new Error('Gemini image limit reached - wait for reset, do not retry');
     }
-    if (last.count >= 1 && !last.stop && !last.busy && last.ready) {
+    // Nano Banana can leave the luma veil ("Bild wird mit Nano Banana 3 erstellt")
+    // active after the image and its option buttons are already there, so a ready
+    // response with at least one generated image counts as finished.
+    if (last.count >= 1 && !last.stop && last.ready) {
       await sleep(1000);
       return last;
     }

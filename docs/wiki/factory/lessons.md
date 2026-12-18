@@ -24,8 +24,14 @@ festgehalten — nicht nur im Chat.
 
 - **Nach jeder Release-Runde** und nach jedem menschlichen Feedback zur
   Produktion: Lessons unter `docs/wiki/factory/` anlegen oder patchen,
-  `docs/wiki/log.md` ergänzen und den Skill (`.claude/skills/pumper-papst-factory/SKILL.md`)
-  synchron halten.
+  `docs/wiki/log.md` ergänzen und `npm run promo:wiki-check` ausführen.
+- **Lessons gehören ins Wiki, nicht in den Skill.** Der Skill
+  (`.claude/skills/pumper-papst-factory/SKILL.md`) bleibt die reine
+  Arbeitsanweisung und wird dafür nicht umgeschrieben. Mensch 2026-12-17:
+  „du hast dinge im skill hinterlegt anstatt sie einfach ins wiki zu legen".
+- **Freigabe markieren:** Sagt der Mensch ausdrücklich „ok" / „perfection" zu
+  einer Produktion, das zugehörige Wiki-Konzept auf `status: stable` setzen
+  und `verified: { by: "human:<name>", at: <RFC-3339> }` ergänzen.
 - **Menschliches Feedback im Originalwortlaut** festhalten (z. B. „when i say
   go for upload i want links for alle 3 sources"); keine Begründungen
   erfinden.
@@ -42,5 +48,9 @@ festgehalten — nicht nur im Chat.
 - [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
 - [TikTok-Release](/factory/tiktok-release.md)
 - [Kommentare auf eigenen Videos](/factory/own-comments.md)
+- [Hook-Recherche und Hook-Bau](/factory/hooks.md)
+- [Sounddesign in der Factory](/factory/sound-design.md)
+- [Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md)
+- [Timeline, Overlays und episode.json](/factory/timeline-und-overlays.md)
 
 Siehe auch [Feedback-Pflege](/rules/feedback-pflege.md).

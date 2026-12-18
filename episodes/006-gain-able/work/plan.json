@@ -1,0 +1,18 @@
+{
+  "id": "006",
+  "title": "Gain & Able",
+  "slug": "gain-able",
+  "sourceScript": "episodes/006-gain-able/script.md",
+  "script": "episodes/006-gain-able/spoken.md",
+  "targetDuration": 58,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {},
+  "shots": [],
+  "audio": {
+    "vo": "episodes/006-gain-able/work/audio/vo/raw.mp3",
+    "music": "episodes/006-gain-able/work/audio/music/epic-orchestra.mp3",
+    "musicGainDb": -40,
+    "sfxDir": "episodes/006-gain-able/work/audio/sfx"
+  }
+}
