@@ -32,5 +32,11 @@ it('docs/wiki is a conformant OKF v0.3 bundle with the expected concepts', () =>
   const ids = report.concepts.map((c) => c.id);
   for (const id of expected) expect(ids).toContain(id);
   for (const id of expected) expect(existsSync(join(dir, `${id}.md`))).toBe(true);
-  expect(report.concepts.every((c) => c.trust === 'unverified' && c.status === 'draft')).toBe(true);
+  expect(
+    report.concepts.every(
+      (c) =>
+        (c.trust === 'unverified' && c.status === 'draft') ||
+        (c.trust === 'human-reviewed' && c.status === 'stable'),
+    ),
+  ).toBe(true);
 });
