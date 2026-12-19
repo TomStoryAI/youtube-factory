@@ -1,0 +1,1355 @@
+[
+  {
+    "text": "Geschichten aus der",
+    "startMs": 0,
+    "endMs": 1180,
+    "tokens": [
+      {
+        "text": "Geschichten",
+        "startMs": 0,
+        "endMs": 740
+      },
+      {
+        "text": "aus",
+        "startMs": 840,
+        "endMs": 980
+      },
+      {
+        "text": "der",
+        "startMs": 1040,
+        "endMs": 1180
+      }
+    ]
+  },
+  {
+    "text": "Fibel.",
+    "startMs": 1260,
+    "endMs": 1660,
+    "tokens": [
+      {
+        "text": "Fibel.",
+        "startMs": 1260,
+        "endMs": 1660
+      }
+    ]
+  },
+  {
+    "text": "Gain und",
+    "startMs": 2140,
+    "endMs": 2900,
+    "tokens": [
+      {
+        "text": "Gain",
+        "startMs": 2140,
+        "endMs": 2680
+      },
+      {
+        "text": "und",
+        "startMs": 2760,
+        "endMs": 2900
+      }
+    ]
+  },
+  {
+    "text": "Able.",
+    "startMs": 3120,
+    "endMs": 3440,
+    "tokens": [
+      {
+        "text": "Able.",
+        "startMs": 3120,
+        "endMs": 3440
+      }
+    ]
+  },
+  {
+    "text": "Gott hatte Hunger.",
+    "startMs": 3880,
+    "endMs": 5080,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 3880,
+        "endMs": 4280
+      },
+      {
+        "text": "hatte",
+        "startMs": 4360,
+        "endMs": 4660
+      },
+      {
+        "text": "Hunger.",
+        "startMs": 4740,
+        "endMs": 5080
+      }
+    ]
+  },
+  {
+    "text": "Und Gott sprach:",
+    "startMs": 5460,
+    "endMs": 6300,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 5460,
+        "endMs": 5560
+      },
+      {
+        "text": "Gott",
+        "startMs": 5620,
+        "endMs": 5780
+      },
+      {
+        "text": "sprach:",
+        "startMs": 5920,
+        "endMs": 6300
+      }
+    ]
+  },
+  {
+    "text": "Bringt mir Protein.",
+    "startMs": 6700,
+    "endMs": 7900,
+    "tokens": [
+      {
+        "text": "Bringt",
+        "startMs": 6700,
+        "endMs": 7020
+      },
+      {
+        "text": "mir",
+        "startMs": 7060,
+        "endMs": 7200
+      },
+      {
+        "text": "Protein.",
+        "startMs": 7260,
+        "endMs": 7900
+      }
+    ]
+  },
+  {
+    "text": "Stellts mir auf den",
+    "startMs": 8340,
+    "endMs": 9140,
+    "tokens": [
+      {
+        "text": "Stellts",
+        "startMs": 8340,
+        "endMs": 8660
+      },
+      {
+        "text": "mir",
+        "startMs": 8700,
+        "endMs": 8820
+      },
+      {
+        "text": "auf",
+        "startMs": 8860,
+        "endMs": 8960
+      },
+      {
+        "text": "den",
+        "startMs": 9020,
+        "endMs": 9140
+      }
+    ]
+  },
+  {
+    "text": "Hanteltisch.",
+    "startMs": 9180,
+    "endMs": 9800,
+    "tokens": [
+      {
+        "text": "Hanteltisch.",
+        "startMs": 9180,
+        "endMs": 9800
+      }
+    ]
+  },
+  {
+    "text": "Gain brachte einen",
+    "startMs": 10240,
+    "endMs": 11400,
+    "tokens": [
+      {
+        "text": "Gain",
+        "startMs": 10240,
+        "endMs": 10600
+      },
+      {
+        "text": "brachte",
+        "startMs": 10680,
+        "endMs": 11060
+      },
+      {
+        "text": "einen",
+        "startMs": 11100,
+        "endMs": 11400
+      }
+    ]
+  },
+  {
+    "text": "leckeren",
+    "startMs": 11500,
+    "endMs": 12000,
+    "tokens": [
+      {
+        "text": "leckeren",
+        "startMs": 11500,
+        "endMs": 12000
+      }
+    ]
+  },
+  {
+    "text": "Thunfischsalat.",
+    "startMs": 12060,
+    "endMs": 13100,
+    "tokens": [
+      {
+        "text": "Thunfischsalat.",
+        "startMs": 12060,
+        "endMs": 13100
+      }
+    ]
+  },
+  {
+    "text": "Mit Dill.",
+    "startMs": 13520,
+    "endMs": 14080,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 13520,
+        "endMs": 13720
+      },
+      {
+        "text": "Dill.",
+        "startMs": 13780,
+        "endMs": 14080
+      }
+    ]
+  },
+  {
+    "text": "Able brachte",
+    "startMs": 14540,
+    "endMs": 15520,
+    "tokens": [
+      {
+        "text": "Able",
+        "startMs": 14540,
+        "endMs": 15060
+      },
+      {
+        "text": "brachte",
+        "startMs": 15100,
+        "endMs": 15520
+      }
+    ]
+  },
+  {
+    "text": "Rind.",
+    "startMs": 15620,
+    "endMs": 15960,
+    "tokens": [
+      {
+        "text": "Rind.",
+        "startMs": 15620,
+        "endMs": 15960
+      }
+    ]
+  },
+  {
+    "text": "Gott sah auf",
+    "startMs": 16360,
+    "endMs": 17280,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 16360,
+        "endMs": 16620
+      },
+      {
+        "text": "sah",
+        "startMs": 16720,
+        "endMs": 16960
+      },
+      {
+        "text": "auf",
+        "startMs": 17040,
+        "endMs": 17280
+      }
+    ]
+  },
+  {
+    "text": "Ables Rind.",
+    "startMs": 17380,
+    "endMs": 18220,
+    "tokens": [
+      {
+        "text": "Ables",
+        "startMs": 17380,
+        "endMs": 17780
+      },
+      {
+        "text": "Rind.",
+        "startMs": 17880,
+        "endMs": 18220
+      }
+    ]
+  },
+  {
+    "text": "Und roch den",
+    "startMs": 18620,
+    "endMs": 19560,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 18620,
+        "endMs": 18820
+      },
+      {
+        "text": "roch",
+        "startMs": 18960,
+        "endMs": 19280
+      },
+      {
+        "text": "den",
+        "startMs": 19360,
+        "endMs": 19560
+      }
+    ]
+  },
+  {
+    "text": "Wohlgeruch.",
+    "startMs": 19640,
+    "endMs": 20380,
+    "tokens": [
+      {
+        "text": "Wohlgeruch.",
+        "startMs": 19640,
+        "endMs": 20380
+      }
+    ]
+  },
+  {
+    "text": "Nice.",
+    "startMs": 20900,
+    "endMs": 21600,
+    "tokens": [
+      {
+        "text": "Nice.",
+        "startMs": 20900,
+        "endMs": 21600
+      }
+    ]
+  },
+  {
+    "text": "Gott sah auf",
+    "startMs": 22040,
+    "endMs": 22900,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 22040,
+        "endMs": 22380
+      },
+      {
+        "text": "sah",
+        "startMs": 22480,
+        "endMs": 22640
+      },
+      {
+        "text": "auf",
+        "startMs": 22720,
+        "endMs": 22900
+      }
+    ]
+  },
+  {
+    "text": "Gains",
+    "startMs": 22960,
+    "endMs": 23360,
+    "tokens": [
+      {
+        "text": "Gains",
+        "startMs": 22960,
+        "endMs": 23360
+      }
+    ]
+  },
+  {
+    "text": "Thunfischsalat.",
+    "startMs": 23420,
+    "endMs": 24460,
+    "tokens": [
+      {
+        "text": "Thunfischsalat.",
+        "startMs": 23420,
+        "endMs": 24460
+      }
+    ]
+  },
+  {
+    "text": "Und schwieg.",
+    "startMs": 24880,
+    "endMs": 25520,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 24880,
+        "endMs": 24980
+      },
+      {
+        "text": "schwieg.",
+        "startMs": 25060,
+        "endMs": 25520
+      }
+    ]
+  },
+  {
+    "text": "Da wurde Gain",
+    "startMs": 25940,
+    "endMs": 26880,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 25940,
+        "endMs": 26120
+      },
+      {
+        "text": "wurde",
+        "startMs": 26200,
+        "endMs": 26460
+      },
+      {
+        "text": "Gain",
+        "startMs": 26580,
+        "endMs": 26880
+      }
+    ]
+  },
+  {
+    "text": "zornig.",
+    "startMs": 27000,
+    "endMs": 27500,
+    "tokens": [
+      {
+        "text": "zornig.",
+        "startMs": 27000,
+        "endMs": 27500
+      }
+    ]
+  },
+  {
+    "text": "Und sprach:",
+    "startMs": 27780,
+    "endMs": 28340,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 27780,
+        "endMs": 27860
+      },
+      {
+        "text": "sprach:",
+        "startMs": 27920,
+        "endMs": 28340
+      }
+    ]
+  },
+  {
+    "text": "Able.",
+    "startMs": 28740,
+    "endMs": 29060,
+    "tokens": [
+      {
+        "text": "Able.",
+        "startMs": 28740,
+        "endMs": 29060
+      }
+    ]
+  },
+  {
+    "text": "Bankdrücken.",
+    "startMs": 29500,
+    "endMs": 30140,
+    "tokens": [
+      {
+        "text": "Bankdrücken.",
+        "startMs": 29500,
+        "endMs": 30140
+      }
+    ]
+  },
+  {
+    "text": "Able legte sich auf",
+    "startMs": 30600,
+    "endMs": 31700,
+    "tokens": [
+      {
+        "text": "Able",
+        "startMs": 30600,
+        "endMs": 30920
+      },
+      {
+        "text": "legte",
+        "startMs": 31000,
+        "endMs": 31300
+      },
+      {
+        "text": "sich",
+        "startMs": 31360,
+        "endMs": 31520
+      },
+      {
+        "text": "auf",
+        "startMs": 31580,
+        "endMs": 31700
+      }
+    ]
+  },
+  {
+    "text": "die Bank.",
+    "startMs": 31740,
+    "endMs": 32200,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 31740,
+        "endMs": 31860
+      },
+      {
+        "text": "Bank.",
+        "startMs": 31920,
+        "endMs": 32200
+      }
+    ]
+  },
+  {
+    "text": "Tausend Kilo.",
+    "startMs": 32640,
+    "endMs": 33540,
+    "tokens": [
+      {
+        "text": "Tausend",
+        "startMs": 32640,
+        "endMs": 33100
+      },
+      {
+        "text": "Kilo.",
+        "startMs": 33180,
+        "endMs": 33540
+      }
+    ]
+  },
+  {
+    "text": "Gain war der Spotter.",
+    "startMs": 33920,
+    "endMs": 35040,
+    "tokens": [
+      {
+        "text": "Gain",
+        "startMs": 33920,
+        "endMs": 34220
+      },
+      {
+        "text": "war",
+        "startMs": 34280,
+        "endMs": 34400
+      },
+      {
+        "text": "der",
+        "startMs": 34440,
+        "endMs": 34560
+      },
+      {
+        "text": "Spotter.",
+        "startMs": 34620,
+        "endMs": 35040
+      }
+    ]
+  },
+  {
+    "text": "Doch Gain half",
+    "startMs": 35460,
+    "endMs": 36460,
+    "tokens": [
+      {
+        "text": "Doch",
+        "startMs": 35460,
+        "endMs": 35720
+      },
+      {
+        "text": "Gain",
+        "startMs": 35780,
+        "endMs": 36080
+      },
+      {
+        "text": "half",
+        "startMs": 36160,
+        "endMs": 36460
+      }
+    ]
+  },
+  {
+    "text": "nicht.",
+    "startMs": 36520,
+    "endMs": 36800,
+    "tokens": [
+      {
+        "text": "nicht.",
+        "startMs": 36520,
+        "endMs": 36800
+      }
+    ]
+  },
+  {
+    "text": "Die Stange",
+    "startMs": 37220,
+    "endMs": 37800,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 37220,
+        "endMs": 37340
+      },
+      {
+        "text": "Stange",
+        "startMs": 37420,
+        "endMs": 37800
+      }
+    ]
+  },
+  {
+    "text": "fiel.",
+    "startMs": 37980,
+    "endMs": 38260,
+    "tokens": [
+      {
+        "text": "fiel.",
+        "startMs": 37980,
+        "endMs": 38260
+      }
+    ]
+  },
+  {
+    "text": "Der erste Mord.",
+    "startMs": 38660,
+    "endMs": 39820,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 38660,
+        "endMs": 38880
+      },
+      {
+        "text": "erste",
+        "startMs": 38960,
+        "endMs": 39360
+      },
+      {
+        "text": "Mord.",
+        "startMs": 39480,
+        "endMs": 39820
+      }
+    ]
+  },
+  {
+    "text": "Er geschah beim",
+    "startMs": 40360,
+    "endMs": 41140,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 40360,
+        "endMs": 40420
+      },
+      {
+        "text": "geschah",
+        "startMs": 40460,
+        "endMs": 40860
+      },
+      {
+        "text": "beim",
+        "startMs": 40900,
+        "endMs": 41140
+      }
+    ]
+  },
+  {
+    "text": "Bankdrücken.",
+    "startMs": 41180,
+    "endMs": 41840,
+    "tokens": [
+      {
+        "text": "Bankdrücken.",
+        "startMs": 41180,
+        "endMs": 41840
+      }
+    ]
+  },
+  {
+    "text": "Wegen Salat.",
+    "startMs": 42280,
+    "endMs": 43140,
+    "tokens": [
+      {
+        "text": "Wegen",
+        "startMs": 42280,
+        "endMs": 42540
+      },
+      {
+        "text": "Salat.",
+        "startMs": 42600,
+        "endMs": 43140
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 43540,
+    "endMs": 44020,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 43540,
+        "endMs": 43660
+      },
+      {
+        "text": "siehe:",
+        "startMs": 43740,
+        "endMs": 44020
+      }
+    ]
+  },
+  {
+    "text": "Able schwebte gen",
+    "startMs": 44560,
+    "endMs": 45760,
+    "tokens": [
+      {
+        "text": "Able",
+        "startMs": 44560,
+        "endMs": 44900
+      },
+      {
+        "text": "schwebte",
+        "startMs": 45000,
+        "endMs": 45500
+      },
+      {
+        "text": "gen",
+        "startMs": 45560,
+        "endMs": 45760
+      }
+    ]
+  },
+  {
+    "text": "Himmel.",
+    "startMs": 45820,
+    "endMs": 46160,
+    "tokens": [
+      {
+        "text": "Himmel.",
+        "startMs": 45820,
+        "endMs": 46160
+      }
+    ]
+  },
+  {
+    "text": "Als Engelchen.",
+    "startMs": 46600,
+    "endMs": 47560,
+    "tokens": [
+      {
+        "text": "Als",
+        "startMs": 46600,
+        "endMs": 46920
+      },
+      {
+        "text": "Engelchen.",
+        "startMs": 47000,
+        "endMs": 47560
+      }
+    ]
+  },
+  {
+    "text": "Oben:",
+    "startMs": 48000,
+    "endMs": 48300,
+    "tokens": [
+      {
+        "text": "Oben:",
+        "startMs": 48000,
+        "endMs": 48300
+      }
+    ]
+  },
+  {
+    "text": "Paradym.",
+    "startMs": 48680,
+    "endMs": 49280,
+    "tokens": [
+      {
+        "text": "Paradym.",
+        "startMs": 48680,
+        "endMs": 49280
+      }
+    ]
+  },
+  {
+    "text": "Das heiligste",
+    "startMs": 49740,
+    "endMs": 50620,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 49740,
+        "endMs": 49940
+      },
+      {
+        "text": "heiligste",
+        "startMs": 50020,
+        "endMs": 50620
+      }
+    ]
+  },
+  {
+    "text": "und",
+    "startMs": 50780,
+    "endMs": 50960,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 50780,
+        "endMs": 50960
+      }
+    ]
+  },
+  {
+    "text": "beste Gym.",
+    "startMs": 51120,
+    "endMs": 51960,
+    "tokens": [
+      {
+        "text": "beste",
+        "startMs": 51120,
+        "endMs": 51500
+      },
+      {
+        "text": "Gym.",
+        "startMs": 51640,
+        "endMs": 51960
+      }
+    ]
+  },
+  {
+    "text": "Goldene Hanteln.",
+    "startMs": 52320,
+    "endMs": 53340,
+    "tokens": [
+      {
+        "text": "Goldene",
+        "startMs": 52320,
+        "endMs": 52820
+      },
+      {
+        "text": "Hanteln.",
+        "startMs": 52880,
+        "endMs": 53340
+      }
+    ]
+  },
+  {
+    "text": "Ewiger",
+    "startMs": 53820,
+    "endMs": 54320,
+    "tokens": [
+      {
+        "text": "Ewiger",
+        "startMs": 53820,
+        "endMs": 54320
+      }
+    ]
+  },
+  {
+    "text": "Pump.",
+    "startMs": 54480,
+    "endMs": 54820,
+    "tokens": [
+      {
+        "text": "Pump.",
+        "startMs": 54480,
+        "endMs": 54820
+      }
+    ]
+  },
+  {
+    "text": "Da sprach Able zu",
+    "startMs": 55320,
+    "endMs": 56500,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 55320,
+        "endMs": 55460
+      },
+      {
+        "text": "sprach",
+        "startMs": 55520,
+        "endMs": 55940
+      },
+      {
+        "text": "Able",
+        "startMs": 56020,
+        "endMs": 56320
+      },
+      {
+        "text": "zu",
+        "startMs": 56400,
+        "endMs": 56500
+      }
+    ]
+  },
+  {
+    "text": "Gott:",
+    "startMs": 56580,
+    "endMs": 56820,
+    "tokens": [
+      {
+        "text": "Gott:",
+        "startMs": 56580,
+        "endMs": 56820
+      }
+    ]
+  },
+  {
+    "text": "Der hat nicht richtig",
+    "startMs": 57280,
+    "endMs": 58240,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 57280,
+        "endMs": 57440
+      },
+      {
+        "text": "hat",
+        "startMs": 57480,
+        "endMs": 57620
+      },
+      {
+        "text": "nicht",
+        "startMs": 57660,
+        "endMs": 57840
+      },
+      {
+        "text": "richtig",
+        "startMs": 57900,
+        "endMs": 58240
+      }
+    ]
+  },
+  {
+    "text": "gespottet.",
+    "startMs": 58280,
+    "endMs": 58960,
+    "tokens": [
+      {
+        "text": "gespottet.",
+        "startMs": 58280,
+        "endMs": 58960
+      }
+    ]
+  },
+  {
+    "text": "Und Gott sprach zu",
+    "startMs": 59380,
+    "endMs": 60420,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 59380,
+        "endMs": 59500
+      },
+      {
+        "text": "Gott",
+        "startMs": 59580,
+        "endMs": 59800
+      },
+      {
+        "text": "sprach",
+        "startMs": 59860,
+        "endMs": 60220
+      },
+      {
+        "text": "zu",
+        "startMs": 60300,
+        "endMs": 60420
+      }
+    ]
+  },
+  {
+    "text": "Gain:",
+    "startMs": 60500,
+    "endMs": 60800,
+    "tokens": [
+      {
+        "text": "Gain:",
+        "startMs": 60500,
+        "endMs": 60800
+      }
+    ]
+  },
+  {
+    "text": "Du hast nicht",
+    "startMs": 61240,
+    "endMs": 61960,
+    "tokens": [
+      {
+        "text": "Du",
+        "startMs": 61240,
+        "endMs": 61400
+      },
+      {
+        "text": "hast",
+        "startMs": 61500,
+        "endMs": 61740
+      },
+      {
+        "text": "nicht",
+        "startMs": 61780,
+        "endMs": 61960
+      }
+    ]
+  },
+  {
+    "text": "gespottet.",
+    "startMs": 62000,
+    "endMs": 62620,
+    "tokens": [
+      {
+        "text": "gespottet.",
+        "startMs": 62000,
+        "endMs": 62620
+      }
+    ]
+  },
+  {
+    "text": "Da nahm Gott",
+    "startMs": 63020,
+    "endMs": 63780,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 63020,
+        "endMs": 63160
+      },
+      {
+        "text": "nahm",
+        "startMs": 63240,
+        "endMs": 63440
+      },
+      {
+        "text": "Gott",
+        "startMs": 63540,
+        "endMs": 63780
+      }
+    ]
+  },
+  {
+    "text": "Gain",
+    "startMs": 63960,
+    "endMs": 64220,
+    "tokens": [
+      {
+        "text": "Gain",
+        "startMs": 63960,
+        "endMs": 64220
+      }
+    ]
+  },
+  {
+    "text": "alle Muskeln weg.",
+    "startMs": 64480,
+    "endMs": 65480,
+    "tokens": [
+      {
+        "text": "alle",
+        "startMs": 64480,
+        "endMs": 64660
+      },
+      {
+        "text": "Muskeln",
+        "startMs": 64780,
+        "endMs": 65220
+      },
+      {
+        "text": "weg.",
+        "startMs": 65280,
+        "endMs": 65480
+      }
+    ]
+  },
+  {
+    "text": "Sein Bizeps.",
+    "startMs": 65920,
+    "endMs": 66740,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 65920,
+        "endMs": 66120
+      },
+      {
+        "text": "Bizeps.",
+        "startMs": 66180,
+        "endMs": 66740
+      }
+    ]
+  },
+  {
+    "text": "Sein Lat.",
+    "startMs": 67160,
+    "endMs": 67680,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 67160,
+        "endMs": 67380
+      },
+      {
+        "text": "Lat.",
+        "startMs": 67440,
+        "endMs": 67680
+      }
+    ]
+  },
+  {
+    "text": "Sein Glück.",
+    "startMs": 68200,
+    "endMs": 68800,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 68200,
+        "endMs": 68400
+      },
+      {
+        "text": "Glück.",
+        "startMs": 68500,
+        "endMs": 68800
+      }
+    ]
+  },
+  {
+    "text": "Und Gott gab ihm",
+    "startMs": 69240,
+    "endMs": 70340,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 69240,
+        "endMs": 69360
+      },
+      {
+        "text": "Gott",
+        "startMs": 69480,
+        "endMs": 69720
+      },
+      {
+        "text": "gab",
+        "startMs": 69820,
+        "endMs": 70060
+      },
+      {
+        "text": "ihm",
+        "startMs": 70120,
+        "endMs": 70340
+      }
+    ]
+  },
+  {
+    "text": "ein Mal.",
+    "startMs": 70420,
+    "endMs": 71000,
+    "tokens": [
+      {
+        "text": "ein",
+        "startMs": 70420,
+        "endMs": 70620
+      },
+      {
+        "text": "Mal.",
+        "startMs": 70700,
+        "endMs": 71000
+      }
+    ]
+  },
+  {
+    "text": "Das Gainsmal.",
+    "startMs": 71440,
+    "endMs": 72460,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 71440,
+        "endMs": 71600
+      },
+      {
+        "text": "Gainsmal.",
+        "startMs": 71740,
+        "endMs": 72460
+      }
+    ]
+  },
+  {
+    "text": "Für kleine Gains.",
+    "startMs": 72860,
+    "endMs": 73980,
+    "tokens": [
+      {
+        "text": "Für",
+        "startMs": 72860,
+        "endMs": 73020
+      },
+      {
+        "text": "kleine",
+        "startMs": 73100,
+        "endMs": 73460
+      },
+      {
+        "text": "Gains.",
+        "startMs": 73560,
+        "endMs": 73980
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 74420,
+    "endMs": 74900,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 74420,
+        "endMs": 74540
+      },
+      {
+        "text": "siehe:",
+        "startMs": 74640,
+        "endMs": 74900
+      }
+    ]
+  },
+  {
+    "text": "Gain bekam nie",
+    "startMs": 75380,
+    "endMs": 76460,
+    "tokens": [
+      {
+        "text": "Gain",
+        "startMs": 75380,
+        "endMs": 75660
+      },
+      {
+        "text": "bekam",
+        "startMs": 75720,
+        "endMs": 76160
+      },
+      {
+        "text": "nie",
+        "startMs": 76260,
+        "endMs": 76460
+      }
+    ]
+  },
+  {
+    "text": "wieder Gains.",
+    "startMs": 76560,
+    "endMs": 77400,
+    "tokens": [
+      {
+        "text": "wieder",
+        "startMs": 76560,
+        "endMs": 76860
+      },
+      {
+        "text": "Gains.",
+        "startMs": 76960,
+        "endMs": 77400
+      }
+    ]
+  },
+  {
+    "text": "Able aber",
+    "startMs": 77880,
+    "endMs": 78600,
+    "tokens": [
+      {
+        "text": "Able",
+        "startMs": 77880,
+        "endMs": 78220
+      },
+      {
+        "text": "aber",
+        "startMs": 78300,
+        "endMs": 78600
+      }
+    ]
+  },
+  {
+    "text": "trainierte weiter.",
+    "startMs": 78800,
+    "endMs": 79760,
+    "tokens": [
+      {
+        "text": "trainierte",
+        "startMs": 78800,
+        "endMs": 79260
+      },
+      {
+        "text": "weiter.",
+        "startMs": 79360,
+        "endMs": 79760
+      }
+    ]
+  },
+  {
+    "text": "Für",
+    "startMs": 80200,
+    "endMs": 80340,
+    "tokens": [
+      {
+        "text": "Für",
+        "startMs": 80200,
+        "endMs": 80340
+      }
+    ]
+  },
+  {
+    "text": "immer.",
+    "startMs": 80560,
+    "endMs": 80820,
+    "tokens": [
+      {
+        "text": "immer.",
+        "startMs": 80560,
+        "endMs": 80820
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 81300,
+    "endMs": 81800,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 81300,
+        "endMs": 81800
+      }
+    ]
+  }
+]

@@ -84,6 +84,14 @@ einfach ins wiki zu legen") — der Skill bleibt die reine Arbeitsanweisung.
   `boing`. Stimmen/Laute (Kuss, „Huh?", „Yaaaa") funktionieren besser als
   synthetische Effekte — bei Stimm-Cues aber Geschlecht/Ton prüfen (eine
   weibliche „Huh?"-Stimme wirkte wie „a girl moaning").
+- **`shimmer` nicht mehr verwenden (Klingeln):** Der 3-s-Cue ist ein hohes,
+  durchgehendes Klingeln und wurde vom Menschen zweimal abgelehnt. Predigt 005:
+  „`shimmer` (Klingeln bei Petersilie) entfernt" (Handoff 2026-12-18).
+  Predigt 006, Feedback 2026-12-19 (Originalwortlaut): „ok bei ca sekunde 40
+  is son nerviges ringring mach das noch weg son klingeln oder so." → `shimmer`
+  bei Shot 14 (43,64 s) aus `plan.json` und `episode.json` entfernt, neu gebaut,
+  QA ok. Für „göttliche Erscheinung"-Momente lieber ohne SFX lassen; die Orgel
+  trägt.
 - **Gain-Richtwerte:** Standard −10 dB, `bass-drop` −6 dB, albernes Weinen /
   leise Neben-Sounds −20 dB.
 - **Ausklang/Endcard im letzten Shot:** ~3–3,5 s, nicht 4–5 s.
@@ -117,3 +125,34 @@ einfach ins wiki zu legen") — der Skill bleibt die reine Arbeitsanweisung.
 | 14 | `cry` (−20 dB) | Crying Male (albernes Weinen) |
 | 16 | `slap` | Handkante |
 | 18 | `bass-drop` (−6 dB) | Wheymen |
+
+## Verwendete Cues Predigt 007 „Jona und das Cardio" (2026-12-19)
+
+Menschliches Feedback (Originalwortlaut): „ok sieht gut aus jetzt noch ein paar
+frische witzige sounds und ab gehts." — sieben neue CC0-Cues über Freesound
+beschafft (Preview-MP3 direkt aus der Freesound-Seite, da Openverse 429 war),
+je Datei einmal, Quellen in `work/audio/sfx/SOURCES.md`:
+
+| Shot | Cue | Klang |
+|---|---|---|
+| 01 | `wheel-squeak` (−8) + `thunder` (−12) | quietschendes Riesen-Hamsterrad + Gottes Stimme |
+| 02 | `gravel-steps` (−12) | Jona läuft im Sand |
+| 05 | `whale-moan` (−8) | Wal singt aus der Tiefe |
+| 06 | `gulp` (−8) | Cartoon-„Gulp" — der Wal schluckt |
+| 07 | `belly-gurgle` (−14) | Walbauch rumort |
+| 08 | `crickets` (−11) | peinliche Stille bei „Kein Laufband." |
+| 10 | `run-wet` (−11) | nasse Füße patschen auf der Stelle |
+| 11 | `grunt` (−10) | Angestrengtes Stöhnen bei „Das ist Cardio." |
+| 12 | `splash` (−10) + `slap` (−8) | Wasserschwall + Landung im Sand |
+| 13 | `choir` (−10) | Beine-Reveal |
+| 15 | `bass-drop` (−6, nach „Wheymen.") | Segen |
+
+- **Erster Sound = Witz des Hooks:** Shot 01 startet mit `wheel-squeak` auf dem
+  großen hölzernen Hamsterrad, `thunder` folgt bei +0,75 s — der visuelle Witz
+  bekommt zuerst den Ton.
+- **`bass-drop` nach Wortende:** „Wheymen." läuft 40,03–40,83 s; der Drop steht
+  in `episode.json` auf 41,05 s (nach dem Wort), Endcard auf 44,0 s.
+- **Freesound-Direktzugriff (Fact):** Bei Openverse-429 liefert die
+  Freesound-Seite `https://freesound.org/people/<author>/sounds/<id>/` die
+  `-hq.mp3`-Preview-URL im HTML; damit lassen sich die CC0-Kandidaten direkt
+  herunterladen.

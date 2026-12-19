@@ -25,6 +25,7 @@
     "episode:build": "tsx src/cli/episode-build.ts",
     "episode:upload": "tsx src/cli/episode-upload.ts",
     "episode:release": "node tools/youtube-upload/upload.mjs",
+    "episode:postrelease": "node tools/youtube-upload/post-release.mjs",
     "instagram:auth": "tsx src/cli/instagram-auth.ts",
     "episode:instagram": "tsx src/cli/episode-instagram.ts",
     "episode:instagram:web": "node tools/instagram-upload/upload.mjs",
@@ -39,6 +40,7 @@
     "promo:post": "tsx src/cli/promo-post.ts",
     "promo:stats": "tsx src/cli/promo-stats.ts",
     "dashboard": "tsx src/cli/dashboard.ts",
+    "episode:success": "tsx src/cli/episode-success.ts",
     "gemini:check": "node tools/gemini-cdp/check.mjs"
   },
   "keywords": [],

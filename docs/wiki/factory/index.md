@@ -5,6 +5,7 @@
 * [Kommentare auf eigenen Videos](own-comments.md) - Eigene YouTube-Kommentare im Prediger-Ton beantworten
 * [Factory-Lessons pflegen](lessons.md) - Nach jeder Runde Gelerntes im Wiki festhalten (nicht im Skill)
 * [Hook-Recherche und Hook-Bau](hooks.md) - Hook vor dem Skript recherchieren: View-Analyse 004, Hook-Muster, Trendwörter/News 2026, Checkliste vor G1
+* [Zuschauerwachstum — Predigt 007](growth-007.md) - Analyse 001–005 über alle Plattformen; Kurs für 007: kurze, eigenständige Mikro-Predigt mit direktem Gottesbefehl und teilbarer Pointe; vorab festgelegte Erfolgsziele
 * [Sounddesign in der Factory](sound-design.md) - Hook-Sound muss witzig sein, Sound trifft die Handlung; Feedback und Cues aus Predigt 004
 * [Charakter-Referenzen für kurze Geschichten](charakter-referenzen.md) - Kurze Einzelgeschichten: maximal 2 Referenzbilder pro Charakter
 * [Gemini-Bilder über Nano Banana (CDP)](gemini-bilder.md) - Limit, hängender Lade-Schimmer in shotgen.mjs, manueller Download

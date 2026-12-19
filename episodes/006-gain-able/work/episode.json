@@ -1,0 +1,251 @@
+{
+  "id": "006",
+  "title": "Gain & Able",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/006-gain-able/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/006-gain-able/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.14,
+      "image": "public/episodes/006-gain-able/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/slap.mp3",
+          "at": 0.2,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.14,
+      "end": 3.88,
+      "image": "public/episodes/006-gain-able/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "03",
+      "start": 3.88,
+      "end": 10.24,
+      "image": "public/episodes/006-gain-able/work/shots/picked/03.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "04",
+      "start": 10.24,
+      "end": 14.54,
+      "image": "public/episodes/006-gain-able/work/shots/picked/04.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "05",
+      "start": 14.54,
+      "end": 16.36,
+      "image": "public/episodes/006-gain-able/work/shots/picked/05.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/sizzle.mp3",
+          "at": 14.64,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 16.36,
+      "end": 22.04,
+      "image": "public/episodes/006-gain-able/work/shots/picked/06.png",
+      "motion": {
+        "type": "panUp"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/choir.mp3",
+          "at": 16.56,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 22.04,
+      "end": 25.94,
+      "image": "public/episodes/006-gain-able/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "08",
+      "start": 25.94,
+      "end": 27.78,
+      "image": "public/episodes/006-gain-able/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "09",
+      "start": 27.78,
+      "end": 30.6,
+      "image": "public/episodes/006-gain-able/work/shots/picked/09.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "10",
+      "start": 30.6,
+      "end": 33.92,
+      "image": "public/episodes/006-gain-able/work/shots/picked/10.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "11",
+      "start": 33.92,
+      "end": 35.46,
+      "image": "public/episodes/006-gain-able/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "12",
+      "start": 35.46,
+      "end": 38.66,
+      "image": "public/episodes/006-gain-able/work/shots/picked/12.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/strain-groan.mp3",
+          "at": 35.56,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/iron-clank.mp3",
+          "at": 36.96,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 38.66,
+      "end": 43.54,
+      "image": "public/episodes/006-gain-able/work/shots/picked/13.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "14",
+      "start": 43.54,
+      "end": 48,
+      "image": "public/episodes/006-gain-able/work/shots/picked/14.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "15",
+      "start": 48,
+      "end": 55.32,
+      "image": "public/episodes/006-gain-able/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "16",
+      "start": 55.32,
+      "end": 59.38,
+      "image": "public/episodes/006-gain-able/work/shots/picked/16.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "17",
+      "start": 59.38,
+      "end": 63.02,
+      "image": "public/episodes/006-gain-able/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/thunder.mp3",
+          "at": 59.48,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "start": 63.02,
+      "end": 69.24,
+      "image": "public/episodes/006-gain-able/work/shots/picked/18.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "19",
+      "start": 69.24,
+      "end": 77.88,
+      "image": "public/episodes/006-gain-able/work/shots/picked/19.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "20",
+      "start": 77.88,
+      "end": 81.3,
+      "image": "public/episodes/006-gain-able/work/shots/picked/20.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "21",
+      "start": 81.3,
+      "end": 85.4,
+      "image": "public/episodes/006-gain-able/work/shots/picked/21.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-gain-able/work/audio/sfx/bass-drop.mp3",
+          "at": 82.05,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/006-gain-able/work/captions.json"
+}

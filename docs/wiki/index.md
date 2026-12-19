@@ -55,4 +55,4 @@ Die Entscheidungen des Menschen zu Kommentarvorschlägen liegen unter
 
 ## Factory
 
-* [Factory](factory/index.md) - Release über alle Plattformen, TikTok-Release, Kommentare auf eigenen Videos und Lessons-Pflege
+* [Factory](factory/index.md) - Release über alle Plattformen, TikTok-Release, Kommentare auf eigenen Videos, Hook-Bau, Lessons-Pflege und Zuschauerwachstum (Predigt 007)

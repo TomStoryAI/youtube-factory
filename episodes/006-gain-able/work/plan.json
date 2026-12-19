@@ -4,15 +4,367 @@
   "slug": "gain-able",
   "sourceScript": "episodes/006-gain-able/script.md",
   "script": "episodes/006-gain-able/spoken.md",
-  "targetDuration": 58,
+  "targetDuration": 100,
   "imageOptions": 1,
   "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
-  "refs": {},
-  "shots": [],
+  "refs": {
+    "gain": [
+      "content/bible/gain/01-front.png",
+      "content/bible/gain/02-double-biceps.png"
+    ],
+    "able": [
+      "content/bible/able/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Geschichten aus der Fibel",
+      "scriptLine": "Geschichten aus der Fibel.",
+      "keywords": [
+        "Geschichten aus der Fibel"
+      ],
+      "prompt": "Monumentale, uralte, prachtvolle Fibel mit schwerem Ledereinband auf einem Stehpult aus Stein, in warmem goldenem Licht, Staub und Funken in der Luft; quer über dem schweren Buch liegt eine schwere eiserne Langhantel mit großen Steinscheiben. Sakral gemalt, ernst, ehrfurchtgebietend, kein Cartoon. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "slap",
+          "at": "+0.2",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.5
+    },
+    {
+      "id": "02",
+      "beat": "Gain und Able",
+      "scriptLine": "Gain und Able.",
+      "keywords": [
+        "Gain und Able"
+      ],
+      "prompt": "Zwei Brüder nebeneinander in einer weiten sakralen Landschaft: Links Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel, in beiden Händen eine runde Holzschale mit cremigem Thunfischsalat, garniert mit frischen Dillzweigen; rechts Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter, in beiden Händen eine runde Holzplatte mit einem großen gegrillten Rind mit dunklen Grillstreifen. Beide schauen ernst zum Betrachter. Beide Brüder stehen aufrecht und gerade auf der Wiese, in voller Ganzkörperansicht von Kopf bis Fuß; ihre Füße stehen sichtbar auf dem Boden. Warmes Ockerlicht, tiefer Umbra, sakral gemalt. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 2.6
+    },
+    {
+      "id": "03",
+      "beat": "Gott hat Hunger / Hanteltisch",
+      "scriptLine": "Gott hatte Hunger. Und Gott sprach: „Bringt mir Protein. Stellts mir auf den Hanteltisch.\"",
+      "keywords": [
+        "Gott hatte Hunger"
+      ],
+      "prompt": "Dramatischer Wolkenhimmel mit warmem göttlichem Lichtstrahl (Gott nur als Licht, keine Figur): Auf einer steinernen Lichtung steht ein massiver antiker Hanteltisch aus Stein und Eisen — eine schwere flache Steinbank mit eisernen Hanteln und großen Steinscheiben daneben; der goldene Lichtstrahl fällt genau auf die leere Tischplatte. Staub und Funken schweben, sakral, ernst, absurd. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panUp",
+      "durationHint": 6.5
+    },
+    {
+      "id": "04",
+      "beat": "Gains Thunfischsalat mit Dill",
+      "scriptLine": "Gain brachte einen leckeren Thunfischsalat. Mit Dill.",
+      "keywords": [
+        "Gain brachte einen leckeren"
+      ],
+      "prompt": "Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel steht stolz neben dem antiken Stein-Hanteltisch und hält eine runde Holzschale mit cremigem Thunfischsalat in die Höhe, garniert mit frischen Dillzweigen und einem Zitronenschnitz; geölte massive Arme, erwartungsvolles Gesicht. Warmes Ockerlicht, sakral, ernst, trockene Komik. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 4.6
+    },
+    {
+      "id": "05",
+      "beat": "Able bringt Rind",
+      "scriptLine": "Able brachte Rind.",
+      "keywords": [
+        "Able brachte Rind"
+      ],
+      "prompt": "Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter steht neben dem antiken Stein-Hanteltisch und hält eine runde Holzplatte mit einem großen, saftigen, gegrillten Rind hoch — dunkle Grillstreifen, glänzendes Fett, leichter Rauch steigt auf; geölte schlanke Arme, ruhiges Lächeln. Warmes Gold- und Ockerlicht, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "sizzle",
+          "at": "+0.1",
+          "gainDb": -8
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "06",
+      "beat": "Gott riecht den Wohlgeruch. Nice.",
+      "scriptLine": "Gott sah auf Ables Rind. Und roch den Wohlgeruch. „Nice.\"",
+      "keywords": [
+        "Gott sah auf Ables Rind"
+      ],
+      "prompt": "Auf dem antiken Stein-Hanteltisch stehen nebeneinander eine Holzschale mit cremigem Thunfischsalat und eine Holzplatte mit gegrilltem Rind; der Rauch des gegrillten Rindes steigt in einem breiten goldenen Lichtstrahl kerzengerade gen Himmel, der Himmel öffnet sich in warmen Wolken mit strahlendem göttlichem Licht. Able kniet andächtig daneben, das cremefarbene Schaffell leuchtet; die Thunfischsalat-Schale steht unbeachtet am Rand. Sakral, feierlich, ernst. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "choir",
+          "at": "+0.2",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 5.5
+    },
+    {
+      "id": "07",
+      "beat": "Gott schweigt zum Salat",
+      "scriptLine": "Gott sah auf Gains Thunfischsalat. Und schwieg.",
+      "keywords": [
+        "Gott sah auf Gains Thunfischsalat"
+      ],
+      "prompt": "Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel steht neben dem antiken Stein-Hanteltisch unter kalten blaugrauen Wolken: Die Holzschale mit dem Thunfischsalat steht im kühlen Schatten, ein Dillzweig welkt, ein einsamer Rauchfaden zieht schief nach oben; Gain schaut mit gerunzelter Stirn nach oben und wartet, doch der Himmel bleibt verschlossen. Kühles Licht, tiefes Umbra, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 4.5
+    },
+    {
+      "id": "08",
+      "beat": "Gain wird zornig",
+      "scriptLine": "Da wurde Gain zornig.",
+      "keywords": [
+        "Da wurde Gain zornig"
+      ],
+      "prompt": "Nahes Porträt von Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel, zornig: gesenkte schwere Stirn, zusammengebissene Zähne, hervortretende Adern an Hals und geölten Armen, kupferrotes Haar wirr; Gewitterlicht von links, warmer Rand von rechts, dunkle gemalte Wolken. Sakral, ernst, kein Cartoon. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 3.5
+    },
+    {
+      "id": "09",
+      "beat": "Able. Bankdrücken.",
+      "scriptLine": "Und sprach: „Able. Bankdrücken.\"",
+      "keywords": [
+        "Und sprach Able"
+      ],
+      "prompt": "Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel beugt sich dicht zu Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter hinüber, eine schwere Hand auf Ables Schulter, das Gesicht verschlagen und dunkel; Able schaut ihn ruhig und arglos an, das Schaffell über der Schulter. Im Hintergrund auf einer Lichtung eine schwere antike Steinbank mit einer eisernen Langhantel. Gesenkte Sonne, dramatisches Chiaroscuro, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "panRight",
+      "durationHint": 4.5
+    },
+    {
+      "id": "10",
+      "beat": "Able legt sich auf die Bank. Tausend Kilo.",
+      "scriptLine": "Able legte sich auf die Bank. Tausend Kilo.",
+      "keywords": [
+        "Able legte sich auf die Bank"
+      ],
+      "prompt": "Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter liegt auf einer antiken Steinbank (Bankdrückbank) unter einer gewaltigen eisernen Langhantel mit einem ganzen Turm großer Steinscheiben, die Hände fest an der Stange, der Blick ruhig nach oben gerichtet, die geölte Brust angespannt. Hinter dem Kopfende steht Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel aufrecht, die Arme hängend, als Spotter. Staubige Lichtung, warmes Gegenlicht, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 4.5
+    },
+    {
+      "id": "11",
+      "beat": "Gain war der Spotter",
+      "scriptLine": "Gain war der Spotter.",
+      "keywords": [
+        "Gain war der Spotter"
+      ],
+      "prompt": "Nahaufnahme der Bankdrück-Szene: Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter drückt die gewaltige eiserne Stange mit den schweren Steinscheiben nach oben, die Arme zittern vor Anstrengung, die Adern treten hervor, das Gesicht angestrengt; dahinter steht Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel als Spotter mit verschränkten Armen, den Blick kalt zur Seite gewandt, die Hände nicht an der Stange. Dramatisches Chiaroscuro, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 3
+    },
+    {
+      "id": "12",
+      "beat": "Gain hilft nicht. Die Stange fällt.",
+      "scriptLine": "Doch Gain half nicht. Die Stange fiel.",
+      "keywords": [
+        "Doch Gain half nicht"
+      ],
+      "prompt": "Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter liegt auf der antiken Steinbank unter der gewaltigen eisernen Langhantel mit den schweren Steinscheiben; die Stange rutscht und fällt nach unten, und Able blickt mit MAXIMAL überraschtem, entsetztem Gesicht nach oben — Augen weit aufgerissen, Mund vor Schreck weit offen, die Hände lösen sich von der Stange. Im Hintergrund steht Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel aufrecht als Spotter, die Arme locker, und hebt die Stange nicht hoch. Kein Aufprall, keine Wunde, kein Blut; Staub wirbelt auf, dramatisches Licht, sakral, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "strain-groan",
+          "at": "+0.1",
+          "gainDb": -8
+        },
+        {
+          "cue": "iron-clank",
+          "at": "+1.5",
+          "gainDb": -8
+        }
+      ],
+      "durationHint": 4.5
+    },
+    {
+      "id": "13",
+      "beat": "Der erste Mord",
+      "scriptLine": "Der erste Mord. Er geschah beim Bankdrücken. Wegen Salat.",
+      "keywords": [
+        "Der erste Mord"
+      ],
+      "prompt": "Nahaufnahme des Mörders: Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel steht allein auf der staubigen Lichtung vor der verlassenen Steinbank mit der gefallenen eisernen Langhantel im Hintergrund, weint heftig, Tränen laufen über sein Gesicht, und wischt sich die Tränen mit einer Handvoll cremigem Thunfischsalat und Dillzweigen von den Wangen — Salatreste und Dill kleben an seiner Hand und an seinem roten Bart. Keine Leiche, kein Blut, kein Körper. Sakral, absurd, ernst, trockene Komik. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 5
+    },
+    {
+      "id": "14",
+      "beat": "Als Engelchen",
+      "scriptLine": "Und siehe: Able schwebte gen Himmel. Als Engelchen.",
+      "keywords": [
+        "Und siehe Able schwebte"
+      ],
+      "prompt": "Absurde sakrale Szene: Able — derselbe schlanke, athletische Schäfer Anfang 20 wie auf dem Referenzbild mit langem welligem dunkelbraunem Haar bis zu den Schultern, kurzem gepflegtem dunklem Bart, warmen haselnussbraunen Augen, olivgetönter Haut und cremefarbenem Schaffell über der linken Schulter verlässt als Engelchen die Hantelbank — sein Körper schwebt lächelnd mit goldenem Heiligenschein und zwei kleinen, fein gefiederten weißen Flügelchen am Rücken von der antiken Steinbank nach oben in den goldenen Himmel, das Schaffell über der Schulter; unten auf dem staubigen Boden wälzt sich sein Bruder Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel weinend und trauernd im verstreuten Thunfischsalat mit Dill. Warmes göttliches Licht bricht durch die Wolken, Staub und Funken schweben. Sakral, feierlich, absurd, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able",
+        "gain"
+      ],
+      "motion": "panUp",
+      "durationHint": 4
+    },
+    {
+      "id": "15",
+      "beat": "Oben: Paradym",
+      "scriptLine": "Oben: Paradym. Das heiligste und beste Gym. Goldene Hanteln. Ewiger Pump.",
+      "keywords": [
+        "Oben Paradym"
+      ],
+      "prompt": "Epische himmlische Szene: In den Wolken liegt Paradym, das heiligste und beste Gym — eine offene Halle aus Marmorsäulen und goldenem Licht, in der goldene Langhanteln und goldene Kurzhanteln auf Wolkenbänken liegen; Engel in weißen Gewändern stemmen goldene Gewichte. Im Vordergrund Able als Engelchen mit kleinen Flügelchen und Heiligenschein, das Schaffell über der Schulter, die Arme freudig ausgebreitet. Strahlendes Gold, ehrfurchtgebietend, sakral. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 6.5
+    },
+    {
+      "id": "16",
+      "beat": "Able verpetzt Gain bei Gott",
+      "scriptLine": "Da sprach Able zu Gott: „Der hat nicht richtig gespottet.\"",
+      "keywords": [
+        "Da sprach Able zu Gott"
+      ],
+      "prompt": "Able als Engelchen mit kleinen weißen Flügelchen und goldenem Heiligenschein steht vor einem gewaltigen Thron aus goldenem Licht in den Wolken (Gott nur als strahlendes Licht, kein Gesicht), die Flügelchen gespreizt, die Hände empört in die Hüften gestemmt, das Gesicht entrüstet und treuherzig. Warme Lichtstrahlen, sakral, ernst, trockene Komik. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 5.5
+    },
+    {
+      "id": "17",
+      "beat": "Gott spricht zu Gain",
+      "scriptLine": "Und Gott sprach zu Gain: „Du hast nicht gespottet.\"",
+      "keywords": [
+        "Und Gott sprach zu Gain"
+      ],
+      "prompt": "Gewaltige dunkle Gewitterwolken über der irdischen Lichtung: Ein einzelner breiter Lichtstrahl bricht durch die Wolken und trifft Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel, der klein und zitternd neben der verlassenen Steinbank steht, den Kopf in den Nacken gelegt, die Arme schlaff. Die gefallene Langhantel im Vordergrund. Sakral, dramatisch, ernst. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "thunder",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 5
+    },
+    {
+      "id": "18",
+      "beat": "Gott nimmt Gain alle Muskeln weg",
+      "scriptLine": "Da nahm Gott Gain alle Muskeln weg. Sein Bizeps. Sein Lat. Sein Glück.",
+      "keywords": [
+        "Da nahm Gott Gain alle Muskeln weg"
+      ],
+      "prompt": "Verwandlung in kaltem Licht: Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel steht neben der antiken Steinbank, und seine mächtigen Muskeln schrumpfen sichtbar — die geölten Arme werden dünn wie Nudeln, die Brust fällt ein, die Schultern sacken zusammen, der erdbraune Kittel hängt schlaff an ihm herunter; Gain starrt entsetzt auf seine dünnen Arme. Sakral, absurd, ernst, kein Cartoon. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomIn",
+      "durationHint": 8.5
+    },
+    {
+      "id": "19",
+      "beat": "Gainsmal / nie wieder Gains",
+      "scriptLine": "Und Gott gab ihm ein Mal. Das Gainsmal. Für kleine Gains. Und siehe: Gain bekam nie wieder Gains.",
+      "keywords": [
+        "Und Gott gab ihm ein Mal"
+      ],
+      "prompt": "Gain — derselbe massige, stämmige Ackerbauer Anfang 30 wie auf dem Referenzbild mit kurzem kupferrotem lockigem Haar, kurzem dichtem kupferrotem Vollbart, wettergegerbter rötlicher Haut mit Sommersprossen, niedriger schwerer Stirn, breiter kantiger Kiefer und grobem erdbraunem Leinenkittel, aber als alter, gebrechlicher, schwacher Mann: sehr alt, verwittertes faltiges Gesicht, schütteres graues Haar und langer grauer Bart, schmächtig und gebeugt mit dünnen, kraftlosen Armen; er sitzt zusammengesunken auf der antiken Steinbank, an den Füßen absurde Pantoffeln aus Thunfisch (glitschige Fisch-Pantoffeln), am Körper ein Gewand aus Dillzweigen (ein grünes, grasartiges Gewand aus Dill). Auf seiner Stirn leuchtet deutlich sichtbar das goldene Gainsmal — ein kleines goldenes, glühendes Mal. Kalte graue Wolken, weiter leerer Hof, sakral, ernst, absurd. Die Hauptfigur füllt 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gain"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 7.5
+    },
+    {
+      "id": "20",
+      "beat": "Able trainiert weiter in Paradym",
+      "scriptLine": "Able aber trainierte weiter. Für immer.",
+      "keywords": [
+        "Able aber trainierte weiter"
+      ],
+      "prompt": "Schlussbild im Himmel: Able als Engelchen mit kleinen weißen Flügelchen und goldenem Heiligenschein steht in Paradym, dem göttlichen Gym, zwischen Marmorsäulen und Wolken und stemmt eine schwere goldene Langhantel, umgeben von weiteren Engeln mit goldenen Hanteln; strahlendes goldenes Licht, Funken und Staub schweben. Sakral, triumphierend, ernst. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "zoomOut",
+      "durationHint": 4.5
+    },
+    {
+      "id": "21",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Wheymen"
+      ],
+      "prompt": "Großes Schlusstableau: Paradym, das göttliche Gym, in den Wolken in vollem Goldglanz, Able als Engelchen in der Mitte, die goldene Langhantel erhoben, Marmorsäulen, goldene Kurzhanteln, Lichtstrahlen; im untersten Bildrand nur eine ferne, staubige Ebene mit der winzigen Gestalt Gains, der davongeht. Sakral, würdevoll, triumphierend, ernst. Das Motiv füllt 60 bis 80 Prozent des Bildes, klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "able"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 4.5
+    }
+  ],
   "audio": {
     "vo": "episodes/006-gain-able/work/audio/vo/raw.mp3",
     "music": "episodes/006-gain-able/work/audio/music/epic-orchestra.mp3",
-    "musicGainDb": -40,
+    "musicGainDb": -16,
     "sfxDir": "episodes/006-gain-able/work/audio/sfx"
   }
 }

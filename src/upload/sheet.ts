@@ -40,8 +40,9 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 | Audience | Not made for kids |
 | Altered / synthetic content disclosure | Yes |
 | Visibility | Schedule (pick a slot) |
-| Cover | 2160×3840 9:16, set in the YouTube mobile app |
+| Cover | Thumbnail in YouTube Studio (Videodetails → Thumbnail: Datei hochladen, 1080×1920 < 2 MB, oder Aus Video auswählen) |
 | Cover frame | <!-- Claude: timestamp that reads without sound --> |
+| Playlist | Die Fibel |
 
 ## Checklist before upload
 

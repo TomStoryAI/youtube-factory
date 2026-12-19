@@ -42,6 +42,12 @@ festgehalten — nicht nur im Chat.
 - **Werkzeug-Fakten statt Vermutungen:** Was ein Tool wirklich tut (z. B.
   Uploader setzt Caption erst nach Upload-Ende), gehört hierher, damit die
   nächste Episode es nicht neu erraten muss.
+- **Kontaktbogen immer im Browser öffnen:** Sobald der Kontaktbogen fertig
+  ist (`npm run contact -- <id>` → `episodes/<id>-<slug>/work/shots/contact.html`),
+  ihn in jedem Episodenlauf sofort im Browser öffnen, damit der Mensch den
+  Review-Stand direkt sehen kann. Mensch 2026-12-19 (Originalwortlaut):
+  „feedback to save into all episodes when contact is ready always open in
+  browser".
 
 ## Bisherige Factory-Konzepte
 
@@ -49,6 +55,7 @@ festgehalten — nicht nur im Chat.
 - [TikTok-Release](/factory/tiktok-release.md)
 - [Kommentare auf eigenen Videos](/factory/own-comments.md)
 - [Hook-Recherche und Hook-Bau](/factory/hooks.md)
+- [Zuschauerwachstum — Predigt 007](/factory/growth-007.md)
 - [Sounddesign in der Factory](/factory/sound-design.md)
 - [Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md)
 - [Timeline, Overlays und episode.json](/factory/timeline-und-overlays.md)

@@ -62,6 +62,18 @@ alle 3 sources."
   meldet. Instagram (235 s Wartezeit auf „Dein Reel wurde geteilt") und TikTok
   liefen normal durch; `comments:list` direkt danach: 0 offene Threads.
 
+- **Dry-Run-Falle bei npm (2026-12-19, Predigt 006):** `npm run
+  episode:instagram:web -- 006 --dry-run` bzw. `npm run episode:tiktok -- 006
+  --dry-run` erreichen das Tool **nicht** als Dry-Run — npm schluckt
+  `--dry-run` als eigenes Flag (im npm-Header fehlt es, der Upload startet
+  echt). Für einen echten Dry-Run direkt aufrufen:
+  `node tools/instagram-upload/upload.mjs 006 --dry-run` bzw.
+  `node tools/tiktok-upload/upload.mjs 006 --dry-run`. Ist der Upload ohnehin
+  freigegeben, ist der npm-Aufruf ein normaler Release (bei 006 wurden so
+  Instagram und TikTok vor YouTube veröffentlicht — funktionierte, aber die
+  Reihenfolge YouTube → Instagram → TikTok nur mit dem direkten Dry-Run
+  einhalten).
+
 ## Vorbereitung vor dem Trigger
 
 - `upload.md` enthält gefüllte `## Instagram Reel`- und `## TikTok`-Captions

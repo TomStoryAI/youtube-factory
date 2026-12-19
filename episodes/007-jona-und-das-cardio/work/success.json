@@ -1,0 +1,27 @@
+{
+  "episodeId": "007",
+  "successWindowHours": 72,
+  "platforms": {
+    "tiktok": {
+      "match": "Jona",
+      "targets": {
+        "views": { "min": 400 },
+        "likeRatePct": { "min": 6.0 }
+      }
+    },
+    "instagram": {
+      "match": "Jona",
+      "targets": {
+        "views": { "min": 260 },
+        "shares": { "min": 10 }
+      }
+    },
+    "youtube": {
+      "match": "Jona",
+      "targets": {
+        "views": { "min": 100 },
+        "likes": { "min": 5 }
+      }
+    }
+  }
+}

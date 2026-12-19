@@ -1,5 +1,59 @@
 # Log
 
+## 2026-12-19
+
+**Produktion** Predigt 007 „Jona und das Cardio" bis G4 fertiggestellt:
+Menschliches Feedback „ok sieht gut aus jetzt noch ein paar frische witzige
+sounds und ab gehts." → 7 neue CC0-Sounds über Freesound/Openverse beschafft
+und eingebaut (`wheel-squeak` Hamsterrad bei Shot 01 als erster Sound,
+`whale-moan`, `gulp`, `belly-gurgle`, `crickets` bei „Kein Laufband.",
+`run-wet`, `splash`; Quellen in `work/audio/sfx/SOURCES.md`), 15/15 Bilder
+gepickt, Voice 1 Take `eleven_v4` (40,88 s roh, 223 Credits; `vo.mp3`
+40,84 s), Captions 80 Wörter/40 Seiten, letzter Shot auf 44,0 s gesetzt,
+`final.mp4` gebaut, `npm run qa -- 007` → QA ok. **Nicht** veröffentlicht:
+G4-Review und G5-Upload offen. `draft`.
+
+**Konzept** Predigt 006 „Gain & Able" fertiggestellt und auf allen drei
+Plattformen veröffentlicht (G5-Trigger „ok … ansonsten ab dafür upload
+freigegeben"): YouTube https://www.youtube.com/shorts/aiA_6kW2thQ (public,
+processed, oEmbed 200; Titel „Der erste Mord? Geschah beim Bankdrücken. Wegen
+Salat. | Predigt 006"), Instagram
+https://www.instagram.com/pumperpapst/reel/DhIeqn7ojDD/ · TikTok
+https://www.tiktok.com/@pumperpapst/video/7721014340132064534. 0 offene
+Kommentare direkt danach. Menschliches Review-Feedback (Originalwortlaut):
+„ok bei ca sekunde 40 is son nerviges ringring mach das noch weg son klingeln
+oder so." → `shimmer` (43,64 s) entfernt, neu gebaut, QA ok. Lessons in
+[Sounddesign in der Factory](/factory/sound-design.md) (`shimmer` nicht mehr
+verwenden) und [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+(npm schluckt `--dry-run`; echte Dry-Runs direkt per `node tools/.../upload.mjs
+<id> --dry-run`) ergänzt. `draft`.
+
+**Konzept** Feedback für alle Episoden in [Factory-Lessons pflegen](/factory/lessons.md)
+aufgenommen (Originalwortlaut): „feedback to save into all episodes when
+contact is ready always open in browser" → Kontaktbogen
+(`episodes/<id>-<slug>/work/shots/contact.html`) nach `npm run contact -- <id>`
+sofort im Browser öffnen. `draft`.
+
+**Konzept** [Zuschauerwachstum — Predigt 007](/factory/growth-007.md) angelegt:
+
+**Konzept** [Zuschauerwachstum — Predigt 007](/factory/growth-007.md) angelegt:
+View-Analyse 001–005 über alle Plattformen (collectDashboard, 12:20 UTC).
+Befund: 001 (direkter Gottesspruch, 58 s) ist der einzige Ausreißer (YouTube 181
+Views, Instagram 1058 Views / 33 Shares); 004/005 fallen auf 0 IG-Shares und
+2,4 % / 3,5 % TikTok-Like-Rate; TikTok bleibt für alle fünf bei 231–256 Views
+(Seed-Pool). Kurs für 007: eigenständige Mikro-Predigt „Jona und das Cardio"
+mit dem Hook „Gott sprach zu Jona: ‚Jona. Cardio.'" (5 Wörter, 001-Formel),
+15 Shots, 80 Wörter, ~40–45 s, Pointe „Auf der Stelle. Das ist Cardio." →
+„Und siehe: Jona hatte Beine." Vorab festgelegte Erfolgsziele und Ursachenregel
+in `episodes/007-jona-und-das-cardio/work/success.md`. Predigt 007 gescaffoldet
+(`episodes/007-jona-und-das-cardio/`), Hook-Brief, Skript, Sprechtext, Plan,
+Prompts und Upload-Sheet angelegt; 15/15 Rohbilder generiert und
+`work/shots/contact.html` gebaut (im Browser geöffnet). Menschliches Feedback
+2026-12-19: Shot 01 mit großem hölzernem Hamsterrad („hier müsste am anfang
+direkt ein großes hölzernes hamsterrad erscheinen"), Zeilen 03 „Aber nicht zum
+Cardio. Er lief vor seinem Workout weg." und 14 „Und Jona lief nie wieder weg
+von Cardio Workouts." — „Ansonten perfekt." `draft`.
+
 ## 2026-12-18
 
 **Release** Predigt 005 „Broses und die muskulöse Stirn" als **BROSES FINALE**

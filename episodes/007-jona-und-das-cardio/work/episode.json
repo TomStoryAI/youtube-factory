@@ -1,0 +1,237 @@
+{
+  "id": "007",
+  "title": "Jona und das Cardio",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/007-jona-und-das-cardio/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/007-jona-und-das-cardio/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.435,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/wheel-squeak.mp3",
+          "at": 0.05,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/thunder.mp3",
+          "at": 0.75,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4.435,
+      "end": 5.795,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/02.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/gravel-steps.mp3",
+          "at": 4.535,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.795,
+      "end": 10.035,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/03.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "04",
+      "start": 10.035,
+      "end": 11.395,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/04.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "05",
+      "start": 11.395,
+      "end": 15.395,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/05.png",
+      "motion": {
+        "type": "panUp"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/whale-moan.mp3",
+          "at": 11.495,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 15.395,
+      "end": 17.235,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/gulp.mp3",
+          "at": 15.795,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17.235,
+      "end": 21.155,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/07.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/belly-gurgle.mp3",
+          "at": 17.435,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 21.155,
+      "end": 22.595,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/08.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/crickets.mp3",
+          "at": 21.205,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 22.595,
+      "end": 24.915,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "10",
+      "start": 24.915,
+      "end": 28.595,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/10.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/run-wet.mp3",
+          "at": 24.965,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 28.595,
+      "end": 31.555,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/11.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/grunt.mp3",
+          "at": 28.745,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "start": 31.555,
+      "end": 33.715,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/12.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/splash.mp3",
+          "at": 31.605,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/slap.mp3",
+          "at": 32.255,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 33.715,
+      "end": 36.275,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/13.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/choir.mp3",
+          "at": 33.915,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 36.275,
+      "end": 40.035,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/14.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "15",
+      "start": 40.035,
+      "end": 44,
+      "image": "public/episodes/007-jona-und-das-cardio/work/shots/picked/15.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-jona-und-das-cardio/work/audio/sfx/bass-drop.mp3",
+          "at": 41.05,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/007-jona-und-das-cardio/work/captions.json"
+}

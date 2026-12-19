@@ -331,9 +331,45 @@ npm run episode:release -- <id>
   `youtube.force-ssl`; `videos.insert` bräuchte `youtube.upload` und ein
   auditiertes Google-Cloud-Projekt (unverifizierte Projekte werden von
   YouTube auf „privat" gesperrt). Die Data API bleibt für Verifikation und Promo.
-- Danach Shorts-Cover im Handy wählen (Desktop-Studio setzt keine
-  Shorts-Cover), Playlist und angepinnten Kommentar zur vorherigen Predigt
-  setzen, sofern der Mensch es nicht schon beim Upload erledigt hat.
+- **Post-Release (nach dem YouTube-Upload, automatisch):** Playlist,
+  angepinnten Kommentar zur vorherigen Predigt und Shorts-Cover setzt
+  `node tools/youtube-upload/post-release.mjs <id>` (Dry-Run mit `--dry-run`,
+  npm: `npm run episode:postrelease -- <id>`). Pro Episode
+  `episodes/<id>-<slug>/work/post-release.json` anlegen:
+
+  ```json
+  {
+    "playlist": "Die Fibel",
+    "pinnedComment": "<Hook-Zeile>\n<Pointe> 💪\nPredigt <id-1> (<Titel>): https://www.youtube.com/shorts/<videoId>",
+    "cover": "episodes/<id>-<slug>/work/cover.jpg"
+  }
+  ```
+
+  Alternativ `"coverAuto": 1|2|3` statt `"cover"`. Cover-Datei: 1080×1920
+  JPEG/PNG, < 2 MB, aus einem gepickten Shot (z. B. per `sharp`:
+  `.resize(1080,1920,{fit:'cover'}).jpeg({quality:86})`). Das Tool macht:
+  1. **Playlist** über die YouTube Data API (`playlistItems.insert`, Scope
+     `youtube.force-ssl`); Playlist wird per Name aufgelöst
+     (`playlists.list?mine=true`). Die Kanal-Playlist heißt **„Die Fibel"**
+     (Stand 2026-12-19; „Pumper Papst – Predigten" existiert nicht, auch wenn
+     alte Upload-Sheets das behaupten).
+  2. **Kommentar** über die Data API posten (`commentThreads.insert`, als
+     Kanal) und in Studio anheften: `/video/<videoId>/comments` öffnen, den
+     Standardfilter „Antwortstatus: Unbeantwortet" per „Entfernen"-Icon am Chip
+     löschen (sonst sind beantwortete/eigene Kommentare unsichtbar), am
+     `ytcp-comment` das „Aktionsmenü" (aria-label) öffnen → „Anpinnen". Die
+     Data API kann Kommentare **nicht** anheften.
+  3. **Shorts-Cover** im Desktop-Studio setzen — geht inzwischen dort (der alte
+     Hinweis „nur im Handy" ist überholt): `/video/<videoId>/edit` →
+     Thumbnail → „Datei hochladen" (verstecktes `input#file-loader[type=file]`
+     per CDP `DOM.setFileInputFiles`, akzeptiert `image/jpeg,image/png`) oder
+     „Aus Video auswählen" (Dialog „Wähle einen Frame aus deinem Video aus" mit
+     3 automatischen Frames „Automatisch generiertes Thumbnail (n)") → „Fertig"
+     → Seiten-Button „Speichern". Weitere Optionen dort: „KI-generiertes
+     Thumbnail", „Vorschläge abrufen".
+  Danach `comments:list` prüfen und Cover/Playlist/Kommentar im
+  Abschlussbericht nennen. Das Tool verweigert nichts doppelt: Playlist-Eintrag
+  und identischer Kommentar werden erkannt und übersprungen.
 - Fallback ohne Automation: In YouTube Studio (Kanal Pumper Papst) manuell
   hochladen; `upload.md` als Copy-Paste-Vorlage nutzen.
 

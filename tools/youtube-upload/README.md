@@ -67,6 +67,42 @@ What it does:
 If `work/release.json` already exists the tool refuses to upload again unless
 `--force` is passed (prevents duplicate uploads).
 
+## Post-release (playlist, pinned comment, Shorts cover)
+
+After `work/release.json` exists, `post-release.mjs` does the Studio follow-up work:
+
+```bash
+node tools/youtube-upload/post-release.mjs 006 --dry-run
+npm run episode:postrelease -- 006
+```
+
+Reads `episodes/<id>-<slug>/work/post-release.json`:
+
+```json
+{
+  "playlist": "Die Fibel",
+  "pinnedComment": "<Hook>\n<Pointe> 💪\nPredigt 005 (<Titel>): https://www.youtube.com/shorts/<id>",
+  "cover": "episodes/006-gain-able/work/cover.jpg"
+}
+```
+
+- `playlist` — resolved by name via `playlists.list?mine=true`, then added with
+  `playlistItems.insert` (Data API, scope `youtube.force-ssl`). The channel's playlist is
+  **Die Fibel** (there is no "Pumper Papst – Predigten").
+- `pinnedComment` — posted as the channel via `commentThreads.insert`, then pinned in
+  Studio (`/video/<videoId>/comments` → remove the "Antwortstatus: Unbeantwortet" chip →
+  comment's "Aktionsmenü" → "Anpinnen"). The Data API cannot pin comments.
+- `cover` — 1080×1920 JPEG/PNG, < 2 MB. Desktop Studio now supports Shorts covers:
+  `/video/<videoId>/edit` → Thumbnail → "Datei hochladen" (hidden
+  `input#file-loader[type=file]`, handed over via CDP `DOM.setFileInputFiles`) → save.
+  Instead of a file, `"coverAuto": 1|2|3` picks one of Studio's 3 auto-generated frames
+  ("Aus Video auswählen").
+
+Options: `--dry-run` (no writes), `--playlist "<name>"`, `--comment "<text>"`,
+`--cover <path>`, `--cover-auto <n>`, `--skip-playlist`, `--skip-comment`,
+`--skip-cover`, `--no-pin`. Playlist membership and an identical existing comment are
+detected and skipped, so the command is safe to re-run.
+
 ## Why not the YouTube Data API?
 
 The existing OAuth token has `youtube.force-ssl`; `videos.insert` additionally needs

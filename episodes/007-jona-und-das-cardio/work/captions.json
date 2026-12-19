@@ -1,0 +1,682 @@
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 0,
+    "endMs": 915,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 0,
+        "endMs": 275
+      },
+      {
+        "text": "sprach",
+        "startMs": 395,
+        "endMs": 675
+      },
+      {
+        "text": "zu",
+        "startMs": 755,
+        "endMs": 915
+      }
+    ]
+  },
+  {
+    "text": "Jona:",
+    "startMs": 995,
+    "endMs": 1475,
+    "tokens": [
+      {
+        "text": "Jona:",
+        "startMs": 995,
+        "endMs": 1475
+      }
+    ]
+  },
+  {
+    "text": "Jona.",
+    "startMs": 2035,
+    "endMs": 2675,
+    "tokens": [
+      {
+        "text": "Jona.",
+        "startMs": 2035,
+        "endMs": 2675
+      }
+    ]
+  },
+  {
+    "text": "Cardio.",
+    "startMs": 3155,
+    "endMs": 3795,
+    "tokens": [
+      {
+        "text": "Cardio.",
+        "startMs": 3155,
+        "endMs": 3795
+      }
+    ]
+  },
+  {
+    "text": "Jona lief.",
+    "startMs": 4435,
+    "endMs": 5395,
+    "tokens": [
+      {
+        "text": "Jona",
+        "startMs": 4435,
+        "endMs": 4835
+      },
+      {
+        "text": "lief.",
+        "startMs": 4915,
+        "endMs": 5395
+      }
+    ]
+  },
+  {
+    "text": "Aber nicht zum",
+    "startMs": 5795,
+    "endMs": 6515,
+    "tokens": [
+      {
+        "text": "Aber",
+        "startMs": 5795,
+        "endMs": 6035
+      },
+      {
+        "text": "nicht",
+        "startMs": 6115,
+        "endMs": 6275
+      },
+      {
+        "text": "zum",
+        "startMs": 6315,
+        "endMs": 6515
+      }
+    ]
+  },
+  {
+    "text": "Cardio.",
+    "startMs": 6675,
+    "endMs": 7155,
+    "tokens": [
+      {
+        "text": "Cardio.",
+        "startMs": 6675,
+        "endMs": 7155
+      }
+    ]
+  },
+  {
+    "text": "Er lief vor seinem",
+    "startMs": 7555,
+    "endMs": 8675,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 7555,
+        "endMs": 7715
+      },
+      {
+        "text": "lief",
+        "startMs": 7755,
+        "endMs": 8035
+      },
+      {
+        "text": "vor",
+        "startMs": 8115,
+        "endMs": 8355
+      },
+      {
+        "text": "seinem",
+        "startMs": 8435,
+        "endMs": 8675
+      }
+    ]
+  },
+  {
+    "text": "Workout",
+    "startMs": 8755,
+    "endMs": 9235,
+    "tokens": [
+      {
+        "text": "Workout",
+        "startMs": 8755,
+        "endMs": 9235
+      }
+    ]
+  },
+  {
+    "text": "weg.",
+    "startMs": 9395,
+    "endMs": 9795,
+    "tokens": [
+      {
+        "text": "weg.",
+        "startMs": 9395,
+        "endMs": 9795
+      }
+    ]
+  },
+  {
+    "text": "Auf ein Schiff.",
+    "startMs": 10035,
+    "endMs": 10835,
+    "tokens": [
+      {
+        "text": "Auf",
+        "startMs": 10035,
+        "endMs": 10195
+      },
+      {
+        "text": "ein",
+        "startMs": 10275,
+        "endMs": 10355
+      },
+      {
+        "text": "Schiff.",
+        "startMs": 10435,
+        "endMs": 10835
+      }
+    ]
+  },
+  {
+    "text": "Da",
+    "startMs": 11395,
+    "endMs": 11635,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 11395,
+        "endMs": 11635
+      }
+    ]
+  },
+  {
+    "text": "kam ein Sturm.",
+    "startMs": 11795,
+    "endMs": 12955,
+    "tokens": [
+      {
+        "text": "kam",
+        "startMs": 11795,
+        "endMs": 11955
+      },
+      {
+        "text": "ein",
+        "startMs": 12035,
+        "endMs": 12195
+      },
+      {
+        "text": "Sturm.",
+        "startMs": 12275,
+        "endMs": 12955
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 13155,
+    "endMs": 13395,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 13155,
+        "endMs": 13395
+      }
+    ]
+  },
+  {
+    "text": "ein",
+    "startMs": 13555,
+    "endMs": 13715,
+    "tokens": [
+      {
+        "text": "ein",
+        "startMs": 13555,
+        "endMs": 13715
+      }
+    ]
+  },
+  {
+    "text": "großer",
+    "startMs": 13875,
+    "endMs": 14355,
+    "tokens": [
+      {
+        "text": "großer",
+        "startMs": 13875,
+        "endMs": 14355
+      }
+    ]
+  },
+  {
+    "text": "Wal.",
+    "startMs": 14515,
+    "endMs": 14915,
+    "tokens": [
+      {
+        "text": "Wal.",
+        "startMs": 14515,
+        "endMs": 14915
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 15395,
+    "endMs": 15635,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 15395,
+        "endMs": 15635
+      }
+    ]
+  },
+  {
+    "text": "schluckte Jona.",
+    "startMs": 15795,
+    "endMs": 16755,
+    "tokens": [
+      {
+        "text": "schluckte",
+        "startMs": 15795,
+        "endMs": 16275
+      },
+      {
+        "text": "Jona.",
+        "startMs": 16315,
+        "endMs": 16755
+      }
+    ]
+  },
+  {
+    "text": "Drei Tage.",
+    "startMs": 17235,
+    "endMs": 18195,
+    "tokens": [
+      {
+        "text": "Drei",
+        "startMs": 17235,
+        "endMs": 17475
+      },
+      {
+        "text": "Tage.",
+        "startMs": 17555,
+        "endMs": 18195
+      }
+    ]
+  },
+  {
+    "text": "Drei Nächte.",
+    "startMs": 18355,
+    "endMs": 19235,
+    "tokens": [
+      {
+        "text": "Drei",
+        "startMs": 18355,
+        "endMs": 18675
+      },
+      {
+        "text": "Nächte.",
+        "startMs": 18755,
+        "endMs": 19235
+      }
+    ]
+  },
+  {
+    "text": "Im Bauch des",
+    "startMs": 19475,
+    "endMs": 20195,
+    "tokens": [
+      {
+        "text": "Im",
+        "startMs": 19475,
+        "endMs": 19635
+      },
+      {
+        "text": "Bauch",
+        "startMs": 19715,
+        "endMs": 19955
+      },
+      {
+        "text": "des",
+        "startMs": 20035,
+        "endMs": 20195
+      }
+    ]
+  },
+  {
+    "text": "Wals.",
+    "startMs": 20275,
+    "endMs": 20755,
+    "tokens": [
+      {
+        "text": "Wals.",
+        "startMs": 20275,
+        "endMs": 20755
+      }
+    ]
+  },
+  {
+    "text": "Kein Laufband.",
+    "startMs": 21155,
+    "endMs": 22115,
+    "tokens": [
+      {
+        "text": "Kein",
+        "startMs": 21155,
+        "endMs": 21395
+      },
+      {
+        "text": "Laufband.",
+        "startMs": 21475,
+        "endMs": 22115
+      }
+    ]
+  },
+  {
+    "text": "Und Gott sprach:",
+    "startMs": 22595,
+    "endMs": 23755,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 22595,
+        "endMs": 22755
+      },
+      {
+        "text": "Gott",
+        "startMs": 22835,
+        "endMs": 22995
+      },
+      {
+        "text": "sprach:",
+        "startMs": 23075,
+        "endMs": 23755
+      }
+    ]
+  },
+  {
+    "text": "Lauf.",
+    "startMs": 23955,
+    "endMs": 24595,
+    "tokens": [
+      {
+        "text": "Lauf.",
+        "startMs": 23955,
+        "endMs": 24595
+      }
+    ]
+  },
+  {
+    "text": "Und Jona lief.",
+    "startMs": 24915,
+    "endMs": 26115,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 24915,
+        "endMs": 25075
+      },
+      {
+        "text": "Jona",
+        "startMs": 25155,
+        "endMs": 25555
+      },
+      {
+        "text": "lief.",
+        "startMs": 25635,
+        "endMs": 26115
+      }
+    ]
+  },
+  {
+    "text": "Drei Tage.",
+    "startMs": 26435,
+    "endMs": 27235,
+    "tokens": [
+      {
+        "text": "Drei",
+        "startMs": 26435,
+        "endMs": 26675
+      },
+      {
+        "text": "Tage.",
+        "startMs": 26755,
+        "endMs": 27235
+      }
+    ]
+  },
+  {
+    "text": "Drei Nächte.",
+    "startMs": 27475,
+    "endMs": 28435,
+    "tokens": [
+      {
+        "text": "Drei",
+        "startMs": 27475,
+        "endMs": 27795
+      },
+      {
+        "text": "Nächte.",
+        "startMs": 27875,
+        "endMs": 28435
+      }
+    ]
+  },
+  {
+    "text": "Auf der Stelle.",
+    "startMs": 28595,
+    "endMs": 29475,
+    "tokens": [
+      {
+        "text": "Auf",
+        "startMs": 28595,
+        "endMs": 28755
+      },
+      {
+        "text": "der",
+        "startMs": 28835,
+        "endMs": 28995
+      },
+      {
+        "text": "Stelle.",
+        "startMs": 29075,
+        "endMs": 29475
+      }
+    ]
+  },
+  {
+    "text": "Das",
+    "startMs": 29875,
+    "endMs": 30195,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 29875,
+        "endMs": 30195
+      }
+    ]
+  },
+  {
+    "text": "ist Cardio.",
+    "startMs": 30355,
+    "endMs": 31315,
+    "tokens": [
+      {
+        "text": "ist",
+        "startMs": 30355,
+        "endMs": 30515
+      },
+      {
+        "text": "Cardio.",
+        "startMs": 30595,
+        "endMs": 31315
+      }
+    ]
+  },
+  {
+    "text": "Da spuckte der Wal",
+    "startMs": 31555,
+    "endMs": 32675,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 31555,
+        "endMs": 31795
+      },
+      {
+        "text": "spuckte",
+        "startMs": 31875,
+        "endMs": 32275
+      },
+      {
+        "text": "der",
+        "startMs": 32355,
+        "endMs": 32435
+      },
+      {
+        "text": "Wal",
+        "startMs": 32555,
+        "endMs": 32675
+      }
+    ]
+  },
+  {
+    "text": "ihn aus.",
+    "startMs": 32755,
+    "endMs": 33395,
+    "tokens": [
+      {
+        "text": "ihn",
+        "startMs": 32755,
+        "endMs": 32915
+      },
+      {
+        "text": "aus.",
+        "startMs": 32995,
+        "endMs": 33395
+      }
+    ]
+  },
+  {
+    "text": "Und siehe:",
+    "startMs": 33715,
+    "endMs": 34355,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 33715,
+        "endMs": 33875
+      },
+      {
+        "text": "siehe:",
+        "startMs": 33955,
+        "endMs": 34355
+      }
+    ]
+  },
+  {
+    "text": "Jona hatte Beine.",
+    "startMs": 34675,
+    "endMs": 35875,
+    "tokens": [
+      {
+        "text": "Jona",
+        "startMs": 34675,
+        "endMs": 35075
+      },
+      {
+        "text": "hatte",
+        "startMs": 35155,
+        "endMs": 35315
+      },
+      {
+        "text": "Beine.",
+        "startMs": 35395,
+        "endMs": 35875
+      }
+    ]
+  },
+  {
+    "text": "Und Jona lief",
+    "startMs": 36275,
+    "endMs": 37235,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 36275,
+        "endMs": 36435
+      },
+      {
+        "text": "Jona",
+        "startMs": 36515,
+        "endMs": 36835
+      },
+      {
+        "text": "lief",
+        "startMs": 36915,
+        "endMs": 37235
+      }
+    ]
+  },
+  {
+    "text": "nie wieder weg von",
+    "startMs": 37315,
+    "endMs": 38355,
+    "tokens": [
+      {
+        "text": "nie",
+        "startMs": 37315,
+        "endMs": 37555
+      },
+      {
+        "text": "wieder",
+        "startMs": 37662,
+        "endMs": 37875
+      },
+      {
+        "text": "weg",
+        "startMs": 37995,
+        "endMs": 38115
+      },
+      {
+        "text": "von",
+        "startMs": 38195,
+        "endMs": 38355
+      }
+    ]
+  },
+  {
+    "text": "Cardio Workouts.",
+    "startMs": 38435,
+    "endMs": 39555,
+    "tokens": [
+      {
+        "text": "Cardio",
+        "startMs": 38435,
+        "endMs": 38835
+      },
+      {
+        "text": "Workouts.",
+        "startMs": 38915,
+        "endMs": 39555
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 40035,
+    "endMs": 40830,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 40035,
+        "endMs": 40830
+      }
+    ]
+  }
+]
