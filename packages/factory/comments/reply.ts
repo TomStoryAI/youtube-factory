@@ -35,6 +35,10 @@ export interface ReplyDeps {
   tiktokCdpPort?: string;
 }
 
+export class ReplyValidationError extends Error {
+  override readonly name = 'ReplyValidationError';
+}
+
 const REPLY_MAX: Record<CommentPlatform, number> = {
   youtube: YOUTUBE_REPLY_MAX,
   instagram: INSTAGRAM_REPLY_MAX,
@@ -43,10 +47,12 @@ const REPLY_MAX: Record<CommentPlatform, number> = {
 
 export function validateReplyText(platform: CommentPlatform, text: string): string {
   const trimmed = text.trim();
-  if (!trimmed) throw new Error('reply text is empty');
+  if (!trimmed) throw new ReplyValidationError('reply text is empty');
   const max = REPLY_MAX[platform];
   if (trimmed.length > max) {
-    throw new Error(`reply text is ${trimmed.length} chars (${platform} max ${max})`);
+    throw new ReplyValidationError(
+      `reply text is ${trimmed.length} chars (${platform} max ${max})`,
+    );
   }
   return trimmed;
 }

@@ -1,10 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import type { FetchLike } from '../youtube/client';
+import { TIKTOK_USER_AGENT, tiktokToNumber, tiktokUnixSecondsToIso } from './tiktok-common';
 import type { TikTokStats, TikTokVideoStats } from './types';
-
-const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 export interface TikTokPublishRecord {
   kind: 'publish';
@@ -44,21 +42,6 @@ function readPublishes(path: string): TikTokPublishRecord[] {
   return [...byVideo.values()];
 }
 
-function toNumber(value: unknown): number | null {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-  if (typeof value === 'string' && value.trim() !== '') {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
-}
-
-function unixSecondsToIso(value: unknown): string | null {
-  const seconds = toNumber(value);
-  if (seconds === null || seconds <= 0) return null;
-  return new Date(seconds * 1000).toISOString();
-}
-
 function extractScope(html: string, label: string): Record<string, unknown> {
   const match = html.match(
     /<script[^>]*\bid=["']__UNIVERSAL_DATA_FOR_REHYDRATION__["'][^>]*>([\s\S]*?)<\/script>/i,
@@ -83,7 +66,7 @@ async function fetchPage(
   label: string,
 ): Promise<Record<string, unknown>> {
   const response = await fetchImpl(url, {
-    headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/xhtml+xml' },
+    headers: { 'User-Agent': TIKTOK_USER_AGENT, Accept: 'text/html,application/xhtml+xml' },
   });
   if (!response.ok) throw new Error(`TikTok page ${label}: HTTP ${response.status}`);
   return extractScope(await response.text(), label);
@@ -137,10 +120,10 @@ export async function collectTikTokStats(input: {
   const profile: TikTokStats['profile'] = {
     username,
     nickname: userInfo.user.nickname ?? username,
-    followers: toNumber(userInfo.stats?.followerCount) ?? 0,
-    following: toNumber(userInfo.stats?.followingCount) ?? 0,
-    likes: toNumber(userInfo.stats?.heartCount) ?? 0,
-    videos: toNumber(userInfo.stats?.videoCount) ?? 0,
+    followers: tiktokToNumber(userInfo.stats?.followerCount) ?? 0,
+    following: tiktokToNumber(userInfo.stats?.followingCount) ?? 0,
+    likes: tiktokToNumber(userInfo.stats?.heartCount) ?? 0,
+    videos: tiktokToNumber(userInfo.stats?.videoCount) ?? 0,
     biography: userInfo.user.signature ?? '',
     avatarUrl:
       userInfo.user.avatarLarger ?? userInfo.user.avatarMedium ?? userInfo.user.avatarThumb ?? null,
@@ -176,14 +159,14 @@ export async function collectTikTokStats(input: {
         return {
           ...base,
           caption: item.desc ?? base.caption,
-          publishedAt: unixSecondsToIso(item.createTime) ?? base.publishedAt,
+          publishedAt: tiktokUnixSecondsToIso(item.createTime) ?? base.publishedAt,
           thumbnailUrl:
             item.video?.cover ?? item.video?.originCover ?? item.video?.dynamicCover ?? null,
-          views: toNumber(item.stats?.playCount),
-          likes: toNumber(item.stats?.diggCount),
-          comments: toNumber(item.stats?.commentCount),
-          shares: toNumber(item.stats?.shareCount),
-          saves: toNumber(item.stats?.collectCount),
+          views: tiktokToNumber(item.stats?.playCount),
+          likes: tiktokToNumber(item.stats?.diggCount),
+          comments: tiktokToNumber(item.stats?.commentCount),
+          shares: tiktokToNumber(item.stats?.shareCount),
+          saves: tiktokToNumber(item.stats?.collectCount),
         };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);

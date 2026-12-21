@@ -25,3 +25,9 @@ it('loads its stylesheet and script as external files for a strict CSP', () => {
 it('has a syntactically valid script', () => {
   expect(() => new Function(js)).not.toThrow();
 });
+
+it('surfaces channel discovery errors and has no stale repo wording', () => {
+  expect(js).toContain('body.errors');
+  expect(js).toContain('No channels configured under channels/');
+  expect(js).not.toContain('next to youtube-factory');
+});

@@ -1,6 +1,7 @@
 import type { FetchLike, YouTubeClient } from '../youtube/client';
 import { createYouTubeClient } from '../youtube/client';
-import { GRAPH_FACEBOOK_BASE, selectAssignedInstagramAccount } from './instagram';
+import { GRAPH_FACEBOOK_BASE } from './instagram';
+import { pickAssignedInstagramAccount } from './instagram-account';
 import { collectTikTokComments } from './tiktok-comments';
 import type { CommentsPlatformStats, CommentsStats, OpenComment } from './types';
 
@@ -128,21 +129,7 @@ async function collectInstagramComments(
     const assigned = (await get('/me/assigned_instagram_accounts', 'fields=id,username')) as {
       data?: Array<{ id?: string; username?: string }>;
     };
-    const account = selectAssignedInstagramAccount(assigned.data, options.instagramAccount);
-    if (!account?.id) {
-      const wanted = (options.instagramAccount ?? '').trim().replace(/^@/, '');
-      if (wanted) {
-        const names = (assigned.data ?? [])
-          .map((item) => item.username)
-          .filter((name): name is string => Boolean(name))
-          .map((name) => `@${name}`)
-          .join(', ');
-        throw new Error(
-          `Instagram API: @${wanted} is not assigned to the token (assigned: ${names || 'none'})`,
-        );
-      }
-      throw new Error('Instagram API: no Instagram account assigned to the token');
-    }
+    const account = pickAssignedInstagramAccount(assigned.data, options.instagramAccount);
     const ownUsername = account.username ?? '';
     const mediaBody = (await get(
       `/${account.id}/media`,

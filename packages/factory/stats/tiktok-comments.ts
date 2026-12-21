@@ -1,9 +1,10 @@
 import type { FetchLike } from '../youtube/client';
+import { mapLimit } from './concurrency';
 import { readTikTokPublishes } from './tiktok';
+import { TIKTOK_USER_AGENT, tiktokToNumber, tiktokUnixSecondsToIso } from './tiktok-common';
 import type { CommentsPlatformStats, OpenComment } from './types';
 
-const USER_AGENT =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const TIKTOK_COMMENT_CONCURRENCY = 4;
 const COMMENT_PAGE_SIZE = 20;
 const MAX_PAGES = 50;
 
@@ -38,21 +39,6 @@ interface TikTokCommentListResponse {
   cursor?: number;
 }
 
-function toNumber(value: unknown): number | null {
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-  if (typeof value === 'string' && value.trim() !== '') {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
-}
-
-function unixSecondsToIso(value: unknown): string {
-  const seconds = toNumber(value);
-  if (seconds === null || seconds <= 0) return '';
-  return new Date(seconds * 1000).toISOString();
-}
-
 function authorOf(comment: TikTokComment): string {
   return comment.user?.unique_id || comment.user?.nickname || '';
 }
@@ -69,7 +55,7 @@ async function fetchCommentPage(
 ): Promise<TikTokCommentListResponse> {
   const response = await fetchImpl(url, {
     headers: {
-      'User-Agent': USER_AGENT,
+      'User-Agent': TIKTOK_USER_AGENT,
       Accept: 'application/json, text/plain, */*',
       Referer: 'https://www.tiktok.com/',
     },
@@ -166,8 +152,8 @@ function toOpenComment(
     platform: 'tiktok',
     author: authorOf(comment),
     text: comment.text ?? '',
-    publishedAt: unixSecondsToIso(comment.create_time),
-    likeCount: toNumber(comment.digg_count) ?? 0,
+    publishedAt: tiktokUnixSecondsToIso(comment.create_time) ?? '',
+    likeCount: tiktokToNumber(comment.digg_count) ?? 0,
     videoTitle: video.caption,
     videoUrl: video.permalink,
     commentUrl: video.permalink,
@@ -203,8 +189,7 @@ export async function collectTikTokComments(
   const warnings: string[] = [];
   const comments: OpenComment[] = [];
 
-  await Promise.all(
-    publishes.map(async (record) => {
+  await mapLimit(publishes, TIKTOK_COMMENT_CONCURRENCY, async (record) => {
       const videoId = record.videoId;
       if (!videoId || videoId === 'unknown') return;
       const permalink =
@@ -213,10 +198,9 @@ export async function collectTikTokComments(
       const video = { videoId, caption: record.caption ?? '', permalink };
       try {
         const topLevel = await fetchTopLevelComments(fetchImpl, videoId);
-        await Promise.all(
-          topLevel.map(async (comment) => {
+        await mapLimit(topLevel, TIKTOK_COMMENT_CONCURRENCY, async (comment) => {
             if (!comment.cid) return;
-            const needsReplies = (toNumber(comment.reply_comment_total) ?? 0) > 0;
+            const needsReplies = (tiktokToNumber(comment.reply_comment_total) ?? 0) > 0;
             let replies: TikTokComment[] = [];
             if (needsReplies) {
               const result = await fetchReplies(
@@ -243,14 +227,12 @@ export async function collectTikTokComments(
               if (answeredByOwn) continue;
               comments.push(toOpenComment(reply, video, comment));
             }
-          }),
-        );
+        });
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         warnings.push(`TikTok video ${videoId}: ${message}`);
       }
-    }),
-  );
+  });
 
   comments.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return { comments, warning: warningText(warnings) };

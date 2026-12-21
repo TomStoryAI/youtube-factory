@@ -769,18 +769,26 @@
         })
         .then(function (body) {
           channels = (body && body.channels) || [];
+          var discoveryErrors = (body && body.errors) || [];
           if (channels.length === 0) {
-            showFatal('No channels found next to youtube-factory');
+            showFatal(
+              discoveryErrors.length > 0
+                ? 'No readable channels: ' + discoveryErrors.join('; ')
+                : 'No channels configured under channels/'
+            );
             refreshBtn.disabled = true;
             return;
+          }
+          if (discoveryErrors.length > 0) {
+            console.warn('Channel discovery errors:', discoveryErrors);
           }
           buildTabs();
           var requested = new URLSearchParams(location.search).get('channel');
           var initial = findChannel(requested) ? requested : channels[0].slug;
           selectChannel(initial);
         })
-        .catch(function () {
-          showFatal('No channels found next to youtube-factory');
+        .catch(function (error) {
+          showFatal('Could not load channels: ' + errorMessage(error));
           refreshBtn.disabled = true;
         });
     })();

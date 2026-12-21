@@ -34,9 +34,16 @@ function readLines(path: string): unknown[] {
   if (!existsSync(path)) return [];
   const out: unknown[] = [];
   const lines = readFileSync(path, 'utf8').split('\n');
-  for (const line of lines) {
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
     if (line.trim() === '') continue;
-    out.push(JSON.parse(line));
+    try {
+      out.push(JSON.parse(line));
+    } catch (error) {
+      throw new Error(
+        `${path} line ${index + 1}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
   }
   return out;
 }

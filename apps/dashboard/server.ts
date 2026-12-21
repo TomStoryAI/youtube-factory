@@ -12,6 +12,7 @@ import { appendReplyHistory } from '@youtube-factory/factory/comments/history';
 import { commentsPaths } from '@youtube-factory/factory/comments/paths';
 import {
   postCommentReply,
+  ReplyValidationError,
   type PostReplyInput,
   type PostReplyResult,
 } from '@youtube-factory/factory/comments/reply';
@@ -455,7 +456,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
       sendJson(res, 200, { ok: true, replyId: result.replyId, action: result.action });
     } catch (error) {
       const message = redact(error instanceof Error ? error.message : String(error));
-      sendJson(res, 500, { error: message });
+      sendJson(res, error instanceof ReplyValidationError ? 400 : 500, { error: message });
     }
   }
 
