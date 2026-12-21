@@ -15,7 +15,7 @@ youtube-factory/ (dieses Repo)
     deepseeker/          (geplant) nächster Test-Kanal
   packages/
     factory/             YouTube Factory: Dashboard, Stats, Kommentare, YouTube-Auth (geteilt)
-  .claude/               Hooks (Security-Audit-Gate) + Skills (pumper-papst-factory, pumper-papst-promo)
+  .claude/               Hooks (Security-Audit-Gate), Skills (pumper-papst-factory, pumper-papst-promo) + Rules (rules/)
   archive/               Lokale Altbestände (nicht in Git)
   docs/superpowers/      Repo-weite Specs und Pläne
 ```
