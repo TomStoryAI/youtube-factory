@@ -11,3 +11,26 @@ build/
 archive/
 __pycache__/
 *.pyc
+.openverse-tmp/
+.DS_Store
+Thumbs.db
+
+# operational ledgers and scraped third-party snapshots (stay local)
+channels/*/content/promo/targets.json
+channels/*/content/promo/history.jsonl
+channels/*/content/comments/history.jsonl
+channels/*/content/comments/suggestions.json
+channels/*/content/comments/cost.jsonl
+channels/*/content/instagram/history.jsonl
+channels/*/content/tiktok/history.jsonl
+
+# derived per-episode audio copies (masters live in content/library/audio)
+channels/*/episodes/*/work/audio/music/*.mp3
+channels/*/episodes/*/work/audio/sfx/*.mp3
+
+# unlicensed web reference images, raw art and prototypes (stay local)
+channels/*/content/bible/references/
+channels/pysio/episodes/*/work/art/lookdev/raw/
+channels/pysio/episodes/*/work/prototypes/
+channels/pysio/episodes/*/work/references/
+channels/pysio/episodes/*/work/art/blender-scene-spike/

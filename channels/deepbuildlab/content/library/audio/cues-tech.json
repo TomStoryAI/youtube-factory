@@ -1,0 +1,7 @@
+[
+  { "cue": "keyboard-clack", "query": "mechanical keyboard key clack", "min": 0.2, "max": 2, "out": 0.5, "prefer": "keyboard" },
+  { "cue": "error-buzz", "query": "error buzzer buzz", "min": 0.3, "max": 2, "out": 0.6, "prefer": "buzzer" },
+  { "cue": "success-ding", "query": "success bell ding", "min": 0.3, "max": 3, "out": 0.8, "prefer": "ding" },
+  { "cue": "whoosh", "query": "fast whoosh transition", "min": 0.2, "max": 2, "out": 0.7, "prefer": "whoosh" },
+  { "cue": "glitch", "query": "digital glitch stutter", "min": 0.2, "max": 2, "out": 0.6, "prefer": "glitch" }
+]

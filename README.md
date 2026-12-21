@@ -12,7 +12,7 @@ youtube-factory/ (dieses Repo)
     pumper-papst/        Bibelparodie-Gym-Shorts — eigener Kanal + Humor-Wiki (docs/wiki/)
     wissens-walter/      Wissens-Shorts (DACH) — eigener Kanal + docs/wiki/
     pysio/               Kinder-Serie „Pysio" (PL/DE/EN) — eigener Kanal + docs/wiki/
-    deepseeker/          (geplant) nächster Test-Kanal
+    deepbuildlab/        Deep Build Lab — englischer Tech-Kanal (DeepSeek) + docs/wiki/
   packages/
     factory/             YouTube Factory: Dashboard, Stats, Kommentare, YouTube-Auth (geteilt)
   .claude/               Hooks (Security-Audit-Gate), Skills (pumper-papst-factory, pumper-papst-promo) + Rules (rules/)
@@ -38,19 +38,19 @@ zusätzlich sein eigenes OKF-v0.3-Wiki unter `channels/<slug>/docs/wiki/index.md
 | Pumper Papst | `channels/pumper-papst/` | YouTube, Instagram, TikTok | Bibelparodie trifft Gym-Humor |
 | Wissens-Walter | `channels/wissens-walter/` | YouTube (IG/TikTok offen) | Wissen, Psychologie, Mythen-Check (DACH) |
 | Pysio | `channels/pysio/` | — | 2D-Cartoon-Kinderserie (ElevenLabs/Seedance) |
-| DeepSeeker | `channels/deepseeker/` (geplant) | — | nächster Test-Kanal |
+| Deep Build Lab | `channels/deepbuildlab/` | YouTube (Kanal noch anzulegen; IG/TikTok offen) | DeepSeek/Tech-Shorts (Englisch), Pine-&-Paper-Look |
 
 Jeder Kanal liegt unter `channels/<slug>/`; die Factory findet ihn über
-`channels/<slug>/channel.json` (pumper-papst, wissens-walter). Pysio hat noch keine
-`channel.json` und ist daher noch nicht im Dashboard angebunden.
+`channels/<slug>/channel.json` (pumper-papst, wissens-walter, deepbuildlab). Pysio hat
+noch keine `channel.json` und ist daher noch nicht im Dashboard angebunden.
 
 ## Befehle (Repo-Root)
 
 ```bash
 npm run dashboard        # startet das Multi-Channel-Dashboard (http://127.0.0.1:4317)
 npm run wiki:check       # prüft alle Kanal-Wikis + wiki/ auf OKF-v0.3-Konformität
-npm run typecheck        # tsc --noEmit in packages/factory + pumper-papst + wissens-walter
-npm run test             # vitest in packages/factory + pumper-papst + wissens-walter
+npm run typecheck        # tsc --noEmit in packages/factory + pumper-papst + wissens-walter + deepbuildlab
+npm run test             # vitest in packages/factory + pumper-papst + wissens-walter + deepbuildlab
 npm run check            # alles zusammen
 ```
 
@@ -65,5 +65,6 @@ Niemals committen (per `.gitignore` ausgeschlossen): `.secrets/` (Tokens, OAuth-
 
 - Shared YouTube-Read-Token + OAuth-Client: `packages/factory/.secrets/`
 - Kanal-Tokens: `channels/<kanal>/.secrets/` (z. B. `instagram-token.txt`, `youtube-oauth.json`)
-- `node_modules`-Junctions: `packages/factory/node_modules` und
-  `channels/wissens-walter/node_modules` zeigen auf `channels/pumper-papst/node_modules`.
+- `node_modules`-Junctions: `packages/factory/node_modules`,
+  `channels/wissens-walter/node_modules` und `channels/deepbuildlab/node_modules` zeigen auf
+  `channels/pumper-papst/node_modules`.

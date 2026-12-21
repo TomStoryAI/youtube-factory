@@ -55,7 +55,7 @@
 - Modify: root `package.json` (`typecheck`, `test`, `wiki:check`), root `README.md` (Kanal-Tabelle + Baum: `deepbuildlab/` statt `deepseeker/ (geplant)`)
 
 **Interfaces:**
-- Produces: `channels/deepbuildlab/channel.json` (`slug: "deepbuildlab"`, `handle: "@deepbuildlab"`, `cdpPort: 9231`, `profileDir: "<repo>\\.chrome-profiles\\deepbuildlab"`, `youtube: { channelId: "", handle: "@deepbuildlab", useSharedGoogleProfile: true, cdpPort: 9222, profileDir: "%TEMP%\\gemini-cdp-profile", status: "todo" }`, `instagram: { account: "deepbuildlab", status: "todo" }`, `tiktok: { account: "deepbuildlab", status: "todo" }`, `assets: { avatar: "channels/deepbuildlab/assets/avatar.png", banner: "channels/deepbuildlab/assets/banner.png" }`).
+- Produces: `channels/deepbuildlab/channel.json` (`slug: "deepbuildlab"`, `handle: "@deepbuildlab"`, `cdpPort: 9231`, `profileDir: ".chrome-profiles/deepbuildlab"`, `youtube: { channelId: "", handle: "@deepbuildlab", useSharedGoogleProfile: true, cdpPort: 9222, profileDir: "%TEMP%\\gemini-cdp-profile", status: "todo" }`, `instagram: { account: "deepbuildlab", status: "todo" }`, `tiktok: { account: "deepbuildlab", status: "todo" }`, `assets: { avatar: "channels/deepbuildlab/assets/avatar.png", banner: "channels/deepbuildlab/assets/banner.png" }`).
 - `tools/channel/config.mjs`: `DEFAULT_CHANNEL = 'deepbuildlab'`; `CHANNELS_DIR = resolve(STUDIO_ROOT, '..')` (Repo-`channels/`, damit `channels/deepbuildlab/channel.json` gefunden wird); `profileRoot() = resolve(STUDIO_ROOT, '../..', '.chrome-profiles')`.
 - Root scripts:
   - `typecheck`: zusätzlich `cd channels/deepbuildlab && npx tsc --noEmit`

@@ -6,10 +6,11 @@
  * Usage: node tools/prepare-episode-images.mjs [sourceDir]
  */
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const SRC = process.argv[2] ?? '~/Downloads';
+const SRC = process.argv[2] ?? join(homedir(), 'Downloads');
 
 const sources = {
   front: 'Gemini_Generated_Image_kyzkgokyzkgokyzk.jpeg',

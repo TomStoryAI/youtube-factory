@@ -1,0 +1,103 @@
+import React from 'react';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import type { Shot as ShotData } from '../episodes/schema';
+import { motionStyle } from './motion';
+import { SceneRenderer } from './SceneRenderer';
+import { PALETTE } from './theme';
+
+export interface ShotProps {
+  shot: ShotData;
+  durationInFrames: number;
+  /** First frame of this shot on the episode timeline (absolute). */
+  globalStartFrame?: number;
+  /** For the `<id>-loop` segment: the shot that was on screen right before it. */
+  previousShot?: ShotData;
+  previousDurationInFrames?: number;
+  /** True for the closing loop-back segment. */
+  loopBack?: boolean;
+}
+
+/** Duration of the SFX-synced scale punch. */
+const PULSE_SECONDS = 0.3;
+/** Duration of the dissolve from the last payoff image into the opening image. */
+const LOOP_FADE_SECONDS = 0.2;
+
+function cueName(file: string): string {
+  return (file.split('/').pop() ?? '').replace(/\.[^.]+$/, '');
+}
+
+/** Small scale kick when a sound cue hits; silent on frame 0 of the episode. */
+function sfxPulse(globalTimeSec: number, sfx: ShotData['sfx']): number {
+  if (!sfx || sfx.length === 0) return 0;
+  let boost = 0;
+  for (const cue of sfx) {
+    const t = globalTimeSec - cue.at;
+    if (t <= 0 || t > PULSE_SECONDS) continue;
+    const name = cueName(cue.file);
+    const strength = name === 'success-ding' || name === 'keyboard-clack' ? 0.035 : 0.025;
+    boost = Math.max(boost, Math.sin(Math.PI * (t / PULSE_SECONDS)) * strength);
+  }
+  return boost;
+}
+
+const layerStyle: React.CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  transformOrigin: 'center center',
+};
+
+export const Shot: React.FC<ShotProps> = ({
+  shot,
+  durationInFrames,
+  globalStartFrame = 0,
+  previousShot,
+  previousDurationInFrames,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Scene shots render their own paper frame; the loop-back copy freezes at
+  // local frame 0 via `scene.frozenFrame === 0`.
+  if (shot.scene) {
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: PALETTE.paper }}>
+        <SceneRenderer scene={shot.scene} durationInFrames={durationInFrames} />
+      </AbsoluteFill>
+    );
+  }
+
+  const src = staticFile(shot.image!.replace(/^public\//, ''));
+
+  // Loop-back on a capture first shot: dissolve from the payoff shot's last
+  // frame into the opening image, then hold it at scale 1 until the final
+  // frame so the last frame matches frame 0 pixel for pixel.
+  if (shot.loopBack && previousShot?.image) {
+    const fadeFrames = Math.max(1, Math.min(10, Math.round(fps * LOOP_FADE_SECONDS)));
+    const t = Math.min(1, frame / fadeFrames);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const previousSrc = staticFile(previousShot.image.replace(/^public\//, ''));
+    const prevDuration = previousDurationInFrames ?? durationInFrames;
+    const prevStyle = motionStyle(prevDuration - 1, fps, prevDuration, previousShot.motion);
+
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: PALETTE.paper }}>
+        <Img src={previousSrc} style={{ ...layerStyle, ...prevStyle }} />
+        <Img src={src} style={{ ...layerStyle, transform: 'scale(1)', opacity: eased }} />
+      </AbsoluteFill>
+    );
+  }
+
+  const base = motionStyle(frame, fps, durationInFrames, shot.motion);
+  const pulse = sfxPulse((globalStartFrame + frame) / fps, shot.sfx);
+  const transform =
+    pulse > 0 && base.transform ? `${base.transform} scale(${1 + pulse})` : base.transform;
+
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: PALETTE.paper }}>
+      <Img src={src} style={{ ...layerStyle, ...base, transform }} />
+    </AbsoluteFill>
+  );
+};

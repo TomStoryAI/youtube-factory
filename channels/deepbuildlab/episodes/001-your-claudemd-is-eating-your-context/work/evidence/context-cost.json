@@ -1,0 +1,16 @@
+{
+  "measuredAt": "2026-12-21T18:14:36.421Z",
+  "model": "deepseek-flash[1m]",
+  "prompt": "Reply with the single word OK.",
+  "thin": {
+    "inputTokens": 22364,
+    "claudeMdBytes": 149,
+    "wikiPages": 3
+  },
+  "fat": {
+    "inputTokens": 38669,
+    "claudeMdBytes": 29723
+  },
+  "deltaInputTokens": 16305,
+  "caveat": "Same prompt, same CLI/model; delta = cost of extra CLAUDE.md text per request."
+}

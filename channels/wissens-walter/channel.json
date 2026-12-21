@@ -6,7 +6,6 @@
   "bio": "Wissen, das deinen Alltag erklärt. Kurz, überraschend, wahr. — Walter",
   "description": "Wissens-Walter – der wahre Grund hinter deinem Alltag. Jede Folge erklärt in 40 Sekunden ein Alltagsphänomen, das du selbst erlebt hast: Psychologie, Wissenschaft und Mythen-Check, trocken serviert von Walter. Neue Folge jeden Tag. KI-generierte Inhalte sind gekennzeichnet, Quellen stehen in jeder Beschreibung.",
   "cdpPort": 9230,
-  "profileDir": "<repo>\\.chrome-profiles\\wissens-walter",
   "youtube": {
     "channelId": "UC_yuBdB9QundP9FI-aqZP9Q",
     "handle": "@wissenswalter",
@@ -22,7 +21,6 @@
     "profileFilled": true,
     "accountType": "creator",
     "category": "Bildung",
-    "metaAccountEmail": "owner@example.com",
     "updatedAt": "2026-12-21T10:15:00.000Z"
   },
   "tiktok": {

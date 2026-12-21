@@ -19,7 +19,7 @@
 - Film: 1920×1080, 24 fps, ~27,5 s (660 Frames), stumm. Platte 1920×1080 (1344×756 → Lanczos). Blender: 1 Einheit = 1 px, ortho, Emission, View Transform „Standard", Autoren-Koordinaten „top coords" (x rechts, y nach unten).
 - Z-Ordnung: Platte 0 < Körper/Pose-Cels 20–25 < Decke 30 < Kopf 40 < Arme 50 (25 hinter der Decke) < vordere Tür-Maske 60.
 - Freigabe-Gates: **Gate 1** (Task 8, Bauteile) und **Gate 2** (Task 14, Bewegung) — jeweils anhalten und Nutzer fragen. Kein `git commit` ohne ausdrückliche Nutzerfreigabe.
-- Werkzeugpfade: Blender `<tools>/blender-4.5.9-windows-x64/blender.exe`; Python `<python>/python.exe`; in Git Bash `BL="<tools>/blender-4.5.9-windows-x64/blender.exe"`.
+- Werkzeugpfade: Blender `<TOOLS>/blender-4.5.9-windows-x64/blender.exe`; Python `<PYTHON>/python.exe`; in Git Bash `BL="<TOOLS>/blender-4.5.9-windows-x64/blender.exe"`.
 - KI-Bilder nie als „bestanden" melden ohne Sichtprüfung (Kontaktbogen/Overlay lesen); Ausschuss nach `qa/_reject/` verschieben, nie löschen.
 
 ## Review Focus
@@ -45,7 +45,7 @@
 
 - [ ] **Step 1: Ordner und Werkzeugkopien anlegen** (`cp` der beiden Dateien; `mkdir -p` aller Ordner).
 - [ ] **Step 2: Eigenen Chrome starten und Tool-Check ausführen.** Falls `curl -s http://127.0.0.1:9333/json/version` leer: `"/c/Program Files (x86)/Google/Chrome/Application/chrome.exe" --remote-debugging-port=9333 --user-data-dir="$TEMP/pysio-sprite-chrome" https://gemini.google.com/app &` (Hintergrund), 10 s warten, `curl -s http://127.0.0.1:9333/json/list | grep -c gemini.google.com` ≥ 1.
-- [ ] **Step 3: Weitere Werkzeuge prüfen:** `"$BL" --version` (4.5.9), `<python>/python.exe -c "import numpy, scipy, PIL; print('ok')"`, `node --version` (22), `ffmpeg -version`.
+- [ ] **Step 3: Weitere Werkzeuge prüfen:** `"$BL" --version` (4.5.9), `<PYTHON>/python.exe -c "import numpy, scipy, PIL; print('ok')"`, `node --version` (22), `ffmpeg -version`.
 - [ ] **Step 4: Ergebnis in `qa/tool_check.md` festhalten** (Datum, Versionen, Chrome-Status, ob Gemini eingeloggt wirkt — falls nicht eingeloggt: stoppen und Nutzer bitten, sich im 9333-Fenster anzumelden).
 
 ### Task 2: Hintergrundplatte Schlafzimmer
@@ -74,7 +74,7 @@
 
 - [ ] **Step 1: Prompts schreiben** — jeder mit Charakter-Block, Nase-ab-Satz, Teal-Hintergrund („einfarbiger flacher blaugrüner Hintergrund #2BA6A6, keine Szene, kein Boden, kein Schatten"), Stil-Suffix. `torso`: „nur der mittlere und untere Schneeball mit genau vier runden Kohleknöpfen (zwei auf dem mittleren, zwei auf dem unteren), ohne Kopf, ohne Arme, ohne Schal". `forearm_*`: „nur ein Arm: kurzes Schnee-Ärmchen mit rotem Fäustling, geripptem Bündchen und sichtbarem Daumen; [relaxed: entspannt geschlossen | grip: fest zupackend, Faust geschlossen | open: offen gespreizt, Handfläche zu uns]". `scarf_*` wie in Design 7.4.
 - [ ] **Step 2: `tools/run_gen_parts.sh`:** frischer Chat `--ref ../lookdev/raw/01-portrait-b.jpg` mit `12_forearm_relaxed.txt`, alle weiteren mit `--keep`; am Ende `ls -la assets/raw_gemini`.
-- [ ] **Step 3: Freistellen:** `<python>/python.exe tools/cut_parts.py assets/raw_gemini assets/pysio --names torso.png,arm_upper.png,forearm_relaxed.png,forearm_grip.png,forearm_open.png,foot.png,scarf_worn.png,scarf_lying.png,scarf_swing.png`; Spiegelungen per `prep_cutouts.py` (PIL `ImageOps.mirror`, `_mirror.png`).
+- [ ] **Step 3: Freistellen:** `<PYTHON>/python.exe tools/cut_parts.py assets/raw_gemini assets/pysio --names torso.png,arm_upper.png,forearm_relaxed.png,forearm_grip.png,forearm_open.png,foot.png,scarf_worn.png,scarf_lying.png,scarf_swing.png`; Spiegelungen per `prep_cutouts.py` (PIL `ImageOps.mirror`, `_mirror.png`).
 - [ ] **Step 4: `qa_checks.py cutouts assets/pysio` implementieren und laufen lassen:** jede PNG ist RGBA, Alpha-Deckung 5–70 %, Anteil halbtransparenter Randpixel mit Teal-Nähe (Distanz < 30 zu `#2BA6A6`) < 8 %. Erwartet: `OK cutouts`.
 - [ ] **Step 5: Sichtprüfung:** `qa/02_parts_sheet.jpg` (alle Teile auf Schachbrett/Farbe mit Namen) und `qa/03_parts_vs_master.jpg` (Torso/Fäustling/Schal neben Ausschnitten von `01-portrait-b.jpg`). Lock prüfen: 4 Knöpfe, Daumen, Bündchen, Schal-Fransen.
 - [ ] **Step 6: Pivots/Anker in `manifest.json` eintragen.**
@@ -165,7 +165,7 @@
   - `sway(angle_deg, lag_frames)` nicht nötig — Follow-through wird als Key-Track gebaut.
 
 - [ ] **Step 1: `tests/test_rigmath.py` schreiben** (ohne pytest, `assert` + `print('OK')`): `blanket_point(0.5, 0.0, (0,0,0), cfg)` == Basisposition; `solve_two_bone((0,0),(50,0),40,40)` → unterer Winkel == oberer Winkel, Abstand Schulter→Ziel == 50 ± 0,01; Ziel bei (500,0) → Reichweite = `max_reach*80`; Ziel oberhalb/unterhalb: Ellbogen liegt auf `pole`-Seite; Rückgabe in Grad.
-- [ ] **Step 2: Test laufen lassen** `<python>/python.exe tests/test_rigmath.py` → FAIL (`ModuleNotFoundError`).
+- [ ] **Step 2: Test laufen lassen** `<PYTHON>/python.exe tests/test_rigmath.py` → FAIL (`ModuleNotFoundError`).
 - [ ] **Step 3: `tools/rigmath.py` implementieren** (Kosinus-Satz + `atan2`; Import in Blender-Python und System-Python 3.7 muss gehen, nur `math`).
 - [ ] **Step 4: Test erneut laufen lassen** → `OK rigmath`.
 

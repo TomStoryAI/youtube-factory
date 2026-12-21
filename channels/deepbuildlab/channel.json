@@ -1,0 +1,29 @@
+{
+  "slug": "deepbuildlab",
+  "name": "Deep Build Lab",
+  "handle": "@deepbuildlab",
+  "tagline": "Deep dives into how we actually build with DeepSeek.",
+  "bio": "Deep dives into how we actually build with DeepSeek. Unofficial. Not affiliated with DeepSeek.",
+  "description": "Deep Build Lab — deep dives into how we actually build with DeepSeek: context, tokens, LLM wikis, coding workflows and the tools around them. Every short shows one real run from our repo, one takeaway and one loop. Unofficial. Not affiliated with DeepSeek. AI-generated content is disclosed.",
+  "cdpPort": 9232,
+  "youtube": {
+    "channelId": "",
+    "handle": "@deepbuildlab",
+    "useSharedGoogleProfile": true,
+    "cdpPort": 9222,
+    "profileDir": "%TEMP%\\gemini-cdp-profile",
+    "status": "todo"
+  },
+  "instagram": {
+    "account": "deepbuildlab",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "deepbuildlab",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/deepbuildlab/assets/avatar.png",
+    "banner": "channels/deepbuildlab/assets/banner.png"
+  }
+}

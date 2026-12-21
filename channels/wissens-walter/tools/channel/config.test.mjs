@@ -6,7 +6,7 @@ const channel = {
   name: 'Wissens-Walter',
   handle: '@wissenswalter',
   cdpPort: 9230,
-  profileDir: '<repo>\\.chrome-profiles\\wissens-walter',
+  profileDir: '.chrome-profiles/wissens-walter',
   youtube: {
     channelId: 'UC1234567890123456789012',
     useSharedGoogleProfile: true,

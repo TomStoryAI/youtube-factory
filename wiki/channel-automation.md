@@ -266,7 +266,7 @@ Ziel: bestehende `tools/*-upload`-Konventionen beibehalten, aber pro Channel kon
   "slug": "wissens-walter",
   "name": "Wissens-Walter",
   "cdpPort": 9230,
-  "profileDir": "<repo>\\.chrome-profiles\\wissens-walter",
+  "profileDir": ".chrome-profiles/wissens-walter",
   "youtube": {
     "channelId": "UC_NEUE_WISSENS_WALTER_ID",
     "handle": "@wissenswalter",

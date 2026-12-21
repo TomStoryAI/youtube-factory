@@ -6,13 +6,13 @@
 
 **Architecture:** Jede Figur-Phase ist ein vollständiges, gezeichnetes Cel (kein Rig, kein IK). Eine neue Gemini-Chatkette erzeugt alle In-Bett-Cels + Gesichtsvarianten + Deckenknäuel; die Gedankenblase entsteht in einer eigenen kurzen Kette; `edge_sit`, `edge_push`, `land`, `walk_1..4`, Platte, Tür-Maske und Schal-Teile werden aus `work/art/pilot-aufstehen/` kopiert. Ein JSON-getriebenes Blender-Skript (`tools/build_scene.py`) setzt alle Ebenen in Platten-Pixelkoordinaten und backt die im Kopf von `tools/make_anim.py` stehenden Key-Tabellen pro Frame (LINEAR-Keys, Sichtbarkeit CONSTANT).
 
-**Tech Stack:** Gemini-App über eigenen Chrome/CDP (`:9333`, Profil `%TEMP%\pysio-sprite-chrome`), Node 22 (`gemini_gen.mjs`, `gemini_fetch_last.mjs`), Python 3.7 (`<python>/python.exe`, Pillow/numpy/scipy), Blender 4.5.9 LTS headless (`<tools>/blender-4.5.9-windows-x64/blender.exe`, EEVEE Next, Emission, ortho), ffmpeg.
+**Tech Stack:** Gemini-App über eigenen Chrome/CDP (`:9333`, Profil `%TEMP%\pysio-sprite-chrome`), Node 22 (`gemini_gen.mjs`, `gemini_fetch_last.mjs`), Python 3.7 (`<PYTHON>/python.exe`, Pillow/numpy/scipy), Blender 4.5.9 LTS headless (`<TOOLS>/blender-4.5.9-windows-x64/blender.exe`, EEVEE Next, Emission, ortho), ffmpeg.
 
 **Spec:** `docs/superpowers/specs/2026-12-21-pysio-schlafzimmer-aufstehen-design.md` (relativ zu `channels/pysio/`)
 
 ## Global Constraints
 
-- Repo-Wurzel der Arbeit: `<repo>/channels/pysio/`. Projektordner (neu):
+- Repo-Wurzel der Arbeit: `channels/pysio/`. Projektordner (neu):
   `episodes/001-gdzie-jest-moja-marchewka/work/art/schlafzimmer-aufstehen/` — alle Pfade in den Tasks unten relativ dazu.
 - Bestehende Ordner (`work/art/lookdev/`, `work/art/pilot-aufstehen/`, `work/art/aufstehen-proto/`, `blender-poc/`, `gemini-anim-poc/`, `sprite-kit/`, `work/references/`, `work/prototypes/`) **nur lesen/kopieren, nie ändern**.
 - Keine ElevenLabs-Aufrufe, 0 Credits. Gemini nur `:9333`; Nutzer-Chrome `:9222` nie anfassen; Chrome nicht starten/schließen (läuft bereits, eingeloggt).
@@ -46,7 +46,7 @@
 - Produces: Ordnerstruktur; `assets/manifest.json` mit `{"project":"schlafzimmer-aufstehen","fps":24,"frames":850,"resolution":[1920,1080],"copied":[...],"generated":[]}`; funktionierende Tools in `tools/`.
 
 - [ ] **Step 1: Ordner und Kopien anlegen** (`cp` der oben genannten Dateien; `edge_sit/edge_push/land` aus `../pilot-aufstehen/assets/pysio/poses/`, `walk_*` aus `.../walk/`, `_place.json` als `assets/cels/_place_pilot.json`).
-- [ ] **Step 2: Prüfen** — `"<python>/python.exe" -c "from PIL import Image; ..."` gibt für `plate_bedroom_1080p.png` (1920,1080), `door_fg_mask.png` (1920,1080), alle kopierten Cels RGBA; `node tools/check_chrome.mjs` liefert `composers >= 1`, `signIn:false`.
+- [ ] **Step 2: Prüfen** — `"<PYTHON>/python.exe" -c "from PIL import Image; ..."` gibt für `plate_bedroom_1080p.png` (1920,1080), `door_fg_mask.png` (1920,1080), alle kopierten Cels RGBA; `node tools/check_chrome.mjs` liefert `composers >= 1`, `signIn:false`.
 - [ ] **Step 3: Manifest schreiben** (Liste der kopierten Dateien mit Quellpfad) und `qa/tool_check.md` (Datum, Versionen, Chrome-Status).
 - [ ] **Step 4: Checkpoint** — alle Dateien vorhanden, Tool-Check OK.
 
@@ -77,7 +77,7 @@
   Alle neuen In-Bett-Cutouts sind **volle 1344×756-Canvas** (Cutout mit `cut_parts.py --full`), damit Same-Chat-Bilder pixelgleich aufeinander liegen; `pivot` = gewählter Anker im Cel (z. B. Sitz-/Auflagepunkt), `place` = Platz in Platten-Top-Coords.
 - Produces: `tools/align_cels.py` CLI `--write` schreibt `tools/cels.json` aus `tools/place_overrides.json` + Defaults (für Sitzen: gleiche Werte wie `sit_3` für alle Schauspiel-Cels).
 
-- [ ] **Step 1: Freistellen** — `"<python>/python.exe" tools/cut_parts.py raw assets/cels --full --names lie_sleep.png,...` (nur Teil-1-Namen). Danach `tools/post_cutouts.py` (aus `../../aufstehen-proto/A_gezeichnet/scripts/post_cutouts.py` übernehmen/adaptieren) für Teal-Saum/aufgemalten Schatten entfernen; Alpha-BBox je Bild nicht leer.
+- [ ] **Step 1: Freistellen** — `"<PYTHON>/python.exe" tools/cut_parts.py raw assets/cels --full --names lie_sleep.png,...` (nur Teil-1-Namen). Danach `tools/post_cutouts.py` (aus `../../aufstehen-proto/A_gezeichnet/scripts/post_cutouts.py` übernehmen/adaptieren) für Teal-Saum/aufgemalten Schatten entfernen; Alpha-BBox je Bild nicht leer.
 - [ ] **Step 2: Platzierung kalibrieren** — `lie_sleep`/`lie_awake`/`pull`/`yawn_stretch` so auf die Platte legen, dass der Kopf auf dem Plattenkissen liegt und die gezeichnete Decke das gemalte Duvet überdeckt (Vergleich `../lookdev/raw/03-bedroom-wide.jpg`); `sit_1..3` an den Pilot-Platzierungen (`assets/cels/_place_pilot.json` + `../pilot-aufstehen/qa/10_poses_in_plate.jpg`) orientieren. Overlay-Bilder (Cel halbtransparent über Platte) rendern und mit Read ansehen; korrigieren bis Kopf/Kissen/Decke/Bettkante stimmen.
 - [ ] **Step 3: `tools/cels.json` schreiben** (via `align_cels.py --write`), `qa/phase_sheet_wake.jpg` (alle 7 Cutouts auf Platten-Hintergrund) ansehen.
 - [ ] **Step 4: Checkpoint/Gate 1a-Teil** — Sichtprüfung + `cels.json` valide (alle Dateien existieren, Größen 1344×756 oder dokumentierte Ausnahme). Kein Nutzer-Gate nötig, erst nach Task 7 (Gate 1 komplett).
@@ -155,7 +155,7 @@
 - `build_scene.py` CLI: `blender -b --factory-startup -P tools/build_scene.py -- [--clip A|B|C|D|E|full] [--frames A B] [--render DIR] [--stills 1,100] [--blend PATH] [--percent 100] [--samples 16]`.
 - `qa_checks.py` CLI: `python tools/qa_checks.py frames <dir> [--clip A|full]`, `... background <dir> [--clip A|full]`, `... tables`.
 
-- [ ] **Step 1: Tests zuerst** — `tests/test_tables.py` (läuft mit `"<python>/python.exe" tests/test_tables.py [--clip A|B|C|D|E|full]`, nach `make_anim.py`): Funktionen
+- [ ] **Step 1: Tests zuerst** — `tests/test_tables.py` (läuft mit `"<PYTHON>/python.exe" tests/test_tables.py [--clip A|B|C|D|E|full]`, nach `make_anim.py`): Funktionen
   `check_frame_count_clips()` — 850 Frames; SEG lückenlos von 0.0 bis 850/24; CLIPS decken 1..850 lückenlos ab;
   `check_one_cel_per_frame(clip)` — je Frame genau ein aktives Körper-Cel (Definition in `CELS`), Wechselframes ⊆ erlaubte Liste;
   `check_bed_blanket(clip)` — `bed_blanket` sichtbar nur `[S15_start, end]`;

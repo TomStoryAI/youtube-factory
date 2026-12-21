@@ -1,0 +1,58 @@
+{
+  "name": "deepbuildlab",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "episodes": "tsx src/cli/episodes-status.ts",
+    "transcribe": "tsx src/cli/transcribe.ts",
+    "mix": "tsx src/cli/mix.ts",
+    "qa": "tsx src/cli/qa.ts",
+    "episode:new": "tsx src/cli/episode-new.ts",
+    "episode:check": "tsx src/cli/episode-check.ts",
+    "episode:prompts": "tsx src/cli/episode-prompts.ts",
+    "episode:assets": "tsx src/cli/episode-assets.ts",
+    "episode:contact": "tsx src/cli/episode-contact.ts",
+    "episode:voice": "tsx src/cli/episode-voice.ts",
+    "episode:captions": "tsx src/cli/episode-captions.ts",
+    "episode:timeline": "tsx src/cli/episode-timeline.ts",
+    "episode:build": "tsx src/cli/episode-build.ts",
+    "episode:upload": "tsx src/cli/episode-upload.ts",
+    "episode:release": "node tools/youtube-upload/upload.mjs",
+    "episode:instagram:web": "node tools/instagram-upload/upload.mjs",
+    "episode:tiktok": "node tools/tiktok-upload/upload.mjs",
+    "wiki:check": "tsx src/cli/wiki-check.ts",
+    "dashboard": "tsx ../../packages/factory/cli/dashboard.ts --channel deepbuildlab"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Deep Build Lab — English tech Shorts factory (YouTube Shorts, Instagram Reels, TikTok)",
+  "dependencies": {
+    "@remotion/captions": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/install-whisper-cpp": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
