@@ -41,7 +41,7 @@ default `wissens-walter`); `IG_*`/`TT_*`/`YT_*` env vars still override.
 | Channel | Chrome profile | CDP port |
 |---|---|---|
 | `wissens-walter` YouTube | shared Google profile `%TEMP%\gemini-cdp-profile` | 9222 |
-| `wissens-walter` Instagram + TikTok | `<repo>\.chrome-profiles\wissens-walter` | 9230 |
+| `wissens-walter` Instagram + TikTok | `<repo>/.chrome-profiles/wissens-walter` | 9230 |
 | next test channel | `…\.chrome-profiles\<slug>` | 9231+ |
 
 9222–9229 is the Gemini CDP scan range — new channels start at 9230.

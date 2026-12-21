@@ -64,7 +64,7 @@ aufgebaut (nicht Teil dieses Designs).
   `work/prototypes/` sowie `blender-poc/` und `gemini-anim-poc/` werden **nicht** verändert.
 - Werkzeuge: Gemini-App im eigenen Chrome (Port 9333, Profil `%TEMP%\pysio-sprite-chrome`,
   `gemini_gen.mjs`; Ausgabe nativ 1344×756 → Lanczos auf 1920×1080), Python 3.7 + Pillow/numpy/scipy,
-  Node 22, ffmpeg, Blender 4.5.9 LTS portabel (`<tools>\blender-4.5.9-windows-x64\blender.exe`).
+  Node 22, ffmpeg, Blender 4.5.9 LTS portabel (`<TOOLS>/blender-4.5.9-windows-x64/blender.exe`).
 - Kein Geld, keine ElevenLabs-Aufrufe. Nutzer-Chrome auf Port 9222 bleibt unangetastet.
 
 ## 6. Wege (verglichen und entschieden)

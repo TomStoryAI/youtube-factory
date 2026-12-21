@@ -88,8 +88,8 @@ Decken-Formschlüssel. Blender ist nur noch deterministische Bühne: Timing, Hal
 - Kein Geld, keine ElevenLabs-Aufrufe. Gemini nur über eigenen Chrome `:9333` (Profil
   `%TEMP%\pysio-sprite-chrome`); Nutzer-Chrome `:9222` nie anfassen. Gemini-Bilder sparsam: Tageslimit
   beachten, bei „Limit erreicht" hart stoppen und nach Reset weitermachen (s. 7.7).
-- Werkzeuge: Blender 4.5.9 LTS portabel (`<tools>\blender-4.5.9-windows-x64\blender.exe`),
-  Python 3.7 (`<python>/python.exe`) + Pillow/numpy/scipy, Node 22, ffmpeg.
+- Werkzeuge: Blender 4.5.9 LTS portabel (`<TOOLS>/blender-4.5.9-windows-x64/blender.exe`),
+  Python 3.7 (`<PYTHON>/python.exe`) + Pillow/numpy/scipy, Node 22, ffmpeg.
 - Bestehende Ordner `work/art/lookdev/`, `work/references/`, `work/prototypes/`, `work/art/blender-poc/`,
   `work/art/gemini-anim-poc/`, `work/art/sprite-kit/`, `work/art/pilot-aufstehen/`,
   `work/art/aufstehen-proto/` werden **nur gelesen/kopiert, nie geändert**.

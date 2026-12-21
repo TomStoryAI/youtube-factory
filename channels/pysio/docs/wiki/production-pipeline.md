@@ -77,7 +77,7 @@ Second story pass after user dictation feedback (storyboard rebuilt, no ElevenLa
 ## 2026-12-18 — Clean ElevenLabs workspace + complete storyboard
 
 - **Cleanup:** all old Remotion / puppet / South Park / motion-test work moved out of the repo to
-  the sibling archive `<repo>\pysio-archive-2026-12-18\` (nothing deleted;
+  the sibling archive `archive/pysio-2026-12-18/` (nothing deleted;
   recoverable). The repo now contains only what the ElevenLabs workflow needs: script, spoken
   texts, character/look/voices/tree-house bibles, the 12 Gemini look-dev keyframes (raw refs),
   and the ElevenLabs reference/prototype files.

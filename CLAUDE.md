@@ -1,39 +1,16 @@
-# CLAUDE.md — YouTube Factory Monorepo
+# CLAUDE.md
 
-Monorepo für YouTube-Shorts-Kanäle: `channels/<slug>/` (Kanäle),
-`packages/factory/` (geteilte Factory: Dashboard, Stats, Kommentare, OAuth),
-`wiki/` (geteiltes Wissen), `.claude/` (Hooks, Skills, Rules).
+@AGENTS.md
 
-## Wiki zuerst (Context sparen)
+## Claude Code specifics
 
-Das Wiki ist das Gedächtnis dieses Repos. Lies es, bevor du Code oder lange Docs liest:
-
-1. Öffne zuerst `wiki/index.md` — die Übersicht aller geteilten Erkenntnisse (Hooks,
-   Produktion, Release, Plattformen, Formate).
-2. Lies nur die Seiten, die du für die Aufgabe wirklich brauchst (Grep/Read-Ausschnitt
-   statt ganzer Dateien): `wiki/context-und-token-sparen.md`.
-3. Kanal-spezifisches Wissen: `channels/<slug>/docs/wiki/index.md` und
-   `channels/<slug>/content/`.
-
-## Gelerntes zurück ins Wiki
-
-- Geteilte Erkenntnisse → `wiki/<seite>.md` + Eintrag in `wiki/log.md`.
-- Kanal-spezifische Erkenntnisse → `channels/<slug>/docs/wiki/` + dortiges `log.md`.
-- Nie Gelerntes in Skills oder Prompts duplizieren — Skills verweisen aufs Wiki.
-- Bestehende Seiten selektiv patchen, nichts aus Vorlagen neu schreiben.
-- OKF-v0.3-Format: `.claude/rules/wiki.md`; nach Wiki-Änderungen `npm run wiki:check`.
-
-## Befehle (Repo-Root)
-
-```bash
-npm run dashboard      # Multi-Channel-Dashboard (127.0.0.1:4317)
-npm run wiki:check     # OKF-v0.3-Check für alle Kanal-Wikis + wiki/
-npm run typecheck      # tsc in packages/factory, pumper-papst, wissens-walter
-npm run test           # vitest in packages/factory, pumper-papst, wissens-walter
-npm run check          # alles
-```
-
-Kanal-Scripts und npm-Befehle immer im Kanalordner ausführen:
-`cd channels/<slug> && npm run …`. Nie Secrets oder Artefakte committen:
-`.claude/rules/secrets.md`. Vor `git push` das Security-Audit-Gate beachten:
-`.claude/rules/git-push.md`.
+- Rules live in `.claude/rules/` (`channels.md`, `factory.md`, `git-push.md`, `secrets.md`,
+  `wiki.md`); they are loaded by path scope.
+- Project skills: `pumper-papst-factory` (episode production from script to QA-passing MP4) and
+  `pumper-papst-promo` (channel-voice comment promotion). Both defer to `wiki/` for learnings.
+- A `PreToolUse` hook (`.claude/hooks/security-audit-gate.mjs`) blocks `git push` until a passed
+  security audit is recorded for the current `HEAD`:
+  `node .claude/hooks/security-audit-gate.mjs --pass` after running the `security-review` skill.
+  Hook tests: `npm run test:hooks`.
+- Long design work follows the spec → plan → execute flow; specs are in `docs/superpowers/specs/`,
+  plans in `docs/superpowers/plans/`.

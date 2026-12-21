@@ -62,5 +62,4 @@ npm run channel:setup -- wissens-walter --platform youtube
 npm run channel:check -- wissens-walter
 ```
 
-`node_modules` is currently a directory junction to `..\..\channels\pumper-papst\node_modules`
-(same dependency set); run `npm install` here if the two projects should diverge.
+Dependencies are installed once at the repo root via npm workspaces (`npm install`); do not run `npm install` inside the channel folder.

@@ -50,5 +50,4 @@ Weitere Befehle: `npm run episodes`, `npm run episode:check -- 001`,
 
 Nicht committen (per `.gitignore`): `node_modules/`, `build/`, `.cache/`, `episodes/*/final.mp4`,
 `work/audio/vo/*.mp3`, `work/shots/raw/`, `work/shots/picked/`, `work/shots/stills/`,
-`work/captures/`, `.secrets/`. `node_modules` ist eine Junction auf
-`channels/pumper-papst/node_modules`.
+`work/captures/`, `.secrets/`. Abhängigkeiten kommen aus dem Root-`node_modules` (npm workspaces); im Kanalordner kein `npm install` ausführen.

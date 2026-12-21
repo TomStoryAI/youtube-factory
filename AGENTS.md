@@ -1,0 +1,73 @@
+# AGENTS.md — YouTube Factory Monorepo
+
+Canonical guide for AI coding agents in this repository. Tool-specific files (e.g.
+`CLAUDE.md`) import this document.
+
+## What this repo is
+
+A production monorepo for producing, publishing and analysing YouTube Shorts across several
+channels (pumper-papst, wissens-walter, deepbuildlab) — built agent-first: specs → plans → TDD,
+a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
+
+## Repo map
+
+```text
+apps/dashboard/        Local dashboard app (server, page.html/css/js, CLI, tests)
+packages/factory/      Shared library: channel discovery, stats collectors, comments, YouTube OAuth
+channels/<slug>/       Channel projects (content, episodes, wikis, renderer, channel features)
+wiki/                  Shared OKF-v0.3 knowledge (hooks, production, release, formats)
+docs/architecture/     Architecture, non-functional requirements, security model, ADRs
+docs/superpowers/      Design specs and implementation plans for repo-wide changes
+.claude/               Hooks (security audit gate), rules, skills, settings
+```
+
+## Commands (repo root)
+
+```bash
+npm install            # single root install (npm workspaces)
+npm run check          # typecheck + lint + tests (workspaces + hook tests) + wiki:check
+npm run typecheck      # tsc --noEmit in every workspace
+npm run lint           # Biome check
+npm run format         # Biome format --write
+npm run test           # hook tests + vitest in every workspace
+npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
+npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
+```
+
+Channel scripts run in the channel folder: `cd channels/<slug> && npm run …`.
+Never run `npm install` inside a workspace; dependencies live in the root lockfile.
+
+## Wiki first (save context)
+
+The wiki is the repo's memory. Before reading code or long docs:
+
+1. Open `wiki/index.md` — the shared map (hooks, production, release, platforms, formats).
+2. Read only the pages you need (Grep/Read excerpts, not whole files): see
+   `wiki/context-und-token-sparen.md`.
+3. Channel-specific knowledge: `channels/<slug>/docs/wiki/index.md` and `channels/<slug>/content/`.
+
+## Writing learnings back
+
+- Shared learning → `wiki/<page>.md` + entry in `wiki/log.md`.
+- Channel-specific → `channels/<slug>/docs/wiki/` + that bundle's `log.md`.
+- Never duplicate learnings in skills or prompts — skills point to the wiki.
+- Patch existing pages selectively; OKF-v0.3 rules: `.claude/rules/wiki.md`; run
+  `npm run wiki:check` after wiki changes.
+
+## Working rules
+
+- Channel folders: `.claude/rules/channels.md`; shared factory: `.claude/rules/factory.md`.
+- Secrets and local data: `.claude/rules/secrets.md`. Never commit `.secrets/`, tokens,
+  ledgers, third-party snapshots or raw media; keep them local and gitignored.
+- Production has **human gates** (G1 script/look, G2 images, G3 voice, G4 cut, G5 upload). Stop
+  and wait for an explicit human answer at each gate; never claim a stage passed without running
+  its command and reading the output.
+- Non-trivial changes: write or update a spec in `docs/superpowers/specs/` and a plan in
+  `docs/superpowers/plans/`; implement test-first (`TDD`), keep `npm run check` green per commit.
+- Architecture decisions are recorded as ADRs in `docs/architecture/decisions/`.
+- Before `git push`: follow `.claude/rules/git-push.md` (security review + audit gate).
+
+## Commits
+
+Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`), focused changes,
+no secrets or generated artefacts. Keep commit messages in the imperative.

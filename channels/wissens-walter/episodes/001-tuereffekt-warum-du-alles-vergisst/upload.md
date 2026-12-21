@@ -91,7 +91,7 @@ Wissens-Walter – der wahre Grund hinter deinem Alltag. Neue Folge jeden Tag.
 ## Publish later (exact command)
 
 ```powershell
-cd <repo>\wissens-walter
+cd channels/wissens-walter
 npm run episode:release -- 001
 # entspricht: node tools/youtube-upload/upload.mjs 001
 ```
