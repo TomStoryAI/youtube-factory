@@ -9,3 +9,10 @@ build/
 .superpowers/
 *.log
 archive/
+
+# legacy leftover folders from before the monorepo move (locked by another session;
+# canonical locations are channels/pumper-papst, channels/pysio, channels/wissens-walter).
+# Delete the folders on disk, then remove these lines.
+/pumper-papst/
+/pysio/
+/wissens-walter/

@@ -13,8 +13,8 @@ die nötigen Seiten lesen.
 
 ## Kanal
 
-* [Stil-Bibel / Look](../content/bible/look.md) - Stil-Suffix und Vorgaben für Wissens-Walter-Bilder
-* [Stimme](../content/voice.md) - Stimmen-Besetzung
+* [Stil-Bibel / Look](../../content/bible/look.md) - Stil-Suffix und Vorgaben für Wissens-Walter-Bilder
+* [Stimme](../../content/voice.md) - Stimmen-Besetzung
 * [Format-Strategie (geteilt)](../../../../wiki/format-strategy.md) - Format, Marktanalyse 2026, Retention-Mechanik
 * [Kanal-Automatisierung (geteilt)](../../../../wiki/channel-automation.md) - Konto-/Kanal-Anlage, Policies, Human-in-the-loop
 

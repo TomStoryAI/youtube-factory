@@ -162,7 +162,7 @@ youtube/
    - Stage and commit the 30 pending changes on `main` (wiki pages, episodes 008/009 text
      + `work/` json/mp3s/cover.jpg, content ledgers, `character-sheet-prompts.md` files).
      Verify staged files contain no `.secrets`, no large binaries, no ignored dirs.
-   - `youtube-factory` is already clean; `pysio`'s pending work is covered by the plain
+   - `youtube-factory` (already renamed + flattened by a parallel session, changes uncommitted) is imported as-is; `pysio`'s pending work is covered by the plain
      import (step 3); `wissens-walter` has no repo yet.
    - Before importing `pysio` and `wissens-walter`, prepare ignore rules for their
      local-only heavies not covered by the copied `.gitignore`:

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/security-audit-gate.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/security-audit-gate.mjs\"",
             "timeout": 15,
             "onFailure": "block",
             "statusMessage": "Checking security audit gate before push..."
