@@ -11,9 +11,18 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { generateAssets } from './assets.mjs';
+import { writeBrief } from './brief.mjs';
+import {
+  cdpAlive,
+  connect,
+  hasCookie,
+  launchChrome,
+  openTab,
+  writeProfileMarker,
+} from './browser.mjs';
 import {
   CHANNELS_DIR,
-  STUDIO_ROOT,
   channelDir,
   channelFile,
   listChannelSlugs,
@@ -21,11 +30,9 @@ import {
   newChannelTemplate,
   nextFreePort,
   platformSession,
+  STUDIO_ROOT,
   saveChannel,
 } from './config.mjs';
-import { cdpAlive, connect, hasCookie, launchChrome, openTab, writeProfileMarker } from './browser.mjs';
-import { generateAssets } from './assets.mjs';
-import { writeBrief } from './brief.mjs';
 import { runSetup } from './setup.mjs';
 
 const [command, ...rest] = process.argv.slice(2);
@@ -68,17 +75,32 @@ async function cmdList() {
   for (const slug of slugs) {
     const c = loadChannel(slug);
     const yt = c.youtube?.channelId ? `✓ ${c.youtube.channelId}` : '– offen';
-    const ig = c.instagram?.status === 'done' ? `✓ @${c.instagram.account}` : `– offen (@${c.instagram?.account ?? '?'})`;
-    const tt = c.tiktok?.status === 'done' ? `✓ @${c.tiktok.account}` : `– offen (@${c.tiktok?.account ?? '?'})`;
-    console.log(`${slug.padEnd(18)} port ${String(c.cdpPort).padEnd(5)} YT ${yt.padEnd(28)} IG ${ig.padEnd(24)} TT ${tt}`);
+    const ig =
+      c.instagram?.status === 'done'
+        ? `✓ @${c.instagram.account}`
+        : `– offen (@${c.instagram?.account ?? '?'})`;
+    const tt =
+      c.tiktok?.status === 'done'
+        ? `✓ @${c.tiktok.account}`
+        : `– offen (@${c.tiktok?.account ?? '?'})`;
+    console.log(
+      `${slug.padEnd(18)} port ${String(c.cdpPort).padEnd(5)} YT ${yt.padEnd(28)} IG ${ig.padEnd(24)} TT ${tt}`,
+    );
   }
 }
 
 async function cmdNew() {
   const [slug] = positional();
-  const name = arg('name') ?? rest.filter((a) => !a.startsWith('--')).slice(1).join(' ');
+  const name =
+    arg('name') ??
+    rest
+      .filter((a) => !a.startsWith('--'))
+      .slice(1)
+      .join(' ');
   if (!slug || !name) {
-    console.error('usage: node tools/channel/cli.mjs new <slug> "<Name>" [--handle <handle>] [--port 9231]');
+    console.error(
+      'usage: node tools/channel/cli.mjs new <slug> "<Name>" [--handle <handle>] [--port 9231]',
+    );
     process.exit(1);
   }
   if (existsSync(channelFile(slug))) {
@@ -91,7 +113,9 @@ async function cmdNew() {
   saveChannel(slug, channel);
   const assets = await generateAssets(slug);
   const brief = writeBrief(slug);
-  console.log(`created channels/${slug}/channel.json (port ${port}, handle @${handle.replace(/^@/, '')})`);
+  console.log(
+    `created channels/${slug}/channel.json (port ${port}, handle @${handle.replace(/^@/, '')})`,
+  );
   console.log(`  avatar ${assets.avatar}`);
   console.log(`  banner ${assets.banner}`);
   console.log(`  brief  ${brief}`);
@@ -126,8 +150,15 @@ async function cmdLaunch() {
   }
   const url = SITES[site] ?? 'about:blank';
   await launchChrome({ port: session.port, profileDir: session.profileDir, url });
-  console.log(`${channel.name}: Chrome profile ${session.profileDir} | CDP ${session.port} | ${url}`);
-  console.log('Log in / sign up in that window, then run: npm run channel:setup -- ' + slug + ' --platform ' + site);
+  console.log(
+    `${channel.name}: Chrome profile ${session.profileDir} | CDP ${session.port} | ${url}`,
+  );
+  console.log(
+    'Log in / sign up in that window, then run: npm run channel:setup -- ' +
+      slug +
+      ' --platform ' +
+      site,
+  );
 }
 
 async function cmdCheck() {
@@ -144,14 +175,18 @@ async function cmdCheck() {
         try {
           const { browser, context } = await connect(session.port);
           if (platform === 'instagram') {
-            loggedIn = (await hasCookie(context, 'sessionid', 'instagram.com')) ? 'login ✓' : 'login ✗';
+            loggedIn = (await hasCookie(context, 'sessionid', 'instagram.com'))
+              ? 'login ✓'
+              : 'login ✗';
           } else if (platform === 'tiktok') {
             const ok =
               (await hasCookie(context, 'sessionid', 'tiktok.com')) ||
               (await hasCookie(context, 'sessionid_ss', 'tiktok.com'));
             loggedIn = ok ? 'login ✓' : 'login ✗';
           } else {
-            loggedIn = (await hasCookie(context, 'SID', 'google.com')) ? 'google login ✓' : 'google login ?';
+            loggedIn = (await hasCookie(context, 'SID', 'google.com'))
+              ? 'google login ✓'
+              : 'google login ?';
           }
           await browser.close().catch(() => {});
         } catch (error) {

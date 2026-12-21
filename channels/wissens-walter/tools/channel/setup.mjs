@@ -10,19 +10,13 @@
 // captchas, or use SMS-activation services. Instagram/TikTok ToS forbid
 // automated account creation; the human performs signup inside a normal
 // browser window that the script opens for them.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
-import {
-  STUDIO_ROOT,
-  channelDir,
-  loadChannel,
-  platformSession,
-  updatePlatform,
-} from './config.mjs';
-import { cdpAlive, connect, hasCookie, launchChrome, openTab, sleep } from './browser.mjs';
+import { createInterface } from 'node:readline/promises';
 import { writeBrief } from './brief.mjs';
+import { cdpAlive, connect, hasCookie, launchChrome, openTab, sleep } from './browser.mjs';
+import { loadChannel, platformSession, STUDIO_ROOT, updatePlatform } from './config.mjs';
 
 const RULE = '='.repeat(64);
 
@@ -49,7 +43,7 @@ async function ensureConnected(slug, platform) {
 
 const CHANNEL_ID_RE = /UC[0-9A-Za-z_-]{22}/;
 
-async function detectYoutubeChannelId(context, session) {
+async function detectYoutubeChannelId(context, _session) {
   const fromPages = () => {
     for (const page of context.pages()) {
       const match = page.url().match(CHANNEL_ID_RE);
@@ -67,7 +61,9 @@ async function detectYoutubeChannelId(context, session) {
   if (found) return found;
 
   // Studio redirects to the most recently used channel.
-  await page.goto('https://studio.youtube.com', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  await page
+    .goto('https://studio.youtube.com', { waitUntil: 'domcontentloaded', timeout: 60000 })
+    .catch(() => {});
   await sleep(5000);
   found = fromPages();
   if (found) return found;
@@ -89,7 +85,7 @@ async function setupYoutube(slug, rl) {
     if (!(await cdpAlive(session.port))) throw new Error(`CDP port ${session.port} not reachable`);
     const page = await openTab(context, 'https://www.youtube.com/channel_switcher');
     await waitForHuman(rl, 'YouTube Brand-Channel anlegen', [
-      'Chrome ist offen (bestehendes Google-Profil, Port ' + session.port + ').',
+      `Chrome ist offen (bestehendes Google-Profil, Port ${session.port}).`,
       '1. Auf der Seite „Kanal erstellen" / „Create a channel" wählen.',
       '2. Namen und Handle aus setup-brief.html eintragen (npm run channel:assets zeigt die Vorlagen).',
       '3. Falls Captcha oder Telefon-Verifizierung (SMS-Code) kommt: selbst abschließen.',
@@ -111,7 +107,11 @@ async function setupYoutube(slug, rl) {
     }
 
     if (!channelId) {
-      console.log('  YouTube übersprungen — später erneut: npm run channel:setup -- ' + slug + ' --platform youtube');
+      console.log(
+        '  YouTube übersprungen — später erneut: npm run channel:setup -- ' +
+          slug +
+          ' --platform youtube',
+      );
       return false;
     }
 
@@ -123,7 +123,9 @@ async function setupYoutube(slug, rl) {
       updatedAt: new Date().toISOString(),
     });
     console.log(`  ✓ YouTube-Channel-ID gespeichert: ${channelId}`);
-    console.log(`  Tipp: Beschreibung aus setup-brief.html in Studio → Anpassung einfügen (Avatar/Banner aus channels/${slug}/assets/).`);
+    console.log(
+      `  Tipp: Beschreibung aus setup-brief.html in Studio → Anpassung einfügen (Avatar/Banner aus channels/${slug}/assets/).`,
+    );
     try {
       await page.close();
     } catch {
@@ -229,7 +231,9 @@ async function setupInstagram(slug, rl) {
       }
     }
     if (!loggedIn) {
-      console.log('  ⚠ Kein Instagram-Login-Cookie gefunden. Bitte einloggen und erneut ausführen.');
+      console.log(
+        '  ⚠ Kein Instagram-Login-Cookie gefunden. Bitte einloggen und erneut ausführen.',
+      );
       return false;
     }
     console.log('  ✓ Instagram-Login erkannt.');
@@ -267,11 +271,15 @@ async function tryFillTiktok(context, channel) {
   const page = await openTab(context, 'https://www.tiktok.com/profile');
   await sleep(5000);
   try {
-    const edit = page.getByRole('button', { name: /edit profile|profil bearbeiten|bearbeiten|edit/i }).first();
+    const edit = page
+      .getByRole('button', { name: /edit profile|profil bearbeiten|bearbeiten|edit/i })
+      .first();
     if (await edit.count()) {
       await edit.click();
       await sleep(2000);
-      const nickname = page.locator('input[placeholder*="Nickname" i], input[name="nickname"]').first();
+      const nickname = page
+        .locator('input[placeholder*="Nickname" i], input[name="nickname"]')
+        .first();
       if (await nickname.count()) {
         await nickname.fill(channel.name);
         report.push('Name gesetzt');

@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { checkProbe, parseLoudness, type ExpectedSpec } from './check';
+import { checkProbe, type ExpectedSpec, parseLoudness } from './check';
 
 const execFileAsync = promisify(execFile);
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import { PALETTE } from './theme';
 
 it('uses the Pine & Paper palette and drops the old dark-terminal colours', () => {

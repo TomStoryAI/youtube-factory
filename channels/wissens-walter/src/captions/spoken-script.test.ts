@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { expect, it } from 'vitest';
 import { cleanSpokenScript, readSpokenScript } from './spoken-script';
 
 it('drops headings, HTML comments, and blank lines', () => {

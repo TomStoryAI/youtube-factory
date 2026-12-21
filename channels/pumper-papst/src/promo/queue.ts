@@ -47,7 +47,10 @@ export function formatVerdict(verdict: Verdict): string {
   }
 }
 
-function parseStatus(raw: string, id: string): { status: QueueEntry['status']; commentId?: string } {
+function parseStatus(
+  raw: string,
+  id: string,
+): { status: QueueEntry['status']; commentId?: string } {
   const value = raw.trim();
   if (value === 'pending') return { status: 'pending' };
   if (value === 'recorded') return { status: 'recorded' };
@@ -79,7 +82,9 @@ export function parseQueue(md: string): QueueEntry[] {
     try {
       verdict = parseVerdict(fields.get('verdict')!);
     } catch (error) {
-      throw new Error(`queue entry ${id}: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(
+        `queue entry ${id}: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
     const status = parseStatus(fields.get('status')!, id);
     entries.push({
@@ -130,8 +135,7 @@ export function parseQueue(md: string): QueueEntry[] {
 
 export function renderQueue(entries: QueueEntry[]): string {
   const blocks = entries.map((entry) => {
-    const status =
-      entry.status === 'posted' ? `posted: ${entry.commentId ?? ''}` : entry.status;
+    const status = entry.status === 'posted' ? `posted: ${entry.commentId ?? ''}` : entry.status;
     return [
       `## ${entry.id}`,
       `- target: ${entry.targetUrl}`,

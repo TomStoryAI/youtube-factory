@@ -1,9 +1,8 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import type { AddressInfo } from 'node:net';
 import type { Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, expect, it } from 'vitest';
 import { resolveChannel } from '@youtube-factory/factory/channels/config';
 import type { ChannelInfo, RawChannelConfig } from '@youtube-factory/factory/channels/types';
 import { readReplyHistory } from '@youtube-factory/factory/comments/history';
@@ -11,6 +10,7 @@ import { commentsPaths } from '@youtube-factory/factory/comments/paths';
 import type { PostReplyInput } from '@youtube-factory/factory/comments/reply';
 import type { SuggestionComment } from '@youtube-factory/factory/comments/suggest';
 import type { DashboardData, OpenComment } from '@youtube-factory/factory/stats/types';
+import { afterEach, expect, it } from 'vitest';
 import { createDashboardServer } from './server';
 
 const pageHtml = '<!doctype html><title>Dash</title><script>fetch("/api/stats")</script>';

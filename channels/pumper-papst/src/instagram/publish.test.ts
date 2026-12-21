@@ -6,7 +6,7 @@ import type { InstagramClient, InstagramMedia, ReelContainerInput } from './api'
 import type { FetchLike } from './config';
 import type { InstagramHistoryRecord, PublishIntentRecord, PublishRecord } from './history';
 import { readInstagramHistory } from './history';
-import { publishEpisode, preflightEpisode } from './publish';
+import { preflightEpisode, publishEpisode } from './publish';
 import type { TunnelHandle, VideoServer } from './tunnel';
 
 const CAPTION = 'Gott sprach: Noah. Pump mir eine Arche.\nPredigt 001';
@@ -18,7 +18,9 @@ interface Fixture {
   historyFile: string;
 }
 
-function makeFixture(opts: { caption?: boolean; token?: boolean; withFinal?: boolean } = {}): Fixture {
+function makeFixture(
+  opts: { caption?: boolean; token?: boolean; withFinal?: boolean } = {},
+): Fixture {
   const root = mkdtempSync(join(tmpdir(), 'ig-publish-'));
   const episodeDir = join(root, 'episodes', '001-test');
   mkdirSync(episodeDir, { recursive: true });
@@ -27,9 +29,14 @@ function makeFixture(opts: { caption?: boolean; token?: boolean; withFinal?: boo
     '',
     ...(opts.caption === false
       ? ['## Description', 'hello']
-      : ['## Instagram Reel', '', '**Caption:**', ...CAPTION.split('\n').map((line) => `> ${line}`)]),
+      : [
+          '## Instagram Reel',
+          '',
+          '**Caption:**',
+          ...CAPTION.split('\n').map((line) => `> ${line}`),
+        ]),
   ];
-  writeFileSync(join(episodeDir, 'upload.md'), uploadLines.join('\n') + '\n');
+  writeFileSync(join(episodeDir, 'upload.md'), `${uploadLines.join('\n')}\n`);
   const finalPath = join(episodeDir, 'final.mp4');
   if (opts.withFinal !== false) writeFileSync(finalPath, 'video-bytes');
   const tokenFile = join(root, '.secrets', 'instagram-oauth.json');
@@ -56,7 +63,10 @@ function makeFixture(opts: { caption?: boolean; token?: boolean; withFinal?: boo
 
 function writeHistory(fixture: Fixture, records: InstagramHistoryRecord[]): void {
   mkdirSync(dirname(fixture.historyFile), { recursive: true });
-  writeFileSync(fixture.historyFile, records.map((record) => JSON.stringify(record)).join('\n') + '\n');
+  writeFileSync(
+    fixture.historyFile,
+    `${records.map((record) => JSON.stringify(record)).join('\n')}\n`,
+  );
 }
 
 function intentRecord(overrides: Partial<PublishIntentRecord> = {}): PublishIntentRecord {
@@ -138,9 +148,9 @@ describe('preflightEpisode', () => {
     const fixture = makeFixture();
     writeHistory(fixture, [publishRecord()]);
     expect(() => preflightEpisode('001', { root: fixture.root })).toThrow(/already published/);
-    expect(preflightEpisode('001', { root: fixture.root, allowRepost: true }).published?.mediaId).toBe(
-      'MEDIA1',
-    );
+    expect(
+      preflightEpisode('001', { root: fixture.root, allowRepost: true }).published?.mediaId,
+    ).toBe('MEDIA1');
   });
 
   it('refuses an unresolved publish intent unless allowRepost is set', () => {
@@ -150,7 +160,8 @@ describe('preflightEpisode', () => {
       /unresolved publish attempt/,
     );
     expect(
-      preflightEpisode('001', { root: fixture.root, allowRepost: true }).unresolvedIntent?.containerId,
+      preflightEpisode('001', { root: fixture.root, allowRepost: true }).unresolvedIntent
+        ?.containerId,
     ).toBe('CONTAINER1');
   });
 });
@@ -410,9 +421,9 @@ describe('publishEpisode', () => {
         status: 401,
       });
 
-    await expect(
-      publishEpisode(preflight, { ...harness.deps, fetchImpl }),
-    ).rejects.toThrow(/npm run instagram:auth/);
+    await expect(publishEpisode(preflight, { ...harness.deps, fetchImpl })).rejects.toThrow(
+      /npm run instagram:auth/,
+    );
     expect(harness.events).toEqual([]);
     expect(readInstagramHistory(fixture.historyFile)).toEqual([]);
   });
@@ -435,10 +446,9 @@ describe('publishEpisode', () => {
     const fetchImpl: FetchLike = async (url) => {
       fetched.push(url);
       if (url.startsWith('https://graph.instagram.com/refresh_access_token')) {
-        return new Response(
-          JSON.stringify({ access_token: 'new-token', expires_in: 5184000 }),
-          { status: 200 },
-        );
+        return new Response(JSON.stringify({ access_token: 'new-token', expires_in: 5184000 }), {
+          status: 200,
+        });
       }
       if (url.includes('/me')) {
         return new Response(JSON.stringify({ user_id: 'IG123', username: 'pumperpapst' }), {
@@ -452,9 +462,9 @@ describe('publishEpisode', () => {
     expect(harness.containerInputs[0].accessToken).toBe('new-token');
     expect(harness.tokensUsed).toContain('new-token');
     expect(fetched.some((url) => url.includes('/me'))).toBe(true);
-    const saved = JSON.parse(
-      (await import('node:fs')).readFileSync(fixture.tokenFile, 'utf8'),
-    ) as { accessToken: string };
+    const saved = JSON.parse((await import('node:fs')).readFileSync(fixture.tokenFile, 'utf8')) as {
+      accessToken: string;
+    };
     expect(saved.accessToken).toBe('new-token');
   });
 });

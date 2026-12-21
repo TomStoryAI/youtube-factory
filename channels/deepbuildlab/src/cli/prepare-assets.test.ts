@@ -59,9 +59,15 @@ describe('prepareAssets', () => {
         'public/episodes/001-test/work/captions.json',
       ]);
       expect(prepared.join('\n')).not.toMatch(/\b01\b/);
-      expect(existsSync(join(root, 'build/public/episodes/001-test/work/shots/picked/02.png'))).toBe(true);
-      expect(existsSync(join(root, 'build/public/episodes/001-test/work/audio/vo/vo.mp3'))).toBe(true);
-      expect(existsSync(join(root, 'build/public/episodes/001-test/work/captions.json'))).toBe(true);
+      expect(
+        existsSync(join(root, 'build/public/episodes/001-test/work/shots/picked/02.png')),
+      ).toBe(true);
+      expect(existsSync(join(root, 'build/public/episodes/001-test/work/audio/vo/vo.mp3'))).toBe(
+        true,
+      );
+      expect(existsSync(join(root, 'build/public/episodes/001-test/work/captions.json'))).toBe(
+        true,
+      );
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

@@ -6,9 +6,9 @@
  */
 const TOKEN_PATTERNS: RegExp[] = [
   /EAA[A-Za-z0-9_\-|]+/g,
-  /ya29\.[A-Za-z0-9._\-]+/g,
-  /GOCSPX-[A-Za-z0-9_\-]+/g,
-  /1\/\/[A-Za-z0-9._\-]+/g,
+  /ya29\.[A-Za-z0-9._-]+/g,
+  /GOCSPX-[A-Za-z0-9_-]+/g,
+  /1\/\/[A-Za-z0-9._-]+/g,
   /(Bearer\s+)[A-Za-z0-9._~+/=-]+/gi,
   /\b((?:access_token|refresh_token|id_token|client_secret)=)[^&\s"']+/gi,
 ];

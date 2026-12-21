@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { motionStyle } from './motion';
-import { activeCaption } from './captions';
 import type { CaptionPage } from '../captions/group';
+import { activeCaption } from './captions';
+import { motionStyle } from './motion';
 
 describe('motionStyle', () => {
   it('zoomIn starts at scale 1 and ends near scale 1.08', () => {

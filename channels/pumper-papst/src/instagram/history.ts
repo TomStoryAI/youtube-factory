@@ -45,7 +45,7 @@ export function readInstagramHistory(path: string): InstagramHistoryRecord[] {
 export function appendInstagramHistory(path: string, records: InstagramHistoryRecord[]): void {
   if (records.length === 0) return;
   mkdirSync(dirname(path), { recursive: true });
-  appendFileSync(path, records.map((record) => JSON.stringify(record)).join('\n') + '\n');
+  appendFileSync(path, `${records.map((record) => JSON.stringify(record)).join('\n')}\n`);
 }
 
 export function episodeHistoryStatus(

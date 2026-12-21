@@ -1,16 +1,16 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import type { StatementSceneProps } from '../../episodes/scenes';
 import { PALETTE } from '../theme';
 import {
   BeatHead,
   DisplayLines,
+  enter,
   NoteChip,
   PaperBackground,
   SceneContent,
-  StarDoodle,
-  enter,
   type SceneProps,
+  StarDoodle,
 } from './shared';
 
 export const StatementScene: React.FC<SceneProps<StatementSceneProps>> = ({ props }) => {

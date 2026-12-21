@@ -1,5 +1,5 @@
-import React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import type React from 'react';
+import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import type { SceneLine, SceneTone } from '../../episodes/scenes';
 import { DISPLAY_FONT, MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
@@ -23,7 +23,7 @@ export function clamp01(value: number): number {
 
 export function easeOut(value: number): number {
   const p = clamp01(value);
-  return 1 - Math.pow(1 - p, 3);
+  return 1 - (1 - p) ** 3;
 }
 
 /** Frame-based pop-in: opacity + small upward slide/scale over a few frames. */
@@ -133,8 +133,7 @@ export const BeatHead: React.FC<{ eyebrow: string; tag: string }> = ({ eyebrow, 
   );
 };
 
-const STAR_PATH =
-  'M12 2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.5 6.1 20l1.6-6.6L2.5 8.9l6.8-.6z';
+const STAR_PATH = 'M12 2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.5 6.1 20l1.6-6.6L2.5 8.9l6.8-.6z';
 
 export const StarDoodle: React.FC<{ style?: React.CSSProperties; fill?: string }> = ({
   style,
@@ -145,13 +144,7 @@ export const StarDoodle: React.FC<{ style?: React.CSSProperties; fill?: string }
     style={{ position: 'absolute', pointerEvents: 'none', ...style }}
     aria-hidden="true"
   >
-    <path
-      d={STAR_PATH}
-      fill={fill}
-      stroke={PALETTE.ink}
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
+    <path d={STAR_PATH} fill={fill} stroke={PALETTE.ink} strokeWidth="1.8" strokeLinejoin="round" />
   </svg>
 );
 
@@ -238,7 +231,15 @@ export const DisplayLines: React.FC<{
   fontSize: number;
   startFrame?: number;
   stagger?: number;
-}> = ({ lines, highlightIndex, highlightBackground, highlightColor, fontSize, startFrame = 0, stagger = 4 }) => {
+}> = ({
+  lines,
+  highlightIndex,
+  highlightBackground,
+  highlightColor,
+  fontSize,
+  startFrame = 0,
+  stagger = 4,
+}) => {
   const frame = useCurrentFrame();
   return (
     <div

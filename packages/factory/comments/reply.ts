@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { instagramTokenFile, youtubeOwnTokenFile } from '../paths';
-import { ensureToken } from '../youtube/auth';
-import { createYouTubeClient, type FetchLike, type YouTubeClient } from '../youtube/client';
 import { GRAPH_FACEBOOK_BASE } from '../stats/instagram';
 import type { CommentPlatform, OpenComment } from '../stats/types';
+import { ensureToken } from '../youtube/auth';
+import { createYouTubeClient, type FetchLike, type YouTubeClient } from '../youtube/client';
 import { appendReplyHistory } from './history';
 import { commentsPaths } from './paths';
 import { postTikTokReply } from './tiktok-reply';

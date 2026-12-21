@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import {
   AbsoluteFill,
   cancelRender,
@@ -8,11 +9,11 @@ import {
   staticFile,
   useVideoConfig,
 } from 'remotion';
-import type { Episode } from '../episodes/schema';
 import type { CaptionPage } from '../captions/group';
-import { Shot } from './Shot';
-import { Overlays } from './Overlays';
+import type { Episode } from '../episodes/schema';
 import { CaptionOverlay } from './CaptionOverlay';
+import { Overlays } from './Overlays';
+import { Shot } from './Shot';
 
 export type EpisodeProps = Episode & { captions?: CaptionPage[] };
 

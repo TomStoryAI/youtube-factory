@@ -31,7 +31,9 @@ export function channelFile(slug) {
 export function listChannelSlugs() {
   if (!existsSync(CHANNELS_DIR)) return [];
   return readdirSync(CHANNELS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(CHANNELS_DIR, entry.name, 'channel.json')))
+    .filter(
+      (entry) => entry.isDirectory() && existsSync(join(CHANNELS_DIR, entry.name, 'channel.json')),
+    )
     .map((entry) => entry.name)
     .sort();
 }
@@ -39,7 +41,9 @@ export function listChannelSlugs() {
 export function loadChannel(slug = process.env.CHANNEL ?? DEFAULT_CHANNEL) {
   const file = channelFile(slug);
   if (!existsSync(file)) {
-    throw new Error(`channel config not found: ${file} (run: npm run channel:new -- ${slug} "<Name>")`);
+    throw new Error(
+      `channel config not found: ${file} (run: npm run channel:new -- ${slug} "<Name>")`,
+    );
   }
   return JSON.parse(readFileSync(file, 'utf8'));
 }
@@ -58,7 +62,10 @@ export function updatePlatform(slug, platform, patch) {
 }
 
 export function newChannelTemplate({ slug, name, handle, port, bio = '', description = '' }) {
-  const safeHandle = (handle || slug).replace(/^@/, '').replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
+  const safeHandle = (handle || slug)
+    .replace(/^@/, '')
+    .replace(/[^a-zA-Z0-9_]/g, '')
+    .toLowerCase();
   return {
     slug,
     name,
@@ -76,7 +83,10 @@ export function newChannelTemplate({ slug, name, handle, port, bio = '', descrip
     },
     instagram: { account: safeHandle, status: 'todo' },
     tiktok: { account: safeHandle, status: 'todo' },
-    assets: { avatar: `channels/${slug}/assets/avatar.png`, banner: `channels/${slug}/assets/banner.png` },
+    assets: {
+      avatar: `channels/${slug}/assets/avatar.png`,
+      banner: `channels/${slug}/assets/banner.png`,
+    },
   };
 }
 
@@ -104,14 +114,16 @@ export function platformSession(channel, platform, env = process.env) {
   const isYoutubeShared = platform === 'youtube' && block.useSharedGoogleProfile !== false;
   const port = Number(
     env[`${prefix}_CDP_PORT`] ??
-      (isYoutubeShared ? channel.youtube?.cdpPort ?? 9222 : undefined) ??
+      (isYoutubeShared ? (channel.youtube?.cdpPort ?? 9222) : undefined) ??
       block.cdpPort ??
       channel.cdpPort ??
       9222,
   );
   const profileDir =
     env[`${prefix}_CDP_PROFILE`] ??
-    (isYoutubeShared ? channel.youtube?.profileDir ?? join(tmpdir(), 'gemini-cdp-profile') : undefined) ??
+    (isYoutubeShared
+      ? (channel.youtube?.profileDir ?? join(tmpdir(), 'gemini-cdp-profile'))
+      : undefined) ??
     block.profileDir ??
     channel.profileDir ??
     join(profileRoot(), channel.slug);

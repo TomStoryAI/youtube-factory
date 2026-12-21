@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 import { Composition } from 'remotion';
-import { EpisodeVideo, type EpisodeProps } from './Episode';
+import { type EpisodeProps, EpisodeVideo } from './Episode';
 
 const fallbackProps: EpisodeProps = {
   id: '000',

@@ -33,8 +33,16 @@ it('discovers nested channels/*/channel.json sharing the project root', () => {
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   const gamma = join(channelsDir, 'gamma');
-  writeConfig(join(gamma, 'channels', 'g1'), { slug: 'g1', name: 'G1', youtube: { channelId: 'UCG1', status: 'done' } });
-  writeConfig(join(gamma, 'channels', 'g2'), { slug: 'g2', name: 'G2', tiktok: { account: 'g2', status: 'todo' } });
+  writeConfig(join(gamma, 'channels', 'g1'), {
+    slug: 'g1',
+    name: 'G1',
+    youtube: { channelId: 'UCG1', status: 'done' },
+  });
+  writeConfig(join(gamma, 'channels', 'g2'), {
+    slug: 'g2',
+    name: 'G2',
+    tiktok: { account: 'g2', status: 'todo' },
+  });
 
   const result = discoverChannels({ channelsDir, factoryRoot });
   expect(result.errors).toEqual([]);

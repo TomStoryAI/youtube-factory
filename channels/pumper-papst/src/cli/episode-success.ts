@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { resolveEpisodeFolder } from '../episodes/paths';
 import { collectForProject } from '../../../../packages/factory/stats/collect';
+import { resolveEpisodeFolder } from '../episodes/paths';
 import { evaluateSuccess, type SuccessConfig } from '../stats/success';
 
 const id = process.argv[2];
@@ -23,7 +23,9 @@ try {
   const report = evaluateSuccess(data, config);
 
   if (report.status === 'not-published') {
-    console.log(`Predigt ${id}: noch nicht auf allen erwarteten Plattformen veröffentlicht — kein Urteil.`);
+    console.log(
+      `Predigt ${id}: noch nicht auf allen erwarteten Plattformen veröffentlicht — kein Urteil.`,
+    );
     process.exit(2);
   }
 
@@ -37,7 +39,11 @@ try {
       `${metric.pass ? 'PASS' : 'FAIL'}  ${metric.platform.padEnd(9)} ${metric.metric.padEnd(12)} ${actual.padStart(8)}  (Ziel ≥ ${metric.target})`,
     );
   }
-  console.log(report.pass ? `ERFOLG: Predigt ${id} trifft alle vorab festgelegten Ziele.` : `NICHT ERFOLGT: mindestens ein Ziel verfehlt.`);
+  console.log(
+    report.pass
+      ? `ERFOLG: Predigt ${id} trifft alle vorab festgelegten Ziele.`
+      : `NICHT ERFOLGT: mindestens ein Ziel verfehlt.`,
+  );
   process.exit(report.pass ? 0 : 1);
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));

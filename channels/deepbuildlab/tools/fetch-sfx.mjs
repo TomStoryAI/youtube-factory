@@ -13,7 +13,15 @@
  * objects; without it the default episode-001 cue list is used.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 
 const API = 'https://api.openverse.org/v1/audio/';
@@ -25,7 +33,8 @@ if (cuesIndex >= 0 && !cuesPath) {
 
   process.exit(1);
 }
-const EPISODE = args.find((arg, index) => index !== cuesIndex + 1 && !arg.startsWith('--')) ?? '001';
+const EPISODE =
+  args.find((arg, index) => index !== cuesIndex + 1 && !arg.startsWith('--')) ?? '001';
 const episodeFolder = readdirSync('episodes', { withFileTypes: true })
   .filter((e) => e.isDirectory() && (e.name === EPISODE || e.name.startsWith(`${EPISODE}-`)))
   .map((e) => e.name)[0];
@@ -44,13 +53,48 @@ const ffprobe = existsSync('node_modules/.bin/ffprobe.exe')
   : 'ffprobe';
 
 const defaultCues = [
-  { cue: 'thunder', query: 'thunder rumbling', min: 1, max: 25, out: 4.5, prefer: 'Thunder rumbling' },
+  {
+    cue: 'thunder',
+    query: 'thunder rumbling',
+    min: 1,
+    max: 25,
+    out: 4.5,
+    prefer: 'Thunder rumbling',
+  },
   { cue: 'grunt', query: 'swing grunt', min: 0.3, max: 4, out: 0.9, prefer: 'Swing grunt' },
-  { cue: 'choir', query: 'choir single chord', min: 2, max: 12, out: 3.5, prefer: 'Choir of Voices' },
+  {
+    cue: 'choir',
+    query: 'choir single chord',
+    min: 2,
+    max: 12,
+    out: 3.5,
+    prefer: 'Choir of Voices',
+  },
   { cue: 'slap', query: 'slap', min: 0.2, max: 3, out: 0.5, prefer: 'Slap 3' },
-  { cue: 'sizzle', query: 'sizzling frying pan', min: 2, max: 35, out: 3.5, prefer: 'Frying Pan Sizzle' },
-  { cue: 'footsteps', query: 'footsteps wooden floor', min: 2, max: 12, out: 2.5, prefer: 'Footsteps on Wooden Floor' },
-  { cue: 'flood', query: 'rapidly flowing water', min: 2, max: 25, out: 4, prefer: 'Rapidly Flowing Water' },
+  {
+    cue: 'sizzle',
+    query: 'sizzling frying pan',
+    min: 2,
+    max: 35,
+    out: 3.5,
+    prefer: 'Frying Pan Sizzle',
+  },
+  {
+    cue: 'footsteps',
+    query: 'footsteps wooden floor',
+    min: 2,
+    max: 12,
+    out: 2.5,
+    prefer: 'Footsteps on Wooden Floor',
+  },
+  {
+    cue: 'flood',
+    query: 'rapidly flowing water',
+    min: 2,
+    max: 25,
+    out: 4,
+    prefer: 'Rapidly Flowing Water',
+  },
   { cue: 'bass-drop', query: 'bass drop', min: 0.5, max: 10, out: 1.8, prefer: 'Bass Drop Huge' },
 ];
 
@@ -76,9 +120,13 @@ function durationOf(file) {
 }
 
 function peakDb(file) {
-  const result = spawnSync(ffmpeg, ['-hide_banner', '-i', file, '-af', 'volumedetect', '-f', 'null', '-'], {
-    encoding: 'utf8',
-  });
+  const result = spawnSync(
+    ffmpeg,
+    ['-hide_banner', '-i', file, '-af', 'volumedetect', '-f', 'null', '-'],
+    {
+      encoding: 'utf8',
+    },
+  );
   const match = /max_volume:\s*(-?[\d.]+) dB/.exec(result.stderr ?? '');
   return match ? Number(match[1]) : null;
 }
@@ -140,7 +188,9 @@ for (const { cue, query, min, max, out, prefer } of cues) {
   });
   const pool = inRange.length > 0 ? inRange : all;
   const preferred = pool.find((r) =>
-    String(r.title ?? '').toLowerCase().includes(prefer.toLowerCase()),
+    String(r.title ?? '')
+      .toLowerCase()
+      .includes(prefer.toLowerCase()),
   );
   const sound = preferred ?? pool[0];
 

@@ -27,7 +27,9 @@ for (const bundle of bundles) {
   }
   console.log(`${bundle.label} ok: ${report.concepts.length} concepts`);
   for (const concept of report.concepts) {
-    console.log(`- ${bundle.label}: ${concept.id} (${concept.type}) [${concept.trust}] ${concept.status}`);
+    console.log(
+      `- ${bundle.label}: ${concept.id} (${concept.type}) [${concept.trust}] ${concept.status}`,
+    );
   }
 }
 if (failed) process.exit(1);

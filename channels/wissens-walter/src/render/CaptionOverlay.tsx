@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { CaptionPage } from '../captions/group';
 import { activeCaption, SAFE } from './captions';
@@ -20,7 +20,7 @@ export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) =>
   // Tiny entrance pop per caption page (scale + slide up over 4 frames).
   const pageStartFrame = (page.startMs / 1000) * fps;
   const enter = Math.min(1, Math.max(0, (frame - pageStartFrame) / 4));
-  const enterEase = 1 - Math.pow(1 - enter, 3);
+  const enterEase = 1 - (1 - enter) ** 3;
 
   const tokens = page.tokens ?? [];
   let activeIndex = -1;

@@ -34,7 +34,8 @@ for (const part of parts) {
     body = body.replace(/\s*\+\s*Style suffix\.?\s*$/i, '').trim();
     if (!body.includes('vertical 9:16')) body = `${body} ${styleSuffix}`;
   }
-  if (!body.includes(styleSuffix)) throw new Error(`${file}: style suffix missing after extraction`);
+  if (!body.includes(styleSuffix))
+    throw new Error(`${file}: style suffix missing after extraction`);
   const name = file.replace(/\.png$/, '.txt');
   writeFileSync(join(outDir, name), `${body}\n`);
   console.log(`${name} (${body.length} chars)`);

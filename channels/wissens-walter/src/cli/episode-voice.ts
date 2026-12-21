@@ -60,7 +60,9 @@ try {
     .map((line) => line.trim())
     .filter((line) => line.length > 0);
 
-  console.log(`raw ${before.toFixed(2)}s -> vo ${after.toFixed(2)}s (target ${plan.targetDuration}s)`);
+  console.log(
+    `raw ${before.toFixed(2)}s -> vo ${after.toFixed(2)}s (target ${plan.targetDuration}s)`,
+  );
   console.log(`first: ${lines[0] ?? '(empty spoken script)'}`);
   console.log(`last:  ${lines.at(-1) ?? '(empty spoken script)'}`);
 } catch (error) {

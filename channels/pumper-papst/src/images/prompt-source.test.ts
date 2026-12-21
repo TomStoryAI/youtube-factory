@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { expect, it } from 'vitest';
 import { episodePaths } from '../episodes/paths';
 import type { EpisodePlan } from '../episodes/plan';
-import { applyPromptSheet, parsePromptSheet, renderPromptSheet } from './prompts';
 import { ensurePromptSheet, refreshPromptSheet, syncPromptsFromSheet } from './prompt-source';
+import { applyPromptSheet, parsePromptSheet, renderPromptSheet } from './prompts';
 
 const suffix = 'vertical 9:16, no text';
 const makePlan = (): EpisodePlan => ({

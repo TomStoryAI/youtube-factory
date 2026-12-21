@@ -49,9 +49,15 @@ export interface YouTubeClient {
     params: { query: string; publishedAfter: string; maxResults: number },
   ): Promise<string[]>;
   getVideos(token: string, ids: string[]): Promise<VideoDetails[]>;
-  getTopComments(token: string, videoId: string): Promise<{ disabled: boolean; comments: TopComment[] }>;
+  getTopComments(
+    token: string,
+    videoId: string,
+  ): Promise<{ disabled: boolean; comments: TopComment[] }>;
   insertComment(token: string, videoId: string, text: string): Promise<string>;
-  getCommentStats(token: string, commentId: string): Promise<{ likeCount: number; replyCount: number }>;
+  getCommentStats(
+    token: string,
+    commentId: string,
+  ): Promise<{ likeCount: number; replyCount: number }>;
   getUploadsVideoIds(token: string, channelId: string): Promise<string[]>;
   getCommentChannelId(token: string, commentId: string): Promise<string>;
   listVideoComments(token: string, videoId: string): Promise<VideoComments>;
@@ -222,7 +228,9 @@ export function createYouTubeClient(fetchImpl: FetchLike = fetch): YouTubeClient
         pageInfo?: { totalResults?: number };
         items?: unknown[];
       };
-      const replyCount = Number(repliesBody.pageInfo?.totalResults ?? repliesBody.items?.length ?? 0);
+      const replyCount = Number(
+        repliesBody.pageInfo?.totalResults ?? repliesBody.items?.length ?? 0,
+      );
       return { likeCount, replyCount };
     },
 

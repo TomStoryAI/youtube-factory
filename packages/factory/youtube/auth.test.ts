@@ -65,7 +65,13 @@ describe('exchangeCode', () => {
         { status: 200 },
       );
     };
-    const result = await exchangeCode(client, 'code1', 'http://127.0.0.1:1234/oauth2/callback', fetchImpl, now);
+    const result = await exchangeCode(
+      client,
+      'code1',
+      'http://127.0.0.1:1234/oauth2/callback',
+      fetchImpl,
+      now,
+    );
     expect(seen!.url).toBe('https://oauth2.googleapis.com/token');
     expect(seen!.params.get('grant_type')).toBe('authorization_code');
     expect(seen!.params.get('code')).toBe('code1');
@@ -87,7 +93,9 @@ describe('refreshAccessToken', () => {
     let params: URLSearchParams | null = null;
     const fetchImpl: FetchLike = async (_url, init) => {
       params = new URLSearchParams(String(init?.body));
-      return new Response(JSON.stringify({ access_token: 'at2', expires_in: 3600 }), { status: 200 });
+      return new Response(JSON.stringify({ access_token: 'at2', expires_in: 3600 }), {
+        status: 200,
+      });
     };
     const result = await refreshAccessToken(store(), fetchImpl, now);
     expect(params!.get('grant_type')).toBe('refresh_token');

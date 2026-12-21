@@ -10,10 +10,12 @@ it('trims leading silence and tightens every pause', () => {
 
 it('fails a VO that is still too long and suggests atempo', async () => {
   const probes = [70, 70];
-  await expect(normalizeVoice(
-    { input: 'raw.mp3', output: 'vo.mp3', targetDurationSec: 58, force: true },
-    { run: async () => ({ stdout: '', stderr: '' }), probe: async () => probes.shift()! },
-  )).rejects.toThrow(/70\.00.*--atempo 1\.21/);
+  await expect(
+    normalizeVoice(
+      { input: 'raw.mp3', output: 'vo.mp3', targetDurationSec: 58, force: true },
+      { run: async () => ({ stdout: '', stderr: '' }), probe: async () => probes.shift()! },
+    ),
+  ).rejects.toThrow(/70\.00.*--atempo 1\.21/);
 });
 
 it('returns before and after durations', async () => {

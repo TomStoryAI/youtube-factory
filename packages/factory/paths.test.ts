@@ -2,12 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import {
-  commentsVoiceFile,
-  instagramTokenFile,
-  repoRoot,
-  youtubeOwnTokenFile,
-} from './paths';
+import { commentsVoiceFile, instagramTokenFile, repoRoot, youtubeOwnTokenFile } from './paths';
 
 it('returns expected posix paths for root variants', () => {
   for (const [root, prefix] of [
@@ -23,7 +18,10 @@ it('returns expected posix paths for root variants', () => {
 
 it('walks up to the directory whose package.json declares workspaces', () => {
   const root = mkdtempSync(join(tmpdir(), 'yf-repo-'));
-  writeFileSync(join(root, 'package.json'), JSON.stringify({ name: 'root', workspaces: ['apps/*'] }));
+  writeFileSync(
+    join(root, 'package.json'),
+    JSON.stringify({ name: 'root', workspaces: ['apps/*'] }),
+  );
   const nested = join(root, 'apps', 'dashboard', 'src');
   mkdirSync(nested, { recursive: true });
 

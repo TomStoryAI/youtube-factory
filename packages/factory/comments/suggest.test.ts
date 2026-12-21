@@ -5,12 +5,12 @@ import { expect, it } from 'vitest';
 import { commentsPaths } from './paths';
 import {
   buildSystemPrompt,
+  type ClaudeRunOutput,
   commentKey,
   parseSuggestions,
-  suggestComments,
-  type ClaudeRunOutput,
   type RunClaude,
   type SuggestionComment,
+  suggestComments,
 } from './suggest';
 
 function tempRoot(): string {
@@ -97,12 +97,22 @@ it('reuses cached suggestions without calling claude again', async () => {
       { key: 'instagram:c2', text: 'Zwei' },
     ]),
   );
-  await suggestComments({ channelName: 'Pumper Papst', root, comments, runClaude: first.runClaude });
+  await suggestComments({
+    channelName: 'Pumper Papst',
+    root,
+    comments,
+    runClaude: first.runClaude,
+  });
 
   const second = stubRun(() => {
     throw new Error('must not be called');
   });
-  const result = await suggestComments({ channelName: 'Pumper Papst', root, comments, runClaude: second.runClaude });
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
+    root,
+    comments,
+    runClaude: second.runClaude,
+  });
 
   expect(second.calls).toHaveLength(0);
   expect(result.suggestions).toEqual({ 'youtube:c1': 'Eins', 'instagram:c2': 'Zwei' });
@@ -112,7 +122,8 @@ it('reuses cached suggestions without calling claude again', async () => {
 
 it('regenerates only the requested comment', async () => {
   const root = tempRoot();
-  await suggestComments({ channelName: 'Pumper Papst',
+  await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     runClaude: stubRun(() =>
@@ -124,7 +135,8 @@ it('regenerates only the requested comment', async () => {
   });
 
   const regen = stubRun(() => output([{ key: 'youtube:c1', text: 'Neu eins' }], 0.0008));
-  const result = await suggestComments({ channelName: 'Pumper Papst',
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     regenerateKeys: ['youtube:c1'],
@@ -147,7 +159,8 @@ it('regenerates only the requested comment', async () => {
 
 it('prunes cached suggestions for comments that are no longer open', async () => {
   const root = tempRoot();
-  await suggestComments({ channelName: 'Pumper Papst',
+  await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     runClaude: stubRun(() =>
@@ -158,7 +171,8 @@ it('prunes cached suggestions for comments that are no longer open', async () =>
     ).runClaude,
   });
 
-  await suggestComments({ channelName: 'Pumper Papst',
+  await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments: [comments[0]],
     runClaude: stubRun(() => {
@@ -175,7 +189,8 @@ it('prunes cached suggestions for comments that are no longer open', async () =>
 
 it('keeps the previous cached suggestion and reports an error on unparseable output', async () => {
   const root = tempRoot();
-  await suggestComments({ channelName: 'Pumper Papst',
+  await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     runClaude: stubRun(() =>
@@ -186,11 +201,13 @@ it('keeps the previous cached suggestion and reports an error on unparseable out
     ).runClaude,
   });
 
-  const result = await suggestComments({ channelName: 'Pumper Papst',
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     regenerateKeys: ['youtube:c1'],
-    runClaude: stubRun(() => ({ result: 'not json', totalCostUsd: 0, model: 'haiku-test' })).runClaude,
+    runClaude: stubRun(() => ({ result: 'not json', totalCostUsd: 0, model: 'haiku-test' }))
+      .runClaude,
   });
 
   expect(result.errors['youtube:c1']).toBe('Invalid suggestion output');
@@ -200,7 +217,8 @@ it('keeps the previous cached suggestion and reports an error on unparseable out
 
 it('reports missing replies as per-comment errors', async () => {
   const root = tempRoot();
-  const result = await suggestComments({ channelName: 'Pumper Papst',
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     runClaude: stubRun(() => output([{ key: 'youtube:c1', text: 'Nur eins' }])).runClaude,
@@ -211,7 +229,8 @@ it('reports missing replies as per-comment errors', async () => {
 
 it('keeps the cache intact when the claude call fails', async () => {
   const root = tempRoot();
-  await suggestComments({ channelName: 'Pumper Papst',
+  await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     runClaude: stubRun(() =>
@@ -222,7 +241,8 @@ it('keeps the cache intact when the claude call fails', async () => {
     ).runClaude,
   });
 
-  const result = await suggestComments({ channelName: 'Pumper Papst',
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments,
     regenerateKeys: ['youtube:c1'],
@@ -242,7 +262,7 @@ it('parses structuredOutput, trims and caps suggestion text', () => {
     {
       result: 'ignored',
       structuredOutput: {
-        replies: [{ key: 'youtube:c1', text: '  ' + 'x'.repeat(300) + '  ' }],
+        replies: [{ key: 'youtube:c1', text: `  ${'x'.repeat(300)}  ` }],
       },
       totalCostUsd: 0,
       model: 'haiku-test',
@@ -267,7 +287,11 @@ it('builds the system prompt from wiki voice rules without frontmatter', () => {
   );
 
   const sharedWikiDir = join(root, 'shared-wiki');
-  const prompt = buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: root, sharedWikiDir });
+  const prompt = buildSystemPrompt({
+    channelName: 'Pumper Papst',
+    projectRoot: root,
+    sharedWikiDir,
+  });
   expect(prompt).toContain('Pumper Papst');
   expect(prompt).toContain('Wheymen');
   expect(prompt).toContain('Genesis 1337');
@@ -276,7 +300,11 @@ it('builds the system prompt from wiki voice rules without frontmatter', () => {
   expect(prompt).toContain('JSON');
 
   expect(
-    buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: 'does/not/exist', sharedWikiDir }),
+    buildSystemPrompt({
+      channelName: 'Pumper Papst',
+      projectRoot: 'does/not/exist',
+      sharedWikiDir,
+    }),
   ).toContain('Pumper Papst');
   expect(commentKey('youtube', 'c1')).toBe('youtube:c1');
 });
@@ -338,7 +366,8 @@ it('writes a corrupt cache file away safely on read', async () => {
   mkdirSync(paths.dir, { recursive: true });
   writeFileSync(paths.suggestions, '{not json');
 
-  const result = await suggestComments({ channelName: 'Pumper Papst',
+  const result = await suggestComments({
+    channelName: 'Pumper Papst',
     root,
     comments: [comments[0]],
     runClaude: stubRun(() => output([{ key: 'youtube:c1', text: 'Frisch' }])).runClaude,

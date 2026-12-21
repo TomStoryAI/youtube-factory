@@ -1,14 +1,14 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
-  portCandidates,
+  acquireLock,
+  isLockAlive,
   isPageBusyState,
   pickTarget,
-  acquireLock,
+  portCandidates,
   releaseLock,
-  isLockAlive,
 } from './cdp.mjs';
 
 const port = (p, overrides = {}) => ({
@@ -46,7 +46,9 @@ describe('isPageBusyState', () => {
 
   it('treats an active Nano Banana generation veil as busy while no response is ready', () => {
     expect(isPageBusyState({ stop: false, veil: true, ready: false })).toBe(true);
-    expect(isPageBusyState({ stop: false, veil: false, generatingText: true, ready: false })).toBe(true);
+    expect(isPageBusyState({ stop: false, veil: false, generatingText: true, ready: false })).toBe(
+      true,
+    );
   });
 
   it('does not treat a finished response with a stuck veil as busy', () => {
@@ -59,7 +61,11 @@ describe('pickTarget', () => {
 
   it('uses a free Gemini tab on the preferred Chrome', () => {
     const statuses = {
-      ports: [port(9222), port(9223, { reachable: false, hasGeminiPage: false, signedIn: false }), port(9224, { reachable: false, hasGeminiPage: false, signedIn: false })],
+      ports: [
+        port(9222),
+        port(9223, { reachable: false, hasGeminiPage: false, signedIn: false }),
+        port(9224, { reachable: false, hasGeminiPage: false, signedIn: false }),
+      ],
       targets: [target(9222, 'T1')],
     };
     expect(pickTarget(statuses, candidates)).toEqual({ action: 'use', port: 9222, targetId: 'T1' });
@@ -70,9 +76,17 @@ describe('pickTarget', () => {
       ports: [port(9222)],
       targets: [target(9222, 'T1', { busy: true })],
     };
-    expect(pickTarget(statuses, candidates)).toEqual({ action: 'newtab', port: 9222, targetId: null });
+    expect(pickTarget(statuses, candidates)).toEqual({
+      action: 'newtab',
+      port: 9222,
+      targetId: null,
+    });
     const locked = { ports: [port(9222)], targets: [target(9222, 'T1', { locked: true })] };
-    expect(pickTarget(locked, candidates)).toEqual({ action: 'newtab', port: 9222, targetId: null });
+    expect(pickTarget(locked, candidates)).toEqual({
+      action: 'newtab',
+      port: 9222,
+      targetId: null,
+    });
   });
 
   it('picks a free second tab on the same Chrome before opening another window', () => {
@@ -96,15 +110,25 @@ describe('pickTarget', () => {
       ports: [port(9222, { signedIn: false })],
       targets: [target(9222, 'T1', { signedOut: true })],
     };
-    expect(pickTarget(statuses, candidates)).toEqual({ action: 'launch', port: 9223, targetId: null });
+    expect(pickTarget(statuses, candidates)).toEqual({
+      action: 'launch',
+      port: 9223,
+      targetId: null,
+    });
   });
 
   it('launches Chrome on the preferred port when nothing is running', () => {
     const statuses = {
-      ports: candidates.map((p) => port(p, { reachable: false, hasGeminiPage: false, signedIn: false })),
+      ports: candidates.map((p) =>
+        port(p, { reachable: false, hasGeminiPage: false, signedIn: false }),
+      ),
       targets: [],
     };
-    expect(pickTarget(statuses, candidates)).toEqual({ action: 'launch', port: 9222, targetId: null });
+    expect(pickTarget(statuses, candidates)).toEqual({
+      action: 'launch',
+      port: 9222,
+      targetId: null,
+    });
   });
 
   it('reports the account-wide limit instead of opening another window', () => {
@@ -112,15 +136,27 @@ describe('pickTarget', () => {
       ports: [port(9222)],
       targets: [target(9222, 'T1', { limitShown: true })],
     };
-    expect(pickTarget(statuses, candidates)).toEqual({ action: 'limit', port: 9222, targetId: 'T1' });
+    expect(pickTarget(statuses, candidates)).toEqual({
+      action: 'limit',
+      port: 9222,
+      targetId: 'T1',
+    });
   });
 
   it('returns none when every port is occupied and no window can be opened', () => {
     const statuses = {
-      ports: [port(9222, { signedIn: false }), port(9223, { hasGeminiPage: false }), port(9224, { hasGeminiPage: false })],
+      ports: [
+        port(9222, { signedIn: false }),
+        port(9223, { hasGeminiPage: false }),
+        port(9224, { hasGeminiPage: false }),
+      ],
       targets: [target(9222, 'T1', { signedOut: true })],
     };
-    expect(pickTarget(statuses, candidates)).toEqual({ action: 'none', port: null, targetId: null });
+    expect(pickTarget(statuses, candidates)).toEqual({
+      action: 'none',
+      port: null,
+      targetId: null,
+    });
   });
 });
 

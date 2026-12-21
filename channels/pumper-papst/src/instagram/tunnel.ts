@@ -1,4 +1,4 @@
-import { spawn as nodeSpawn, type ChildProcess } from 'node:child_process';
+import { type ChildProcess, spawn as nodeSpawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -98,11 +98,10 @@ export function startQuickTunnel(
   const spawnImpl = opts.spawnImpl ?? nodeSpawn;
 
   return new Promise<TunnelHandle>((resolve, reject) => {
-    const child: ChildProcess = spawnImpl(
-      bin,
-      ['tunnel', '--url', localUrl, '--no-autoupdate'],
-      { stdio: ['ignore', 'pipe', 'pipe'], shell: false },
-    );
+    const child: ChildProcess = spawnImpl(bin, ['tunnel', '--url', localUrl, '--no-autoupdate'], {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      shell: false,
+    });
     let output = '';
     let settled = false;
     let timer: NodeJS.Timeout | undefined;
@@ -157,7 +156,8 @@ export function startQuickTunnel(
       });
     };
 
-    const onError = (error: Error) => fail(new Error(`cloudflared failed to start: ${error.message}`));
+    const onError = (error: Error) =>
+      fail(new Error(`cloudflared failed to start: ${error.message}`));
     const onExit = (code: number | null, signal: NodeJS.Signals | null) =>
       fail(
         new Error(

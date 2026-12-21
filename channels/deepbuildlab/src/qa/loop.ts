@@ -31,7 +31,11 @@ export function parseVolumedetect(stderr: string): { maxVolumeDb: number } {
 
 function tail(error: unknown): string {
   const candidate = error as { stderr?: string; message?: string };
-  return (candidate.stderr || candidate.message || String(error)).trim().split(/\r?\n/).slice(-5).join('\n');
+  return (candidate.stderr || candidate.message || String(error))
+    .trim()
+    .split(/\r?\n/)
+    .slice(-5)
+    .join('\n');
 }
 
 /**
@@ -53,25 +57,55 @@ export async function checkLoopSeam(
 
     try {
       await execFileAsync('ffmpeg', [
-        '-hide_banner', '-loglevel', 'error', '-y', '-i', file,
-        '-vf', 'select=eq(n\\,0)', '-vframes', '1', firstFrame,
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-y',
+        '-i',
+        file,
+        '-vf',
+        'select=eq(n\\,0)',
+        '-vframes',
+        '1',
+        firstFrame,
       ]);
       await execFileAsync('ffmpeg', [
-        '-hide_banner', '-loglevel', 'error', '-y', '-i', file,
-        '-vf', `select=eq(n\\,${lastIndex})`, '-vframes', '1', lastFrame,
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-y',
+        '-i',
+        file,
+        '-vf',
+        `select=eq(n\\,${lastIndex})`,
+        '-vframes',
+        '1',
+        lastFrame,
       ]);
       const ssimRun = await execFileAsync('ffmpeg', [
-        '-hide_banner', '-i', firstFrame, '-i', lastFrame,
-        '-lavfi', 'ssim', '-f', 'null', '-',
+        '-hide_banner',
+        '-i',
+        firstFrame,
+        '-i',
+        lastFrame,
+        '-lavfi',
+        'ssim',
+        '-f',
+        'null',
+        '-',
       ]).catch((error: { stderr?: string }) => ({ stderr: error.stderr ?? '' }));
       let ssim: number | undefined;
       try {
         ssim = parseSsim(ssimRun.stderr ?? '');
       } catch (error) {
-        failures.push(`frame 0 vs frame ${lastIndex}: ${error instanceof Error ? error.message : String(error)}`);
+        failures.push(
+          `frame 0 vs frame ${lastIndex}: ${error instanceof Error ? error.message : String(error)}`,
+        );
       }
       if (ssim !== undefined && ssim < MIN_SSIM) {
-        failures.push(`loop seam SSIM ${ssim.toFixed(4)} is below ${MIN_SSIM} (frame 0 vs frame ${lastIndex})`);
+        failures.push(
+          `loop seam SSIM ${ssim.toFixed(4)} is below ${MIN_SSIM} (frame 0 vs frame ${lastIndex})`,
+        );
       }
     } catch (error) {
       failures.push(`frame comparison failed: ${tail(error)}`);
@@ -79,8 +113,16 @@ export async function checkLoopSeam(
 
     try {
       const audioRun = await execFileAsync('ffmpeg', [
-        '-hide_banner', '-sseof', '-0.1', '-i', file,
-        '-af', 'volumedetect', '-f', 'null', '-',
+        '-hide_banner',
+        '-sseof',
+        '-0.1',
+        '-i',
+        file,
+        '-af',
+        'volumedetect',
+        '-f',
+        'null',
+        '-',
       ]).catch((error: { stderr?: string }) => ({ stderr: error.stderr ?? '' }));
       const { maxVolumeDb } = parseVolumedetect(audioRun.stderr ?? '');
       if (maxVolumeDb < MIN_AUDIO_MAX_DB) {
@@ -89,7 +131,9 @@ export async function checkLoopSeam(
         );
       }
     } catch (error) {
-      failures.push(`audio seam check failed: ${error instanceof Error ? error.message : String(error)}`);
+      failures.push(
+        `audio seam check failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

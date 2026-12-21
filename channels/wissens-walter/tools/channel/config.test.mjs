@@ -19,7 +19,12 @@ const channel = {
 
 describe('channel config', () => {
   it('gives every new channel its own profile and port outside the Gemini scan range', () => {
-    const created = newChannelTemplate({ slug: 'test-kanal', name: 'Test', handle: '@Test.Kanal!', port: 9231 });
+    const created = newChannelTemplate({
+      slug: 'test-kanal',
+      name: 'Test',
+      handle: '@Test.Kanal!',
+      port: 9231,
+    });
     expect(created.cdpPort).toBe(9231);
     expect(created.cdpPort).toBeGreaterThanOrEqual(9230);
     expect(created.profileDir).toContain('.chrome-profiles');
@@ -49,7 +54,11 @@ describe('channel config', () => {
   });
 
   it('lets IG_*/TT_*/YT_* env overrides win', () => {
-    const ig = platformSession(channel, 'instagram', { IG_CDP_PORT: '9999', IG_CDP_PROFILE: 'X', IG_ACCOUNT: '@other' });
+    const ig = platformSession(channel, 'instagram', {
+      IG_CDP_PORT: '9999',
+      IG_CDP_PROFILE: 'X',
+      IG_ACCOUNT: '@other',
+    });
     expect(ig).toEqual({ port: 9999, profileDir: 'X', account: 'other' });
     const yt = platformSession(channel, 'youtube', { YT_CDP_PORT: '9333' });
     expect(yt.port).toBe(9333);

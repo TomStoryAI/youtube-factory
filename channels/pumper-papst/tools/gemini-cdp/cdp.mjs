@@ -8,6 +8,8 @@
 // with a copied profile does not stay signed in (Google's session is bound to
 // the browser), so a new window in the existing Chrome is the reliable second
 // worker. Every target/tab gets its own lock file and download directory.
+
+import { spawn } from 'node:child_process';
 import {
   existsSync,
   mkdirSync,
@@ -17,14 +19,12 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs';
-import { spawn } from 'node:child_process';
-import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 export const PORT_START = 9222;
 export const PORT_SPAN = 8;
-export const DEFAULT_CHROME =
-  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe';
+export const DEFAULT_CHROME = 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -120,7 +120,11 @@ export function isLockAlive(key, dir = lockDir()) {
 export function acquireLock(key, meta = {}, dir = lockDir()) {
   mkdirSync(dir, { recursive: true });
   const file = lockFile(key, dir);
-  const payload = JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString(), ...meta });
+  const payload = JSON.stringify({
+    pid: process.pid,
+    startedAt: new Date().toISOString(),
+    ...meta,
+  });
   try {
     writeFileSync(file, payload, { flag: 'wx' });
     return true;
@@ -158,8 +162,22 @@ async function openWs(wsUrl, timeoutMs = 8000) {
   const ws = new WebSocket(wsUrl);
   await new Promise((res, rej) => {
     const timer = setTimeout(() => rej(new Error('ws open timeout')), timeoutMs);
-    ws.addEventListener('open', () => { clearTimeout(timer); res(); }, { once: true });
-    ws.addEventListener('error', () => { clearTimeout(timer); rej(new Error('ws error')); }, { once: true });
+    ws.addEventListener(
+      'open',
+      () => {
+        clearTimeout(timer);
+        res();
+      },
+      { once: true },
+    );
+    ws.addEventListener(
+      'error',
+      () => {
+        clearTimeout(timer);
+        rej(new Error('ws error'));
+      },
+      { once: true },
+    );
   });
   return ws;
 }
@@ -453,7 +471,6 @@ export async function resolveAndLock(options = {}) {
       if (!autoLaunch) throw new Error(`Gemini Chrome on port ${pick.port} is not running`);
       await launchChrome(pick.port);
       launched = true;
-      continue;
     }
   }
   throw new Error('could not lock a free Gemini Chrome');

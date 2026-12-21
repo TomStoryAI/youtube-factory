@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { FetchLike } from './config';
 import { createInstagramClient } from './api';
+import type { FetchLike } from './config';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
@@ -14,9 +14,10 @@ interface SeenRequest {
   body: string;
 }
 
-function recordingFetch(
-  responder: (request: SeenRequest) => Response,
-): { fetchImpl: FetchLike; requests: SeenRequest[] } {
+function recordingFetch(responder: (request: SeenRequest) => Response): {
+  fetchImpl: FetchLike;
+  requests: SeenRequest[];
+} {
   const requests: SeenRequest[] = [];
   const fetchImpl: FetchLike = async (url, init) => {
     const headers = new Headers(init?.headers);
@@ -70,9 +71,7 @@ describe('getContainerStatus', () => {
 
     expect(await client.getContainerStatus('CONTAINER1', 'tok')).toBe('IN_PROGRESS');
     expect(await client.getContainerStatus('CONTAINER1', 'tok')).toBe('FINISHED');
-    expect(requests[0].url).toBe(
-      'https://graph.instagram.com/v25.0/CONTAINER1?fields=status_code',
-    );
+    expect(requests[0].url).toBe('https://graph.instagram.com/v25.0/CONTAINER1?fields=status_code');
     expect(requests[0].authorization).toBe('Bearer tok');
   });
 

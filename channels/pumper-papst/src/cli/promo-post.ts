@@ -11,10 +11,13 @@ import { createYouTubeClient } from '../promo/youtube';
 function printReport(report: QueuePreview, withPost: boolean): void {
   for (const item of report.toPost) {
     const label = withPost ? 'posting' : 'would post';
-    console.log(`${label}: ${item.entryId} https://www.youtube.com/shorts/${item.videoId} — ${item.text}`);
+    console.log(
+      `${label}: ${item.entryId} https://www.youtube.com/shorts/${item.videoId} — ${item.text}`,
+    );
   }
   for (const entryId of report.rejected) console.log(`reject: ${entryId}`);
-  for (const item of report.blocked) console.log(`BLOCKED ${item.entryId}: ${item.reasons.join('; ')}`);
+  for (const item of report.blocked)
+    console.log(`BLOCKED ${item.entryId}: ${item.reasons.join('; ')}`);
   if (report.deferredByRate.length > 0) {
     console.log(`deferred (rate/one-per-run): ${report.deferredByRate.join(', ')}`);
   }

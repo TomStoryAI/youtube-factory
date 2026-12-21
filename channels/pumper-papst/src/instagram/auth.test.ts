@@ -2,7 +2,6 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { FetchLike } from './config';
 import {
   buildAuthUrl,
   completeAuth,
@@ -10,13 +9,14 @@ import {
   exchangeCodeForToken,
   extractCode,
   fetchMe,
+  type InstagramClient,
+  type InstagramTokenStore,
   loadTokenStore,
   readClientFile,
   refreshToken,
   saveTokenStore,
-  type InstagramClient,
-  type InstagramTokenStore,
 } from './auth';
+import type { FetchLike } from './config';
 
 const client: InstagramClient = {
   instagramAppId: 'app-id',
@@ -120,9 +120,7 @@ describe('exchangeCodeForToken', () => {
     const fetchImpl: FetchLike = async (url, init) => {
       const target = new URL(url);
       const params =
-        init?.method === 'POST'
-          ? new URLSearchParams(String(init.body))
-          : target.searchParams;
+        init?.method === 'POST' ? new URLSearchParams(String(init.body)) : target.searchParams;
       seen.push({ url, method: init?.method ?? 'GET', params });
       if (init?.method === 'POST') {
         return jsonResponse({ access_token: 'short-token', expires_in: 3600 });
@@ -171,8 +169,7 @@ describe('fetchMe', () => {
   });
 
   it('accepts id when user_id is absent', async () => {
-    const fetchImpl: FetchLike = async () =>
-      jsonResponse({ id: '123', username: 'pumperpapst' });
+    const fetchImpl: FetchLike = async () => jsonResponse({ id: '123', username: 'pumperpapst' });
     await expect(fetchMe('tok', fetchImpl)).resolves.toEqual({
       userId: '123',
       username: 'pumperpapst',
@@ -256,8 +253,7 @@ describe('ensureTokenStore', () => {
   it('points to instagram:auth when refreshing fails', async () => {
     const path = tempPath('oauth.json');
     saveTokenStore(path, tokenStore({ expiresAt: '2026-12-19T10:00:00.000Z' }));
-    const fetchImpl: FetchLike = async () =>
-      jsonResponse({ error: { message: 'expired' } }, 400);
+    const fetchImpl: FetchLike = async () => jsonResponse({ error: { message: 'expired' } }, 400);
     await expect(ensureTokenStore(path, fetchImpl, now)).rejects.toThrow('npm run instagram:auth');
   });
 

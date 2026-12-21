@@ -85,10 +85,10 @@ export function buildContactSheet(
       const media =
         cells ||
         `<div class="pending">Noch kein Bild — erwartet unter <code>raw/${escapeHtml(shotId)}a.png</code></div>`;
-      const heading = meta ? `${escapeHtml(meta.id)} — ${escapeHtml(meta.beat)}` : `Shot ${escapeHtml(shotId)}`;
-      const line = meta
-        ? `<p class="line">„${escapeHtml(meta.scriptLine)}“</p>`
-        : '';
+      const heading = meta
+        ? `${escapeHtml(meta.id)} — ${escapeHtml(meta.beat)}`
+        : `Shot ${escapeHtml(shotId)}`;
+      const line = meta ? `<p class="line">„${escapeHtml(meta.scriptLine)}“</p>` : '';
       const prompt = meta?.prompt
         ? `<details><summary>Bild-Prompt</summary><p class="prompt">${escapeHtml(meta.prompt)}</p></details>`
         : '';

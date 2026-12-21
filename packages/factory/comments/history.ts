@@ -27,7 +27,7 @@ export interface CostRecord {
 
 function appendLine(path: string, record: unknown): void {
   mkdirSync(dirname(path), { recursive: true });
-  appendFileSync(path, JSON.stringify(record) + '\n');
+  appendFileSync(path, `${JSON.stringify(record)}\n`);
 }
 
 function readLines(path: string): unknown[] {

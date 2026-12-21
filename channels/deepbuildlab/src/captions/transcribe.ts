@@ -1,17 +1,13 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import {
-  downloadWhisperModel,
-  installWhisperCpp,
-  transcribe,
-} from '@remotion/install-whisper-cpp';
+import { downloadWhisperModel, installWhisperCpp, transcribe } from '@remotion/install-whisper-cpp';
 import { toWhisperWav } from '../cli/whisper-input';
-import { loadPlan } from '../episodes/plan';
 import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
+import { loadPlan } from '../episodes/plan';
 import { alignWords, splitScript } from './align';
-import { groupWords, type CaptionPage } from './group';
+import { type CaptionPage, groupWords } from './group';
 import { readSpokenScript } from './spoken-script';
-import { tokensToWords, type RawToken } from './words';
+import { type RawToken, tokensToWords } from './words';
 
 const WHISPER_VERSION = '1.5.5';
 const WHISPER_FOLDER = '.cache/whisper';
@@ -105,11 +101,7 @@ export async function transcribeEpisode(
   const wav = await deps.toWav(opts.voPath, join(WHISPER_FOLDER, `vo-${opts.episodeId}.wav`));
   const heard = tokensToWords(await deps.transcribe(wav, language));
   const words = opts.scriptPath
-    ? alignWords(
-        splitScript(readSpokenScript(opts.scriptPath)),
-        heard,
-        heard.at(-1)?.endMs ?? 0,
-      )
+    ? alignWords(splitScript(readSpokenScript(opts.scriptPath)), heard, heard.at(-1)?.endMs ?? 0)
     : heard;
 
   const captions = groupWords(words, { maxGapMs: 150 });

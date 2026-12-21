@@ -4,11 +4,11 @@ import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import {
   appendHistory,
+  type HistoryRecord,
   normalizeText,
   postedDecisions,
   readHistory,
   tokenSimilarity,
-  type HistoryRecord,
 } from './history';
 
 it('reads a missing history file as empty', () => {
@@ -49,8 +49,25 @@ it('throws with the line number on malformed json', () => {
 
 it('filters posted decisions', () => {
   const history: HistoryRecord[] = [
-    { kind: 'decision', at: '2026-12-15T10:00:00Z', entryId: 'a', videoId: 'v', verdict: 'reject', proposedText: 'x', reason: 'nein' },
-    { kind: 'decision', at: '2026-12-15T10:01:00Z', entryId: 'b', videoId: 'v', verdict: 'approve', proposedText: 'y', finalText: 'y', commentId: 'c1' },
+    {
+      kind: 'decision',
+      at: '2026-12-15T10:00:00Z',
+      entryId: 'a',
+      videoId: 'v',
+      verdict: 'reject',
+      proposedText: 'x',
+      reason: 'nein',
+    },
+    {
+      kind: 'decision',
+      at: '2026-12-15T10:01:00Z',
+      entryId: 'b',
+      videoId: 'v',
+      verdict: 'approve',
+      proposedText: 'y',
+      finalText: 'y',
+      commentId: 'c1',
+    },
     { kind: 'stats', at: '2026-12-16T10:00:00Z', commentId: 'c1', likeCount: 1, replyCount: 0 },
   ];
   expect(postedDecisions(history).map((d) => d.entryId)).toEqual(['b']);

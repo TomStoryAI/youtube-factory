@@ -43,9 +43,7 @@ async function main() {
   const paths = episodePaths(id, plan.slug);
 
   if (!existsSync(paths.manifest)) {
-    throw new Error(
-      `missing ${paths.manifest} - run npm run episode:timeline -- ${id} first`,
-    );
+    throw new Error(`missing ${paths.manifest} - run npm run episode:timeline -- ${id} first`);
   }
   if (!force && existsSync(paths.final)) {
     throw new Error(`${paths.final} exists - pass --force to rebuild`);
@@ -62,11 +60,9 @@ async function main() {
 
   mkdirSync(dirname(paths.outVisual), { recursive: true });
   await stage('render', () =>
-    execFileAsync(
-      process.execPath,
-      remotionRenderArgs(paths.manifest, paths.outVisual),
-      { maxBuffer: 64 * 1024 * 1024 },
-    ),
+    execFileAsync(process.execPath, remotionRenderArgs(paths.manifest, paths.outVisual), {
+      maxBuffer: 64 * 1024 * 1024,
+    }),
   );
 
   mkdirSync(dirname(paths.final), { recursive: true });

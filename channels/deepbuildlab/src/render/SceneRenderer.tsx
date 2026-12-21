@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Freeze } from 'remotion';
 import type {
   BarsSceneProps,
@@ -31,10 +31,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
   switch (scene.kind) {
     case 'hook':
       content = (
-        <HookScene
-          props={scene.props as HookSceneProps}
-          durationInFrames={durationInFrames}
-        />
+        <HookScene props={scene.props as HookSceneProps} durationInFrames={durationInFrames} />
       );
       break;
     case 'statement':
@@ -55,10 +52,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
       break;
     case 'bars':
       content = (
-        <BarsScene
-          props={scene.props as BarsSceneProps}
-          durationInFrames={durationInFrames}
-        />
+        <BarsScene props={scene.props as BarsSceneProps} durationInFrames={durationInFrames} />
       );
       break;
     case 'file-tree':
@@ -71,10 +65,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
       break;
     case 'loop':
       content = (
-        <LoopScene
-          props={scene.props as LoopSceneProps}
-          durationInFrames={durationInFrames}
-        />
+        <LoopScene props={scene.props as LoopSceneProps} durationInFrames={durationInFrames} />
       );
       break;
   }

@@ -22,7 +22,7 @@ function send(res: ServerResponse, status: number, html: string): void {
 
 async function main(): Promise<void> {
   const paths = promoPaths();
-  let client;
+  let client: ReturnType<typeof readClientFile>;
   try {
     client = readClientFile(paths.clientFile);
   } catch (error) {

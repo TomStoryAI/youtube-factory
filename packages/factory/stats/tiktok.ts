@@ -112,7 +112,11 @@ export async function collectTikTokStats(input: {
   const account = input.account;
   const publishes = readTikTokPublishes(input.root ?? '');
 
-  const profileScope = await fetchPage(fetchImpl, `https://www.tiktok.com/@${account}`, `@${account}`);
+  const profileScope = await fetchPage(
+    fetchImpl,
+    `https://www.tiktok.com/@${account}`,
+    `@${account}`,
+  );
   const detail = profileScope['webapp.user-detail'] as { userInfo?: ProfileUserInfo } | undefined;
   const userInfo = detail?.userInfo;
   if (!userInfo?.user) throw new Error(`TikTok profile @${account}: account not found`);

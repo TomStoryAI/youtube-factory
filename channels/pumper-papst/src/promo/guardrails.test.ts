@@ -71,16 +71,20 @@ describe('checkCommentGuards', () => {
   it('rejects URLs and banned phrases case-insensitively', () => {
     expect(checkCommentGuards('Schau: https://youtu.be/x', ctx)).toContain('contains URL');
     expect(checkCommentGuards('Mehr auf www.example.de', ctx)).toContain('contains URL');
-    expect(checkCommentGuards('Schaut in Mein Kanal rein', ctx)).toContain('banned phrase "mein kanal"');
+    expect(checkCommentGuards('Schaut in Mein Kanal rein', ctx)).toContain(
+      'banned phrase "mein kanal"',
+    );
   });
 
   it('blocks exact and near duplicates of posted comments', () => {
     const history: HistoryRecord[] = [posted()];
-    expect(checkCommentGuards('Wer Leg Day skippt, wird von Gott geskippt.', { config, history })).toContain(
-      'duplicate of c-old',
-    );
     expect(
-      checkCommentGuards('Wer leg day skippt wird von gott geskippt', { config, history }).join('\n'),
+      checkCommentGuards('Wer Leg Day skippt, wird von Gott geskippt.', { config, history }),
+    ).toContain('duplicate of c-old');
+    expect(
+      checkCommentGuards('Wer leg day skippt wird von gott geskippt', { config, history }).join(
+        '\n',
+      ),
     ).toMatch(/duplicate of c-old|duplicate/);
     expect(checkCommentGuards('Salat schrumpft den Bizeps.', { config, history })).toEqual([]);
   });

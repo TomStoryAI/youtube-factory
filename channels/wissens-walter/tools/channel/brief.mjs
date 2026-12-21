@@ -3,7 +3,7 @@
 // avatar/banner paths) and click-to-copy buttons.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { STUDIO_ROOT, channelDir, loadChannel, platformSession } from './config.mjs';
+import { channelDir, loadChannel, platformSession, STUDIO_ROOT } from './config.mjs';
 
 const esc = (text) =>
   String(text ?? '')
@@ -21,7 +21,8 @@ export function renderBriefHtml(channel) {
   const ig = platformSession(channel, 'instagram');
   const tt = platformSession(channel, 'tiktok');
   const yt = platformSession(channel, 'youtube');
-  const status = (value) => (value ? `<span class="ok">erledigt</span>` : `<span class="todo">offen</span>`);
+  const status = (value) =>
+    value ? `<span class="ok">erledigt</span>` : `<span class="todo">offen</span>`;
   return `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>${esc(channel.name)} — Account-Setup</title>
 <style>

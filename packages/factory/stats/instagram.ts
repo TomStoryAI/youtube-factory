@@ -6,7 +6,13 @@ export { selectAssignedInstagramAccount } from './instagram-account';
 
 export const GRAPH_FACEBOOK_BASE = 'https://graph.facebook.com/v27.0';
 export const DEFAULT_INSIGHTS_LIMIT = 20;
-const EXPECTED_INSIGHT_METRICS = ['views', 'reach', 'saved', 'shares', 'total_interactions'] as const;
+const EXPECTED_INSIGHT_METRICS = [
+  'views',
+  'reach',
+  'saved',
+  'shares',
+  'total_interactions',
+] as const;
 
 interface ApiErrorBody {
   error?: { message?: string };
@@ -46,10 +52,9 @@ export async function collectInstagramStats(input: {
     return response.json();
   };
 
-  const assigned = (await get(
-    '/me/assigned_instagram_accounts',
-    'fields=id,username',
-  )) as { data?: Array<{ id?: string; username?: string }> };
+  const assigned = (await get('/me/assigned_instagram_accounts', 'fields=id,username')) as {
+    data?: Array<{ id?: string; username?: string }>;
+  };
   const account = pickAssignedInstagramAccount(assigned.data, input.accountUsername);
   const igId = account.id;
 

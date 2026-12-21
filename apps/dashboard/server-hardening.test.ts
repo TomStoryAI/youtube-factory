@@ -1,11 +1,10 @@
 import { request as httpRequest, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { PassThrough } from 'node:stream';
-import { afterEach, expect, it } from 'vitest';
 import { resolveChannel } from '@youtube-factory/factory/channels/config';
 import type { DashboardData } from '@youtube-factory/factory/stats/types';
-import { readJsonBody } from './server';
-import { createDashboardServer } from './server';
+import { afterEach, expect, it } from 'vitest';
+import { createDashboardServer, readJsonBody } from './server';
 
 const pageHtml = '<!doctype html><title>Dash</title>';
 
@@ -45,19 +44,12 @@ async function start(server: Server): Promise<{ base: string; port: number }> {
   return { base: `http://127.0.0.1:${port}`, port };
 }
 
-function rawStatus(
-  port: number,
-  path: string,
-  headers: Record<string, string>,
-): Promise<number> {
+function rawStatus(port: number, path: string, headers: Record<string, string>): Promise<number> {
   return new Promise((resolve, reject) => {
-    const req = httpRequest(
-      { host: '127.0.0.1', port, path, method: 'GET', headers },
-      (res) => {
-        res.resume();
-        resolve(res.statusCode ?? 0);
-      },
-    );
+    const req = httpRequest({ host: '127.0.0.1', port, path, method: 'GET', headers }, (res) => {
+      res.resume();
+      resolve(res.statusCode ?? 0);
+    });
     req.on('error', reject);
     req.end();
   });

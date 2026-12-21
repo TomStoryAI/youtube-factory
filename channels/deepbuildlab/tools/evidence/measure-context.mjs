@@ -12,14 +12,7 @@
  * Usage: node tools/evidence/measure-context.mjs --out <context-cost.json> [--prompt "..."]
  */
 import { execFile } from 'node:child_process';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
@@ -43,18 +36,31 @@ export function parseClaudeJson(stdout) {
     } catch {
       continue;
     }
-    if (parsed && typeof parsed === 'object' && parsed.usage && typeof parsed.usage.input_tokens === 'number') {
-      const models = parsed.modelUsage && typeof parsed.modelUsage === 'object' ? Object.keys(parsed.modelUsage) : [];
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      parsed.usage &&
+      typeof parsed.usage.input_tokens === 'number'
+    ) {
+      const models =
+        parsed.modelUsage && typeof parsed.modelUsage === 'object'
+          ? Object.keys(parsed.modelUsage)
+          : [];
       return {
         inputTokens: parsed.usage.input_tokens,
         outputTokens: Number(parsed.usage.output_tokens ?? 0),
         costUsd: Number(parsed.total_cost_usd ?? parsed.cost_usd ?? 0),
-        model: typeof parsed.model === 'string' && parsed.model ? parsed.model : (models[0] ?? 'unknown'),
+        model:
+          typeof parsed.model === 'string' && parsed.model
+            ? parsed.model
+            : (models[0] ?? 'unknown'),
         durationMs: Number(parsed.duration_ms ?? parsed.durationMs ?? 0),
       };
     }
   }
-  throw new Error(`no JSON line with usage.input_tokens in claude output:\n${String(stdout).slice(-1000)}`);
+  throw new Error(
+    `no JSON line with usage.input_tokens in claude output:\n${String(stdout).slice(-1000)}`,
+  );
 }
 
 /** Builds the persisted measurement report and the token delta. */
@@ -200,8 +206,12 @@ if (isDirectRun) {
   try {
     const report = await runMeasure({ outFile, prompt });
     console.log('evidence: context cost');
-    console.log(`thin input_tokens: ${report.thin.inputTokens} (CLAUDE.md ${report.thin.claudeMdBytes} bytes, ${report.thin.wikiPages} wiki pages)`);
-    console.log(`fat input_tokens:  ${report.fat.inputTokens} (CLAUDE.md ${report.fat.claudeMdBytes} bytes)`);
+    console.log(
+      `thin input_tokens: ${report.thin.inputTokens} (CLAUDE.md ${report.thin.claudeMdBytes} bytes, ${report.thin.wikiPages} wiki pages)`,
+    );
+    console.log(
+      `fat input_tokens:  ${report.fat.inputTokens} (CLAUDE.md ${report.fat.claudeMdBytes} bytes)`,
+    );
     console.log(`delta:             ${report.deltaInputTokens} tokens per request`);
     if (outFile) console.log(`wrote ${outFile}`);
   } catch (error) {

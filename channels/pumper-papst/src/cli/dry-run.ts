@@ -2,12 +2,12 @@ import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { promisify } from 'node:util';
-import { prepareAssets } from './prepare-assets';
-import { makePlaceholderImage } from './placeholders';
-import { parseEpisode } from '../episodes/schema';
-import { episodePaths, stagedPath } from '../episodes/paths';
 import { mixAudio } from '../audio/mix';
-import { checkProbe, parseLoudness, type ExpectedSpec } from '../qa/check';
+import { episodePaths, stagedPath } from '../episodes/paths';
+import { parseEpisode } from '../episodes/schema';
+import { checkProbe, type ExpectedSpec, parseLoudness } from '../qa/check';
+import { makePlaceholderImage } from './placeholders';
+import { prepareAssets } from './prepare-assets';
 
 const execFileAsync = promisify(execFile);
 const remotionCli = 'node_modules/@remotion/cli/remotion-cli.js';

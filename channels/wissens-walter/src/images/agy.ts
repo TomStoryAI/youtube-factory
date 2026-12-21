@@ -28,10 +28,7 @@ export interface GenerateWithAgyOptions {
   now: () => number;
 }
 
-export function resolveImageProvider(
-  argv: string[],
-  env: NodeJS.ProcessEnv,
-): 'manual' | 'agy' {
+export function resolveImageProvider(argv: string[], env: NodeJS.ProcessEnv): 'manual' | 'agy' {
   if (argv.includes('--manual') || env.FACTORY_IMAGE_PROVIDER === 'manual') return 'manual';
   return 'agy';
 }
@@ -41,11 +38,7 @@ export function defaultBrainRoot(env: NodeJS.ProcessEnv = process.env): string {
 }
 
 /** The full prompt sent to agy, including the exact save path and refs. */
-export function buildAgyPrompt(
-  shot: PlanShot,
-  refs: string[],
-  outputPath: string,
-): string {
+export function buildAgyPrompt(shot: PlanShot, refs: string[], outputPath: string): string {
   const referenceLine =
     refs.length > 0
       ? `Use the attached reference images exactly for identity and style: ${refs.join(', ')}.`

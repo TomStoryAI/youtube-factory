@@ -118,9 +118,9 @@ async function findCommentCell(
 ): Promise<ElementHandle<Element> | null> {
   const handle = await page.evaluateHandle(
     (arg) =>
-      (window as unknown as { __ppFindCommentCell: (t: typeof arg) => Element | null }).__ppFindCommentCell(
-        arg,
-      ),
+      (
+        window as unknown as { __ppFindCommentCell: (t: typeof arg) => Element | null }
+      ).__ppFindCommentCell(arg),
     target,
   );
   const element = handle.asElement();
@@ -230,11 +230,7 @@ export async function postTikTokReply(
       await page.waitForTimeout(800);
     }
 
-    const cell = await waitForCell(
-      page,
-      { author: comment.author, text: comment.text },
-      timeoutMs,
-    );
+    const cell = await waitForCell(page, { author: comment.author, text: comment.text }, timeoutMs);
     if (!cell) {
       throw new Error(
         `TikTok Studio: comment by ${comment.author || 'unknown'} not found in the comment list`,
@@ -267,9 +263,7 @@ export async function postTikTokReply(
     }
 
     const publishResponse = page.waitForResponse(
-      (res) =>
-        res.url().includes('/api/comment/publish/') &&
-        res.request().method() === 'POST',
+      (res) => res.url().includes('/api/comment/publish/') && res.request().method() === 'POST',
       { timeout: timeoutMs },
     );
     await sendButton.click();

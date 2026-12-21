@@ -1,9 +1,18 @@
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, unlinkSync, copyFileSync } from 'node:fs';
-import { dirname, resolve, join } from 'node:path';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { resolveAndLock, downloadDir } from './cdp.mjs';
+import { downloadDir, resolveAndLock } from './cdp.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SHEET = process.env.GEMINI_SHEET
@@ -23,7 +32,8 @@ async function connect(port, targetId) {
   const page = targetId
     ? targets.find((t) => t.id === targetId)
     : targets.find((t) => t.type === 'page' && t.url.includes('gemini.google.com'));
-  if (!page) throw new Error(`No Gemini page target on CDP port ${port}${targetId ? ` (${targetId})` : ''}`);
+  if (!page)
+    throw new Error(`No Gemini page target on CDP port ${port}${targetId ? ` (${targetId})` : ''}`);
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((resolveOpen, reject) => {
     ws.addEventListener('open', resolveOpen, { once: true });
@@ -48,7 +58,11 @@ async function connect(port, targetId) {
       ws.send(JSON.stringify({ id: msgId, method, params }));
     });
   const evaluate = async (expression) => {
-    const result = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+    const result = await send('Runtime.evaluate', {
+      expression,
+      returnByValue: true,
+      awaitPromise: true,
+    });
     if (result.exceptionDetails) throw new Error(JSON.stringify(result.exceptionDetails));
     return result.result?.value;
   };
@@ -79,7 +93,11 @@ async function runGen(args) {
   const lock = await resolveAndLock({ purpose: `gemini gen ${promptFile}` });
   const port = lock.port;
   const DL_DIR = downloadDir(lock.key);
-  console.log(JSON.stringify({ lock: { port, targetId: lock.targetId, created: lock.created, launched: lock.launched } }));
+  console.log(
+    JSON.stringify({
+      lock: { port, targetId: lock.targetId, created: lock.created, launched: lock.launched },
+    }),
+  );
   let ws;
   let succeeded = false;
   try {
@@ -108,7 +126,9 @@ async function runGen(args) {
       const uploadDeadline = Date.now() + 30000;
       while (Date.now() < uploadDeadline) {
         await sleep(500);
-        const count = await evaluate(`[...document.querySelectorAll('img.gem-attachment-style-img')].length`);
+        const count = await evaluate(
+          `[...document.querySelectorAll('img.gem-attachment-style-img')].length`,
+        );
         if (count >= refs.length) {
           await sleep(800);
           break;
@@ -135,8 +155,20 @@ async function runGen(args) {
       })()`,
     );
     if (!clicked) {
-      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyDown',
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        nativeVirtualKeyCode: 13,
+      });
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        nativeVirtualKeyCode: 13,
+      });
     }
 
     const deadline = Date.now() + 900000;
@@ -170,7 +202,11 @@ async function runGen(args) {
     // Download via the response's "Weitere Optionen" → "Herunterladen"
     mkdirSync(dirname(dest), { recursive: true });
     mkdirSync(DL_DIR, { recursive: true });
-    await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DL_DIR, eventsEnabled: true });
+    await send('Browser.setDownloadBehavior', {
+      behavior: 'allow',
+      downloadPath: DL_DIR,
+      eventsEnabled: true,
+    });
     const existing = new Set(readdirSync(DL_DIR).filter((f) => !f.endsWith('.crdownload')));
     const opened = await evaluate(
       `(() => {
@@ -201,7 +237,9 @@ async function runGen(args) {
     while (Date.now() < dlDeadline) {
       await sleep(500);
       const files = readdirSync(DL_DIR).filter((f) => !existing.has(f));
-      const done = files.find((f) => !f.endsWith('.crdownload') && statSync(join(DL_DIR, f)).size > 1000);
+      const done = files.find(
+        (f) => !f.endsWith('.crdownload') && statSync(join(DL_DIR, f)).size > 1000,
+      );
       if (done) {
         saved = join(DL_DIR, done);
         break;
@@ -212,9 +250,15 @@ async function runGen(args) {
     await sharp(saved).png().toFile(dest);
     unlinkSync(saved);
     succeeded = true;
-    console.log(JSON.stringify({ ok: true, port, targetId: lock.targetId, dest, bytes: statSync(dest).size }));
+    console.log(
+      JSON.stringify({ ok: true, port, targetId: lock.targetId, dest, bytes: statSync(dest).size }),
+    );
   } finally {
-    try { if (ws) ws.close(); } catch { /* ignore */ }
+    try {
+      if (ws) ws.close();
+    } catch {
+      /* ignore */
+    }
     lock.release({ closeWindow: succeeded });
   }
 }
@@ -272,8 +316,20 @@ async function runCommand(command, rest) {
       const editorText = await evaluate(`document.querySelector('.ql-editor').innerText`);
       console.log(JSON.stringify({ typed: editorText.slice(0, 120), length: editorText.length }));
     } else if (command === 'send') {
-      await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyDown',
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        nativeVirtualKeyCode: 13,
+      });
+      await send('Input.dispatchKeyEvent', {
+        type: 'keyUp',
+        key: 'Enter',
+        code: 'Enter',
+        windowsVirtualKeyCode: 13,
+        nativeVirtualKeyCode: 13,
+      });
       console.log('sent');
     } else if (command === 'waitimg') {
       const target = Number(rest[0]) || 1;
@@ -335,7 +391,11 @@ async function runCommand(command, rest) {
       const dir = dirname(dest);
       mkdirSync(dir, { recursive: true });
       mkdirSync(DL_DIR, { recursive: true });
-      await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: DL_DIR, eventsEnabled: true });
+      await send('Browser.setDownloadBehavior', {
+        behavior: 'allow',
+        downloadPath: DL_DIR,
+        eventsEnabled: true,
+      });
       const existing = new Set(readdirSync(DL_DIR).filter((f) => !f.endsWith('.crdownload')));
       const clicked = await evaluate(
         `(() => {
@@ -356,23 +416,39 @@ async function runCommand(command, rest) {
       while (Date.now() < deadline) {
         await sleep(500);
         const files = readdirSync(DL_DIR).filter((f) => !existing.has(f));
-        const done = files.find((f) => !f.endsWith('.crdownload') && statSync(join(DL_DIR, f)).size > 1000);
+        const done = files.find(
+          (f) => !f.endsWith('.crdownload') && statSync(join(DL_DIR, f)).size > 1000,
+        );
         if (done) {
           saved = join(DL_DIR, done);
           break;
         }
       }
       if (!saved) {
-        console.log(JSON.stringify({ clicked: clicked.label, saved: null, dirFiles: readdirSync(DL_DIR) }, null, 2));
+        console.log(
+          JSON.stringify(
+            { clicked: clicked.label, saved: null, dirFiles: readdirSync(DL_DIR) },
+            null,
+            2,
+          ),
+        );
         process.exit(1);
       }
       if (existsSync(dest)) unlinkSync(dest);
       copyFileSync(saved, dest);
       unlinkSync(saved);
-      console.log(JSON.stringify({ clicked: clicked.label, saved: dest, bytes: statSync(dest).size }, null, 2));
+      console.log(
+        JSON.stringify(
+          { clicked: clicked.label, saved: dest, bytes: statSync(dest).size },
+          null,
+          2,
+        ),
+      );
     } else {
       console.error('usage: gemini.mjs gen <promptfile> <dest.png> [--ref <image>]...');
-      console.error('       gemini.mjs state|newchat|typefile <path>|type <idx> [text]|send|waitimg <n> <sec>|screenshot <path>|eval <expr>|click <aria>|upload <path>|download <path>');
+      console.error(
+        '       gemini.mjs state|newchat|typefile <path>|type <idx> [text]|send|waitimg <n> <sec>|screenshot <path>|eval <expr>|click <aria>|upload <path>|download <path>',
+      );
       process.exit(1);
     }
   } finally {

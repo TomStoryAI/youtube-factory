@@ -57,7 +57,12 @@ describe('previewQueue', () => {
     ];
     const preview = previewQueue(entries, [], config, now);
     expect(preview.toPost).toEqual([
-      { entryId: 'c-approve', videoId: 'abcDEF12345', text: 'Iss Rind. Viel Rind.', verdict: 'approve' },
+      {
+        entryId: 'c-approve',
+        videoId: 'abcDEF12345',
+        text: 'Iss Rind. Viel Rind.',
+        verdict: 'approve',
+      },
     ]);
     expect(preview.deferredByRate).toEqual(['c-edit']);
     expect(preview.rejected).toEqual(['c-reject']);
@@ -110,8 +115,12 @@ describe('previewQueue', () => {
       'banned phrase "mein kanal"',
     );
     expect(preview.blocked.find((b) => b.entryId === 'c-url')!.reasons).toContain('contains URL');
-    expect(preview.blocked.find((b) => b.entryId === 'c-long')!.reasons.join('\n')).toMatch(/too long/);
-    expect(preview.blocked.find((b) => b.entryId === 'c-dup')!.reasons).toContain('duplicate of c-old');
+    expect(preview.blocked.find((b) => b.entryId === 'c-long')!.reasons.join('\n')).toMatch(
+      /too long/,
+    );
+    expect(preview.blocked.find((b) => b.entryId === 'c-dup')!.reasons).toContain(
+      'duplicate of c-old',
+    );
     expect(preview.blocked.find((b) => b.entryId === 'c-near')!.reasons.join('\n')).toMatch(
       /duplicate of c-old/,
     );
@@ -127,7 +136,9 @@ describe('previewQueue', () => {
     const recent: HistoryRecord[] = [posted({ at: '2026-12-15T11:45:00Z' })];
     expect(previewQueue([entry()], recent, config, now).deferredByRate).toEqual(['c-1']);
     const spaced: HistoryRecord[] = [posted({ at: '2026-12-15T11:35:00Z' })];
-    expect(previewQueue([entry()], spaced, config, now).toPost.map((p) => p.entryId)).toEqual(['c-1']);
+    expect(previewQueue([entry()], spaced, config, now).toPost.map((p) => p.entryId)).toEqual([
+      'c-1',
+    ]);
   });
 });
 
@@ -153,7 +164,9 @@ describe('processQueue', () => {
     expect(result.posted).toEqual([
       { entryId: 'c-approve', commentId: 'c1', text: 'Iss Rind. Viel Rind.' },
     ]);
-    expect(result.entries.map((e) => ({ id: e.id, status: e.status, commentId: e.commentId }))).toEqual([
+    expect(
+      result.entries.map((e) => ({ id: e.id, status: e.status, commentId: e.commentId })),
+    ).toEqual([
       { id: 'c-pending', status: 'pending', commentId: undefined },
       { id: 'c-approve', status: 'posted', commentId: 'c1' },
       { id: 'c-reject', status: 'recorded', commentId: undefined },
@@ -184,7 +197,10 @@ describe('processQueue', () => {
 
   it('does not post or record again on a second run', async () => {
     const first = await processQueue({
-      entries: [entry({ id: 'c-approve' }), entry({ id: 'c-reject', verdict: { kind: 'reject', reason: 'nein' } })],
+      entries: [
+        entry({ id: 'c-approve' }),
+        entry({ id: 'c-reject', verdict: { kind: 'reject', reason: 'nein' } }),
+      ],
       history: [],
       config,
       now,
@@ -302,7 +318,9 @@ describe('processQueue', () => {
       postComment: async () => 'c2',
       checkTarget: async () => [],
     });
-    expect(allowed.posted).toEqual([{ entryId: 'c-1', commentId: 'c2', text: 'Iss Rind. Viel Rind.' }]);
+    expect(allowed.posted).toEqual([
+      { entryId: 'c-1', commentId: 'c2', text: 'Iss Rind. Viel Rind.' },
+    ]);
     expect(allowed.entries[0].status).toBe('posted');
   });
 });

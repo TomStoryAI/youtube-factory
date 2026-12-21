@@ -80,8 +80,7 @@ it('rejects a mismatched channel, an empty response and HTTP errors', async () =
     'authorized token has no YouTube channel',
   );
 
-  const httpError: FetchLike = async () =>
-    jsonResponse({ error: { message: 'bad request' } }, 401);
+  const httpError: FetchLike = async () => jsonResponse({ error: { message: 'bad request' } }, 401);
   await expect(verifyGrantedChannel(httpError, 'tok', 'UC1')).rejects.toThrow(
     'YouTube API 401: bad request',
   );

@@ -1,30 +1,29 @@
 import { readFileSync } from 'node:fs';
-import {
-  createServer,
-  type IncomingMessage,
-  type Server,
-  type ServerResponse,
-} from 'node:http';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { tiktokCdpPort } from '@youtube-factory/factory/channels/config';
 import { discoverChannels } from '@youtube-factory/factory/channels/discover';
 import type { ChannelInfo } from '@youtube-factory/factory/channels/types';
 import { appendReplyHistory } from '@youtube-factory/factory/comments/history';
 import { commentsPaths } from '@youtube-factory/factory/comments/paths';
 import {
-  postCommentReply,
-  ReplyValidationError,
   type PostReplyInput,
   type PostReplyResult,
+  postCommentReply,
+  ReplyValidationError,
 } from '@youtube-factory/factory/comments/reply';
 import {
   commentKey,
-  suggestComments,
-  type SuggestResult,
   type SuggestionComment,
+  type SuggestResult,
+  suggestComments,
 } from '@youtube-factory/factory/comments/suggest';
 import { redactSecrets } from '@youtube-factory/factory/security/redact';
 import { collectDashboard } from '@youtube-factory/factory/stats/collect';
-import type { CommentPlatform, DashboardData, OpenComment } from '@youtube-factory/factory/stats/types';
+import type {
+  CommentPlatform,
+  DashboardData,
+  OpenComment,
+} from '@youtube-factory/factory/stats/types';
 
 export interface DashboardServerOptions {
   channels?: ChannelInfo[];
@@ -194,17 +193,13 @@ function parseSuggestBody(
   return { channel: body.channel, regenerate };
 }
 
-function parseReplyBody(
-  body: unknown,
-):
-  | {
-      channel: string;
-      platform: CommentPlatform;
-      id: string;
-      text: string;
-      suggestion: string;
-    }
-  | null {
+function parseReplyBody(body: unknown): {
+  channel: string;
+  platform: CommentPlatform;
+  id: string;
+  text: string;
+  suggestion: string;
+} | null {
   if (!isPlainObject(body)) return null;
   if (!nonEmptyString(body.channel)) return null;
   const { platform, id, text, suggestion } = body;
@@ -259,11 +254,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
   };
   const suggestFn =
     options.suggest ??
-    ((input: {
-      channel: ChannelInfo;
-      comments: SuggestionComment[];
-      regenerateKeys?: string[];
-    }) =>
+    ((input: { channel: ChannelInfo; comments: SuggestionComment[]; regenerateKeys?: string[] }) =>
       suggestComments({
         root: input.channel.projectRoot,
         channelName: input.channel.name,

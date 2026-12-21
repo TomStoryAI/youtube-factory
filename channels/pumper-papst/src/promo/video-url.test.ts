@@ -14,7 +14,9 @@ it('returns null for non-YouTube URLs', () => {
 
 it('rejects look-alike hosts, embedded URLs and over-long ids', () => {
   expect(extractVideoId('https://notyoutube.com/shorts/abcDEF12345')).toBeNull();
-  expect(extractVideoId('https://example.com/?u=https://youtube.com/shorts/abcDEF12345')).toBeNull();
+  expect(
+    extractVideoId('https://example.com/?u=https://youtube.com/shorts/abcDEF12345'),
+  ).toBeNull();
   expect(extractVideoId('https://www.youtube.com/shorts/abcDEF123456')).toBeNull();
   expect(extractVideoId('https://www.youtube.com/shorts/abcDEF12345/extra')).toBeNull();
 });

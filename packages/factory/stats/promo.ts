@@ -1,4 +1,4 @@
-import { postedDecisions, type HistoryRecord } from '../promo/history';
+import { type HistoryRecord, postedDecisions } from '../promo/history';
 import { createYouTubeClient } from '../youtube/client';
 import type { PromoCommentStats, PromoStats } from './types';
 

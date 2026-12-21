@@ -1,7 +1,7 @@
-import React from 'react';
+import type React from 'react';
 import { Composition } from 'remotion';
 import episode from '../../episodes/001-die-arche-des-bizeps/work/episode.json';
-import { EpisodeVideo, type EpisodeProps } from './Episode';
+import { type EpisodeProps, EpisodeVideo } from './Episode';
 
 const props = episode as unknown as EpisodeProps;
 const RootEpisode = EpisodeVideo as unknown as React.FC<Record<string, unknown>>;

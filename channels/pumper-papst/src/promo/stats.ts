@@ -1,4 +1,4 @@
-import { postedDecisions, type HistoryRecord, type StatsRecord } from './history';
+import { type HistoryRecord, postedDecisions, type StatsRecord } from './history';
 import type { YouTubeClient } from './youtube';
 
 export async function collectStats(

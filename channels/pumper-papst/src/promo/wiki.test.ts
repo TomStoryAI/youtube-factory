@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -22,20 +22,32 @@ describe('validateWiki', () => {
     const r = validateWiki(bundle({ 'index.md': ROOT, 'voice/ton.md': TON }));
     expect(r.violations).toEqual([]);
     expect(r.concepts).toEqual([
-      { id: 'voice/ton', file: 'voice/ton.md', type: 'Humor Rule', status: 'draft', trust: 'unverified' },
+      {
+        id: 'voice/ton',
+        file: 'voice/ton.md',
+        type: 'Humor Rule',
+        status: 'draft',
+        trust: 'unverified',
+      },
     ]);
   });
 
   it('flags missing type and missing frontmatter', () => {
-    const a = validateWiki(bundle({ 'index.md': ROOT, 'voice/ton.md': '---\ntitle: X\n---\nBody' }));
+    const a = validateWiki(
+      bundle({ 'index.md': ROOT, 'voice/ton.md': '---\ntitle: X\n---\nBody' }),
+    );
     expect(a.violations.join('\n')).toMatch(/voice\/ton\.md.*type/);
     const b = validateWiki(bundle({ 'index.md': ROOT, 'voice/ton.md': 'plain text' }));
     expect(b.violations.join('\n')).toMatch(/voice\/ton\.md.*frontmatter/);
   });
 
   it('flags a missing or wrong root okf_version', () => {
-    expect(validateWiki(bundle({ 'voice/ton.md': TON })).violations.join('\n')).toMatch(/index\.md/);
-    const v2 = validateWiki(bundle({ 'index.md': ROOT.replace('"0.3"', '"0.2"'), 'voice/ton.md': TON }));
+    expect(validateWiki(bundle({ 'voice/ton.md': TON })).violations.join('\n')).toMatch(
+      /index\.md/,
+    );
+    const v2 = validateWiki(
+      bundle({ 'index.md': ROOT.replace('"0.3"', '"0.2"'), 'voice/ton.md': TON }),
+    );
     expect(v2.violations.join('\n')).toMatch(/okf_version/);
   });
 
@@ -55,7 +67,8 @@ describe('validateWiki', () => {
     const ok = validateWiki(
       bundle({
         'index.md': ROOT,
-        'log.md': '# Log\n\n## 2026-12-15\n\n**Creation** Erstellt.\n\n## 2026-12-14\n\n**Update** Alt.\n',
+        'log.md':
+          '# Log\n\n## 2026-12-15\n\n**Creation** Erstellt.\n\n## 2026-12-14\n\n**Update** Alt.\n',
       }),
     );
     expect(ok.violations).toEqual([]);
@@ -63,7 +76,9 @@ describe('validateWiki', () => {
       bundle({ 'index.md': ROOT, 'log.md': '# Log\n\n## 2026-12-14\n\nA\n\n## 2026-12-15\n\nB\n' }),
     );
     expect(bad.violations.join('\n')).toMatch(/log\.md/);
-    const notDate = validateWiki(bundle({ 'index.md': ROOT, 'log.md': '# Log\n\n## Creation\n\nB\n' }));
+    const notDate = validateWiki(
+      bundle({ 'index.md': ROOT, 'log.md': '# Log\n\n## Creation\n\nB\n' }),
+    );
     expect(notDate.violations.join('\n')).toMatch(/log\.md/);
   });
 
@@ -82,13 +97,13 @@ describe('validateWiki', () => {
   });
 
   it('flags in-bundle source paths escaping the bundle root; accepts /-paths and schemes', () => {
-    const escape = validateWiki(
+    const escaping = validateWiki(
       bundle({
         'index.md': ROOT,
         'voice/ton.md': TON.replace('repo:episodes/001-x/spoken.md', '../../secret.md'),
       }),
     );
-    expect(escape.violations.join('\n')).toMatch(/secret\.md|escape|outside/);
+    expect(escaping.violations.join('\n')).toMatch(/secret\.md|escape|outside/);
     const slash = validateWiki(
       bundle({
         'index.md': ROOT,
@@ -106,14 +121,16 @@ describe('validateWiki', () => {
     const r = validateWiki(bundle({ 'index.md': ROOT, 'voice/ton.md': withVerified }));
     expect(r.violations).toEqual([]);
     expect(r.concepts[0].trust).toBe('human-reviewed');
-    expect(deriveTrust('2026-12-15T10:00:00Z', [{ by: 'human:owner', at: '2026-12-15T11:00:00Z' }])).toBe(
-      'human-reviewed',
-    );
-    expect(deriveTrust('2026-12-15T10:00:00Z', [{ by: 'human:owner', at: '2026-12-15T09:00:00Z' }])).toBe(
-      'unverified',
-    );
     expect(
-      deriveTrust('2026-12-15T10:00:00Z', [{ by: 'claude-code/check', at: '2026-12-15T11:00:00Z' }]),
+      deriveTrust('2026-12-15T10:00:00Z', [{ by: 'human:owner', at: '2026-12-15T11:00:00Z' }]),
+    ).toBe('human-reviewed');
+    expect(
+      deriveTrust('2026-12-15T10:00:00Z', [{ by: 'human:owner', at: '2026-12-15T09:00:00Z' }]),
+    ).toBe('unverified');
+    expect(
+      deriveTrust('2026-12-15T10:00:00Z', [
+        { by: 'claude-code/check', at: '2026-12-15T11:00:00Z' },
+      ]),
     ).toBe('machine-confirmed');
     expect(deriveTrust(undefined, [{ by: 'human:owner', at: '2026-12-15T09:00:00Z' }])).toBe(
       'human-reviewed',

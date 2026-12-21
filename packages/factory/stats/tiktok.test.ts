@@ -12,7 +12,10 @@ function pageResponse(scope: Record<string, unknown>, status = 200): Response {
   return new Response(html, { status, headers: { 'Content-Type': 'text/html' } });
 }
 
-function fixtureRoot(history: unknown[], config: string | null = '{"account":"pumperpapst"}'): string {
+function fixtureRoot(
+  history: unknown[],
+  config: string | null = '{"account":"pumperpapst"}',
+): string {
   const root = mkdtempSync(join(tmpdir(), 'tiktok-stats-'));
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   writeFileSync(

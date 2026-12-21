@@ -1,18 +1,18 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { BarsSceneProps } from '../../episodes/scenes';
 import { DISPLAY_FONT, MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {
   BeatHead,
-  PaperBackground,
-  SceneContent,
-  StarDoodle,
   clamp01,
   easeOut,
   enter,
   msToFrame,
+  PaperBackground,
+  SceneContent,
   type SceneProps,
+  StarDoodle,
 } from './shared';
 
 function TitleWithMarker({ title, highlightWord }: { title: string; highlightWord?: string }) {

@@ -3,11 +3,10 @@ import { expect, it } from 'vitest';
 
 function run(args: string[]): Promise<{ code: number | null; stdout: string; stderr: string }> {
   return new Promise((resolve) => {
-    const child = spawn(
-      process.execPath,
-      ['--import', 'tsx', 'cli/youtube-auth.ts', ...args],
-      { cwd: process.cwd(), env: { ...process.env } },
-    );
+    const child = spawn(process.execPath, ['--import', 'tsx', 'cli/youtube-auth.ts', ...args], {
+      cwd: process.cwd(),
+      env: { ...process.env },
+    });
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => {

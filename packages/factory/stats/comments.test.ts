@@ -21,13 +21,23 @@ it('lists open YouTube comments, skipping own comments and threads answered by t
       });
     }
     if (url.pathname.endsWith('/playlistItems')) {
-      return jsonResponse({ items: [{ contentDetails: { videoId: 'vidA' } }, { contentDetails: { videoId: 'vidB' } }] });
+      return jsonResponse({
+        items: [{ contentDetails: { videoId: 'vidA' } }, { contentDetails: { videoId: 'vidB' } }],
+      });
     }
     if (url.pathname.endsWith('/videos')) {
       return jsonResponse({
         items: [
-          { id: 'vidA', snippet: { title: 'Predigt 001', publishedAt: '2026-12-14T10:00:00Z' }, statistics: { viewCount: '10' } },
-          { id: 'vidB', snippet: { title: 'Predigt 002', publishedAt: '2026-12-16T10:00:00Z' }, statistics: { viewCount: '20' } },
+          {
+            id: 'vidA',
+            snippet: { title: 'Predigt 001', publishedAt: '2026-12-14T10:00:00Z' },
+            statistics: { viewCount: '10' },
+          },
+          {
+            id: 'vidB',
+            snippet: { title: 'Predigt 002', publishedAt: '2026-12-16T10:00:00Z' },
+            statistics: { viewCount: '20' },
+          },
         ],
       });
     }
@@ -196,17 +206,48 @@ it('lists open Instagram comments and skips media without comments', async () =>
     if (url.pathname.endsWith('/m1/comments')) {
       return jsonResponse({
         data: [
-          { id: 'c10', text: 'Antwort erhalten', username: 'fan', timestamp: '2026-12-16T11:00:00+0000', like_count: 5 },
-          { id: 'c11', text: 'Eigener IG Kommentar', username: 'pumperpapst', timestamp: '2026-12-16T11:01:00+0000', like_count: 0 },
-          { id: 'c12', text: 'Noch offen IG', username: 'viewer', timestamp: '2026-12-16T12:00:00+0000', like_count: 2 },
+          {
+            id: 'c10',
+            text: 'Antwort erhalten',
+            username: 'fan',
+            timestamp: '2026-12-16T11:00:00+0000',
+            like_count: 5,
+          },
+          {
+            id: 'c11',
+            text: 'Eigener IG Kommentar',
+            username: 'pumperpapst',
+            timestamp: '2026-12-16T11:01:00+0000',
+            like_count: 0,
+          },
+          {
+            id: 'c12',
+            text: 'Noch offen IG',
+            username: 'viewer',
+            timestamp: '2026-12-16T12:00:00+0000',
+            like_count: 2,
+          },
         ],
       });
     }
     if (url.pathname.endsWith('/c10/replies')) {
-      return jsonResponse({ data: [{ id: 'r10', username: 'pumperpapst', text: 'Wheymen', timestamp: '2026-12-16T11:30:00+0000' }] });
+      return jsonResponse({
+        data: [
+          {
+            id: 'r10',
+            username: 'pumperpapst',
+            text: 'Wheymen',
+            timestamp: '2026-12-16T11:30:00+0000',
+          },
+        ],
+      });
     }
     if (url.pathname.endsWith('/c12/replies')) {
-      return jsonResponse({ data: [{ id: 'r12', username: 'someone', text: 'Stimmt', timestamp: '2026-12-16T12:30:00+0000' }] });
+      return jsonResponse({
+        data: [
+          { id: 'r12', username: 'someone', text: 'Stimmt', timestamp: '2026-12-16T12:30:00+0000' },
+        ],
+      });
     }
     throw new Error(`unexpected ${url}`);
   };
@@ -267,8 +308,20 @@ it('picks the channel Instagram account when the token covers several accounts',
     if (url.pathname.endsWith('/m9/comments')) {
       return jsonResponse({
         data: [
-          { id: 'c90', text: 'Stimmt', username: 'fan', timestamp: '2026-12-21T11:00:00+0000', like_count: 1 },
-          { id: 'c91', text: 'Eigener Kommentar', username: 'wissenswalter', timestamp: '2026-12-21T11:01:00+0000', like_count: 0 },
+          {
+            id: 'c90',
+            text: 'Stimmt',
+            username: 'fan',
+            timestamp: '2026-12-21T11:00:00+0000',
+            like_count: 1,
+          },
+          {
+            id: 'c91',
+            text: 'Eigener Kommentar',
+            username: 'wissenswalter',
+            timestamp: '2026-12-21T11:01:00+0000',
+            like_count: 0,
+          },
         ],
       });
     }
@@ -369,7 +422,15 @@ it('keeps other comments when one Instagram comments call fails and redacts toke
     }
     if (url.pathname.endsWith('/m2/comments')) {
       return jsonResponse({
-        data: [{ id: 'c2', text: 'Offen', username: 'viewer', timestamp: '2026-12-16T12:00:00+0000', like_count: 0 }],
+        data: [
+          {
+            id: 'c2',
+            text: 'Offen',
+            username: 'viewer',
+            timestamp: '2026-12-16T12:00:00+0000',
+            like_count: 0,
+          },
+        ],
       });
     }
     if (url.pathname.endsWith('/c2/replies')) return jsonResponse({ data: [] });

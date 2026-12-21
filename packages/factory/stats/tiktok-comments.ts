@@ -190,48 +190,42 @@ export async function collectTikTokComments(
   const comments: OpenComment[] = [];
 
   await mapLimit(publishes, TIKTOK_COMMENT_CONCURRENCY, async (record) => {
-      const videoId = record.videoId;
-      if (!videoId || videoId === 'unknown') return;
-      const permalink =
-        record.permalink ||
-        `https://www.tiktok.com/@${ownAccount}/video/${record.videoId}`;
-      const video = { videoId, caption: record.caption ?? '', permalink };
-      try {
-        const topLevel = await fetchTopLevelComments(fetchImpl, videoId);
-        await mapLimit(topLevel, TIKTOK_COMMENT_CONCURRENCY, async (comment) => {
-            if (!comment.cid) return;
-            const needsReplies = (tiktokToNumber(comment.reply_comment_total) ?? 0) > 0;
-            let replies: TikTokComment[] = [];
-            if (needsReplies) {
-              const result = await fetchReplies(
-                fetchImpl,
-                videoId,
-                comment.cid,
-                comment.reply_comment,
-              );
-              replies = result.replies;
-              if (result.warning) warnings.push(result.warning);
-            }
-            const ownReplies = replies.filter((reply) => isOwn(reply, ownAccount));
+    const videoId = record.videoId;
+    if (!videoId || videoId === 'unknown') return;
+    const permalink =
+      record.permalink || `https://www.tiktok.com/@${ownAccount}/video/${record.videoId}`;
+    const video = { videoId, caption: record.caption ?? '', permalink };
+    try {
+      const topLevel = await fetchTopLevelComments(fetchImpl, videoId);
+      await mapLimit(topLevel, TIKTOK_COMMENT_CONCURRENCY, async (comment) => {
+        if (!comment.cid) return;
+        const needsReplies = (tiktokToNumber(comment.reply_comment_total) ?? 0) > 0;
+        let replies: TikTokComment[] = [];
+        if (needsReplies) {
+          const result = await fetchReplies(fetchImpl, videoId, comment.cid, comment.reply_comment);
+          replies = result.replies;
+          if (result.warning) warnings.push(result.warning);
+        }
+        const ownReplies = replies.filter((reply) => isOwn(reply, ownAccount));
 
-            if (!isOwn(comment, ownAccount)) {
-              const answered = ownReplies.some(isDirectReplyToTop);
-              if (!answered) comments.push(toOpenComment(comment, video));
-            }
+        if (!isOwn(comment, ownAccount)) {
+          const answered = ownReplies.some(isDirectReplyToTop);
+          if (!answered) comments.push(toOpenComment(comment, video));
+        }
 
-            for (const reply of replies) {
-              if (!reply.cid || isOwn(reply, ownAccount)) continue;
-              const answeredByOwn = ownReplies.some(
-                (own) => String(own.reply_to_reply_id ?? '') === reply.cid,
-              );
-              if (answeredByOwn) continue;
-              comments.push(toOpenComment(reply, video, comment));
-            }
-        });
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        warnings.push(`TikTok video ${videoId}: ${message}`);
-      }
+        for (const reply of replies) {
+          if (!reply.cid || isOwn(reply, ownAccount)) continue;
+          const answeredByOwn = ownReplies.some(
+            (own) => String(own.reply_to_reply_id ?? '') === reply.cid,
+          );
+          if (answeredByOwn) continue;
+          comments.push(toOpenComment(reply, video, comment));
+        }
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      warnings.push(`TikTok video ${videoId}: ${message}`);
+    }
   });
 
   comments.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

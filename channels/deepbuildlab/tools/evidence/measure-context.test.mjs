@@ -1,4 +1,12 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -38,7 +46,9 @@ describe('summarize', () => {
     expect(report.deltaInputTokens).toBe(3367);
     expect(report.thin).toEqual({ inputTokens: 1200, claudeMdBytes: 180, wikiPages: 3 });
     expect(report.fat).toEqual({ inputTokens: 4567, claudeMdBytes: 12000 });
-    expect(report.caveat).toBe('Same prompt, same CLI/model; delta = cost of extra CLAUDE.md text per request.');
+    expect(report.caveat).toBe(
+      'Same prompt, same CLI/model; delta = cost of extra CLAUDE.md text per request.',
+    );
   });
 });
 
@@ -48,10 +58,16 @@ describe('writeSandboxes', () => {
     try {
       const repoWiki = join(root, 'repo-wiki');
       mkdirSync(repoWiki, { recursive: true });
-      writeFileSync(join(repoWiki, 'index.md'), '# Index\n\n* [Hooks](hooks.md)\n* [Marketing](marketing-100k.md)\n* [Context](context-und-token-sparen.md)\n');
+      writeFileSync(
+        join(repoWiki, 'index.md'),
+        '# Index\n\n* [Hooks](hooks.md)\n* [Marketing](marketing-100k.md)\n* [Context](context-und-token-sparen.md)\n',
+      );
       writeFileSync(join(repoWiki, 'hooks.md'), '# Hooks\n\nHook research and patterns.\n');
       writeFileSync(join(repoWiki, 'marketing-100k.md'), '# Marketing\n\nRetention and series.\n');
-      writeFileSync(join(repoWiki, 'context-und-token-sparen.md'), '# Context\n\nRead only the page you need.\n');
+      writeFileSync(
+        join(repoWiki, 'context-und-token-sparen.md'),
+        '# Context\n\nRead only the page you need.\n',
+      );
 
       const thinDir = join(root, 'thin');
       const fatDir = join(root, 'fat');

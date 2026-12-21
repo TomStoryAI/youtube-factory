@@ -26,7 +26,7 @@ describe('createYouTubeClient', () => {
     expect(url).toContain('relevanceLanguage=de');
     expect(url).toContain('regionCode=DE');
     expect(url).toContain('publishedAfter=2026-12-01T00%3A00%3A00Z');
-    expect((calls[0].init?.headers as Record<string, string>).Authorization).toBe('Bearer tok');
+    expect((calls[0]!.init!.headers as Record<string, string>).Authorization).toBe('Bearer tok');
   });
 
   it('fetches video details in chunks of 50', async () => {
@@ -79,7 +79,10 @@ describe('createYouTubeClient', () => {
     expect(seen!.url).toContain('youtube/v3/commentThreads?part=snippet');
     expect(seen!.init?.method).toBe('POST');
     expect(JSON.parse(String(seen!.init?.body))).toEqual({
-      snippet: { videoId: 'abc12345678', topLevelComment: { snippet: { textOriginal: 'Wheymen.' } } },
+      snippet: {
+        videoId: 'abc12345678',
+        topLevelComment: { snippet: { textOriginal: 'Wheymen.' } },
+      },
     });
   });
 
@@ -106,9 +109,15 @@ describe('createYouTubeClient', () => {
 
   it('reports disabled comments as a flag instead of throwing', async () => {
     const fetchImpl: FetchLike = async () =>
-      json({ error: { code: 403, message: 'disabled', errors: [{ reason: 'commentsDisabled' }] } }, 403);
+      json(
+        { error: { code: 403, message: 'disabled', errors: [{ reason: 'commentsDisabled' }] } },
+        403,
+      );
     const client = createYouTubeClient(fetchImpl);
-    expect(await client.getTopComments('tok', 'abc12345678')).toEqual({ disabled: true, comments: [] });
+    expect(await client.getTopComments('tok', 'abc12345678')).toEqual({
+      disabled: true,
+      comments: [],
+    });
   });
 
   it('fetches likes and reply counts for a posted comment', async () => {
@@ -128,7 +137,9 @@ describe('createYouTubeClient', () => {
   it('throws with status and API message on API errors', async () => {
     const fetchImpl: FetchLike = async () => json({ error: { message: 'bad request' } }, 400);
     const client = createYouTubeClient(fetchImpl);
-    await expect(client.getVideos('tok', ['abc12345678'])).rejects.toThrow('YouTube API 400: bad request');
+    await expect(client.getVideos('tok', ['abc12345678'])).rejects.toThrow(
+      'YouTube API 400: bad request',
+    );
   });
 
   it('lists own-channel uploads from the uploads playlist across pages', async () => {

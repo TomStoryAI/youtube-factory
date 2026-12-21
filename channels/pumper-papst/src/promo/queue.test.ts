@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseQueue, parseVerdict, renderQueue, type QueueEntry } from './queue';
+import { parseQueue, parseVerdict, type QueueEntry, renderQueue } from './queue';
 
 const ENTRY = `## c-2026-12-15-01
 - target: https://www.youtube.com/shorts/abcDEF12345
@@ -103,11 +103,16 @@ describe('parseQueue', () => {
 
   it('rejects edit/reject verdicts without text or reason', () => {
     expect(() => parseQueue(section({ ...BASE, verdict: 'edit:' }))).toThrow(/edit needs text/i);
-    expect(() => parseQueue(section({ ...BASE, verdict: 'reject:' }))).toThrow(/reject needs reason/i);
+    expect(() => parseQueue(section({ ...BASE, verdict: 'reject:' }))).toThrow(
+      /reject needs reason/i,
+    );
   });
 
   it('fails loudly on malformed headings instead of merging entries', () => {
-    const second = section({ ...BASE, target: 'https://www.youtube.com/shorts/xyzXYZ98765', text: 'Zweiter Text' }, 'c-2');
+    const second = section(
+      { ...BASE, target: 'https://www.youtube.com/shorts/xyzXYZ98765', text: 'Zweiter Text' },
+      'c-2',
+    );
     for (const badHeading of ['### c-2', '##c-2', '# c-2']) {
       const md = `${section(BASE, 'c-1')}\n${second.replace('## c-2', badHeading)}`;
       expect(() => parseQueue(md)).toThrow(/c-2|heading/i);
@@ -119,7 +124,10 @@ describe('parseQueue', () => {
   it('fails loudly on wrapped continuations, indented fields and duplicate fields', () => {
     const wrapped = `${section(BASE, 'c-1')}eingewickelte Zeile\n`;
     expect(() => parseQueue(wrapped)).toThrow(/c-1/);
-    const indented = section(BASE, 'c-1').replace('- text: Iss Rind. Viel Rind.', '  - text: Iss Rind. Viel Rind.');
+    const indented = section(BASE, 'c-1').replace(
+      '- text: Iss Rind. Viel Rind.',
+      '  - text: Iss Rind. Viel Rind.',
+    );
     expect(() => parseQueue(indented)).toThrow(/c-1/);
     const duplicate = `${section(BASE, 'c-1')}- text: Zweiter Text\n`;
     expect(() => parseQueue(duplicate)).toThrow(/c-1.*duplicate/i);

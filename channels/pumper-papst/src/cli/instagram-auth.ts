@@ -2,7 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { createServer, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { createInterface } from 'node:readline/promises';
-import { completeAuth, buildAuthUrl, extractCode, readClientFile, saveTokenStore } from '../instagram/auth';
+import {
+  buildAuthUrl,
+  completeAuth,
+  extractCode,
+  readClientFile,
+  saveTokenStore,
+} from '../instagram/auth';
 import { instagramPaths } from '../instagram/paths';
 
 const SETUP_HELP = `Instagram client file not found or invalid: %PATH%
@@ -28,7 +34,7 @@ async function main(): Promise<void> {
   const manual = process.argv.includes('--manual');
   const paths = instagramPaths();
 
-  let client;
+  let client: ReturnType<typeof readClientFile>;
   try {
     client = readClientFile(paths.clientFile);
   } catch (error) {
@@ -41,7 +47,9 @@ async function main(): Promise<void> {
   let code: string;
 
   if (manual) {
-    console.log('Open this URL, let the browser redirect to your registered redirect URI, then paste');
+    console.log(
+      'Open this URL, let the browser redirect to your registered redirect URI, then paste',
+    );
     console.log('the full address-bar URL (or just the code):\n');
     console.log(authUrl);
     console.log('');
@@ -54,11 +62,7 @@ async function main(): Promise<void> {
     }
   } else {
     const redirect = new URL(client.redirectUri);
-    if (
-      redirect.protocol !== 'http:' ||
-      redirect.hostname !== '127.0.0.1' ||
-      !redirect.port
-    ) {
+    if (redirect.protocol !== 'http:' || redirect.hostname !== '127.0.0.1' || !redirect.port) {
       throw new Error(
         `Loopback auth needs an http://127.0.0.1:<port>/... redirectUri (got ${client.redirectUri}); use --manual for an HTTPS redirect URI`,
       );
@@ -99,7 +103,9 @@ async function main(): Promise<void> {
       resolveCode(received);
     });
 
-    await new Promise<void>((resolve) => server.listen(Number(redirect.port), '127.0.0.1', resolve));
+    await new Promise<void>((resolve) =>
+      server.listen(Number(redirect.port), '127.0.0.1', resolve),
+    );
     console.log('Open this URL in your browser and allow access:\n');
     console.log(authUrl);
 

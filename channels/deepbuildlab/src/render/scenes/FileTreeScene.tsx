@@ -1,18 +1,18 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { FileTreeSceneProps } from '../../episodes/scenes';
 import { MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {
   BeatHead,
-  PaperBackground,
-  SceneContent,
   clamp01,
   enter,
   msToFrame,
+  PaperBackground,
   renderSegments,
-  segmentsLength,
+  SceneContent,
   type SceneProps,
+  segmentsLength,
 } from './shared';
 
 export const FileTreeScene: React.FC<SceneProps<FileTreeSceneProps>> = ({ props }) => {
@@ -96,7 +96,15 @@ export const FileTreeScene: React.FC<SceneProps<FileTreeSceneProps>> = ({ props 
             })}
           </div>
         </div>
-        <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 22, fontFamily: MONO_FONT }}>
+        <div
+          style={{
+            marginTop: 40,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 22,
+            fontFamily: MONO_FONT,
+          }}
+        >
           <div
             style={{
               alignSelf: 'flex-start',

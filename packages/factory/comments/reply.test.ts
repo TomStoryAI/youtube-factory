@@ -2,16 +2,16 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import type { FetchLike } from '../youtube/client';
 import type { OpenComment } from '../stats/types';
-import { commentsPaths } from './paths';
+import type { FetchLike } from '../youtube/client';
 import { readReplyHistory } from './history';
+import { commentsPaths } from './paths';
 import {
   INSTAGRAM_REPLY_MAX,
-  TIKTOK_REPLY_MAX,
-  YOUTUBE_REPLY_MAX,
   postCommentReply,
+  TIKTOK_REPLY_MAX,
   validateReplyText,
+  YOUTUBE_REPLY_MAX,
 } from './reply';
 
 function tempRoot(): string {
@@ -184,7 +184,11 @@ it('posts a TikTok reply through the browser helper and logs it', async () => {
   const root = tempRoot();
   const calls: Array<{ id: string; author: string; text: string }> = [];
   const result = await postCommentReply(
-    { comment: tiktokComment, text: 'Der Geist ist willig, das Eisen ist schwer.', suggestion: 'Der Geist ist willig, das Eisen ist schwer.' },
+    {
+      comment: tiktokComment,
+      text: 'Der Geist ist willig, das Eisen ist schwer.',
+      suggestion: 'Der Geist ist willig, das Eisen ist schwer.',
+    },
     {
       root,
       now: () => new Date('2026-12-20T12:00:00.000Z'),

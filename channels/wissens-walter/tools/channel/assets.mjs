@@ -85,7 +85,7 @@ function walterEmblem(cx, cy, r) {
   </g>`;
 }
 
-export function avatarSvg(channel) {
+export function avatarSvg(_channel) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
     <rect width="1080" height="1080" fill="${C.mustard}"/>
     <circle cx="540" cy="540" r="500" fill="${C.cream}"/>

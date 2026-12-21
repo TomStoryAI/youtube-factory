@@ -12,11 +12,7 @@ function workingPath(publicPath: string): string {
  * Copies the working asset to the physical staging folder (`build/public/...`)
  * and returns the logical `public/...` path the manifest keeps.
  */
-function ensureAsset(
-  publicPath: string,
-  label: string,
-  root = '.',
-): string {
+function ensureAsset(publicPath: string, label: string, root = '.'): string {
   const source = join(root, workingPath(publicPath));
   if (!existsSync(source)) {
     throw new Error(`missing asset ${label}: ${workingPath(publicPath)}`);
@@ -64,7 +60,9 @@ export function prepareAssets(episode: Episode, root = '.'): string[] {
  */
 export function assertProductionCaptions(captionsFile: string | undefined): void {
   if (!captionsFile) {
-    throw new Error('captions are missing from the manifest - run npm run episode:captions -- <id>');
+    throw new Error(
+      'captions are missing from the manifest - run npm run episode:captions -- <id>',
+    );
   }
   if (!existsSync(captionsFile)) {
     throw new Error(
@@ -82,8 +80,7 @@ export function assertProductionCaptions(captionsFile: string | undefined): void
 const isDirectRun = process.argv[1]?.replace(/\\/g, '/').endsWith('/src/cli/prepare-assets.ts');
 
 if (isDirectRun) {
-  const manifest =
-    process.argv[2] ?? 'episodes/001-die-arche-des-bizeps/work/episode.json';
+  const manifest = process.argv[2] ?? 'episodes/001-die-arche-des-bizeps/work/episode.json';
   import('node:fs').then(async ({ readFileSync: read }) => {
     const { parseEpisode } = await import('../episodes/schema');
     const episode = parseEpisode(JSON.parse(read(manifest, 'utf8')));

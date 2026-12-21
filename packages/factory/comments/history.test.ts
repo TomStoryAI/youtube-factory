@@ -2,14 +2,14 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { commentsPaths } from './paths';
 import {
   appendCost,
   appendReplyHistory,
+  type ReplyHistoryRecord,
   readReplyHistory,
   totalCostUsd,
-  type ReplyHistoryRecord,
 } from './history';
+import { commentsPaths } from './paths';
 
 function tempRoot(): string {
   return mkdtempSync(join(tmpdir(), 'pp-comments-'));
@@ -53,8 +53,18 @@ it('sums logged suggestion costs and treats a missing cost file as zero', () => 
   const costPath = commentsPaths(root).cost;
   expect(totalCostUsd(costPath)).toBe(0);
 
-  appendCost(costPath, { ts: '2026-12-17T10:00:00.000Z', model: 'haiku', count: 2, costUsd: 0.0012 });
-  appendCost(costPath, { ts: '2026-12-17T10:05:00.000Z', model: 'haiku', count: 1, costUsd: 0.0008 });
+  appendCost(costPath, {
+    ts: '2026-12-17T10:00:00.000Z',
+    model: 'haiku',
+    count: 2,
+    costUsd: 0.0012,
+  });
+  appendCost(costPath, {
+    ts: '2026-12-17T10:05:00.000Z',
+    model: 'haiku',
+    count: 1,
+    costUsd: 0.0008,
+  });
 
   expect(totalCostUsd(costPath)).toBeCloseTo(0.002, 6);
 });

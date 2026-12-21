@@ -22,7 +22,7 @@
  * launches it. Run with --login once to sign in in that Chrome window.
  */
 import { spawn } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -162,7 +162,8 @@ async function cdpAlive() {
 async function ensureChrome() {
   if (await cdpAlive()) return;
   const chrome = findChrome();
-  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
+  if (!chrome)
+    fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
   console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
   spawn(
     chrome,
@@ -183,14 +184,20 @@ async function ensureChrome() {
 }
 
 async function bodyText(page) {
-  return (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
+  return (
+    await page
+      .locator('body')
+      .innerText()
+      .catch(() => '')
+  ).replace(/\s+/g, ' ');
 }
 
 async function checkLoggedIn(page) {
   await page.goto(UPLOAD_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await sleep(3500);
   const url = page.url();
-  if (/\/login/i.test(url)) return { loggedIn: false, reason: 'weitergeleitet auf die Login-Seite' };
+  if (/\/login/i.test(url))
+    return { loggedIn: false, reason: 'weitergeleitet auf die Login-Seite' };
   const text = await bodyText(page);
   if (/Bei TikTok anmelden|Anmelden, um|Log in to TikTok|Sign up for TikTok/i.test(text)) {
     return { loggedIn: false, reason: 'Login-Hinweis sichtbar' };
@@ -210,7 +217,12 @@ async function detectAccount(page) {
       const out = [];
       for (const a of document.querySelectorAll('a[href^="/@"]')) {
         const m = a.getAttribute('href')?.match(/^\/@([^/?#]+)/);
-        if (m) out.push({ handle: m[1], text: (a.innerText || '').trim(), hasImg: !!a.querySelector('img') });
+        if (m)
+          out.push({
+            handle: m[1],
+            text: (a.innerText || '').trim(),
+            hasImg: !!a.querySelector('img'),
+          });
       }
       return out;
     })
@@ -255,7 +267,8 @@ async function loginFlow() {
   while (Date.now() < deadline) {
     await sleep(4000);
     const url = page.url();
-    if (!/tiktok\.com/i.test(url) || /\/(login|signup|verify)/i.test(new URL(url).pathname)) continue;
+    if (!/tiktok\.com/i.test(url) || /\/(login|signup|verify)/i.test(new URL(url).pathname))
+      continue;
     const probe = await context.newPage();
     try {
       const state = await checkLoggedIn(probe);
@@ -299,7 +312,9 @@ async function aiLabelState(page) {
       let row = label;
       for (let i = 0; i < 7 && row.parentElement; i += 1) {
         row = row.parentElement;
-        const input = row.querySelector('input[role="switch"], input[type="checkbox"], [role="switch"]');
+        const input = row.querySelector(
+          'input[role="switch"], input[type="checkbox"], [role="switch"]',
+        );
         if (input) {
           const rect = input.getBoundingClientRect();
           return {
@@ -347,7 +362,9 @@ async function enableAiLabel(page) {
           let row = label;
           for (let i = 0; i < 7 && row.parentElement; i += 1) {
             row = row.parentElement;
-            const input = row.querySelector('input[role="switch"], input[type="checkbox"], [role="switch"]');
+            const input = row.querySelector(
+              'input[role="switch"], input[type="checkbox"], [role="switch"]',
+            );
             if (input) {
               if (!(input.checked === true || input.getAttribute('aria-checked') === 'true')) {
                 input.click();
@@ -388,7 +405,10 @@ async function dismissUploadOverlays(page) {
       await sleep(1000);
     }
   }
-  const got = page.getByRole('button', { name: /^(Verstanden|Got it|Got it!)$/ }).filter({ visible: true }).last();
+  const got = page
+    .getByRole('button', { name: /^(Verstanden|Got it|Got it!)$/ })
+    .filter({ visible: true })
+    .last();
   if (await got.count().catch(() => 0)) {
     await got.click({ force: true }).catch(() => {});
     await sleep(800);
@@ -440,7 +460,9 @@ if (!force) {
 
 const account = configuredAccount();
 console.log(`[meta] episode ${episodeArg} (${slug || 'no-slug'})`);
-console.log(`[meta] account ${account ? `@${account}` : '(wird beim Upload erkannt)'} | video ${videoFile} | AI label ON`);
+console.log(
+  `[meta] account ${account ? `@${account}` : '(wird beim Upload erkannt)'} | video ${videoFile} | AI label ON`,
+);
 console.log(`[caption:${captionSource}]\n${caption}`);
 if (dryRun) {
   console.log('[dry-run] nothing was uploaded');
@@ -458,20 +480,28 @@ let createdIntent = false;
 try {
   const state = await checkLoggedIn(page);
   if (!state.loggedIn) {
-    fail(`nicht bei TikTok angemeldet (${state.reason}) - bitte zuerst im Chrome-Fenster anmelden: npm run episode:tiktok -- --login`);
+    fail(
+      `nicht bei TikTok angemeldet (${state.reason}) - bitte zuerst im Chrome-Fenster anmelden: npm run episode:tiktok -- --login`,
+    );
   }
   let handle = account || (await detectAccount(page));
-  if (!handle) console.warn('[warn] TikTok-Handle konnte nicht erkannt werden - Permalink wird aus der Seite gelesen');
+  if (!handle)
+    console.warn(
+      '[warn] TikTok-Handle konnte nicht erkannt werden - Permalink wird aus der Seite gelesen',
+    );
   console.log(`[account] ${handle ? `@${handle}` : '(unbekannt)'}`);
 
   // Baseline video links on the profile to identify the new post afterwards.
   let beforeLinks = [];
   if (handle) {
     try {
-      await page.goto(`https://www.tiktok.com/@${handle}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await page.goto(`https://www.tiktok.com/@${handle}`, {
+        waitUntil: 'domcontentloaded',
+        timeout: 45000,
+      });
       await sleep(3500);
-      beforeLinks = await page.evaluate(() =>
-        [...new Set(
+      beforeLinks = await page.evaluate(() => [
+        ...new Set(
           [...document.querySelectorAll('a[href*="/video/"]')]
             .map((a) => {
               const href = a.getAttribute('href') || '';
@@ -479,8 +509,8 @@ try {
               return m ? `/@${m[1]}/video/${m[2]}` : null;
             })
             .filter(Boolean),
-        )],
-      );
+        ),
+      ]);
       console.log(`[profile] ${beforeLinks.length} existing video link(s) on @${handle}`);
     } catch {
       console.log('[profile] baseline profile check skipped');
@@ -494,11 +524,9 @@ try {
   }
 
   // Hand the video to the file input.
-  let fileInput = page.locator('input[type="file"]').first();
+  const fileInput = page.locator('input[type="file"]').first();
   if (!(await fileInput.count())) {
-    const trigger = page
-      .getByText(/Video hochladen|Select video|Hochladen|Upload/i)
-      .first();
+    const trigger = page.getByText(/Video hochladen|Select video|Hochladen|Upload/i).first();
     if (await trigger.count().catch(() => 0)) {
       await trigger.click({ force: true }).catch(() => {});
       await sleep(2000);
@@ -514,7 +542,10 @@ try {
     expression: `document.querySelector('input[type="file"]')`,
   });
   if (!evalHandle.result?.objectId) fail('file input not found on TikTok upload page');
-  await cdp.send('DOM.setFileInputFiles', { files: [videoFile], objectId: evalHandle.result.objectId });
+  await cdp.send('DOM.setFileInputFiles', {
+    files: [videoFile],
+    objectId: evalHandle.result.objectId,
+  });
   console.log('[upload] file handed to TikTok Studio, waiting for upload to finish...');
 
   // Wait until TikTok Studio reports the file as uploaded; only then does the
@@ -579,10 +610,14 @@ try {
   await page.keyboard.insertText(caption);
   await sleep(1500);
   const actualCaption = await captionEditor
-    .evaluate((el) => (el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement ? el.value : el.innerText))
+    .evaluate((el) =>
+      el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement ? el.value : el.innerText,
+    )
     .catch(() => '');
   if (norm(actualCaption) !== norm(caption)) {
-    fail(`caption text in TikTok composer does not match upload.md (got: ${norm(actualCaption).slice(0, 120)})`);
+    fail(
+      `caption text in TikTok composer does not match upload.md (got: ${norm(actualCaption).slice(0, 120)})`,
+    );
   }
   console.log('[caption] set and verified');
 
@@ -602,13 +637,16 @@ try {
     let lastLog = 0;
     while (Date.now() < deadline) {
       const text = await bodyText(page);
-      if (/(^|\s)(Fehlgeschlagen|Etwas ist schiefgelaufen|Failed to upload)/.test(text) && /upload/i.test(text)) {
+      if (
+        /(^|\s)(Fehlgeschlagen|Etwas ist schiefgelaufen|Failed to upload)/.test(text) &&
+        /upload/i.test(text)
+      ) {
         fail(`TikTok reported an upload problem: ${text.slice(0, 300)}`);
       }
       const busy = /Wird hochgeladen|Wird verarbeitet|Uploading|Processing/i.test(text);
-      const candidates = page.locator(
-        '[data-e2e="post_video_button"], button',
-      ).filter({ hasText: /^(Posten|Post|Veröffentlichen|Publish)$/i });
+      const candidates = page
+        .locator('[data-e2e="post_video_button"], button')
+        .filter({ hasText: /^(Posten|Post|Veröffentlichen|Publish)$/i });
       const count = await candidates.count().catch(() => 0);
       if (!busy && count > 0) {
         for (let i = 0; i < count; i += 1) {
@@ -685,8 +723,8 @@ try {
   if (!permalink) {
     // The Studio content list links the new video; identify it via the baseline diff.
     await sleep(2000);
-    const domLinks = await page.evaluate(() =>
-      [...new Set(
+    const domLinks = await page.evaluate(() => [
+      ...new Set(
         [...document.querySelectorAll('a[href*="/video/"]')]
           .map((a) => {
             const href = a.getAttribute('href') || '';
@@ -694,8 +732,8 @@ try {
             return m ? `/@${m[1]}/video/${m[2]}` : null;
           })
           .filter(Boolean),
-      )],
-    );
+      ),
+    ]);
     const beforeSet = new Set(beforeLinks);
     const newLink = domLinks.find((href) => !beforeSet.has(href));
     if (newLink) {
@@ -708,10 +746,13 @@ try {
     for (let attempt = 0; attempt < 12 && !permalink; attempt += 1) {
       await sleep(5000);
       try {
-        await page.goto(`https://www.tiktok.com/@${handle}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+        await page.goto(`https://www.tiktok.com/@${handle}`, {
+          waitUntil: 'domcontentloaded',
+          timeout: 45000,
+        });
         await sleep(3000);
-        const afterLinks = await page.evaluate(() =>
-          [...new Set(
+        const afterLinks = await page.evaluate(() => [
+          ...new Set(
             [...document.querySelectorAll('a[href*="/video/"]')]
               .map((a) => {
                 const href = a.getAttribute('href') || '';
@@ -719,8 +760,8 @@ try {
                 return m ? `/@${m[1]}/video/${m[2]}` : null;
               })
               .filter(Boolean),
-          )],
-        );
+          ),
+        ]);
         const beforeSet = new Set(beforeLinks);
         const newLink = afterLinks.find((href) => !beforeSet.has(href));
         if (newLink) {

@@ -47,7 +47,10 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
-function likeRatePct(likes: number | null | undefined, views: number | null | undefined): number | null {
+function likeRatePct(
+  likes: number | null | undefined,
+  views: number | null | undefined,
+): number | null {
   if (likes == null || views == null || views <= 0) return null;
   return round2((likes / views) * 100);
 }
@@ -79,7 +82,8 @@ function findInstagram(data: DashboardData, config: SuccessConfig): Findings {
   const reel =
     reels.find(
       (item) =>
-        matches(item.caption, `predigt ${config.episodeId}`) || matches(item.caption, target?.match),
+        matches(item.caption, `predigt ${config.episodeId}`) ||
+        matches(item.caption, target?.match),
     ) ?? null;
   if (!reel) return { publishedAt: null, values: {} };
   return {

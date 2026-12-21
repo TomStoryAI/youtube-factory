@@ -62,10 +62,14 @@ export function prepareAssets(episode: Episode, root = '.'): string[] {
  */
 export function assertProductionCaptions(captionsFile: string | undefined): void {
   if (!captionsFile) {
-    throw new Error('captions are missing from the manifest - run npm run episode:captions -- <id>');
+    throw new Error(
+      'captions are missing from the manifest - run npm run episode:captions -- <id>',
+    );
   }
   if (!existsSync(captionsFile)) {
-    throw new Error(`captions file ${captionsFile} is missing - run npm run episode:captions -- <id>`);
+    throw new Error(
+      `captions file ${captionsFile} is missing - run npm run episode:captions -- <id>`,
+    );
   }
   const pages = JSON.parse(readFileSync(captionsFile, 'utf8'));
   if (!Array.isArray(pages) || pages.length === 0) {

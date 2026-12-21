@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in the factory, dashboard or a channel pipeline is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command or dashboard action and the exact error output (redact tokens).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version (`node -v`), workspace
+      placeholder: Windows 11, Node 22.16, apps/dashboard
+  - type: textarea
+    id: checks
+    attributes:
+      label: Relevant checks
+      description: Output of `npm run check` or the failing test, if small.
+      render: shell

@@ -62,7 +62,11 @@ it('collects one stats record per distinct posted comment id', async () => {
 it('returns [] when nothing was posted', async () => {
   const records = await collectStats(
     [{ kind: 'stats', at: '2026-12-16T10:00:00Z', commentId: 'c1', likeCount: 0, replyCount: 0 }],
-    { async getCommentStats() { return { likeCount: 0, replyCount: 0 }; } },
+    {
+      async getCommentStats() {
+        return { likeCount: 0, replyCount: 0 };
+      },
+    },
     'tok',
     now,
   );

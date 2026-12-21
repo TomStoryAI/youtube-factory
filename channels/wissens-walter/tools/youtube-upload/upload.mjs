@@ -19,7 +19,7 @@
  * is not running with that port, this script launches it.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -78,7 +78,8 @@ async function cdpAlive() {
 async function ensureChrome() {
   if (await cdpAlive()) return;
   const chrome = findChrome();
-  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
+  if (!chrome)
+    fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
   console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
   spawn(
     chrome,
@@ -104,7 +105,9 @@ async function clickForce(locator) {
 }
 
 function logProgress(prefix, text) {
-  const status = text.match(/(Wird hochgeladen[^\n]*|Wird geprüft[^\n]*|Vorabprüfung abgeschlossen[^\n]*)/);
+  const status = text.match(
+    /(Wird hochgeladen[^\n]*|Wird geprüft[^\n]*|Vorabprüfung abgeschlossen[^\n]*)/,
+  );
   if (status) console.log(`${prefix} ${status[1]}`);
 }
 
@@ -124,19 +127,23 @@ if (existsSync(releasePath) && !force) {
 const meta = JSON.parse(readFileSync(uploadJsonPath, 'utf8'));
 const required = ['title', 'description', 'tags', 'language', 'visibility'];
 for (const key of required) {
-  if (meta[key] === undefined || meta[key] === null || meta[key] === '') fail(`upload.json missing "${key}"`);
+  if (meta[key] === undefined || meta[key] === null || meta[key] === '')
+    fail(`upload.json missing "${key}"`);
 }
 if (!['public', 'unlisted', 'private'].includes(meta.visibility)) {
   fail(`unsupported visibility "${meta.visibility}" (supported: public, unlisted, private)`);
 }
 if (meta.title.length > 100) fail(`title is ${meta.title.length} chars (max 100)`);
-const description = [...meta.description].length > 5000 ? meta.description.slice(0, 5000) : meta.description;
+const description =
+  [...meta.description].length > 5000 ? meta.description.slice(0, 5000) : meta.description;
 
 const channelId = meta.channelId ?? CHANNEL.youtube?.channelId;
 if (!channelId) {
   fail(
     `no YouTube channel id: set channels/${CHANNEL.slug}/channel.json → youtube.channelId ` +
-      '(run "npm run channel:setup -- ' + CHANNEL.slug + ' --platform youtube") or add "channelId" to upload.json',
+      '(run "npm run channel:setup -- ' +
+      CHANNEL.slug +
+      ' --platform youtube") or add "channelId" to upload.json',
   );
 }
 const videoFile = resolve(episodeDir, meta.video ?? 'final.mp4');
@@ -150,7 +157,10 @@ console.log(`[meta] channel ${channelId} | video ${videoFile} | visibility ${met
 await ensureChrome();
 const browser = await chromium.connectOverCDP(CDP_HTTP);
 const context = browser.contexts()[0] ?? (await browser.newContext());
-const page = context.pages().find((p) => p.url().includes('studio.youtube.com')) ?? context.pages()[0] ?? (await context.newPage());
+const page =
+  context.pages().find((p) => p.url().includes('studio.youtube.com')) ??
+  context.pages()[0] ??
+  (await context.newPage());
 
 try {
   await page.goto(`https://studio.youtube.com/channel/${channelId}/videos/upload`, {
@@ -159,7 +169,9 @@ try {
   });
   await page.waitForTimeout(3000);
   if (!page.url().includes(`/channel/${channelId}`)) {
-    fail(`Studio redirected to ${page.url()} instead of channel ${channelId} - wrong Google account?`);
+    fail(
+      `Studio redirected to ${page.url()} instead of channel ${channelId} - wrong Google account?`,
+    );
   }
   console.log(`[studio] channel page ready: ${page.url()}`);
 
@@ -177,17 +189,26 @@ try {
     expression: `document.querySelector('ytcp-uploads-dialog input[type=file]')`,
   });
   if (!evalHandle.result?.objectId) fail('file input not found in upload dialog');
-  await cdp.send('DOM.setFileInputFiles', { files: [videoFile], objectId: evalHandle.result.objectId });
+  await cdp.send('DOM.setFileInputFiles', {
+    files: [videoFile],
+    objectId: evalHandle.result.objectId,
+  });
   console.log('[upload] file handed to Studio, waiting for details step...');
 
   // Wait for the DETAILS step with an editable title.
   const deadline = Date.now() + 120000;
   while (Date.now() < deadline) {
     await page.waitForTimeout(1000);
-    const step = await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'));
+    const step = await page.evaluate(() =>
+      document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'),
+    );
     if (step === 'DETAILS') break;
   }
-  if ((await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'))) !== 'DETAILS') {
+  if (
+    (await page.evaluate(() =>
+      document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'),
+    )) !== 'DETAILS'
+  ) {
     fail('timed out waiting for DETAILS step');
   }
 
@@ -226,13 +247,17 @@ try {
   console.log('[details] tags set');
 
   // Paid promotion
-  const paidRadio = meta.paidPromotion ? 'VIDEO_PAID_PRODUCT_PLACEMENT_NOTIFY' : 'VIDEO_PAID_PRODUCT_PLACEMENT_NO';
+  const paidRadio = meta.paidPromotion
+    ? 'VIDEO_PAID_PRODUCT_PLACEMENT_NOTIFY'
+    : 'VIDEO_PAID_PRODUCT_PLACEMENT_NO';
   await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${paidRadio}"]`));
 
   // Altered / synthetic content disclosure (default true: AI images + voice)
   const altered = meta.alteredContent ?? true;
   await clickForce(
-    dlg.locator(`tp-yt-paper-radio-button[name="${altered ? 'VIDEO_HAS_ALTERED_CONTENT_YES' : 'VIDEO_HAS_ALTERED_CONTENT_NO'}"]`),
+    dlg.locator(
+      `tp-yt-paper-radio-button[name="${altered ? 'VIDEO_HAS_ALTERED_CONTENT_YES' : 'VIDEO_HAS_ALTERED_CONTENT_NO'}"]`,
+    ),
   );
 
   // Video language
@@ -262,7 +287,8 @@ try {
         (el) => el.innerText.trim() === category || el.innerText.trim().endsWith(`\n${category}`),
       );
     }, meta.category);
-    if (!hasCategory) console.warn(`[warn] category "${meta.category}" is not preselected - check it in Studio`);
+    if (!hasCategory)
+      console.warn(`[warn] category "${meta.category}" is not preselected - check it in Studio`);
     else console.log(`[details] category ok: ${meta.category}`);
   }
   console.log('[details] metadata filled');
@@ -273,7 +299,9 @@ try {
   while (Date.now() < uploadDeadline) {
     const { text, nextDisabled } = await page.evaluate(() => {
       const d = document.querySelector('ytcp-uploads-dialog');
-      const next = [...(d?.querySelectorAll('button') ?? [])].filter((b) => (b.innerText || '').trim() === 'Weiter').pop();
+      const next = [...(d?.querySelectorAll('button') ?? [])]
+        .filter((b) => (b.innerText || '').trim() === 'Weiter')
+        .pop();
       return {
         text: d?.innerText || '',
         nextDisabled: next?.getAttribute('aria-disabled') === 'true',
@@ -292,7 +320,9 @@ try {
   // Advance to the Sichtbarkeit (REVIEW) step.
   let reachedReview = false;
   for (let attempt = 0; attempt < 12; attempt++) {
-    const step = await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'));
+    const step = await page.evaluate(() =>
+      document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'),
+    );
     if (step === 'REVIEW') {
       reachedReview = true;
       break;
@@ -307,7 +337,9 @@ try {
   const visibilityName = meta.visibility.toUpperCase();
   await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`));
   await page.waitForTimeout(800);
-  const checked = await dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`).getAttribute('aria-checked');
+  const checked = await dlg
+    .locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`)
+    .getAttribute('aria-checked');
   if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
 
   const linkBefore = await page.evaluate(() => {
@@ -326,7 +358,11 @@ try {
   while (Date.now() < pubDeadline) {
     await page.waitForTimeout(1000);
     const body = await page.evaluate(() => document.body.innerText);
-    if (/Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/.test(body)) {
+    if (
+      /Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/.test(
+        body,
+      )
+    ) {
       confirmed = true;
       const m = body.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/);
       if (m) link = m[0];
@@ -341,7 +377,9 @@ try {
   console.log(`[publish] confirmed: ${cleanUrl}`);
 
   // Verify publicly via oEmbed.
-  const oembedRes = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+  const oembedRes = await fetch(
+    `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
+  );
   let oembedTitle = null;
   if (oembedRes.ok) {
     const oembed = await oembedRes.json();

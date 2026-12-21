@@ -33,9 +33,7 @@ if (args.includes('--ensure')) {
   const free = statuses.targets
     .filter((t) => !t.locked && !t.busy && !t.limitShown && !t.signedOut)
     .map((t) => ({ port: t.port, targetId: t.targetId }));
-  const canOpenWindow = statuses.ports.filter(
-    (p) => p.reachable && p.hasGeminiPage && p.signedIn,
-  );
+  const canOpenWindow = statuses.ports.filter((p) => p.reachable && p.hasGeminiPage && p.signedIn);
   console.log(
     JSON.stringify(
       {

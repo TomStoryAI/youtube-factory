@@ -25,8 +25,7 @@ describe('startOAuthCallback', () => {
   it('rejects a wrong state before looking at the error parameter and never reflects it', async () => {
     const cb = await startOAuthCallback({ state: 'good-state', timeoutMs: 5_000 });
     try {
-      const path =
-        '/oauth2/callback?state=wrong&error=' + encodeURIComponent('<script>alert(1)</script>');
+      const path = `/oauth2/callback?state=wrong&error=${encodeURIComponent('<script>alert(1)</script>')}`;
       const res = await rawGet(cb.port, path, { Host: `127.0.0.1:${cb.port}` });
       expect(res.status).toBe(400);
       expect(res.body).not.toContain('<script>');
@@ -45,7 +44,7 @@ describe('startOAuthCallback', () => {
     try {
       const res = await rawGet(
         cb.port,
-        '/oauth2/callback?state=good-state&error=' + encodeURIComponent('<script>x</script>'),
+        `/oauth2/callback?state=good-state&error=${encodeURIComponent('<script>x</script>')}`,
         { Host: `127.0.0.1:${cb.port}` },
       );
       expect(res.status).toBe(400);

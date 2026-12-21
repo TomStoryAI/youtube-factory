@@ -39,7 +39,9 @@ function readTargets(path: string): PromoTarget[] {
     if (!Array.isArray(raw)) return [];
     return raw.filter(
       (item): item is PromoTarget =>
-        Boolean(item) && typeof item === 'object' && typeof (item as PromoTarget).videoId === 'string',
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof (item as PromoTarget).videoId === 'string',
     );
   } catch {
     return [];
@@ -80,9 +82,7 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
   let youtubeTokenError: string | null = null;
   if (caps.youtube) {
     try {
-      youtubeToken = await (
-        options.getYouTubeToken ?? defaultYouTubeTokenGetter(root, shared)
-      )();
+      youtubeToken = await (options.getYouTubeToken ?? defaultYouTubeTokenGetter(root, shared))();
     } catch (error) {
       youtubeTokenError = safeMessage(error, []);
     }
@@ -117,7 +117,11 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
   const instagramTask = caps.instagram
     ? (async () => {
         if (instagramTokenError) throw new Error(instagramTokenError);
-        return collectInstagramStats({ token: instagramToken, fetchImpl, accountUsername: instagramAccount });
+        return collectInstagramStats({
+          token: instagramToken,
+          fetchImpl,
+          accountUsername: instagramAccount,
+        });
       })()
     : null;
 
@@ -185,7 +189,8 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
         ? redactWarnings(promoResult.value)
         : null,
     errors: {
-      youtube: youtubeResult.status === 'rejected' ? safeMessage(youtubeResult.reason, tokens) : null,
+      youtube:
+        youtubeResult.status === 'rejected' ? safeMessage(youtubeResult.reason, tokens) : null,
       instagram:
         instagramResult.status === 'rejected' ? safeMessage(instagramResult.reason, tokens) : null,
       tiktok: tiktokResult.status === 'rejected' ? safeMessage(tiktokResult.reason, tokens) : null,

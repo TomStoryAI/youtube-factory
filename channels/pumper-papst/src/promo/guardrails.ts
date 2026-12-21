@@ -1,5 +1,5 @@
 import type { PromoConfig } from './config';
-import { normalizeText, postedDecisions, tokenSimilarity, type HistoryRecord } from './history';
+import { type HistoryRecord, normalizeText, postedDecisions, tokenSimilarity } from './history';
 import type { QueueEntry } from './queue';
 
 const URL_RE = /https?:\/\/|\bwww\./i;
@@ -31,7 +31,10 @@ export function checkCommentGuards(
   for (const decision of postedDecisions(ctx.history)) {
     const previous = decision.finalText ?? decision.proposedText;
     if (!previous) continue;
-    if (normalizeText(previous) === normalized || tokenSimilarity(previous, trimmed) >= DUPLICATE_THRESHOLD) {
+    if (
+      normalizeText(previous) === normalized ||
+      tokenSimilarity(previous, trimmed) >= DUPLICATE_THRESHOLD
+    ) {
       violations.push(`duplicate of ${decision.entryId}`);
       break;
     }
@@ -55,7 +58,7 @@ export function checkRateGuards(
   const lastPost = posted
     .map((decision) => Date.parse(decision.at))
     .filter((ms) => !Number.isNaN(ms))
-    .reduce((max, ms) => (ms > max ? ms : max), Number.NEGATIVE_INFINITY);
+    .reduce((max, ms) => Math.max(ms, max), Number.NEGATIVE_INFINITY);
   if (Number.isFinite(lastPost)) {
     const spacingMs = config.minMinutesBetweenPosts * 60_000;
     if (now.getTime() - lastPost < spacingMs) {

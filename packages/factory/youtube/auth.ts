@@ -74,7 +74,9 @@ export async function exchangeCode(
     scope?: string;
   };
   if (!body.refresh_token) {
-    throw new Error('YouTube auth failed: no refresh_token returned (revoke and retry with prompt=consent)');
+    throw new Error(
+      'YouTube auth failed: no refresh_token returned (revoke and retry with prompt=consent)',
+    );
   }
   return {
     ...client,
@@ -124,7 +126,7 @@ function isFresh(store: TokenStore, now: Date): boolean {
 
 export function saveTokenStore(path: string, store: TokenStore): void {
   mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
-  writeFileSync(path, JSON.stringify(store, null, 2) + '\n', { mode: 0o600 });
+  writeFileSync(path, `${JSON.stringify(store, null, 2)}\n`, { mode: 0o600 });
 }
 
 export function loadTokenStore(path: string): TokenStore {

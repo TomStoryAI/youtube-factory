@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMixArgs, parseLoudnorm, type MixInputs } from './mix';
+import { buildMixArgs, type MixInputs, parseLoudnorm } from './mix';
 
 const inputs: MixInputs = {
   video: 'out/001-visual.mp4',

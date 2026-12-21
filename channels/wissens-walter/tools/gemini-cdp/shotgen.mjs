@@ -1,16 +1,9 @@
-import {
-  readFileSync,
-  mkdirSync,
-  existsSync,
-  readdirSync,
-  statSync,
-  unlinkSync,
-} from 'node:fs';
-import { dirname, resolve, join } from 'node:path';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { resolveAndLock, downloadDir } from './cdp.mjs';
+import { downloadDir, resolveAndLock } from './cdp.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -169,8 +162,20 @@ async function sendPrompt() {
     })()`,
   );
   if (!attempt) {
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+    await send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13,
+    });
+    await send('Input.dispatchKeyEvent', {
+      type: 'keyUp',
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13,
+    });
   }
   const startDeadline = Date.now() + 8000;
   let started = false;
@@ -182,8 +187,20 @@ async function sendPrompt() {
     if (started) break;
   }
   if (!started) {
-    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
-    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, nativeVirtualKeyCode: 13 });
+    await send('Input.dispatchKeyEvent', {
+      type: 'keyDown',
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13,
+    });
+    await send('Input.dispatchKeyEvent', {
+      type: 'keyUp',
+      key: 'Enter',
+      code: 'Enter',
+      windowsVirtualKeyCode: 13,
+      nativeVirtualKeyCode: 13,
+    });
   }
 }
 
@@ -241,9 +258,7 @@ async function downloadImage(target) {
     downloadPath: DL_DIR,
     eventsEnabled: true,
   });
-  const existing = new Set(
-    readdirSync(DL_DIR).filter((f) => !f.endsWith('.crdownload')),
-  );
+  const existing = new Set(readdirSync(DL_DIR).filter((f) => !f.endsWith('.crdownload')));
   // Gemini hides "Herunterladen" in the response's "Weitere Optionen" menu.
   const opened = await evaluate(
     `(() => {
@@ -313,7 +328,11 @@ async function recoverFromDom() {
     c.getContext('2d').drawImage(i, 0, 0);
     try { return c.toDataURL('image/png'); } catch (e) { return null; }
   })()`);
-  if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/png;base64') || dataUrl.length < 200000) {
+  if (
+    typeof dataUrl !== 'string' ||
+    !dataUrl.startsWith('data:image/png;base64') ||
+    dataUrl.length < 200000
+  ) {
     return false;
   }
   const buf = Buffer.from(dataUrl.split(',')[1], 'base64');
@@ -351,9 +370,22 @@ try {
     }
   }
   const bytes = statSync(dest).size;
-  console.log(JSON.stringify({ ok: true, episode: episodeId, shot: shotId, option, refs: refFiles.length, dest, bytes, recovered }));
+  console.log(
+    JSON.stringify({
+      ok: true,
+      episode: episodeId,
+      shot: shotId,
+      option,
+      refs: refFiles.length,
+      dest,
+      bytes,
+      recovered,
+    }),
+  );
 } catch (error) {
-  console.error(JSON.stringify({ ok: false, episode: episodeId, shot: shotId, option, error: String(error) }));
+  console.error(
+    JSON.stringify({ ok: false, episode: episodeId, shot: shotId, option, error: String(error) }),
+  );
   process.exitCode = 1;
 } finally {
   ws.close();

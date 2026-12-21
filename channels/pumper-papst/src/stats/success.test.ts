@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { evaluateSuccess, type SuccessConfig } from './success';
 import type { DashboardData } from '../../../../packages/factory/stats/types';
+import { evaluateSuccess, type SuccessConfig } from './success';
 
 const config: SuccessConfig = {
   episodeId: '007',
@@ -14,17 +14,27 @@ const config: SuccessConfig = {
 
 function dashboard(overrides: {
   yt?: { title: string; views: number; likes: number; publishedAt: string } | null;
-  ig?: { caption: string; views: number; shares: number; likes: number; publishedAt: string } | null;
-  tt?: { episodeId: string | null; caption: string; views: number; likes: number; publishedAt: string } | null;
+  ig?: {
+    caption: string;
+    views: number;
+    shares: number;
+    likes: number;
+    publishedAt: string;
+  } | null;
+  tt?: {
+    episodeId: string | null;
+    caption: string;
+    views: number;
+    likes: number;
+    publishedAt: string;
+  } | null;
 }): DashboardData {
   return {
     generatedAt: '2026-12-22T12:00:00.000Z',
     cached: false,
     youtube: {
       channel: { id: 'c', title: 't', subscribers: 9, views: 1, videos: 1 },
-      videos: overrides.yt
-        ? [{ videoId: 'y', ...overrides.yt, comments: 0 }]
-        : [],
+      videos: overrides.yt ? [{ videoId: 'y', ...overrides.yt, comments: 0 }] : [],
       warnings: [],
     },
     instagram: {

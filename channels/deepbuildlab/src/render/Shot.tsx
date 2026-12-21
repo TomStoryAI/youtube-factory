@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Shot as ShotData } from '../episodes/schema';
 import { motionStyle } from './motion';
@@ -77,7 +77,7 @@ export const Shot: React.FC<ShotProps> = ({
   if (shot.loopBack && previousShot?.image) {
     const fadeFrames = Math.max(1, Math.min(10, Math.round(fps * LOOP_FADE_SECONDS)));
     const t = Math.min(1, frame / fadeFrames);
-    const eased = 1 - Math.pow(1 - t, 3);
+    const eased = 1 - (1 - t) ** 3;
     const previousSrc = staticFile(previousShot.image.replace(/^public\//, ''));
     const prevDuration = previousDurationInFrames ?? durationInFrames;
     const prevStyle = motionStyle(prevDuration - 1, fps, prevDuration, previousShot.motion);

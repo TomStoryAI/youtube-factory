@@ -15,10 +15,7 @@ export interface CollectCommentsOptions {
   enabled: { youtube: boolean; instagram: boolean; tiktok: boolean };
   fetchImpl?: FetchLike;
   root?: string;
-  youtubeClient?: Pick<
-    YouTubeClient,
-    'getUploadsVideoIds' | 'getVideos' | 'listVideoComments'
-  >;
+  youtubeClient?: Pick<YouTubeClient, 'getUploadsVideoIds' | 'getVideos' | 'listVideoComments'>;
   /** Injectable TikTok collector for tests. */
   tiktokCollector?: () => Promise<CommentsPlatformStats>;
 }
@@ -167,9 +164,7 @@ async function collectInstagramComments(
                   replies = repliesBody.data ?? [];
                 } catch (error) {
                   const message = error instanceof Error ? error.message : String(error);
-                  warnings.push(
-                    `Instagram comment ${comment.id} replies: ${tokenRedact(message)}`,
-                  );
+                  warnings.push(`Instagram comment ${comment.id} replies: ${tokenRedact(message)}`);
                 }
                 if (ownUsername && replies.some((reply) => reply.username === ownUsername)) return;
                 comments.push({
@@ -212,10 +207,12 @@ export async function collectComments(options: CollectCommentsOptions): Promise<
   const [youtube, instagram, tiktok] = await Promise.all([
     collectYouTubeComments(options),
     collectInstagramComments(options),
-    tiktokTask.catch((error: unknown): CommentsPlatformStats => ({
-      comments: [],
-      warning: error instanceof Error ? error.message : String(error),
-    })),
+    tiktokTask.catch(
+      (error: unknown): CommentsPlatformStats => ({
+        comments: [],
+        warning: error instanceof Error ? error.message : String(error),
+      }),
+    ),
   ]);
   return { youtube, instagram, tiktok };
 }

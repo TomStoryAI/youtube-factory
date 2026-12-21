@@ -22,8 +22,7 @@ export function resolveChannel(input: {
   const handle = typeof config.handle === 'string' ? config.handle : '';
 
   const youtube = nonEmpty(config.youtube?.channelId) && config.youtube?.status !== 'todo';
-  const youtubeReplies =
-    youtube && existsSync(join(projectRoot, '.secrets', 'youtube-oauth.json'));
+  const youtubeReplies = youtube && existsSync(join(projectRoot, '.secrets', 'youtube-oauth.json'));
   const instagram = nonEmpty(config.instagram?.account) && config.instagram?.status !== 'todo';
   const tiktok = nonEmpty(config.tiktok?.account) && config.tiktok?.status !== 'todo';
   const promo = existsSync(join(projectRoot, 'content', 'promo', 'config.json'));

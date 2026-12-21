@@ -43,7 +43,7 @@ export function readHistory(path: string): HistoryRecord[] {
 export function appendHistory(path: string, records: HistoryRecord[]): void {
   if (records.length === 0) return;
   mkdirSync(dirname(path), { recursive: true });
-  appendFileSync(path, records.map((record) => JSON.stringify(record)).join('\n') + '\n');
+  appendFileSync(path, `${records.map((record) => JSON.stringify(record)).join('\n')}\n`);
 }
 
 export function postedDecisions(records: HistoryRecord[]): DecisionRecord[] {

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { Shot as ShotData } from '../episodes/schema';
 import { motionStyle } from './motion';
@@ -70,7 +70,7 @@ export const Shot: React.FC<ShotProps> = ({
   if (loopBack && previousShot) {
     const fadeFrames = Math.max(1, Math.min(12, Math.round(fps * LOOP_FADE_SECONDS)));
     const t = Math.min(1, frame / fadeFrames);
-    const eased = 1 - Math.pow(1 - t, 3);
+    const eased = 1 - (1 - t) ** 3;
     const previousSrc = staticFile(previousShot.image.replace(/^public\//, ''));
     const prevDuration = previousDurationInFrames ?? durationInFrames;
     const prevStyle = motionStyle(prevDuration - 1, fps, prevDuration, previousShot.motion);
@@ -85,7 +85,8 @@ export const Shot: React.FC<ShotProps> = ({
 
   const base = motionStyle(frame, fps, durationInFrames, shot.motion);
   const pulse = sfxPulse((globalStartFrame + frame) / fps, shot.sfx);
-  const transform = pulse > 0 && base.transform ? `${base.transform} scale(${1 + pulse})` : base.transform;
+  const transform =
+    pulse > 0 && base.transform ? `${base.transform} scale(${1 + pulse})` : base.transform;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#1c1917' }}>

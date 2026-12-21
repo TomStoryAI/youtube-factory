@@ -36,7 +36,10 @@ function markerFile(profileDir) {
 
 export function writeProfileMarker(profileDir, meta) {
   mkdirSync(profileDir, { recursive: true });
-  writeFileSync(markerFile(profileDir), `${JSON.stringify({ ...meta, at: new Date().toISOString() }, null, 2)}\n`);
+  writeFileSync(
+    markerFile(profileDir),
+    `${JSON.stringify({ ...meta, at: new Date().toISOString() }, null, 2)}\n`,
+  );
 }
 
 export function readProfileMarker(profileDir) {
@@ -95,6 +98,9 @@ export async function openTab(context, url) {
 export async function hasCookie(context, name, domainFragment) {
   const cookies = await context.cookies();
   return cookies.some(
-    (cookie) => cookie.name === name && (!domainFragment || cookie.domain.includes(domainFragment)) && cookie.value,
+    (cookie) =>
+      cookie.name === name &&
+      (!domainFragment || cookie.domain.includes(domainFragment)) &&
+      cookie.value,
   );
 }

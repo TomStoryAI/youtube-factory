@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { buildUploadSheet } from './sheet';
+import { expect, it } from 'vitest';
 import type { EpisodePlan } from '../episodes/plan';
+import { buildUploadSheet } from './sheet';
 
 const plan = {
-  id: '002', title: 'Broses und die Kreatinisierung der Muskeln', slug: 'broses',
+  id: '002',
+  title: 'Broses und die Kreatinisierung der Muskeln',
+  slug: 'broses',
 } as EpisodePlan;
 
 it('builds a complete upload skeleton', () => {

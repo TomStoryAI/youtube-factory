@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { expect, it } from 'vitest';
 import { buildAgyPrompt, findNewestImage, generateWithAgy, resolveImageProvider } from './agy';
 
 const shot = { id: '01', prompt: 'Ein Bild.', refs: ['bible/broses/01-front.png'] } as any;
@@ -29,8 +29,15 @@ it('falls back to the newest brain image when agy does not save', async () => {
     const out = join(root, 'shots/002/raw/01a.png');
     mkdirSync(join(root, 'shots/002/raw'), { recursive: true });
     await generateWithAgy({
-      label: '01a', prompt: 'x', refs: [], outputPath: out, brainRoot: join(root, 'brain'),
-      run: async () => { writeFileSync(newest, 'img'); return { stdout: '', stderr: '' }; },
+      label: '01a',
+      prompt: 'x',
+      refs: [],
+      outputPath: out,
+      brainRoot: join(root, 'brain'),
+      run: async () => {
+        writeFileSync(newest, 'img');
+        return { stdout: '', stderr: '' };
+      },
       now: () => Date.now() - 10_000,
     });
     expect(findNewestImage(join(root, 'brain'), 0)).toBe(newest);
@@ -41,10 +48,17 @@ it('falls back to the newest brain image when agy does not save', async () => {
 });
 
 it('fails with the shot id and output tail', async () => {
-  await expect(generateWithAgy({
-    label: '01a', prompt: 'x', refs: [], outputPath: 'C:/nope/01a.png', brainRoot: 'C:/nope/brain',
-    run: async () => ({ stdout: '', stderr: 'boom' }), now: () => 0,
-  })).rejects.toThrow(/01a|boom/);
+  await expect(
+    generateWithAgy({
+      label: '01a',
+      prompt: 'x',
+      refs: [],
+      outputPath: 'C:/nope/01a.png',
+      brainRoot: 'C:/nope/brain',
+      run: async () => ({ stdout: '', stderr: 'boom' }),
+      now: () => 0,
+    }),
+  ).rejects.toThrow(/01a|boom/);
 });
 
 it('finds an image written during the run, not only before it', async () => {
@@ -56,7 +70,11 @@ it('finds an image written during the run, not only before it', async () => {
     mkdirSync(join(root, 'shots/002/raw'), { recursive: true });
 
     await generateWithAgy({
-      label: '01a', prompt: 'x', refs: [], outputPath: out, brainRoot: join(root, 'brain'),
+      label: '01a',
+      prompt: 'x',
+      refs: [],
+      outputPath: out,
+      brainRoot: join(root, 'brain'),
       run: async () => {
         await new Promise((resolve) => setTimeout(resolve, 40));
         writeFileSync(join(brain, 'out.png'), 'img');

@@ -51,7 +51,9 @@ export function checkProbe(
     failures.push('missing video stream');
   } else {
     if (video.width !== spec.width || video.height !== spec.height) {
-      failures.push(`resolution ${video.width}x${video.height}, expected ${spec.width}x${spec.height}`);
+      failures.push(
+        `resolution ${video.width}x${video.height}, expected ${spec.width}x${spec.height}`,
+      );
     }
     const fps = frameRate(video.r_frame_rate);
     if (!Number.isFinite(fps) || Math.abs(fps - spec.fps) > 0.01) {

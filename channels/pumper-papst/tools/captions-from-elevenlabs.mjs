@@ -96,4 +96,6 @@ function groupWords(input, maxWords = 4, maxDurationMs = 1200, maxGapMs = 150) {
 
 const pages = groupWords(words);
 writeFileSync(outPath, JSON.stringify(pages, null, 2));
-console.log(`wrote ${outPath.replace(root + '/', '').replace(/\\/g, '/')}: ${words.length} words, ${pages.length} pages`);
+console.log(
+  `wrote ${outPath.replace(`${root}/`, '').replace(/\\/g, '/')}: ${words.length} words, ${pages.length} pages`,
+);

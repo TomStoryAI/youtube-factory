@@ -3,23 +3,23 @@ import { episodePaths, resolveEpisodeFolder } from '../episodes/paths';
 import { createInstagramClient, type InstagramClient, type InstagramMedia } from './api';
 import { ensureTokenStore, fetchMe } from './auth';
 import { parseInstagramCaption } from './caption';
-import { MAX_VIDEO_BYTES, type FetchLike } from './config';
+import { type FetchLike, MAX_VIDEO_BYTES } from './config';
 import {
   appendInstagramHistory,
   episodeHistoryStatus,
-  readInstagramHistory,
   type PublishIntentRecord,
   type PublishRecord,
+  readInstagramHistory,
 } from './history';
 import { instagramPaths } from './paths';
 import {
   findCloudflared,
+  type QuickTunnelOptions,
   startQuickTunnel,
   startVideoServer,
-  verifyPublicUrl,
-  type QuickTunnelOptions,
   type TunnelHandle,
   type VideoServer,
+  verifyPublicUrl,
 } from './tunnel';
 
 export interface EpisodePreflight {
@@ -88,11 +88,7 @@ export function preflightEpisode(
 export interface PublishDeps {
   fetchImpl?: FetchLike;
   client?: InstagramClient;
-  startServer?: (
-    filePath: string,
-    fileName?: string,
-    port?: number,
-  ) => Promise<VideoServer>;
+  startServer?: (filePath: string, fileName?: string, port?: number) => Promise<VideoServer>;
   startTunnel?: (localUrl: string, opts?: QuickTunnelOptions) => Promise<TunnelHandle>;
   verifyUrl?: (url: string, expectedBytes: number, fetchImpl?: FetchLike) => Promise<void>;
   sleep?: (ms: number) => Promise<void>;

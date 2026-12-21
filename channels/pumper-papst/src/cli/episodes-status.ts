@@ -12,5 +12,7 @@ const titleWidth = Math.max(5, ...episodes.map((e) => e.title.length));
 
 console.log(`${'id'.padEnd(idWidth)}  ${'title'.padEnd(titleWidth)}  next`);
 for (const episode of episodes) {
-  console.log(`${episode.id.padEnd(idWidth)}  ${episode.title.padEnd(titleWidth)}  ${episode.next}`);
+  console.log(
+    `${episode.id.padEnd(idWidth)}  ${episode.title.padEnd(titleWidth)}  ${episode.next}`,
+  );
 }

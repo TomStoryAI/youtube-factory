@@ -25,7 +25,7 @@ export interface Loudness {
 const MUSIC_GAIN_DB = -12;
 
 function dbToVolume(db: number): string {
-  return Math.pow(10, db / 20).toFixed(3);
+  return (10 ** (db / 20)).toFixed(3);
 }
 
 function loudnormTarget(measured?: Loudness): string {

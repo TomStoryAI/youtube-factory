@@ -1,8 +1,8 @@
-import { afterAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
 import { toWhisperWav } from './whisper-input';
 
 const dir = mkdtempSync(join(tmpdir(), 'whisper-input-'));

@@ -1,21 +1,20 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { TerminalLine, TerminalSceneProps } from '../../episodes/scenes';
 import { MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {
   BeatHead,
-  NoteChip,
-  PaperBackground,
-  SceneContent,
-  StarDoodle,
   clamp01,
   easeOut,
   enter,
-  msToFrame,
+  NoteChip,
+  PaperBackground,
   renderSegments,
-  segmentsLength,
+  SceneContent,
   type SceneProps,
+  StarDoodle,
+  segmentsLength,
 } from './shared';
 
 function countLabel(label: string, progress: number): string {
@@ -60,8 +59,7 @@ export const TerminalScene: React.FC<SceneProps<TerminalSceneProps>> = ({ props 
 
   const bar = props.bar;
   const barProgress = bar ? easeOut(clamp01((timeMs - bar.atMs) / 800)) : 0;
-  const calloutStartMs =
-    (props.lines.at(-1)?.atMs ?? 0) + 200 + (bar ? 250 : 0);
+  const calloutStartMs = (props.lines.at(-1)?.atMs ?? 0) + 200 + (bar ? 250 : 0);
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
@@ -109,7 +107,9 @@ export const TerminalScene: React.FC<SceneProps<TerminalSceneProps>> = ({ props 
                 />
               ))}
             </span>
-            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>{props.title}</span>
+            <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {props.title}
+            </span>
             {props.badge ? (
               <span
                 style={{

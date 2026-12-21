@@ -19,7 +19,7 @@
  * If Chrome is not running with that port, this script launches it.
  */
 import { spawn } from 'node:child_process';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -47,7 +47,11 @@ function fail(message) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const norm = (s) => s.replace(/\r/g, '').replace(/\u00a0/g, ' ').trim();
+const norm = (s) =>
+  s
+    .replace(/\r/g, '')
+    .replace(/\u00a0/g, ' ')
+    .trim();
 
 // ---------------------------------------------------------------- metadata
 
@@ -115,7 +119,9 @@ if (existing && !force) {
 }
 
 console.log(`[meta] episode ${episodeArg} (${slug || 'no-slug'})`);
-console.log(`[meta] account @${ACCOUNT} | video ${videoFile} | AI label ON | Facebook cross-post OFF`);
+console.log(
+  `[meta] account @${ACCOUNT} | video ${videoFile} | AI label ON | Facebook cross-post OFF`,
+);
 console.log(`[caption]\n${caption}`);
 if (dryRun) {
   console.log('[dry-run] nothing was uploaded');
@@ -148,7 +154,8 @@ async function cdpAlive() {
 async function ensureChrome() {
   if (await cdpAlive()) return;
   const chrome = findChrome();
-  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9231');
+  if (!chrome)
+    fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9231');
   console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
   spawn(
     chrome,
@@ -215,14 +222,21 @@ try {
     expression: `Array.from(document.querySelectorAll('input[type=file]')).find((el) => (el.accept || '').includes('video/mp4'))`,
   });
   if (!evalHandle.result?.objectId) fail('video file input not found in composer');
-  await cdp.send('DOM.setFileInputFiles', { files: [videoFile], objectId: evalHandle.result.objectId });
+  await cdp.send('DOM.setFileInputFiles', {
+    files: [videoFile],
+    objectId: evalHandle.result.objectId,
+  });
   console.log('[upload] file handed to Instagram, waiting for crop screen...');
 
   // 3. Crop screen: dismiss Reels info popup if present, click Weiter
   let cropReady = false;
   for (let i = 0; i < 30; i += 1) {
     await sleep(1000);
-    const ok = page.locator('button, [role="button"]').filter({ hasText: /^OK$/ }).filter({ visible: true }).first();
+    const ok = page
+      .locator('button, [role="button"]')
+      .filter({ hasText: /^OK$/ })
+      .filter({ visible: true })
+      .first();
     if (await ok.count()) {
       await ok.click({ force: true }).catch(() => {});
       await sleep(700);
@@ -303,16 +317,27 @@ try {
   let confirmed = false;
   for (let i = 0; i < 96; i += 1) {
     await sleep(5000);
-    const joined = (await page.locator('[role="dialog"]').allInnerTexts().catch(() => []))
+    const joined = (
+      await page
+        .locator('[role="dialog"]')
+        .allInnerTexts()
+        .catch(() => [])
+    )
       .join(' | ')
       .replace(/\s+/g, ' ')
       .trim();
     if (i % 3 === 0) console.log(`[share] t=${(i + 1) * 5}s ${joined.slice(0, 120)}`);
-    if (/Etwas ist schiefgelaufen|Konnte nicht geteilt|Fehler beim Teilen|Something went wrong|Couldn't share/i.test(joined)) {
+    if (
+      /Etwas ist schiefgelaufen|Konnte nicht geteilt|Fehler beim Teilen|Something went wrong|Couldn't share/i.test(
+        joined,
+      )
+    ) {
       fail(`Instagram reported a share error: ${joined.slice(0, 400)}`);
     }
     if (
-      /Dein Reel wurde geteilt|Reel wurde geteilt|Reel geteilt|Your reel was shared|Reel shared/i.test(joined) &&
+      /Dein Reel wurde geteilt|Reel wurde geteilt|Reel geteilt|Your reel was shared|Reel shared/i.test(
+        joined,
+      ) &&
       !/Wird geteilt|Sharing/i.test(joined)
     ) {
       confirmed = true;

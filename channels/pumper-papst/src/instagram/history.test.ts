@@ -1,13 +1,13 @@
-import { appendFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   appendInstagramHistory,
   episodeHistoryStatus,
-  readInstagramHistory,
   type PublishIntentRecord,
   type PublishRecord,
+  readInstagramHistory,
 } from './history';
 
 function tempPath(name = 'history.jsonl'): string {

@@ -66,7 +66,9 @@ async function main(episodeId: string) {
 
   mkdirSync(dirname(paths.contact), { recursive: true });
   writeFileSync(paths.contact, renderEpisodeContactHtml(plan, stills));
-  console.log(`wrote ${paths.contact} (${plan.shots.length} shots, ${captureCount} captures, ${renderedStills} stills rendered)`);
+  console.log(
+    `wrote ${paths.contact} (${plan.shots.length} shots, ${captureCount} captures, ${renderedStills} stills rendered)`,
+  );
 }
 
 main(id).catch((error) => {

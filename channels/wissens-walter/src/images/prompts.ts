@@ -50,9 +50,7 @@ export function verifyImages(
 
   for (const image of expectedImages(plan, paths, options)) {
     const base = image.path.replace(/\.png$/i, '');
-    const found = ['.png', '.jpg', '.jpeg'].some((extension) =>
-      existsSync(`${base}${extension}`),
-    );
+    const found = ['.png', '.jpg', '.jpeg'].some((extension) => existsSync(`${base}${extension}`));
     if (found) {
       present += 1;
     } else {
@@ -74,9 +72,7 @@ export function renderPromptSheet(
 ): string {
   const perShot = optionCount(plan, options);
   const sections = plan.shots.map((shot) => {
-    const images = expectedImages(plan, paths, perShot).filter(
-      (image) => image.shotId === shot.id,
-    );
+    const images = expectedImages(plan, paths, perShot).filter((image) => image.shotId === shot.id);
     const refs =
       shot.refs.length === 0
         ? '—'

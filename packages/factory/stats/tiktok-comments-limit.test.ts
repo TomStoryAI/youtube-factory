@@ -16,7 +16,7 @@ it('caps concurrent TikTok comment requests', async () => {
   }));
   writeFileSync(
     join(root, 'content', 'tiktok', 'history.jsonl'),
-    publishes.map((line) => JSON.stringify(line)).join('\n') + '\n',
+    `${publishes.map((line) => JSON.stringify(line)).join('\n')}\n`,
   );
 
   let inFlight = 0;

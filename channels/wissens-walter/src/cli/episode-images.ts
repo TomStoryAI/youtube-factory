@@ -1,8 +1,7 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadPlan, parsePlan } from '../episodes/plan';
 import { episodePaths } from '../episodes/paths';
-import { ensurePromptSheet } from '../images/prompt-source';
+import { loadPlan, parsePlan } from '../episodes/plan';
 import {
   buildAgyPrompt,
   defaultBrainRoot,
@@ -10,6 +9,7 @@ import {
   resolveImageProvider,
   runAgy,
 } from '../images/agy';
+import { ensurePromptSheet } from '../images/prompt-source';
 import { expectedImages, verifyImages } from '../images/prompts';
 
 const args = process.argv.slice(2);
@@ -20,7 +20,6 @@ let options: number | undefined;
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
   if (arg === '--manual') {
-    continue;
   } else if (arg === '--force') {
     force = true;
   } else if (arg === '--options') {

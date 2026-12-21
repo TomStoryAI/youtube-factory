@@ -102,14 +102,17 @@ function stripFrontmatter(markdown: string): string {
   if (lines[0]?.trim() !== '---') return markdown;
   const end = lines.findIndex((line, index) => index > 0 && line.trim() === '---');
   if (end === -1) return markdown;
-  return lines.slice(end + 1).join('\n').trim();
+  return lines
+    .slice(end + 1)
+    .join('\n')
+    .trim();
 }
 
 function extractSection(markdown: string, heading: string): string | null {
   const lines = markdown.split(/\r?\n/);
   const start = lines.findIndex((line) => {
     const trimmed = line.trim();
-    return trimmed === heading || trimmed.startsWith(heading + ' ');
+    return trimmed === heading || trimmed.startsWith(`${heading} `);
   });
   if (start === -1) return null;
   const out: string[] = [];
@@ -223,7 +226,7 @@ function readCache(path: string): Record<string, SuggestionCacheEntry> {
 
 function writeCache(path: string, cache: Record<string, SuggestionCacheEntry>): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(cache, null, 2) + '\n');
+  writeFileSync(path, `${JSON.stringify(cache, null, 2)}\n`);
 }
 
 function suggestionsFromCache(

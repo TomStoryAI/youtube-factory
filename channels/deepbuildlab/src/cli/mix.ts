@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { mixAudio, type MixInputs } from '../audio/mix';
+import { type MixInputs, mixAudio } from '../audio/mix';
 import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths, resolveEpisodeSlug, stagedPath } from '../episodes/paths';
 import { parseEpisode } from '../episodes/schema';

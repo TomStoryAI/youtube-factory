@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { expect, it } from 'vitest';
 import { transcribeEpisode } from './transcribe';
 
 it('uses the script text and Whisper timing, with English as the default language', async () => {
@@ -38,7 +38,11 @@ it('uses the script text and Whisper timing, with English as the default languag
     expect(result.captions.map((page) => page.text).join(' ')).toBe(
       'Your CLAUDE.md is eating your context',
     );
-    expect(result.captions[0].tokens[1]).toMatchObject({ text: 'CLAUDE.md', startMs: 200, endMs: 650 });
+    expect(result.captions[0].tokens[1]).toMatchObject({
+      text: 'CLAUDE.md',
+      startMs: 200,
+      endMs: 650,
+    });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

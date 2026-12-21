@@ -41,13 +41,19 @@ for (const line of beatsSection.split(/\r?\n/)) {
     start: toSec(startRaw),
     end: toSec(endRaw),
     vo,
-    headline: cells[4].replace(/\*\*/g, '').replace(/\(.*?\)/g, '').trim(),
+    headline: cells[4]
+      .replace(/\*\*/g, '')
+      .replace(/\(.*?\)/g, '')
+      .trim(),
   });
 }
 
 // --- shot prompts from section 4.2 ----------------------------------------
 const promptSection = content.split('### 4.2 Shot-Prompts')[1].split('### 4.3')[0];
-const blocks = promptSection.split(/\r?\n(?=\*\*S\d+ — )/).map((block) => block.trim()).filter(Boolean);
+const blocks = promptSection
+  .split(/\r?\n(?=\*\*S\d+ — )/)
+  .map((block) => block.trim())
+  .filter(Boolean);
 const shots = [];
 for (const block of blocks) {
   const header = block.split('\n')[0];
@@ -59,7 +65,9 @@ for (const block of blocks) {
   if (!beat) throw new Error(`no timed beat for shot S${no}`);
   const motion = header.match(/Motion `(\w+)`/)?.[1] ?? 'zoomIn';
   const sfxSegment = header.match(/· SFX ([^·]+?)(?: ·|$)/)?.[1] ?? '';
-  const gainDb = Number(header.match(/−(\d+) dB/)?.[1] ?? 0) ? -Number(header.match(/−(\d+) dB/)?.[1]) : undefined;
+  const gainDb = Number(header.match(/−(\d+) dB/)?.[1] ?? 0)
+    ? -Number(header.match(/−(\d+) dB/)?.[1])
+    : undefined;
   const cues = [...sfxSegment.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]);
   const refSegment = header.match(/Ref: ([^·]+?)(?: ·|$)/)?.[1] ?? '';
   const refKeys = [...refSegment.matchAll(/`([a-z]+)`/g)].map((m) => m[1]);
@@ -75,7 +83,14 @@ for (const block of blocks) {
     id: no,
     beat: shotNo[2].trim(),
     scriptLine: beat.vo,
-    keywords: [...new Set(beat.vo.replace(/[„"–—.,:!?]/g, ' ').split(/\s+/).filter((w) => w.length > 4))].slice(0, 4),
+    keywords: [
+      ...new Set(
+        beat.vo
+          .replace(/[„"–—.,:!?]/g, ' ')
+          .split(/\s+/)
+          .filter((w) => w.length > 4),
+      ),
+    ].slice(0, 4),
     prompt,
     refs: refKeys,
     motion,
@@ -87,11 +102,12 @@ for (const block of blocks) {
 if (shots.length === 0) throw new Error('no shot prompts parsed from content.md');
 
 // --- spoken text from the ElevenLabs block --------------------------------
-const spokenBlock = content.match(/### Sprechtext für ElevenLabs[\s\S]*?```\n([\s\S]*?)\n```/)?.[1]?.trim();
+const spokenBlock = content
+  .match(/### Sprechtext für ElevenLabs[\s\S]*?```\n([\s\S]*?)\n```/)?.[1]
+  ?.trim();
 if (!spokenBlock) throw new Error('spoken text block not found');
 
-const title =
-  content.match(/^# Episode \d+ — (.+)$/m)?.[1]?.trim() ?? 'Wissens-Walter';
+const title = content.match(/^# Episode \d+ — (.+)$/m)?.[1]?.trim() ?? 'Wissens-Walter';
 const totalDuration = Math.max(...shots.map((_, i) => beatRows.get(shots[i].id).end));
 
 const refs = {
@@ -126,8 +142,14 @@ const plan = {
   },
 };
 writeFileSync(planPath, `${JSON.stringify(plan, null, 2)}\n`);
-writeFileSync(join(dir, 'spoken.md'), `# ${title} — Sprechtext\n\n<!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->\n\n${spokenBlock}\n`);
-console.log(`wrote ${planPath}: ${shots.length} shots, target ${plan.targetDuration}s (content table ends ${totalDuration}s)`);
+writeFileSync(
+  join(dir, 'spoken.md'),
+  `# ${title} — Sprechtext\n\n<!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->\n\n${spokenBlock}\n`,
+);
+console.log(
+  `wrote ${planPath}: ${shots.length} shots, target ${plan.targetDuration}s (content table ends ${totalDuration}s)`,
+);
 for (const [no, beat] of beatRows) {
-  if (!shots.some((shot) => shot.id === no)) console.log(`  warning: beat S${no} has no shot prompt`);
+  if (!shots.some((shot) => shot.id === no))
+    console.log(`  warning: beat S${no} has no shot prompt`);
 }

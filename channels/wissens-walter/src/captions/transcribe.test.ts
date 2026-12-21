@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { expect, it } from 'vitest';
 import { transcribeEpisode } from './transcribe';
 
 it('uses the script text and Whisper timing', async () => {
@@ -11,7 +11,11 @@ it('uses the script text and Whisper timing', async () => {
     writeFileSync(script, 'Der Bizeps wächst');
     const out = join(dir, 'captions.json');
     const result = await transcribeEpisode({
-      episodeId: '002', voPath: 'vo.mp3', scriptPath: script, outPath: out, force: true,
+      episodeId: '002',
+      voPath: 'vo.mp3',
+      scriptPath: script,
+      outPath: out,
+      force: true,
       deps: {
         prepare: async () => {},
         toWav: async () => 'x.wav',
@@ -23,7 +27,11 @@ it('uses the script text and Whisper timing', async () => {
       },
     });
     expect(result.captions[0].text).toBe('Der Bizeps wächst');
-    expect(result.captions[0].tokens[1]).toMatchObject({ text: 'Bizeps', startMs: 200, endMs: 500 });
+    expect(result.captions[0].tokens[1]).toMatchObject({
+      text: 'Bizeps',
+      startMs: 200,
+      endMs: 500,
+    });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -34,7 +42,10 @@ it('falls back to raw Whisper text when no script is supplied', async () => {
   try {
     const out = join(dir, 'captions.json');
     const result = await transcribeEpisode({
-      episodeId: '002', voPath: 'vo.mp3', outPath: out, force: true,
+      episodeId: '002',
+      voPath: 'vo.mp3',
+      outPath: out,
+      force: true,
       deps: {
         prepare: async () => {},
         toWav: async () => 'x.wav',
@@ -57,7 +68,11 @@ it('ignores headings and comments in the spoken script', async () => {
     );
     const out = join(dir, 'captions.json');
     const result = await transcribeEpisode({
-      episodeId: '002', voPath: 'vo.mp3', scriptPath: script, outPath: out, force: true,
+      episodeId: '002',
+      voPath: 'vo.mp3',
+      scriptPath: script,
+      outPath: out,
+      force: true,
       deps: {
         prepare: async () => {},
         toWav: async () => 'x.wav',

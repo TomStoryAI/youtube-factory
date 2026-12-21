@@ -35,7 +35,7 @@
  * Requires Chrome with CDP on port 9231 (pumper-papst release profile, same
  * profile as upload.mjs).
  */
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
@@ -45,7 +45,9 @@ const args = process.argv.slice(2);
 const episodeArg = args.find((a) => !a.startsWith('--'));
 
 if (!episodeArg) {
-  console.error('usage: node tools/youtube-upload/post-release.mjs <episodeId> [--dry-run] [options]');
+  console.error(
+    'usage: node tools/youtube-upload/post-release.mjs <episodeId> [--dry-run] [options]',
+  );
   process.exit(1);
 }
 
@@ -96,7 +98,9 @@ const skip = {
 
 if (coverPath && coverAuto) fail('use either --cover <file> or --cover-auto <n>, not both');
 
-console.log(`[meta] episode ${episodeArg} | video ${videoId} | ${dryRun ? 'DRY-RUN (no writes)' : 'APPLY'}`);
+console.log(
+  `[meta] episode ${episodeArg} | video ${videoId} | ${dryRun ? 'DRY-RUN (no writes)' : 'APPLY'}`,
+);
 if (playlistName && !skip.playlist) console.log(`[meta] playlist: ${playlistName}`);
 if (commentText && !skip.comment) console.log(`[meta] pinned comment:\n${commentText}`);
 if (coverPath && !skip.cover) console.log(`[meta] cover file: ${coverPath}`);
@@ -152,7 +156,10 @@ async function api(method, url, body) {
   }
   return { status: res.status, json, text };
 }
-const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
+const norm = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]/g, '');
 
 const results = {};
 function report(step, ok, detail) {
@@ -167,18 +174,26 @@ async function stepPlaylist() {
     report('playlist', true, 'skipped');
     return;
   }
-  const plRes = await api('GET', 'https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50');
-  if (plRes.status !== 200) throw new Error(`playlists.list ${plRes.status}: ${plRes.text.slice(0, 200)}`);
+  const plRes = await api(
+    'GET',
+    'https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50',
+  );
+  if (plRes.status !== 200)
+    throw new Error(`playlists.list ${plRes.status}: ${plRes.text.slice(0, 200)}`);
   const items = plRes.json.items ?? [];
   const playlist = items.find((p) => p.snippet.title.trim() === playlistName.trim());
   if (!playlist) {
-    throw new Error(`playlist "${playlistName}" not found; existing: ${items.map((p) => p.snippet.title).join(', ') || '(none)'}`);
+    throw new Error(
+      `playlist "${playlistName}" not found; existing: ${items.map((p) => p.snippet.title).join(', ') || '(none)'}`,
+    );
   }
   const listRes = await api(
     'GET',
     `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${playlist.id}&maxResults=50`,
   );
-  const already = (listRes.json?.items ?? []).some((it) => it.snippet.resourceId.videoId === videoId);
+  const already = (listRes.json?.items ?? []).some(
+    (it) => it.snippet.resourceId.videoId === videoId,
+  );
   if (already) {
     report('playlist', true, `already in "${playlistName}" (${playlist.id})`);
     return;
@@ -187,11 +202,20 @@ async function stepPlaylist() {
     report('playlist', true, `would add ${videoId} to "${playlistName}" (${playlist.id})`);
     return;
   }
-  const addRes = await api('POST', 'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', {
-    snippet: { playlistId: playlist.id, resourceId: { kind: 'youtube#video', videoId } },
-  });
-  if (addRes.status !== 200) throw new Error(`playlistItems.insert ${addRes.status}: ${addRes.text.slice(0, 200)}`);
-  report('playlist', true, `added ${videoId} to "${playlistName}" (playlistItem ${addRes.json.id})`);
+  const addRes = await api(
+    'POST',
+    'https://www.googleapis.com/youtube/v3/playlistItems?part=snippet',
+    {
+      snippet: { playlistId: playlist.id, resourceId: { kind: 'youtube#video', videoId } },
+    },
+  );
+  if (addRes.status !== 200)
+    throw new Error(`playlistItems.insert ${addRes.status}: ${addRes.text.slice(0, 200)}`);
+  report(
+    'playlist',
+    true,
+    `added ${videoId} to "${playlistName}" (playlistItem ${addRes.json.id})`,
+  );
 }
 
 // ---------------------------------------------------------------- 2. comment
@@ -204,7 +228,8 @@ async function listThreads() {
       'GET',
       `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${videoId}&maxResults=100${pageToken ? `&pageToken=${pageToken}` : ''}`,
     );
-    if (res.status !== 200) throw new Error(`commentThreads.list ${res.status}: ${res.text.slice(0, 200)}`);
+    if (res.status !== 200)
+      throw new Error(`commentThreads.list ${res.status}: ${res.text.slice(0, 200)}`);
     out.push(...(res.json.items ?? []));
     pageToken = res.json.nextPageToken;
     if (!pageToken) break;
@@ -229,10 +254,15 @@ async function stepComment() {
     report('comment', true, 'would post the comment below the video');
     return commentText;
   }
-  const res = await api('POST', 'https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', {
-    snippet: { videoId, topLevelComment: { snippet: { textOriginal: commentText } } },
-  });
-  if (res.status !== 200) throw new Error(`commentThreads.insert ${res.status}: ${res.text.slice(0, 200)}`);
+  const res = await api(
+    'POST',
+    'https://www.googleapis.com/youtube/v3/commentThreads?part=snippet',
+    {
+      snippet: { videoId, topLevelComment: { snippet: { textOriginal: commentText } } },
+    },
+  );
+  if (res.status !== 200)
+    throw new Error(`commentThreads.insert ${res.status}: ${res.text.slice(0, 200)}`);
   const commentId = res.json.snippet?.topLevelComment?.id ?? res.json.id;
   report('comment', true, `posted (${commentId})`);
   return commentText;
@@ -248,7 +278,8 @@ async function withStudioPage(url, fn) {
     try {
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForTimeout(6000);
-      if (/accounts\.google\.com|signin/i.test(page.url())) throw new Error('Studio is not logged in');
+      if (/accounts\.google\.com|signin/i.test(page.url()))
+        throw new Error('Studio is not logged in');
       return await fn(page);
     } finally {
       await page.close().catch(() => {});
@@ -268,121 +299,169 @@ async function stepPin() {
     return;
   }
   const needle = norm(commentText.split('\n')[0]).slice(0, 24);
-  const result = await withStudioPage(`https://studio.youtube.com/video/${videoId}/comments`, async (page) => {
-    // Studio defaults to the "Antwortstatus: Unbeantwortet" filter; remove it so
-    // answered/own comments are visible.
-    await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const chip = [...document.querySelectorAll('ytcp-chip')]
-        .filter(vis)
-        .find((c) => /Antwortstatus/.test(c.getAttribute('aria-label') || c.innerText || ''));
-      if (!chip) return;
-      const del = [...chip.querySelectorAll('ytcp-icon-button, [role=button]')]
-        .filter(vis)
-        .find((x) => (x.getAttribute('aria-label') || '') === 'Entfernen');
-      if (del) del.click();
-    });
-
-    // Wait for our comment card to appear.
-    let found = null;
-    for (let i = 0; i < 20 && !found; i++) {
-      await page.waitForTimeout(1000);
-      found = await page.evaluate((needle) => {
+  const result = await withStudioPage(
+    `https://studio.youtube.com/video/${videoId}/comments`,
+    async (page) => {
+      // Studio defaults to the "Antwortstatus: Unbeantwortet" filter; remove it so
+      // answered/own comments are visible.
+      await page.evaluate(() => {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
+        const chip = [...document.querySelectorAll('ytcp-chip')]
+          .filter(vis)
+          .find((c) => /Antwortstatus/.test(c.getAttribute('aria-label') || c.innerText || ''));
+        if (!chip) return;
+        const del = [...chip.querySelectorAll('ytcp-icon-button, [role=button]')]
+          .filter(vis)
+          .find((x) => (x.getAttribute('aria-label') || '') === 'Entfernen');
+        if (del) del.click();
+      });
+
+      // Wait for our comment card to appear.
+      let found = null;
+      for (let i = 0; i < 20 && !found; i++) {
+        await page.waitForTimeout(1000);
+        found = await page.evaluate((needle) => {
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+          const norm = (s) =>
+            String(s || '')
+              .toLowerCase()
+              .replace(/[^a-z0-9äöüß]/g, '');
+          const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
+          const match = cards.find((c) => norm(c.innerText).includes(needle));
+          if (!match) return null;
+          const text = match.innerText.replace(/\s+/g, ' ');
+          const pinned = /Angeheftet|angeheftet/i.test(text);
+          return { found: true, pinned, text: text.slice(0, 140) };
+        }, needle);
+      }
+      if (!found) throw new Error(`comment not found in Studio (needle "${needle}")`);
+      if (found.pinned) return { pinned: true, note: 'already pinned' };
+
+      // Open the card's action menu and click "Anpinnen".
+      const clicked = await page.evaluate((needle) => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const norm = (s) =>
+          String(s || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9äöüß]/g, '');
         const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
         const match = cards.find((c) => norm(c.innerText).includes(needle));
-        if (!match) return null;
-        const text = match.innerText.replace(/\s+/g, ' ');
-        const pinned = /Angeheftet|angeheftet/i.test(text);
-        return { found: true, pinned, text: text.slice(0, 140) };
+        if (!match) return 'no card';
+        const menuBtn =
+          [...match.querySelectorAll('ytcp-icon-button')].find(
+            (b) => b.getAttribute('aria-label') === 'Aktionsmenü',
+          ) ??
+          [...match.querySelectorAll('ytcp-icon-button')].find((b) =>
+            /Aktionsmenü|action/i.test(b.getAttribute('aria-label') || ''),
+          );
+        if (!menuBtn) return 'no Aktionsmenü button';
+        menuBtn.click();
+        return 'opened';
       }, needle);
-    }
-    if (!found) throw new Error(`comment not found in Studio (needle "${needle}")`);
-    if (found.pinned) return { pinned: true, note: 'already pinned' };
+      if (clicked !== 'opened') throw new Error(`could not open action menu: ${clicked}`);
+      await page.waitForTimeout(1500);
 
-    // Open the card's action menu and click "Anpinnen".
-    const clicked = await page.evaluate((needle) => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
-      const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
-      const match = cards.find((c) => norm(c.innerText).includes(needle));
-      if (!match) return 'no card';
-      const menuBtn =
-        [...match.querySelectorAll('ytcp-icon-button')].find((b) => b.getAttribute('aria-label') === 'Aktionsmenü') ??
-        [...match.querySelectorAll('ytcp-icon-button')].find((b) => /Aktionsmenü|action/i.test(b.getAttribute('aria-label') || ''));
-      if (!menuBtn) return 'no Aktionsmenü button';
-      menuBtn.click();
-      return 'opened';
-    }, needle);
-    if (clicked !== 'opened') throw new Error(`could not open action menu: ${clicked}`);
-    await page.waitForTimeout(1500);
-
-    const pinItems = await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      return [...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item')]
-        .filter(vis)
-        .map((e) => (e.innerText || '').trim())
-        .filter(Boolean);
-    });
-    if (pinItems.some((t) => /Anpinnen lösen|Angeheftet lösen/i.test(t))) {
-      await page.keyboard.press('Escape');
-      return { pinned: true, note: 'already pinned (menu shows unpin)' };
-    }
-    const clickedPin = await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const item = [...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item')]
-        .filter(vis)
-        .find((e) => (e.innerText || '').trim() === 'Anpinnen');
-      if (!item) return false;
-      item.click();
-      return true;
-    });
-    if (!clickedPin) throw new Error(`"Anpinnen" not in action menu (items: ${pinItems.slice(0, 12).join(' | ')})`);
-    await page.waitForTimeout(2000);
-
-    // Optional confirmation dialog.
-    await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')].filter(vis).find((d) => /anpinnen|anheften/i.test(d.innerText || ''));
-      if (!dlg) return;
-      const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')].filter(vis).find((b) => /^(Anpinnen|OK|Bestätigen|Fortfahren)$/i.test((b.innerText || '').trim()));
-      if (btn) btn.click();
-    });
-    await page.waitForTimeout(2500);
-
-    // Verify: the card shows "Angeheftet" or the action menu now offers unpin.
-    const after = await page.evaluate((needle) => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
-      const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
-      const match = cards.find((c) => norm(c.innerText).includes(needle));
-      return { cardText: (match?.innerText || '').replace(/\s+/g, ' ').slice(0, 160) };
-    }, needle);
-    const verified = /Angeheftet|angeheftet/i.test(after.cardText);
-    if (!verified) {
-      // Fallback check: reopen menu and look for unpin entry.
-      await page.evaluate((needle) => {
+      const pinItems = await page.evaluate(() => {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]/g, '');
-        const match = [...document.querySelectorAll('ytcp-comment')].filter(vis).find((c) => norm(c.innerText).includes(needle));
-        const btn = match && [...match.querySelectorAll('ytcp-icon-button')].find((b) => b.getAttribute('aria-label') === 'Aktionsmenü');
-        if (btn) btn.click();
-      }, needle);
-      await page.waitForTimeout(1200);
-      const items = await page.evaluate(() => {
-        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        return [...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item')]
+        return [
+          ...document.querySelectorAll(
+            'tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item',
+          ),
+        ]
           .filter(vis)
           .map((e) => (e.innerText || '').trim())
           .filter(Boolean);
       });
-      await page.keyboard.press('Escape');
-      if (items.some((t) => /Anpinnen lösen|Lösen/i.test(t))) return { pinned: true, note: 'verified via action menu (unpin entry present)' };
-      return { pinned: false, note: `clicked Anpinnen but no "Angeheftet" badge visible; card: ${after.cardText.slice(0, 80)}` };
-    }
-    return { pinned: true, note: 'verified (Angeheftet badge on comment)' };
-  });
+      if (pinItems.some((t) => /Anpinnen lösen|Angeheftet lösen/i.test(t))) {
+        await page.keyboard.press('Escape');
+        return { pinned: true, note: 'already pinned (menu shows unpin)' };
+      }
+      const clickedPin = await page.evaluate(() => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const item = [
+          ...document.querySelectorAll(
+            'tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item',
+          ),
+        ]
+          .filter(vis)
+          .find((e) => (e.innerText || '').trim() === 'Anpinnen');
+        if (!item) return false;
+        item.click();
+        return true;
+      });
+      if (!clickedPin)
+        throw new Error(
+          `"Anpinnen" not in action menu (items: ${pinItems.slice(0, 12).join(' | ')})`,
+        );
+      await page.waitForTimeout(2000);
+
+      // Optional confirmation dialog.
+      await page.evaluate(() => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
+          .filter(vis)
+          .find((d) => /anpinnen|anheften/i.test(d.innerText || ''));
+        if (!dlg) return;
+        const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
+          .filter(vis)
+          .find((b) => /^(Anpinnen|OK|Bestätigen|Fortfahren)$/i.test((b.innerText || '').trim()));
+        if (btn) btn.click();
+      });
+      await page.waitForTimeout(2500);
+
+      // Verify: the card shows "Angeheftet" or the action menu now offers unpin.
+      const after = await page.evaluate((needle) => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const norm = (s) =>
+          String(s || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9äöüß]/g, '');
+        const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
+        const match = cards.find((c) => norm(c.innerText).includes(needle));
+        return { cardText: (match?.innerText || '').replace(/\s+/g, ' ').slice(0, 160) };
+      }, needle);
+      const verified = /Angeheftet|angeheftet/i.test(after.cardText);
+      if (!verified) {
+        // Fallback check: reopen menu and look for unpin entry.
+        await page.evaluate((needle) => {
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+          const norm = (s) =>
+            String(s || '')
+              .toLowerCase()
+              .replace(/[^a-z0-9äöüß]/g, '');
+          const match = [...document.querySelectorAll('ytcp-comment')]
+            .filter(vis)
+            .find((c) => norm(c.innerText).includes(needle));
+          const btn =
+            match &&
+            [...match.querySelectorAll('ytcp-icon-button')].find(
+              (b) => b.getAttribute('aria-label') === 'Aktionsmenü',
+            );
+          if (btn) btn.click();
+        }, needle);
+        await page.waitForTimeout(1200);
+        const items = await page.evaluate(() => {
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+          return [
+            ...document.querySelectorAll(
+              'tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item',
+            ),
+          ]
+            .filter(vis)
+            .map((e) => (e.innerText || '').trim())
+            .filter(Boolean);
+        });
+        await page.keyboard.press('Escape');
+        if (items.some((t) => /Anpinnen lösen|Lösen/i.test(t)))
+          return { pinned: true, note: 'verified via action menu (unpin entry present)' };
+        return {
+          pinned: false,
+          note: `clicked Anpinnen but no "Angeheftet" badge visible; card: ${after.cardText.slice(0, 80)}`,
+        };
+      }
+      return { pinned: true, note: 'verified (Angeheftet badge on comment)' };
+    },
+  );
   report('pin', !!result.pinned, result.note);
 }
 
@@ -398,96 +477,131 @@ async function stepCover() {
     file = resolve(ROOT, coverPath);
     if (!existsSync(file)) throw new Error(`cover file not found: ${file}`);
     const st = statSync(file);
-    if (!/\.(jpe?g|png)$/i.test(file)) throw new Error('cover must be .jpg/.jpeg/.png (Studio accepts image/jpeg,image/png)');
+    if (!/\.(jpe?g|png)$/i.test(file))
+      throw new Error('cover must be .jpg/.jpeg/.png (Studio accepts image/jpeg,image/png)');
     if (st.size > 2 * 1024 * 1024) throw new Error(`cover is ${st.size} bytes (max 2 MB)`);
   }
   if (dryRun) {
-    report('cover', true, file ? `would upload ${file} (${statSync(file).size} bytes) as thumbnail` : `would pick auto-generated frame #${coverAuto}`);
+    report(
+      'cover',
+      true,
+      file
+        ? `would upload ${file} (${statSync(file).size} bytes) as thumbnail`
+        : `would pick auto-generated frame #${coverAuto}`,
+    );
     return;
   }
 
-  const note = await withStudioPage(`https://studio.youtube.com/video/${videoId}/edit`, async (page) => {
-    const clickButtonByText = async (text, scope = 'document') =>
-      page.evaluate(
-        ({ text, scope }) => {
+  const note = await withStudioPage(
+    `https://studio.youtube.com/video/${videoId}/edit`,
+    async (page) => {
+      const clickButtonByText = async (text, scope = 'document') =>
+        page.evaluate(
+          ({ text, scope }) => {
+            const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+            const root = scope === 'document' ? document : document.querySelector(scope);
+            if (!root) return false;
+            const btn = [...root.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
+              .filter(vis)
+              .find(
+                (b) =>
+                  (b.innerText || '').trim() === text &&
+                  !b.disabled &&
+                  b.getAttribute('aria-disabled') !== 'true',
+              );
+            if (!btn) return false;
+            btn.click();
+            return true;
+          },
+          { text, scope },
+        );
+
+      if (file) {
+        // Hidden <input id="file-loader" type="file" accept="image/jpeg,image/png">
+        const cdp = await page.context().newCDPSession(page);
+        const handle = await cdp.send('Runtime.evaluate', {
+          expression: `document.querySelector('input#file-loader[type=file]')`,
+        });
+        if (!handle.result?.objectId)
+          throw new Error('thumbnail file input (input#file-loader) not found');
+        await cdp.send('DOM.setFileInputFiles', {
+          files: [file],
+          objectId: handle.result.objectId,
+        });
+        await page.waitForTimeout(4000);
+      } else {
+        const ok = await clickButtonByText('Aus Video auswählen');
+        if (!ok) throw new Error('button "Aus Video auswählen" not found');
+        await page.waitForTimeout(3000);
+        const picked = await page.evaluate((n) => {
           const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-          const root = scope === 'document' ? document : document.querySelector(scope);
-          if (!root) return false;
-          const btn = [...root.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
+          const label = `Automatisch generiertes Thumbnail (${n})`;
+          const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
             .filter(vis)
-            .find((b) => (b.innerText || '').trim() === text && !b.disabled && b.getAttribute('aria-disabled') !== 'true');
+            .find((d) => /Wähle einen Frame/.test(d.innerText || ''));
+          if (!dlg) return 'frame dialog not found';
+          const card = [
+            ...dlg.querySelectorAll(
+              'button, [role=button], [role=radio], ytcp-thumbnail-option, tp-yt-paper-item',
+            ),
+          ]
+            .filter(vis)
+            .find((e) =>
+              (e.getAttribute('aria-label') || e.innerText || '').trim().startsWith(label),
+            );
+          if (!card) return `auto thumbnail ${n} not found`;
+          card.click();
+          return 'picked';
+        }, coverAuto);
+        if (picked !== 'picked') throw new Error(picked);
+        await page.waitForTimeout(1200);
+        const done = await page.evaluate(() => {
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+          const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
+            .filter(vis)
+            .find((d) => /Wähle einen Frame/.test(d.innerText || ''));
+          if (!dlg) return false;
+          const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
+            .filter(vis)
+            .find((b) => (b.innerText || '').trim() === 'Fertig' && !b.disabled);
           if (!btn) return false;
           btn.click();
           return true;
-        },
-        { text, scope },
-      );
+        });
+        if (!done) throw new Error('could not click "Fertig" in the frame dialog');
+        await page.waitForTimeout(2500);
+      }
 
-    if (file) {
-      // Hidden <input id="file-loader" type="file" accept="image/jpeg,image/png">
-      const cdp = await page.context().newCDPSession(page);
-      const handle = await cdp.send('Runtime.evaluate', {
-        expression: `document.querySelector('input#file-loader[type=file]')`,
-      });
-      if (!handle.result?.objectId) throw new Error('thumbnail file input (input#file-loader) not found');
-      await cdp.send('DOM.setFileInputFiles', { files: [file], objectId: handle.result.objectId });
-      await page.waitForTimeout(4000);
-    } else {
-      const ok = await clickButtonByText('Aus Video auswählen');
-      if (!ok) throw new Error('button "Aus Video auswählen" not found');
-      await page.waitForTimeout(3000);
-      const picked = await page.evaluate((n) => {
+      // Handle any follow-up dialog (crop/preview) then save the details page.
+      await page.waitForTimeout(1500);
+      const dialogTexts = await page.evaluate(() => {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        const label = `Automatisch generiertes Thumbnail (${n})`;
-        const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')].filter(vis).find((d) => /Wähle einen Frame/.test(d.innerText || ''));
-        if (!dlg) return 'frame dialog not found';
-        const card = [...dlg.querySelectorAll('button, [role=button], [role=radio], ytcp-thumbnail-option, tp-yt-paper-item')]
+        return [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
           .filter(vis)
-          .find((e) => (e.getAttribute('aria-label') || e.innerText || '').trim().startsWith(label));
-        if (!card) return `auto thumbnail ${n} not found`;
-        card.click();
-        return 'picked';
-      }, coverAuto);
-      if (picked !== 'picked') throw new Error(picked);
-      await page.waitForTimeout(1200);
-      const done = await page.evaluate(() => {
-        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')].filter(vis).find((d) => /Wähle einen Frame/.test(d.innerText || ''));
-        if (!dlg) return false;
-        const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')].filter(vis).find((b) => (b.innerText || '').trim() === 'Fertig' && !b.disabled);
-        if (!btn) return false;
-        btn.click();
-        return true;
+          .map((d) => (d.innerText || '').replace(/\s+/g, ' ').slice(0, 200))
+          .filter((t) => t && !/^Schließen/.test(t));
       });
-      if (!done) throw new Error('could not click "Fertig" in the frame dialog');
-      await page.waitForTimeout(2500);
-    }
-
-    // Handle any follow-up dialog (crop/preview) then save the details page.
-    await page.waitForTimeout(1500);
-    const dialogTexts = await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      return [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
-        .filter(vis)
-        .map((d) => (d.innerText || '').replace(/\s+/g, ' ').slice(0, 200))
-        .filter((t) => t && !/^Schließen/.test(t));
-    });
-    if (dialogTexts.length) console.log(`[cover] dialogs: ${JSON.stringify(dialogTexts)}`);
-    await clickButtonByText('Fertig');
-    await page.waitForTimeout(1500);
-    const saved = await clickButtonByText('Speichern');
-    if (!saved) throw new Error('"Speichern" button not found/enabled on the details page');
-    await page.waitForTimeout(4000);
-    const toast = await page.evaluate(() => {
-      const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-      const t = [...document.querySelectorAll('ytcp-snackbar, tp-yt-paper-toast, [role=alert], .toast')]
-        .filter(vis)
-        .map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim())
-        .filter(Boolean);
-      return t.join(' | ').slice(0, 200);
-    });
-    return file ? `uploaded ${file.split(/[\\/]/).pop()} and saved${toast ? ` (toast: ${toast})` : ''}` : `picked auto thumbnail #${coverAuto} and saved${toast ? ` (toast: ${toast})` : ''}`;
-  });
+      if (dialogTexts.length) console.log(`[cover] dialogs: ${JSON.stringify(dialogTexts)}`);
+      await clickButtonByText('Fertig');
+      await page.waitForTimeout(1500);
+      const saved = await clickButtonByText('Speichern');
+      if (!saved) throw new Error('"Speichern" button not found/enabled on the details page');
+      await page.waitForTimeout(4000);
+      const toast = await page.evaluate(() => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const t = [
+          ...document.querySelectorAll('ytcp-snackbar, tp-yt-paper-toast, [role=alert], .toast'),
+        ]
+          .filter(vis)
+          .map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim())
+          .filter(Boolean);
+        return t.join(' | ').slice(0, 200);
+      });
+      return file
+        ? `uploaded ${file.split(/[\\/]/).pop()} and saved${toast ? ` (toast: ${toast})` : ''}`
+        : `picked auto thumbnail #${coverAuto} and saved${toast ? ` (toast: ${toast})` : ''}`;
+    },
+  );
   report('cover', true, note);
 }
 
@@ -508,7 +622,9 @@ for (const [name, fn] of steps) {
 }
 
 const failed = Object.entries(results).filter(([, r]) => !r.ok);
-console.log(`\n[summary] ${dryRun ? 'dry-run ' : ''}${Object.keys(results).length - failed.length}/${Object.keys(results).length} ok`);
+console.log(
+  `\n[summary] ${dryRun ? 'dry-run ' : ''}${Object.keys(results).length - failed.length}/${Object.keys(results).length} ok`,
+);
 if (failed.length) {
   for (const [name, r] of failed) console.log(`  - ${name}: ${r.detail}`);
   process.exit(1);

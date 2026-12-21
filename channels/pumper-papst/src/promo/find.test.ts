@@ -19,7 +19,9 @@ const config: PromoConfig = {
 };
 const now = new Date('2026-12-15T12:00:00Z');
 
-function video(overrides: Partial<VideoDetails & { query: string }> = {}): VideoDetails & { query: string } {
+function video(
+  overrides: Partial<VideoDetails & { query: string }> = {},
+): VideoDetails & { query: string } {
   return {
     videoId: 'vid00000001',
     title: 'Titel',
@@ -87,9 +89,14 @@ describe('findTargets', () => {
   it('searches each query, de-dupes keeping the first query and enriches details', async () => {
     const searches: Array<{ query: string; publishedAfter: string; maxResults: number }> = [];
     const client = {
-      async searchVideoIds(_token: string, params: { query: string; publishedAfter: string; maxResults: number }) {
+      async searchVideoIds(
+        _token: string,
+        params: { query: string; publishedAfter: string; maxResults: number },
+      ) {
         searches.push(params);
-        return params.query === 'q1' ? ['vid00000001', 'vid00000002'] : ['vid00000002', 'vid00000003'];
+        return params.query === 'q1'
+          ? ['vid00000001', 'vid00000002']
+          : ['vid00000002', 'vid00000003'];
       },
       async getVideos(_token: string, ids: string[]) {
         return ids.map((id) => video({ videoId: id, viewCount: 1500 }));

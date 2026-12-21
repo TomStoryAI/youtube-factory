@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { renderEpisodeContactHtml } from './episode-sheet';
 import type { EpisodePlan } from '../episodes/plan';
+import { renderEpisodeContactHtml } from './episode-sheet';
 
 const plan = {
   id: '001',

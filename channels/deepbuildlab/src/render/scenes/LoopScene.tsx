@@ -1,18 +1,18 @@
-import React from 'react';
+import type React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import type { LoopSceneProps } from '../../episodes/scenes';
 import { MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {
   BeatHead,
+  clamp01,
   DisplayLines,
+  enter,
   NoteChip,
   PaperBackground,
   SceneContent,
-  StarDoodle,
-  clamp01,
-  enter,
   type SceneProps,
+  StarDoodle,
 } from './shared';
 
 const RADIUS = 26;
@@ -52,7 +52,12 @@ export const LoopScene: React.FC<SceneProps<LoopSceneProps>> = ({ props, duratio
           <div style={{ position: 'relative', width: 200, height: 200, flex: 'none' }}>
             <svg
               viewBox="0 0 64 64"
-              style={{ width: '100%', height: '100%', display: 'block', transform: 'rotate(-90deg)' }}
+              style={{
+                width: '100%',
+                height: '100%',
+                display: 'block',
+                transform: 'rotate(-90deg)',
+              }}
             >
               <circle
                 cx="32"

@@ -11,9 +11,10 @@ interface SeenRequest {
   auth: string | null;
 }
 
-function recordingFetch(
-  responder: (url: URL) => Response,
-): { fetchImpl: FetchLike; requests: SeenRequest[] } {
+function recordingFetch(responder: (url: URL) => Response): {
+  fetchImpl: FetchLike;
+  requests: SeenRequest[];
+} {
   const requests: SeenRequest[] = [];
   const fetchImpl: FetchLike = async (input, init) => {
     const auth = new Headers(init?.headers).get('Authorization');
@@ -153,9 +154,9 @@ it('keeps a Reel with null insights and warns when its insights call fails', asy
   expect(stats.reels[0].views).toBeNull();
   expect(stats.reels[0].likes).toBe(2);
   expect(stats.reels[1].views).toBe(50);
-  expect(stats.warnings.some((w) => w.includes('Reel mNew') && w.includes('insights unavailable'))).toBe(
-    true,
-  );
+  expect(
+    stats.warnings.some((w) => w.includes('Reel mNew') && w.includes('insights unavailable')),
+  ).toBe(true);
 });
 
 it('warns when a Reel insights response is missing metrics', async () => {

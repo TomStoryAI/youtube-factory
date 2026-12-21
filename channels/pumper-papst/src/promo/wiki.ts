@@ -58,7 +58,9 @@ function parseFrontmatter(
     }
     return parsed as Record<string, unknown>;
   } catch (error) {
-    violations.push(`${rel}: invalid YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`);
+    violations.push(
+      `${rel}: invalid YAML frontmatter: ${error instanceof Error ? error.message : String(error)}`,
+    );
     return null;
   }
 }
@@ -77,12 +79,7 @@ function walkMarkdown(dir: string, base = ''): string[] {
   return out.sort();
 }
 
-function checkPathField(
-  value: unknown,
-  rel: string,
-  field: string,
-  violations: string[],
-): void {
+function checkPathField(value: unknown, rel: string, field: string, violations: string[]): void {
   if (typeof value !== 'string' || value.trim() === '') return;
   if (SCHEME_RE.test(value)) return;
   let normalized: string;
@@ -139,7 +136,9 @@ export function validateWiki(dir: string): WikiReport {
         const fm = parseFrontmatter(front, rel, violations);
         if (!fm) continue;
         if (fm.okf_version !== '0.3') {
-          violations.push(`index.md: okf_version must be "0.3" (got ${JSON.stringify(fm.okf_version)})`);
+          violations.push(
+            `index.md: okf_version must be "0.3" (got ${JSON.stringify(fm.okf_version)})`,
+          );
         }
       } else if (front !== null) {
         violations.push(`${rel}: subfolder index.md must not have frontmatter`);
@@ -160,7 +159,9 @@ export function validateWiki(dir: string): WikiReport {
           continue;
         }
         if (previous && heading > previous) {
-          violations.push(`${rel}: log.md dates must be newest first (${heading} after ${previous})`);
+          violations.push(
+            `${rel}: log.md dates must be newest first (${heading} after ${previous})`,
+          );
         }
         previous = heading;
       }

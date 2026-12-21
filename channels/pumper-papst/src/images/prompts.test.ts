@@ -1,15 +1,29 @@
-import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { expect, it } from 'vitest';
 import { episodePaths } from '../episodes/paths';
-import { expectedImages, renderPromptSheet, verifyImages } from './prompts';
 import type { EpisodePlan } from '../episodes/plan';
+import { expectedImages, renderPromptSheet, verifyImages } from './prompts';
 
 const suffix = 'vertical 9:16, no text';
 const plan = {
-  id: '002', title: 'Test', slug: 'test', imageOptions: 2, styleSuffix: suffix,
-  shots: [{ id: '01', beat: 'Hook', scriptLine: 'Gott sprach', keywords: ['Gott'], prompt: `Szene. ${suffix}`, refs: [], motion: 'zoomIn' }],
+  id: '002',
+  title: 'Test',
+  slug: 'test',
+  imageOptions: 2,
+  styleSuffix: suffix,
+  shots: [
+    {
+      id: '01',
+      beat: 'Hook',
+      scriptLine: 'Gott sprach',
+      keywords: ['Gott'],
+      prompt: `Szene. ${suffix}`,
+      refs: [],
+      motion: 'zoomIn',
+    },
+  ],
 } as unknown as EpisodePlan;
 
 it('lists both options per shot with exact save paths', () => {

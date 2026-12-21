@@ -29,7 +29,10 @@ const common = [
     'same walrus face, moustache, tusks, glasses, jacket, bow tie, pin and pencil',
   ],
   ['right index finger raised', 'right flipper-hand raised with one finger pointing up'],
-  ['both hands raised beside his face with fingers spread', 'both flipper-hands raised beside his face'],
+  [
+    'both hands raised beside his face with fingers spread',
+    'both flipper-hands raised beside his face',
+  ],
   ['bald crown with grey side hair', 'walrus head with ivory tusks and whisker dots'],
   ['Walters Hand (Senf-Ärmel)', 'Walters Hand (Senf-Ärmel)'],
 ];

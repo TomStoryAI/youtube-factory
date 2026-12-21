@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { afterEach, describe, expect, it } from 'vitest';
 import { makePlaceholderImage } from './placeholders';
 
 let dir: string;

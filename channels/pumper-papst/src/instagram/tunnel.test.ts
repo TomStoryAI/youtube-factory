@@ -11,8 +11,8 @@ import {
   parseTunnelUrl,
   startQuickTunnel,
   startVideoServer,
-  verifyPublicUrl,
   type VideoServer,
+  verifyPublicUrl,
 } from './tunnel';
 
 const servers: VideoServer[] = [];
@@ -53,7 +53,10 @@ describe('startVideoServer', () => {
     expect(other.status).toBe(404);
 
     const wrongToken = await fetch(
-      new URL(url.pathname.replace(/\/v\/[a-f0-9]{32}\//, '/v/' + '0'.repeat(32) + '/'), server.localUrl),
+      new URL(
+        url.pathname.replace(/\/v\/[a-f0-9]{32}\//, '/v/' + '0'.repeat(32) + '/'),
+        server.localUrl,
+      ),
     );
     expect(wrongToken.status).toBe(404);
 
@@ -203,18 +206,24 @@ describe('verifyPublicUrl', () => {
       seenMethod = init?.method ?? 'GET';
       return new Response(null, { status: 200, headers: { 'content-length': '42' } });
     };
-    await expect(verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl)).resolves.toBeUndefined();
+    await expect(
+      verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl),
+    ).resolves.toBeUndefined();
     expect(seenMethod).toBe('HEAD');
   });
 
   it('rejects on 404', async () => {
     const fetchImpl: FetchLike = async () => new Response(null, { status: 404 });
-    await expect(verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl)).rejects.toThrow(/404/);
+    await expect(
+      verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl),
+    ).rejects.toThrow(/404/);
   });
 
   it('rejects on a content-length mismatch', async () => {
     const fetchImpl: FetchLike = async () =>
       new Response(null, { status: 200, headers: { 'content-length': '41' } });
-    await expect(verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl)).rejects.toThrow(/content-length/i);
+    await expect(
+      verifyPublicUrl('https://x.trycloudflare.com/v/t/v.mp4', 42, fetchImpl),
+    ).rejects.toThrow(/content-length/i);
   });
 });

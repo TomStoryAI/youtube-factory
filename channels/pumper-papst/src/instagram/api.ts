@@ -1,4 +1,4 @@
-import { API_VERSION, GRAPH_BASE, type FetchLike } from './config';
+import { API_VERSION, type FetchLike, GRAPH_BASE } from './config';
 
 export interface ReelContainerInput {
   igUserId: string;
@@ -119,7 +119,8 @@ export function createInstagramClient(fetchImpl: FetchLike = fetch): InstagramCl
       return {
         id: typeof body.id === 'string' ? body.id : mediaId,
         permalink: typeof body.permalink === 'string' ? body.permalink : '',
-        mediaProductType: typeof body.media_product_type === 'string' ? body.media_product_type : '',
+        mediaProductType:
+          typeof body.media_product_type === 'string' ? body.media_product_type : '',
         isAiGenerated: body.is_ai_generated === true,
       };
     },

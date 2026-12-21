@@ -54,8 +54,10 @@ function markPass() {
     process.exit(1);
   }
   const marker = { head, passedAt: new Date().toISOString() };
-  fs.writeFileSync(markerPath(), JSON.stringify(marker, null, 2) + '\n', 'utf8');
-  console.log(`Security audit recorded as passed for HEAD ${head.slice(0, 12)}. Push is allowed for this HEAD.`);
+  fs.writeFileSync(markerPath(), `${JSON.stringify(marker, null, 2)}\n`, 'utf8');
+  console.log(
+    `Security audit recorded as passed for HEAD ${head.slice(0, 12)}. Push is allowed for this HEAD.`,
+  );
 }
 
 function revoke() {
@@ -75,15 +77,27 @@ function status() {
     return;
   }
   if (marker && marker.head === head) {
-    console.log(`PASSED for HEAD ${head.slice(0, 12)} (recorded ${marker.passedAt}). Push allowed.`);
+    console.log(
+      `PASSED for HEAD ${head.slice(0, 12)} (recorded ${marker.passedAt}). Push allowed.`,
+    );
   } else if (marker) {
-    console.log(`STALE: marker is for HEAD ${String(marker.head).slice(0, 12)}, current HEAD is ${head.slice(0, 12)}. Push blocked.`);
+    console.log(
+      `STALE: marker is for HEAD ${String(marker.head).slice(0, 12)}, current HEAD is ${head.slice(0, 12)}. Push blocked.`,
+    );
   } else {
     console.log(`NOT AUDITED: no marker for HEAD ${head.slice(0, 12)}. Push blocked.`);
   }
 }
 
-const VALUE_FLAGS = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env']);
+const VALUE_FLAGS = new Set([
+  '-C',
+  '-c',
+  '--git-dir',
+  '--work-tree',
+  '--namespace',
+  '--super-prefix',
+  '--config-env',
+]);
 const SHELLS = new Set(['bash', 'sh', 'zsh', 'pwsh', 'powershell', 'cmd']);
 const WRAPPERS = new Set(['env', 'sudo', 'time', 'command']);
 const SHELL_KEYWORDS = new Set(['if', 'then', 'elif', 'else', 'while', 'until', 'do', '!']);
@@ -111,7 +125,10 @@ function tokensAreGitPush(rawTokens, depth = 0) {
     while (i < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i])) i++;
   }
   if (i >= tokens.length) return false;
-  const exe = path.basename(tokens[i]).replace(/\.exe$/i, '').toLowerCase();
+  const exe = path
+    .basename(tokens[i])
+    .replace(/\.exe$/i, '')
+    .toLowerCase();
   if (SHELLS.has(exe)) {
     // Handle wrappers like: bash -lc "git push origin main" or cmd /c "git push"
     const rest = tokens
@@ -132,7 +149,10 @@ function tokensAreGitPush(rawTokens, depth = 0) {
   i++;
   while (i < tokens.length && tokens[i].startsWith('-')) {
     const flag = tokens[i];
-    if ((flag === '-c' || flag === '--config-env') && /alias\.[^=]+=.*\bpush\b/i.test(tokens[i + 1] ?? '')) {
+    if (
+      (flag === '-c' || flag === '--config-env') &&
+      /alias\.[^=]+=.*\bpush\b/i.test(tokens[i + 1] ?? '')
+    ) {
       return true;
     }
     if (VALUE_FLAGS.has(flag)) i++;
@@ -150,8 +170,8 @@ function segmentIsGitPush(segment) {
 function splitSegments(command) {
   let s = String(command);
   // Command substitutions run as their own commands; inline them as segments.
-  s = s.replace(/\$\(([^()]*)\)/g, (_m, inner) => ' ; ' + inner + ' ; ');
-  s = s.replace(/`([^`]*)`/g, (_m, inner) => ' ; ' + inner + ' ; ');
+  s = s.replace(/\$\(([^()]*)\)/g, (_m, inner) => ` ; ${inner} ; `);
+  s = s.replace(/`([^`]*)`/g, (_m, inner) => ` ; ${inner} ; `);
   const segments = [];
   let cur = '';
   let quote = null;

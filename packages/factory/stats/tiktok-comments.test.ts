@@ -15,7 +15,7 @@ function tiktokRoot(options: { history?: unknown[]; account?: string } = {}): st
   if (options.history) {
     writeFileSync(
       join(root, 'content', 'tiktok', 'history.jsonl'),
-      options.history.map((line) => JSON.stringify(line)).join('\n') + '\n',
+      `${options.history.map((line) => JSON.stringify(line)).join('\n')}\n`,
     );
   }
   if (options.account) {
@@ -268,7 +268,11 @@ it('reports malformed TikTok history without throwing', async () => {
   const root = mkdtempSync(join(tmpdir(), 'pp-tt-comments-bad-'));
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   writeFileSync(join(root, 'content', 'tiktok', 'history.jsonl'), '{bad json\n');
-  const stats = await collectTikTokComments({ root, account: 'pumperpapst', fetchImpl: async () => jsonResponse({}) });
+  const stats = await collectTikTokComments({
+    root,
+    account: 'pumperpapst',
+    fetchImpl: async () => jsonResponse({}),
+  });
   expect(stats.comments).toEqual([]);
   expect(stats.warning).toContain('TikTok history line 1');
 });

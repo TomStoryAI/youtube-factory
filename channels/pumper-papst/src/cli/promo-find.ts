@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { ensureToken } from '../promo/auth';
 import { loadConfig } from '../promo/config';
 import { findTargets, type TargetCandidate } from '../promo/find';
-import { ensureToken } from '../promo/auth';
 import { promoPaths } from '../promo/paths';
 import { parseQueue } from '../promo/queue';
 import { createYouTubeClient } from '../promo/youtube';
@@ -28,7 +28,7 @@ async function main(): Promise<void> {
 
   const candidates = await findTargets(client, config, token, new Date(), exclude);
   mkdirSync(dirname(paths.targets), { recursive: true });
-  writeFileSync(paths.targets, JSON.stringify(candidates, null, 2) + '\n');
+  writeFileSync(paths.targets, `${JSON.stringify(candidates, null, 2)}\n`);
 
   if (candidates.length === 0) {
     console.log('no new targets');

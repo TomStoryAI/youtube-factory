@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tokensToWords, type RawToken } from './words';
+import { type RawToken, tokensToWords } from './words';
 
 const tok = (text: string, from: number, to: number): RawToken => ({
   text,

@@ -29,7 +29,12 @@ export function previewQueue(
   let pending = 0;
   const rejected: string[] = [];
   const blocked: Array<{ entryId: string; reasons: string[] }> = [];
-  const candidates: Array<{ entryId: string; videoId: string; text: string; verdict: 'approve' | 'edit' }> = [];
+  const candidates: Array<{
+    entryId: string;
+    videoId: string;
+    text: string;
+    verdict: 'approve' | 'edit';
+  }> = [];
 
   for (const entry of entries) {
     if (entry.status !== 'pending') continue;
@@ -48,7 +53,12 @@ export function previewQueue(
       blocked.push({ entryId: entry.id, reasons });
       continue;
     }
-    candidates.push({ entryId: entry.id, videoId: entry.videoId, text, verdict: entry.verdict.kind });
+    candidates.push({
+      entryId: entry.id,
+      videoId: entry.videoId,
+      text,
+      verdict: entry.verdict.kind,
+    });
   }
 
   let toPost: QueuePreview['toPost'] = [];

@@ -19,7 +19,13 @@
     "wiki:check": "npm run promo:wiki-check -w pumper-papst && npm run wiki:check -w deepbuildlab",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test:hooks && npm run test --workspaces --if-present",
-    "check": "npm run typecheck && npm run test && npm run wiki:check",
-    "test:hooks": "vitest run --config vitest.config.ts"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run wiki:check",
+    "test:hooks": "vitest run --config vitest.config.ts",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "format:check": "biome format ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
   }
 }

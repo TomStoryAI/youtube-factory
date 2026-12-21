@@ -5,8 +5,8 @@ import {
   API_VERSION,
   AUTH_SCOPES,
   DEFAULT_REDIRECT_URI,
-  GRAPH_BASE,
   type FetchLike,
+  GRAPH_BASE,
 } from './config';
 
 const AUTH_ENDPOINT = 'https://www.instagram.com/oauth/authorize';
@@ -204,7 +204,9 @@ export async function refreshToken(
   url.searchParams.set('access_token', store.accessToken);
   const response = await fetchImpl(url.toString());
   if (!response.ok) {
-    throw new Error(`Instagram token refresh failed: ${response.status} ${await errorMessage(response)}`);
+    throw new Error(
+      `Instagram token refresh failed: ${response.status} ${await errorMessage(response)}`,
+    );
   }
   const body = (await response.json()) as { access_token?: string; expires_in?: number };
   if (!body.access_token) {
@@ -220,7 +222,7 @@ export async function refreshToken(
 
 export function saveTokenStore(path: string, store: InstagramTokenStore): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(store, null, 2) + '\n');
+  writeFileSync(path, `${JSON.stringify(store, null, 2)}\n`);
 }
 
 export function loadTokenStore(path: string): InstagramTokenStore {

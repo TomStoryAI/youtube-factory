@@ -30,7 +30,7 @@ function fixtureRoot(
     mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
     writeFileSync(
       join(root, 'content', 'tiktok', 'history.jsonl'),
-      tiktokHistory.map((line) => JSON.stringify(line)).join('\n') + '\n',
+      `${tiktokHistory.map((line) => JSON.stringify(line)).join('\n')}\n`,
     );
   }
   return root;
@@ -211,14 +211,14 @@ it('collects TikTok stats even when YouTube and Instagram fail', async () => {
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   writeFileSync(
     join(root, 'content', 'tiktok', 'history.jsonl'),
-    JSON.stringify({
+    `${JSON.stringify({
       kind: 'publish',
       at: '2026-12-16T14:33:00.145Z',
       episodeId: '001',
       videoId: '7719909067963043094',
       permalink: 'https://www.tiktok.com/@pumperpapst/video/7719909067963043094',
       caption: 'Predigt 001',
-    }) + '\n',
+    })}\n`,
   );
   const fetchImpl: FetchLike = async (input) => {
     const url = new URL(input);
@@ -226,7 +226,12 @@ it('collects TikTok stats even when YouTube and Instagram fail', async () => {
       return tiktokPage({
         'webapp.user-detail': {
           userInfo: {
-            user: { uniqueId: 'pumperpapst', nickname: 'Pumper Papst', signature: '', avatarLarger: null },
+            user: {
+              uniqueId: 'pumperpapst',
+              nickname: 'Pumper Papst',
+              signature: '',
+              avatarLarger: null,
+            },
             stats: { followerCount: 4, followingCount: 0, heartCount: 2, videoCount: 1 },
           },
         },
@@ -245,7 +250,13 @@ it('collects TikTok stats even when YouTube and Instagram fail', async () => {
               desc: 'Predigt 001',
               createTime: '1797431404',
               video: { cover: 'https://cdn/cover.jpg' },
-              stats: { playCount: 31, diggCount: 2, commentCount: 0, shareCount: 0, collectCount: '0' },
+              stats: {
+                playCount: 31,
+                diggCount: 2,
+                commentCount: 0,
+                shareCount: 0,
+                collectCount: '0',
+              },
             },
           },
         },
@@ -348,7 +359,13 @@ it('collects unanswered comments for YouTube, Instagram and TikTok', async () =>
       if (url.searchParams.get('fields')?.includes('comments_count')) {
         return jsonResponse({
           data: [
-            { id: 'm1', permalink: 'https://ig/1', caption: 'Reel', timestamp: '2026-12-16T10:00:00+0000', comments_count: 1 },
+            {
+              id: 'm1',
+              permalink: 'https://ig/1',
+              caption: 'Reel',
+              timestamp: '2026-12-16T10:00:00+0000',
+              comments_count: 1,
+            },
           ],
         });
       }
@@ -357,7 +374,13 @@ it('collects unanswered comments for YouTube, Instagram and TikTok', async () =>
     if (url.pathname.endsWith('/m1/comments')) {
       return jsonResponse({
         data: [
-          { id: 'ic1', text: 'IG offen', username: 'viewer', timestamp: '2026-12-16T12:00:00+0000', like_count: 0 },
+          {
+            id: 'ic1',
+            text: 'IG offen',
+            username: 'viewer',
+            timestamp: '2026-12-16T12:00:00+0000',
+            like_count: 0,
+          },
         ],
       });
     }
@@ -428,20 +451,16 @@ it('falls back to videoId when targets.json is missing or malformed while YouTub
 });
 
 it('never collects todo platforms even with stale tokens and history on disk', async () => {
-  const root = fixtureRoot(
-    [decision],
-    '[]',
-    [
-      {
-        kind: 'publish',
-        at: '2026-12-16T14:33:00.145Z',
-        episodeId: '001',
-        videoId: '7719909067963043094',
-        permalink: 'https://www.tiktok.com/@pumperpapst/video/7719909067963043094',
-        caption: 'Predigt 001',
-      },
-    ],
-  );
+  const root = fixtureRoot([decision], '[]', [
+    {
+      kind: 'publish',
+      at: '2026-12-16T14:33:00.145Z',
+      episodeId: '001',
+      videoId: '7719909067963043094',
+      permalink: 'https://www.tiktok.com/@pumperpapst/video/7719909067963043094',
+      caption: 'Predigt 001',
+    },
+  ]);
   mkdirSync(join(root, '.secrets'), { recursive: true });
   writeFileSync(join(root, '.secrets', 'instagram-token.txt'), 'stale-ig-token');
   const fetchedUrls: string[] = [];

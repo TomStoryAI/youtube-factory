@@ -34,9 +34,7 @@ function lcsMatches(a: string[], b: string[]): { si: number; hi: number }[] {
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
       table[i][j] =
-        a[i] === b[j]
-          ? table[i + 1][j + 1] + 1
-          : Math.max(table[i + 1][j], table[i][j + 1]);
+        a[i] === b[j] ? table[i + 1][j + 1] + 1 : Math.max(table[i + 1][j], table[i][j + 1]);
     }
   }
 
@@ -92,11 +90,7 @@ function distribute(
  * ("Bizeps"); extra heard words are dropped and missing script words are
  * interpolated. It never invents a word that is not in the script.
  */
-export function alignWords(
-  script: ScriptWord[],
-  heard: Word[],
-  durationMs: number,
-): Word[] {
+export function alignWords(script: ScriptWord[], heard: Word[], durationMs: number): Word[] {
   if (script.length === 0) return [];
 
   const out: (Word | undefined)[] = new Array(script.length);

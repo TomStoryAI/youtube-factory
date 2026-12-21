@@ -72,12 +72,11 @@ it('collects channel totals and paginated uploads statistics sorted newest first
 });
 
 it('throws a readable error when the channel request fails', async () => {
-  const fetchImpl: FetchLike = async () =>
-    jsonResponse({ error: { message: 'bad token' } }, 401);
+  const fetchImpl: FetchLike = async () => jsonResponse({ error: { message: 'bad token' } }, 401);
 
-  await expect(collectYouTubeStats({ token: 'yt-secret-token', fetchImpl, channelId: 'UC1' })).rejects.toThrow(
-    'YouTube API 401: bad token',
-  );
+  await expect(
+    collectYouTubeStats({ token: 'yt-secret-token', fetchImpl, channelId: 'UC1' }),
+  ).rejects.toThrow('YouTube API 401: bad token');
 });
 
 it('redacts the token from error messages', async () => {
@@ -95,7 +94,7 @@ it('throws when the channel has no uploads playlist', async () => {
       items: [{ id: 'UC1', snippet: { title: 'x' }, statistics: {} }],
     });
 
-  await expect(
-    collectYouTubeStats({ token: 'tok', fetchImpl, channelId: 'UC1' }),
-  ).rejects.toThrow('YouTube API: no uploads playlist for channel UC1');
+  await expect(collectYouTubeStats({ token: 'tok', fetchImpl, channelId: 'UC1' })).rejects.toThrow(
+    'YouTube API: no uploads playlist for channel UC1',
+  );
 });
