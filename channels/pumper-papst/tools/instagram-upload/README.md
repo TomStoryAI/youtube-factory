@@ -1,25 +1,28 @@
 # Instagram Reel Release via Playwright (Chrome CDP)
 
 Uploads `episodes/<id>-<slug>/final.mp4` as an Instagram Reel through the logged-in
-Instagram web composer — same Chrome profile as `tools/youtube-upload` and
-`tools/gemini-cdp`.
+Instagram web composer — uses the dedicated pumper-papst release profile
+(`%TEMP%\pumper-release-profile`, port `9231`), shared with `tools/youtube-upload` and
+`tools/tiktok-upload`.
 
 ## One-time setup
 
 Chrome must be logged in to `@pumperpapst` (use the profile below). The tool reuses
-the CDP Chrome on port `9222` and starts it with the Gemini profile if needed.
+the CDP Chrome on port `9231` and starts it with the pumper-papst release profile if
+needed. Never share the profile with another session; port `9222` is not the release port.
 
 Manual launch (if not running):
 
 ```powershell
 & "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" `
-  --remote-debugging-port=9222 `
-  --user-data-dir="$env:TEMP\gemini-cdp-profile" `
+  --remote-debugging-port=9231 `
+  --user-data-dir="$env:TEMP\pumper-release-profile" `
   --no-first-run --no-default-browser-check https://www.instagram.com/pumperpapst/
 ```
 
-Environment overrides: `IG_CDP_PORT` (default `9222`), `IG_CDP_PROFILE`,
-`IG_ACCOUNT` (default `pumperpapst`), `CHROME_PATH`.
+Environment overrides: `IG_CDP_PORT` (default `9231`), `IG_CDP_PROFILE`
+(default `%TEMP%\pumper-release-profile`), `IG_ACCOUNT` (default `pumperpapst`),
+`CHROME_PATH`.
 
 ## Caption
 

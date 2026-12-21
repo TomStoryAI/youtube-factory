@@ -7,9 +7,14 @@
   — 1080×1920, 30 fps, 91,0 s, 113,9 MB, QA ok (−14 LUFS). Am 2026-12-21 ohne
   Anfangssound neu gebaut (Feedback: „nimm den anfangs sound RAUS aus dem
   finalen video." — `choir` bei Shot 01 entfernt).
-- **G5-Upload:** offen (menschlicher Trigger „go"/„release" nötig). `upload.md` und
-  `work/upload.json` sind befüllt (2026-12-21, Hashtags/Tags ohne religiöse
-  Begriffe laut `channels/pumper-papst/docs/wiki/rules/hashtags-und-tags.md`); danach Multi-Plattform-Release.
+- **G5-Upload erledigt (2026-12-21):** veröffentlicht auf allen drei Plattformen:
+  - YouTube: https://www.youtube.com/shorts/0LP7soewr8E (oEmbed 200, API
+    `public`/`processed`; Playlist „Die Fibel", angepinnter Kommentar mit Link zu
+    Predigt 007, Cover aus Shot 01 — `post-release` 4/4 ok)
+  - Instagram: https://www.instagram.com/pumperpapst/reel/DhNs5LuIf3P/
+  - TikTok: https://www.tiktok.com/@pumperpapst/video/7721767046668700950 (oEmbed 200, KI-Label an)
+  - `comments:list` danach: 0 offene Threads.
+  - Release-Chrome: pumper-papst-Profil `%TEMP%\pumper-release-profile` auf Port 9231.
 
 ## Skript (V2)
 
@@ -60,8 +65,4 @@ Openverse blieb am 2026-12-20 nach dem ersten Treffer (`sleigh-bells`) auf HTTP 
 
 ## Nächste Schritte
 
-1. G4-Review: neues `final.mp4` (ohne Anfangssound) ansehen; bei Änderungen gezielt
-   `episode:build -- 008 --force`, danach `npm run qa -- 008`.
-2. G5-Vorbereitung: Dry-Runs `node tools/instagram-upload/upload.mjs 008 --dry-run`
-   und `node tools/tiktok-upload/upload.mjs 008 --dry-run` zeigen, dann auf „go"
-   YouTube → Instagram → TikTok.
+- Keine offenen Schritte für 008 — Release abgeschlossen (2026-12-21).

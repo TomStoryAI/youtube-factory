@@ -13,10 +13,10 @@
  * Writes:
  *   content/instagram/history.jsonl       append-only publish record
  *
- * Requires Chrome running with --remote-debugging-port=9222 on a profile logged
- * into the Instagram account (default @pumperpapst). Same profile as
- * tools/youtube-upload and tools/gemini-cdp. If Chrome is not running with that
- * port, this script launches it.
+ * Requires Chrome running with --remote-debugging-port=9231 on the pumper-papst
+ * release profile (default $TEMP/pumper-release-profile) logged into the
+ * Instagram account (default @pumperpapst). Same profile as tools/youtube-upload.
+ * If Chrome is not running with that port, this script launches it.
  */
 import { spawn } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
@@ -25,9 +25,9 @@ import { dirname, join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const CDP_PORT = process.env.IG_CDP_PORT ?? '9222';
+const CDP_PORT = process.env.IG_CDP_PORT ?? '9231';
 const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
-const PROFILE_DIR = process.env.IG_CDP_PROFILE ?? join(tmpdir(), 'gemini-cdp-profile');
+const PROFILE_DIR = process.env.IG_CDP_PROFILE ?? join(tmpdir(), 'pumper-release-profile');
 const ACCOUNT = process.env.IG_ACCOUNT ?? 'pumperpapst';
 const HISTORY = join(ROOT, 'content', 'instagram', 'history.jsonl');
 
@@ -148,7 +148,7 @@ async function cdpAlive() {
 async function ensureChrome() {
   if (await cdpAlive()) return;
   const chrome = findChrome();
-  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
+  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9231');
   console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
   spawn(
     chrome,

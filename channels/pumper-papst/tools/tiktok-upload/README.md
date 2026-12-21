@@ -1,13 +1,14 @@
 # TikTok Release via Playwright (Chrome CDP)
 
 Uploads `episodes/<id>-<slug>/final.mp4` to TikTok through TikTok Studio Web in
-the logged-in Chrome profile — same profile as `tools/youtube-upload`,
-`tools/instagram-upload` and `tools/gemini-cdp`.
+the logged-in Chrome profile — uses the dedicated pumper-papst release profile
+(`%TEMP%\pumper-release-profile`, port `9231`), shared with `tools/youtube-upload` and
+`tools/instagram-upload`.
 
 ## One-time setup
 
 Chrome must be logged in to the Pumper Papst TikTok account. The tool reuses the
-CDP Chrome on port `9222` (profile `%TEMP%\gemini-cdp-profile`). Log in once:
+CDP Chrome on port `9231` (profile `%TEMP%\pumper-release-profile`). Log in once:
 
 ```bash
 npm run episode:tiktok -- --login
@@ -22,8 +23,8 @@ phone/email). If you create the account, pick handle `pumperpapst` and store it
 { "account": "pumperpapst" }
 ```
 
-Environment overrides: `TT_CDP_PORT` (default `9222`), `TT_CDP_PROFILE`,
-`TT_ACCOUNT`, `CHROME_PATH`.
+Environment overrides: `TT_CDP_PORT` (default `9231`), `TT_CDP_PROFILE`
+(default `%TEMP%\pumper-release-profile`), `TT_ACCOUNT`, `CHROME_PATH`.
 
 ## Caption
 

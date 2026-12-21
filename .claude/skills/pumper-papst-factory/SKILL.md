@@ -252,10 +252,20 @@ Vor dem Upload-Trigger alles bereitlegen, damit der Trigger autonom durchläuft:
   `alteredContent: true`, `visibility: "public"`).
 - Dry-Runs zeigen: `npm run episode:instagram:web -- <id> --dry-run` und
   `npm run episode:tiktok -- <id> --dry-run`.
-- Chrome mit CDP-Port `9222` ist eingeloggt: YouTube-Markenkanal **Pumper Papst**,
+- Chrome mit CDP-Port `9231` und dem **pumper-papst-Release-Profil**
+  `%TEMP%\pumper-release-profile` ist eingeloggt: YouTube-Markenkanal **Pumper Papst**,
   Instagram **@pumperpapst**, TikTok **@pumperpapst** (`content/tiktok/config.json`
   mit `{ "account": "pumperpapst" }`; falls TikTok abgemeldet ist:
-  `npm run episode:tiktok -- --login`).
+  `npm run episode:tiktok -- --login`). Die Tools defaulten auf Port `9231` und
+  dieses Profil (`channel.json`: `cdpPort`/`profileDir`; Env-Overrides
+  `YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT` + `*_CDP_PROFILE` bleiben).
+  **Profil exklusiv:** Chrome kann ein Profil nur einmal öffnen — Port `9222` /
+  `%TEMP%\gemini-cdp-profile` gehört anderen Sessions (z. B. Wissens-Walter) und
+  ist **nicht** für den Release zu verwenden. Vor dem Release prüfen, ob ein
+  stale Chrome aus einer beendeten Session das Release-Profil noch hält
+  (`Get-NetTCPConnection -State Listen -LocalPort 9231`); beenden nur nach
+  menschlichem OK. Eigene Chrome-Instanz nach dem Release offen lassen (Login
+  bleibt), nicht mit anderen Sessions teilen.
 
 ### Autonomer Multi-Plattform-Release (G5)
 
@@ -311,9 +321,9 @@ npm run episode:release -- <id>
 ```
 
 - Nutzt `tools/youtube-upload/upload.mjs` mit `playwright-core` über
-  `chromium.connectOverCDP('http://127.0.0.1:9222')` (Setup und Details:
-  `tools/youtube-upload/README.md`). Chrome läuft mit demselben Profil wie
-  Gemini (`%TEMP%\gemini-cdp-profile`) und ist bei Google mit Zugriff auf die
+  `chromium.connectOverCDP('http://127.0.0.1:9231')` (Setup und Details:
+  `tools/youtube-upload/README.md`). Chrome läuft mit dem pumper-papst-Release-Profil
+  (`%TEMP%\pumper-release-profile`) und ist bei Google mit Zugriff auf die
   Markenkanal-Seite **Pumper Papst** (`UCDYuYD2jEMrWHX7BQssVc0w`, aus
   `content/promo/config.json`) angemeldet; das Tool startet Chrome bei Bedarf
   selbst und prüft die Kanal-ID. Die Markenkanal-Seite in Studio direkt öffnen
@@ -378,9 +388,10 @@ npm run episode:release -- <id>
 - Fallback ohne Automation: In YouTube Studio (Kanal Pumper Papst) manuell
   hochladen; `upload.md` als Copy-Paste-Vorlage nutzen.
 
-**Instagram Reel (automatisch via Playwright, Standardweg):** Nutzt denselben
-CDP-Chrome-Profil wie YouTube/Gemini (`--remote-debugging-port=9222`), der als
-`@pumperpapst` eingeloggt sein muss. Pro Episode:
+**Instagram Reel (automatisch via Playwright, Standardweg):** Nutzt dasselbe
+pumper-papst-Release-Profil wie YouTube (`--remote-debugging-port=9231`,
+`%TEMP%\pumper-release-profile`), das als `@pumperpapst` eingeloggt sein muss.
+Pro Episode:
 
 1. Im `upload.md` den Abschnitt `## Instagram Reel` mit der Caption füllen
    (deutsch, Predigerstimme, Hashtags).
@@ -399,9 +410,9 @@ Die API-Variante `episode:instagram` (Instagram Login + cloudflared) ist
 weiterhin im Repo, passt aber nicht zur aktuellen Unified-Login-App
 „PumperPapst Publisher" und ist nicht der Standardweg.
 
-**TikTok (automatisch via Playwright):** Nutzt denselben CDP-Chrome-Profil wie
-YouTube/Instagram/Gemini (`--remote-debugging-port=9222`), der bei TikTok
-eingeloggt sein muss. Einmalig anmelden:
+**TikTok (automatisch via Playwright):** Nutzt dasselbe pumper-papst-Release-Profil
+wie YouTube/Instagram (`--remote-debugging-port=9231`, `%TEMP%\pumper-release-profile`),
+das bei TikTok eingeloggt sein muss. Einmalig anmelden:
 
 ```bash
 npm run episode:tiktok -- --login

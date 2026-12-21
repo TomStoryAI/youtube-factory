@@ -2,6 +2,14 @@
 
 ## 2026-12-21
 
+**Release** Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" auf YouTube,
+Instagram und TikTok veröffentlicht (Links im Kanal-Log). Neue Lektion in
+[Ein Go für alle Plattformen](multi-platform-release.md): pumper-papst hat ein
+dauerhaftes Release-Profil `%TEMP%\pumper-release-profile` auf Port `9231`; die
+Release-Tools defaulten darauf, `9222`/`gemini-cdp-profile` ist nicht mehr der
+Release-Port. Stale Chrome-Instanzen können das Profil locken (nur mit
+menschlichem OK beenden).
+
 **Struktur** OKF-v0.3-Angleichung für alle Wiki-Bundles: Pysio-Konzepte mit
 Frontmatter und `log.md` ergänzt; Wissens-Walter-Wiki um kanalspezifische
 OKF-Konzepte (Look, Stimme, Kommentarton, Quellenregel, Episoden 001/002)

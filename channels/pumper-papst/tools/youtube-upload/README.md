@@ -1,27 +1,34 @@
 # YouTube Upload via Playwright (Chrome CDP)
 
 Uploads `episodes/<id>-<slug>/final.mp4` and publishes it through YouTube Studio using
-the logged-in Chrome profile — no API audit restrictions, same browser profile as
-`tools/gemini-cdp`.
+the logged-in Chrome profile — no API audit restrictions. Uses the dedicated pumper-papst
+release profile (`%TEMP%\pumper-release-profile`), shared with the Instagram and TikTok
+upload tools (not with `tools/gemini-cdp`).
 
 ## One-time setup
 
 Chrome must be signed into the Google account that has access to the **Pumper Papst**
-brand channel (`UCDYuYD2jEMrWHX7BQssVc0w`). The default profile is the same one used for
-Gemini (`%TEMP%\gemini-cdp-profile` on Windows). If the window is not running, the tool
-starts it with `--remote-debugging-port=9222`.
+brand channel (`UCDYuYD2jEMrWHX7BQssVc0w`). The default profile is the dedicated
+pumper-papst release profile (`%TEMP%\pumper-release-profile` on Windows, port `9231`;
+declared in `channel.json` as `profileDir`/`cdpPort`). If the window is not running, the
+tool starts it with `--remote-debugging-port=9231`.
 
 Manual launch:
 
 ```powershell
 & "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe" `
-  --remote-debugging-port=9222 `
-  --user-data-dir="$env:TEMP\gemini-cdp-profile" `
+  --remote-debugging-port=9231 `
+  --user-data-dir="$env:TEMP\pumper-release-profile" `
   --no-first-run --no-default-browser-check https://studio.youtube.com/channel/UCDYuYD2jEMrWHX7BQssVc0w
 ```
 
-Environment overrides: `YT_CDP_PORT` (default `9222`), `YT_CDP_PROFILE`,
-`CHROME_PATH`.
+A Chrome profile can only be opened by one Chrome process. Never point the release
+tools at a port/profile held by another session (port `9222`/`%TEMP%\gemini-cdp-profile`
+belongs to other channels); a stale Chrome from a finished session locks the profile and
+must be closed (with the human's OK) before launching it again.
+
+Environment overrides: `YT_CDP_PORT` (default `9231`), `YT_CDP_PROFILE`
+(default `%TEMP%\pumper-release-profile`), `CHROME_PATH`.
 
 ## Prepare metadata
 

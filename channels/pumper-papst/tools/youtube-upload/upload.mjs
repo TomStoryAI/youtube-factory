@@ -13,10 +13,10 @@
  * Writes:
  *   episodes/<id>-<slug>/work/release.json  { videoId, url, title, visibility, ... }
  *
- * Requires Chrome running with --remote-debugging-port=9222 on a profile that is
- * logged into the Google account with access to the Pumper Papst brand channel
- * (same profile as tools/gemini-cdp, default $TEMP/gemini-cdp-profile). If Chrome
- * is not running with that port, this script launches it.
+ * Requires Chrome running with --remote-debugging-port=9231 on the pumper-papst
+ * release profile (default $TEMP/pumper-release-profile) that is logged into the
+ * Google account with access to the Pumper Papst brand channel. If Chrome is not
+ * running with that port, this script launches it.
  */
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -25,9 +25,9 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const CDP_PORT = process.env.YT_CDP_PORT ?? '9222';
+const CDP_PORT = process.env.YT_CDP_PORT ?? '9231';
 const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
-const PROFILE_DIR = process.env.YT_CDP_PROFILE ?? join(tmpdir(), 'gemini-cdp-profile');
+const PROFILE_DIR = process.env.YT_CDP_PROFILE ?? join(tmpdir(), 'pumper-release-profile');
 const args = process.argv.slice(2);
 const episodeArg = args.find((a) => !a.startsWith('--'));
 const force = args.includes('--force');
@@ -75,7 +75,7 @@ async function cdpAlive() {
 async function ensureChrome() {
   if (await cdpAlive()) return;
   const chrome = findChrome();
-  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
+  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9231');
   console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
   spawn(
     chrome,

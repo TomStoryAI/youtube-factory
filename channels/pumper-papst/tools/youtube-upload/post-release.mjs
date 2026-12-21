@@ -32,14 +32,15 @@
  *   --skip-playlist | --skip-comment | --skip-cover
  *   --no-pin               post the comment but do not pin it
  *
- * Requires Chrome with CDP on port 9222 (same profile as upload.mjs).
+ * Requires Chrome with CDP on port 9231 (pumper-papst release profile, same
+ * profile as upload.mjs).
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const CDP_HTTP = `http://127.0.0.1:${process.env.YT_CDP_PORT ?? '9222'}`;
+const CDP_HTTP = `http://127.0.0.1:${process.env.YT_CDP_PORT ?? '9231'}`;
 const args = process.argv.slice(2);
 const episodeArg = args.find((a) => !a.startsWith('--'));
 

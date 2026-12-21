@@ -100,6 +100,23 @@ alle 3 sources."
     lädt das öffentliche Profil ohne Redirect und meldet trotzdem „logged in".
     Zuverlässig: `sessionid`-Cookie vorhanden bzw. der Sidebar-Eintrag
     „Neuer Beitrag / Erstellen" (`a[href="#"]`) sichtbar.
+- **Eigenes pumper-papst-Release-Profil (2026-12-21, Predigt 008):** Der
+  Release nutzt ein **eigenes, dauerhaftes Chrome-Profil** `%TEMP%\pumper-release-profile`
+  auf **Port 9231** (eingeloggt: Google/Kanal Pumper Papst, `@pumperpapst` IG,
+  `@pumperpapst` TikTok). Die Tools (`youtube-upload`, `instagram-upload`,
+  `tiktok-upload`, `post-release`) defaulten jetzt auf `9231` + dieses Profil;
+  `channel.json` führt `cdpPort: 9231` und `profileDir`. Port `9222` /
+  `%TEMP%\gemini-cdp-profile` ist **nicht** mehr der Release-Port (dort sitzt
+  inzwischen z. B. Wissens-Walter). Ein Profil kann nur **eine** Chrome-Instanz
+  öffnen: hält ein stale Chrome aus einer beendeten Session das Profil
+  (`Get-NetTCPConnection -State Listen -LocalPort 9231` leer, aber Chrome auf
+  dem Profil), startet ein zweiter Chrome auf demselben `--user-data-dir`
+  nicht mit neuem Port. Lösung: den stale Chrome (mit menschlichem OK) beenden
+  und neu starten: `chrome.exe --remote-debugging-port=9231
+  --user-data-dir="%TEMP%\pumper-release-profile"`. Lektion aus dem Vorfall:
+  Release-Profile nicht an `9222`/Gemini hängen und keine fremden Chrome-Profile
+  für den Release „ausleihen".
+
 - **YouTube wieder als „Entwurf" gespeichert (2026-12-20, Predigt 007):**
   `episode:release` meldete `[publish] confirmed` und schrieb `release.json`,
   Studio zeigte das Short aber unter „Shorts" als **Entwurf** (API `private` /
@@ -119,11 +136,12 @@ alle 3 sources."
   (TikTok fällt sonst auf die Instagram-Caption zurück).
 - `work/upload.json` für YouTube ist angelegt.
 - Dry-Runs von Instagram und TikTok wurden gezeigt.
-- Die **eigene** CDP-Chrome-Instanz dieser Session (Port via
-  `YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT`) ist auf den YouTube-Markenkanal
+- Die pumper-papst-Chrome-Instanz (`--user-data-dir="%TEMP%\pumper-release-profile"`,
+  `--remote-debugging-port=9231`) läuft und ist auf den YouTube-Markenkanal
   Pumper Papst aktiv geschaltet, `@pumperpapst` auf Instagram und
   `@pumperpapst` auf TikTok eingeloggt. Port 9222 nicht mit einer anderen
-  Claude-Session teilen.
+  Claude-Session teilen. Ist Port 9231 von einem stale Chrome blockiert,
+  siehe Lektion „Eigenes pumper-papst-Release-Profil".
 
 Siehe auch [TikTok-Release](/tiktok-release.md) und
 [Factory-Lessons pflegen](/lessons.md).

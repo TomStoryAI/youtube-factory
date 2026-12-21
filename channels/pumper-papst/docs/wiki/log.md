@@ -2,6 +2,27 @@
 
 ## 2026-12-21
 
+**Release** Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" auf allen
+drei Plattformen veröffentlicht: YouTube
+https://www.youtube.com/shorts/0LP7soewr8E (oEmbed 200, API `public`/`processed`;
+Playlist „Die Fibel", angepinnter Kommentar mit Link zu Predigt 007, Cover aus
+Shot 01 — `post-release` 4/4 ok), Instagram
+https://www.instagram.com/pumperpapst/reel/DhNs5LuIf3P/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7721767046668700950 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. YouTube-Upload landete
+wieder als „Privat" mit offenem Vorabprüfungs-Dialog — per „Trotzdem
+veröffentlichen" in Studio abgeschlossen, danach API-Status aktualisiert.
+
+**Regel** Eigenes pumper-papst-Release-Profil: `%TEMP%\pumper-release-profile`
+auf Port `9231` (eingeloggt: Google/Kanal Pumper Papst, Instagram
+`@pumperpapst`, TikTok `@pumperpapst`). Die Release-Tools
+(`youtube-upload`, `instagram-upload`, `tiktok-upload`, `post-release`),
+`channel.json` (`cdpPort`/`profileDir`), Skill und READMEs defaulten darauf.
+Grund: Port `9222`/`%TEMP%\gemini-cdp-profile` war von anderen Sessions belegt
+(wissens-walter), und das Release-Profil wurde von einem stale Chrome einer
+beendeten Session gelockt (Port 9223). Details und Lektion in
+[Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md).
+
 **Struktur** OKF-v0.3-Angleichung: `repo:`-Quellpfade aller Konzepte auf die
 Monorepo-Pfade (`repo:channels/pumper-papst/…`) umgestellt; die Quelle der
 Hashtag-Regel von `conversation` auf `chat:2026-12-21` präzisiert. Keine
