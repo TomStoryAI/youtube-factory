@@ -1,13 +1,24 @@
 {
-  "name": "youtube-factory-monorepo",
+  "name": "youtube-factory",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "YouTube Factory — monorepo with all Shorts channels, the shared factory package and the shared wiki",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "channels/pumper-papst",
+    "channels/wissens-walter",
+    "channels/deepbuildlab"
+  ],
   "scripts": {
-    "dashboard": "npm --prefix packages/factory run dashboard",
-    "wiki:check": "npm --prefix channels/pumper-papst run promo:wiki-check && npm --prefix channels/deepbuildlab run wiki:check",
-    "typecheck": "cd packages/factory && npx tsc --noEmit && cd ../../channels/pumper-papst && npx tsc --noEmit && cd ../wissens-walter && npx tsc --noEmit && cd ../deepbuildlab && npx tsc --noEmit",
-    "test": "cd packages/factory && npx vitest run && cd ../../channels/pumper-papst && npx vitest run && cd ../wissens-walter && npx vitest run && cd ../deepbuildlab && npx vitest run",
+    "dashboard": "tsx packages/factory/cli/dashboard.ts",
+    "wiki:check": "npm run promo:wiki-check -w pumper-papst && npm run wiki:check -w deepbuildlab",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "check": "npm run typecheck && npm run test && npm run wiki:check"
   }
 }

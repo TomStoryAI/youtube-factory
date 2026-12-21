@@ -6,6 +6,7 @@
     "doc": "docs"
   },
   "scripts": {
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "episodes": "tsx src/cli/episodes-status.ts",
     "transcribe": "tsx src/cli/transcribe.ts",
