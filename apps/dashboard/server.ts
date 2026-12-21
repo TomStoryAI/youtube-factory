@@ -21,6 +21,7 @@ import {
   type SuggestResult,
   type SuggestionComment,
 } from '@youtube-factory/factory/comments/suggest';
+import { redactSecrets } from '@youtube-factory/factory/security/redact';
 import { collectDashboard } from '@youtube-factory/factory/stats/collect';
 import type { CommentPlatform, DashboardData, OpenComment } from '@youtube-factory/factory/stats/types';
 
@@ -51,11 +52,21 @@ class BodyError extends Error {
 }
 
 function redact(message: string): string {
-  return message.replace(/EAA[A-Za-z0-9_\-|]+/g, '[redacted]');
+  return redactSecrets(message);
 }
+
+const CONTENT_SECURITY_POLICY =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
+  "connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+
+const BASE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+} as const;
 
 function sendJson(res: ServerResponse, status: number, body: unknown): void {
   res.writeHead(status, {
+    ...BASE_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
   });
@@ -70,38 +81,54 @@ function methodNotAllowed(res: ServerResponse, allow: string): void {
   res.end('Method Not Allowed');
 }
 
-function readJsonBody(req: IncomingMessage): Promise<unknown> {
+export function readJsonBody(req: IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
     let size = 0;
     let tooLarge = false;
+    let settled = false;
+    const finish = (settle: () => void) => {
+      if (settled) return;
+      settled = true;
+      req.off('aborted', onAborted);
+      req.off('close', onClose);
+      settle();
+    };
+    const onAborted = () => finish(() => reject(new BodyError(400, 'request aborted')));
+    const onClose = () => {
+      if (!req.complete) onAborted();
+    };
+    req.on('aborted', onAborted);
+    req.on('close', onClose);
     req.on('data', (chunk) => {
       const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
       size += buf.length;
       if (size > MAX_BODY_BYTES) {
         tooLarge = true;
         chunks.length = 0;
+        req.resume();
         return;
       }
       if (!tooLarge) chunks.push(buf);
     });
     req.on('end', () => {
       if (tooLarge) {
-        reject(new BodyError(413, 'request body too large'));
+        finish(() => reject(new BodyError(413, 'request body too large')));
         return;
       }
       const text = Buffer.concat(chunks).toString('utf8');
       if (!text.trim()) {
-        resolve({});
+        finish(() => resolve({}));
         return;
       }
       try {
-        resolve(JSON.parse(text));
+        const parsed: unknown = JSON.parse(text);
+        finish(() => resolve(parsed));
       } catch {
-        reject(new BodyError(400, 'invalid JSON'));
+        finish(() => reject(new BodyError(400, 'invalid JSON')));
       }
     });
-    req.on('error', (error) => reject(error));
+    req.on('error', (error) => finish(() => reject(error)));
   });
 }
 
@@ -113,7 +140,11 @@ function nonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function rejectUnsafePost(req: IncomingMessage, res: ServerResponse): boolean {
+function rejectUnsafeRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+  options: { requireJson?: boolean } = {},
+): boolean {
   const host = req.headers.host ?? '';
   const hostname = host.replace(/:\d+$/, '').toLowerCase();
   if (hostname !== '127.0.0.1' && hostname !== 'localhost') {
@@ -133,13 +164,15 @@ function rejectUnsafePost(req: IncomingMessage, res: ServerResponse): boolean {
       return true;
     }
   }
-  const contentType = String(req.headers['content-type'] ?? '')
-    .split(';')[0]
-    .trim()
-    .toLowerCase();
-  if (contentType !== 'application/json') {
-    sendJson(res, 415, { error: 'unsupported media type' });
-    return true;
+  if (options.requireJson) {
+    const contentType = String(req.headers['content-type'] ?? '')
+      .split(';')[0]
+      .trim()
+      .toLowerCase();
+    if (contentType !== 'application/json') {
+      sendJson(res, 415, { error: 'unsupported media type' });
+      return true;
+    }
   }
   return false;
 }
@@ -262,13 +295,23 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     return run;
   }
 
+  const pendingCollections = new Map<string, Promise<DashboardData>>();
+
   async function getData(channel: ChannelInfo, forceRefresh = false): Promise<DashboardData> {
     const cache = caches.get(channel.slug);
     if (!forceRefresh && cache && now() < cache.expiresAt) return cache.data;
-    const collected = await collect(channel);
-    const data: DashboardData = { ...collected, cached: false };
-    caches.set(channel.slug, { data, expiresAt: now() + cacheTtlMs });
-    return data;
+    const pending = pendingCollections.get(channel.slug);
+    if (pending) return pending;
+    const task = (async () => {
+      const collected = await collect(channel);
+      const data: DashboardData = { ...collected, cached: false };
+      caches.set(channel.slug, { data, expiresAt: now() + cacheTtlMs });
+      return data;
+    })().finally(() => {
+      pendingCollections.delete(channel.slug);
+    });
+    pendingCollections.set(channel.slug, task);
+    return task;
   }
 
   function removeFromCache(slug: string, platform: CommentPlatform, id: string): void {
@@ -418,13 +461,21 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
 
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+    const requiresJson =
+      req.method === 'POST' &&
+      (url.pathname === '/api/comments/suggest' || url.pathname === '/api/comments/reply');
+    if (rejectUnsafeRequest(req, res, { requireJson: requiresJson })) return;
 
     if (url.pathname === '/' || url.pathname === '/index.html') {
       if (req.method !== 'GET') {
         methodNotAllowed(res, 'GET');
         return;
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.writeHead(200, {
+        ...BASE_HEADERS,
+        'Content-Security-Policy': CONTENT_SECURITY_POLICY,
+        'Content-Type': 'text/html; charset=utf-8',
+      });
       res.end(pageHtml);
       return;
     }
@@ -435,7 +486,12 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         methodNotAllowed(res, 'GET');
         return;
       }
-      res.writeHead(200, { 'Content-Type': asset.contentType, 'Cache-Control': 'no-store' });
+      res.writeHead(200, {
+        ...BASE_HEADERS,
+        'Content-Security-Policy': CONTENT_SECURITY_POLICY,
+        'Content-Type': asset.contentType,
+        'Cache-Control': 'no-store',
+      });
       res.end(asset.body);
       return;
     }
@@ -489,7 +545,6 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         methodNotAllowed(res, 'POST');
         return;
       }
-      if (rejectUnsafePost(req, res)) return;
       await handleSuggest(req, res);
       return;
     }
@@ -499,7 +554,6 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         methodNotAllowed(res, 'POST');
         return;
       }
-      if (rejectUnsafePost(req, res)) return;
       await handleReply(req, res);
       return;
     }
