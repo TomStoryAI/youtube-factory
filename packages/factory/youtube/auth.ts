@@ -122,19 +122,9 @@ function isFresh(store: TokenStore, now: Date): boolean {
   return Date.parse(store.accessTokenExpiresAt) - 60_000 > now.getTime();
 }
 
-export async function getAccessToken(
-  store: TokenStore,
-  fetchImpl: FetchLike = fetch,
-  now: Date = new Date(),
-): Promise<string> {
-  if (isFresh(store, now)) return store.accessToken;
-  const refreshed = await refreshAccessToken(store, fetchImpl, now);
-  return refreshed.accessToken;
-}
-
 export function saveTokenStore(path: string, store: TokenStore): void {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify(store, null, 2) + '\n');
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+  writeFileSync(path, JSON.stringify(store, null, 2) + '\n', { mode: 0o600 });
 }
 
 export function loadTokenStore(path: string): TokenStore {

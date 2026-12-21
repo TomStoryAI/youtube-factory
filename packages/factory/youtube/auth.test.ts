@@ -1,12 +1,11 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   buildAuthUrl,
   ensureToken,
   exchangeCode,
-  getAccessToken,
   loadTokenStore,
   readClientFile,
   refreshAccessToken,
@@ -107,19 +106,31 @@ describe('refreshAccessToken', () => {
   });
 });
 
-describe('getAccessToken and ensureToken', () => {
+describe('ensureToken', () => {
   it('returns the cached token while unexpired without calling fetch', async () => {
+    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'token.json');
+    saveTokenStore(path, store());
     const fetchImpl: FetchLike = async () => {
       throw new Error('should not fetch');
     };
-    expect(await getAccessToken(store(), fetchImpl, new Date('2026-12-15T10:30:00Z'))).toBe('at');
+    expect(await ensureToken(path, fetchImpl, new Date('2026-12-15T10:30:00Z'))).toBe('at');
   });
 
   it('refreshes when the token is expired or inside the 60s buffer', async () => {
+    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'token.json');
+    saveTokenStore(path, store({ accessTokenExpiresAt: '2026-12-15T10:59:30.000Z' }));
     const fetchImpl: FetchLike = async () =>
       new Response(JSON.stringify({ access_token: 'at3', expires_in: 3600 }), { status: 200 });
-    expect(await getAccessToken(store(), fetchImpl, new Date('2026-12-15T11:00:00Z'))).toBe('at3');
-    expect(await getAccessToken(store(), fetchImpl, new Date('2026-12-15T10:59:30Z'))).toBe('at3');
+    expect(await ensureToken(path, fetchImpl, new Date('2026-12-15T11:00:00Z'))).toBe('at3');
+  });
+
+  it('writes the token file with owner-only permissions', () => {
+    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'secrets', 'token.json');
+    saveTokenStore(path, store());
+    if (process.platform !== 'win32') {
+      expect(statSync(path).mode & 0o777).toBe(0o600);
+      expect(statSync(dirname(path)).mode & 0o777).toBe(0o700);
+    }
   });
 
   it('persists the refreshed store and returns the new token', async () => {
