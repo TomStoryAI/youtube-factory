@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1152" viewBox="0 0 2048 1152">
+    <rect width="2048" height="1152" fill="#1F5C63"/>
+    <circle cx="370" cy="560" r="330" fill="#17474D"/>
+    <svg x="60" y="250" width="620" height="620" viewBox="0 0 620 620">
+  <g>
+    <circle cx="310" cy="310" r="290" fill="#1F5C63"/>
+    <circle cx="310" cy="310" r="272.59999999999997" fill="none" stroke="#E0A526" stroke-width="14.5"/>
+    <!-- shoulders / tweed professor jacket -->
+    <path d="M 66.4 594.2 Q 83.8 472.4 217.2 443.4 L 402.8 443.4 Q 536.2 472.4 553.6 594.2 Z" fill="#E0A526" stroke="#1E1B18" stroke-width="14.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- shirt -->
+    <path d="M 246.2 449.2 L 310.0 530.4 L 373.8 449.2 Z" fill="#F4E9D2" stroke="#1E1B18" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- bow tie -->
+    <path d="M 310.0 495.6 L 240.4 460.8 L 240.4 530.4 Z" fill="#17474D" stroke="#1E1B18" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 310.0 495.6 L 379.6 460.8 L 379.6 530.4 Z" fill="#17474D" stroke="#1E1B18" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="310.0" cy="495.6" r="15.95" fill="#17474D" stroke="#1E1B18" stroke-width="10.15" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- enamel pin -->
+    <circle cx="431.8" cy="518.8" r="15.95" fill="#2F6FB3" stroke="#1E1B18" stroke-width="10.15" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- pencil tucked behind the ear / top-left of the head -->
+    <g transform="rotate(-20 170.8 188.2)">
+      <rect x="83.8" y="173.7" width="174" height="29" rx="5.8" fill="#E0A526" stroke="#1E1B18" stroke-width="10.15" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="83.8" y="173.7" width="26.099999999999998" height="29" rx="5.8" fill="#D6452F" stroke="#1E1B18" stroke-width="8.7" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M 257.8 173.7 L 286.8 188.2 L 257.8 202.7 Z" fill="#F4E9D2" stroke="#1E1B18" stroke-width="8.7" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <!-- walrus head -->
+    <ellipse cx="310.0" cy="286.8" rx="162.4" ry="145" fill="#8B7F76" stroke="#1E1B18" stroke-width="14.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- forehead wrinkles -->
+    <path d="M 252.0 176.6 Q 310.0 162.1 368.0 176.6" fill="none" stroke="#6F655E" stroke-width="8.7" stroke-linecap="round"/>
+    <path d="M 269.4 194.0 Q 310.0 185.3 350.6 194.0" fill="none" stroke="#6F655E" stroke-width="7.25" stroke-linecap="round"/>
+    <!-- eyes -->
+    <circle cx="249.1" cy="269.4" r="12.18" fill="#1E1B18"/>
+    <circle cx="370.9" cy="269.4" r="12.18" fill="#1E1B18"/>
+    <circle cx="244.8" cy="265.1" r="3.77" fill="#F4E9D2"/>
+    <circle cx="366.6" cy="265.1" r="3.77" fill="#F4E9D2"/>
+    <!-- bushy cream eyebrows -->
+    <path d="M 196.9 211.4 Q 234.6 185.3 286.8 208.5" fill="none" stroke="#EFE4C8" stroke-width="20.3" stroke-linecap="round"/>
+    <path d="M 333.2 208.5 Q 385.4 185.3 423.1 211.4" fill="none" stroke="#EFE4C8" stroke-width="20.3" stroke-linecap="round"/>
+    <!-- round brass glasses -->
+    <circle cx="249.1" cy="269.4" r="43.5" fill="#F4E9D2" fill-opacity="0.22" stroke="#1E1B18" stroke-width="13.049999999999999"/>
+    <circle cx="370.9" cy="269.4" r="43.5" fill="#F4E9D2" fill-opacity="0.22" stroke="#1E1B18" stroke-width="13.049999999999999"/>
+    <path d="M 292.6 269.4 L 327.4 269.4" fill="none" stroke="#1E1B18" stroke-width="13.049999999999999" stroke-linecap="round"/>
+    <path d="M 205.6 266.5 L 159.2 254.9 M 414.4 266.5 L 460.8 254.9" fill="none" stroke="#1E1B18" stroke-width="11.6" stroke-linecap="round"/>
+    <!-- nose -->
+    <ellipse cx="310.0" cy="321.6" rx="20.3" ry="13.049999999999999" fill="#6F655E" stroke="#1E1B18" stroke-width="8.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- whisker dots -->
+    <g fill="#1E1B18" opacity="0.55">
+      <circle cx="266.5" cy="341.9" r="4.64"/><circle cx="240.4" cy="350.6" r="4.64"/>
+      <circle cx="278.1" cy="359.3" r="4.64"/><circle cx="353.5" cy="341.9" r="4.64"/>
+      <circle cx="379.6" cy="350.6" r="4.64"/><circle cx="341.9" cy="359.3" r="4.64"/>
+    </g>
+    <!-- tusks (under the moustache) -->
+    <path d="M 263.6 397.0 Q 254.9 443.4 269.4 481.1 Q 283.9 495.6 292.6 475.3 Q 295.5 434.7 286.8 402.8 Z" fill="#F8F1DD" stroke="#1E1B18" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 356.4 397.0 Q 365.1 443.4 350.6 481.1 Q 336.1 495.6 327.4 475.3 Q 324.5 434.7 333.2 402.8 Z" fill="#F8F1DD" stroke="#1E1B18" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- big bushy cream-white walrus moustache -->
+    <path d="M 310.0 365.1 Q 269.4 330.3 211.4 350.6 Q 176.6 370.9 194.0 399.9 Q 225.9 426.0 269.4 411.5 Q 298.4 405.7 310.0 382.5 Z" fill="#EFE4C8" stroke="#1E1B18" stroke-width="13.049999999999999" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 310.0 365.1 Q 350.6 330.3 408.6 350.6 Q 443.4 370.9 426.0 399.9 Q 394.1 426.0 350.6 411.5 Q 321.6 405.7 310.0 382.5 Z" fill="#EFE4C8" stroke="#1E1B18" stroke-width="13.049999999999999" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- gentle smile under the moustache -->
+    <path d="M 281.0 431.8 Q 310.0 449.2 339.0 431.8" fill="none" stroke="#1E1B18" stroke-width="9.28" stroke-linecap="round"/>
+  </g></svg>
+    <line x1="440" y1="230" x2="550" y2="230" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="421.24355652982143" y1="300" x2="516.5063509461097" y2="355" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="370" y1="351.2435565298214" x2="425" y2="446.50635094610965" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="300" y1="370" x2="300" y2="480" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="230.00000000000003" y1="351.24355652982143" x2="175.00000000000006" y2="446.5063509461097" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="178.75644347017857" y1="300" x2="83.49364905389032" y2="355" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="160" y1="230.00000000000003" x2="50" y2="230.00000000000003" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="178.7564434701786" y1="160" x2="83.49364905389035" y2="104.99999999999997" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="229.99999999999994" y1="108.75644347017861" x2="174.9999999999999" y2="13.49364905389038" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="300" y1="90" x2="299.99999999999994" y2="-20" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="370" y1="108.7564434701786" x2="425" y2="13.493649053890351" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+<line x1="421.2435565298214" y1="159.99999999999994" x2="516.5063509461096" y2="104.99999999999989" stroke="#E0A526" stroke-width="20" stroke-linecap="round" opacity="0.55"/>
+    <!-- paper card with wordmark, kept inside the 1235×338 TV safe area (x 407–1642, y 407–745) -->
+    <rect x="690" y="402" width="930" height="348" rx="34" fill="#F4E9D2" stroke="#1E1B18" stroke-width="10"/>
+    <text x="1155" y="540" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="78" fill="#1E1B18" letter-spacing="1">WISSENS-WALTER</text>
+    <rect x="880" y="572" width="540" height="12" rx="6" fill="#D6452F"/>
+    <text x="1155" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="44" fill="#1F5C63">Der wahre Grund hinter deinem Alltag.</text>
+    <text x="1155" y="710" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="29" fill="#1E1B18" letter-spacing="3">Psychologie · Alltag · Wissenschaft</text>
+    <!-- doorway motif, bottom right -->
+    <g transform="translate(1640 790)">
+      <rect x="0" y="0" width="210" height="300" rx="10" fill="#E0A526" stroke="#1E1B18" stroke-width="10"/>
+      <rect x="26" y="24" width="158" height="262" rx="6" fill="#F4E9D2" stroke="#1E1B18" stroke-width="8"/>
+      <path d="M 26 24 L 132 60 L 132 286 L 26 286 Z" fill="#D6452F" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round"/>
+      <circle cx="112" cy="176" r="10" fill="#E0A526" stroke="#1E1B18" stroke-width="6"/>
+      <!-- lightbulb -->
+      <g transform="translate(230 70)">
+        <circle cx="0" cy="0" r="62" fill="#E0A526" stroke="#1E1B18" stroke-width="10"/>
+        <rect x="-22" y="56" width="44" height="30" rx="8" fill="#F4E9D2" stroke="#1E1B18" stroke-width="8"/>
+        <path d="M -18 -6 Q 0 -34 18 -6" fill="none" stroke="#1E1B18" stroke-width="8" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- bottom stripe -->
+    <rect x="0" y="1090" width="2048" height="62" fill="#E0A526"/>
+  </svg>

@@ -1,0 +1,1017 @@
+[
+  {
+    "text": "Na dann kaue ich",
+    "startMs": 0,
+    "endMs": 910,
+    "tokens": [
+      {
+        "text": "Na",
+        "startMs": 0,
+        "endMs": 210
+      },
+      {
+        "text": "dann",
+        "startMs": 210,
+        "endMs": 490
+      },
+      {
+        "text": "kaue",
+        "startMs": 490,
+        "endMs": 700
+      },
+      {
+        "text": "ich",
+        "startMs": 700,
+        "endMs": 910
+      }
+    ]
+  },
+  {
+    "text": "mal wieder",
+    "startMs": 910,
+    "endMs": 1530,
+    "tokens": [
+      {
+        "text": "mal",
+        "startMs": 910,
+        "endMs": 1100
+      },
+      {
+        "text": "wieder",
+        "startMs": 1140,
+        "endMs": 1530
+      }
+    ]
+  },
+  {
+    "text": "Kaugummi und",
+    "startMs": 1540,
+    "endMs": 2300,
+    "tokens": [
+      {
+        "text": "Kaugummi",
+        "startMs": 1540,
+        "endMs": 2170
+      },
+      {
+        "text": "und",
+        "startMs": 2170,
+        "endMs": 2300
+      }
+    ]
+  },
+  {
+    "text": "Last Christmas ist nicht",
+    "startMs": 2840,
+    "endMs": 3980,
+    "tokens": [
+      {
+        "text": "Last",
+        "startMs": 2840,
+        "endMs": 3020
+      },
+      {
+        "text": "Christmas",
+        "startMs": 3030,
+        "endMs": 3470
+      },
+      {
+        "text": "ist",
+        "startMs": 3480,
+        "endMs": 3650
+      },
+      {
+        "text": "nicht",
+        "startMs": 3710,
+        "endMs": 3980
+      }
+    ]
+  },
+  {
+    "text": "in deinem Kopf. Du",
+    "startMs": 3980,
+    "endMs": 5140,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 3980,
+        "endMs": 4100
+      },
+      {
+        "text": "deinem",
+        "startMs": 4100,
+        "endMs": 4470
+      },
+      {
+        "text": "Kopf.",
+        "startMs": 4470,
+        "endMs": 5040
+      },
+      {
+        "text": "Du",
+        "startMs": 5040,
+        "endMs": 5140
+      }
+    ]
+  },
+  {
+    "text": "bist in",
+    "startMs": 5140,
+    "endMs": 5530,
+    "tokens": [
+      {
+        "text": "bist",
+        "startMs": 5140,
+        "endMs": 5320
+      },
+      {
+        "text": "in",
+        "startMs": 5350,
+        "endMs": 5530
+      }
+    ]
+  },
+  {
+    "text": "seinem. Du",
+    "startMs": 5530,
+    "endMs": 6630,
+    "tokens": [
+      {
+        "text": "seinem.",
+        "startMs": 5530,
+        "endMs": 6500
+      },
+      {
+        "text": "Du",
+        "startMs": 6560,
+        "endMs": 6630
+      }
+    ]
+  },
+  {
+    "text": "stehst im Supermarkt",
+    "startMs": 6630,
+    "endMs": 7750,
+    "tokens": [
+      {
+        "text": "stehst",
+        "startMs": 6630,
+        "endMs": 7030
+      },
+      {
+        "text": "im",
+        "startMs": 7030,
+        "endMs": 7160
+      },
+      {
+        "text": "Supermarkt",
+        "startMs": 7160,
+        "endMs": 7750
+      }
+    ]
+  },
+  {
+    "text": "und dein Kopf spielt",
+    "startMs": 7920,
+    "endMs": 8940,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 7920,
+        "endMs": 8000
+      },
+      {
+        "text": "dein",
+        "startMs": 8040,
+        "endMs": 8280
+      },
+      {
+        "text": "Kopf",
+        "startMs": 8280,
+        "endMs": 8540
+      },
+      {
+        "text": "spielt",
+        "startMs": 8540,
+        "endMs": 8940
+      }
+    ]
+  },
+  {
+    "text": "dasselbe Lied.",
+    "startMs": 8940,
+    "endMs": 9810,
+    "tokens": [
+      {
+        "text": "dasselbe",
+        "startMs": 8940,
+        "endMs": 9470
+      },
+      {
+        "text": "Lied.",
+        "startMs": 9470,
+        "endMs": 9810
+      }
+    ]
+  },
+  {
+    "text": "Schon wieder.",
+    "startMs": 10090,
+    "endMs": 10900,
+    "tokens": [
+      {
+        "text": "Schon",
+        "startMs": 10090,
+        "endMs": 10410
+      },
+      {
+        "text": "wieder.",
+        "startMs": 10410,
+        "endMs": 10900
+      }
+    ]
+  },
+  {
+    "text": "Über zwölftausend",
+    "startMs": 11270,
+    "endMs": 12260,
+    "tokens": [
+      {
+        "text": "Über",
+        "startMs": 11270,
+        "endMs": 11400
+      },
+      {
+        "text": "zwölftausend",
+        "startMs": 11400,
+        "endMs": 12260
+      }
+    ]
+  },
+  {
+    "text": "Menschen wurden gefragt:",
+    "startMs": 12260,
+    "endMs": 13340,
+    "tokens": [
+      {
+        "text": "Menschen",
+        "startMs": 12260,
+        "endMs": 12650
+      },
+      {
+        "text": "wurden",
+        "startMs": 12650,
+        "endMs": 12900
+      },
+      {
+        "text": "gefragt:",
+        "startMs": 12920,
+        "endMs": 13340
+      }
+    ]
+  },
+  {
+    "text": "Fast neunzig Prozent",
+    "startMs": 13550,
+    "endMs": 14580,
+    "tokens": [
+      {
+        "text": "Fast",
+        "startMs": 13550,
+        "endMs": 13720
+      },
+      {
+        "text": "neunzig",
+        "startMs": 13720,
+        "endMs": 14100
+      },
+      {
+        "text": "Prozent",
+        "startMs": 14110,
+        "endMs": 14580
+      }
+    ]
+  },
+  {
+    "text": "kennen das",
+    "startMs": 14580,
+    "endMs": 15230,
+    "tokens": [
+      {
+        "text": "kennen",
+        "startMs": 14580,
+        "endMs": 14970
+      },
+      {
+        "text": "das",
+        "startMs": 14980,
+        "endMs": 15230
+      }
+    ]
+  },
+  {
+    "text": "jede Woche.",
+    "startMs": 15430,
+    "endMs": 16220,
+    "tokens": [
+      {
+        "text": "jede",
+        "startMs": 15430,
+        "endMs": 15760
+      },
+      {
+        "text": "Woche.",
+        "startMs": 15760,
+        "endMs": 16220
+      }
+    ]
+  },
+  {
+    "text": "Meist sind es nur",
+    "startMs": 16590,
+    "endMs": 17310,
+    "tokens": [
+      {
+        "text": "Meist",
+        "startMs": 16590,
+        "endMs": 16800
+      },
+      {
+        "text": "sind",
+        "startMs": 16800,
+        "endMs": 17030
+      },
+      {
+        "text": "es",
+        "startMs": 17030,
+        "endMs": 17140
+      },
+      {
+        "text": "nur",
+        "startMs": 17140,
+        "endMs": 17310
+      }
+    ]
+  },
+  {
+    "text": "zehn bis dreißig",
+    "startMs": 17310,
+    "endMs": 18160,
+    "tokens": [
+      {
+        "text": "zehn",
+        "startMs": 17310,
+        "endMs": 17650
+      },
+      {
+        "text": "bis",
+        "startMs": 17650,
+        "endMs": 17770
+      },
+      {
+        "text": "dreißig",
+        "startMs": 17820,
+        "endMs": 18160
+      }
+    ]
+  },
+  {
+    "text": "Sekunden",
+    "startMs": 18160,
+    "endMs": 18710,
+    "tokens": [
+      {
+        "text": "Sekunden",
+        "startMs": 18160,
+        "endMs": 18710
+      }
+    ]
+  },
+  {
+    "text": "aus einem Lied, das",
+    "startMs": 18890,
+    "endMs": 19890,
+    "tokens": [
+      {
+        "text": "aus",
+        "startMs": 18890,
+        "endMs": 19030
+      },
+      {
+        "text": "einem",
+        "startMs": 19030,
+        "endMs": 19340
+      },
+      {
+        "text": "Lied,",
+        "startMs": 19340,
+        "endMs": 19710
+      },
+      {
+        "text": "das",
+        "startMs": 19710,
+        "endMs": 19890
+      }
+    ]
+  },
+  {
+    "text": "du kennst.",
+    "startMs": 19910,
+    "endMs": 20620,
+    "tokens": [
+      {
+        "text": "du",
+        "startMs": 19910,
+        "endMs": 20020
+      },
+      {
+        "text": "kennst.",
+        "startMs": 20020,
+        "endMs": 20620
+      }
+    ]
+  },
+  {
+    "text": "Weihnachtslieder sind",
+    "startMs": 20710,
+    "endMs": 21740,
+    "tokens": [
+      {
+        "text": "Weihnachtslieder",
+        "startMs": 20710,
+        "endMs": 21540
+      },
+      {
+        "text": "sind",
+        "startMs": 21540,
+        "endMs": 21740
+      }
+    ]
+  },
+  {
+    "text": "perfekt gebaut:",
+    "startMs": 21870,
+    "endMs": 22590,
+    "tokens": [
+      {
+        "text": "perfekt",
+        "startMs": 21870,
+        "endMs": 22170
+      },
+      {
+        "text": "gebaut:",
+        "startMs": 22170,
+        "endMs": 22590
+      }
+    ]
+  },
+  {
+    "text": "Sie wiederholen",
+    "startMs": 22810,
+    "endMs": 23600,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 22810,
+        "endMs": 22910
+      },
+      {
+        "text": "wiederholen",
+        "startMs": 22910,
+        "endMs": 23600
+      }
+    ]
+  },
+  {
+    "text": "sich jedes Jahr.",
+    "startMs": 23600,
+    "endMs": 24650,
+    "tokens": [
+      {
+        "text": "sich",
+        "startMs": 23600,
+        "endMs": 24040
+      },
+      {
+        "text": "jedes",
+        "startMs": 24040,
+        "endMs": 24350
+      },
+      {
+        "text": "Jahr.",
+        "startMs": 24350,
+        "endMs": 24650
+      }
+    ]
+  },
+  {
+    "text": "An Heiligabend laufen",
+    "startMs": 24930,
+    "endMs": 26030,
+    "tokens": [
+      {
+        "text": "An",
+        "startMs": 24930,
+        "endMs": 24970
+      },
+      {
+        "text": "Heiligabend",
+        "startMs": 24980,
+        "endMs": 25650
+      },
+      {
+        "text": "laufen",
+        "startMs": 25650,
+        "endMs": 26030
+      }
+    ]
+  },
+  {
+    "text": "sie fast viermal so",
+    "startMs": 26030,
+    "endMs": 27030,
+    "tokens": [
+      {
+        "text": "sie",
+        "startMs": 26030,
+        "endMs": 26220
+      },
+      {
+        "text": "fast",
+        "startMs": 26220,
+        "endMs": 26390
+      },
+      {
+        "text": "viermal",
+        "startMs": 26530,
+        "endMs": 26910
+      },
+      {
+        "text": "so",
+        "startMs": 26910,
+        "endMs": 27030
+      }
+    ]
+  },
+  {
+    "text": "oft wie sonst.",
+    "startMs": 27030,
+    "endMs": 27730,
+    "tokens": [
+      {
+        "text": "oft",
+        "startMs": 27030,
+        "endMs": 27220
+      },
+      {
+        "text": "wie",
+        "startMs": 27220,
+        "endMs": 27410
+      },
+      {
+        "text": "sonst.",
+        "startMs": 27410,
+        "endMs": 27730
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn hat eine",
+    "startMs": 28090,
+    "endMs": 29110,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 28090,
+        "endMs": 28260
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 28260,
+        "endMs": 28680
+      },
+      {
+        "text": "hat",
+        "startMs": 28680,
+        "endMs": 28890
+      },
+      {
+        "text": "eine",
+        "startMs": 28890,
+        "endMs": 29110
+      }
+    ]
+  },
+  {
+    "text": "innere Stimme.",
+    "startMs": 29210,
+    "endMs": 30060,
+    "tokens": [
+      {
+        "text": "innere",
+        "startMs": 29210,
+        "endMs": 29590
+      },
+      {
+        "text": "Stimme.",
+        "startMs": 29590,
+        "endMs": 30060
+      }
+    ]
+  },
+  {
+    "text": "Sie singt die Schleife",
+    "startMs": 30350,
+    "endMs": 31430,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 30350,
+        "endMs": 30430
+      },
+      {
+        "text": "singt",
+        "startMs": 30430,
+        "endMs": 30700
+      },
+      {
+        "text": "die",
+        "startMs": 30780,
+        "endMs": 30930
+      },
+      {
+        "text": "Schleife",
+        "startMs": 30930,
+        "endMs": 31430
+      }
+    ]
+  },
+  {
+    "text": "weiter. Je härter",
+    "startMs": 31430,
+    "endMs": 32610,
+    "tokens": [
+      {
+        "text": "weiter.",
+        "startMs": 31430,
+        "endMs": 32020
+      },
+      {
+        "text": "Je",
+        "startMs": 32110,
+        "endMs": 32150
+      },
+      {
+        "text": "härter",
+        "startMs": 32150,
+        "endMs": 32610
+      }
+    ]
+  },
+  {
+    "text": "du sie stoppst,",
+    "startMs": 32610,
+    "endMs": 33530,
+    "tokens": [
+      {
+        "text": "du",
+        "startMs": 32610,
+        "endMs": 32740
+      },
+      {
+        "text": "sie",
+        "startMs": 32740,
+        "endMs": 32930
+      },
+      {
+        "text": "stoppst,",
+        "startMs": 32930,
+        "endMs": 33530
+      }
+    ]
+  },
+  {
+    "text": "desto hartnäckiger",
+    "startMs": 33530,
+    "endMs": 34690,
+    "tokens": [
+      {
+        "text": "desto",
+        "startMs": 33530,
+        "endMs": 33850
+      },
+      {
+        "text": "hartnäckiger",
+        "startMs": 33850,
+        "endMs": 34690
+      }
+    ]
+  },
+  {
+    "text": "bleibt sie.",
+    "startMs": 34690,
+    "endMs": 35310,
+    "tokens": [
+      {
+        "text": "bleibt",
+        "startMs": 34690,
+        "endMs": 35090
+      },
+      {
+        "text": "sie.",
+        "startMs": 35090,
+        "endMs": 35310
+      }
+    ]
+  },
+  {
+    "text": "Das ist ein",
+    "startMs": 35660,
+    "endMs": 36430,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 35660,
+        "endMs": 35850
+      },
+      {
+        "text": "ist",
+        "startMs": 35850,
+        "endMs": 36140
+      },
+      {
+        "text": "ein",
+        "startMs": 36140,
+        "endMs": 36430
+      }
+    ]
+  },
+  {
+    "text": "Ohrwurm.",
+    "startMs": 36430,
+    "endMs": 37170,
+    "tokens": [
+      {
+        "text": "Ohrwurm.",
+        "startMs": 36430,
+        "endMs": 37170
+      }
+    ]
+  },
+  {
+    "text": "Der Trick:",
+    "startMs": 37540,
+    "endMs": 37950,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 37540,
+        "endMs": 37610
+      },
+      {
+        "text": "Trick:",
+        "startMs": 37610,
+        "endMs": 37950
+      }
+    ]
+  },
+  {
+    "text": "Kaugummi kauen.",
+    "startMs": 38190,
+    "endMs": 38980,
+    "tokens": [
+      {
+        "text": "Kaugummi",
+        "startMs": 38190,
+        "endMs": 38585
+      },
+      {
+        "text": "kauen.",
+        "startMs": 38585,
+        "endMs": 38980
+      }
+    ]
+  },
+  {
+    "text": "In drei Experimenten",
+    "startMs": 39210,
+    "endMs": 40210,
+    "tokens": [
+      {
+        "text": "In",
+        "startMs": 39210,
+        "endMs": 39240
+      },
+      {
+        "text": "drei",
+        "startMs": 39240,
+        "endMs": 39480
+      },
+      {
+        "text": "Experimenten",
+        "startMs": 39480,
+        "endMs": 40210
+      }
+    ]
+  },
+  {
+    "text": "wurden die Ohrwürmer",
+    "startMs": 40210,
+    "endMs": 41350,
+    "tokens": [
+      {
+        "text": "wurden",
+        "startMs": 40210,
+        "endMs": 40570
+      },
+      {
+        "text": "die",
+        "startMs": 40570,
+        "endMs": 40750
+      },
+      {
+        "text": "Ohrwürmer",
+        "startMs": 40750,
+        "endMs": 41350
+      }
+    ]
+  },
+  {
+    "text": "seltener.",
+    "startMs": 41350,
+    "endMs": 41840,
+    "tokens": [
+      {
+        "text": "seltener.",
+        "startMs": 41350,
+        "endMs": 41840
+      }
+    ]
+  },
+  {
+    "text": "Wenn du also wieder",
+    "startMs": 42170,
+    "endMs": 43140,
+    "tokens": [
+      {
+        "text": "Wenn",
+        "startMs": 42170,
+        "endMs": 42330
+      },
+      {
+        "text": "du",
+        "startMs": 42330,
+        "endMs": 42460
+      },
+      {
+        "text": "also",
+        "startMs": 42460,
+        "endMs": 42730
+      },
+      {
+        "text": "wieder",
+        "startMs": 42730,
+        "endMs": 43140
+      }
+    ]
+  },
+  {
+    "text": "denselben Song",
+    "startMs": 43140,
+    "endMs": 44010,
+    "tokens": [
+      {
+        "text": "denselben",
+        "startMs": 43140,
+        "endMs": 43720
+      },
+      {
+        "text": "Song",
+        "startMs": 43740,
+        "endMs": 44010
+      }
+    ]
+  },
+  {
+    "text": "summst",
+    "startMs": 44010,
+    "endMs": 44500,
+    "tokens": [
+      {
+        "text": "summst",
+        "startMs": 44010,
+        "endMs": 44500
+      }
+    ]
+  },
+  {
+    "text": "dann ist nicht der",
+    "startMs": 44740,
+    "endMs": 45540,
+    "tokens": [
+      {
+        "text": "dann",
+        "startMs": 44740,
+        "endMs": 44880
+      },
+      {
+        "text": "ist",
+        "startMs": 44880,
+        "endMs": 45060
+      },
+      {
+        "text": "nicht",
+        "startMs": 45060,
+        "endMs": 45360
+      },
+      {
+        "text": "der",
+        "startMs": 45360,
+        "endMs": 45540
+      }
+    ]
+  },
+  {
+    "text": "Song in deinem Kopf.",
+    "startMs": 45540,
+    "endMs": 46520,
+    "tokens": [
+      {
+        "text": "Song",
+        "startMs": 45540,
+        "endMs": 45780
+      },
+      {
+        "text": "in",
+        "startMs": 45780,
+        "endMs": 45900
+      },
+      {
+        "text": "deinem",
+        "startMs": 45900,
+        "endMs": 46260
+      },
+      {
+        "text": "Kopf.",
+        "startMs": 46260,
+        "endMs": 46520
+      }
+    ]
+  },
+  {
+    "text": "Du bist in seinem.",
+    "startMs": 46800,
+    "endMs": 47780,
+    "tokens": [
+      {
+        "text": "Du",
+        "startMs": 46800,
+        "endMs": 46840
+      },
+      {
+        "text": "bist",
+        "startMs": 46840,
+        "endMs": 47080
+      },
+      {
+        "text": "in",
+        "startMs": 47140,
+        "endMs": 47270
+      },
+      {
+        "text": "seinem.",
+        "startMs": 47270,
+        "endMs": 47780
+      }
+    ]
+  },
+  {
+    "text": "Also: Kaugummi",
+    "startMs": 48060,
+    "endMs": 49000,
+    "tokens": [
+      {
+        "text": "Also:",
+        "startMs": 48060,
+        "endMs": 48280
+      },
+      {
+        "text": "Kaugummi",
+        "startMs": 48280,
+        "endMs": 49000
+      }
+    ]
+  },
+  {
+    "text": "raus.",
+    "startMs": 49000,
+    "endMs": 49540,
+    "tokens": [
+      {
+        "text": "raus.",
+        "startMs": 49000,
+        "endMs": 49540
+      }
+    ]
+  }
+]

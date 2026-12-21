@@ -1,0 +1,225 @@
+{
+  "id": "001",
+  "title": "Der Tür-Effekt: Warum du in der Küche alles vergisst",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/music/retro-groove.mp3",
+    "gainDb": -21
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 6.58,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/door-click.mp3",
+          "at": 0,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/ding.mp3",
+          "at": 0.4,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 6.58,
+      "end": 10.38,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/02.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/fridge-open.mp3",
+          "at": 6.58,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/tab-close.mp3",
+          "at": 6.98,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 10.38,
+      "end": 14.02,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/03.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/heavy-door-thud.mp3",
+          "at": 10.38,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 14.02,
+      "end": 16.48,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/04.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/footsteps.mp3",
+          "at": 14.02,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 16.48,
+      "end": 19.43,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/05.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/wrong-buzz.mp3",
+          "at": 16.48,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/right-ding.mp3",
+          "at": 16.88,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 19.43,
+      "end": 22.49,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/rubber-stamp.mp3",
+          "at": 19.43,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 22.49,
+      "end": 26.76,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/07.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/clapperboard.mp3",
+          "at": 22.49,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 26.76,
+      "end": 30.7,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/08.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/paper-slide.mp3",
+          "at": 26.76,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 30.7,
+      "end": 32.6,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/tada.mp3",
+          "at": 30.7,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 32.6,
+      "end": 37.01,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/10.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/pop.mp3",
+          "at": 32.6,
+          "gainDb": -14
+        },
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/milk-clink.mp3",
+          "at": 33,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 37.01,
+      "end": 44.2,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/door-click.mp3",
+          "at": 37.01,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/audio/sfx/ding.mp3",
+          "at": 37.41,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11-loop",
+      "start": 44.2,
+      "end": 45,
+      "image": "public/episodes/001-tuereffekt-warum-du-alles-vergisst/work/shots/picked/01.png",
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/001-tuereffekt-warum-du-alles-vergisst/work/captions.json"
+}

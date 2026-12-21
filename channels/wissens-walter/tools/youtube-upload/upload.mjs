@@ -1,0 +1,410 @@
+#!/usr/bin/env node
+/**
+ * Upload and publish an episode to YouTube Studio via Playwright over CDP.
+ *
+ * Usage: node tools/youtube-upload/upload.mjs <episodeId> [--force]
+ *
+ * Reads:
+ *   episodes/<id>-<slug>/work/upload.json   metadata (title, description, tags, ...)
+ *   episodes/<id>-<slug>/final.mp4          video file
+ *   content/promo/config.json               ownChannelId
+ *   .secrets/youtube-oauth.json             optional; used for API verification
+ *
+ * Writes:
+ *   episodes/<id>-<slug>/work/release.json  { videoId, url, title, visibility, ... }
+ *
+ * Requires Chrome running with --remote-debugging-port=9222 on a profile that is
+ * logged into the Google account with access to the Pumper Papst brand channel
+ * (same profile as tools/gemini-cdp, default $TEMP/gemini-cdp-profile). If Chrome
+ * is not running with that port, this script launches it.
+ */
+import { spawn } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+import { loadChannel, platformSession } from '../channel/config.mjs';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+const CHANNEL = loadChannel();
+const YT_SESSION = platformSession(CHANNEL, 'youtube');
+const CDP_PORT = String(YT_SESSION.port);
+const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
+const PROFILE_DIR = YT_SESSION.profileDir;
+const args = process.argv.slice(2);
+const episodeArg = args.find((a) => !a.startsWith('--'));
+const force = args.includes('--force');
+
+if (!episodeArg) {
+  console.error('usage: node tools/youtube-upload/upload.mjs <episodeId> [--force]');
+  process.exit(1);
+}
+
+function fail(message) {
+  console.error(`error: ${message}`);
+  process.exit(1);
+}
+
+function findEpisodeDir(id) {
+  const eps = join(ROOT, 'episodes');
+  const match = readdirSync(eps).find((name) => name === id || name.startsWith(`${id}-`));
+  if (!match) fail(`episode ${id} not found under episodes/`);
+  return join(eps, match);
+}
+
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+  ].filter(Boolean);
+  return candidates.find((p) => existsSync(p));
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function cdpAlive() {
+  try {
+    const res = await fetch(`${CDP_HTTP}/json/version`);
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function ensureChrome() {
+  if (await cdpAlive()) return;
+  const chrome = findChrome();
+  if (!chrome) fail('Chrome not found; set CHROME_PATH or start Chrome with --remote-debugging-port=9222');
+  console.log(`[chrome] launching ${chrome} with profile ${PROFILE_DIR}`);
+  spawn(
+    chrome,
+    [
+      `--remote-debugging-port=${CDP_PORT}`,
+      `--user-data-dir=${PROFILE_DIR}`,
+      '--no-first-run',
+      '--no-default-browser-check',
+      'about:blank',
+    ],
+    { detached: true, stdio: 'ignore' },
+  ).unref();
+  for (let i = 0; i < 30; i++) {
+    await sleep(500);
+    if (await cdpAlive()) return;
+  }
+  fail(`Chrome did not open CDP port ${CDP_PORT}`);
+}
+
+async function clickForce(locator) {
+  await locator.waitFor({ state: 'attached', timeout: 30000 });
+  await locator.click({ force: true });
+}
+
+function logProgress(prefix, text) {
+  const status = text.match(/(Wird hochgeladen[^\n]*|Wird geprüft[^\n]*|Vorabprüfung abgeschlossen[^\n]*)/);
+  if (status) console.log(`${prefix} ${status[1]}`);
+}
+
+// ---------------------------------------------------------------- metadata
+
+const episodeDir = findEpisodeDir(episodeArg);
+const uploadJsonPath = join(episodeDir, 'work', 'upload.json');
+const releasePath = join(episodeDir, 'work', 'release.json');
+if (!existsSync(uploadJsonPath)) {
+  fail(`missing ${uploadJsonPath} - create it from upload.md (title, description, tags, ...)`);
+}
+if (existsSync(releasePath) && !force) {
+  const existing = JSON.parse(readFileSync(releasePath, 'utf8'));
+  fail(`already released: ${existing.url} (work/release.json exists; use --force to upload again)`);
+}
+
+const meta = JSON.parse(readFileSync(uploadJsonPath, 'utf8'));
+const required = ['title', 'description', 'tags', 'language', 'visibility'];
+for (const key of required) {
+  if (meta[key] === undefined || meta[key] === null || meta[key] === '') fail(`upload.json missing "${key}"`);
+}
+if (!['public', 'unlisted', 'private'].includes(meta.visibility)) {
+  fail(`unsupported visibility "${meta.visibility}" (supported: public, unlisted, private)`);
+}
+if (meta.title.length > 100) fail(`title is ${meta.title.length} chars (max 100)`);
+const description = [...meta.description].length > 5000 ? meta.description.slice(0, 5000) : meta.description;
+
+const channelId = meta.channelId ?? CHANNEL.youtube?.channelId;
+if (!channelId) {
+  fail(
+    `no YouTube channel id: set channels/${CHANNEL.slug}/channel.json → youtube.channelId ` +
+      '(run "npm run channel:setup -- ' + CHANNEL.slug + ' --platform youtube") or add "channelId" to upload.json',
+  );
+}
+const videoFile = resolve(episodeDir, meta.video ?? 'final.mp4');
+if (!existsSync(videoFile)) fail(`video file not found: ${videoFile}`);
+
+console.log(`[meta] ${meta.title}`);
+console.log(`[meta] channel ${channelId} | video ${videoFile} | visibility ${meta.visibility}`);
+
+// ---------------------------------------------------------------- browser
+
+await ensureChrome();
+const browser = await chromium.connectOverCDP(CDP_HTTP);
+const context = browser.contexts()[0] ?? (await browser.newContext());
+const page = context.pages().find((p) => p.url().includes('studio.youtube.com')) ?? context.pages()[0] ?? (await context.newPage());
+
+try {
+  await page.goto(`https://studio.youtube.com/channel/${channelId}/videos/upload`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  });
+  await page.waitForTimeout(3000);
+  if (!page.url().includes(`/channel/${channelId}`)) {
+    fail(`Studio redirected to ${page.url()} instead of channel ${channelId} - wrong Google account?`);
+  }
+  console.log(`[studio] channel page ready: ${page.url()}`);
+
+  // Open the upload dialog and hand the file to Chrome via CDP (Playwright's
+  // setInputFiles rejects files > 50 MB over CDP).
+  const dlg = page.locator('ytcp-uploads-dialog');
+  if (!(await dlg.count())) {
+    await clickForce(page.locator('button[aria-label="Videos hochladen"]').first());
+    await page.waitForTimeout(2000);
+  }
+  if (!(await dlg.count())) fail('upload dialog did not open');
+
+  const cdp = await context.newCDPSession(page);
+  const evalHandle = await cdp.send('Runtime.evaluate', {
+    expression: `document.querySelector('ytcp-uploads-dialog input[type=file]')`,
+  });
+  if (!evalHandle.result?.objectId) fail('file input not found in upload dialog');
+  await cdp.send('DOM.setFileInputFiles', { files: [videoFile], objectId: evalHandle.result.objectId });
+  console.log('[upload] file handed to Studio, waiting for details step...');
+
+  // Wait for the DETAILS step with an editable title.
+  const deadline = Date.now() + 120000;
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(1000);
+    const step = await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'));
+    if (step === 'DETAILS') break;
+  }
+  if ((await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'))) !== 'DETAILS') {
+    fail('timed out waiting for DETAILS step');
+  }
+
+  // Title + description
+  const boxes = dlg.locator('#textbox');
+  await boxes.nth(0).click({ force: true });
+  await page.keyboard.press('Control+A');
+  await page.keyboard.insertText(meta.title);
+  await page.waitForTimeout(400);
+  await boxes.nth(1).click({ force: true });
+  await page.keyboard.insertText(description);
+  await page.waitForTimeout(600);
+  console.log('[details] title and description set');
+
+  // Audience
+  const kidsRadio = meta.madeForKids ? 'VIDEO_MADE_FOR_KIDS_MFK' : 'VIDEO_MADE_FOR_KIDS_NOT_MFK';
+  await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${kidsRadio}"]`));
+
+  // Expand advanced options
+  const more = dlg.locator('button[aria-label="Erweiterte Einstellungen anzeigen"]');
+  if (await more.count()) {
+    await clickForce(more.first());
+    await page.waitForTimeout(1200);
+  }
+
+  // Tags
+  const tagInput = dlg.locator('input[aria-label="Tags"]');
+  await tagInput.waitFor({ state: 'attached', timeout: 15000 });
+  await tagInput.click({ force: true });
+  for (const tag of meta.tags) {
+    await page.keyboard.type(String(tag));
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(120);
+  }
+  await page.waitForTimeout(400);
+  console.log('[details] tags set');
+
+  // Paid promotion
+  const paidRadio = meta.paidPromotion ? 'VIDEO_PAID_PRODUCT_PLACEMENT_NOTIFY' : 'VIDEO_PAID_PRODUCT_PLACEMENT_NO';
+  await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${paidRadio}"]`));
+
+  // Altered / synthetic content disclosure (default true: AI images + voice)
+  const altered = meta.alteredContent ?? true;
+  await clickForce(
+    dlg.locator(`tp-yt-paper-radio-button[name="${altered ? 'VIDEO_HAS_ALTERED_CONTENT_YES' : 'VIDEO_HAS_ALTERED_CONTENT_NO'}"]`),
+  );
+
+  // Video language
+  if (meta.language) {
+    const langTrigger = dlg.locator('ytcp-dropdown-trigger', { hasText: 'Videosprache' }).first();
+    if (await langTrigger.count()) {
+      await clickForce(langTrigger);
+      await page.waitForTimeout(600);
+      const clicked = await page.evaluate((label) => {
+        const item = [...document.querySelectorAll('tp-yt-paper-item')].find(
+          (el) => el.offsetParent !== null && el.innerText.trim() === label,
+        );
+        if (!item) return false;
+        item.click();
+        return true;
+      }, meta.language);
+      await page.waitForTimeout(700);
+      if (!clicked) console.warn(`[warn] language "${meta.language}" not found in dropdown`);
+      else console.log(`[details] language set: ${meta.language}`);
+    }
+  }
+
+  // Category: verify Studio has the requested category selected (channel default is Comedy).
+  if (meta.category) {
+    const hasCategory = await page.evaluate((category) => {
+      return [...document.querySelectorAll('ytcp-uploads-dialog ytcp-dropdown-trigger')].some(
+        (el) => el.innerText.trim() === category || el.innerText.trim().endsWith(`\n${category}`),
+      );
+    }, meta.category);
+    if (!hasCategory) console.warn(`[warn] category "${meta.category}" is not preselected - check it in Studio`);
+    else console.log(`[details] category ok: ${meta.category}`);
+  }
+  console.log('[details] metadata filled');
+
+  // Wait until upload/processing finished on the details step.
+  const uploadDeadline = Date.now() + 40 * 60 * 1000;
+  let lastLog = 0;
+  while (Date.now() < uploadDeadline) {
+    const { text, nextDisabled } = await page.evaluate(() => {
+      const d = document.querySelector('ytcp-uploads-dialog');
+      const next = [...(d?.querySelectorAll('button') ?? [])].filter((b) => (b.innerText || '').trim() === 'Weiter').pop();
+      return {
+        text: d?.innerText || '',
+        nextDisabled: next?.getAttribute('aria-disabled') === 'true',
+      };
+    });
+    if (Date.now() - lastLog > 10000) {
+      logProgress('[upload]', text);
+      lastLog = Date.now();
+    }
+    const busy = /Wird hochgeladen|Wird geprüft/.test(text);
+    if (!busy && !nextDisabled && text.includes('Vorabprüfung')) break;
+    await page.waitForTimeout(2000);
+  }
+  console.log('[upload] processing finished');
+
+  // Advance to the Sichtbarkeit (REVIEW) step.
+  let reachedReview = false;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const step = await page.evaluate(() => document.querySelector('ytcp-uploads-dialog')?.getAttribute('workflow-step'));
+    if (step === 'REVIEW') {
+      reachedReview = true;
+      break;
+    }
+    const next = dlg.locator('button', { hasText: /^Weiter$/ }).last();
+    if (!(await next.count())) break;
+    await next.click({ force: true });
+    await page.waitForTimeout(1500);
+  }
+  if (!reachedReview) fail('could not reach Sichtbarkeit step');
+
+  const visibilityName = meta.visibility.toUpperCase();
+  await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`));
+  await page.waitForTimeout(800);
+  const checked = await dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`).getAttribute('aria-checked');
+  if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
+
+  const linkBefore = await page.evaluate(() => {
+    const t = document.querySelector('ytcp-uploads-dialog')?.innerText || '';
+    return t.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/)?.[0] ?? null;
+  });
+
+  // Publish / save
+  const publishBtn = dlg.locator('button', { hasText: /^(Veröffentlichen|Speichern)$/ }).last();
+  await clickForce(publishBtn);
+  console.log('[publish] clicked, waiting for confirmation...');
+
+  let link = linkBefore;
+  let confirmed = false;
+  const pubDeadline = Date.now() + 60000;
+  while (Date.now() < pubDeadline) {
+    await page.waitForTimeout(1000);
+    const body = await page.evaluate(() => document.body.innerText);
+    if (/Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/.test(body)) {
+      confirmed = true;
+      const m = body.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/);
+      if (m) link = m[0];
+      break;
+    }
+  }
+  if (!confirmed) fail('publish confirmation did not appear');
+  if (!link) fail('could not determine video link');
+  const videoId = link.match(/shorts\/([A-Za-z0-9_-]+)/)?.[1];
+  if (!videoId) fail(`could not parse video id from ${link}`);
+  const cleanUrl = `https://www.youtube.com/shorts/${videoId}`;
+  console.log(`[publish] confirmed: ${cleanUrl}`);
+
+  // Verify publicly via oEmbed.
+  const oembedRes = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+  let oembedTitle = null;
+  if (oembedRes.ok) {
+    const oembed = await oembedRes.json();
+    oembedTitle = oembed.title;
+    console.log(`[verify] oEmbed 200: "${oembedTitle}" by ${oembed.author_name}`);
+  } else {
+    console.log(`[verify] oEmbed status ${oembedRes.status} (normal for private videos)`);
+  }
+
+  // Extra verification via YouTube Data API if the promo OAuth token is present.
+  let apiStatus = null;
+  const tokenPath = join(ROOT, '.secrets/youtube-oauth.json');
+  if (existsSync(tokenPath)) {
+    try {
+      const store = JSON.parse(readFileSync(tokenPath, 'utf8'));
+      const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'refresh_token',
+          refresh_token: store.refreshToken,
+          client_id: store.clientId,
+          client_secret: store.clientSecret,
+        }),
+      });
+      const tokenBody = await tokenRes.json();
+      if (tokenBody.access_token) {
+        const apiRes = await fetch(
+          `https://www.googleapis.com/youtube/v3/videos?part=snippet,status,processingDetails&id=${videoId}`,
+          { headers: { Authorization: `Bearer ${tokenBody.access_token}` } },
+        );
+        const data = await apiRes.json();
+        const item = data.items?.[0];
+        if (item) {
+          apiStatus = {
+            privacyStatus: item.status?.privacyStatus,
+            uploadStatus: item.status?.uploadStatus,
+            processingStatus: item.processingDetails?.processingStatus,
+            channelId: item.snippet?.channelId,
+            publishedAt: item.snippet?.publishedAt,
+          };
+          console.log(`[verify] API: ${JSON.stringify(apiStatus)}`);
+        }
+      }
+    } catch (err) {
+      console.warn(`[warn] API verification skipped: ${err.message}`);
+    }
+  }
+
+  const release = {
+    episodeId: episodeArg,
+    videoId,
+    url: cleanUrl,
+    title: meta.title,
+    visibility: meta.visibility,
+    channelId,
+    releasedAt: new Date().toISOString(),
+    oembedTitle,
+    ...(apiStatus ? { apiStatus } : {}),
+  };
+  writeFileSync(releasePath, JSON.stringify(release, null, 2) + '\n');
+  console.log(`[done] wrote ${releasePath}`);
+  console.log(JSON.stringify(release, null, 2));
+} finally {
+  await browser.close().catch(() => {});
+}

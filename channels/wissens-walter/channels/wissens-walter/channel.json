@@ -1,0 +1,31 @@
+{
+  "slug": "wissens-walter",
+  "name": "Wissens-Walter",
+  "handle": "@wissenswalter",
+  "tagline": "Der wahre Grund hinter deinem Alltag.",
+  "bio": "Wissen, das deinen Alltag erklärt. Kurz, überraschend, wahr. — Walter",
+  "description": "Wissens-Walter – der wahre Grund hinter deinem Alltag. Jede Folge erklärt in 40 Sekunden ein Alltagsphänomen, das du selbst erlebt hast: Psychologie, Wissenschaft und Mythen-Check, trocken serviert von Walter. Neue Folge jeden Tag. KI-generierte Inhalte sind gekennzeichnet, Quellen stehen in jeder Beschreibung.",
+  "cdpPort": 9230,
+  "profileDir": "<repo>\\.chrome-profiles\\wissens-walter",
+  "youtube": {
+    "channelId": "UC_yuBdB9QundP9FI-aqZP9Q",
+    "handle": "@wissenswalter",
+    "useSharedGoogleProfile": true,
+    "cdpPort": 9222,
+    "profileDir": "%TEMP%\\gemini-cdp-profile",
+    "status": "done",
+    "updatedAt": "2026-12-20T12:43:52.696Z"
+  },
+  "instagram": {
+    "account": "wissenswalter",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "wissenswalter",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/wissens-walter/assets/avatar.png",
+    "banner": "channels/wissens-walter/assets/banner.png"
+  }
+}

@@ -1,0 +1,921 @@
+[
+  {
+    "text": "Na dann gehe ich",
+    "startMs": 0,
+    "endMs": 930,
+    "tokens": [
+      {
+        "text": "Na",
+        "startMs": 0,
+        "endMs": 190
+      },
+      {
+        "text": "dann",
+        "startMs": 190,
+        "endMs": 460
+      },
+      {
+        "text": "gehe",
+        "startMs": 460,
+        "endMs": 730
+      },
+      {
+        "text": "ich",
+        "startMs": 730,
+        "endMs": 930
+      }
+    ]
+  },
+  {
+    "text": "mal wieder durch die",
+    "startMs": 930,
+    "endMs": 2070,
+    "tokens": [
+      {
+        "text": "mal",
+        "startMs": 930,
+        "endMs": 1120
+      },
+      {
+        "text": "wieder",
+        "startMs": 1120,
+        "endMs": 1530
+      },
+      {
+        "text": "durch",
+        "startMs": 1530,
+        "endMs": 1870
+      },
+      {
+        "text": "die",
+        "startMs": 1870,
+        "endMs": 2070
+      }
+    ]
+  },
+  {
+    "text": "Tür und Du",
+    "startMs": 2070,
+    "endMs": 3060,
+    "tokens": [
+      {
+        "text": "Tür",
+        "startMs": 2070,
+        "endMs": 2330
+      },
+      {
+        "text": "und",
+        "startMs": 2330,
+        "endMs": 2670
+      },
+      {
+        "text": "Du",
+        "startMs": 2670,
+        "endMs": 3060
+      }
+    ]
+  },
+  {
+    "text": "bist nicht",
+    "startMs": 3060,
+    "endMs": 3700,
+    "tokens": [
+      {
+        "text": "bist",
+        "startMs": 3060,
+        "endMs": 3290
+      },
+      {
+        "text": "nicht",
+        "startMs": 3290,
+        "endMs": 3700
+      }
+    ]
+  },
+  {
+    "text": "vergesslich.",
+    "startMs": 3860,
+    "endMs": 4660,
+    "tokens": [
+      {
+        "text": "vergesslich.",
+        "startMs": 3860,
+        "endMs": 4660
+      }
+    ]
+  },
+  {
+    "text": "Schuld ist die",
+    "startMs": 4930,
+    "endMs": 5880,
+    "tokens": [
+      {
+        "text": "Schuld",
+        "startMs": 4930,
+        "endMs": 5380
+      },
+      {
+        "text": "ist",
+        "startMs": 5380,
+        "endMs": 5620
+      },
+      {
+        "text": "die",
+        "startMs": 5620,
+        "endMs": 5880
+      }
+    ]
+  },
+  {
+    "text": "Tür. Du stehst",
+    "startMs": 5880,
+    "endMs": 6980,
+    "tokens": [
+      {
+        "text": "Tür.",
+        "startMs": 5880,
+        "endMs": 6480
+      },
+      {
+        "text": "Du",
+        "startMs": 6580,
+        "endMs": 6620
+      },
+      {
+        "text": "stehst",
+        "startMs": 6620,
+        "endMs": 6980
+      }
+    ]
+  },
+  {
+    "text": "in der Küche und",
+    "startMs": 7030,
+    "endMs": 7780,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 7030,
+        "endMs": 7160
+      },
+      {
+        "text": "der",
+        "startMs": 7160,
+        "endMs": 7320
+      },
+      {
+        "text": "Küche",
+        "startMs": 7350,
+        "endMs": 7740
+      },
+      {
+        "text": "und",
+        "startMs": 7740,
+        "endMs": 7780
+      }
+    ]
+  },
+  {
+    "text": "weißt nicht mehr,",
+    "startMs": 8040,
+    "endMs": 9100,
+    "tokens": [
+      {
+        "text": "weißt",
+        "startMs": 8040,
+        "endMs": 8370
+      },
+      {
+        "text": "nicht",
+        "startMs": 8370,
+        "endMs": 8710
+      },
+      {
+        "text": "mehr,",
+        "startMs": 8710,
+        "endMs": 9100
+      }
+    ]
+  },
+  {
+    "text": "was du",
+    "startMs": 9100,
+    "endMs": 9450,
+    "tokens": [
+      {
+        "text": "was",
+        "startMs": 9100,
+        "endMs": 9310
+      },
+      {
+        "text": "du",
+        "startMs": 9310,
+        "endMs": 9450
+      }
+    ]
+  },
+  {
+    "text": "wolltest.",
+    "startMs": 9450,
+    "endMs": 10320,
+    "tokens": [
+      {
+        "text": "wolltest.",
+        "startMs": 9450,
+        "endMs": 10320
+      }
+    ]
+  },
+  {
+    "text": "Psychologen haben",
+    "startMs": 10380,
+    "endMs": 11460,
+    "tokens": [
+      {
+        "text": "Psychologen",
+        "startMs": 10380,
+        "endMs": 11100
+      },
+      {
+        "text": "haben",
+        "startMs": 11110,
+        "endMs": 11460
+      }
+    ]
+  },
+  {
+    "text": "es getestet in",
+    "startMs": 11520,
+    "endMs": 12450,
+    "tokens": [
+      {
+        "text": "es",
+        "startMs": 11520,
+        "endMs": 11610
+      },
+      {
+        "text": "getestet",
+        "startMs": 11610,
+        "endMs": 12310
+      },
+      {
+        "text": "in",
+        "startMs": 12320,
+        "endMs": 12450
+      }
+    ]
+  },
+  {
+    "text": "virtuellen",
+    "startMs": 12450,
+    "endMs": 13160,
+    "tokens": [
+      {
+        "text": "virtuellen",
+        "startMs": 12450,
+        "endMs": 13160
+      }
+    ]
+  },
+  {
+    "text": "Räumen.",
+    "startMs": 13190,
+    "endMs": 13670,
+    "tokens": [
+      {
+        "text": "Räumen.",
+        "startMs": 13190,
+        "endMs": 13670
+      }
+    ]
+  },
+  {
+    "text": "Wer durch eine Tür",
+    "startMs": 14020,
+    "endMs": 14910,
+    "tokens": [
+      {
+        "text": "Wer",
+        "startMs": 14020,
+        "endMs": 14140
+      },
+      {
+        "text": "durch",
+        "startMs": 14140,
+        "endMs": 14440
+      },
+      {
+        "text": "eine",
+        "startMs": 14440,
+        "endMs": 14680
+      },
+      {
+        "text": "Tür",
+        "startMs": 14680,
+        "endMs": 14910
+      }
+    ]
+  },
+  {
+    "text": "ging, erinnerte sich",
+    "startMs": 14920,
+    "endMs": 15970,
+    "tokens": [
+      {
+        "text": "ging,",
+        "startMs": 14920,
+        "endMs": 15300
+      },
+      {
+        "text": "erinnerte",
+        "startMs": 15360,
+        "endMs": 15770
+      },
+      {
+        "text": "sich",
+        "startMs": 15770,
+        "endMs": 15970
+      }
+    ]
+  },
+  {
+    "text": "schlechter als",
+    "startMs": 15970,
+    "endMs": 16680,
+    "tokens": [
+      {
+        "text": "schlechter",
+        "startMs": 15970,
+        "endMs": 16480
+      },
+      {
+        "text": "als",
+        "startMs": 16480,
+        "endMs": 16680
+      }
+    ]
+  },
+  {
+    "text": "jemand, der dieselbe",
+    "startMs": 16680,
+    "endMs": 17840,
+    "tokens": [
+      {
+        "text": "jemand,",
+        "startMs": 16680,
+        "endMs": 17180
+      },
+      {
+        "text": "der",
+        "startMs": 17300,
+        "endMs": 17400
+      },
+      {
+        "text": "dieselbe",
+        "startMs": 17400,
+        "endMs": 17840
+      }
+    ]
+  },
+  {
+    "text": "Strecke im Raum",
+    "startMs": 17840,
+    "endMs": 18720,
+    "tokens": [
+      {
+        "text": "Strecke",
+        "startMs": 17840,
+        "endMs": 18240
+      },
+      {
+        "text": "im",
+        "startMs": 18240,
+        "endMs": 18360
+      },
+      {
+        "text": "Raum",
+        "startMs": 18360,
+        "endMs": 18720
+      }
+    ]
+  },
+  {
+    "text": "lief.",
+    "startMs": 18720,
+    "endMs": 19090,
+    "tokens": [
+      {
+        "text": "lief.",
+        "startMs": 18720,
+        "endMs": 19090
+      }
+    ]
+  },
+  {
+    "text": "Mit echten Räumen:",
+    "startMs": 19430,
+    "endMs": 20550,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 19430,
+        "endMs": 19600
+      },
+      {
+        "text": "echten",
+        "startMs": 19690,
+        "endMs": 20110
+      },
+      {
+        "text": "Räumen:",
+        "startMs": 20140,
+        "endMs": 20550
+      }
+    ]
+  },
+  {
+    "text": "dasselbe",
+    "startMs": 20810,
+    "endMs": 21400,
+    "tokens": [
+      {
+        "text": "dasselbe",
+        "startMs": 20810,
+        "endMs": 21400
+      }
+    ]
+  },
+  {
+    "text": "Ergebnis.",
+    "startMs": 21400,
+    "endMs": 22400,
+    "tokens": [
+      {
+        "text": "Ergebnis.",
+        "startMs": 21400,
+        "endMs": 22400
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn teilt",
+    "startMs": 22490,
+    "endMs": 23470,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 22490,
+        "endMs": 22680
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 22680,
+        "endMs": 23080
+      },
+      {
+        "text": "teilt",
+        "startMs": 23110,
+        "endMs": 23470
+      }
+    ]
+  },
+  {
+    "text": "deinen Tag in",
+    "startMs": 23470,
+    "endMs": 24270,
+    "tokens": [
+      {
+        "text": "deinen",
+        "startMs": 23470,
+        "endMs": 23900
+      },
+      {
+        "text": "Tag",
+        "startMs": 23910,
+        "endMs": 24130
+      },
+      {
+        "text": "in",
+        "startMs": 24130,
+        "endMs": 24270
+      }
+    ]
+  },
+  {
+    "text": "Szenen.",
+    "startMs": 24270,
+    "endMs": 24730,
+    "tokens": [
+      {
+        "text": "Szenen.",
+        "startMs": 24270,
+        "endMs": 24730
+      }
+    ]
+  },
+  {
+    "text": "Die Tür ist der",
+    "startMs": 25070,
+    "endMs": 26020,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 25070,
+        "endMs": 25240
+      },
+      {
+        "text": "Tür",
+        "startMs": 25240,
+        "endMs": 25560
+      },
+      {
+        "text": "ist",
+        "startMs": 25560,
+        "endMs": 25800
+      },
+      {
+        "text": "der",
+        "startMs": 25800,
+        "endMs": 26020
+      }
+    ]
+  },
+  {
+    "text": "Schnitt: alte",
+    "startMs": 26080,
+    "endMs": 27080,
+    "tokens": [
+      {
+        "text": "Schnitt:",
+        "startMs": 26080,
+        "endMs": 26760
+      },
+      {
+        "text": "alte",
+        "startMs": 26760,
+        "endMs": 27080
+      }
+    ]
+  },
+  {
+    "text": "Szene zu, neue",
+    "startMs": 27080,
+    "endMs": 28120,
+    "tokens": [
+      {
+        "text": "Szene",
+        "startMs": 27080,
+        "endMs": 27480
+      },
+      {
+        "text": "zu,",
+        "startMs": 27480,
+        "endMs": 27800
+      },
+      {
+        "text": "neue",
+        "startMs": 27800,
+        "endMs": 28120
+      }
+    ]
+  },
+  {
+    "text": "auf",
+    "startMs": 28120,
+    "endMs": 28480,
+    "tokens": [
+      {
+        "text": "auf",
+        "startMs": 28120,
+        "endMs": 28480
+      }
+    ]
+  },
+  {
+    "text": "der Gedanke rutscht",
+    "startMs": 28760,
+    "endMs": 29800,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 28760,
+        "endMs": 28880
+      },
+      {
+        "text": "Gedanke",
+        "startMs": 28880,
+        "endMs": 29340
+      },
+      {
+        "text": "rutscht",
+        "startMs": 29340,
+        "endMs": 29800
+      }
+    ]
+  },
+  {
+    "text": "nach unten. Das",
+    "startMs": 29800,
+    "endMs": 30890,
+    "tokens": [
+      {
+        "text": "nach",
+        "startMs": 29800,
+        "endMs": 30050
+      },
+      {
+        "text": "unten.",
+        "startMs": 30170,
+        "endMs": 30640
+      },
+      {
+        "text": "Das",
+        "startMs": 30700,
+        "endMs": 30890
+      }
+    ]
+  },
+  {
+    "text": "ist der",
+    "startMs": 30890,
+    "endMs": 31390,
+    "tokens": [
+      {
+        "text": "ist",
+        "startMs": 30890,
+        "endMs": 31140
+      },
+      {
+        "text": "der",
+        "startMs": 31140,
+        "endMs": 31390
+      }
+    ]
+  },
+  {
+    "text": "Tür-Effekt.",
+    "startMs": 31490,
+    "endMs": 32240,
+    "tokens": [
+      {
+        "text": "Tür-Effekt.",
+        "startMs": 31490,
+        "endMs": 32240
+      }
+    ]
+  },
+  {
+    "text": "Der Trick:",
+    "startMs": 32600,
+    "endMs": 33110,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 32600,
+        "endMs": 32720
+      },
+      {
+        "text": "Trick:",
+        "startMs": 32730,
+        "endMs": 33110
+      }
+    ]
+  },
+  {
+    "text": "Sag es laut, bevor",
+    "startMs": 33360,
+    "endMs": 34390,
+    "tokens": [
+      {
+        "text": "Sag",
+        "startMs": 33360,
+        "endMs": 33520
+      },
+      {
+        "text": "es",
+        "startMs": 33520,
+        "endMs": 33620
+      },
+      {
+        "text": "laut,",
+        "startMs": 33690,
+        "endMs": 34050
+      },
+      {
+        "text": "bevor",
+        "startMs": 34050,
+        "endMs": 34390
+      }
+    ]
+  },
+  {
+    "text": "du durch die Tür",
+    "startMs": 34390,
+    "endMs": 35320,
+    "tokens": [
+      {
+        "text": "du",
+        "startMs": 34390,
+        "endMs": 34520
+      },
+      {
+        "text": "durch",
+        "startMs": 34520,
+        "endMs": 34860
+      },
+      {
+        "text": "die",
+        "startMs": 34860,
+        "endMs": 35050
+      },
+      {
+        "text": "Tür",
+        "startMs": 35060,
+        "endMs": 35320
+      }
+    ]
+  },
+  {
+    "text": "gehst.",
+    "startMs": 35320,
+    "endMs": 35660,
+    "tokens": [
+      {
+        "text": "gehst.",
+        "startMs": 35320,
+        "endMs": 35660
+      }
+    ]
+  },
+  {
+    "text": "Milch!",
+    "startMs": 36030,
+    "endMs": 36570,
+    "tokens": [
+      {
+        "text": "Milch!",
+        "startMs": 36030,
+        "endMs": 36570
+      }
+    ]
+  },
+  {
+    "text": "Wenn du also in",
+    "startMs": 37010,
+    "endMs": 37640,
+    "tokens": [
+      {
+        "text": "Wenn",
+        "startMs": 37010,
+        "endMs": 37190
+      },
+      {
+        "text": "du",
+        "startMs": 37190,
+        "endMs": 37300
+      },
+      {
+        "text": "also",
+        "startMs": 37300,
+        "endMs": 37530
+      },
+      {
+        "text": "in",
+        "startMs": 37530,
+        "endMs": 37640
+      }
+    ]
+  },
+  {
+    "text": "der Küche stehst und",
+    "startMs": 37640,
+    "endMs": 38650,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 37640,
+        "endMs": 37800
+      },
+      {
+        "text": "Küche",
+        "startMs": 37820,
+        "endMs": 38150
+      },
+      {
+        "text": "stehst",
+        "startMs": 38150,
+        "endMs": 38490
+      },
+      {
+        "text": "und",
+        "startMs": 38490,
+        "endMs": 38650
+      }
+    ]
+  },
+  {
+    "text": "nicht mehr weißt,",
+    "startMs": 38660,
+    "endMs": 39620,
+    "tokens": [
+      {
+        "text": "nicht",
+        "startMs": 38660,
+        "endMs": 38900
+      },
+      {
+        "text": "mehr",
+        "startMs": 38960,
+        "endMs": 39180
+      },
+      {
+        "text": "weißt,",
+        "startMs": 39180,
+        "endMs": 39620
+      }
+    ]
+  },
+  {
+    "text": "warum dann war es",
+    "startMs": 39630,
+    "endMs": 40640,
+    "tokens": [
+      {
+        "text": "warum",
+        "startMs": 39630,
+        "endMs": 40160
+      },
+      {
+        "text": "dann",
+        "startMs": 40250,
+        "endMs": 40380
+      },
+      {
+        "text": "war",
+        "startMs": 40380,
+        "endMs": 40540
+      },
+      {
+        "text": "es",
+        "startMs": 40540,
+        "endMs": 40640
+      }
+    ]
+  },
+  {
+    "text": "nicht dein",
+    "startMs": 40640,
+    "endMs": 41150,
+    "tokens": [
+      {
+        "text": "nicht",
+        "startMs": 40640,
+        "endMs": 40920
+      },
+      {
+        "text": "dein",
+        "startMs": 40920,
+        "endMs": 41150
+      }
+    ]
+  },
+  {
+    "text": "Gedächtnis. Es",
+    "startMs": 41150,
+    "endMs": 42330,
+    "tokens": [
+      {
+        "text": "Gedächtnis.",
+        "startMs": 41150,
+        "endMs": 42160
+      },
+      {
+        "text": "Es",
+        "startMs": 42240,
+        "endMs": 42330
+      }
+    ]
+  },
+  {
+    "text": "war die Tür.",
+    "startMs": 42330,
+    "endMs": 43470,
+    "tokens": [
+      {
+        "text": "war",
+        "startMs": 42330,
+        "endMs": 42590
+      },
+      {
+        "text": "die",
+        "startMs": 42590,
+        "endMs": 42850
+      },
+      {
+        "text": "Tür.",
+        "startMs": 42850,
+        "endMs": 43470
+      }
+    ]
+  }
+]

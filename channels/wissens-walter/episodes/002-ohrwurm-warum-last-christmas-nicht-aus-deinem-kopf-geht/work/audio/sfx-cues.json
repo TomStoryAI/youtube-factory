@@ -1,0 +1,11 @@
+[
+  { "cue": "record-scratch", "query": "vinyl record scratch", "min": 0.2, "max": 3, "out": 0.8, "prefer": "scratch" },
+  { "cue": "ding", "query": "bell ding", "min": 0.2, "max": 3, "out": 1.0, "prefer": "ding" },
+  { "cue": "shop-bell", "query": "shop door bell", "min": 0.3, "max": 4, "out": 1.2, "prefer": "bell" },
+  { "cue": "checkout-beep", "query": "supermarket barcode beep", "min": 0.05, "max": 2, "out": 0.4, "prefer": "beep" },
+  { "cue": "pencil-tick", "query": "pencil writing", "min": 0.2, "max": 3, "out": 0.8, "prefer": "pencil" },
+  { "cue": "stopwatch-click", "query": "stopwatch click", "min": 0.05, "max": 2, "out": 0.5, "prefer": "click" },
+  { "cue": "jingle-bells", "query": "sleigh bells", "min": 0.5, "max": 5, "out": 2.0, "prefer": "sleigh" },
+  { "cue": "coin-ching", "query": "coins clink", "min": 0.2, "max": 3, "out": 0.9, "prefer": "coin" },
+  { "cue": "spring-boing", "query": "spring boing", "min": 0.2, "max": 3, "out": 0.9, "prefer": "boing" }
+]
