@@ -184,7 +184,8 @@
       "sfx": [
         {
           "cue": "music-box",
-          "at": "+0"
+          "at": "+0",
+          "gainDb": -18
         }
       ],
       "durationHint": 3.7
@@ -204,12 +205,6 @@
         "walter"
       ],
       "motion": "zoomOut",
-      "sfx": [
-        {
-          "cue": "spring-boing",
-          "at": "+0"
-        }
-      ],
       "durationHint": 3.1
     },
     {
@@ -224,13 +219,6 @@
         "walter"
       ],
       "motion": "zoomIn",
-      "sfx": [
-        {
-          "cue": "tada",
-          "at": "+0",
-          "gainDb": -10
-        }
-      ],
       "durationHint": 1.5
     },
     {
@@ -286,7 +274,7 @@
   ],
   "audio": {
     "vo": "episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/vo/raw.mp3",
-    "music": "episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/music/epic-orchestra.mp3",
+    "music": "episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/music/retro-groove-xmas.mp3",
     "musicGainDb": -21,
     "sfxDir": "episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx"
   }

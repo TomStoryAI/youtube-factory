@@ -193,22 +193,48 @@ try {
   if (page.url().includes('/accounts/login')) {
     fail(`Instagram is not logged in on the CDP Chrome profile (needed @${ACCOUNT})`);
   }
+  // Active-account guard: when several accounts are signed in on the same
+  // Chrome profile, the composer posts as the *active* account. "Profil
+  // bearbeiten" / "Edit profile" only appears on the target account's own
+  // profile, so its absence means the wrong account is active → stop before
+  // anything is uploaded.
+  const ownProfileAction = await page
+    .getByText(/^(Profil bearbeiten|Edit profile)$/)
+    .first()
+    .waitFor({ state: 'visible', timeout: 10000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!ownProfileAction) {
+    fail(
+      `active Instagram account on the CDP Chrome profile is not @${ACCOUNT} — switch to @${ACCOUNT} in that browser window first`,
+    );
+  }
+  console.log(`[instagram] active account verified: @${ACCOUNT}`);
   const beforeReels = await reelLinks(page);
   console.log(`[instagram] logged in, profile has ${beforeReels.length} visible Reel link(s)`);
 
-  // 1. Open composer: Erstellen -> Beitrag
-  await page
-    .locator('a[href="#"]')
-    .filter({ hasText: /Erstellen|Neuer Beitrag|Create|New post/i })
-    .first()
-    .click({ force: true });
-  await sleep(1500);
-  await page
-    .locator('div')
-    .filter({ hasText: /^(Beitrag|Post)$/ })
-    .first()
-    .click({ force: true });
-  await sleep(2500);
+  // 1. Open composer. New sidebar (2026): the create icon is an `a[href="#"]`
+  // whose svg is labelled "Beitrag" and opens the post dialog directly.
+  // Older layout showed a menu (Erstellen -> Beitrag) first.
+  const createIcon = page.locator(
+    'a[href="#"]:has(svg[aria-label="Beitrag"]), a[href="#"]:has(svg[aria-label="Erstellen"]), a[href="#"]:has(svg[aria-label="Neuer Beitrag"]), a[href="#"]:has(svg[aria-label="Create"]), a[href="#"]:has(svg[aria-label="New post"])',
+  );
+  if (await createIcon.count()) {
+    await createIcon.first().click({ force: true });
+  } else {
+    await page
+      .locator('a[href="#"]')
+      .filter({ hasText: /Erstellen|Neuer Beitrag|Create|New post/i })
+      .first()
+      .click({ force: true });
+    await sleep(1500);
+    await page
+      .locator('div')
+      .filter({ hasText: /^(Beitrag|Post)$/ })
+      .first()
+      .click({ force: true });
+  }
+  await sleep(3000);
 
   // 2. Hand the MP4 to the file input via CDP (Playwright's setInputFiles
   // refuses files > 50 MB over CDP).

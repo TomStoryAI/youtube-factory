@@ -10,7 +10,7 @@
 // captchas, or use SMS-activation services. Instagram/TikTok ToS forbid
 // automated account creation; the human performs signup inside a normal
 // browser window that the script opens for them.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { stdin as input, stdout as output } from 'node:process';
@@ -131,8 +131,9 @@ async function setupYoutube(slug, rl) {
     }
     return true;
   } finally {
-    // Leave the human's Chrome window open — the CDP connection ends with this process.
-    void browser;
+    // Leave the human's Chrome window open — closing the Playwright/CDP
+    // connection (not Chrome) lets the Node process exit afterwards.
+    await browser.close().catch(() => {});
   }
 }
 
@@ -145,36 +146,65 @@ async function instagramLoggedIn(context) {
 async function tryFillInstagram(context, channel) {
   const report = [];
   const page = await openTab(context, 'https://www.instagram.com/accounts/edit/');
-  await sleep(4000);
+  await sleep(4500);
   try {
-    const fullName = page.locator('input[name="full_name"], input[aria-label*="full name" i], input[aria-label*="Name" i]').first();
-    if (await fullName.count()) {
-      await fullName.fill(channel.name);
-      report.push('Name gesetzt');
+    // 2026 settings layout: /accounts/edit/ opens the settings overview first;
+    // the profile form only appears after selecting "Profil bearbeiten".
+    const editItem = page.getByText('Profil bearbeiten', { exact: true }).last();
+    if (await editItem.count()) {
+      await editItem.click({ force: true });
+      await sleep(3500);
     }
-  } catch (error) {
-    report.push(`Name: manuell (${error.message.split('\n')[0]})`);
-  }
-  try {
-    const bio = page.locator('textarea[name="biography"], textarea[aria-label*="bio" i], textarea').first();
-    if (await bio.count()) {
-      await bio.fill(channel.bio ?? '');
-      report.push('Bio gesetzt');
+    // Bio (the web form no longer exposes a display-name field — app only).
+    try {
+      const bio = page.locator('textarea').first();
+      if (await bio.count()) {
+        const value = channel.bio ?? '';
+        await bio.click();
+        await page.keyboard.press('Control+A').catch(() => {});
+        await page.keyboard.insertText(value);
+        await sleep(500);
+        if ((await bio.inputValue()) === value) report.push('Bio gesetzt');
+        else report.push('Bio: Text weicht ab – manuell prüfen');
+      } else {
+        report.push('Bio: Feld nicht gefunden');
+      }
+    } catch (error) {
+      report.push(`Bio: manuell (${error.message.split('\n')[0]})`);
     }
-  } catch (error) {
-    report.push(`Bio: manuell (${error.message.split('\n')[0]})`);
-  }
-  try {
-    const submit = page.getByRole('button', { name: /submit|save|speichern|übermitteln|fertig/i }).first();
-    if (await submit.count()) {
-      await submit.click();
-      await sleep(2500);
-      report.push('gespeichert');
+    // Avatar via "Foto ändern" → "Foto hochladen" file chooser.
+    // channel.json stores asset paths relative to the monorepo root (channels/<slug>/assets/...).
+    const avatarPath = channel.assets?.avatar
+      ? join(STUDIO_ROOT, '../..', channel.assets.avatar)
+      : '';
+    if (avatarPath && existsSync(avatarPath)) {
+      try {
+        await page.getByText('Foto ändern', { exact: true }).first().click({ force: true });
+        await sleep(1500);
+        const chooserPromise = page.waitForEvent('filechooser', { timeout: 10000 });
+        await page.getByText('Foto hochladen', { exact: true }).first().click({ force: true });
+        const chooser = await chooserPromise;
+        await chooser.setFiles(avatarPath);
+        await sleep(6000);
+        report.push('Avatar hochgeladen');
+      } catch (error) {
+        report.push(`Avatar: manuell (${error.message.split('\n')[0]})`);
+      }
     }
-  } catch (error) {
-    report.push(`Speichern: manuell (${error.message.split('\n')[0]})`);
+    try {
+      const submit = page.getByText('Senden', { exact: true }).first();
+      if (await submit.count()) {
+        await submit.click({ force: true });
+        await sleep(3000);
+        report.push('gespeichert');
+      }
+    } catch (error) {
+      report.push(`Speichern: manuell (${error.message.split('\n')[0]})`);
+    }
+    report.push('Name: im Web-Formular nicht editierbar – in der Instagram-App setzen');
+  } finally {
+    await page.close().catch(() => {});
   }
-  await page.close().catch(() => {});
   return report;
 }
 
@@ -217,8 +247,9 @@ async function setupInstagram(slug, rl) {
     console.log(`  ✓ Instagram gespeichert: @${account}`);
     return true;
   } finally {
-    // Leave the human's Chrome window open — the CDP connection ends with this process.
-    void browser;
+    // Leave the human's Chrome window open — closing the Playwright/CDP
+    // connection (not Chrome) lets the Node process exit afterwards.
+    await browser.close().catch(() => {});
   }
 }
 
@@ -305,8 +336,9 @@ async function setupTiktok(slug, rl) {
     console.log(`  ✓ TikTok gespeichert: @${account}`);
     return true;
   } finally {
-    // Leave the human's Chrome window open — the CDP connection ends with this process.
-    void browser;
+    // Leave the human's Chrome window open — closing the Playwright/CDP
+    // connection (not Chrome) lets the Node process exit afterwards.
+    await browser.close().catch(() => {});
   }
 }
 

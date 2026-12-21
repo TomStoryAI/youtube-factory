@@ -37,7 +37,7 @@ The tool reads the `## TikTok` section of `episodes/<id>-<slug>/upload.md`
 **Caption:**
 > Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
 > Predigt 002 des Pumper Papstes. Wheymen.
-> #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #kreatin #gains #meme #shorts
 ```
 
 ## Run

@@ -1,0 +1,201 @@
+{
+  "id": "002",
+  "title": "Ohrwurm: Warum Last Christmas nicht aus deinem Kopf geht",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/music/retro-groove-xmas.mp3",
+    "gainDb": -21
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 6.56,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/record-scratch.mp3",
+          "at": 0,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/ding.mp3",
+          "at": 0.4,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 6.56,
+      "end": 11.27,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/02.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/checkout-beep.mp3",
+          "at": 6.56,
+          "gainDb": -12
+        },
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/shop-bell.mp3",
+          "at": 6.96,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 11.27,
+      "end": 16.59,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/03.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/pencil-tick.mp3",
+          "at": 11.27,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 16.59,
+      "end": 20.71,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/04.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/stopwatch-click.mp3",
+          "at": 16.59,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 20.71,
+      "end": 24.93,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/05.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/jingle-bells.mp3",
+          "at": 20.71,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 24.93,
+      "end": 28.09,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/coin-ching.mp3",
+          "at": 24.93,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 28.09,
+      "end": 32.11,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/07.png",
+      "motion": {
+        "type": "panDown"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/music-box.mp3",
+          "at": 28.09,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 32.11,
+      "end": 35.66,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/08.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "09",
+      "start": 35.66,
+      "end": 37.54,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "10",
+      "start": 37.54,
+      "end": 42.17,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/10.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/gum-pop.mp3",
+          "at": 37.54,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 42.17,
+      "end": 50.2,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/record-scratch.mp3",
+          "at": 42.17,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/audio/sfx/ding.mp3",
+          "at": 42.57,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11-loop",
+      "start": 50.2,
+      "end": 51,
+      "image": "public/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/shots/picked/01.png",
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/work/captions.json"
+}

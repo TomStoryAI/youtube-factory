@@ -40,13 +40,7 @@
         "maria"
       ],
       "motion": "zoomIn",
-      "sfx": [
-        {
-          "cue": "choir",
-          "at": "+0.1",
-          "gainDb": -10
-        }
-      ],
+      "sfx": [],
       "durationHint": 3.6
     },
     {

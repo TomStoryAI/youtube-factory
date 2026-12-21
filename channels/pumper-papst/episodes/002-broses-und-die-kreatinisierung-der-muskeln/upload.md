@@ -14,21 +14,21 @@ Broses führte sein Volk aus dem Land der Veganer — doch die Gains blieben aus
 
 Predigt 002 des Pumper Papstes.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Kreatin
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts #Kreatin
 
 ## Instagram Reel
 
 **Caption:**
 > Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
 > Predigt 002 des Pumper Papstes. Wheymen.
-> #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #kreatin #gains #meme #shorts
 
 ## TikTok
 
 **Caption:**
 > Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
 > Predigt 002 des Pumper Papstes. Wheymen.
-> #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #kreatin #gains #meme #shorts
 
 ## Settings
 
@@ -41,7 +41,7 @@ Predigt 002 des Pumper Papstes.
 | Visibility | Schedule (pick a slot) |
 | Cover | 2160×3840 9:16, set in the YouTube mobile app |
 | Cover frame | ~58 s (Pumper fliehen vor der Welle, Hippie-Spargel in der Flut) or ~40 s (Broses verteilt Kreatin-Kapseln) or ~2 s (Broses vor der Menge) |
-| Tags | Pumper Papst, Broses, Kreatin, Bodybuilding Humor, Bibelparodie, Gym Humor, Predigt, Shorts |
+| Tags | Pumper Papst, Broses, Kreatin, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Meme, Shorts |
 
 ## Channel assets
 

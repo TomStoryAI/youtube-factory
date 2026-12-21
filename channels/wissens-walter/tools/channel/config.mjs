@@ -12,12 +12,12 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 export const STUDIO_ROOT = resolve(import.meta.dirname, '../..');
-export const CHANNELS_DIR = join(STUDIO_ROOT, 'channels');
+export const CHANNELS_DIR = resolve(STUDIO_ROOT, '..');
 export const DEFAULT_CHANNEL = 'wissens-walter';
 
-/** Chrome profiles for channel sessions live outside the repo's temp profile. */
+/** Chrome profiles for channel sessions live at the repo root (outside any channel). */
 export function profileRoot() {
-  return process.env.CHANNEL_PROFILES_DIR ?? resolve(STUDIO_ROOT, '..', '.chrome-profiles');
+  return process.env.CHANNEL_PROFILES_DIR ?? resolve(STUDIO_ROOT, '../..', '.chrome-profiles');
 }
 
 export function channelDir(slug) {

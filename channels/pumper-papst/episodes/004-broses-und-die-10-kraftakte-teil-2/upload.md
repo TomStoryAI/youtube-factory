@@ -14,7 +14,7 @@ In Fitland betet das Volk eine goldene Spritze an: Seine Bros und die Weightlift
 
 Predigt 004 des Pumper Papstes.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Bibelparodie
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts
 
 ## Instagram Reel
 
@@ -22,7 +22,7 @@ Predigt 004 des Pumper Papstes.
 > In Fitland betet das Volk eine goldene Spritze an: alle blutrot, alle auf Testo.
 > Broses nennt sie einen falschen Gott, zieht Kuscheltiere aus dem Lendenschurz und verteilt Handkanten mit dem Handrücken.
 > Predigt 004 des Pumper Papstes. Teil 2 von 3.
-> #bodybuilding #gymtok #bibel #gymhumor #broses #meme #fitnesshumor #kuscheltiere
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #meme #kuscheltiere #shorts
 
 ## TikTok
 
@@ -30,7 +30,7 @@ Predigt 004 des Pumper Papstes.
 > In Fitland betet das Volk eine goldene Spritze an: alle blutrot, alle auf Testo.
 > Broses nennt sie einen falschen Gott, zieht Kuscheltiere aus dem Lendenschurz und verteilt Handkanten mit dem Handrücken.
 > Predigt 004 des Pumper Papstes. Teil 2 von 3.
-> #bodybuilding #gymtok #bibel #gymhumor #broses #meme #fitnesshumor #kuscheltiere
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #meme #kuscheltiere #shorts
 
 ## Settings
 
@@ -43,7 +43,7 @@ Predigt 004 des Pumper Papstes.
 | Visibility | Public (release today) |
 | Cover | 2160×3840 9:16, set in the YouTube mobile app |
 | Cover frame | ~0:01 (blutroter Bro küsst die goldene Spritze) or ~0:11 (Broses' Elbow-Drop) or ~0:40 (Handkante mit dem Handrücken) |
-| Tags | Pumper Papst, Broses, Unheilige Spritze, Testo, Kuscheltiere, Bibelparodie, Bodybuilding Humor, Gym Humor, Predigt, Shorts, Fitland, Wheymen, Weightlifting Gurlz |
+| Tags | Pumper Papst, Broses, Unheilige Spritze, Testo, Kuscheltiere, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Shorts, Fitland, Wheymen, Weightlifting Gurlz |
 | Playlist | Pumper Papst – Predigten |
 | Pinned comment | „Teil 3 folgt, sobald der Herr es anordnet. Wheymen." |
 

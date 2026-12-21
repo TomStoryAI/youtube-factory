@@ -17,14 +17,7 @@
       "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/01.png",
       "motion": {
         "type": "zoomIn"
-      },
-      "sfx": [
-        {
-          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/choir.mp3",
-          "at": 0.1,
-          "gainDb": -10
-        }
-      ]
+      }
     },
     {
       "id": "02",

@@ -9,10 +9,24 @@ interface ApiErrorBody {
   error?: { message?: string };
 }
 
+/** Picks the assigned Instagram account matching `expectedUsername` (a token can
+ *  cover several accounts, e.g. every channel in the same business portfolio). */
+export function selectAssignedInstagramAccount<T extends { id?: string; username?: string }>(
+  accounts: T[] | undefined,
+  expectedUsername?: string,
+): T | undefined {
+  const list = accounts ?? [];
+  const wanted = (expectedUsername ?? '').trim().replace(/^@/, '').toLowerCase();
+  if (!wanted) return list[0];
+  return list.find((account) => (account.username ?? '').trim().toLowerCase() === wanted);
+}
+
 export async function collectInstagramStats(input: {
   token: string;
   fetchImpl?: FetchLike;
   maxInsights?: number;
+  /** Channel's Instagram handle; selects the right account when the token covers several. */
+  accountUsername?: string;
 }): Promise<InstagramStats> {
   if (!input.token.trim()) {
     throw new Error('Instagram token missing at .secrets/instagram-token.txt');
@@ -45,8 +59,19 @@ export async function collectInstagramStats(input: {
     '/me/assigned_instagram_accounts',
     'fields=id,username',
   )) as { data?: Array<{ id?: string; username?: string }> };
-  const account = assigned.data?.[0];
+  const account = selectAssignedInstagramAccount(assigned.data, input.accountUsername);
   if (!account?.id) {
+    const wanted = (input.accountUsername ?? '').trim().replace(/^@/, '');
+    if (wanted) {
+      const names = (assigned.data ?? [])
+        .map((item) => item.username)
+        .filter((name): name is string => Boolean(name))
+        .map((name) => `@${name}`)
+        .join(', ');
+      throw new Error(
+        `Instagram API: @${wanted} is not assigned to the token (assigned: ${names || 'none'})`,
+      );
+    }
     throw new Error('Instagram API: no Instagram account assigned to the token');
   }
   const igId = account.id;

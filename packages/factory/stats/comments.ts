@@ -1,6 +1,6 @@
 import type { FetchLike, YouTubeClient } from '../youtube/client';
 import { createYouTubeClient } from '../youtube/client';
-import { GRAPH_FACEBOOK_BASE } from './instagram';
+import { GRAPH_FACEBOOK_BASE, selectAssignedInstagramAccount } from './instagram';
 import { collectTikTokComments } from './tiktok-comments';
 import type { CommentsPlatformStats, CommentsStats, OpenComment } from './types';
 
@@ -9,6 +9,8 @@ export interface CollectCommentsOptions {
   instagramToken: string | null;
   channelId: string;
   tiktokAccount: string;
+  /** Channel's Instagram handle; selects the right account when the token covers several. */
+  instagramAccount?: string;
   enabled: { youtube: boolean; instagram: boolean; tiktok: boolean };
   fetchImpl?: FetchLike;
   root?: string;
@@ -126,8 +128,21 @@ async function collectInstagramComments(
     const assigned = (await get('/me/assigned_instagram_accounts', 'fields=id,username')) as {
       data?: Array<{ id?: string; username?: string }>;
     };
-    const account = assigned.data?.[0];
-    if (!account?.id) throw new Error('Instagram API: no Instagram account assigned to the token');
+    const account = selectAssignedInstagramAccount(assigned.data, options.instagramAccount);
+    if (!account?.id) {
+      const wanted = (options.instagramAccount ?? '').trim().replace(/^@/, '');
+      if (wanted) {
+        const names = (assigned.data ?? [])
+          .map((item) => item.username)
+          .filter((name): name is string => Boolean(name))
+          .map((name) => `@${name}`)
+          .join(', ');
+        throw new Error(
+          `Instagram API: @${wanted} is not assigned to the token (assigned: ${names || 'none'})`,
+        );
+      }
+      throw new Error('Instagram API: no Instagram account assigned to the token');
+    }
     const ownUsername = account.username ?? '';
     const mediaBody = (await get(
       `/${account.id}/media`,

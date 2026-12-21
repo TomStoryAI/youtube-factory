@@ -14,7 +14,7 @@ BROSES FINALE! Broses sah: Sein Volk war schwach geworden. Ihre Muskeln schmolze
 
 Predigt 005 des Pumper Papstes.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Bibelparodie #BrosesFinale
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts #BrosesFinale
 
 ## Instagram Reel
 
@@ -23,7 +23,7 @@ Predigt 005 des Pumper Papstes.
 > Dann half nur noch ein winziges Sträußchen Petersilie — und zehn heilige Steine.
 > Und ihre Stirn wurde muskulös. Wie zwei Engelflügelchen. Wheymen.
 > Predigt 005 des Pumper Papstes. Das große Finale der Broses-Trilogie (Teil 3 von 3).
-> #bodybuilding #gymtok #bibel #gymhumor #broses #brosesfinale #meme #fitnesshumor #petersilie #wheymen
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #brosesfinale #meme #petersilie #wheymen #shorts
 
 ## TikTok
 
@@ -32,7 +32,7 @@ Predigt 005 des Pumper Papstes.
 > Dann half nur noch ein winziges Sträußchen Petersilie — und zehn heilige Steine.
 > Und ihre Stirn wurde muskulös. Wie zwei Engelflügelchen. Wheymen.
 > Predigt 005 des Pumper Papstes. Das große Finale der Broses-Trilogie (Teil 3 von 3).
-> #bodybuilding #gymtok #bibel #gymhumor #broses #brosesfinale #meme #fitnesshumor #petersilie #wheymen
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #brosesfinale #meme #petersilie #wheymen #shorts
 
 ## Settings
 
@@ -45,7 +45,7 @@ Predigt 005 des Pumper Papstes.
 | Visibility | Public (release today) |
 | Cover | 2160×3840 9:16, set in the YouTube mobile app |
 | Cover frame | ~0:01 (Broses mit dem Fleisch-Protein-Riegel) or ~1:23 (Stirn mit Hermes-Flügelchen) |
-| Tags | Pumper Papst, Broses, Broses Finale, Predigt 005, Muskeln, Petersilie, Heilige Steine, Engelflügelchen, Bibelparodie, Bodybuilding Humor, Gym Humor, Predigt, Shorts, Fitland, Wheymen |
+| Tags | Pumper Papst, Broses, Broses Finale, Muskeln, Petersilie, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Shorts, Fitland, Wheymen |
 | Playlist | Pumper Papst – Predigten |
 | Pinned comment | „Das war das große BROSES FINALE. Danke, dass ihr bis zum Wheymen geblieben seid. 💪" |
 

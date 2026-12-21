@@ -34,3 +34,9 @@ to about −3 dBFS.
 Loop-seam cues: `record-scratch` + `ding` are used in both S01 and S11 exactly as in
 episode 001's `door-click` + `ding` loop seam. None of the inherited pumper-papst cues
 (organ, choir, shofar, thunder, shimmer, etc.) are used in this episode.
+
+**Mix changes 2026-12-21 (user feedback):** `tada` (S09) and `spring-boing` (S08) were
+removed from the mix; `music-box` (S07) was lowered by 10 dB to −18 dB. The `tada.mp3`
+and `spring-boing.mp3` files stay in this folder as spares but are not referenced by
+`plan.json` / `episode.json` any more (10 cues active: record-scratch, ding, checkout-beep,
+shop-bell, pencil-tick, stopwatch-click, jingle-bells, coin-ching, music-box, gum-pop).

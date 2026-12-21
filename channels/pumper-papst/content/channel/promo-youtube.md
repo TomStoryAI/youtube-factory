@@ -22,7 +22,7 @@ nicht mehr Plattformen.
 - [ ] Titel-Schema: `[Hook/Stichwort] | Pumper Papst | Predigt 00X`
       (002 aktuell ohne Keyword: z. B. `Broses & Kreatin: Das gelobte Land ist ein Gym | Pumper Papst | Predigt 002`)
 - [ ] Erste Beschreibungszeile = Hook + Keyword, danach der Text aus dem Upload-Sheet,
-      Hashtags (#Shorts #Bodybuilding #Bibelparodie …) + Link zum anderen Short.
+      Hashtags (#Shorts #Bodybuilding #GymHumor #GymTok #FitnessHumor …; keine religiösen/bibelbezogenen Hashtags, siehe `docs/wiki/rules/hashtags-und-tags.md`) + Link zum anderen Short.
 - [ ] Cover in der YouTube-App wählen (Vorschläge in `upload/001.md` und `upload/002.md`).
 
 ## 3. Engagement-Loop (kostenlos, wirkt direkt aufs Ranking)

@@ -238,6 +238,62 @@ it('lists open Instagram comments and skips media without comments', async () =>
   expect(stats.youtube.warning).toContain('YouTube token unavailable');
 });
 
+it('picks the channel Instagram account when the token covers several accounts', async () => {
+  const seen: string[] = [];
+  const fetchImpl: FetchLike = async (input) => {
+    const url = new URL(input);
+    seen.push(url.pathname);
+    if (url.pathname.endsWith('/me/assigned_instagram_accounts')) {
+      return jsonResponse({
+        data: [
+          { id: 'IG1', username: 'pumperpapst' },
+          { id: 'IG2', username: 'wissenswalter' },
+        ],
+      });
+    }
+    if (url.pathname.endsWith('/IG2/media')) {
+      return jsonResponse({
+        data: [
+          {
+            id: 'm9',
+            permalink: 'https://www.instagram.com/reel/nine/',
+            caption: 'Tür-Effekt',
+            timestamp: '2026-12-21T10:38:50+0000',
+            comments_count: 1,
+          },
+        ],
+      });
+    }
+    if (url.pathname.endsWith('/m9/comments')) {
+      return jsonResponse({
+        data: [
+          { id: 'c90', text: 'Stimmt', username: 'fan', timestamp: '2026-12-21T11:00:00+0000', like_count: 1 },
+          { id: 'c91', text: 'Eigener Kommentar', username: 'wissenswalter', timestamp: '2026-12-21T11:01:00+0000', like_count: 0 },
+        ],
+      });
+    }
+    if (url.pathname.endsWith('/c90/replies')) {
+      return jsonResponse({ data: [] });
+    }
+    throw new Error(`unexpected ${url}`);
+  };
+
+  const stats = await collectComments({
+    youtubeToken: null,
+    instagramToken: 'ig-tok',
+    fetchImpl,
+    channelId: 'UC1',
+    tiktokAccount: 'wissenswalter',
+    instagramAccount: 'wissenswalter',
+    enabled: { youtube: false, instagram: true, tiktok: false },
+    tiktokCollector: async () => ({ comments: [], warning: null }),
+  });
+
+  expect(stats.instagram.warning).toBeNull();
+  expect(stats.instagram.comments.map((c) => c.id)).toEqual(['c90']);
+  expect(seen.some((path) => path.startsWith('/IG1'))).toBe(false);
+});
+
 it('reports per-platform warnings when tokens are missing and never throws', async () => {
   const fetchImpl: FetchLike = async () => {
     throw new Error('should not fetch');

@@ -14,7 +14,7 @@ Gott sprach zu Jona: „Jona. Cardio." Jona lief. Aber nicht zum Cardio. Er lief
 
 Predigt 007 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Bibelparodie #Jona #Cardio
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts #Cardio #Wheymen
 
 ## Instagram Reel
 
@@ -23,7 +23,7 @@ Predigt 007 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 > Drei Tage und drei Nächte im Bauch des Wals. Auf der Stelle. Das ist Cardio.
 > Und siehe: Jona hatte Beine. Wheymen.
 > Predigt 007 des Pumper Papstes. Neujahrsvorsatz 2027: Cardio.
-> #bodybuilding #gymtok #cardio #bibel #jona #gymhumor #meme #fitnesshumor #wheymen
+> #bodybuilding #gymtok #cardio #gymhumor #fitnesshumor #meme #wheymen #shorts
 
 ## TikTok
 
@@ -32,7 +32,7 @@ Predigt 007 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 > Drei Tage und drei Nächte im Bauch des Wals. Auf der Stelle. Das ist Cardio.
 > Und siehe: Jona hatte Beine. Wheymen.
 > Predigt 007 des Pumper Papstes. Neujahrsvorsatz 2027: Cardio.
-> #bodybuilding #gymtok #cardio #gymhumor #bibel #jona #meme #fitnesshumor #wheymen
+> #bodybuilding #gymtok #cardio #gymhumor #fitnesshumor #meme #wheymen #shorts
 
 ## Settings
 
@@ -45,7 +45,7 @@ Predigt 007 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 | Visibility | Schedule (pick a slot, 17–20 Uhr deutscher Zeit) |
 | Cover | 2160×3840 9:16, set in the YouTube mobile app |
 | Cover frame | ~0:01 (Jona, Lichtstrahl, Laufband) or ~0:32 (Beine-Reveal) |
-| Tags | Pumper Papst, Jona, Jona und der Wal, Cardio, Predigt 007, Bibelparodie, Bodybuilding Humor, Gym Humor, Neujahrsvorsatz, Wheymen, Shorts |
+| Tags | Pumper Papst, Cardio, Laufband, Fitness, Workout, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Neujahrsvorsatz, Wheymen, Shorts |
 | Playlist | Pumper Papst – Predigten |
 | Pinned comment | „Gott sprach: Cardio. Der Wal hat es durchgesetzt. Cardio oder Beintag — was sagt ihr? Und welche Geschichte soll Predigt 008 werden?" |
 

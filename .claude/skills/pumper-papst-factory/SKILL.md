@@ -230,6 +230,8 @@ ohne den ganzen Rest neu zu würfeln.
 
 `episodes/<id>-<slug>/upload.md` füllen: Titeloptionen, Beschreibung, Hashtags, Tags,
 Cover-Frames, empfohlener Titel, Einstellungen inkl. KI-Kennzeichnung.
+Hashtags und Tags: nur Gym-/Humor-/Marken-Begriffe, keine religiösen oder
+bibelbezogenen Suchbegriffe — siehe `docs/wiki/rules/hashtags-und-tags.md`.
 
 ```bash
 npm run episode:upload -- <id> --force

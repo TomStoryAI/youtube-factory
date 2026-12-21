@@ -14,7 +14,7 @@ Geschichten aus der Fibel: Gain und Able. Gott hatte Hunger und sprach: „Bring
 
 Predigt 006 des Pumper Papstes.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Bibelparodie #GainAndAble #Wheymen
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts #GainAndAble #Wheymen
 
 ## Instagram Reel
 
@@ -24,7 +24,7 @@ Predigt 006 des Pumper Papstes.
 > Da wurde Gain zornig. Der erste Mord geschah beim Bankdrücken. Wegen Salat.
 > Und siehe: Able schwebte als Engelchen ins Paradym, das heiligste und beste Gym. Gain bekam das Gainsmal. Wheymen.
 > Predigt 006 des Pumper Papstes.
-> #bodybuilding #gymtok #bibel #gymhumor #gains #wheymen #meme #fitnesshumor #bankdrücken #predigt
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #gains #wheymen #meme #bankdrücken #shorts
 
 ## TikTok
 
@@ -34,7 +34,7 @@ Predigt 006 des Pumper Papstes.
 > Da wurde Gain zornig. Der erste Mord geschah beim Bankdrücken. Wegen Salat.
 > Und siehe: Able schwebte als Engelchen ins Paradym, das heiligste und beste Gym. Gain bekam das Gainsmal. Wheymen.
 > Predigt 006 des Pumper Papstes.
-> #gymtok #bodybuilding #bibel #gymhumor #gains #wheymen #meme #fitnesshumor #bankdrücken #predigt
+> #gymtok #bodybuilding #gymhumor #fitnesshumor #gains #wheymen #meme #bankdrücken #shorts
 
 ## Settings
 
@@ -47,7 +47,7 @@ Predigt 006 des Pumper Papstes.
 | Visibility | Public (release today) |
 | Cover | Shorts-Thumbnail in YouTube Studio (Videodetails → Thumbnail): `work/cover.jpg` (1080×1920, 304 KB, aus Shot 13 — weinender Gain mit Thunfischsalat) |
 | Cover frame | ~1:16 (alter Gain mit leuchtendem Gainsmal, Dill-Gewand und Fisch-Pantoffeln) or ~0:38 (die fallende Langhantel) |
-| Tags | Pumper Papst, Gain & Able, Gain und Able, Predigt 006, Geschichten aus der Fibel, Thunfischsalat, Dill, Bankdrücken, Paradym, Gainsmal, Engelchen, Bibelparodie, Bodybuilding Humor, Gym Humor, Predigt, Shorts, Wheymen |
+| Tags | Pumper Papst, Gain & Able, Gain und Able, Geschichten aus der Fibel, Thunfischsalat, Dill, Bankdrücken, Paradym, Gainsmal, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Shorts, Wheymen |
 | Playlist | Die Fibel |
 | Pinned comment | „GESCHICHTEN AUS DER FIBEL: GAIN & ABLE. / Der erste Mord geschah beim Bankdrücken. Wegen Salat. 💪 / Predigt 005 (BROSES FINALE): https://www.youtube.com/shorts/LvgJW-kNfME" (in `work/post-release.json`) |
 | Post-Release | `work/post-release.json` → `npm run episode:postrelease -- 006` (Playlist, Kommentar + Anpinnen, Cover) |

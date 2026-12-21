@@ -47,12 +47,12 @@ Stand: 2026-12-14
 **002 TikTok / Reels:**
 > Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
 > Predigt 002 des Pumper Papstes. Wheymen.
-> #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #kreatin #gains #meme #shorts
 
 **001 TikTok / Reels:**
 > Gott sprach: „Noah. Pump mir eine Arche." Wer Leg Day skippt, wird von Gott geskippt.
 > Predigt 001 des Pumper Papstes.
-> #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
+> #bodybuilding #gymtok #neverSkipLegDay #gymhumor #fitnesshumor #meme #shorts
 
 ## 3. Meme-Seiten & Communities (kostenlose Reichweite durch andere)
 

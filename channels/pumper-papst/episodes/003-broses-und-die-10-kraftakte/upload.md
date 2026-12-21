@@ -16,7 +16,7 @@ Im Wutanfall warf Broses einen Busch ins Grillfeuer, und Gott sprach aus der Fla
 
 Predigt 003 des Pumper Papstes.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Bibelparodie
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts
 
 ## Instagram Reel
 
@@ -24,7 +24,7 @@ Predigt 003 des Pumper Papstes.
 > In Fitland hob Broses die verbotene Hantel. Darunter: Testo. Sein Volk wurde rot, laut und überpumpt — doch die Kraft blieb aus.
 > Gott sprach aus dem Grillfeuer: zehn Gebote. Broses konnte nicht lesen. Also machte er einen Wettkampf daraus.
 > Predigt 003 des Pumper Papstes. Teil 1 von 2.
-> #bodybuilding #gymtok #bibel #zehngebote #gymhumor #broses #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #meme #shorts
 
 ## TikTok
 
@@ -32,7 +32,7 @@ Predigt 003 des Pumper Papstes.
 > In Fitland hob Broses die verbotene Hantel. Darunter: Testo. Sein Volk wurde rot, laut und überpumpt — doch die Kraft blieb aus.
 > Gott sprach aus dem Grillfeuer: zehn Gebote. Broses konnte nicht lesen. Also machte er einen Wettkampf daraus.
 > Predigt 003 des Pumper Papstes. Teil 1 von 2.
-> #bodybuilding #gymtok #bibel #zehngebote #gymhumor #broses #meme #fitnesshumor
+> #bodybuilding #gymtok #gymhumor #fitnesshumor #broses #meme #shorts
 
 ## Settings
 
@@ -45,7 +45,7 @@ Predigt 003 des Pumper Papstes.
 | Visibility | Public (release today) |
 | Cover | 2160×3840 9:16, set in the YouTube mobile app |
 | Cover frame | ~1:16 (Broses zeigt auf die zehn Steinstücke, das zehnte leuchtet golden) or ~0:50 (Gott spricht aus der Flamme) or ~0:09 (Broses hält die goldene Spritze empor) |
-| Tags | Pumper Papst, Broses, 10 Gebote, Zehn Gebote, Testo, Bibelparodie, Bodybuilding Humor, Gym Humor, Predigt, Shorts, Fitland, Wheymen |
+| Tags | Pumper Papst, Broses, 10 Kraftakte, Zehn Kraftakte, Testo, Bodybuilding Humor, Gym Humor, GymTok, Fitness Humor, Shorts, Fitland, Wheymen |
 | Playlist | Pumper Papst – Predigten |
 | Pinned comment | „Teil 2 folgt, sobald der Herr es anordnet. Wheymen." |
 

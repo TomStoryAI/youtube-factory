@@ -47,6 +47,7 @@ Entscheidungen des Menschen zu Kommentarvorschlägen weiterentwickelt.
 * [Zielauswahl](rules/target-selection.md) - Nur deutschsprachige Videos; Mix aus Gym und allgemeiner Comedy; Erfolg laufend prüfen
 * [Skript-Treue](rules/skript-treue.md) - Kommentare müssen zu unseren Predigt-Skripten passen; keine beliebigen Kirchenwitze
 * [Feedback-Pflege](rules/feedback-pflege.md) - Alles Promo-Feedback wird im Wiki hinterlegt
+* [Keine religiösen Hashtags und Tags](rules/hashtags-und-tags.md) - Nur Gym-/Humor-/Marken-Hashtags; kein #Predigt, #Bibel, #Bibelparodie usw., damit gläubige Zuschauer den Kanal nicht versehentlich finden
 
 ## Entscheidungen
 

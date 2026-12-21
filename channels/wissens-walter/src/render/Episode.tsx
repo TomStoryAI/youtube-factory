@@ -13,6 +13,7 @@ import type { CaptionPage } from '../captions/group';
 import { Shot } from './Shot';
 import { Overlays } from './Overlays';
 import { CaptionOverlay } from './CaptionOverlay';
+import { AmbientLayer } from './AmbientLayer';
 
 export type EpisodeProps = Episode & { captions?: CaptionPage[] };
 
@@ -48,16 +49,30 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1c1917' }}>
-      {episode.shots.map((shot) => (
-        <Sequence
-          key={shot.id}
-          from={Math.round(shot.start * fps)}
-          durationInFrames={Math.round((shot.end - shot.start) * fps)}
-          premountFor={fps}
-        >
-          <Shot shot={shot} durationInFrames={Math.round((shot.end - shot.start) * fps)} />
-        </Sequence>
-      ))}
+      {episode.shots.map((shot, index) => {
+        const previous = index > 0 ? episode.shots[index - 1] : undefined;
+        const isLoopBack = shot.id.endsWith('-loop');
+        return (
+          <Sequence
+            key={shot.id}
+            from={Math.round(shot.start * fps)}
+            durationInFrames={Math.round((shot.end - shot.start) * fps)}
+            premountFor={fps}
+          >
+            <Shot
+              shot={shot}
+              durationInFrames={Math.round((shot.end - shot.start) * fps)}
+              globalStartFrame={Math.round(shot.start * fps)}
+              previousShot={isLoopBack ? previous : undefined}
+              previousDurationInFrames={
+                previous ? Math.round((previous.end - previous.start) * fps) : undefined
+              }
+              loopBack={isLoopBack}
+            />
+          </Sequence>
+        );
+      })}
+      <AmbientLayer />
       <Overlays overlays={allOverlays} />
       <CaptionOverlay pages={captions} />
     </AbsoluteFill>

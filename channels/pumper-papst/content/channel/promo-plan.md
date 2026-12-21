@@ -28,7 +28,7 @@ auf Reels oder YouTube. Ein Master-Render, drei Uploads.
    - Caption:
      > Das gelobte Land ist ein Gym. 🥩 Gott sprach: Iss Rind. Viel Rind.
      > Predigt 002 des Pumper Papstes. Wheymen.
-     > #bodybuilding #gymtok #gymhumor #bibel #kreatin #gains #meme #fitnesshumor
+     > #bodybuilding #gymtok #gymhumor #fitnesshumor #kreatin #gains #meme #shorts
    - **KI-Kennzeichnung aktivieren** (KI-generierte Bilder/Stimme).
 
 4. **Instagram-Account + 002 als Reel (10 Min)**
@@ -43,7 +43,7 @@ auf Reels oder YouTube. Ein Master-Render, drei Uploads.
   - Caption:
     > Gott sprach: „Noah. Pump mir eine Arche." Wer Leg Day skippt, wird von Gott geskippt.
     > Predigt 001 des Pumper Papstes.
-    > #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
+    > #bodybuilding #gymtok #neverSkipLegDay #gymhumor #fitnesshumor #meme #shorts
 - Beide Videos 17–20 Uhr deutscher Zeit posten.
 
 ## Tag 3–4 (20 Min)

@@ -16,21 +16,21 @@ eins für die Massephase. Doch dann kam einer in Skinny-Jeans.
 
 Predigt 01 des Pumper Papstes. Keine Pose. Nur Hingabe.
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts #Noah
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts
 
 ## Instagram Reel
 
 **Caption:**
 > Gott sprach: „Noah. Pump mir eine Arche." Wer Leg Day skippt, wird von Gott geskippt.
 > Predigt 001 des Pumper Papstes.
-> #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
+> #bodybuilding #gymtok #neverSkipLegDay #gymhumor #fitnesshumor #meme #shorts
 
 ## TikTok
 
 **Caption:**
 > Gott sprach: „Noah. Pump mir eine Arche." Wer Leg Day skippt, wird von Gott geskippt.
 > Predigt 001 des Pumper Papstes.
-> #bodybuilding #gymtok #neverSkipLegDay #bibel #gymhumor #meme #fitnesshumor
+> #bodybuilding #gymtok #neverSkipLegDay #gymhumor #fitnesshumor #meme #shorts
 
 ## Settings
 

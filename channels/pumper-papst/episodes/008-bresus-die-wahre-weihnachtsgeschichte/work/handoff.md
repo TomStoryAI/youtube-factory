@@ -4,9 +4,12 @@
 
 - **G1–G4 erledigt:** Skript V2, Charakter-Referenzen, 17 Shots, Voice, Captions, Timeline, Build, QA ok.
 - **Final:** `episodes/008-bresus-die-wahre-weihnachtsgeschichte/final.mp4`
-  — 1080×1920, 30 fps, 91,0 s, 113,9 MB, QA ok (−14 LUFS).
+  — 1080×1920, 30 fps, 91,0 s, 113,9 MB, QA ok (−14 LUFS). Am 2026-12-21 ohne
+  Anfangssound neu gebaut (Feedback: „nimm den anfangs sound RAUS aus dem
+  finalen video." — `choir` bei Shot 01 entfernt).
 - **G5-Upload:** offen (menschlicher Trigger „go"/„release" nötig). `upload.md` und
-  `work/upload.json` noch ausfüllen; danach Multi-Plattform-Release.
+  `work/upload.json` sind befüllt (2026-12-21, Hashtags/Tags ohne religiöse
+  Begriffe laut `docs/wiki/rules/hashtags-und-tags.md`); danach Multi-Plattform-Release.
 
 ## Skript (V2)
 
@@ -33,11 +36,13 @@
   86,62–87,33 s). Captions: `work/captions.json` (139 Wörter, 87 Seiten).
 - Timeline: `work/episode.json` (17 Shots, targetDuration 91).
 
-## Sounddesign (14 Dateien, je einmal; Quellen `work/audio/sfx/SOURCES.md`)
+## Sounddesign (13 Dateien, je einmal; Quellen `work/audio/sfx/SOURCES.md`)
+
+Shot 01 hat seit 2026-12-21 keinen SFX mehr (`choir` entfernt); erster Cue ist
+`boxing-bell` auf Shot 02 (3,55 s).
 
 | Shot | Cue(s) |
 |---|---|
-| 01 | `choir` (−10) |
 | 02 | `boxing-bell` (−12) — „letzter Pass" |
 | 03 | `strain-groan` (−10) |
 | 06 | `thunder` (−12) |
@@ -55,7 +60,8 @@ Openverse blieb am 2026-12-20 nach dem ersten Treffer (`sleigh-bells`) auf HTTP 
 
 ## Nächste Schritte
 
-1. G4-Review: `final.mp4` ansehen; bei Änderungen gezielt `episode:build -- 008 --force`,
-   danach `npm run qa -- 008`.
-2. G5: `upload.md` (YouTube-Metadaten + Instagram/TikTok-Captions) und `work/upload.json`
-   füllen, Dry-Runs, dann auf „go" YouTube → Instagram → TikTok.
+1. G4-Review: neues `final.mp4` (ohne Anfangssound) ansehen; bei Änderungen gezielt
+   `episode:build -- 008 --force`, danach `npm run qa -- 008`.
+2. G5-Vorbereitung: Dry-Runs `node tools/instagram-upload/upload.mjs 008 --dry-run`
+   und `node tools/tiktok-upload/upload.mjs 008 --dry-run` zeigen, dann auf „go"
+   YouTube → Instagram → TikTok.

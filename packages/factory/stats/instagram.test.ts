@@ -202,3 +202,55 @@ it('redacts the token from API error messages', async () => {
     /^(?!.*EAAsecret123).*Instagram API 400: bad \[redacted\]/,
   );
 });
+
+it('selects the channel account when the token covers several Instagram accounts', async () => {
+  const { fetchImpl, requests } = recordingFetch((url) => {
+    if (url.pathname.endsWith('/me/assigned_instagram_accounts')) {
+      return jsonResponse({
+        data: [
+          { id: 'IG1', username: 'pumperpapst' },
+          { id: 'IG2', username: 'wissenswalter' },
+        ],
+      });
+    }
+    if (url.pathname.endsWith('/IG2')) {
+      return jsonResponse({
+        username: 'wissenswalter',
+        followers_count: 0,
+        follows_count: 0,
+        media_count: 0,
+        biography: 'Wissen, das deinen Alltag erklärt.',
+        profile_picture_url: null,
+      });
+    }
+    if (url.pathname.endsWith('/IG2/media')) {
+      return jsonResponse({ data: [] });
+    }
+    throw new Error(`unexpected request ${url}`);
+  });
+
+  const stats = await collectInstagramStats({
+    token: 'tok',
+    fetchImpl,
+    accountUsername: '@wissenswalter',
+  });
+
+  expect(stats.profile.username).toBe('wissenswalter');
+  expect(stats.reels).toEqual([]);
+  expect(requests.some((request) => new URL(request.url).pathname.endsWith('/IG1'))).toBe(false);
+});
+
+it('fails clearly when the configured account is not assigned to the token', async () => {
+  const { fetchImpl } = recordingFetch((url) => {
+    if (url.pathname.endsWith('/me/assigned_instagram_accounts')) {
+      return jsonResponse({ data: [{ id: 'IG1', username: 'pumperpapst' }] });
+    }
+    throw new Error(`unexpected request ${url}`);
+  });
+
+  await expect(
+    collectInstagramStats({ token: 'tok', fetchImpl, accountUsername: 'wissenswalter' }),
+  ).rejects.toThrow(
+    'Instagram API: @wissenswalter is not assigned to the token (assigned: @pumperpapst)',
+  );
+});

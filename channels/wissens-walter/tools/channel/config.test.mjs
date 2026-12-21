@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newChannelTemplate, platformSession } from './config.mjs';
+import { channelFile, listChannelSlugs, newChannelTemplate, platformSession } from './config.mjs';
 
 const channel = {
   slug: 'wissens-walter',
@@ -41,6 +41,11 @@ describe('channel config', () => {
     const tt = platformSession(channel, 'tiktok', {});
     expect(tt.port).toBe(9230);
     expect(tt.account).toBe('wissenswalter');
+  });
+
+  it('finds channels/<slug>/channel.json at the monorepo level', () => {
+    expect(channelFile('wissens-walter')).toMatch(/channels[\\/]wissens-walter[\\/]channel\.json$/);
+    expect(listChannelSlugs()).toContain('wissens-walter');
   });
 
   it('lets IG_*/TT_*/YT_* env overrides win', () => {

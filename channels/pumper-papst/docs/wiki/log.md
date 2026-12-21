@@ -1,5 +1,27 @@
 # Log
 
+## 2026-12-21
+
+**Regel** [Keine religiösen Hashtags und Tags](rules/hashtags-und-tags.md)
+angelegt aus dem menschlichen Feedback (Originalwortlaut): „gucken dass für
+pumperpapst kein #predigt oder so kommt damit keine gläubigen menschen
+versehentlich den kanal finden. Das ist gymhumor mit bible humor es sollen aber
+keine tiefgläubigen katholiken hier reinfinden." — Nur Gym-/Humor-/Marken-
+Hashtags und -Tags; kein #Predigt, #Bibel, #Bibelparodie, #Gott, #Jesus,
+#Kirche, #ZehnGebote, #Jona, #Noah, #Weihnachten, #Weihnachtsgeschichte.
+Bereinigt: Kanalbeschreibung (Hashtag-Zeile), Upload-Sheet-Template, Predigt
+008 (`script.md`, `upload.md`, `work/upload.json`), 001–007 in Repo
+(`upload.md`, `work/upload.json`, Promo-Vorlagen) und live auf YouTube per
+Data API (`videos.update?part=snippet` für 001–007, verifiziert). Titel mit
+Serien-Marke „Predigt 00X" bleiben unverändert. Offen: alte IG/TikTok-Captions
+von 001–007 (nur manuell in der App editierbar). `draft`.
+
+**Produktion** Predigt 008: Anfangssound `choir` (Shot 01, 0,1 s) auf
+menschliches Feedback entfernt („nimm den anfangs sound RAUS aus dem finalen
+video."), Timeline neu gebaut, `final.mp4` mit `episode:build -- 008 --force`
+neu gebaut, `qa -- 008` ok. `upload.md` und `work/upload.json` für G5 befüllt
+(mit sauberen Hashtags/Tags); G5-Upload weiter offen.
+
 ## 2026-12-20
 
 **Produktion** Predigt 007 „Jona und das Cardio" auf allen drei Plattformen

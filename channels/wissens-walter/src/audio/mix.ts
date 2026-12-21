@@ -84,7 +84,11 @@ function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
     `${mixInputs.join('')}amix=inputs=${mixInputs.length}:normalize=0:duration=longest[premix]`,
   );
   parts.push('[premix]alimiter=limit=0.8:level=0[limited]');
-  parts.push(`[limited]${loudnormTarget(measured)}[aout]`);
+  parts.push(`[limited]${loudnormTarget(measured)}[loudnormed]`);
+  // loudnorm can overshoot its true-peak target on peaked material (and AAC
+  // adds intersample overshoot); a final sample-peak limiter with headroom
+  // keeps the delivered true peak safely below -1 dBTP.
+  parts.push('[loudnormed]alimiter=limit=0.65:level=0[aout]');
   return parts.join(';');
 }
 

@@ -19,7 +19,9 @@ export function buildUploadSheet(plan: EpisodePlan): string {
 
 <!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt ${plan.id} des Pumper Papstes." -->
 
-#PumperPapst #Bodybuilding #GymHumor #Shorts
+#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts
+
+<!-- Hashtags/Tags: nur Gym/Humor/Marke (#PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts, Charakter-/Episodengags). KEINE religiösen oder bibelbezogenen Hashtags/Tags (#Predigt, #Bibel, #Bibelparodie, #Gott, #Jesus, #Kirche, #ZehnGebote, #Jona, #Noah, #Weihnachten, #Weihnachtsgeschichte) — sonst finden gläubige Zuschauer den Kanal. Regel: docs/wiki/rules/hashtags-und-tags.md -->
 
 ## Instagram Reel
 

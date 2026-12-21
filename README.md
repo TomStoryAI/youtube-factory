@@ -39,8 +39,9 @@ zusätzlich sein eigenes Wiki unter `channels/<slug>/docs/wiki/index.md`.
 | Pysio | `channels/pysio/` | — | 2D-Cartoon-Kinderserie (ElevenLabs/Seedance) |
 | DeepSeeker | `channels/deepseeker/` (geplant) | — | nächster Test-Kanal |
 
-Jeder Kanal hat eine eigene `README.md`, eigene `package.json`-Scripts und ein
-`channel.json` (bzw. `channels/<slug>/channel.json`), über das die Factory ihn findet.
+Jeder Kanal liegt unter `channels/<slug>/`; die Factory findet ihn über
+`channels/<slug>/channel.json` (pumper-papst, wissens-walter). Pysio hat noch keine
+`channel.json` und ist daher noch nicht im Dashboard angebunden.
 
 ## Befehle (Repo-Root)
 

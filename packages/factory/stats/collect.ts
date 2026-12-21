@@ -113,10 +113,11 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
       })()
     : null;
 
+  const instagramAccount = (channel.config.instagram?.account ?? '').trim().replace(/^@/, '');
   const instagramTask = caps.instagram
     ? (async () => {
         if (instagramTokenError) throw new Error(instagramTokenError);
-        return collectInstagramStats({ token: instagramToken, fetchImpl });
+        return collectInstagramStats({ token: instagramToken, fetchImpl, accountUsername: instagramAccount });
       })()
     : null;
 
@@ -143,6 +144,7 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
     instagramToken,
     channelId: channel.config.youtube?.channelId ?? '',
     tiktokAccount,
+    instagramAccount,
     enabled: { youtube: caps.youtube, instagram: caps.instagram, tiktok: caps.tiktok },
     root,
     fetchImpl,

@@ -165,7 +165,6 @@ Datei einmal (15 Einsätze), Quellen in `work/audio/sfx/SOURCES.md`:
 
 | Shot | Cue | Klang |
 |---|---|---|
-| 01 | `choir` (−10) | feierlicher Chor auf den Weihnachts-Hook |
 | 02 | `boxing-bell` (−12) | Ringglocke auf „letzter Pass" (Gym-Runde) |
 | 03 | `strain-groan` (−10) | Maria stöhnt beim Pumpen |
 | 06 | `thunder` (−12) | Grollen unter Gabriels Stimme |
@@ -178,6 +177,13 @@ Datei einmal (15 Einsätze), Quellen in `work/audio/sfx/SOURCES.md`:
 | 15 | `sniff` (−12, +2,8 s) | Schnuppern an „Wheyrauch." |
 | 17 | `sleigh-bells` (−10, +0,05 s) + `bass-drop` (−6, +2,8 s) | Schlittenglocken auf „Frohe Wheynachten." + Drop nach „Wheymen." |
 
+- **Anfangssound entfernt (2026-12-21):** Menschliches Feedback (Originalwortlaut):
+  „nimm den anfangs sound RAUS aus dem finalen video." → `choir` bei Shot 01
+  (0,1 s, −10 dB) aus `plan.json` entfernt, `episode:timeline -- 008 --force`,
+  `episode:build -- 008 --force`, QA ok. Shot 01 ist jetzt ohne SFX; der erste
+  hörbare Cue ist `boxing-bell` auf Shot 02 (3,55 s). Es bleiben 13 Cue-Dateien,
+  jede einmal. Lehre: Ein feierlicher Chor am Anfang ist kein Witz-Sound — der
+  Hook trägt hier Bild, Text und Orchestermusik allein.
 - **Openverse 429 (Fact, 2026-12-20):** `tools/fetch-sfx.mjs` bekam bei
   sechs Suchen in Folge HTTP 429; auch einzelne Wiederholungen nach Minuten
   blieben 429. `sleigh-bells` kam als einziger frischer Cue durch; der Rest
