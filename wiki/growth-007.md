@@ -5,11 +5,11 @@ description: Analyse der ersten fünf Predigten über alle Plattformen und die d
 tags: [factory, growth, analyse, hook, predigt-007]
 sources:
   - id: dashboard-2026-12-19
-    resource: repo:src/stats/collect.ts
+    resource: repo:channels/pumper-papst/src/stats/collect.ts
   - id: hooks
-    resource: repo:docs/wiki/factory/hooks.md
+    resource: repo:wiki/hooks.md
   - id: ep007-success
-    resource: repo:episodes/007-jona-und-das-cardio/work/success.md
+    resource: repo:channels/pumper-papst/episodes/007-jona-und-das-cardio/work/success.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-19T12:20:00Z"
@@ -106,7 +106,7 @@ eigenständige Mikro-Predigt mit „Gott sprach zu …"-Hook.
 
 Baseline sind 004/005 (die beiden letzten Veröffentlichungen) sowie 001 als
 Best Case. Details, Schwellen und Prüfbefehl stehen in
-[`episodes/007-jona-und-das-cardio/work/success.md`](../../episodes/007-jona-und-das-cardio/work/success.md).
+[`episodes/007-jona-und-das-cardio/work/success.md`](../channels/pumper-papst/episodes/007-jona-und-das-cardio/work/success.md).
 Kurz, 72 h nach Veröffentlichung über `collectDashboard()`:
 
 - **TikTok:** > 400 Views (raus aus dem 231–256-Seed-Pool) **und** Like-Rate ≥ 6,0 % (zurück auf 001–003-Niveau).

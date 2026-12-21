@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveEpisodeFolder } from '../episodes/paths';
-import { collectForProject } from '../../../youtube-factory/stats/collect';
+import { collectForProject } from '../../../../packages/factory/stats/collect';
 import { evaluateSuccess, type SuccessConfig } from '../stats/success';
 
 const id = process.argv[2];

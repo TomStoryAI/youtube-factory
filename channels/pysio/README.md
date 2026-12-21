@@ -5,7 +5,11 @@ marchewka? / Wo ist meine Karotte?** (Polnisch + Deutsch, mit Untertiteln).
 
 Produziert wird über **ElevenLabs** (Seedance 2.5 Video-Generierung; Stimmen/Untertitel später).
 Alte Remotion-/Puppet-/South-Park-Experimente sind archiviert unter
-`<repo>\pysio-archive-2026-12-18\` und werden nicht weitergeführt.
+`<repo>\archive\pysio-2026-12-18\` und werden nicht weitergeführt.
+
+Geteiltes Wissen über alle Kanäle (Hooks, Release, Plattformen, Context-Sparen) liegt im
+Wiki auf Repo-Ebene: [`../../wiki/index.md`](../../wiki/index.md); das Kanal-Wiki unter
+[`docs/wiki/index.md`](docs/wiki/index.md).
 
 ## Aktueller Stand (2026-12-18, V4 mit Küche + Logik-Brücken)
 

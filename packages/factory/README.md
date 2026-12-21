@@ -1,25 +1,29 @@
 # YouTube Factory
 
-Shared multi-channel dashboard for the Shorts channels that live next to this folder
+Shared multi-channel dashboard for the Shorts channels in this repo under `channels/`
 (currently `pumper-papst` and `wissens-walter`). The factory owns the dashboard server,
 page, stats collectors and comment-reply logic **once**; every channel is just data
 (config + optional voice + tokens in its own project folder).
 
 ## Layout
 
-At the highest level, the factory sits next to its channels:
+The factory is a package in the YouTube Factory monorepo; channels sit under `channels/`
+and the shared knowledge lives in `wiki/`:
 
 ```text
 <repo>\
-  youtube-factory/   shared dashboard, stats, comments, OAuth tooling
-  pumper-papst/      channel project
-  wissens-walter/    channel project
+  wiki/                      shared knowledge (OKF wiki)
+  channels/
+    pumper-papst/            channel project
+    wissens-walter/          channel project
+  packages/
+    factory/                 this package
 ```
 
 Inside the factory, every component is a top-level folder (no `src/` nesting):
 
 ```text
-youtube-factory/
+packages/factory/
   channels/      discovery + channel.json parsing + capabilities
   dashboard/     server.ts, page.html (+ tests)
   cli/           dashboard.ts (server + --channel), youtube-auth.ts (per-channel OAuth)
@@ -37,8 +41,8 @@ youtube-factory/
 
 ```bash
 npm run dashboard
-# or from a channel project:
-cd ../pumper-papst && npm run dashboard
+# or from a channel project (from the repo root):
+cd channels/pumper-papst && npm run dashboard
 ```
 
 - Opens `http://127.0.0.1:4317` (local only). Flags: `--port <n>` (or `DASHBOARD_PORT`),
@@ -46,14 +50,15 @@ cd ../pumper-papst && npm run dashboard
 - The header has one tab per discovered channel; the selected channel lives in the URL
   as `?channel=<slug>`.
 - `node_modules` in this folder is a directory junction to
-  `../pumper-papst/node_modules`; `npm install` here also works.
+  `../../channels/pumper-papst/node_modules`; `npm install` here also works.
 
 ## Channel discovery
 
-Every sibling folder of `youtube-factory` that contains channel config is a channel:
+Every folder under `channels/` (two levels up from this package) that contains channel
+config is a channel:
 
-1. `<project>/channel.json` → one channel (canonical layout: one channel per sibling
-   project — recommended for every new channel).
+1. `<project>/channel.json` → one channel (canonical layout: one channel per channel
+   folder — recommended for every new channel).
 2. Otherwise every `<project>/channels/*/channel.json` → one channel per config, all
    sharing that project's `content/`, `.secrets/` and `docs/wiki/` (studio layout used by
    `wissens-walter`).
@@ -91,7 +96,7 @@ and errors are `null`, and the page shows "Not connected yet" / hides the promo 
 
 ### New-channel checklist
 
-1. Create a sibling folder next to `youtube-factory` (e.g. `mein-kanal/`).
+1. Create a folder under `channels/` (e.g. `channels/mein-kanal/`).
 2. Add `channel.json` with `slug`, `name`, `handle` and the platform blocks as they go
    live (`status: "todo"` for platforms that are not connected yet).
 3. Optional: `content/comments/voice.md` with the channel's reply voice/examples.
@@ -121,4 +126,4 @@ npx tsc --noEmit
 npx vitest run
 ```
 
-Run both in `youtube-factory/` and in each channel project.
+Run both here and in each channel project, or `npm run check` at the monorepo root.

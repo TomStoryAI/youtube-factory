@@ -7,7 +7,7 @@ sources:
   - id: human-2026-12-18
     resource: chat:2026-12-18
   - id: plan-006
-    resource: repo:episodes/006-gain-able/work/plan.json
+    resource: repo:channels/pumper-papst/episodes/006-gain-able/work/plan.json
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-18T11:50:00Z"
@@ -48,4 +48,4 @@ Menschliches Feedback vom 2026-12-18 (Originalwortlaut):
 - `gain`: `content/bible/gain/01-front.png`, `content/bible/gain/02-double-biceps.png`
 - `able`: `content/bible/able/01-front.png`, `content/bible/able/02-double-biceps.png`
 
-Siehe auch [Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md).
+Siehe auch [Gemini-Bilder über Nano Banana (CDP)](/gemini-bilder.md).

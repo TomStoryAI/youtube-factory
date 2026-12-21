@@ -1,1 +1,1 @@
-export * from '../../../youtube-factory/youtube/auth';
+export * from '../../../../packages/factory/youtube/auth';

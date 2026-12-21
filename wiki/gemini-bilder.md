@@ -5,9 +5,9 @@ description: Was beim Generieren der Shot-Bilder über Gemini Web / Nano Banana 
 tags: [factory, images, gemini, nano-banana]
 sources:
   - id: shotgen
-    resource: repo:tools/gemini-cdp/shotgen.mjs
+    resource: repo:channels/pumper-papst/tools/gemini-cdp/shotgen.mjs
   - id: gemini-readme
-    resource: repo:tools/gemini-cdp/README.md
+    resource: repo:channels/pumper-papst/tools/gemini-cdp/README.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-17T17:10:00Z"

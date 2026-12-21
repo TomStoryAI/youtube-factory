@@ -41,7 +41,7 @@ function listDirectories(dir: string): string[] {
 
 export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult {
   const factoryRoot = resolve(options.factoryRoot ?? FACTORY_ROOT);
-  const channelsDir = resolve(options.channelsDir ?? resolve(factoryRoot, '..'));
+  const channelsDir = resolve(options.channelsDir ?? resolve(factoryRoot, '..', '..', 'channels'));
   const channels: ChannelInfo[] = [];
   const errors: string[] = [];
   const bySlug = new Map<string, ChannelInfo>();

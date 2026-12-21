@@ -7,9 +7,9 @@ sources:
   - id: human-2026-12-20
     resource: chat:2026-12-20
   - id: ep008-flow
-    resource: repo:episodes/008-bresus-die-wahre-weihnachtsgeschichte/
+    resource: repo:channels/pumper-papst/episodes/008-bresus-die-wahre-weihnachtsgeschichte/
   - id: gemini-bilder
-    resource: repo:docs/wiki/factory/gemini-bilder.md
+    resource: repo:wiki/gemini-bilder.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-20T14:30:00Z"
@@ -35,7 +35,7 @@ Menschliches Feedback vom 2026-12-20 (Originalwortlaut):
    Thumbnails reicht für den Erstcheck; Einzelbild nur bei Verdacht.
 3. **Charakter-Sheets mit 8 Posen geschrieben.** Für eine kurze
    Einzelgeschichte werden laut
-   [Charakter-Referenzen](/factory/charakter-referenzen.md) höchstens 2
+   [Charakter-Referenzen](/charakter-referenzen.md) höchstens 2
    Referenzen gebraucht (hier reichte `01-front.png`). Trotzdem wurden 5 × 8
    lange Prompt-Blöcke als „Vorrat" geschrieben — das sind tausende
    Output-Tokens für Text, der nie generiert wird.
@@ -88,5 +88,5 @@ Menschliches Feedback vom 2026-12-20 (Originalwortlaut):
   („Shots x/17 fertig"), keine langen Wiederholungen bereits gezeigter
   Inhalte.
 
-Siehe auch [Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) und
-[Factory-Lessons pflegen](/factory/lessons.md).
+Siehe auch [Gemini-Bilder über Nano Banana (CDP)](/gemini-bilder.md) und
+[Factory-Lessons pflegen](/lessons.md).

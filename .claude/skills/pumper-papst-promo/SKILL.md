@@ -1,17 +1,20 @@
 ---
 name: pumper-papst-promo
-description: Use when promoting Pumper Papst with YouTube comments — maintain the OKF humor wiki in docs/wiki, find target videos, draft German comments in the channel's voice, review/post them through content/promo/queue.md, and fold decisions back into the wiki.
+description: Use when promoting Pumper Papst with YouTube comments — maintain the OKF humor wiki in channels/pumper-papst/docs/wiki, find target videos, draft German comments in the channel's voice, review/post them through channels/pumper-papst/content/promo/queue.md, and fold decisions back into the wiki (shared learnings go to wiki/ at the repo root).
 ---
 
 # Pumper Papst — Promo Comments & Humor Wiki
 
-Alle Befehle im Repo-Root ausführen. Dieses Skill orchestriert die
-AI-Schritte (Wiki pflegen, Ziele wählen, Kommentare entwerfen, lernen);
-die CLIs unter `src/cli/promo-*.ts` erledigen alles Deterministische
-(Suche, Guardrails, Posten, OKF-Validierung).
+Alle Befehle im Kanalordner `channels/pumper-papst/` ausführen (alle Pfade in
+diesem Skill sind relativ dazu). Dieses Skill orchestriert die AI-Schritte
+(Wiki pflegen, Ziele wählen, Kommentare entwerfen, lernen); die CLIs unter
+`src/cli/promo-*.ts` erledigen alles Deterministische (Suche, Guardrails,
+Posten, OKF-Validierung).
 
 Vorher lesen: `docs/wiki/index.md`, `docs/wiki/voice/`, `docs/wiki/rules/`,
-`content/promo/config.json`.
+`content/promo/config.json`. Geteiltes Wissen über alle Kanäle (Hooks, Release,
+Context-Sparen) liegt im Repo-Root unter `wiki/` — erst `wiki/index.md`, dann
+nur die nötigen Seiten lesen.
 
 ## Harte Gates
 
@@ -126,7 +129,7 @@ description: Ein Satz, der das Konzept erklärt.
 tags: [voice]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
 generated:
   by: claude-code/<model-id>
   at: "2026-12-15T10:00:00Z"

@@ -1,1 +1,1 @@
-export * from '../../../youtube-factory/promo/history';
+export * from '../../../../packages/factory/promo/history';

@@ -5,11 +5,11 @@ description: Was beim automatischen TikTok-Upload über TikTok Studio Web zu bea
 tags: [factory, release, tiktok]
 sources:
   - id: tiktok-uploader
-    resource: repo:tools/tiktok-upload/upload.mjs
+    resource: repo:channels/pumper-papst/tools/tiktok-upload/upload.mjs
   - id: tiktok-readme
-    resource: repo:tools/tiktok-upload/README.md
+    resource: repo:channels/pumper-papst/tools/tiktok-upload/README.md
   - id: tiktok-config
-    resource: repo:content/tiktok/config.json
+    resource: repo:channels/pumper-papst/content/tiktok/config.json
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-16T15:32:09Z"
@@ -76,4 +76,4 @@ Das Tool wartet den Upload ab, setzt die Caption, aktiviert die
 KI-Kennzeichnung, klickt „Veröffentlichen", löst den Permalink auf, prüft per
 oEmbed und schreibt den `publish`-Record.
 
-Siehe auch [Ein Go für alle Plattformen](/factory/multi-platform-release.md).
+Siehe auch [Ein Go für alle Plattformen](/multi-platform-release.md).

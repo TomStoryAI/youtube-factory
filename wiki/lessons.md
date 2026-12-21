@@ -7,7 +7,7 @@ sources:
   - id: factory-skill
     resource: repo:.claude/skills/pumper-papst-factory/SKILL.md
   - id: feedback-rule
-    resource: repo:docs/wiki/rules/feedback-pflege.md
+    resource: repo:channels/pumper-papst/docs/wiki/rules/feedback-pflege.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-16T15:32:09Z"
@@ -50,31 +50,31 @@ festgehalten — nicht nur im Chat.
   browser".
 - **Witz-Hygiene:** Rind und andere Gags nicht endlos wiederholen; „Und siehe:"
   nie wieder verwenden. Details und Originalwortlaut in
-  [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/factory/skript-wiederholungen.md)
+  [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/skript-wiederholungen.md)
   (Mensch 2026-12-20).
 - **Context sparen:** Gezielt lesen (Grep/Read-Ausschnitt), Bilder per
   Thumbnail-Montage prüfen, Charakter-Sheets auf die gebrauchten Posen kürzen,
   Tool-Outputs begrenzen. Analyse und Regeln in
-  [Context und Token sparen](/factory/context-und-token-sparen.md)
+  [Context und Token sparen](/context-und-token-sparen.md)
   (Mensch 2026-12-20).
 - **Eigene Chrome-Instanz pro Claude-Session:** Port 9222 nie mit einer anderen
   Session (z. B. wissens-walter) teilen — sonst klauen sich die Sessions den
   Chrome und den aktiven Kanal. Eigene Instanz mit eigenem Profil/Port starten
   und `YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT` setzen. Details und
-  Originalwortlaut in [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+  Originalwortlaut in [Ein Go für alle Plattformen](/multi-platform-release.md)
   (Mensch 2026-12-20).
 
 ## Bisherige Factory-Konzepte
 
-- [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
-- [TikTok-Release](/factory/tiktok-release.md)
-- [Kommentare auf eigenen Videos](/factory/own-comments.md)
-- [Hook-Recherche und Hook-Bau](/factory/hooks.md)
-- [Zuschauerwachstum — Predigt 007](/factory/growth-007.md)
-- [Sounddesign in der Factory](/factory/sound-design.md)
-- [Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md)
-- [Timeline, Overlays und episode.json](/factory/timeline-und-overlays.md)
-- [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/factory/skript-wiederholungen.md)
-- [Context und Token sparen](/factory/context-und-token-sparen.md)
+- [Ein Go für alle Plattformen](/multi-platform-release.md)
+- [TikTok-Release](/tiktok-release.md)
+- [Kommentare auf eigenen Videos](/own-comments.md)
+- [Hook-Recherche und Hook-Bau](/hooks.md)
+- [Zuschauerwachstum — Predigt 007](/growth-007.md)
+- [Sounddesign in der Factory](/sound-design.md)
+- [Gemini-Bilder über Nano Banana (CDP)](/gemini-bilder.md)
+- [Timeline, Overlays und episode.json](/timeline-und-overlays.md)
+- [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/skript-wiederholungen.md)
+- [Context und Token sparen](/context-und-token-sparen.md)
 
-Siehe auch [Feedback-Pflege](/rules/feedback-pflege.md).
+Siehe auch [Feedback-Pflege](../channels/pumper-papst/docs/wiki/rules/feedback-pflege.md).

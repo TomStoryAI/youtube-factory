@@ -7,7 +7,7 @@ sources:
   - id: human-2026-12-20
     resource: chat:2026-12-20
   - id: ep008-script
-    resource: repo:episodes/008-bresus-die-wahre-weihnachtsgeschichte/script.md
+    resource: repo:channels/pumper-papst/episodes/008-bresus-die-wahre-weihnachtsgeschichte/script.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-20T15:00:00Z"
@@ -56,5 +56,5 @@ Menschliches Feedback vom 2026-12-20 (Originalwortlaut):
 - „Und siehe: Da war Bresus." → „Und da war er. Bresus.";
   „Und siehe: Bresus wurde …" → „Bresus sollte der krasseste Bodybuilder aller Zeiten werden."
 
-Siehe auch [Factory-Lessons pflegen](/factory/lessons.md) und
-[Was zu vermeiden ist](/rules/avoid.md).
+Siehe auch [Factory-Lessons pflegen](/lessons.md) und
+[Was zu vermeiden ist](../channels/pumper-papst/docs/wiki/rules/avoid.md).

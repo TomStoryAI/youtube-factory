@@ -256,17 +256,18 @@ it('parses structuredOutput, trims and caps suggestion text', () => {
 it('builds the system prompt from wiki voice rules without frontmatter', () => {
   const root = tempRoot();
   mkdirSync(join(root, 'docs', 'wiki', 'voice'), { recursive: true });
-  mkdirSync(join(root, 'docs', 'wiki', 'factory'), { recursive: true });
+  mkdirSync(join(root, 'shared-wiki'), { recursive: true });
   writeFileSync(
     join(root, 'docs', 'wiki', 'voice', 'tone.md'),
     '---\ntype: Humor Rule\n---\nWheymen ist der Ton.\n',
   );
   writeFileSync(
-    join(root, 'docs', 'wiki', 'factory', 'own-comments.md'),
+    join(root, 'shared-wiki', 'own-comments.md'),
     '---\ntype: own\n---\n# Eigene\n\n## Beispiele aus der Praxis\n\nGenesis 1337\n\n## Andere\n\nIgnoriert\n',
   );
 
-  const prompt = buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: root });
+  const sharedWikiDir = join(root, 'shared-wiki');
+  const prompt = buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: root, sharedWikiDir });
   expect(prompt).toContain('Pumper Papst');
   expect(prompt).toContain('Wheymen');
   expect(prompt).toContain('Genesis 1337');
@@ -275,7 +276,7 @@ it('builds the system prompt from wiki voice rules without frontmatter', () => {
   expect(prompt).toContain('JSON');
 
   expect(
-    buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: 'does/not/exist' }),
+    buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: 'does/not/exist', sharedWikiDir }),
   ).toContain('Pumper Papst');
   expect(commentKey('youtube', 'c1')).toBe('youtube:c1');
 });
@@ -285,13 +286,21 @@ it('appends the per-channel voice file to the system prompt', () => {
   mkdirSync(join(root, 'content', 'comments'), { recursive: true });
   writeFileSync(join(root, 'content', 'comments', 'voice.md'), 'Trockener Prediger-Ton\n');
 
-  const prompt = buildSystemPrompt({ channelName: 'Pumper Papst', projectRoot: root });
+  const prompt = buildSystemPrompt({
+    channelName: 'Pumper Papst',
+    projectRoot: root,
+    sharedWikiDir: join(root, 'no-shared-wiki'),
+  });
   expect(prompt).toContain('Trockener Prediger-Ton');
 });
 
 it('builds a generic prompt for another channel without voice or wiki files', () => {
   const root = tempRoot();
-  const prompt = buildSystemPrompt({ channelName: 'Wissens-Walter', projectRoot: root });
+  const prompt = buildSystemPrompt({
+    channelName: 'Wissens-Walter',
+    projectRoot: root,
+    sharedWikiDir: join(root, 'no-shared-wiki'),
+  });
   expect(prompt).toContain('Wissens-Walter');
   expect(prompt).not.toContain('Pumper Papst');
   expect(prompt).not.toContain('Prediger');

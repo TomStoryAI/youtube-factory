@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateSuccess, type SuccessConfig } from './success';
-import type { DashboardData } from '../../../youtube-factory/stats/types';
+import type { DashboardData } from '../../../../packages/factory/stats/types';
 
 const config: SuccessConfig = {
   episodeId: '007',

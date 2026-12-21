@@ -7,9 +7,9 @@ sources:
   - id: factory-skill
     resource: repo:.claude/skills/pumper-papst-factory/SKILL.md
   - id: tiktok-uploader
-    resource: repo:tools/tiktok-upload/upload.mjs
+    resource: repo:channels/pumper-papst/tools/tiktok-upload/upload.mjs
   - id: tiktok-history
-    resource: repo:content/tiktok/history.jsonl
+    resource: repo:channels/pumper-papst/content/tiktok/history.jsonl
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-16T15:32:09Z"
@@ -125,5 +125,5 @@ alle 3 sources."
   `@pumperpapst` auf TikTok eingeloggt. Port 9222 nicht mit einer anderen
   Claude-Session teilen.
 
-Siehe auch [TikTok-Release](/factory/tiktok-release.md) und
-[Factory-Lessons pflegen](/factory/lessons.md).
+Siehe auch [TikTok-Release](/tiktok-release.md) und
+[Factory-Lessons pflegen](/lessons.md).

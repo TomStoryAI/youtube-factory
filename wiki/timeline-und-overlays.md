@@ -5,11 +5,11 @@ description: Wie work/episode.json, Endcard-Overlays, targetDuration und SFX-Pat
 tags: [factory, timeline, overlays, episode-json]
 sources:
   - id: timeline-code
-    resource: repo:src/episodes/timeline.ts
+    resource: repo:channels/pumper-papst/src/episodes/timeline.ts
   - id: plan-schema
-    resource: repo:src/episodes/plan.ts
+    resource: repo:channels/pumper-papst/src/episodes/plan.ts
   - id: episode-timeline-cli
-    resource: repo:src/cli/episode-timeline.ts
+    resource: repo:channels/pumper-papst/src/cli/episode-timeline.ts
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-17T17:10:00Z"

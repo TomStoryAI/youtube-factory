@@ -9,14 +9,14 @@ zu Predigt 006 und Cover aus Shot 01 per `post-release` 4/4), Instagram
 https://www.instagram.com/pumperpapst/reel/DhLSSh7o7rv/, TikTok
 https://www.tiktok.com/@pumperpapst/video/7721397399364619542 (oEmbed 200,
 KI-Label an). `comments:list` danach: 0 offene Threads. Lessons in
-[Ein Go für alle Plattformen](/factory/multi-platform-release.md): eigene
+[Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md): eigene
 Chrome-Instanz pro Claude-Session (`YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT`),
 Kanalwechsel auf Pumper Papst nach manuellem Google-Login, Instagram-reCAPTCHA
 im frischen Profil, schwacher Instagram-Login-Check, YouTube-Upload landete
 als „Entwurf" und musste über „Entwurf bearbeiten" → Sichtbarkeit → Öffentlich
 → Veröffentlichen fertiggestellt werden.
 
-**Konzept** [Context und Token sparen](/factory/context-und-token-sparen.md)
+**Konzept** [Context und Token sparen](../../../../wiki/context-und-token-sparen.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „analysiere für
 nächstes Mal auch wo wir token sparen können und optimiere den flow auf den
 context." — Analyse des 008-Laufs: große Wiki-Seiten komplett gelesen, 22
@@ -27,7 +27,7 @@ Grep/Read-Ausschnitt lesen, Thumbnail-Montage für den QA-Blick, Charakter-Sheet
 auf gebrauchte Posen kürzen, ASCII-only in Shell-Kommandos, Outputs per
 `tail`/`head` begrenzen, `.cache`-Helfer wiederverwenden. `draft`.
 
-**Konzept** [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/factory/skript-wiederholungen.md)
+**Konzept** [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](../../../../wiki/skript-wiederholungen.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „wichtig ist auch
 für die Zukunft, dass wir nicht wieder das Rind benutzen oder permanent die
 gleichen Witze. Das heißt, das mit dem Rind kann eigentlich auch mal ein
@@ -39,7 +39,7 @@ wiederholen, „Und siehe:"/„Siehe:" nie wieder verwenden. In Predigt 008
 Magerquark statt Rind, „Und da war er. Bresus." / „Bresus sollte der krasseste
 Bodybuilder aller Zeiten werden." `draft`.
 
-**Konzept** [Kanal-Analyse 2026-12-20](/factory/analyse-2026-12-20.md)
+**Konzept** [Kanal-Analyse 2026-12-20](../../../../wiki/analyse-2026-12-20.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „neue analyse der
 shorts videos. wie läuft der kanal im vergleich zu allen anderen. werden wir
 jemals geld einnehmen?" — Frische Zahlen (`collectDashboard`, 12:15 UTC):
@@ -55,7 +55,7 @@ erster Euro über Sponsoring ab 5k–10k Followern. Gates 31.01. und 31.03.2027.
 
 ## 2026-12-19
 
-**Konzept** [Marketing-Strategie 100k Views](/factory/marketing-100k.md)
+**Konzept** [Marketing-Strategie 100k Views](../../../../wiki/marketing-100k.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „Ich will dass du
 für pumperpapst wie ein marketing experte denkst. wir haben schon einige
 shorts wie kiregen wir 100tausende views da drauf??" — Kurzurteil: das
@@ -87,20 +87,20 @@ https://www.tiktok.com/@pumperpapst/video/7721014340132064534. 0 offene
 Kommentare direkt danach. Menschliches Review-Feedback (Originalwortlaut):
 „ok bei ca sekunde 40 is son nerviges ringring mach das noch weg son klingeln
 oder so." → `shimmer` (43,64 s) entfernt, neu gebaut, QA ok. Lessons in
-[Sounddesign in der Factory](/factory/sound-design.md) (`shimmer` nicht mehr
-verwenden) und [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+[Sounddesign in der Factory](../../../../wiki/sound-design.md) (`shimmer` nicht mehr
+verwenden) und [Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md)
 (npm schluckt `--dry-run`; echte Dry-Runs direkt per `node tools/.../upload.mjs
 <id> --dry-run`) ergänzt. `draft`.
 
-**Konzept** Feedback für alle Episoden in [Factory-Lessons pflegen](/factory/lessons.md)
+**Konzept** Feedback für alle Episoden in [Factory-Lessons pflegen](../../../../wiki/lessons.md)
 aufgenommen (Originalwortlaut): „feedback to save into all episodes when
 contact is ready always open in browser" → Kontaktbogen
 (`episodes/<id>-<slug>/work/shots/contact.html`) nach `npm run contact -- <id>`
 sofort im Browser öffnen. `draft`.
 
-**Konzept** [Zuschauerwachstum — Predigt 007](/factory/growth-007.md) angelegt:
+**Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
 
-**Konzept** [Zuschauerwachstum — Predigt 007](/factory/growth-007.md) angelegt:
+**Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
 View-Analyse 001–005 über alle Plattformen (collectDashboard, 12:20 UTC).
 Befund: 001 (direkter Gottesspruch, 58 s) ist der einzige Ausreißer (YouTube 181
 Views, Instagram 1058 Views / 33 Shares); 004/005 fallen auf 0 IG-Shares und
@@ -127,16 +127,16 @@ Instagram `https://www.instagram.com/pumperpapst/reel/DhGZ3fdIO1p/`,
 TikTok `https://www.tiktok.com/@pumperpapst/video/7720716018695277846`.
 Lesson: YouTube-Vorabprüfungs-Dialog „Trotzdem veröffentlichen" muss im offenen
 Studio-Tab geklickt werden, sonst bleibt das Video privat →
-[Ein Go für alle Plattformen](/factory/multi-platform-release.md) ergänzt.
+[Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md) ergänzt.
 `draft`.
 
 **Konzept** Fortschrittsmeldung bei Bildgenerierung: Mensch „merke dir bei der
 bildgenerierung mir immer zu sagen wie weit du bist" → in
-[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) als Regel
+[Gemini-Bilder über Nano Banana (CDP)](../../../../wiki/gemini-bilder.md) als Regel
 ergänzt (bei jeder Statusmeldung: fertige Shots / gesamt, laufender Shot,
 Retries, Rohbild-Pfad). `draft`.
 
-**Konzept** [Charakter-Referenzen für kurze Geschichten](/factory/charakter-referenzen.md)
+**Konzept** [Charakter-Referenzen für kurze Geschichten](../../../../wiki/charakter-referenzen.md)
 angelegt: Menschliches Feedback „stop wir brauchen hier nich viele referenzen.
 lass uns unterschiedlich handeln. wenn es kurze geschichten sind wie gain und
 able reichen MAXIMAL 2 referenzbilder pro char!!!" → Für kurze
@@ -154,7 +154,7 @@ gen` für Einzelbilder; `shotgen.mjs` nutzt das automatisch. Ein zweites Chrome
 mit kopiertem Profil bleibt abgemeldet (Cookies-DB gesperrt, Google wertet die
 Kopie als ausgeloggt). Grund: 005-Watcher und 006-Charakterreferenz
 kollidierten im selben Gemini-Fenster.
-[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) ergänzt,
+[Gemini-Bilder über Nano Banana (CDP)](../../../../wiki/gemini-bilder.md) ergänzt,
 `draft`.
 
 **Konzept** View-Analyse der neuesten Predigt (004, 15,5 h alt) über alle
@@ -166,20 +166,20 @@ Likes (vorher 6,1–7,6 %). Befund: Reichweite ist da, Engagement/Hook nicht.
 („Sein Volk betete eine goldene Spritze an."). YouTube-Retention („Stayed to
 watch") ist mit `youtube.force-ssl` nicht abrufbar (403, braucht
 `yt-analytics.readonly`). Neues Konzept
-[Hook-Recherche und Hook-Bau](/factory/hooks.md) angelegt: Ablauf
+[Hook-Recherche und Hook-Bau](../../../../wiki/hooks.md) angelegt: Ablauf
 Hook-Recherche vor G1, Hook-Formeln, recherchierte Trendwörter/-themen
 (Dezember 2026), Newsjacking-Regeln, Checkliste und Hook-Brief-Vorlage.
 `draft`, warten auf menschliche Bestätigung.
 
 ## 2026-12-17
 
-**Konzept** [Sounddesign in der Factory](/factory/sound-design.md) angelegt:
+**Konzept** [Sounddesign in der Factory](../../../../wiki/sound-design.md) angelegt:
 menschliches Feedback zu Predigt 004 im Originalwortlaut (erster Sound
 `boing` ist doof; beim Sprung ein witziges „yaaaa", im zweiten Bild ein doofes
 „Huh?"), Regeln für Hook- und Aktions-Sounds sowie die Beschaffung über
 Openverse/Freesound. Predigt 004 V5 nutzt `kiss` (Shot 01), `huh` (Shot 02),
 `yaaa` + `man-kick` (Shot 04). `draft`, warten auf menschliche Bestätigung.
-**Konzept** [Sounddesign in der Factory](/factory/sound-design.md) ergänzt:
+**Konzept** [Sounddesign in der Factory](../../../../wiki/sound-design.md) ergänzt:
 Feedback „perfection but the wheymen is cut out just have it in one sample and
 shorten the end a bit" → `bass-drop` von +0.2 s auf +0.75 s verschoben, damit
 „Wheymen." ungestört klingt; Endcard/Video auf 53,5 s gekürzt (V6). Danach:
@@ -187,14 +187,14 @@ künstliche 2-s-Pause vor „Wheymen." entfernt („warum ist das so auf kurs
 wheymen sofort") — VO wieder ungeschnitten (47,43 s), Wheymen bei 46,8–47,6 s,
 Shot 18 ab 46,8 s, `bass-drop` 47,55 s, Endcard 48,2–51,5 s, Video 51,5 s (V7).
 `draft`.
-**Konzept** [Sounddesign in der Factory](/factory/sound-design.md): Feedback
+**Konzept** [Sounddesign in der Factory](../../../../wiki/sound-design.md): Feedback
 „jetzt noch den stöhnsound weg. und dafür n albernes weinen bei die brosianer
 weinten" → `kiss` (Shot 01) entfernt, neuer Cue `cry` („Crying Male", 1,9 s)
 bei Shot 14 „Die Brosianer weinten." (V8). Korrektur: Der „Stöhnsound" war
 `huh` (Frauenstimme bei Shot 02) — entfernt, `kiss` wieder bei Shot 01; `cry`
 auf Wunsch „noch so 10db leiser" → −20 dB (V9). `draft`.
 **Konzept** Mensch gab Predigt 004 frei („perfection."): [Sounddesign in der
-Factory](/factory/sound-design.md) auf `stable` gesetzt (`verified` human:owner).
+Factory](../../../../wiki/sound-design.md) auf `stable` gesetzt (`verified` human:owner).
 Die Lessons sind in den Factory-Skill übernommen (Sounddesign-Hook-Regeln,
 Wheymen ohne Splice, Bass-Drop nach dem Wort, Overlays nur in `episode.json`,
 Nano-Banana-Schimmer in `shotgen.mjs`, Lernschleife pro Video).
@@ -202,7 +202,7 @@ Nano-Banana-Schimmer in `shotgen.mjs`, Lernschleife pro Video).
 **Konzept** Predigt 004 auf allen drei Plattformen veröffentlicht („ok lade
 episode 004 jetzt auf alle quellen hoch"): YouTube „Broses und die unheilige
 Spritze | Predigt 004" (Titel vom Menschen vorgegeben, „broses und die
-unheilige sprite"), Instagram Reel, TikTok. [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+unheilige sprite"), Instagram Reel, TikTok. [Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md)
 um den YouTube-Studio-Befund ergänzt (Uploader ließ Video zunächst „Privat",
 Dialog-Klick nötig; Dialog überschreibt API-Titeländerungen). `draft`.
 
@@ -210,20 +210,20 @@ Dialog-Klick nötig; Dialog überschreibt API-Titeländerungen). `draft`.
 hinterlegt anstatt sie einfach ins wiki zu legen"): Die heute in
 `.claude/skills/pumper-papst-factory/SKILL.md` eingetragenen Lessons wurden aus
 dem Skill entfernt (Skill wieder auf Stand HEAD) und ins Wiki verschoben:
-[Sounddesign in der Factory](/factory/sound-design.md) (ergänzt),
-[Gemini-Bilder über Nano Banana (CDP)](/factory/gemini-bilder.md) und
-[Timeline, Overlays und episode.json](/factory/timeline-und-overlays.md) (neu,
-`draft`); [Factory-Lessons pflegen](/factory/lessons.md) hält die Regel fest,
+[Sounddesign in der Factory](../../../../wiki/sound-design.md) (ergänzt),
+[Gemini-Bilder über Nano Banana (CDP)](../../../../wiki/gemini-bilder.md) und
+[Timeline, Overlays und episode.json](../../../../wiki/timeline-und-overlays.md) (neu,
+`draft`); [Factory-Lessons pflegen](../../../../wiki/lessons.md) hält die Regel fest,
 dass Lessons ins Wiki gehören. `draft`.
 
 ## 2026-12-16
 
-**Konzept** Factory-Wissen ins Wiki aufgenommen: [Ein Go für alle Plattformen](/factory/multi-platform-release.md)
+**Konzept** Factory-Wissen ins Wiki aufgenommen: [Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md)
 (ein G5-„go“ lädt YouTube, Instagram und TikTok nacheinander hoch und
-berichtet Links für alle drei), [TikTok-Release](/factory/tiktok-release.md)
+berichtet Links für alle drei), [TikTok-Release](../../../../wiki/tiktok-release.md)
 (QR-Login, Caption erst nach Upload-Ende, KI-Label, Prüfstatus),
-[Kommentare auf eigenen Videos](/factory/own-comments.md) und
-[Factory-Lessons pflegen](/factory/lessons.md). Alle `draft`, warten auf
+[Kommentare auf eigenen Videos](../../../../wiki/own-comments.md) und
+[Factory-Lessons pflegen](../../../../wiki/lessons.md). Alle `draft`, warten auf
 menschliche Bestätigung.
 **Konzept** Promo-Erfolg in [Entscheidungsprotokoll 2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)
 festgehalten: c-2026-12-16-13 („Der Geist ist willig. Die Brust ist williger.")

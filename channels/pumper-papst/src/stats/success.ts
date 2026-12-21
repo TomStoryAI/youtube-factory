@@ -1,4 +1,4 @@
-import type { DashboardData } from '../../../youtube-factory/stats/types';
+import type { DashboardData } from '../../../../packages/factory/stats/types';
 
 export interface MetricTarget {
   min: number;

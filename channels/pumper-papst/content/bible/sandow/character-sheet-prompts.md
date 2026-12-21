@@ -1,7 +1,7 @@
 # Eugen Sandow — Character Sheet Prompts (Gate G1)
 
 Kurze Einzelgeschichte (Predigt 009, Test: historische Figur) → nach
-[Charakter-Referenzen für kurze Geschichten](/factory/charakter-referenzen.md)
+[Charakter-Referenzen für kurze Geschichten](../../../../../wiki/charakter-referenzen.md)
 werden **maximal 2 Referenzbilder** erzeugt: `01-front.png` und bei Bedarf
 `02-double-biceps.png`. Die weiteren Posen stehen nur als Vorrat bereit.
 Keine Bilder vor G1 („script ok").

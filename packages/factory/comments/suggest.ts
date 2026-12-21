@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { FACTORY_ROOT } from '../channels/config';
 import { commentsVoiceFile } from '../paths';
 import type { CommentPlatform } from '../stats/types';
 import { appendCost, totalCostUsd } from './history';
@@ -39,6 +40,7 @@ export interface SuggestOptions {
   comments: SuggestionComment[];
   regenerateKeys?: string[];
   wikiDir?: string;
+  sharedWikiDir?: string;
   model?: string;
   claudePath?: string;
   runClaude?: RunClaude;
@@ -132,10 +134,11 @@ export interface SystemPromptOptions {
   channelName: string;
   projectRoot?: string;
   wikiDir?: string;
+  sharedWikiDir?: string;
 }
 
 export function buildSystemPrompt(options: SystemPromptOptions): string {
-  const { channelName, projectRoot = '', wikiDir } = options;
+  const { channelName, projectRoot = '', wikiDir, sharedWikiDir } = options;
   const parts = [baseInstructions(channelName)];
   if (projectRoot) {
     const voice = readOptional(commentsVoiceFile(projectRoot));
@@ -146,7 +149,8 @@ export function buildSystemPrompt(options: SystemPromptOptions): string {
     const raw = readOptional(join(wiki, rel));
     if (raw) parts.push(stripFrontmatter(raw));
   }
-  const ownComments = readOptional(join(wiki, 'factory', 'own-comments.md'));
+  const sharedWiki = sharedWikiDir ?? resolve(FACTORY_ROOT, '../../wiki');
+  const ownComments = readOptional(join(sharedWiki, 'own-comments.md'));
   if (ownComments) {
     const examples = extractSection(stripFrontmatter(ownComments), '## Beispiele aus der Praxis');
     if (examples) parts.push(`Beispiele aus der Praxis:\n${examples}`);
@@ -361,6 +365,7 @@ export async function suggestComments(options: SuggestOptions): Promise<SuggestR
     channelName: options.channelName,
     projectRoot: options.root ?? '',
     wikiDir: options.wikiDir,
+    sharedWikiDir: options.sharedWikiDir,
   });
   const userInput = JSON.stringify({
     comments: toGenerate.map((c) => ({

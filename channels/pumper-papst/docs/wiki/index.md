@@ -55,4 +55,4 @@ Die Entscheidungen des Menschen zu Kommentarvorschlägen liegen unter
 
 ## Factory
 
-* [Factory](factory/index.md) - Release über alle Plattformen, TikTok-Release, Kommentare auf eigenen Videos, Hook-Bau, Lessons-Pflege, Zuschauerwachstum (Predigt 007), Marketing-Strategie 100k Views und Kanal-Analyse 2026-12-20
+* [Geteiltes Wissen — YouTube Factory Wiki](../../../../wiki/index.md) - Release über alle Plattformen, TikTok-Release, Kommentare auf eigenen Videos, Hook-Bau, Lessons-Pflege, Zuschauerwachstum (Predigt 007), Marketing-Strategie 100k Views, Kanal-Analyse 2026-12-20, Format-Strategie und Kanal-Automatisierung

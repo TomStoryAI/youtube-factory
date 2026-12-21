@@ -5,9 +5,9 @@ description: Was der Mensch bei Sounds und Musik erwartet — Originalwortlaut a
 tags: [factory, sound, sfx, feedback]
 sources:
   - id: sfx-sources-004
-    resource: repo:episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/SOURCES.md
+    resource: repo:channels/pumper-papst/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/SOURCES.md
   - id: fetch-sfx
-    resource: repo:tools/fetch-sfx.mjs
+    resource: repo:channels/pumper-papst/tools/fetch-sfx.mjs
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-17T12:50:00Z"

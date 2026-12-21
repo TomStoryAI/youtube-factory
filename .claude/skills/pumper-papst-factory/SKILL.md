@@ -5,8 +5,11 @@ description: Use when producing a Pumper Papst YouTube Short from script to a QA
 
 # Pumper Papst — Episode Factory
 
-Alle Befehle im Repo-Root ausführen. Vorher lesen: `content/bible/look.md`, das
-Episoden-Skript, `content/voice.md` und `docs/superpowers/specs/2026-12-10-pumper-papst-factory-design.md`.
+Alle Befehle im Kanalordner `channels/pumper-papst/` ausführen (alle Pfade in diesem
+Skill sind relativ dazu). Vorher lesen: `content/bible/look.md`, das Episoden-Skript,
+`content/voice.md` und `docs/superpowers/specs/2026-12-10-pumper-papst-factory-design.md`.
+Geteiltes Wissen über alle Kanäle liegt im Repo-Root unter `wiki/` — erst
+`wiki/index.md` öffnen und nur die nötigen Seiten lesen (Context sparen).
 Hilfswerkzeuge liegen unter `tools/` (siehe `tools/gemini-cdp/README.md`).
 
 Ablage: Jede Episode liegt in `episodes/<id>-<slug>/`. Oben stehen die Dateien für den
@@ -446,6 +449,8 @@ Profilbild-PNG (800×800) und 98×98-Icon.
 - Das Gemini-Chrome-Fenster offen lassen; bei Limit-Reset einen Watcher setzen
   und dann weitermachen, nicht wiederholt anfragen.
 - Nach jeder Release-Runde und jedem menschlichen Feedback zur Produktion
-  Lessons in `docs/wiki/factory/` festhalten, `docs/wiki/log.md` ergänzen und
-  `npm run promo:wiki-check` ausführen (neue Konzepte `draft`, `verified` nur
-  nach ausdrücklichem menschlichem „ok").
+  Lessons festhalten: geteiltes Wissen im Repo-Root unter `wiki/` (dort auch
+  `wiki/log.md` ergänzen), kanalspezifisches im Kanal-Wiki `docs/wiki/`
+  (`docs/wiki/log.md`); danach `npm run promo:wiki-check` ausführen (prüft
+  Kanal-Wiki und `wiki/`; neue Konzepte `draft`, `verified` nur nach
+  ausdrücklichem menschlichem „ok").

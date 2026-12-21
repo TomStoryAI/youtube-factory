@@ -5,11 +5,11 @@ description: Wie Pumper Papst den Hook der ersten 1–3 Sekunden recherchiert un
 tags: [factory, hook, script, research, trends]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
   - id: ep004-spoken
-    resource: repo:episodes/004-broses-und-die-10-kraftakte-teil-2/spoken.md
+    resource: repo:channels/pumper-papst/episodes/004-broses-und-die-10-kraftakte-teil-2/spoken.md
   - id: avoid-rule
-    resource: repo:docs/wiki/rules/avoid.md
+    resource: repo:channels/pumper-papst/docs/wiki/rules/avoid.md
   - id: yt-recap-de-2026
     resource: https://blog.youtube/intl/de-de/creator-and-artist-stories/youtube-recap-deutschland-2026/
   - id: google-trends-de
@@ -101,7 +101,7 @@ YouTube Studio. Bis dahin sind Likes, Shares und Kommentare die Ersatzsignale.
 - **Newsjacking:** Das Fenster ist Stunden, nicht Tage. Nur echte, verifizierte
   und bereits sichtbar große Themen (< 24–48 h) aufgreifen; niemals Gerüchte,
   keine Clickbait-Namen. Für Pumper Papst gilt zusätzlich die
-  [Vermeidungsregel](/rules/avoid.md): keine Politik, keine Kriege/Katastrophen,
+  [Vermeidungsregel](../channels/pumper-papst/docs/wiki/rules/avoid.md): keine Politik, keine Kriege/Katastrophen,
   keine Krankheiten, keine Angriffe auf echte Personen oder Religion.
 
 ### Trendwörter 2026 (Deutschland)
@@ -121,7 +121,7 @@ viel Jugend-Slang bricht die Figur. Deshalb:
   jede Zeile.
 - **Gelb:** „Digga" / „Macker" höchstens in einer Caption, nie als Predigtwort.
 - **Rot:** „Ragebait" nicht als echte Wut-Provokation (widerspricht
-  [Was zu vermeiden ist](/rules/avoid.md)); „67" hat keine Bedeutung und
+  [Was zu vermeiden ist](../channels/pumper-papst/docs/wiki/rules/avoid.md)); „67" hat keine Bedeutung und
   verwässert den Witz; „Du bist gut genug" passt nicht zu „Keine Pose. Nur
   Hingabe."
 
@@ -163,7 +163,7 @@ Recherchiert am 2026-12-18 — **jede Episode neu prüfen**, Trends verfallen:
 3. **Verifizieren:** Mindestens zwei seriöse Quellen; keine Gerüchte, keine
    erfundenen Zitate, kein Clickbait mit echten Namen.
 4. **Rote Linien:** Politik, Krieg, Krankheit, Tod, Katastrophen, Angriffe auf
-   echte Personen oder Religion — siehe [Was zu vermeiden ist](/rules/avoid.md).
+   echte Personen oder Religion — siehe [Was zu vermeiden ist](../channels/pumper-papst/docs/wiki/rules/avoid.md).
 5. **Immer als Predigt-Witz umbauen, nicht als Nachricht vorlesen:** Die News
    ist die Bühne, der Witz kommt aus unserer Welt (Broses, Rind, Kreatin,
    Petersilie, Beine, Wheymen).
@@ -193,7 +193,7 @@ Regeln für die Zeile:
   der 001–004 nicht gesehen hat (kein „Sein Volk", kein „Wie zuvor").
 - **Die Auflösung kommt erst am Ende** — der Hook verspricht genau das, was
   die Episode liefert.
-- **Erster Ton = Witz des Hooks** (siehe [Sounddesign](/factory/sound-design.md));
+- **Erster Ton = Witz des Hooks** (siehe [Sounddesign](/sound-design.md));
   erster Shot zeigt die These, nicht die Umgebung.
 
 ## Ablauf: Hook-Recherche vor dem Skript (Teil von G1)
@@ -230,7 +230,7 @@ Vor `script.md`/`spoken.md` und vor der G1-Präsentation:
 - [ ] Offene Schleife: Das Versprechen wird am Ende eingelöst.
 - [ ] Funktioniert auch ohne die vorherigen Predigten.
 - [ ] Muster/Trend/News recherchiert und mit Datum + Quelle im Hook-Brief.
-- [ ] Kein Widerspruch zu [Was zu vermeiden ist](/rules/avoid.md).
+- [ ] Kein Widerspruch zu [Was zu vermeiden ist](../channels/pumper-papst/docs/wiki/rules/avoid.md).
 - [ ] Kein bereits benutzter Hook-Auftakt (001–004 vergleichen).
 - [ ] Erster Shot zeigt die These; erster Sound setzt den Witz.
 - [ ] Caption beginnt mit dem Hook (nicht mit einer Zusammenfassung).
