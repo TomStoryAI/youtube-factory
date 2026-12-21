@@ -1,6 +1,70 @@
 # Log
 
+## 2026-12-20
+
+**Produktion** Predigt 007 „Jona und das Cardio" auf allen drei Plattformen
+veröffentlicht: YouTube https://www.youtube.com/shorts/63X-kmDJxes (oEmbed 200,
+API `public`/`processed`; Playlist „Die Fibel", angepinnter Kommentar mit Link
+zu Predigt 006 und Cover aus Shot 01 per `post-release` 4/4), Instagram
+https://www.instagram.com/pumperpapst/reel/DhLSSh7o7rv/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7721397399364619542 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. Lessons in
+[Ein Go für alle Plattformen](/factory/multi-platform-release.md): eigene
+Chrome-Instanz pro Claude-Session (`YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT`),
+Kanalwechsel auf Pumper Papst nach manuellem Google-Login, Instagram-reCAPTCHA
+im frischen Profil, schwacher Instagram-Login-Check, YouTube-Upload landete
+als „Entwurf" und musste über „Entwurf bearbeiten" → Sichtbarkeit → Öffentlich
+→ Veröffentlichen fertiggestellt werden.
+
+**Konzept** [Context und Token sparen](/factory/context-und-token-sparen.md)
+angelegt aus dem menschlichen Feedback (Originalwortlaut): „analysiere für
+nächstes Mal auch wo wir token sparen können und optimiere den flow auf den
+context." — Analyse des 008-Laufs: große Wiki-Seiten komplett gelesen, 22
+Bilder einzeln in voller Auflösung geprüft, 8-Posen-Charaktersheets für eine
+Kurzgeschichte geschrieben, Shell-Quoting-Fehler mit Umlauten,
+Gemini-Download-Probeläufe, ungekürzte Tool-Outputs. Regeln: gezielt per
+Grep/Read-Ausschnitt lesen, Thumbnail-Montage für den QA-Blick, Charakter-Sheets
+auf gebrauchte Posen kürzen, ASCII-only in Shell-Kommandos, Outputs per
+`tail`/`head` begrenzen, `.cache`-Helfer wiederverwenden. `draft`.
+
+**Konzept** [Witz-Hygiene — keine Dauer-Running-Gags, kein „Und siehe:"](/factory/skript-wiederholungen.md)
+angelegt aus dem menschlichen Feedback (Originalwortlaut): „wichtig ist auch
+für die Zukunft, dass wir nicht wieder das Rind benutzen oder permanent die
+gleichen Witze. Das heißt, das mit dem Rind kann eigentlich auch mal ein
+bisschen raus." und „bitte nie wieder unter Siehe doppelpunkt nehmen. Wir
+haben ganz häufig unter Siehe. Das gefällt mir gar nicht." — Regeln: Rind ist
+tabu (auch als Geschenk/Hirten-Motiv), Running Gags nicht mechanisch
+wiederholen, „Und siehe:"/„Siehe:" nie wieder verwenden. In Predigt 008
+(Bresus, Script V2) umgesetzt: Hirten-Szene gestrichen, drittes Geschenk
+Magerquark statt Rind, „Und da war er. Bresus." / „Bresus sollte der krasseste
+Bodybuilder aller Zeiten werden." `draft`.
+
+**Konzept** [Kanal-Analyse 2026-12-20](/factory/analyse-2026-12-20.md)
+angelegt aus dem menschlichen Feedback (Originalwortlaut): „neue analyse der
+shorts videos. wie läuft der kanal im vergleich zu allen anderen. werden wir
+jemals geld einnehmen?" — Frische Zahlen (`collectDashboard`, 12:15 UTC):
+006 in 22 h mit 68 YouTube-Views (Nummer 2) und 176 IG-Views / 9 Shares
+(höchste Share-Rate 5,1 %) — erstes positives Signal seit 001; TikTok weiter
+Seed-Pool 231–257 Views; 007 gebaut, nicht veröffentlicht. Benchmark gegen
+196 Nischen-Videos (130 Kanäle, ≥ 1.000 Views): Median 31.536, unser bestes
+YT-Video 181 = 5,6× unter dem Minimum; 34 Kanäle < 1.000 Abos zeigen, dass
+Ausbrüche aus unserer Größe möglich sind. Geld: YPP-Schwelle 10 Mio. Shorts-
+Views/90 Tage (~285× heutiges Tempo) bringt nur ~100–330 €/Monat; realistischer
+erster Euro über Sponsoring ab 5k–10k Followern. Gates 31.01. und 31.03.2027.
+`draft`.
+
 ## 2026-12-19
+
+**Konzept** [Marketing-Strategie 100k Views](/factory/marketing-100k.md)
+angelegt aus dem menschlichen Feedback (Originalwortlaut): „Ich will dass du
+für pumperpapst wie ein marketing experte denkst. wir haben schon einige
+shorts wie kiregen wir 100tausende views da drauf??" — Kurzurteil: das
+Problem ist Retention, nicht Reichweite (TikTok Seed-Pool 231–256 Views,
+nur 001 mit 33 IG-Shares); Format auf „Gott sprach zu [Name]: ‚[Name].
+[absurder Befehl].'" (25–35 s, eigenständig, ein Witz) reduzieren, erste
+Sekunde neu bauen, Englisch-Track testen, Fremdreichweite über Gym-Meme-Seiten
+und Reddit, `yt-analytics.readonly` für Retention nachrüsten; 007-Release am
+27.12. mit Neujahrsvorsatz-Packaging empfohlen. `draft`.
 
 **Produktion** Predigt 007 „Jona und das Cardio" bis G4 fertiggestellt:
 Menschliches Feedback „ok sieht gut aus jetzt noch ein paar frische witzige

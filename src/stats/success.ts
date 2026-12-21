@@ -1,4 +1,4 @@
-import type { DashboardData } from '../../../brainrot-factory/src/stats/types';
+import type { DashboardData } from '../../../youtube-factory/stats/types';
 
 export interface MetricTarget {
   min: number;

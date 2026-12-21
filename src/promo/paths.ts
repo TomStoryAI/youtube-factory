@@ -1,1 +1,1 @@
-export * from '../../../brainrot-factory/src/promo/paths';
+export * from '../../../youtube-factory/promo/paths';

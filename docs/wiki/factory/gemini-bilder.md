@@ -79,3 +79,12 @@ Bilderzeugung läuft über Chrome mit `--remote-debugging-port=9222` und Profil
   „Antwort stoppen"-Button oder laufender Nano-Banana-Schleier ohne fertige
   Antwort-Buttons (ein hängender Schleier bei fertiger Antwort zählt nicht als
   busy). Limit ist kontoweit — ein neues Fenster hilft dagegen nicht.
+- **Download-Fehler nach `gemini.mjs gen` (2026-12-20):** Meldet `gen`
+  `{"ok":false,"error":"download did not produce a file"}`, ist das Bild im Tab
+  trotzdem fertig („Dein Bild ist fertig.", `img alt=", KI-generiert"`).
+  Zuverlässiger Weg zur Vollauflösung (1512×2688): Bild-Button anklicken
+  (Lichtbox öffnet), dort „Weitere Optionen" → Menüpunkt „Herunterladen"
+  (`[role=menuitem]`), mit CDP `Browser.setDownloadBehavior` in einen leeren
+  Ordner laden und per `sharp` nach PNG wandeln (Helfer:
+  `.cache/dl-lightbox-008.mjs`). `shotgen.mjs` lädt dagegen selbst herunter
+  (`recovered: true`); das Blob-`<a download>` liefert nur 756×1344.

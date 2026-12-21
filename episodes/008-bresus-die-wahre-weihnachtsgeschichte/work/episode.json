@@ -1,0 +1,262 @@
+{
+  "id": "008",
+  "title": "Bresus - Die wahre Weihnachtsgeschichte",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.496,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/choir.mp3",
+          "at": 0.1,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.496,
+      "end": 7.736,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/02.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/boxing-bell.mp3",
+          "at": 3.546,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7.736,
+      "end": 15.256,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/03.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/strain-groan.mp3",
+          "at": 7.886,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 15.256,
+      "end": 21.176,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/04.png",
+      "motion": {
+        "type": "panUp"
+      }
+    },
+    {
+      "id": "05",
+      "start": 21.176,
+      "end": 25.336,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/05.png",
+      "motion": {
+        "type": "panLeft"
+      }
+    },
+    {
+      "id": "06",
+      "start": 25.336,
+      "end": 33.256,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/06.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/thunder.mp3",
+          "at": 25.636,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 33.256,
+      "end": 37.256,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/07.png",
+      "motion": {
+        "type": "panRight"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/iron-clank.mp3",
+          "at": 33.356,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 37.256,
+      "end": 42.376,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/08.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/footsteps.mp3",
+          "at": 37.356,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 42.376,
+      "end": 46.536,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/09.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "10",
+      "start": 46.536,
+      "end": 50.376,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/10.png",
+      "motion": {
+        "type": "panUp"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/slap.mp3",
+          "at": 46.586,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 50.376,
+      "end": 56.376,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/11.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/grunt.mp3",
+          "at": 50.476,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/shofar.mp3",
+          "at": 54.476,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "start": 56.376,
+      "end": 59.416,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/12.png",
+      "motion": {
+        "type": "zoomIn"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/squeaky-toy.mp3",
+          "at": 56.576,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 59.416,
+      "end": 66.536,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/13.png",
+      "motion": {
+        "type": "panRight"
+      }
+    },
+    {
+      "id": "14",
+      "start": 66.536,
+      "end": 71.336,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/14.png",
+      "motion": {
+        "type": "panUp"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/fire-whoosh.mp3",
+          "at": 66.736,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "start": 71.336,
+      "end": 77.176,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/15.png",
+      "motion": {
+        "type": "panLeft"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/sniff.mp3",
+          "at": 74.136,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "start": 77.176,
+      "end": 84.536,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/16.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    },
+    {
+      "id": "17",
+      "start": 84.536,
+      "end": 91,
+      "image": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/shots/picked/17.png",
+      "motion": {
+        "type": "zoomOut"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/sleigh-bells.mp3",
+          "at": 84.586,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx/bass-drop.mp3",
+          "at": 87.336,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/captions.json"
+}

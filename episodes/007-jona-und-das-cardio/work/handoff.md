@@ -66,8 +66,18 @@ Analyse aller fünf veröffentlichten Predigten über alle Plattformen
   → `QA ok` (1080×1920, 30 fps, 44,0 s, −14 LUFS).
 - **Hook-Brief:** `work/hook.md`.
 - **Upload-Sheet:** `upload.md` (Titel, Beschreibung, IG/TikTok-Captions,
-  Cover, Pinned Comment, Checkliste). `work/upload.json` für YouTube **noch
-  nicht** angelegt.
+  Cover, Pinned Comment, Checkliste). `work/upload.json`, `work/post-release.json`
+  und `work/cover.jpg` (Shot 01, 1080×1920) angelegt.
+- **Release 2026-12-20 (G5 „ok es wird zeit release jona"):** eigene
+  Chrome-Instanz dieser Session (Port 9223, Profil `%TEMP%\pumper-release-profile`,
+  Kanal Pumper Papst) statt geteiltem 9222.
+  - YouTube: https://www.youtube.com/shorts/63X-kmDJxes — oEmbed 200, API
+    `public`/`processed` (Landete zuerst als „Entwurf"; über „Entwurf
+    bearbeiten" → Sichtbarkeit → Öffentlich → Veröffentlichen fertiggestellt).
+    Post-Release 4/4: Playlist „Die Fibel", angepinnter Kommentar, Cover.
+  - Instagram: https://www.instagram.com/pumperpapst/reel/DhLSSh7o7rv/
+  - TikTok: https://www.tiktok.com/@pumperpapst/video/7721397399364619542
+  - `comments:list` danach: 0 offene Threads.
 - **Erfolgs-Messplan:** `work/success.md` + `work/success.json`; Prüfung mit
   `npm run episode:success -- 007` (Logik in `src/stats/success.ts`, 5 Tests).
 - **Wiki:** `docs/wiki/factory/growth-007.md` (Analyse + Kurs), Einträge in
@@ -76,15 +86,9 @@ Analyse aller fünf veröffentlichten Predigten über alle Plattformen
 
 ## Nächste Schritte
 
-1. **G4-Review:** `episodes/007-jona-und-das-cardio/final.mp4` ansehen
-   (44,0 s). Bei Änderungen: `episode:build -- 007 --force`, QA erneut.
-2. **G5-Upload** (menschlicher Trigger nötig): `work/upload.json` anlegen
-   (empfohlener Titel 1), Dry-Runs per `node tools/.../upload.mjs 007 --dry-run`,
-   dann `npm run episode:release -- 007`, `npm run episode:instagram:web -- 007`,
-   `npm run episode:tiktok -- 007` nacheinander; danach `npm run comments:list`.
-3. Nach Veröffentlichung (alle drei Plattformen): nach 72 h
-   `npm run episode:success -- 007` → PASS/FAIL pro Ziel; Ursachenregel in
-   `work/success.md` anwenden.
+1. Nach 72 h (ab 2026-12-20 ~14:07 UTC): `npm run episode:success -- 007` →
+   PASS/FAIL pro Ziel; Ursachenregel in `work/success.md` anwenden.
+2. Offene Kommentare auf eigenen Videos prüfen: `npm run comments:list`.
 
 ## Vorab festgelegte Erfolgsziele (72 h, alle sechs müssen PASS sein)
 

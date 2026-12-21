@@ -1,1 +1,1 @@
-export * from '../../../brainrot-factory/src/youtube/client';
+export * from '../../../youtube-factory/youtube/client';

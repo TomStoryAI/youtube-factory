@@ -1,0 +1,1306 @@
+[
+  {
+    "text": "Die wahre",
+    "startMs": 0,
+    "endMs": 536,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 0,
+        "endMs": 56
+      },
+      {
+        "text": "wahre",
+        "startMs": 136,
+        "endMs": 536
+      }
+    ]
+  },
+  {
+    "text": "Weihnachtsgeschichte",
+    "startMs": 616,
+    "endMs": 1576,
+    "tokens": [
+      {
+        "text": "Weihnachtsgeschichte",
+        "startMs": 616,
+        "endMs": 1576
+      }
+    ]
+  },
+  {
+    "text": "war anders.",
+    "startMs": 1656,
+    "endMs": 2616,
+    "tokens": [
+      {
+        "text": "war",
+        "startMs": 1656,
+        "endMs": 1896
+      },
+      {
+        "text": "anders.",
+        "startMs": 1976,
+        "endMs": 2616
+      }
+    ]
+  },
+  {
+    "text": "Maria",
+    "startMs": 3496,
+    "endMs": 4056,
+    "tokens": [
+      {
+        "text": "Maria",
+        "startMs": 3496,
+        "endMs": 4056
+      }
+    ]
+  },
+  {
+    "text": "bekam den letzten",
+    "startMs": 4216,
+    "endMs": 5256,
+    "tokens": [
+      {
+        "text": "bekam",
+        "startMs": 4216,
+        "endMs": 4536
+      },
+      {
+        "text": "den",
+        "startMs": 4616,
+        "endMs": 4776
+      },
+      {
+        "text": "letzten",
+        "startMs": 4856,
+        "endMs": 5256
+      }
+    ]
+  },
+  {
+    "text": "Pass.",
+    "startMs": 5416,
+    "endMs": 6096,
+    "tokens": [
+      {
+        "text": "Pass.",
+        "startMs": 5416,
+        "endMs": 6096
+      }
+    ]
+  },
+  {
+    "text": "Für das Gym.",
+    "startMs": 6376,
+    "endMs": 7096,
+    "tokens": [
+      {
+        "text": "Für",
+        "startMs": 6376,
+        "endMs": 6456
+      },
+      {
+        "text": "das",
+        "startMs": 6536,
+        "endMs": 6696
+      },
+      {
+        "text": "Gym.",
+        "startMs": 6776,
+        "endMs": 7096
+      }
+    ]
+  },
+  {
+    "text": "Sie durfte",
+    "startMs": 7736,
+    "endMs": 8296,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 7736,
+        "endMs": 7896
+      },
+      {
+        "text": "durfte",
+        "startMs": 7976,
+        "endMs": 8296
+      }
+    ]
+  },
+  {
+    "text": "pumpen.",
+    "startMs": 8536,
+    "endMs": 9096,
+    "tokens": [
+      {
+        "text": "pumpen.",
+        "startMs": 8536,
+        "endMs": 9096
+      }
+    ]
+  },
+  {
+    "text": "Und sie",
+    "startMs": 9816,
+    "endMs": 10456,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 9816,
+        "endMs": 10136
+      },
+      {
+        "text": "sie",
+        "startMs": 10216,
+        "endMs": 10456
+      }
+    ]
+  },
+  {
+    "text": "pumpte.",
+    "startMs": 10696,
+    "endMs": 11576,
+    "tokens": [
+      {
+        "text": "pumpte.",
+        "startMs": 10696,
+        "endMs": 11576
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 11896,
+    "endMs": 12056,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 11896,
+        "endMs": 12056
+      }
+    ]
+  },
+  {
+    "text": "pumpte.",
+    "startMs": 12296,
+    "endMs": 12936,
+    "tokens": [
+      {
+        "text": "pumpte.",
+        "startMs": 12296,
+        "endMs": 12936
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 13496,
+    "endMs": 13736,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 13496,
+        "endMs": 13736
+      }
+    ]
+  },
+  {
+    "text": "pumpte.",
+    "startMs": 14056,
+    "endMs": 14696,
+    "tokens": [
+      {
+        "text": "pumpte.",
+        "startMs": 14056,
+        "endMs": 14696
+      }
+    ]
+  },
+  {
+    "text": "An",
+    "startMs": 15256,
+    "endMs": 15416,
+    "tokens": [
+      {
+        "text": "An",
+        "startMs": 15256,
+        "endMs": 15416
+      }
+    ]
+  },
+  {
+    "text": "einem",
+    "startMs": 15656,
+    "endMs": 15976,
+    "tokens": [
+      {
+        "text": "einem",
+        "startMs": 15656,
+        "endMs": 15976
+      }
+    ]
+  },
+  {
+    "text": "Tag.",
+    "startMs": 16136,
+    "endMs": 16536,
+    "tokens": [
+      {
+        "text": "Tag.",
+        "startMs": 16136,
+        "endMs": 16536
+      }
+    ]
+  },
+  {
+    "text": "Viel zu viel.",
+    "startMs": 17176,
+    "endMs": 18216,
+    "tokens": [
+      {
+        "text": "Viel",
+        "startMs": 17176,
+        "endMs": 17496
+      },
+      {
+        "text": "zu",
+        "startMs": 17576,
+        "endMs": 17736
+      },
+      {
+        "text": "viel.",
+        "startMs": 17816,
+        "endMs": 18216
+      }
+    ]
+  },
+  {
+    "text": "Ihr Bauch",
+    "startMs": 19016,
+    "endMs": 19656,
+    "tokens": [
+      {
+        "text": "Ihr",
+        "startMs": 19016,
+        "endMs": 19176
+      },
+      {
+        "text": "Bauch",
+        "startMs": 19256,
+        "endMs": 19656
+      }
+    ]
+  },
+  {
+    "text": "wuchs.",
+    "startMs": 19736,
+    "endMs": 20296,
+    "tokens": [
+      {
+        "text": "wuchs.",
+        "startMs": 19736,
+        "endMs": 20296
+      }
+    ]
+  },
+  {
+    "text": "Josef wurde",
+    "startMs": 21176,
+    "endMs": 21976,
+    "tokens": [
+      {
+        "text": "Josef",
+        "startMs": 21176,
+        "endMs": 21656
+      },
+      {
+        "text": "wurde",
+        "startMs": 21736,
+        "endMs": 21976
+      }
+    ]
+  },
+  {
+    "text": "besorgt.",
+    "startMs": 22096,
+    "endMs": 22896,
+    "tokens": [
+      {
+        "text": "besorgt.",
+        "startMs": 22096,
+        "endMs": 22896
+      }
+    ]
+  },
+  {
+    "text": "Maria.",
+    "startMs": 23176,
+    "endMs": 23816,
+    "tokens": [
+      {
+        "text": "Maria.",
+        "startMs": 23176,
+        "endMs": 23816
+      }
+    ]
+  },
+  {
+    "text": "Speck? Da",
+    "startMs": 24296,
+    "endMs": 25496,
+    "tokens": [
+      {
+        "text": "Speck?",
+        "startMs": 24296,
+        "endMs": 25256
+      },
+      {
+        "text": "Da",
+        "startMs": 25336,
+        "endMs": 25496
+      }
+    ]
+  },
+  {
+    "text": "sprach der Engel",
+    "startMs": 25576,
+    "endMs": 26376,
+    "tokens": [
+      {
+        "text": "sprach",
+        "startMs": 25576,
+        "endMs": 25896
+      },
+      {
+        "text": "der",
+        "startMs": 25976,
+        "endMs": 26056
+      },
+      {
+        "text": "Engel",
+        "startMs": 26136,
+        "endMs": 26376
+      }
+    ]
+  },
+  {
+    "text": "Gabriel:",
+    "startMs": 26456,
+    "endMs": 27376,
+    "tokens": [
+      {
+        "text": "Gabriel:",
+        "startMs": 26456,
+        "endMs": 27376
+      }
+    ]
+  },
+  {
+    "text": "Fürchte dich nicht,",
+    "startMs": 27656,
+    "endMs": 28656,
+    "tokens": [
+      {
+        "text": "Fürchte",
+        "startMs": 27656,
+        "endMs": 28136
+      },
+      {
+        "text": "dich",
+        "startMs": 28176,
+        "endMs": 28376
+      },
+      {
+        "text": "nicht,",
+        "startMs": 28416,
+        "endMs": 28656
+      }
+    ]
+  },
+  {
+    "text": "Josef. Das",
+    "startMs": 28696,
+    "endMs": 29736,
+    "tokens": [
+      {
+        "text": "Josef.",
+        "startMs": 28696,
+        "endMs": 29496
+      },
+      {
+        "text": "Das",
+        "startMs": 29576,
+        "endMs": 29736
+      }
+    ]
+  },
+  {
+    "text": "ist kein",
+    "startMs": 29816,
+    "endMs": 30216,
+    "tokens": [
+      {
+        "text": "ist",
+        "startMs": 29816,
+        "endMs": 29976
+      },
+      {
+        "text": "kein",
+        "startMs": 30016,
+        "endMs": 30216
+      }
+    ]
+  },
+  {
+    "text": "Speck. Das",
+    "startMs": 30336,
+    "endMs": 31416,
+    "tokens": [
+      {
+        "text": "Speck.",
+        "startMs": 30336,
+        "endMs": 31096
+      },
+      {
+        "text": "Das",
+        "startMs": 31176,
+        "endMs": 31416
+      }
+    ]
+  },
+  {
+    "text": "ist Bresus.",
+    "startMs": 31656,
+    "endMs": 32616,
+    "tokens": [
+      {
+        "text": "ist",
+        "startMs": 31656,
+        "endMs": 31816
+      },
+      {
+        "text": "Bresus.",
+        "startMs": 31896,
+        "endMs": 32616
+      }
+    ]
+  },
+  {
+    "text": "Josef war",
+    "startMs": 33256,
+    "endMs": 33976,
+    "tokens": [
+      {
+        "text": "Josef",
+        "startMs": 33256,
+        "endMs": 33736
+      },
+      {
+        "text": "war",
+        "startMs": 33816,
+        "endMs": 33976
+      }
+    ]
+  },
+  {
+    "text": "Tischler.",
+    "startMs": 34056,
+    "endMs": 34776,
+    "tokens": [
+      {
+        "text": "Tischler.",
+        "startMs": 34056,
+        "endMs": 34776
+      }
+    ]
+  },
+  {
+    "text": "Er baute",
+    "startMs": 35016,
+    "endMs": 35496,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 35016,
+        "endMs": 35096
+      },
+      {
+        "text": "baute",
+        "startMs": 35176,
+        "endMs": 35496
+      }
+    ]
+  },
+  {
+    "text": "Hantelbänke.",
+    "startMs": 35576,
+    "endMs": 36776,
+    "tokens": [
+      {
+        "text": "Hantelbänke.",
+        "startMs": 35576,
+        "endMs": 36776
+      }
+    ]
+  },
+  {
+    "text": "Sie zogen nach",
+    "startMs": 37256,
+    "endMs": 38056,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 37256,
+        "endMs": 37416
+      },
+      {
+        "text": "zogen",
+        "startMs": 37496,
+        "endMs": 37816
+      },
+      {
+        "text": "nach",
+        "startMs": 37856,
+        "endMs": 38056
+      }
+    ]
+  },
+  {
+    "text": "Bethlehem.",
+    "startMs": 38136,
+    "endMs": 38856,
+    "tokens": [
+      {
+        "text": "Bethlehem.",
+        "startMs": 38136,
+        "endMs": 38856
+      }
+    ]
+  },
+  {
+    "text": "In Bethlehem gab",
+    "startMs": 39496,
+    "endMs": 40696,
+    "tokens": [
+      {
+        "text": "In",
+        "startMs": 39496,
+        "endMs": 39656
+      },
+      {
+        "text": "Bethlehem",
+        "startMs": 39736,
+        "endMs": 40376
+      },
+      {
+        "text": "gab",
+        "startMs": 40456,
+        "endMs": 40696
+      }
+    ]
+  },
+  {
+    "text": "es keine Herberge.",
+    "startMs": 40776,
+    "endMs": 41896,
+    "tokens": [
+      {
+        "text": "es",
+        "startMs": 40776,
+        "endMs": 40856
+      },
+      {
+        "text": "keine",
+        "startMs": 40896,
+        "endMs": 41096
+      },
+      {
+        "text": "Herberge.",
+        "startMs": 41176,
+        "endMs": 41896
+      }
+    ]
+  },
+  {
+    "text": "Nur",
+    "startMs": 42376,
+    "endMs": 42696,
+    "tokens": [
+      {
+        "text": "Nur",
+        "startMs": 42376,
+        "endMs": 42696
+      }
+    ]
+  },
+  {
+    "text": "ein Gym.",
+    "startMs": 42856,
+    "endMs": 43576,
+    "tokens": [
+      {
+        "text": "ein",
+        "startMs": 42856,
+        "endMs": 43096
+      },
+      {
+        "text": "Gym.",
+        "startMs": 43176,
+        "endMs": 43576
+      }
+    ]
+  },
+  {
+    "text": "Im Gym war immer",
+    "startMs": 44216,
+    "endMs": 45416,
+    "tokens": [
+      {
+        "text": "Im",
+        "startMs": 44216,
+        "endMs": 44376
+      },
+      {
+        "text": "Gym",
+        "startMs": 44456,
+        "endMs": 44776
+      },
+      {
+        "text": "war",
+        "startMs": 44856,
+        "endMs": 45096
+      },
+      {
+        "text": "immer",
+        "startMs": 45176,
+        "endMs": 45416
+      }
+    ]
+  },
+  {
+    "text": "Platz.",
+    "startMs": 45496,
+    "endMs": 45976,
+    "tokens": [
+      {
+        "text": "Platz.",
+        "startMs": 45496,
+        "endMs": 45976
+      }
+    ]
+  },
+  {
+    "text": "Die",
+    "startMs": 46536,
+    "endMs": 46616,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 46536,
+        "endMs": 46616
+      }
+    ]
+  },
+  {
+    "text": "Krippe",
+    "startMs": 46776,
+    "endMs": 47176,
+    "tokens": [
+      {
+        "text": "Krippe",
+        "startMs": 46776,
+        "endMs": 47176
+      }
+    ]
+  },
+  {
+    "text": "war eine Hantelbank.",
+    "startMs": 47336,
+    "endMs": 48536,
+    "tokens": [
+      {
+        "text": "war",
+        "startMs": 47336,
+        "endMs": 47496
+      },
+      {
+        "text": "eine",
+        "startMs": 47536,
+        "endMs": 47736
+      },
+      {
+        "text": "Hantelbank.",
+        "startMs": 47816,
+        "endMs": 48536
+      }
+    ]
+  },
+  {
+    "text": "Von Josef.",
+    "startMs": 48936,
+    "endMs": 49736,
+    "tokens": [
+      {
+        "text": "Von",
+        "startMs": 48936,
+        "endMs": 49096
+      },
+      {
+        "text": "Josef.",
+        "startMs": 49176,
+        "endMs": 49736
+      }
+    ]
+  },
+  {
+    "text": "Maria",
+    "startMs": 50376,
+    "endMs": 50856,
+    "tokens": [
+      {
+        "text": "Maria",
+        "startMs": 50376,
+        "endMs": 50856
+      }
+    ]
+  },
+  {
+    "text": "pumpte ein letztes",
+    "startMs": 51016,
+    "endMs": 52216,
+    "tokens": [
+      {
+        "text": "pumpte",
+        "startMs": 51016,
+        "endMs": 51416
+      },
+      {
+        "text": "ein",
+        "startMs": 51496,
+        "endMs": 51656
+      },
+      {
+        "text": "letztes",
+        "startMs": 51736,
+        "endMs": 52216
+      }
+    ]
+  },
+  {
+    "text": "Mal.",
+    "startMs": 52296,
+    "endMs": 52696,
+    "tokens": [
+      {
+        "text": "Mal.",
+        "startMs": 52296,
+        "endMs": 52696
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 53176,
+    "endMs": 53416,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 53176,
+        "endMs": 53416
+      }
+    ]
+  },
+  {
+    "text": "da",
+    "startMs": 53576,
+    "endMs": 53816,
+    "tokens": [
+      {
+        "text": "da",
+        "startMs": 53576,
+        "endMs": 53816
+      }
+    ]
+  },
+  {
+    "text": "war er.",
+    "startMs": 53976,
+    "endMs": 54616,
+    "tokens": [
+      {
+        "text": "war",
+        "startMs": 53976,
+        "endMs": 54216
+      },
+      {
+        "text": "er.",
+        "startMs": 54296,
+        "endMs": 54616
+      }
+    ]
+  },
+  {
+    "text": "Bresus.",
+    "startMs": 55176,
+    "endMs": 55976,
+    "tokens": [
+      {
+        "text": "Bresus.",
+        "startMs": 55176,
+        "endMs": 55976
+      }
+    ]
+  },
+  {
+    "text": "Ein",
+    "startMs": 56376,
+    "endMs": 56536,
+    "tokens": [
+      {
+        "text": "Ein",
+        "startMs": 56376,
+        "endMs": 56536
+      }
+    ]
+  },
+  {
+    "text": "Baby.",
+    "startMs": 56696,
+    "endMs": 57176,
+    "tokens": [
+      {
+        "text": "Baby.",
+        "startMs": 56696,
+        "endMs": 57176
+      }
+    ]
+  },
+  {
+    "text": "Mit",
+    "startMs": 57656,
+    "endMs": 57896,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 57656,
+        "endMs": 57896
+      }
+    ]
+  },
+  {
+    "text": "Bizeps.",
+    "startMs": 58056,
+    "endMs": 58776,
+    "tokens": [
+      {
+        "text": "Bizeps.",
+        "startMs": 58056,
+        "endMs": 58776
+      }
+    ]
+  },
+  {
+    "text": "Da",
+    "startMs": 59416,
+    "endMs": 59576,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 59416,
+        "endMs": 59576
+      }
+    ]
+  },
+  {
+    "text": "kamen die drei",
+    "startMs": 59736,
+    "endMs": 60456,
+    "tokens": [
+      {
+        "text": "kamen",
+        "startMs": 59736,
+        "endMs": 60056
+      },
+      {
+        "text": "die",
+        "startMs": 60136,
+        "endMs": 60216
+      },
+      {
+        "text": "drei",
+        "startMs": 60256,
+        "endMs": 60456
+      }
+    ]
+  },
+  {
+    "text": "heiligen",
+    "startMs": 60536,
+    "endMs": 61016,
+    "tokens": [
+      {
+        "text": "heiligen",
+        "startMs": 60536,
+        "endMs": 61016
+      }
+    ]
+  },
+  {
+    "text": "Pumperkönige:",
+    "startMs": 61096,
+    "endMs": 62056,
+    "tokens": [
+      {
+        "text": "Pumperkönige:",
+        "startMs": 61096,
+        "endMs": 62056
+      }
+    ]
+  },
+  {
+    "text": "Bizepsar,",
+    "startMs": 62536,
+    "endMs": 63736,
+    "tokens": [
+      {
+        "text": "Bizepsar,",
+        "startMs": 62536,
+        "endMs": 63736
+      }
+    ]
+  },
+  {
+    "text": "Milchior",
+    "startMs": 63816,
+    "endMs": 64536,
+    "tokens": [
+      {
+        "text": "Milchior",
+        "startMs": 63816,
+        "endMs": 64536
+      }
+    ]
+  },
+  {
+    "text": "und",
+    "startMs": 64856,
+    "endMs": 65016,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 64856,
+        "endMs": 65016
+      }
+    ]
+  },
+  {
+    "text": "Baltha-Bar.",
+    "startMs": 65176,
+    "endMs": 65896,
+    "tokens": [
+      {
+        "text": "Baltha-Bar.",
+        "startMs": 65176,
+        "endMs": 65896
+      }
+    ]
+  },
+  {
+    "text": "Sie folgten einem",
+    "startMs": 66536,
+    "endMs": 67576,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 66536,
+        "endMs": 66696
+      },
+      {
+        "text": "folgten",
+        "startMs": 66776,
+        "endMs": 67256
+      },
+      {
+        "text": "einem",
+        "startMs": 67336,
+        "endMs": 67576
+      }
+    ]
+  },
+  {
+    "text": "Stern.",
+    "startMs": 67656,
+    "endMs": 68416,
+    "tokens": [
+      {
+        "text": "Stern.",
+        "startMs": 67656,
+        "endMs": 68416
+      }
+    ]
+  },
+  {
+    "text": "Der Stern",
+    "startMs": 68696,
+    "endMs": 69416,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 68696,
+        "endMs": 68856
+      },
+      {
+        "text": "Stern",
+        "startMs": 68936,
+        "endMs": 69416
+      }
+    ]
+  },
+  {
+    "text": "führte sie ins Gym.",
+    "startMs": 69576,
+    "endMs": 70696,
+    "tokens": [
+      {
+        "text": "führte",
+        "startMs": 69576,
+        "endMs": 69896
+      },
+      {
+        "text": "sie",
+        "startMs": 69976,
+        "endMs": 70056
+      },
+      {
+        "text": "ins",
+        "startMs": 70176,
+        "endMs": 70296
+      },
+      {
+        "text": "Gym.",
+        "startMs": 70376,
+        "endMs": 70696
+      }
+    ]
+  },
+  {
+    "text": "Sie brachten",
+    "startMs": 71336,
+    "endMs": 71896,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 71336,
+        "endMs": 71416
+      },
+      {
+        "text": "brachten",
+        "startMs": 71496,
+        "endMs": 71896
+      }
+    ]
+  },
+  {
+    "text": "Geschenke:",
+    "startMs": 71976,
+    "endMs": 72816,
+    "tokens": [
+      {
+        "text": "Geschenke:",
+        "startMs": 71976,
+        "endMs": 72816
+      }
+    ]
+  },
+  {
+    "text": "Erbsen.",
+    "startMs": 73096,
+    "endMs": 73896,
+    "tokens": [
+      {
+        "text": "Erbsen.",
+        "startMs": 73096,
+        "endMs": 73896
+      }
+    ]
+  },
+  {
+    "text": "Wheyrauch.",
+    "startMs": 74136,
+    "endMs": 74936,
+    "tokens": [
+      {
+        "text": "Wheyrauch.",
+        "startMs": 74136,
+        "endMs": 74936
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 75256,
+    "endMs": 75576,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 75256,
+        "endMs": 75576
+      }
+    ]
+  },
+  {
+    "text": "Magerquark.",
+    "startMs": 75736,
+    "endMs": 76616,
+    "tokens": [
+      {
+        "text": "Magerquark.",
+        "startMs": 75736,
+        "endMs": 76616
+      }
+    ]
+  },
+  {
+    "text": "Bresus sollte der",
+    "startMs": 77176,
+    "endMs": 78376,
+    "tokens": [
+      {
+        "text": "Bresus",
+        "startMs": 77176,
+        "endMs": 77816
+      },
+      {
+        "text": "sollte",
+        "startMs": 77856,
+        "endMs": 78136
+      },
+      {
+        "text": "der",
+        "startMs": 78216,
+        "endMs": 78376
+      }
+    ]
+  },
+  {
+    "text": "krasseste",
+    "startMs": 78456,
+    "endMs": 79016,
+    "tokens": [
+      {
+        "text": "krasseste",
+        "startMs": 78456,
+        "endMs": 79016
+      }
+    ]
+  },
+  {
+    "text": "Bodybuilder aller",
+    "startMs": 79096,
+    "endMs": 80216,
+    "tokens": [
+      {
+        "text": "Bodybuilder",
+        "startMs": 79096,
+        "endMs": 79816
+      },
+      {
+        "text": "aller",
+        "startMs": 79896,
+        "endMs": 80216
+      }
+    ]
+  },
+  {
+    "text": "Zeiten",
+    "startMs": 80296,
+    "endMs": 80696,
+    "tokens": [
+      {
+        "text": "Zeiten",
+        "startMs": 80296,
+        "endMs": 80696
+      }
+    ]
+  },
+  {
+    "text": "werden.",
+    "startMs": 80776,
+    "endMs": 81576,
+    "tokens": [
+      {
+        "text": "werden.",
+        "startMs": 80776,
+        "endMs": 81576
+      }
+    ]
+  },
+  {
+    "text": "Die wahre",
+    "startMs": 82056,
+    "endMs": 82696,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 82056,
+        "endMs": 82216
+      },
+      {
+        "text": "wahre",
+        "startMs": 82296,
+        "endMs": 82696
+      }
+    ]
+  },
+  {
+    "text": "Weihnachtsgeschichte.",
+    "startMs": 82776,
+    "endMs": 84176,
+    "tokens": [
+      {
+        "text": "Weihnachtsgeschichte.",
+        "startMs": 82776,
+        "endMs": 84176
+      }
+    ]
+  },
+  {
+    "text": "Frohe",
+    "startMs": 84536,
+    "endMs": 85016,
+    "tokens": [
+      {
+        "text": "Frohe",
+        "startMs": 84536,
+        "endMs": 85016
+      }
+    ]
+  },
+  {
+    "text": "Wheynachten.",
+    "startMs": 85176,
+    "endMs": 86296,
+    "tokens": [
+      {
+        "text": "Wheynachten.",
+        "startMs": 85176,
+        "endMs": 86296
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 86616,
+    "endMs": 87330,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 86616,
+        "endMs": 87330
+      }
+    ]
+  }
+]

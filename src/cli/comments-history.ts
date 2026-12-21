@@ -1,5 +1,5 @@
-import { readReplyHistory, totalCostUsd } from '../../../brainrot-factory/src/comments/history';
-import { commentsPaths } from '../../../brainrot-factory/src/comments/paths';
+import { readReplyHistory, totalCostUsd } from '../../../youtube-factory/comments/history';
+import { commentsPaths } from '../../../youtube-factory/comments/paths';
 
 function main(): void {
   const paths = commentsPaths();

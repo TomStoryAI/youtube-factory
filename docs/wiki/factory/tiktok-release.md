@@ -50,6 +50,20 @@ Bibelparodie. Bodybuilding. Predigten.", Profilbild
   oEmbed (200) bestätigt die öffentliche Verfügbarkeit.
 - **Tool-Ende:** Der Uploader beendet sich nach `[done]` explizit, weil die
   offene CDP-Verbindung den Node-Prozess sonst am Leben hält.
+- **Kommentare lesen:** Die öffentliche Web-API liefert Kommentare ohne Login:
+  `GET https://www.tiktok.com/api/comment/list/?aweme_id=<videoId>&count=20&cursor=0&aid=1988`
+  (Antworten: `/api/comment/list/reply/?aweme_id=<videoId>&comment_id=<cid>&count=20&cursor=0&aid=1988`).
+  `aid=1988` ist Pflicht — ohne `aid` kommt `status_code: 5`. Antworten auf
+  Antworten stehen in `reply_to_reply_id`; eigene Kommentare erkennt man an
+  `user.unique_id`. Gesammelt in `src/stats/tiktok-comments.ts` für das
+  Dashboard.
+- **Kommentare beantworten:** Die offizielle API hat keine Kommentar-Endpunkte.
+  Das Dashboard antwortet über die eingeloggte TikTok-Studio-Seite
+  (`/tiktokstudio/comment`) per Playwright-CDP im selben Chrome-Profil wie der
+  Uploader (`src/comments/tiktok-reply.ts`). `/api/comment/publish/` wird von
+  TikToks eigenem Studio-JS signiert, deshalb läuft das Absenden über die
+  Studio-Oberfläche (Antworten → Textfeld → Senden). TikTok-Kommentare sind auf
+  150 Zeichen begrenzt.
 
 ## Ablauf pro Episode
 

@@ -1,0 +1,318 @@
+{
+  "id": "009",
+  "title": "Eugen Sandow - Der erste Bodybuilder der Welt",
+  "slug": "eugen-sandow-der-erste-bodybuilder-der-welt",
+  "sourceScript": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/script.md",
+  "script": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/spoken.md",
+  "targetDuration": 70,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "sandow": [
+      "content/bible/sandow/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Der erste Bodybuilder der Welt war ein Deutscher",
+      "scriptLine": "Der erste Bodybuilder der Welt war ein Deutscher.",
+      "keywords": [
+        "erster Bodybuilder",
+        "Deutscher",
+        "Leopardenfell",
+        "Vitrine"
+      ],
+      "prompt": "Viktorianischer Theatersaal im Gaslicht: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen posiert in einer hohen, hell beleuchteten hölzernen Glasvitrine auf der Bühne, die geölten Arme in einer kraftvollen klassischen Statuenpose angespannt; im dunklen Zuschauerraum erstarrte Gentlemen mit Zylindern und Monokeln und Damen mit Fächern, die ihn anstarren. Staub und goldene Lichtstrahlen schweben in der Luft, dunkelroter Samtvorhang, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "shofar",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.8
+    },
+    {
+      "id": "02",
+      "beat": "Friedrich Wilhelm Müller wird Eugen Sandow",
+      "scriptLine": "Er hieß Friedrich Wilhelm Müller. Die Welt kennt ihn als Eugen Sandow.",
+      "keywords": [
+        "Friedrich Wilhelm Müller",
+        "Eugen Sandow",
+        "Diptychon"
+      ],
+      "prompt": "Diptychon in einem Ölgemälde, getrennt durch eine gemalte goldene Linie: Links der junge, schmale Friedrich Wilhelm Müller Ende 20 im schlichten dunklen preußischen Anzug mit hohem Kragen, kurzem dunklem Haar, glatt rasiertem Gesicht, ernst und schüchtern vor grauem Himmel; rechts Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen in dramatischem Goldlicht vor dunklem Theatervorhang, muskulös, geölt, stolz, dieselben Gesichtszüge wie links. Sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 4
+    },
+    {
+      "id": "03",
+      "beat": "London 1889: Sandow besiegt den stärksten Mann Englands",
+      "scriptLine": "Er ging nach London. Und besiegte den stärksten Mann Englands.",
+      "keywords": [
+        "London",
+        "stärkster Mann Englands",
+        "Eisenstange"
+      ],
+      "prompt": "Londoner Musikbühne 1889: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen stemmt mit angespannten geölten Armen eine schwere eiserne Langhantel mit großen Steinscheiben über den Kopf; neben ihm steht ein geschlagener, bärtiger britischer Champion im gestreiften Ringertrikot mit offenem Mund und hängenden Armen, ein Zylinder fliegt durch die Luft, das viktorianische Publikum in Frack und Abendkleid staunt. Warmes Gaslicht, Staub, dunkelroter Vorhang, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "iron-clank",
+          "at": "+0.2",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.4
+    },
+    {
+      "id": "04",
+      "beat": "Nicht groß — nur perfekt gebaut",
+      "scriptLine": "Er war nicht groß. Nur perfekt gebaut.",
+      "keywords": [
+        "nicht groß",
+        "perfekt gebaut",
+        "Marmorstatue"
+      ],
+      "prompt": "Museumssaal mit Marmorboden: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen steht neben einer überlebensgroßen griechischen Marmorstatue eines Athleten und ahmt deren Pose nach; er ist deutlich kleiner als die Statue, wirkt aber genauso gemeißelt, die geölten Muskeln im warmen Licht. Ein älterer Gentleman mit Monokel und eine Dame mit Fächer bestaunen ihn, Gemälde an den Wänden, goldener Lichtstrahl von oben, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panLeft",
+      "sfx": [],
+      "durationHint": 4
+    },
+    {
+      "id": "05",
+      "beat": "Seine Bühne war ein beleuchteter Kasten — in Leopardenfell",
+      "scriptLine": "Seine Bühne war ein beleuchteter Kasten. In Leopardenfell.",
+      "keywords": [
+        "beleuchteter Kasten",
+        "Leopardenfell",
+        "Bühne"
+      ],
+      "prompt": "Dunkles Varieté: In der Mitte der Bühne steht ein hoher, hell beleuchteter hölzerner Kasten mit Glasfront; darin posiert Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen in einer kraftvollen Statuenpose, ein einzelner goldener Lichtkegel fällt auf ihn, Staub schwebt im Licht. Die Zuschauerreihen davor liegen im tiefen Umbra, nur Zylinder und Fächer schimmern. Sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panUp",
+      "sfx": [],
+      "durationHint": 4.2
+    },
+    {
+      "id": "06",
+      "beat": "Das viktorianische London war schockiert",
+      "scriptLine": "Das viktorianische London war schockiert.",
+      "keywords": [
+        "viktorianisches London",
+        "schockiert",
+        "Ohnmacht"
+      ],
+      "prompt": "Viktorianisches Opernfoyer mit Gaslampen: Gentlemen mit Zylinder und Schnurrbart wenden sich entrüstet ab, eine Dame mit Federhut fällt mit einem Riechsalzfläschchen in Ohnmacht, eine andere fächelt sich heftig Luft zu, während Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen völlig gelassen durch die Menge geht. Übertriebene Viktorianer-Gesichter, warmes Gold und tiefes Umbra, gemalter Marmor und rote Vorhänge, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 3.8
+    },
+    {
+      "id": "07",
+      "beat": "Podest mit drei Pferden auf seiner Brust",
+      "scriptLine": "Auf seiner Brust stand ein Podest. Mit drei Pferden darauf.",
+      "keywords": [
+        "Podest",
+        "Brust",
+        "drei Pferde"
+      ],
+      "prompt": "Große viktorianische Theaterbühne: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen liegt auf dem Rücken auf einem Holzpodest, auf seiner Brust steht ein zweites schweres Holzpodest, auf dem drei Ponys stehen, deren Zügel Bühnenarbeiter im Hintergrund halten; Sandow hält die Last mit angespanntem, ruhigem Gesicht, das Publikum starrt mit offenen Mündern, Gaslichter flackern, dunkelroter Vorhang, Staub in der Luft, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "strain-groan",
+          "at": "+0.15",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4.6
+    },
+    {
+      "id": "08",
+      "beat": "Nebenbei verkaufte er Kakao — 26 Prozent Protein",
+      "scriptLine": "Nebenbei verkaufte er Kakao. Sechsundzwanzig Prozent Protein.",
+      "keywords": [
+        "Kakao",
+        "26 Prozent Protein",
+        "Laden"
+      ],
+      "prompt": "Viktorianischer Kolonialwarenladen mit dunklen Holzregalen: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen, das Leopardenfell-Lendentuch wie eine Schürze über den Arm gelegt, präsentiert stolz eine riesige dekorative Kakaodose ohne Schrift und eine dampfende Tasse Kakao; daneben hängt ein gerahmtes Porträt von ihm selbst in Siegerpose, auf der Theke liegen Kakaobohnen, warmes Goldlicht durch das Schaufenster, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "sniff",
+          "at": "+1.2",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "09",
+      "beat": "1901: erster Bodybuilding-Wettkampf der Welt",
+      "scriptLine": "Neunzehnhunderteins richtete er den ersten Bodybuilding-Wettkampf der Welt aus.",
+      "keywords": [
+        "1901",
+        "erster Bodybuilding-Wettkampf",
+        "Royal Albert Hall"
+      ],
+      "prompt": "Royal Albert Hall im Jahr 1901, prall gefüllt mit viktorianischem Publikum: Auf der Bühne stehen Dutzende muskulöse Männer in Leopardenfell-Lendentüchern auf hölzernen Podesten und posieren, Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen steht als Veranstalter in der Mitte mit ausgebreiteten Armen, ein goldener Lichtstrahl fällt auf ihn; Gaslichter, Staub, rote Samtstühle, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "boxing-bell",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.8
+    },
+    {
+      "id": "10",
+      "beat": "Royal Albert Hall vor 15.000 Menschen",
+      "scriptLine": "Im Royal Albert Hall. Vor fünfzehntausend Menschen.",
+      "keywords": [
+        "Royal Albert Hall",
+        "15.000 Menschen",
+        "Kuppel"
+      ],
+      "prompt": "Weite Totale des Royal Albert Hall 1901: Tausende Zuschauer in viktorianischer Kleidung füllen die Ränge und die Arena, auf der beleuchteten Bühne stehen Dutzende Leopardenfell-Athleten auf Podesten, Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen klein in der Mitte mit ausgebreiteten Armen; über allem wölbt sich die große Kuppel im goldenen Gaslicht, Staub schwebt in den Lichtbögen, sakral gemalt, ehrfurchtgebietend, ernst. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "panUp",
+      "sfx": [],
+      "durationHint": 4
+    },
+    {
+      "id": "11",
+      "beat": "In der Jury: der Erfinder von Sherlock Holmes",
+      "scriptLine": "In der Jury: der Erfinder von Sherlock Holmes.",
+      "keywords": [
+        "Jury",
+        "Erfinder von Sherlock Holmes",
+        "Lupe"
+      ],
+      "prompt": "Richtertisch am Bühnenrand im Royal Albert Hall 1901: Arthur Conan Doyle, ein viktorianischer Gentleman um 40 mit Schnurrbart, dunklem Anzug, Pfeife und Notizbuch, beäugt einen posierenden Bodybuilder im Leopardenfell-Lendentuch durch eine große Lupe wie eine Sherlock-Holmes-Spur; Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen sitzt neben ihm und nickt ernst, im Hintergrund weitere Würdenträger und ein Leopardenfell-Athlet auf einem Podest, warmes Gaslicht, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.2
+    },
+    {
+      "id": "12",
+      "beat": "Der Sieger bekam eine goldene Statue von Sandow",
+      "scriptLine": "Der Sieger bekam eine goldene Statue von Sandow.",
+      "keywords": [
+        "Sieger",
+        "goldene Statue",
+        "Sandow"
+      ],
+      "prompt": "Siegerehrung im Royal Albert Hall 1901: Der athletische Sieger William Murray im Leopardenfell-Lendentuch steht stolz auf einem Podest und hält eine glänzende goldene Statuette von Sandow in Doppelbizeps-Pose über den Kopf; Konfetti fällt, das Publikum applaudiert, Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen steht seitlich und klatscht, goldene Lichtstrahlen, sakral gemalt, feierlich, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "choir",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4.4
+    },
+    {
+      "id": "13",
+      "beat": "Der Mr. Olympia gewinnt bis heute diese Statue",
+      "scriptLine": "Der Mr. Olympia gewinnt bis heute diese Statue.",
+      "keywords": [
+        "Mr. Olympia",
+        "goldene Statue",
+        "Bühne"
+      ],
+      "prompt": "Moderne Bodybuilding-Bühne im sakralen Ölgemälde-Look: Ein gigantischer moderner Bodybuilder, von hinten und halb als Silhouette gesehen, nur Umrisse geölter Schultern und Arme, hebt die goldene Sandow-Statuette unter grellen Scheinwerfern und wirbelndem Goldstaub empor; im Hintergrund verschwimmen Zuschauer-Silhouetten, eine große Bühne und Lichtkegel, sakral gemalt, triumphierend, ernst. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panDown",
+      "sfx": [],
+      "durationHint": 4
+    },
+    {
+      "id": "14",
+      "beat": "Der erste Bodybuilder der Welt — Keine Pose. Nur Hingabe.",
+      "scriptLine": "Der erste Bodybuilder der Welt. Keine Pose. Nur Hingabe.",
+      "keywords": [
+        "erster Bodybuilder",
+        "Keine Pose",
+        "Nur Hingabe",
+        "Marmorsockel"
+      ],
+      "prompt": "Schlusstableau: Eugen Sandow — derselbe muskulöse, geölte Mann Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem, leicht gewelltem Haar, markantem geschwungenem Schnurrbart, kräftigem Kinn, heller leicht gebräunter Haut, dunklen Augen, ruhigem selbstbewusstem Blick, klassisch-proportioniertem Körperbau wie eine griechische Statue, nacktem geölten Oberkörper, goldbraun-schwarz geflecktem Leopardenfell-Lendentuch schräg über der Hüfte und Ledersandalen steht auf einem hohen Marmorsockel wie eine Heiligenstatue, die geölten Arme in einer ruhigen Siegerpose, goldener Heiligenschein aus Licht um Kopf und Schultern, umgeben von ehrfürchtigem viktorianischem Publikum mit Zylindern und Fächern, Gaslichter und goldene Strahlen, dunkelroter Samtvorhang, sakral gemalt, feierlich, würdevoll. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "sandow"
+      ],
+      "motion": "zoomOut",
+      "sfx": [],
+      "durationHint": 4.4
+    },
+    {
+      "id": "15",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Wheymen",
+        "goldene Statue",
+        "Samtkissen"
+      ],
+      "prompt": "Nahaufnahme der goldenen Sandow-Statuette auf einem dunkelroten Samtkissen, von warmem Goldlicht umflutet; im Hintergrund verschwimmt ein viktorianischer Theatersaal mit Gaslichtern und dunkelrotem Samt, sakral gemalt, feierlich, warm, würdevoll. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 3.4
+    }
+  ],
+  "audio": {
+    "vo": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/vo/raw.mp3",
+    "music": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/music/epic-orchestra.mp3",
+    "musicGainDb": -16,
+    "sfxDir": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/sfx"
+  }
+}

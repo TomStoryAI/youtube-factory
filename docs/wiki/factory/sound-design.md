@@ -156,3 +156,32 @@ je Datei einmal, Quellen in `work/audio/sfx/SOURCES.md`:
   Freesound-Seite `https://freesound.org/people/<author>/sounds/<id>/` die
   `-hq.mp3`-Preview-URL im HTML; damit lassen sich die CC0-Kandidaten direkt
   herunterladen.
+
+## Verwendete Cues Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" (2026-12-20)
+
+Menschliches Feedback (Originalwortlaut): „is schon ziemlich geil. render mal
+bis zum mp4. schau nach kreativen soundbeilagen." — 14 verschiedene Cues, jede
+Datei einmal (15 Einsätze), Quellen in `work/audio/sfx/SOURCES.md`:
+
+| Shot | Cue | Klang |
+|---|---|---|
+| 01 | `choir` (−10) | feierlicher Chor auf den Weihnachts-Hook |
+| 02 | `boxing-bell` (−12) | Ringglocke auf „letzter Pass" (Gym-Runde) |
+| 03 | `strain-groan` (−10) | Maria stöhnt beim Pumpen |
+| 06 | `thunder` (−12) | Grollen unter Gabriels Stimme |
+| 07 | `iron-clank` (−14) | Hammer/Amboss für Josefs Tischler-Werkstatt |
+| 08 | `footsteps` (−12) | Eselsschritte nach Bethlehem |
+| 10 | `slap` (−8) | Josef klopft auf die Hantelbank |
+| 11 | `grunt` (−10, +0,1 s) + `shofar` (−10, +4,1 s) | letztes Drücken + Schofar auf „Bresus." |
+| 12 | `squeaky-toy` (−12) | Quietschteil auf „Ein Baby. Mit Bizeps." |
+| 14 | `fire-whoosh` (−14) | Lichtstrahl des Sterns |
+| 15 | `sniff` (−12, +2,8 s) | Schnuppern an „Wheyrauch." |
+| 17 | `sleigh-bells` (−10, +0,05 s) + `bass-drop` (−6, +2,8 s) | Schlittenglocken auf „Frohe Wheynachten." + Drop nach „Wheymen." |
+
+- **Openverse 429 (Fact, 2026-12-20):** `tools/fetch-sfx.mjs` bekam bei
+  sechs Suchen in Folge HTTP 429; auch einzelne Wiederholungen nach Minuten
+  blieben 429. `sleigh-bells` kam als einziger frischer Cue durch; der Rest
+  wurde aus vorhandenen CC0-Cues früherer Predigten übernommen (`boxing-bell`
+  005, `squeaky-toy`/`sniff` 004, `iron-clank` Bibliothek). Bei erneutem 429
+  also nicht hämmern: direkt vorhandene Cues prüfen oder Freesound-Seite
+  nutzen.

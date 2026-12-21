@@ -1,0 +1,404 @@
+{
+  "id": "008",
+  "title": "Bresus - Die wahre Weihnachtsgeschichte",
+  "slug": "bresus-die-wahre-weihnachtsgeschichte",
+  "sourceScript": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/script.md",
+  "script": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/spoken.md",
+  "targetDuration": 91,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "maria": [
+      "content/bible/maria/01-front.png"
+    ],
+    "josef": [
+      "content/bible/josef/01-front.png"
+    ],
+    "gabriel": [
+      "content/bible/gabriel/01-front.png"
+    ],
+    "bresus": [
+      "content/bible/bresus/01-front.png"
+    ],
+    "pumperkoenige": [
+      "content/bible/pumperkoenige/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Die wahre Weihnachtsgeschichte war anders",
+      "scriptLine": "Die wahre Weihnachtsgeschichte war anders.",
+      "keywords": [
+        "wahre Weihnachtsgeschichte",
+        "anders",
+        "Gym",
+        "Stern"
+      ],
+      "prompt": "Weite sakrale Szene bei Nacht: Statt eines Stalls steht ein prächtiges antikes Gym aus Holz und Stein unter einem tiefblauen Abendhimmel mit einem übergroßen, strahlenden Stern; das Tor steht weit offen, Fackeln flackern, im Inneren sind schwere Steinhanteln und Eisenstangen zu sehen. Davor steht Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen, den Blick ehrfürchtig auf das offene Tor des Gyms gerichtet. Staub und Funken schweben in der Luft, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "choir",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.6
+    },
+    {
+      "id": "02",
+      "beat": "Maria bekam den letzten Pass — für das Gym",
+      "scriptLine": "Maria bekam den letzten Pass. Für das Gym.",
+      "keywords": [
+        "Maria bekam",
+        "letzten Pass"
+      ],
+      "prompt": "Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen steht im offenen Tor des antiken Gyms und hält stolz einen kleinen geschnitzten hölzernen Pass ohne Schrift in ihren geölten Händen; hinter ihr Fackelschein, schwere Steinhanteln und Eisenstangen, warmes Ockerlicht, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "boxing-bell",
+          "at": "+0.05",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "03",
+      "beat": "Sie durfte pumpen — und sie pumpte und pumpte",
+      "scriptLine": "Sie durfte pumpen. Und sie pumpte. Und pumpte. Und pumpte.",
+      "keywords": [
+        "Sie durfte pumpen",
+        "pumpte"
+      ],
+      "prompt": "Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen stemmt im antiken Gym eine gewaltige Steinhantel mit mächtigen Steinscheiben über Kopf, die geölten muskulösen Arme angespannt, Adern treten hervor, das Gesicht verbissen und glücklich; Stroh wirbelt auf, Fackelschein und warmes Ockerlicht, im Hintergrund schwere Steinhanteln und Eisenstangen. Sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "strain-groan",
+          "at": "+0.15",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4.4
+    },
+    {
+      "id": "04",
+      "beat": "An einem Tag viel zu viel — ihr Bauch wuchs",
+      "scriptLine": "An einem Tag. Viel zu viel. Ihr Bauch wuchs.",
+      "keywords": [
+        "einem Tag",
+        "viel zu viel",
+        "Bauch wuchs"
+      ],
+      "prompt": "Sakrale Komposition im antiken Gym: Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen stemmt eine gewaltige Steinhantel, durch das offene Tor fällt ein breiter goldener Sonnenstrahl, Schweiß perlt auf der Stirn; unter ihrem Gewand wölbt sich ein runder, kugeliger Babybauch, ihre Arme bleiben muskulös und geölt. Warmes Ockerlicht, tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria"
+      ],
+      "motion": "panUp",
+      "sfx": [],
+      "durationHint": 3.8
+    },
+    {
+      "id": "05",
+      "beat": "Josef wurde besorgt: Maria. Speck?",
+      "scriptLine": "Josef wurde besorgt. „Maria. Speck?\"",
+      "keywords": [
+        "Josef wurde besorgt",
+        "Speck"
+      ],
+      "prompt": "Josef — derselbe kräftige bärtige Tischler Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem Haar, dichtem braunem Vollbart, ockerbrauner Tunika mit hochgekrempelten Ärmeln, dunkler Lederschürze und geölten muskulösen Unterarmen steht mit verschränkten geölten Armen vor Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen mit rundem Babybauch und deutet entsetzt auf ihren Bauch; sein Gesicht zeigt ehrliche Sorge und ungläubiges Stirnrunzeln, Maria schaut ihn trocken und gelassen an, eine Steinhantel lässig in einer Hand. Antikes Gym mit Stroh und Steinhanteln im Hintergrund, warmes Ockerlicht, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "josef",
+        "maria"
+      ],
+      "motion": "panLeft",
+      "sfx": [],
+      "durationHint": 3.4
+    },
+    {
+      "id": "06",
+      "beat": "Engel Gabriel: Das ist kein Speck. Das ist Bresus.",
+      "scriptLine": "Da sprach der Engel Gabriel: „Fürchte dich nicht, Josef. Das ist kein Speck. Das ist Bresus.\"",
+      "keywords": [
+        "Da sprach der Engel",
+        "kein Speck",
+        "Bresus"
+      ],
+      "prompt": "Im antiken Gym erscheint der Engel Gabriel — derselbe große, breitschultrige Engel wie auf dem Referenzbild mit gewaltigen weißen Schwingen, ausgeprägtem Latissimus, goldbraunem welligem Haar, goldener Robe mit weißem Saum und warmem göttlichem Goldlicht, in einem breiten göttlichen Lichtstrahl schwebend; er legt Josef — derselbe kräftige bärtige Tischler Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem Haar, dichtem braunem Vollbart, ockerbrauner Tunika mit hochgekrempelten Ärmeln, dunkler Lederschürze und geölten muskulösen Unterarmen beruhigend eine kräftige Hand auf die Schulter und deutet mit der anderen feierlich auf Marias runden Bauch. Josef weicht ehrfürchtig zurück, Maria steht ruhig daneben. Goldlicht, Staub und Funken in der Luft, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "gabriel",
+        "josef",
+        "maria"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "thunder",
+          "at": "+0.3",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.8
+    },
+    {
+      "id": "07",
+      "beat": "Josef war Tischler — er baute Hantelbänke",
+      "scriptLine": "Josef war Tischler. Er baute Hantelbänke.",
+      "keywords": [
+        "Josef war Tischler",
+        "Hantelbänke"
+      ],
+      "prompt": "Josef — derselbe kräftige bärtige Tischler Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem Haar, dichtem braunem Vollbart, ockerbrauner Tunika mit hochgekrempelten Ärmeln, dunkler Lederschürze und geölten muskulösen Unterarmen hobelt in seiner Werkstatt neben dem Gym mit ernstem Stolz an einer schweren hölzernen Hantelbank; Ärmel hochgekrempelt, Lederschürze, Sägespäne fliegen, im Hintergrund stehen drei fertige Hantelbänke aus massivem Holz mit eisernen Stützen, Werkzeug, Zange und Holzstapel an der Wand. Warmes Ockerlicht, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "josef"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "iron-clank",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "08",
+      "beat": "Sie zogen nach Bethlehem — keine Herberge",
+      "scriptLine": "Sie zogen nach Bethlehem. In Bethlehem gab es keine Herberge.",
+      "keywords": [
+        "Sie zogen nach Bethlehem",
+        "Herberge"
+      ],
+      "prompt": "Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen mit rundem Babybauch reitet auf einem grauen Esel einen staubigen Weg entlang, Josef — derselbe kräftige bärtige Tischler Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem Haar, dichtem braunem Vollbart, ockerbrauner Tunika mit hochgekrempelten Ärmeln, dunkler Lederschürze und geölten muskulösen Unterarmen führt den Esel am Zügel; vor ihnen liegt eine kleine antike Stadt aus Lehm und Stein unter warmem Abendhimmel. Am Stadttor steht ein Wirt mit verschränkten Armen und schüttelt den Kopf, die Herberge dahinter ist verschlossen und voller Menschen. Sakral gemalt, ernst. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria",
+        "josef"
+      ],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "footsteps",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "09",
+      "beat": "Nur ein Gym. Im Gym war immer Platz.",
+      "scriptLine": "Nur ein Gym. Im Gym war immer Platz.",
+      "keywords": [
+        "Nur ein Gym",
+        "Platz"
+      ],
+      "prompt": "Ein schlichtes antikes Gym aus Holz und Stein am Rand von Bethlehem bei Fackelschein: Das Tor steht weit offen, drinnen sind schwere Steinhanteln, Eisenstangen, Stroh und ein großer freier Platz; ein breiter goldener Lichtstrahl fällt einladend hinein. Davor stehen Maria und Josef klein im Eingang und blicken hinein. Warmes Ocker, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 3.6
+    },
+    {
+      "id": "10",
+      "beat": "Die Krippe war eine Hantelbank. Von Josef.",
+      "scriptLine": "Die Krippe war eine Hantelbank. Von Josef.",
+      "keywords": [
+        "Krippe",
+        "Hantelbank",
+        "Josef"
+      ],
+      "prompt": "In der Mitte des antiken Gyms steht eine schwere hölzerne Hantelbank von Josefs Hand, mit frischem Stroh ausgelegt und einer eisernen Langhantel mit Steinscheiben daneben; auf der Bank liegt eine kleine Krippe aus Holz, warm von oben beleuchtet. Josef — derselbe kräftige bärtige Tischler Anfang 30 wie auf dem Referenzbild mit kurzem dunkelbraunem Haar, dichtem braunem Vollbart, ockerbrauner Tunika mit hochgekrempelten Ärmeln, dunkler Lederschürze und geölten muskulösen Unterarmen steht stolz daneben und klopft mit der Hand auf das Holz. Warmes Goldlicht, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "josef"
+      ],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "slap",
+          "at": "+0.05",
+          "gainDb": -8
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "11",
+      "beat": "Maria pumpte ein letztes Mal. Und da war er. Bresus.",
+      "scriptLine": "Maria pumpte ein letztes Mal. Und da war er. Bresus.",
+      "keywords": [
+        "Maria pumpte",
+        "Bresus"
+      ],
+      "prompt": "Maria — dieselbe muskulöse Weightlifting-Girl Anfang 20 wie auf dem Referenzbild mit olivbrauner Haut, langem dunklem welligem Haar unter cremeweißem Kopftuch, tiefblauem Gewand über burnt-rotem Untergewand und geölten kräftigen muskulösen Armen steht neben der hölzernen Hantelbank und drückt ein letztes Mal eine schwere Stein-Kettlebell nach oben, Schweiß auf der Stirn; ein breiter goldener Lichtstrahl bricht von oben herab. Auf der Hantelbank liegt, in weiße Windeln gewickelt, Baby Bresus — dasselbe Neugeborene wie auf dem Referenzbild mit rundem, friedlichem Babygesicht, kleinen dunklen Locken, weißen Windeln, geölten aufgepumpten Ärmchen mit deutlich hervortretendem Bizeps und goldenem Heiligenschein aus Licht mit einem sanften goldenen Lichtschein. Sakral gemalt, dramatisch, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "maria",
+        "bresus"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "grunt",
+          "at": "+0.1",
+          "gainDb": -10
+        },
+        {
+          "cue": "shofar",
+          "at": "+4.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "12",
+      "beat": "Ein Baby. Mit Bizeps.",
+      "scriptLine": "Ein Baby. Mit Bizeps.",
+      "keywords": [
+        "Ein Baby",
+        "Bizeps"
+      ],
+      "prompt": "Nahaufnahme von Baby Bresus — dasselbe Neugeborene wie auf dem Referenzbild mit rundem, friedlichem Babygesicht, kleinen dunklen Locken, weißen Windeln, geölten aufgepumpten Ärmchen mit deutlich hervortretendem Bizeps und goldenem Heiligenschein aus Licht auf der hölzernen Hantelbank im Stroh: rundes, friedliches Babygesicht mit kleinen dunklen Locken, in weiße Windeln gewickelt, doch beide Ärmchen sind gewaltig aufgepumpt mit deutlich hervortretendem, geöltem Bizeps, die kleinen Fäuste geballt; ein goldener Heiligenschein aus Licht über dem Kopf. Sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "bresus"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "squeaky-toy",
+          "at": "+0.2",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "13",
+      "beat": "Die drei heiligen Pumperkönige: Bizepsar, Milchior und Baltha-Bar",
+      "scriptLine": "Da kamen die drei heiligen Pumperkönige: Bizepsar, Milchior und Baltha-Bar.",
+      "keywords": [
+        "Da kamen",
+        "Pumperkönige",
+        "Bizepsar"
+      ],
+      "prompt": "die drei heiligen Pumperkönige — dieselben drei massigen Könige aus dem Morgenland wie auf dem Referenzbild mit goldenen Kronen, langen Bärten und geölten muskulösen Armen: Bizepsar in gold- und burnt-roter Robe mit schwarzem Vollbart und riesigem Bizeps, Milchior mit weißem Vollbart und weiß-goldener Robe, Baltha-Bar mit dunklem Vollbart und königsblauer Robe mit Gold reiten auf Kamelen heran: Bizepsar vorn in gold- und burnt-roter Robe mit goldener Krone, schwarzem Vollbart und riesigem, geöltem Bizeps; Milchior mit weißem Bart, weiß-goldener Robe und einem goldenen Weihrauchkessel; Baltha-Bar mit dunklem Bart, königsblauer Robe mit Gold und breiten Schultern. Wüstennacht mit funkelnden Sternen, warmes Fackellicht, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "pumperkoenige"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 4.4
+    },
+    {
+      "id": "14",
+      "beat": "Sie folgten einem Stern ins Gym",
+      "scriptLine": "Sie folgten einem Stern. Der Stern führte sie ins Gym.",
+      "keywords": [
+        "Sie folgten",
+        "Stern",
+        "Gym"
+      ],
+      "prompt": "Nachthimmel über der Wüste: Ein überwältigend großer, strahlender Stern steht tief über dem Horizont und wirft einen Lichtkegel direkt auf ein kleines antikes Gym aus Holz und Stein mit offenem Tor; darunter die Silhouetten von drei Königen auf Kamelen, die dem Stern folgen. Sakral gemalt, ehrfurchtgebietend. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "fire-whoosh",
+          "at": "+0.2",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "15",
+      "beat": "Geschenke: Erbsen. Wheyrauch. Und Magerquark.",
+      "scriptLine": "Sie brachten Geschenke: Erbsen. Wheyrauch. Und Magerquark.",
+      "keywords": [
+        "Sie brachten Geschenke",
+        "Erbsen",
+        "Magerquark"
+      ],
+      "prompt": "die drei heiligen Pumperkönige — dieselben drei massigen Könige aus dem Morgenland wie auf dem Referenzbild mit goldenen Kronen, langen Bärten und geölten muskulösen Armen: Bizepsar in gold- und burnt-roter Robe mit schwarzem Vollbart und riesigem Bizeps, Milchior mit weißem Vollbart und weiß-goldener Robe, Baltha-Bar mit dunklem Vollbart und königsblauer Robe mit Gold knien vor der hölzernen Hantelbank mit Baby Bresus — dasselbe Neugeborene wie auf dem Referenzbild mit rundem, friedlichem Babygesicht, kleinen dunklen Locken, weißen Windeln, geölten aufgepumpten Ärmchen mit deutlich hervortretendem Bizeps und goldenem Heiligenschein aus Licht im antiken Gym und haben ihre Geschenke dargebracht: Bizepsar hält eine kostbare goldene Schale voller grüner Erbsen; Milchior schwenkt einen goldenen Weihrauchkessel, aus dem eine cremige, weiße, duftende Wolke wie Whey-Pulver-Dampf aufsteigt; Baltha-Bar präsentiert einen großen Steintopf voller cremigem, weißem Magerquark. Maria und Josef stehen andächtig daneben, Bresus liegt mit muskulösen Ärmchen in der Krippen-Hantelbank. Warmes Goldlicht, Weihrauchwolken, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "pumperkoenige",
+        "bresus"
+      ],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "sniff",
+          "at": "+2.8",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4.6
+    },
+    {
+      "id": "16",
+      "beat": "Bresus sollte der krasseste Bodybuilder aller Zeiten werden",
+      "scriptLine": "Bresus sollte der krasseste Bodybuilder aller Zeiten werden. Die wahre Weihnachtsgeschichte.",
+      "keywords": [
+        "Bresus",
+        "krassester Bodybuilder",
+        "wahre Weihnachtsgeschichte"
+      ],
+      "prompt": "Episches Wunder im antiken Gym: Baby Bresus — dasselbe Neugeborene wie auf dem Referenzbild mit rundem, friedlichem Babygesicht, kleinen dunklen Locken, weißen Windeln, geölten aufgepumpten Ärmchen mit deutlich hervortretendem Bizeps und goldenem Heiligenschein aus Licht richtet sich auf der hölzernen Hantelbank auf und zeigt eine Double-Bizeps-Pose mit geölten, aufgepumpten Ärmchen, ein strahlender goldener Heiligenschein aus Licht über dem Lockenkopf; hinter ihm öffnet sich der Himmel in goldenen Strahlen, ein riesiger Stern leuchtet über dem Dach, Maria, Josef und die drei Pumperkönige knien klein und ehrfürchtig im Hintergrund. Sakral gemalt, ehrfurchtgebietend, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "bresus",
+        "maria",
+        "josef"
+      ],
+      "motion": "zoomOut",
+      "sfx": [],
+      "durationHint": 4.6
+    },
+    {
+      "id": "17",
+      "beat": "Frohe Wheynachten. Wheymen.",
+      "scriptLine": "Frohe Wheynachten. Wheymen.",
+      "keywords": [
+        "Frohe Wheynachten",
+        "Wheymen"
+      ],
+      "prompt": "Feierliches Schlussbild im Goldlicht: Baby Bresus — dasselbe Neugeborene wie auf dem Referenzbild mit rundem, friedlichem Babygesicht, kleinen dunklen Locken, weißen Windeln, geölten aufgepumpten Ärmchen mit deutlich hervortretendem Bizeps und goldenem Heiligenschein aus Licht liegt friedlich mit muskulösen Ärmchen in der Krippen-Hantelbank, darüber leuchtet der große Stern; im antiken Gym sitzen Maria, Josef und die drei Pumperkönige andächtig um ihn versammelt, im Hintergrund stehen Steinhanteln im Stroh, goldene Strahlen fallen von oben herab. Sakral gemalt, feierlich, warm. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "bresus",
+        "maria",
+        "josef"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "sleigh-bells",
+          "at": "+0.05",
+          "gainDb": -10
+        },
+        {
+          "cue": "bass-drop",
+          "at": "+2.8",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 3.2
+    }
+  ],
+  "audio": {
+    "vo": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/vo/raw.mp3",
+    "music": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/music/epic-orchestra.mp3",
+    "musicGainDb": -16,
+    "sfxDir": "episodes/008-bresus-die-wahre-weihnachtsgeschichte/work/audio/sfx"
+  }
+}

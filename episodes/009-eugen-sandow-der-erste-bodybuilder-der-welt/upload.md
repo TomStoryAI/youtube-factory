@@ -1,0 +1,50 @@
+# Eugen Sandow - Der erste Bodybuilder der Welt — Upload Sheet (v1)
+
+## Title (pick one, <=100 chars)
+
+1. Eugen Sandow - Der erste Bodybuilder der Welt | Predigt 009
+2. <!-- Claude: hook line, <=100 chars -->
+3. <!-- Claude: punchline, <=100 chars -->
+
+**Recommended:** <!-- Claude: pick one and say why -->
+
+## Description
+
+<!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt 009 des Pumper Papstes." -->
+
+#PumperPapst #Bodybuilding #GymHumor #Shorts
+
+## Instagram Reel
+
+**Caption:**
+> <!-- Claude: 2-3 sentences in German deadpan preacher voice + hashtags for the Reel; same original MP4 -->
+
+## TikTok
+
+**Caption:**
+> <!-- Claude: 2-3 sentences in German deadpan preacher voice + hashtags for TikTok (gymtok etc.); same original MP4, max. 2200 chars -->
+
+## Settings
+
+| Field | Value |
+|---|---|
+| Category | Comedy |
+| Language | German |
+| Audience | Not made for kids |
+| Altered / synthetic content disclosure | Yes |
+| Visibility | Schedule (pick a slot) |
+| Cover | Thumbnail in YouTube Studio (Videodetails → Thumbnail: Datei hochladen, 1080×1920 < 2 MB, oder Aus Video auswählen) |
+| Cover frame | <!-- Claude: timestamp that reads without sound --> |
+| Playlist | Die Fibel |
+
+## Checklist before upload
+
+- [ ] Final render passes (1080×1920, 30 fps, ≤60 s, −14 LUFS, true peak ≤ −1 dBTP)
+- [ ] `work/captions.json` is non-empty and checked by eye against the audio
+- [ ] No text artifacts inside any image; all text comes from Remotion
+- [ ] Characters consistent across shots; reference sheets respected
+- [ ] First frame readable as a hook without sound
+- [ ] AI disclosure enabled
+- [ ] Instagram Reel caption filled in under `## Instagram Reel`
+- [ ] TikTok caption filled in under `## TikTok`
+- [ ] Licensing checked for every asset

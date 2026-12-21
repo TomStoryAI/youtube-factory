@@ -74,14 +74,56 @@ alle 3 sources."
   Reihenfolge YouTube → Instagram → TikTok nur mit dem direkten Dry-Run
   einhalten).
 
+- **Eigene Chrome-Instanz pro Claude-Session (2026-12-20, Predigt 007):**
+  Mensch (Originalwortlaut): „es ist wichtig dass pro claude session nur eine
+  chrome instanz aktiv ist, ansonsten klaut ihr euch das alle." und „speicher
+  das für wissenswalter und hier ab dass das sich nie in die quere kommt."
+  Ursache: pumper-papst und wissens-walter teilten sich Chrome auf Port 9222;
+  die andere Session schaltete den aktiven YouTube-Kanal auf „Wissens-Walter"
+  zurück, während der Pumper-Papst-Upload lief → Studio „Du bist nicht
+  berechtigt" / Upload-Timeout durch wechselnde Kanalzustände. Regeln:
+  - Vor dem Release prüfen, ob eine andere Session/Node-Prozess Port 9222
+    benutzt; wenn ja, **eine eigene** Chrome-Instanz für diese Session mit
+    eigenem Profil und eigenem Port starten (z. B. `--remote-debugging-port=9223
+    --user-data-dir=%TEMP%\pumper-release-profile`) und die Tools per Env
+    umlenken: `YT_CDP_PORT` (YouTube-Upload **und** post-release),
+    `IG_CDP_PORT` (Instagram), `TT_CDP_PORT` (TikTok).
+  - Ein frisches Profil ist nicht eingeloggt: YouTube/Google, Instagram und
+    TikTok einmal von Hand anmelden lassen. Instagram zeigt im neuen Profil
+    erst ein Meta-reCAPTCHA („Ich bin kein Roboter"), dann das Login.
+  - Nach dem Google-Login im Kanalwechsler (`youtube.com/account` → „Kanäle
+    hinzufügen oder verwalten") den aktiven Kanal auf **Pumper Papst** stellen;
+    sonst liefert die Studio-URL `/channel/<id>/videos/upload` „Hoppla – Du
+    bist nicht berechtigt" (die URL selbst bleibt gleich, der Tool-Check
+    „channel page ready" reicht also nicht als Beweis).
+  - Der Login-Check des Instagram-Tools ist schwach: Eine abgemeldete Session
+    lädt das öffentliche Profil ohne Redirect und meldet trotzdem „logged in".
+    Zuverlässig: `sessionid`-Cookie vorhanden bzw. der Sidebar-Eintrag
+    „Neuer Beitrag / Erstellen" (`a[href="#"]`) sichtbar.
+- **YouTube wieder als „Entwurf" gespeichert (2026-12-20, Predigt 007):**
+  `episode:release` meldete `[publish] confirmed` und schrieb `release.json`,
+  Studio zeigte das Short aber unter „Shorts" als **Entwurf** (API `private` /
+  `processing`, oEmbed 403; auch nach 5 Minuten nicht public). Lösung: Video
+  öffnen → „Entwurf bearbeiten" → dreimal „Weiter" (Details → Video-Elemente →
+  Vorabprüfung → Sichtbarkeit) → „Öffentlich" wählen (Button wechselt von
+  „Speichern" zu „Veröffentlichen") → „Veröffentlichen" → „Video ist
+  veröffentlicht". Danach oEmbed 200 und API `public`/`processed`. Vor dem
+  Post-Release immer oEmbed 200 prüfen; solange das Video privat/Entwurf ist,
+  scheitert `post-release` bei `commentThreads.list` mit 403. `release.json`
+  danach mit frischem `apiStatus`/`oembedTitle`/`oembedStatus`/`checkedAt`
+  aktualisieren.
+
 ## Vorbereitung vor dem Trigger
 
 - `upload.md` enthält gefüllte `## Instagram Reel`- und `## TikTok`-Captions
   (TikTok fällt sonst auf die Instagram-Caption zurück).
 - `work/upload.json` für YouTube ist angelegt.
 - Dry-Runs von Instagram und TikTok wurden gezeigt.
-- CDP-Chrome (Port 9222) ist auf YouTube-Markenkanal, `@pumperpapst` auf
-  Instagram und `@pumperpapst` auf TikTok eingeloggt.
+- Die **eigene** CDP-Chrome-Instanz dieser Session (Port via
+  `YT_CDP_PORT`/`IG_CDP_PORT`/`TT_CDP_PORT`) ist auf den YouTube-Markenkanal
+  Pumper Papst aktiv geschaltet, `@pumperpapst` auf Instagram und
+  `@pumperpapst` auf TikTok eingeloggt. Port 9222 nicht mit einer anderen
+  Claude-Session teilen.
 
 Siehe auch [TikTok-Release](/factory/tiktok-release.md) und
 [Factory-Lessons pflegen](/factory/lessons.md).
