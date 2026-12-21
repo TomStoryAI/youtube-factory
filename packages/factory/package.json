@@ -1,0 +1,21 @@
+{
+  "name": "youtube-factory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube Factory — shared multi-channel dashboard",
+  "scripts": {
+    "test": "vitest run",
+    "dashboard": "tsx cli/dashboard.ts",
+    "youtube:auth": "tsx cli/youtube-auth.ts"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
