@@ -1,4 +1,4 @@
-import type { EpisodePlan } from '../episodes/plan';
+import type { EpisodePlan } from '@youtube-factory/pipeline/episodes/plan';
 
 export function escapeHtml(value: string): string {
   return value
@@ -28,7 +28,7 @@ export function renderEpisodeContactHtml(
   <img src="${escapeHtml(src)}" alt="Shot ${escapeHtml(shot.id)}" loading="lazy">
   <div class="meta">
     <div class="head"><span class="id">${escapeHtml(shot.id)}</span><span class="beat">${escapeHtml(shot.beat)}</span></div>
-    <div class="tags"><span class="tag">${escapeHtml(shot.source)}</span><span class="tag">${escapeHtml(kind)}</span>${sfx ? `<span class="tag">${escapeHtml(sfx)}</span>` : ''}</div>
+    <div class="tags"><span class="tag">${escapeHtml(shot.source ?? 'capture')}</span><span class="tag">${escapeHtml(kind)}</span>${sfx ? `<span class="tag">${escapeHtml(sfx)}</span>` : ''}</div>
     <p class="line">${escapeHtml(shot.scriptLine)}</p>
   </div>
 </article>`;

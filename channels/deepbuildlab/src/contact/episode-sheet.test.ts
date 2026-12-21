@@ -1,5 +1,5 @@
+import type { EpisodePlan } from '@youtube-factory/pipeline/episodes/plan';
 import { describe, expect, it } from 'vitest';
-import type { EpisodePlan } from '../episodes/plan';
 import { renderEpisodeContactHtml } from './episode-sheet';
 
 const plan = {

@@ -1,6 +1,6 @@
+import type { SceneLine, SceneTone } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import type { SceneLine, SceneTone } from '../../episodes/scenes';
 import { DISPLAY_FONT, MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 

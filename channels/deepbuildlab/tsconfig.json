@@ -13,5 +13,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", "episodes", "remotion.config.ts"]
+  "include": ["src", "episodes", "remotion.config.ts", "pipeline.config.ts"]
 }

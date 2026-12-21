@@ -1,6 +1,6 @@
+import type { BarsSceneProps } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { BarsSceneProps } from '../../episodes/scenes';
 import { DISPLAY_FONT, MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {

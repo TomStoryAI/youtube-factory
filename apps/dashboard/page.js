@@ -32,7 +32,7 @@
         .catch(() => null)
         .then((parsed) => {
           if (!response.ok) {
-            throw new Error(parsed && parsed.error ? parsed.error : 'HTTP ' + response.status);
+            throw new Error(parsed?.error ? parsed.error : `HTTP ${response.status}`);
           }
           return parsed || {};
         }),
@@ -40,7 +40,7 @@
   }
 
   function errorMessage(error) {
-    return error && error.message ? error.message : String(error);
+    return error?.message ? error.message : String(error);
   }
 
   function el(tag, className, text) {
@@ -82,7 +82,7 @@
   }
 
   function banner(message, kind) {
-    var div = el('div', 'banner banner--' + (kind === 'error' ? 'error' : 'warning'));
+    var div = el('div', `banner banner--${kind === 'error' ? 'error' : 'warning'}`);
     if (kind === 'error') div.setAttribute('role', 'alert');
     var icon = el('span', 'banner-icon', kind === 'error' ? '⚠' : '!');
     icon.setAttribute('aria-hidden', 'true');
@@ -101,7 +101,7 @@
 
   function metric(value, label) {
     var span = el('span', 'metric');
-    span.append(el('b', '', num(value)), document.createTextNode(' ' + label));
+    span.append(el('b', '', num(value)), document.createTextNode(` ${label}`));
     return span;
   }
 
@@ -161,7 +161,7 @@
     rows.forEach((cells) => {
       var row = el('tr');
       cells.forEach((cell, index) => {
-        var td = el('td', columns[index] && columns[index].numeric ? 'num' : '');
+        var td = el('td', columns[index]?.numeric ? 'num' : '');
         if (cell instanceof Node) td.append(cell);
         else td.textContent = cell === undefined || cell === null ? DASH : String(cell);
         row.append(td);
@@ -177,7 +177,7 @@
     var section = document.getElementById(id);
     return {
       body: section.querySelector('.section-body'),
-      meta: document.getElementById(id + '-meta'),
+      meta: document.getElementById(`${id}-meta`),
     };
   }
 
@@ -195,23 +195,23 @@
     }
     clear(nodes.body);
     costEl.textContent = '';
-    var ytEnabled = Boolean(caps && caps.youtube);
-    var igEnabled = Boolean(caps && caps.instagram);
-    var ttEnabled = Boolean(caps && caps.tiktok);
-    var youtubeComments = (data.youtube && data.youtube.comments) || [];
-    var instagramComments = (data.instagram && data.instagram.comments) || [];
-    var tiktokComments = (data.tiktok && data.tiktok.comments) || [];
+    var ytEnabled = Boolean(caps?.youtube);
+    var igEnabled = Boolean(caps?.instagram);
+    var ttEnabled = Boolean(caps?.tiktok);
+    var youtubeComments = data.youtube?.comments || [];
+    var instagramComments = data.instagram?.comments || [];
+    var tiktokComments = data.tiktok?.comments || [];
     var ytWarning = ytEnabled && data.youtube ? data.youtube.warning : null;
     var igWarning = igEnabled && data.instagram ? data.instagram.warning : null;
     var tiktokWarning = ttEnabled && data.tiktok ? data.tiktok.warning : null;
     var total = youtubeComments.length + instagramComments.length + tiktokComments.length;
     nodes.meta.textContent =
       total > 0
-        ? total + ' waiting for a reply'
+        ? `${total} waiting for a reply`
         : 'No open comments on YouTube, Instagram or TikTok';
 
-    if (ytWarning) nodes.body.append(banner('YouTube: ' + ytWarning, 'warning'));
-    if (igWarning) nodes.body.append(banner('Instagram: ' + igWarning, 'warning'));
+    if (ytWarning) nodes.body.append(banner(`YouTube: ${ytWarning}`, 'warning'));
+    if (igWarning) nodes.body.append(banner(`Instagram: ${igWarning}`, 'warning'));
     if (tiktokWarning) nodes.body.append(banner(tiktokWarning, 'warning'));
 
     var summary = el('div', 'comment-summary');
@@ -229,13 +229,13 @@
       );
       div.setAttribute('data-platform', platform);
       div.setAttribute('data-warning', warning || disabled ? '1' : '0');
-      div.append(el('span', 'dot dot--' + platform));
-      div.append(document.createTextNode(label + ': '));
+      div.append(el('span', `dot dot--${platform}`));
+      div.append(document.createTextNode(`${label}: `));
       div.append(
         el(
           'span',
           'chip-count',
-          disabled ? 'not connected' : warning ? 'not checked' : count + ' open',
+          disabled ? 'not connected' : warning ? 'not checked' : `${count} open`,
         ),
       );
       return div;
@@ -261,7 +261,7 @@
 
     function setStatus(state, text, kind) {
       state.statusEl.textContent = text || '';
-      state.statusEl.className = 'reply-status' + (kind ? ' reply-status--' + kind : '');
+      state.statusEl.className = `reply-status${kind ? ` reply-status--${kind}` : ''}`;
     }
 
     function setBusy(state, busy) {
@@ -281,25 +281,25 @@
         }
       });
       nodes.meta.textContent =
-        remaining > 0 ? remaining + ' waiting for a reply' : 'No open comments waiting for a reply';
+        remaining > 0 ? `${remaining} waiting for a reply` : 'No open comments waiting for a reply';
       summary.querySelectorAll('.summary-chip').forEach((chipEl) => {
         if (chipEl.getAttribute('data-warning') === '1') return;
         var platform = chipEl.getAttribute('data-platform');
         if (byPlatform[platform] === undefined) return;
         var countEl = chipEl.querySelector('.chip-count');
-        if (countEl) countEl.textContent = byPlatform[platform] + ' open';
+        if (countEl) countEl.textContent = `${byPlatform[platform]} open`;
       });
     }
 
     function updateCost(totalUsd) {
       if (typeof totalUsd === 'number' && totalUsd > 0) {
-        costEl.textContent = 'Suggestions: $' + totalUsd.toFixed(4) + ' total';
+        costEl.textContent = `Suggestions: $${totalUsd.toFixed(4)} total`;
       }
     }
 
     comments.forEach((comment) => {
-      var key = comment.platform + ':' + comment.id;
-      var sendLocked = comment.platform === 'youtube' && !(caps && caps.youtubeReplies);
+      var key = `${comment.platform}:${comment.id}`;
+      var sendLocked = comment.platform === 'youtube' && !caps?.youtubeReplies;
       var state = {
         key: key,
         comment: comment,
@@ -321,13 +321,13 @@
       var main = el('div', 'comment-main');
       var head = el('div', 'comment-head');
       head.append(
-        el('span', 'platform-badge platform-badge--' + comment.platform, comment.platform),
+        el('span', `platform-badge platform-badge--${comment.platform}`, comment.platform),
         el('span', 'comment-author', comment.author || 'Unknown'),
         el(
           'span',
           'comment-meta',
           formatDate(comment.publishedAt) +
-            (comment.likeCount ? ' · ' + numberFormat.format(comment.likeCount) + ' likes' : ''),
+            (comment.likeCount ? ` · ${numberFormat.format(comment.likeCount)} likes` : ''),
         ),
       );
       main.append(head);
@@ -345,7 +345,7 @@
       textarea.rows = 3;
       textarea.placeholder = 'Reply…';
       if (comment.platform === 'tiktok') textarea.maxLength = 150;
-      textarea.setAttribute('aria-label', 'Reply to ' + (comment.author || 'comment'));
+      textarea.setAttribute('aria-label', `Reply to ${comment.author || 'comment'}`);
       textarea.addEventListener('input', () => {
         state.touched = true;
       });
@@ -382,7 +382,7 @@
         var platformLabel =
           { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok' }[comment.platform] ||
           comment.platform;
-        if (!window.confirm('Post this reply to ' + platformLabel + '?')) return;
+        if (!window.confirm(`Post this reply to ${platformLabel}?`)) return;
         state.touched = true;
         var slug = active;
         setBusy(state, true);
@@ -407,7 +407,7 @@
           })
           .catch((err) => {
             if (slug !== active) return;
-            setStatus(state, 'Reply failed: ' + errorMessage(err), 'error');
+            setStatus(state, `Reply failed: ${errorMessage(err)}`, 'error');
             setBusy(state, false);
           });
       });
@@ -423,10 +423,10 @@
         postJson('/api/comments/suggest', payload)
           .then((res) => {
             if (state.replied || seq !== state.requestSeq || slug !== active) return;
-            var err = res.errors && res.errors[key];
-            var text = res.suggestions && res.suggestions[key];
+            var err = res.errors?.[key];
+            var text = res.suggestions?.[key];
             if (err) {
-              setStatus(state, 'Suggestion failed: ' + err, 'error');
+              setStatus(state, `Suggestion failed: ${err}`, 'error');
             } else if (text) {
               textarea.value = text;
               state.suggestion = text;
@@ -441,19 +441,19 @@
           })
           .catch((err) => {
             if (state.replied || seq !== state.requestSeq || slug !== active) return;
-            setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
+            setStatus(state, `Suggestion failed: ${errorMessage(err)}`, 'error');
             setBusy(state, false);
           });
       });
 
       copyBtn.addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (navigator.clipboard?.writeText) {
           navigator.clipboard.writeText(textarea.value).then(
             () => {
               setStatus(state, 'Copied');
             },
             (err) => {
-              setStatus(state, 'Copy failed: ' + errorMessage(err), 'error');
+              setStatus(state, `Copy failed: ${errorMessage(err)}`, 'error');
             },
           );
         } else {
@@ -477,10 +477,10 @@
         if (slug !== active) return;
         cards.forEach((state) => {
           if (state.replied || state.requestSeq !== 1) return;
-          var text = res.suggestions && res.suggestions[state.key];
-          var err = res.errors && res.errors[state.key];
+          var text = res.suggestions?.[state.key];
+          var err = res.errors?.[state.key];
           if (err) {
-            setStatus(state, 'Suggestion failed: ' + err, 'error');
+            setStatus(state, `Suggestion failed: ${err}`, 'error');
           } else if (text && !state.touched) {
             state.textarea.value = text;
             state.suggestion = text;
@@ -499,7 +499,7 @@
         cards.forEach((state) => {
           if (state.replied || state.requestSeq !== 1) return;
           if (state.statusEl.textContent === 'Drafting reply…') {
-            setStatus(state, 'Suggestion failed: ' + errorMessage(err), 'error');
+            setStatus(state, `Suggestion failed: ${errorMessage(err)}`, 'error');
           }
           setBusy(state, false);
         });
@@ -508,7 +508,7 @@
 
   function renderYoutube(data, error, caps) {
     var nodes = sectionNodes('youtube');
-    if (!caps || !caps.youtube) {
+    if (!caps?.youtube) {
       nodes.meta.textContent = '';
       clear(nodes.body);
       nodes.body.append(el('p', 'empty', 'Not connected yet'));
@@ -532,9 +532,8 @@
     nodes.body.append(tiles);
     var cards = (data.videos || []).map((video) =>
       videoCard({
-        href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(video.videoId),
-        thumbnailUrl:
-          'https://i.ytimg.com/vi/' + encodeURIComponent(video.videoId) + '/mqdefault.jpg',
+        href: `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`,
+        thumbnailUrl: `https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/mqdefault.jpg`,
         thumbnailAlt: '',
         placeholder: '▶',
         title: video.title || video.videoId,
@@ -552,7 +551,7 @@
 
   function renderInstagram(data, error, caps) {
     var nodes = sectionNodes('instagram');
-    if (!caps || !caps.instagram) {
+    if (!caps?.instagram) {
       nodes.meta.textContent = '';
       clear(nodes.body);
       nodes.body.append(el('p', 'empty', 'Not connected yet'));
@@ -563,7 +562,7 @@
       return;
     }
     var profile = data.profile || {};
-    nodes.meta.textContent = profile.username ? '@' + profile.username : '';
+    nodes.meta.textContent = profile.username ? `@${profile.username}` : '';
     clear(nodes.body);
     (data.warnings || []).forEach((warning) => {
       nodes.body.append(banner(warning, 'warning'));
@@ -600,7 +599,7 @@
 
   function renderTikTok(data, error, caps) {
     var nodes = sectionNodes('tiktok');
-    if (!caps || !caps.tiktok) {
+    if (!caps?.tiktok) {
       nodes.meta.textContent = '';
       clear(nodes.body);
       nodes.body.append(el('p', 'empty', 'Not connected yet'));
@@ -611,7 +610,7 @@
       return;
     }
     var profile = data.profile || {};
-    nodes.meta.textContent = profile.username ? '@' + profile.username : '';
+    nodes.meta.textContent = profile.username ? `@${profile.username}` : '';
     clear(nodes.body);
     (data.warnings || []).forEach((warning) => {
       nodes.body.append(banner(warning, 'warning'));
@@ -647,7 +646,7 @@
 
   function renderPromo(data, error, caps) {
     var section = document.getElementById('promo');
-    if (!caps || !caps.promo) {
+    if (!caps?.promo) {
       section.hidden = true;
       return;
     }
@@ -669,7 +668,7 @@
     var rows = data.comments.map((comment) => {
       var badge = el(
         'span',
-        'badge ' + (comment.live ? 'badge--live' : ''),
+        `badge ${comment.live ? 'badge--live' : ''}`,
         comment.live ? 'Live' : 'Last known',
       );
       return [
@@ -722,7 +721,7 @@
   function showFatal(message) {
     fatalEl.hidden = false;
     clear(fatalEl);
-    fatalEl.append(banner('Could not load dashboard data: ' + message, 'error'));
+    fatalEl.append(banner(`Could not load dashboard data: ${message}`, 'error'));
     updatedEl.textContent = 'Update failed';
     if (!hasRendered) {
       ['comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
@@ -737,7 +736,7 @@
     var slug = active;
     refreshBtn.disabled = true;
     refreshBtn.textContent = 'Loading…';
-    var url = '/api/stats?channel=' + encodeURIComponent(slug) + (refresh ? '&refresh=1' : '');
+    var url = `/api/stats?channel=${encodeURIComponent(slug)}${refresh ? '&refresh=1' : ''}`;
     fetch(url, { cache: 'no-store' })
       .then((response) => {
         if (!response.ok) {
@@ -745,7 +744,7 @@
             .json()
             .catch(() => null)
             .then((body) => {
-              throw new Error(body && body.error ? body.error : 'HTTP ' + response.status);
+              throw new Error(body?.error ? body.error : `HTTP ${response.status}`);
             });
         }
         return response.json();
@@ -756,7 +755,7 @@
       })
       .catch((error) => {
         if (seq !== loadSeq || slug !== active) return;
-        showFatal(error && error.message ? error.message : String(error));
+        showFatal(error?.message ? error.message : String(error));
       })
       .finally(() => {
         if (seq !== loadSeq || slug !== active) return;
@@ -805,9 +804,9 @@
       if (isActive) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
-    document.getElementById('channel-title').textContent = channel.name + ' Dashboard';
-    document.title = channel.name + ' Dashboard';
-    history.replaceState(null, '', '?channel=' + encodeURIComponent(slug));
+    document.getElementById('channel-title').textContent = `${channel.name} Dashboard`;
+    document.title = `${channel.name} Dashboard`;
+    history.replaceState(null, '', `?channel=${encodeURIComponent(slug)}`);
     resetSections();
     load(false);
   }
@@ -818,16 +817,16 @@
 
   fetch('/api/channels', { cache: 'no-store' })
     .then((response) => {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
     .then((body) => {
-      channels = (body && body.channels) || [];
-      var discoveryErrors = (body && body.errors) || [];
+      channels = body?.channels || [];
+      var discoveryErrors = body?.errors || [];
       if (channels.length === 0) {
         showFatal(
           discoveryErrors.length > 0
-            ? 'No readable channels: ' + discoveryErrors.join('; ')
+            ? `No readable channels: ${discoveryErrors.join('; ')}`
             : 'No channels configured under channels/',
         );
         refreshBtn.disabled = true;
@@ -842,7 +841,7 @@
       selectChannel(initial);
     })
     .catch((error) => {
-      showFatal('Could not load channels: ' + errorMessage(error));
+      showFatal(`Could not load channels: ${errorMessage(error)}`);
       refreshBtn.disabled = true;
     });
 })();

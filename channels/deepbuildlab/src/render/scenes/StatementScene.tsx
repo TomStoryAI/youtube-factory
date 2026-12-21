@@ -1,6 +1,6 @@
+import type { StatementSceneProps } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import type { StatementSceneProps } from '../../episodes/scenes';
 import { PALETTE } from '../theme';
 import {
   BeatHead,

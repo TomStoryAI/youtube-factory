@@ -1,7 +1,7 @@
+import type { Shot as ShotData } from '@youtube-factory/pipeline/episodes/schema';
+import { motionStyle } from '@youtube-factory/pipeline/render/motion';
 import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { Shot as ShotData } from '../episodes/schema';
-import { motionStyle } from './motion';
 
 export const Shot: React.FC<{ shot: ShotData; durationInFrames: number }> = ({
   shot,
@@ -13,7 +13,7 @@ export const Shot: React.FC<{ shot: ShotData; durationInFrames: number }> = ({
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: '#1c1917' }}>
       <Img
-        src={staticFile(shot.image.replace(/^public\//, ''))}
+        src={staticFile(shot.image!.replace(/^public\//, ''))}
         style={{
           width: '100%',
           height: '100%',

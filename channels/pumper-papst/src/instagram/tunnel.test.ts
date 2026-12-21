@@ -54,7 +54,7 @@ describe('startVideoServer', () => {
 
     const wrongToken = await fetch(
       new URL(
-        url.pathname.replace(/\/v\/[a-f0-9]{32}\//, '/v/' + '0'.repeat(32) + '/'),
+        url.pathname.replace(/\/v\/[a-f0-9]{32}\//, `/v/${'0'.repeat(32)}/`),
         server.localUrl,
       ),
     );

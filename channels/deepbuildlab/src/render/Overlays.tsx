@@ -1,6 +1,6 @@
+import type { Overlay } from '@youtube-factory/pipeline/episodes/schema';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { Overlay } from '../episodes/schema';
 import { DISPLAY_FONT } from './fonts';
 import { PALETTE } from './theme';
 

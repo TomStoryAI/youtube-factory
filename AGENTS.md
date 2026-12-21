@@ -14,6 +14,7 @@ a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
 ```text
 apps/dashboard/        Local dashboard app (server, page.html/css/js, CLI, tests)
 packages/factory/      Shared library: channel discovery, stats collectors, comments, YouTube OAuth
+packages/pipeline/     Shared episode pipeline: schema, plan, timeline, audio, captions, QA, CLIs, tools
 channels/<slug>/       Channel projects (content, episodes, wikis, renderer, channel features)
 wiki/                  Shared OKF-v0.3 knowledge (hooks, production, release, formats)
 docs/architecture/     Architecture, non-functional requirements, security model, ADRs
@@ -34,7 +35,8 @@ npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
 npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
 ```
 
-Channel scripts run in the channel folder: `cd channels/<slug> && npm run …`.
+Channel scripts run in the channel folder: `cd channels/<slug> && npm run …` (they call shared
+CLIs/tools in `packages/pipeline` and load that channel's `pipeline.config.ts`).
 Never run `npm install` inside a workspace; dependencies live in the root lockfile.
 
 ## Wiki first (save context)

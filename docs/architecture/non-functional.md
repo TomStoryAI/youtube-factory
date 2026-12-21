@@ -105,10 +105,13 @@ honest about what is not solved yet.
   machine validation; scoped rules and skills in `.claude/`; ADRs in `docs/architecture/decisions/`.
 - **Why:** code is mostly written and maintained by AI agents; clear structure and fast
   verification keep agent changes safe and cheap.
-- **Gaps / known tech debt:** the channel episode pipelines (`channels/*/src`, `channels/*/tools`)
-  still contain duplicated, drifted copies of the shared pipeline and upload tools (planned merge
-  into a shared `packages/pipeline`); the dashboard server is hand-rolled `node:http` without a
-  framework; `page.js` is plain ES5-style code; some historical specs reference pre-monorepo paths.
+- **Shared pipeline:** the episode pipeline and upload/CDP tools live once in
+  `packages/pipeline`; channels supply a `pipeline.config.ts` (format limits + brand templates)
+  and keep only their Remotion look and channel-specific features. Duplicate copies were removed
+  and behaviour is covered by format-variant tests per channel.
+- **Gaps / known tech debt:** the dashboard server is hand-rolled `node:http` without a framework;
+  `page.js` is plain ES5-style code; some historical specs reference pre-monorepo paths; the
+  Remotion look components themselves are still separate per channel (intentional).
 
 ## 10. Observability
 
@@ -124,12 +127,13 @@ honest about what is not solved yet.
 ## 11. Extensibility
 
 - **Current state:** adding a channel is data-driven for the dashboard — drop a folder under
-  `channels/<slug>/` with `channel.json`; discovery picks it up with zero code changes. A channel
-  with code becomes an npm workspace with the standard script set. Wiki bundles are discovered by
-  directory. Platform activation is a status switch in `channel.json`.
-- **Why:** new test channels should start cheap.
-- **Gaps:** the per-channel pipeline code must currently be copied from an existing channel
-  (address to be removed by the planned shared `packages/pipeline`); new platforms still require
+  `channels/<slug>/` with `channel.json`; discovery picks it up with zero code changes. For
+  production, add `pipeline.config.ts` (or copy a skeleton), point the standard `package.json`
+  scripts at `packages/pipeline/cli/*` and `tools/*`, and provide the channel look in
+  `src/render/`. Wiki bundles are discovered by directory. Platform activation is a status switch
+  in `channel.json`.
+- **Why:** new test channels should start cheap without duplicating pipeline code.
+- **Gaps:** a new channel still needs a skeleton (no generator script yet); new platforms require
   a collector module + UI wiring.
 
 ## 12. Legal & compliance

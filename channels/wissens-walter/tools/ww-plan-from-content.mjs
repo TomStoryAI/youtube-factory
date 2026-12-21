@@ -149,7 +149,7 @@ writeFileSync(
 console.log(
   `wrote ${planPath}: ${shots.length} shots, target ${plan.targetDuration}s (content table ends ${totalDuration}s)`,
 );
-for (const [no, beat] of beatRows) {
+for (const [no, _beat] of beatRows) {
   if (!shots.some((shot) => shot.id === no))
     console.log(`  warning: beat S${no} has no shot prompt`);
 }

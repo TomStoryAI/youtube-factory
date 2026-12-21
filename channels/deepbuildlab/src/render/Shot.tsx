@@ -1,7 +1,7 @@
+import type { Shot as ShotData } from '@youtube-factory/pipeline/episodes/schema';
+import { motionStyle } from '@youtube-factory/pipeline/render/motion';
 import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { Shot as ShotData } from '../episodes/schema';
-import { motionStyle } from './motion';
 import { SceneRenderer } from './SceneRenderer';
 import { PALETTE } from './theme';
 

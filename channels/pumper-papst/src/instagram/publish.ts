@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { episodePaths, resolveEpisodeFolder } from '../episodes/paths';
+import { episodePaths, resolveEpisodeFolder } from '@youtube-factory/pipeline/episodes/paths';
 import { createInstagramClient, type InstagramClient, type InstagramMedia } from './api';
 import { ensureTokenStore, fetchMe } from './auth';
 import { parseInstagramCaption } from './caption';

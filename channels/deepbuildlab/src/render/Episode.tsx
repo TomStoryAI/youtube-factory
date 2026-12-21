@@ -1,3 +1,5 @@
+import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
+import type { Episode } from '@youtube-factory/pipeline/episodes/schema';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
@@ -9,8 +11,6 @@ import {
   staticFile,
   useVideoConfig,
 } from 'remotion';
-import type { CaptionPage } from '../captions/group';
-import type { Episode } from '../episodes/schema';
 import { CaptionOverlay } from './CaptionOverlay';
 import { Overlays } from './Overlays';
 import { Shot } from './Shot';

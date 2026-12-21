@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { validateWiki } from '../wiki/validate';
+import { validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 
 const bundles = [
   { label: 'channel wiki', dir: resolve(import.meta.dirname, '../../docs/wiki') },

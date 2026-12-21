@@ -2,10 +2,11 @@ import { execFile } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { promisify } from 'node:util';
+import { loadPipelineConfig } from '@youtube-factory/pipeline/config';
+import { episodePaths, stagedPath } from '@youtube-factory/pipeline/episodes/paths';
+import { loadPlan } from '@youtube-factory/pipeline/episodes/plan';
+import { buildPreviewManifest } from '@youtube-factory/pipeline/episodes/preview';
 import { renderEpisodeContactHtml } from '../contact/episode-sheet';
-import { episodePaths, stagedPath } from '../episodes/paths';
-import { loadPlan } from '../episodes/plan';
-import { buildPreviewManifest } from '../episodes/preview';
 
 const execFileAsync = promisify(execFile);
 const REMOTION_CLI = 'node_modules/@remotion/cli/remotion-cli.js';
@@ -20,9 +21,10 @@ if (!id) {
 }
 
 async function main(episodeId: string) {
-  const plan = loadPlan(episodeId);
+  const config = await loadPipelineConfig();
+  const plan = loadPlan(episodeId, '.', config);
   const paths = episodePaths(episodeId, plan.slug);
-  const manifest = buildPreviewManifest(plan, paths);
+  const manifest = buildPreviewManifest(plan, paths, config);
 
   mkdirSync(dirname(paths.previewManifest), { recursive: true });
   writeFileSync(paths.previewManifest, `${JSON.stringify(manifest, null, 2)}\n`);

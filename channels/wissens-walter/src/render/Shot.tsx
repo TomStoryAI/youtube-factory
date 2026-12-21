@@ -1,7 +1,7 @@
+import type { Shot as ShotData } from '@youtube-factory/pipeline/episodes/schema';
+import { motionStyle } from '@youtube-factory/pipeline/render/motion';
 import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { Shot as ShotData } from '../episodes/schema';
-import { motionStyle } from './motion';
 
 export interface ShotProps {
   shot: ShotData;
@@ -61,7 +61,7 @@ export const Shot: React.FC<ShotProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const src = staticFile(shot.image.replace(/^public\//, ''));
+  const src = staticFile(shot.image!.replace(/^public\//, ''));
 
   // Loop-back: dissolve from the payoff shot's last frame into the opening
   // image, then hold the opening image at scale 1 until the final frame. The
@@ -71,7 +71,7 @@ export const Shot: React.FC<ShotProps> = ({
     const fadeFrames = Math.max(1, Math.min(12, Math.round(fps * LOOP_FADE_SECONDS)));
     const t = Math.min(1, frame / fadeFrames);
     const eased = 1 - (1 - t) ** 3;
-    const previousSrc = staticFile(previousShot.image.replace(/^public\//, ''));
+    const previousSrc = staticFile(previousShot.image!.replace(/^public\//, ''));
     const prevDuration = previousDurationInFrames ?? durationInFrames;
     const prevStyle = motionStyle(prevDuration - 1, fps, prevDuration, previousShot.motion);
 

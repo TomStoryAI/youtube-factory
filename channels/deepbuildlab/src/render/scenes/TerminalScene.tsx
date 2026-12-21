@@ -1,6 +1,6 @@
+import type { TerminalLine, TerminalSceneProps } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { TerminalLine, TerminalSceneProps } from '../../episodes/scenes';
 import { MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {

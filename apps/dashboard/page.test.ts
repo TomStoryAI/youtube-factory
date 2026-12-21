@@ -27,7 +27,7 @@ it('has a syntactically valid script', () => {
 });
 
 it('surfaces channel discovery errors and has no stale repo wording', () => {
-  expect(js).toContain('body.errors');
+  expect(js).toContain('body?.errors');
   expect(js).toContain('No channels configured under channels/');
   expect(js).not.toContain('next to youtube-factory');
 });

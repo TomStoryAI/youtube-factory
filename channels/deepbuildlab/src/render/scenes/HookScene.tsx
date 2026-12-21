@@ -1,6 +1,6 @@
+import type { HookSceneProps } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import type { HookSceneProps } from '../../episodes/scenes';
 import { MONO_FONT } from '../fonts';
 import { PALETTE } from '../theme';
 import {

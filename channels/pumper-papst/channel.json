@@ -4,7 +4,17 @@
   "handle": "@pumperpapst",
   "cdpPort": 9231,
   "profileDir": "%TEMP%\\pumper-release-profile",
-  "youtube": { "channelId": "UCDYuYD2jEMrWHX7BQssVc0w", "status": "done" },
-  "instagram": { "account": "pumperpapst", "status": "done" },
-  "tiktok": { "account": "pumperpapst", "status": "done" }
+  "youtube": {
+    "channelId": "UCDYuYD2jEMrWHX7BQssVc0w",
+    "status": "done",
+    "useSharedGoogleProfile": false
+  },
+  "instagram": {
+    "account": "pumperpapst",
+    "status": "done"
+  },
+  "tiktok": {
+    "account": "pumperpapst",
+    "status": "done"
+  }
 }

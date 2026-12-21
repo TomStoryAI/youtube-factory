@@ -1,6 +1,7 @@
-import { episodePaths } from '../episodes/paths';
-import { loadPlan } from '../episodes/plan';
-import { missingCaptures } from '../episodes/shot-sheet';
+import { loadPipelineConfig } from '@youtube-factory/pipeline/config';
+import { episodePaths } from '@youtube-factory/pipeline/episodes/paths';
+import { loadPlan } from '@youtube-factory/pipeline/episodes/plan';
+import { missingCaptures } from '@youtube-factory/pipeline/episodes/shot-sheet';
 
 const id = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
 
@@ -9,8 +10,10 @@ if (!id) {
   process.exit(1);
 }
 
+const config = await loadPipelineConfig();
+
 try {
-  const plan = loadPlan(id);
+  const plan = loadPlan(id, '.', config);
   const paths = episodePaths(id, plan.slug);
   const missing = missingCaptures(plan, paths);
   if (missing.length > 0) {

@@ -69,7 +69,7 @@ function findEpisodeDir(id) {
   return resolve(eps, match);
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const _sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dryRun = flag('--dry-run');
 const noPin = flag('--no-pin');
 
@@ -133,7 +133,7 @@ async function apiToken() {
   store.accessToken = body.access_token;
   store.accessTokenExpiresAt = new Date(Date.now() + body.expires_in * 1000).toISOString();
   if (body.refresh_token) store.refreshToken = body.refresh_token;
-  writeFileSync(tokenPath, JSON.stringify(store, null, 2) + '\n');
+  writeFileSync(tokenPath, `${JSON.stringify(store, null, 2)}\n`);
   accessToken = body.access_token;
   return accessToken;
 }
@@ -308,7 +308,7 @@ async function stepPin() {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
         const chip = [...document.querySelectorAll('ytcp-chip')]
           .filter(vis)
-          .find((c) => /Antwortstatus/.test(c.getAttribute('aria-label') || c.innerText || ''));
+          .find((c) => /Antwortstatus/.test(c.getAttribute('aria-label') || c.textContent || ''));
         if (!chip) return;
         const del = [...chip.querySelectorAll('ytcp-icon-button, [role=button]')]
           .filter(vis)
@@ -327,9 +327,9 @@ async function stepPin() {
               .toLowerCase()
               .replace(/[^a-z0-9äöüß]/g, '');
           const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
-          const match = cards.find((c) => norm(c.innerText).includes(needle));
+          const match = cards.find((c) => norm(c.textContent).includes(needle));
           if (!match) return null;
-          const text = match.innerText.replace(/\s+/g, ' ');
+          const text = match.textContent.replace(/\s+/g, ' ');
           const pinned = /Angeheftet|angeheftet/i.test(text);
           return { found: true, pinned, text: text.slice(0, 140) };
         }, needle);
@@ -345,7 +345,7 @@ async function stepPin() {
             .toLowerCase()
             .replace(/[^a-z0-9äöüß]/g, '');
         const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
-        const match = cards.find((c) => norm(c.innerText).includes(needle));
+        const match = cards.find((c) => norm(c.textContent).includes(needle));
         if (!match) return 'no card';
         const menuBtn =
           [...match.querySelectorAll('ytcp-icon-button')].find(
@@ -369,7 +369,7 @@ async function stepPin() {
           ),
         ]
           .filter(vis)
-          .map((e) => (e.innerText || '').trim())
+          .map((e) => (e.textContent || '').trim())
           .filter(Boolean);
       });
       if (pinItems.some((t) => /Anpinnen lösen|Angeheftet lösen/i.test(t))) {
@@ -384,7 +384,7 @@ async function stepPin() {
           ),
         ]
           .filter(vis)
-          .find((e) => (e.innerText || '').trim() === 'Anpinnen');
+          .find((e) => (e.textContent || '').trim() === 'Anpinnen');
         if (!item) return false;
         item.click();
         return true;
@@ -400,11 +400,11 @@ async function stepPin() {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
         const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
           .filter(vis)
-          .find((d) => /anpinnen|anheften/i.test(d.innerText || ''));
+          .find((d) => /anpinnen|anheften/i.test(d.textContent || ''));
         if (!dlg) return;
         const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
           .filter(vis)
-          .find((b) => /^(Anpinnen|OK|Bestätigen|Fortfahren)$/i.test((b.innerText || '').trim()));
+          .find((b) => /^(Anpinnen|OK|Bestätigen|Fortfahren)$/i.test((b.textContent || '').trim()));
         if (btn) btn.click();
       });
       await page.waitForTimeout(2500);
@@ -417,8 +417,8 @@ async function stepPin() {
             .toLowerCase()
             .replace(/[^a-z0-9äöüß]/g, '');
         const cards = [...document.querySelectorAll('ytcp-comment')].filter(vis);
-        const match = cards.find((c) => norm(c.innerText).includes(needle));
-        return { cardText: (match?.innerText || '').replace(/\s+/g, ' ').slice(0, 160) };
+        const match = cards.find((c) => norm(c.textContent).includes(needle));
+        return { cardText: (match?.textContent || '').replace(/\s+/g, ' ').slice(0, 160) };
       }, needle);
       const verified = /Angeheftet|angeheftet/i.test(after.cardText);
       if (!verified) {
@@ -431,7 +431,7 @@ async function stepPin() {
               .replace(/[^a-z0-9äöüß]/g, '');
           const match = [...document.querySelectorAll('ytcp-comment')]
             .filter(vis)
-            .find((c) => norm(c.innerText).includes(needle));
+            .find((c) => norm(c.textContent).includes(needle));
           const btn =
             match &&
             [...match.querySelectorAll('ytcp-icon-button')].find(
@@ -448,7 +448,7 @@ async function stepPin() {
             ),
           ]
             .filter(vis)
-            .map((e) => (e.innerText || '').trim())
+            .map((e) => (e.textContent || '').trim())
             .filter(Boolean);
         });
         await page.keyboard.press('Escape');
@@ -505,7 +505,7 @@ async function stepCover() {
               .filter(vis)
               .find(
                 (b) =>
-                  (b.innerText || '').trim() === text &&
+                  (b.textContent || '').trim() === text &&
                   !b.disabled &&
                   b.getAttribute('aria-disabled') !== 'true',
               );
@@ -538,7 +538,7 @@ async function stepCover() {
           const label = `Automatisch generiertes Thumbnail (${n})`;
           const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
             .filter(vis)
-            .find((d) => /Wähle einen Frame/.test(d.innerText || ''));
+            .find((d) => /Wähle einen Frame/.test(d.textContent || ''));
           if (!dlg) return 'frame dialog not found';
           const card = [
             ...dlg.querySelectorAll(
@@ -547,7 +547,7 @@ async function stepCover() {
           ]
             .filter(vis)
             .find((e) =>
-              (e.getAttribute('aria-label') || e.innerText || '').trim().startsWith(label),
+              (e.getAttribute('aria-label') || e.textContent || '').trim().startsWith(label),
             );
           if (!card) return `auto thumbnail ${n} not found`;
           card.click();
@@ -559,11 +559,11 @@ async function stepCover() {
           const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
           const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
             .filter(vis)
-            .find((d) => /Wähle einen Frame/.test(d.innerText || ''));
+            .find((d) => /Wähle einen Frame/.test(d.textContent || ''));
           if (!dlg) return false;
           const btn = [...dlg.querySelectorAll('button, ytcp-button, tp-yt-paper-button')]
             .filter(vis)
-            .find((b) => (b.innerText || '').trim() === 'Fertig' && !b.disabled);
+            .find((b) => (b.textContent || '').trim() === 'Fertig' && !b.disabled);
           if (!btn) return false;
           btn.click();
           return true;
@@ -578,7 +578,7 @@ async function stepCover() {
         const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
         return [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
           .filter(vis)
-          .map((d) => (d.innerText || '').replace(/\s+/g, ' ').slice(0, 200))
+          .map((d) => (d.textContent || '').replace(/\s+/g, ' ').slice(0, 200))
           .filter((t) => t && !/^Schließen/.test(t));
       });
       if (dialogTexts.length) console.log(`[cover] dialogs: ${JSON.stringify(dialogTexts)}`);
@@ -593,7 +593,7 @@ async function stepCover() {
           ...document.querySelectorAll('ytcp-snackbar, tp-yt-paper-toast, [role=alert], .toast'),
         ]
           .filter(vis)
-          .map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim())
+          .map((e) => (e.textContent || '').replace(/\s+/g, ' ').trim())
           .filter(Boolean);
         return t.join(' | ').slice(0, 200);
       });

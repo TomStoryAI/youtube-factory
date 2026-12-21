@@ -1,6 +1,6 @@
+import type { Overlay } from '@youtube-factory/pipeline/episodes/schema';
 import type React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { Overlay } from '../episodes/schema';
 import { CAPTION_FONT, textShadow } from './fonts';
 
 const positions: Record<Overlay['style'], { top: string; align: 'left' | 'center' }> = {

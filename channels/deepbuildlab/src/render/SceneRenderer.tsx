@@ -1,5 +1,3 @@
-import type React from 'react';
-import { Freeze } from 'remotion';
 import type {
   BarsSceneProps,
   FileTreeSceneProps,
@@ -8,7 +6,9 @@ import type {
   SceneSpec,
   StatementSceneProps,
   TerminalSceneProps,
-} from '../episodes/scenes';
+} from '@youtube-factory/pipeline/episodes/scenes';
+import type React from 'react';
+import { Freeze } from 'remotion';
 import { BarsScene } from './scenes/BarsScene';
 import { FileTreeScene } from './scenes/FileTreeScene';
 import { HookScene } from './scenes/HookScene';

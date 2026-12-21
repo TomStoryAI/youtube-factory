@@ -43,7 +43,8 @@ flowchart TB
 |---|---|---|
 | Dashboard app | `apps/dashboard` | HTTP server on `127.0.0.1:4317`, API routes, vanilla JS UI, CLI (`start`, `--port`, `--channel`, `--no-open`), tests |
 | Factory library | `packages/factory` | Channel discovery/config, stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
-| Channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki |
+| Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, generic CLIs and upload/CDP tools; parameterised by each channel's `pipeline.config.ts` |
+| Channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), `pipeline.config.ts` (format limits + brand templates), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki |
 | Shared wiki | `wiki/` | OKF-v0.3 knowledge bundle shared by all channels (hooks, production, release, platforms, formats) |
 | Agent tooling | `.claude/` | Rules (scoped), skills (episode factory, promo), PreToolUse hook (security audit gate), settings |
 | Docs | `docs/` | `architecture/` (this), `superpowers/` (specs + plans for repo-wide changes) |
@@ -124,10 +125,11 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 → upload (YouTube / Instagram / TikTok tools) [G5] → post-release stats
 ```
 
-- Every channel has the same stage CLI shape (`src/cli/episode-*.ts` + `package.json` scripts).
-- Looks (Remotion components, themes, fonts) are channel-specific; the shared pipeline behavior
-  is identical in shape and differs only in format parameters (duration caps, shot counts,
-  loop-back, language, brand templates).
+- Every channel has the same stage CLI shape; the scripts point to the generic CLIs in
+  `packages/pipeline/cli/*` and run from the channel folder, which supplies `pipeline.config.ts`.
+- Looks (Remotion components, themes, fonts) are channel-specific; format parameters (duration
+  caps, shot counts, loop-back, motions, scenes on/off, Whisper language) and brand copy
+  (scaffold + upload sheet templates) live in `channels/<slug>/pipeline.config.ts`.
 - Human gates G1–G5 are enforced by the skills/rules, not by code.
 
 ### 4. Release & platform automation
@@ -151,6 +153,7 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 | File | Scope | Purpose |
 |---|---|---|
 | `channel.json` | channel | slug/name/handle, platform activation (`youtube.channelId`, `instagram.account`, `tiktok.account`, status), CDP ports, assets |
+| `pipeline.config.ts` | channel | pipeline format limits/feature flags and brand templates (scaffold, upload sheet) |
 | `content/bible/look.md`, `content/voice.md` | channel | visual and voice bible |
 | `content/library/audio/` | channel | music/SFX masters + `SOURCES.md` licensing provenance |
 | `episodes/<id>-<slug>/` | episode | human files (`script.md`, `spoken.md`, `prompts.md`, `upload.md`) + `work/` machine files (`plan.json`, `episode.json`, `captions.json`, media) |
@@ -168,6 +171,7 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 | change comment reply behavior | `packages/factory/comments/` |
 | adjust OAuth flow | `packages/factory/cli/youtube-auth.ts`, `packages/factory/youtube/` |
 | change a channel's look | `channels/<slug>/src/render/` |
-| change an episode format limit | channel pipeline config / `episodes/` schema tests |
+| change an episode format limit or brand copy | `channels/<slug>/pipeline.config.ts` |
+| change shared pipeline behaviour | `packages/pipeline/` (+ tests) |
 | record a learning | `wiki/<page>.md` + `wiki/log.md` or channel wiki |
 | change agent rules/skills/hooks | `.claude/` (+ `npm run test:hooks`) |

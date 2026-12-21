@@ -7,6 +7,12 @@
 und OAuth-Callback, CI/Lint/Security-Workflows. Engineering-Doku liegt jetzt unter
 `docs/architecture/` (Überblick, NFRs, Security-Modell, ADRs) und ist im Index verlinkt.
 
+**Struktur** Kanal-Code-Duplikate zusammengeführt: Die gemeinsame Episoden-Pipeline (Schema,
+Plan, Timeline, Audio, Captions, QA, generische CLIs) und die Upload-/CDP-/Channel-Tools liegen
+jetzt einmal in `packages/pipeline/`. Jeder Kanal hat nur noch `pipeline.config.ts` (Formatgrenzen
++ Brand-Templates), seinen Remotion-Look (`src/render/`) und Kanal-Features (Promo, Instagram,
+Stats, Evidence).
+
 **Release** Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" auf YouTube,
 Instagram und TikTok veröffentlicht (Links im Kanal-Log). Neue Lektion in
 [Ein Go für alle Plattformen](multi-platform-release.md): pumper-papst hat ein

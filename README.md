@@ -15,9 +15,10 @@ wiki as long-term agent memory, skills, hooks, CI gates and mandatory human appr
 |---|---|
 | `apps/dashboard` | Local multi-channel dashboard (`127.0.0.1:4317`): stats, comments, reply drafting, promo tracking |
 | `packages/factory` | Shared library: channel discovery, YouTube/Instagram/TikTok collectors, comment replies, OAuth |
-| `channels/pumper-papst` | Bibelparodie-Gym-Shorts (DE) — episode pipeline, Remotion look, humor wiki, promo workflow |
-| `channels/wissens-walter` | Knowledge Shorts (DE) — episode pipeline, Remotion look, channel wiki |
-| `channels/deepbuildlab` | Deep Build Lab (EN, in setup) — evidence-based tech Shorts with Remotion scenes |
+| `packages/pipeline` | Shared episode pipeline: schema, plan, timeline, audio, captions, QA, generic CLIs and upload/CDP tools, driven by each channel's `pipeline.config.ts` |
+| `channels/pumper-papst` | Bibelparodie-Gym-Shorts (DE) — Remotion look, humor wiki, promo/Instagram/stats features, channel config |
+| `channels/wissens-walter` | Knowledge Shorts (DE) — Remotion look, channel wiki, channel config |
+| `channels/deepbuildlab` | Deep Build Lab (EN, in setup) — evidence-based tech Shorts with Remotion scenes and shot sheets |
 | `channels/pysio` | Pysio — 2D cartoon kids series (content/design only) |
 | `wiki/` | Shared knowledge as an OKF-v0.3 bundle: hooks, production, release, platforms, formats |
 | `docs/architecture/` | Architecture overview, non-functional requirements, security model, ADRs |
@@ -33,6 +34,7 @@ flowchart LR
   end
   subgraph Shared["Shared code"]
     F[packages/factory]
+    P[packages/pipeline]
     D[apps/dashboard]
   end
   YT[YouTube Data API<br/>OAuth]
@@ -40,6 +42,7 @@ flowchart LR
   TT[TikTok web / CDP]
   W[wiki/ OKF bundle]
   Channels -->|channel.json, content, episodes, docs/wiki| F
+  Channels -->|pipeline.config.ts + scripts| P
   F --> YT & IG & TT
   D -->|stats, comments, replies| F
   D -->|127.0.0.1| U[Browser UI]
