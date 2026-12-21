@@ -2,6 +2,11 @@
 
 ## 2026-12-21
 
+**Struktur** Repo öffentlichkeitsfähig aufgeräumt: npm-Workspaces, Dashboard als eigene App
+(`apps/dashboard/`), gemeinsame Factory (`packages/factory/`), Security-Fixes im lokalen Server
+und OAuth-Callback, CI/Lint/Security-Workflows. Engineering-Doku liegt jetzt unter
+`docs/architecture/` (Überblick, NFRs, Security-Modell, ADRs) und ist im Index verlinkt.
+
 **Release** Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" auf YouTube,
 Instagram und TikTok veröffentlicht (Links im Kanal-Log). Neue Lektion in
 [Ein Go für alle Plattformen](multi-platform-release.md): pumper-papst hat ein

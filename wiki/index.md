@@ -49,4 +49,5 @@ siehe [Factory-Lessons pflegen](lessons.md).
 ## Lernen & Pflege
 
 * [Factory-Lessons pflegen](lessons.md) - Nach jeder Runde Gelerntes im Wiki festhalten (nicht im Skill)
+* [Architektur & NFR](../docs/architecture/overview.md) - Systemüberblick, nicht-funktionale Eigenschaften, Security-Modell und ADRs (Engineering-Doku, kein Wiki-Konzept)
 * [Log](log.md) - Chronik des geteilten Wikis (neueste Einträge oben)
