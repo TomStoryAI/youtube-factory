@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveEpisodeFolder } from '../episodes/paths';
-import { collectDashboard } from '../stats/collect';
+import { collectForProject } from '../../../brainrot-factory/src/stats/collect';
 import { evaluateSuccess, type SuccessConfig } from '../stats/success';
 
 const id = process.argv[2];
@@ -19,7 +19,7 @@ try {
     throw new Error(`success.json episodeId ${config.episodeId} does not match ${id}`);
   }
 
-  const data = await collectDashboard();
+  const data = await collectForProject(process.cwd());
   const report = evaluateSuccess(data, config);
 
   if (report.status === 'not-published') {

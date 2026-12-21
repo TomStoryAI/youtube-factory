@@ -1,4 +1,4 @@
-import type { DashboardData } from './types';
+import type { DashboardData } from '../../../brainrot-factory/src/stats/types';
 
 export interface MetricTarget {
   min: number;

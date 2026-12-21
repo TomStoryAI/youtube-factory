@@ -39,7 +39,7 @@
     "promo:context": "tsx src/cli/promo-context.ts",
     "promo:post": "tsx src/cli/promo-post.ts",
     "promo:stats": "tsx src/cli/promo-stats.ts",
-    "dashboard": "tsx src/cli/dashboard.ts",
+    "dashboard": "tsx ../brainrot-factory/src/cli/dashboard.ts",
     "episode:success": "tsx src/cli/episode-success.ts",
     "gemini:check": "node tools/gemini-cdp/check.mjs"
   },
