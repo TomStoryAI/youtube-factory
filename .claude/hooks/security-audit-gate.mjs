@@ -85,19 +85,27 @@ function status() {
 
 const VALUE_FLAGS = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env']);
 const SHELLS = new Set(['bash', 'sh', 'zsh', 'pwsh', 'powershell', 'cmd']);
+const WRAPPERS = new Set(['env', 'sudo', 'time', 'command']);
+const SHELL_KEYWORDS = new Set(['if', 'then', 'elif', 'else', 'while', 'until', 'do', '!']);
 
 function tokenize(segment) {
   const matches = segment.match(/"[^"]*"|'[^']*'|[^\s]+/g) || [];
   return matches.map((t) => t.replace(/^["']|["']$/g, ''));
 }
 
-function segmentIsGitPush(segment) {
-  let seg = segment.trim().replace(/^[(&]\s*/, '');
-  if (!seg) return false;
-  const tokens = tokenize(seg);
+function tokensAreGitPush(rawTokens, depth = 0) {
+  if (depth > 4) return false;
+  const tokens = rawTokens;
   let i = 0;
-  while (i < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i])) i++;
-  if (i < tokens.length && /^(env|sudo|time|command)$/i.test(tokens[i])) {
+  while (i < tokens.length) {
+    const token = tokens[i];
+    if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(token) || SHELL_KEYWORDS.has(token.toLowerCase())) {
+      i++;
+      continue;
+    }
+    break;
+  }
+  while (i < tokens.length && WRAPPERS.has(tokens[i].toLowerCase())) {
     i++;
     while (i < tokens.length && tokens[i].startsWith('-')) i++;
     while (i < tokens.length && /^[A-Za-z_][A-Za-z0-9_]*=/.test(tokens[i])) i++;
@@ -110,20 +118,40 @@ function segmentIsGitPush(segment) {
       .slice(i + 1)
       .filter((t) => !/^[-/]/.test(t))
       .join(' ');
-    return isGitPush(rest);
+    return isGitPushCommand(rest, depth + 1);
+  }
+  if (exe === 'xargs') {
+    let j = i + 1;
+    while (j < tokens.length && tokens[j].startsWith('-')) {
+      if (/^-(n|I|L|P|d|s|E|a)$/.test(tokens[j])) j++;
+      j++;
+    }
+    return tokensAreGitPush(tokens.slice(j), depth + 1);
   }
   if (exe !== 'git') return false;
   i++;
   while (i < tokens.length && tokens[i].startsWith('-')) {
     const flag = tokens[i];
+    if ((flag === '-c' || flag === '--config-env') && /alias\.[^=]+=.*\bpush\b/i.test(tokens[i + 1] ?? '')) {
+      return true;
+    }
     if (VALUE_FLAGS.has(flag)) i++;
     i++;
   }
   return i < tokens.length && tokens[i].toLowerCase() === 'push';
 }
 
+function segmentIsGitPush(segment) {
+  const seg = segment.trim();
+  if (!seg) return false;
+  return tokensAreGitPush(tokenize(seg));
+}
+
 function splitSegments(command) {
-  const s = String(command);
+  let s = String(command);
+  // Command substitutions run as their own commands; inline them as segments.
+  s = s.replace(/\$\(([^()]*)\)/g, (_m, inner) => ' ; ' + inner + ' ; ');
+  s = s.replace(/`([^`]*)`/g, (_m, inner) => ' ; ' + inner + ' ; ');
   const segments = [];
   let cur = '';
   let quote = null;
@@ -139,14 +167,30 @@ function splitSegments(command) {
       cur += ch;
       continue;
     }
+    if (ch === '(' || ch === ')' || ch === '{' || ch === '}') {
+      segments.push(cur);
+      cur = '';
+      continue;
+    }
     if (ch === '\n' || ch === '\r' || ch === ';' || ch === '|') {
       if (ch === '|' && s[i + 1] === '|') i++;
       segments.push(cur);
       cur = '';
       continue;
     }
-    if (ch === '&' && s[i + 1] === '&') {
-      i++;
+    if (ch === '&') {
+      if (s[i + 1] === '&') {
+        i++;
+        segments.push(cur);
+        cur = '';
+        continue;
+      }
+      const prev = s[i - 1] ?? '';
+      const next = s[i + 1] ?? '';
+      if (prev === '>' || next === '>' || prev === '|') {
+        cur += ch;
+        continue;
+      }
       segments.push(cur);
       cur = '';
       continue;
@@ -157,7 +201,8 @@ function splitSegments(command) {
   return segments;
 }
 
-function isGitPush(command) {
+export function isGitPushCommand(command, depth = 0) {
+  if (depth > 4) return false;
   return splitSegments(command).some(segmentIsGitPush);
 }
 
@@ -176,7 +221,7 @@ function hookMode() {
   }
   if (input.tool_name !== 'Bash' && input.tool_name !== 'PowerShell') process.exit(0);
   const command = input.tool_input?.command || '';
-  if (!isGitPush(command)) process.exit(0);
+  if (!isGitPushCommand(command)) process.exit(0);
 
   const head = currentHead();
   if (!head) process.exit(0); // no commits yet: nothing to audit or push
@@ -204,8 +249,13 @@ function hookMode() {
   );
 }
 
-const args = process.argv.slice(2);
-if (args.includes('--pass')) markPass();
-else if (args.includes('--revoke')) revoke();
-else if (args.includes('--status')) status();
-else hookMode();
+const invokedDirectly =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
+  const args = process.argv.slice(2);
+  if (args.includes('--pass')) markPass();
+  else if (args.includes('--revoke')) revoke();
+  else if (args.includes('--status')) status();
+  else hookMode();
+}

@@ -18,7 +18,8 @@
     "dashboard": "npm run start -w @youtube-factory/dashboard --",
     "wiki:check": "npm run promo:wiki-check -w pumper-papst && npm run wiki:check -w deepbuildlab",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present",
-    "check": "npm run typecheck && npm run test && npm run wiki:check"
+    "test": "npm run test:hooks && npm run test --workspaces --if-present",
+    "check": "npm run typecheck && npm run test && npm run wiki:check",
+    "test:hooks": "vitest run --config vitest.config.ts"
   }
 }
