@@ -1,0 +1,23 @@
+# OS / local
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local secrets / caches / logs
+.secrets/
+.cache/
+*.log
+
+# heavy final renders
+episodes/*/final.*.mp4
+
+# raw voice generations (re-generatable)
+episodes/*/work/audio/*/vo/raw/
+episodes/*/work/audio/*/vo/*.mp3
+
+# local art experiments (not in repo)
+episodes/*/work/art/aufstehen-proto/
+episodes/*/work/art/blender-poc/
+episodes/*/work/art/gemini-anim-poc/
+episodes/*/work/art/pilot-aufstehen/
+episodes/*/work/art/sprite-kit/

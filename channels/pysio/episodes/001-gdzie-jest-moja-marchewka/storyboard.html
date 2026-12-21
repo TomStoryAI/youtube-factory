@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pysio · Episode 001 · Story, Baumhaus-Plan &amp; Storyboard (V4 mit Logik-Brücken)</title>
+<style>
+  :root{
+    --paper:#F3E7C9; --paper2:#FFF9EC; --card:#fffdf7;
+    --ink:#2B2118; --muted:#75655a; --line:rgba(43,33,24,.35);
+    --red:#D6412E; --pine:#2F5D3A; --deep-pine:#1E3D2A; --gold:#F2C14E;
+    --orange:#F08A24; --blue:#4E7CA1; --snow:#A9C4D8; --sky:#BCD8E8; --cheek:#F2A39A;
+    --shadow:6px 6px 0 rgba(43,33,24,.20);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background:var(--paper);
+    background-image:radial-gradient(rgba(43,33,24,.055) 1px, transparent 1px);
+    background-size:22px 22px;
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height:1.55; font-size:16px;
+  }
+  h1,h2,h3,h4,.serif{font-family:Georgia,"Palatino Linotype","Book Antiqua",serif}
+  a{color:var(--pine)}
+  img{max-width:100%; display:block}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 22px}
+  /* top bar */
+  header.topbar{
+    position:sticky; top:0; z-index:50; background:rgba(243,231,201,.94);
+    backdrop-filter:blur(6px); border-bottom:2px solid var(--ink);
+  }
+  .topbar-in{max-width:1240px; margin:0 auto; padding:9px 22px; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; justify-content:space-between}
+  .brand{font-family:Georgia,serif; font-weight:700; font-size:19px; letter-spacing:.01em}
+  .brand span{color:var(--red)}
+  nav.toc{display:flex; flex-wrap:wrap; gap:6px}
+  nav.toc a{
+    text-decoration:none; color:var(--ink); font-size:13px; font-weight:600;
+    border:1.5px solid var(--ink); border-radius:999px; padding:3px 10px; background:var(--paper2);
+  }
+  nav.toc a:hover{background:var(--gold)}
+  /* hero */
+  .hero{padding:34px 0 8px}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:end}
+  .kicker{
+    display:inline-block; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    background:var(--ink); color:var(--paper); padding:4px 10px; border-radius:6px; margin-bottom:12px;
+  }
+  h1{margin:0 0 6px; font-size:clamp(34px,5vw,58px); line-height:1.02; letter-spacing:-.01em}
+  h1 small{display:block; font-size:clamp(18px,2.4vw,27px); font-weight:400; font-style:italic; color:var(--muted); margin-top:8px}
+  .lede{font-size:clamp(16px,1.8vw,19px); max-width:64ch; margin:14px 0 0}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .chip{
+    display:inline-flex; gap:6px; align-items:baseline; background:var(--paper2);
+    border:1.5px solid var(--ink); border-radius:999px; padding:3px 11px; font-size:13px;
+  }
+  .chip b{font-family:ui-monospace,Consolas,monospace; font-size:12px}
+  .chip.warn{background:#fde9df}
+  .chip.ok{background:#e5f0e1}
+  .hero-art{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .hero-art figure{margin:0; border:2px solid var(--ink); border-radius:12px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+  .hero-art figure:first-child{grid-column:1 / -1}
+  .hero-art img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .hero-art figcaption{font-size:11.5px; padding:5px 8px; color:var(--muted); border-top:1px solid var(--line); background:var(--paper2)}
+  /* sections */
+  section{padding:38px 0 10px; scroll-margin-top:60px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px}
+  .sec-num{font-family:Georgia,serif; font-size:15px; font-weight:700; color:var(--red)}
+  h2{margin:0; font-size:clamp(26px,3.4vw,40px); line-height:1.1; letter-spacing:-.01em}
+  .sec-sub{color:var(--muted); font-style:italic; margin:4px 0 20px; max-width:88ch}
+  .panel{
+    background:var(--paper2); border:2.5px solid var(--ink); border-radius:16px;
+    padding:20px 22px; box-shadow:var(--shadow); margin:16px 0;
+  }
+  .panel h3{margin:0 0 8px; font-size:22px}
+  .panel h4{margin:16px 0 6px; font-size:17px}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .small{font-size:13.5px; color:var(--muted)}
+  ul.clean{margin:8px 0 0 18px; padding:0}
+  ul.clean li{margin:4px 0}
+  .callout{
+    border-left:6px solid var(--orange); background:#fff4e2; padding:10px 14px; border-radius:8px;
+    margin:12px 0; font-size:14.5px;
+  }
+  .callout.red{border-left-color:var(--red); background:#fdece6}
+  .callout.green{border-left-color:var(--pine); background:#e9f2e5}
+  .callout b.lbl{display:block; font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+  /* story images */
+  .story-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:22px; align-items:start}
+  .story-imgs{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .story-imgs figure{margin:0; border:2px solid var(--ink); border-radius:12px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+  .story-imgs figure:first-child{grid-column:1/-1}
+  .story-imgs img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .story-imgs figcaption{font-size:12px; padding:5px 9px; color:var(--muted); background:var(--paper2); border-top:1px solid var(--line)}
+  .mini-beats{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-top:14px}
+  .mini-beat{background:var(--card); border:1.5px solid var(--ink); border-radius:9px; padding:7px 9px; font-size:12.5px}
+  .mini-beat b{display:block; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--red)}
+  /* house diagrams */
+  .plan-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px}
+  .diagram{
+    background:var(--card); border:2px solid var(--ink); border-radius:14px; padding:12px 12px 8px;
+    box-shadow:var(--shadow);
+  }
+  .diagram.wide{grid-column:1/-1}
+  .diagram h3{margin:2px 0 4px; font-size:19px}
+  .diagram p.cap{margin:0 0 8px; font-size:13px; color:var(--muted)}
+  .diagram svg{width:100%; height:auto; display:block; border-radius:9px; background:#fbf4e4; border:1.5px solid var(--line)}
+  /* svg text */
+  .svg-title{font:800 13px Georgia,serif; fill:#2B2118; letter-spacing:.04em}
+  .svg-label{font:600 10.5px "Segoe UI",sans-serif; fill:#2B2118}
+  .svg-small{font:400 9px "Segoe UI",sans-serif; fill:#6b5b4d}
+  .svg-zone{font:700 11px Georgia,serif; fill:#2B2118; letter-spacing:.03em}
+  .svg-title,.svg-label,.svg-zone{stroke:#fbf4e4; stroke-width:3.2px; stroke-linejoin:round; paint-order:stroke}
+  /* room cards */
+  .rooms{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:16px}
+  .room{background:var(--card); border:2px solid var(--ink); border-radius:12px; overflow:hidden; box-shadow:4px 4px 0 rgba(43,33,24,.14)}
+  .room img{width:100%; aspect-ratio:16/9; object-fit:cover; border-bottom:2px solid var(--ink)}
+  .room .roombody{padding:9px 11px 11px}
+  .room h4{margin:0 0 2px; font-size:15.5px; font-family:Georgia,serif}
+  .room .floor{font-size:11px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--red); margin-bottom:4px}
+  .room p{margin:0; font-size:12.5px; color:#4b3d33}
+  .img-placeholder{width:100%; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:12px; background:repeating-linear-gradient(45deg,#f6ecd6,#f6ecd6 12px,#f1e3c4 12px,#f1e3c4 24px); border-bottom:2px solid var(--ink); color:var(--muted); font-size:12px}
+  .img-placeholder b{color:var(--ink); font-size:14px; font-family:Georgia,serif}
+  .img-placeholder small{font-size:11px; line-height:1.35}
+  .beat-media .img-placeholder{border:2px solid var(--ink); border-radius:11px; overflow:hidden; aspect-ratio:auto; min-height:180px}
+  table.rooms-table{width:100%; border-collapse:collapse; margin-top:14px; font-size:13px; background:var(--card); border:2px solid var(--ink); border-radius:12px; overflow:hidden}
+  table.rooms-table th{background:var(--ink); color:var(--paper); text-align:left; padding:7px 9px; font-size:12px; letter-spacing:.03em}
+  table.rooms-table td{padding:7px 9px; border-top:1px solid var(--line); vertical-align:top}
+  table.rooms-table tr:nth-child(even) td{background:#fbf3e2}
+  /* Pysio lock */
+  .lock-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:24px; align-items:start}
+  .lock-ref{border:2.5px solid var(--ink); border-radius:14px; overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+  .lock-ref img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .lock-ref .cap{padding:7px 11px; font-size:12.5px; border-top:2px solid var(--ink); background:var(--paper2)}
+  .lock-list{display:grid; gap:8px}
+  .lock-item{display:grid; grid-template-columns:130px 1fr; gap:10px; background:var(--card); border:1.5px solid var(--ink); border-radius:9px; padding:7px 10px; font-size:13.5px}
+  .lock-item b{font-family:ui-monospace,Consolas,monospace; font-size:11px; letter-spacing:.04em; text-transform:uppercase; color:var(--red); padding-top:2px}
+  .lock-thumbs{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+  .lock-thumbs figure{margin:0; border:1.5px solid var(--ink); border-radius:9px; overflow:hidden; background:#fff}
+  .lock-thumbs img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .lock-thumbs figcaption{font-size:11.5px; padding:4px 7px; color:var(--muted); background:var(--paper2); border-top:1px solid var(--line)}
+  /* beat cards */
+  .beat{
+    background:var(--paper2); border:2.5px solid var(--ink); border-radius:16px;
+    padding:18px 20px 20px; box-shadow:var(--shadow); margin:20px 0; scroll-margin-top:70px;
+  }
+  .beat-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:12px}
+  .beat-num{
+    flex:0 0 auto; width:56px; height:56px; border-radius:50%; background:var(--red); color:#fff7e8;
+    display:grid; place-items:center; font:700 25px Georgia,serif; border:2.5px solid var(--ink);
+  }
+  .beat-head h3{margin:0 0 2px; font-size:clamp(21px,2.4vw,29px); line-height:1.12}
+  .beat-head .pl-title{font-style:italic; color:var(--muted); font-size:14px}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:6px; font-size:12.5px}
+  .time{font-family:ui-monospace,Consolas,monospace; font-size:12px; font-weight:700; background:var(--ink); color:var(--paper); border-radius:6px; padding:2px 7px}
+  .pill{border:1.5px solid var(--ink); border-radius:999px; padding:1px 9px; font-weight:700; font-size:12px; background:#fff}
+  .pill.hidden{background:#e7ddc8}
+  .pill.peek{background:var(--gold)}
+  .pill.found{background:var(--orange)}
+  .pill.face{background:#bfe0b8}
+  .pill.mood{font-weight:400; font-style:italic; background:transparent; border-style:dashed}
+  .beat-grid{display:grid; grid-template-columns:330px 1fr; gap:20px; align-items:start}
+  .beat-media{position:sticky; top:62px; display:grid; gap:10px}
+  .beat-media figure{margin:0; border:2px solid var(--ink); border-radius:11px; overflow:hidden; background:#fff}
+  .beat-media img{width:100%; aspect-ratio:16/9; object-fit:cover}
+  .beat-media figcaption{font-size:11.5px; padding:4px 8px; color:var(--muted); background:#fbf3e2; border-top:1px solid var(--line)}
+  .shots{display:grid; gap:10px}
+  .shot{background:var(--card); border:1.5px solid var(--ink); border-radius:10px; padding:9px 12px 10px}
+  .shot-head{display:flex; flex-wrap:wrap; gap:7px; align-items:baseline; margin-bottom:3px}
+  .shot-id{font-family:ui-monospace,Consolas,monospace; font-size:11px; background:var(--ink); color:var(--paper); padding:1px 6px; border-radius:5px}
+  .shot-name{font-weight:700; font-family:Georgia,serif; font-size:15.5px}
+  .shot-time{font-family:ui-monospace,Consolas,monospace; font-size:11.5px; color:var(--muted)}
+  .camera{margin:2px 0 6px; font-size:12.5px; color:#5a4a3d; font-style:italic}
+  ol.actions{margin:4px 0 0 0; padding:0; list-style:none; display:grid; gap:4px}
+  ol.actions li{display:grid; grid-template-columns:98px 1fr; gap:8px; font-size:13.5px}
+  ol.actions li .t{font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--red); font-weight:700; padding-top:2px}
+  ol.actions li b{font-weight:700}
+  .say{display:grid; grid-template-columns:104px 1fr; gap:10px; border-radius:9px; padding:8px 11px; border:1.5px solid var(--ink); margin-top:8px}
+  .say.narrator{background:#edf4e8; border-left:7px solid var(--pine)}
+  .say.pysio{background:#fde9df; border-left:7px solid var(--red)}
+  .say .who{font-family:ui-monospace,Consolas,monospace; font-size:11px; font-weight:800; letter-spacing:.05em; padding-top:2px}
+  .say .who small{display:block; font-weight:500; color:var(--muted); letter-spacing:0; margin-top:3px}
+  .say .langs{display:grid; gap:5px}
+  .say .lang{display:grid; grid-template-columns:26px 1fr; gap:7px; align-items:baseline}
+  .say .code{font-family:ui-monospace,Consolas,monospace; font-size:10.5px; font-weight:800; color:var(--muted)}
+  .say p{margin:0; font-size:14px}
+  .say .when{display:block; font-family:ui-monospace,Consolas,monospace; font-size:10.5px; color:var(--muted); margin-top:1px}
+  .sfx{margin:8px 0 0; font-size:13px; background:#f6eedb; border:1px dashed var(--line); border-radius:8px; padding:6px 10px}
+  .sfx b{font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .prodnote{margin:8px 0 0; font-size:12.5px; color:#5a4a3d; border-top:1px dashed var(--line); padding-top:7px}
+  .prodnote b{color:var(--ink)}
+  /* script section */
+  .script-table{width:100%; border-collapse:collapse; background:var(--card); border:2px solid var(--ink); border-radius:12px; overflow:hidden; font-size:13.5px}
+  .script-table th{background:var(--ink); color:var(--paper); text-align:left; padding:8px 10px; font-size:12px; letter-spacing:.04em}
+  .script-table td{padding:8px 10px; border-top:1px solid var(--line); vertical-align:top}
+  .script-table tr.beat-sep td{background:var(--gold); font-weight:800; font-family:Georgia,serif; font-size:13px; border-top:2px solid var(--ink)}
+  .script-table .role{font-family:ui-monospace,Consolas,monospace; font-size:10.5px; font-weight:800; letter-spacing:.04em; white-space:nowrap}
+  .script-table .role.p{color:var(--red)}
+  .script-table .role.n{color:var(--pine)}
+  .script-table .w{display:block; font-family:ui-monospace,Consolas,monospace; font-size:10px; color:var(--muted); margin-top:2px}
+  .script-table .pl{font-weight:600}
+  /* sub / prod */
+  .sub-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .rule-list{counter-reset:r; list-style:none; margin:8px 0 0; padding:0; display:grid; gap:8px}
+  .rule-list li{counter-increment:r; position:relative; padding:8px 12px 8px 46px; background:var(--card); border:1.5px solid var(--ink); border-radius:9px; font-size:14px}
+  .rule-list li::before{content:counter(r); position:absolute; left:10px; top:8px; width:24px; height:24px; border-radius:50%; background:var(--pine); color:#fff; font:700 13px/24px Georgia,serif; text-align:center}
+  details.vid{margin-top:12px; background:var(--card); border:1.5px solid var(--ink); border-radius:10px; padding:8px 12px}
+  details.vid summary{cursor:pointer; font-weight:700}
+  details.vid video{width:100%; max-width:520px; margin-top:10px; border-radius:8px; border:1.5px solid var(--ink)}
+  footer{margin:44px 0 0; padding:22px 0 46px; border-top:2px solid var(--ink); font-size:13px; color:var(--muted)}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px 30px; justify-content:space-between}
+  /* responsive */
+  @media (max-width:980px){
+    .hero-grid,.story-grid,.two-col,.three-col,.lock-grid,.beat-grid,.plan-grid{grid-template-columns:1fr}
+    .beat-media{position:static; grid-template-columns:1fr 1fr}
+    .beat-media figure:first-child:nth-last-child(1){grid-column:1/-1}
+    .topbar-in{padding:8px 14px}
+    nav.toc a{font-size:12px; padding:2px 8px}
+    .wrap{padding:0 14px}
+  }
+  @media (max-width:620px){
+    .hero-art{grid-template-columns:1fr 1fr}
+    .beat-media{grid-template-columns:1fr}
+    .say{grid-template-columns:1fr}
+    .lock-item{grid-template-columns:1fr; gap:2px}
+    ol.actions li{grid-template-columns:1fr; gap:0}
+    .sub-grid{grid-template-columns:1fr}
+    table.rooms-table{font-size:12px}
+    .script-table .hide-sm{display:none}
+  }
+  @media print{
+    header.topbar{position:static}
+    body{background:#fff; font-size:11pt}
+    .beat,.panel,.diagram,.room{box-shadow:none; break-inside:avoid}
+    .beat-media{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">Pysio <span>·</span> Episode 001 <span>·</span> Storyboard &amp; Skript <span style="color:var(--red)">V4</span></div>
+    <nav class="toc" aria-label="Inhalt">
+      <a href="#geschichte">Geschichte</a>
+      <a href="#baumhaus">Baumhaus-Plan</a>
+      <a href="#pysio">Pysio-Lock</a>
+      <a href="#storyboard">Storyboard</a>
+      <a href="#skript">Skript zur Freigabe</a>
+      <a href="#produktion">Produktion</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Korrigierte Fassung V4 (mit Küche + Logik-Brücken) · Stand 18.12.2026 · Freigabe-Vorlage</span>
+        <h1>Pysio und die verschwundene Karotte
+          <small>Gdzie jest moja marchewka? · Wo ist meine Karotte?</small>
+        </h1>
+        <p class="lede">Die komplette Geschichte, der verbindliche Bauplan von Pysios Weihnachtsbaum-Haus
+          mit drei Etagen, der Look-Lock unseres Schneemanns und das vollständige, ruhig getaktete
+          Storyboard mit dem exakten Skript für Erzähler und Pysio — auf Polnisch und Deutsch.</p>
+        <div class="chips">
+          <span class="chip"><b>12</b> Beats</span>
+          <span class="chip"><b>3:53</b> geplante Laufzeit</span>
+          <span class="chip"><b>PL + DE</b> für v1</span>
+          <span class="chip"><b>PL + DE</b> Untertitel</span>
+          <span class="chip ok">0 € · keine ElevenLabs-Generierung</span>
+        </div>
+        <p class="small" style="margin-top:12px">Hinweis: Der Schneemann heißt im Projekt <b>Pysio</b>.
+          Diktat/Whisper schreibt manchmal <i>Pico, Pitcher oder Picher</i> — gemeint ist immer derselbe
+          Schneemann.</p>
+        <div class="callout green"><b class="lbl">Was in V2/V3/V4 korrigiert wurde</b>
+          Drei Etagen (EG Diele + Bad · 1. OG Schlafzimmer · Dachgeschoss Spielzimmer) · Pysio geht die
+          Treppe <b>hinauf</b> ins Spielzimmer · im Spielzimmer steht ein <b>rotes Spielzeug-Feuerwehrauto</b>
+          statt Bobbycar, darunter der Dino · <b>kein Hof, kein Feuerwehrauto draußen, Pysio geht nie raus</b>
+          · Baum nur als Intro-Reinzoom und Schluss-Rauszoom · Beat 04 mit neuer Idee „oben im Spielzimmer“ ·
+          Beat 05 ohne sichtbare Karotte · neues Ende ab Beat 10: zurück im Schlafzimmer, Kissen hochheben,
+          Karotte finden (mit neuer Zeile davor) · <b>neuer Beat 09: Küche mit Kühlschrank</b> — Pysio denkt im Bad, dass Karotten normalerweise im Kühlschrank sind; im Kühlschrank sind aber keine · <b>V4 Logik-Brücken:</b> Im Bad erinnert er sich, dass er gestern dort war („Vielleicht ist meine Karotte dort geblieben?“); in der Küche fällt ihm ein: „Wo habe ich noch nicht gesucht? In meinem Bett!“ — erst dadurch geht er zurück ins Schlafzimmer.</div>
+      </div>
+      <div class="hero-art">
+        <figure>
+          <img src="work/art/lookdev/raw/02-tree-exterior-b.jpg" alt="Der große geschmückte Weihnachtsbaum mit Pysios runder Haustür">
+          <figcaption>Der große Weihnachtsbaum — nur Intro (Reinzoom) und Abspann (Rauszoom)</figcaption>
+        </figure>
+        <figure>
+          <img src="work/references/pysio-ref-1b.jpg" alt="Pysio mit Karottennase, grüner Mütze und rotem Schal">
+          <figcaption>Pysio — Master-Referenz</figcaption>
+        </figure>
+        <figure>
+          <img src="work/references/bedroom-03-ref.jpg" alt="Pysio schläft im Schlafzimmer, Karottenspitze unter dem Kissen">
+          <figcaption>Schlafzimmer (1. OG) — der Schlafende und die Karottenspitze</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GESCHICHTE ================= -->
+  <section id="geschichte">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Die Geschichte in Kürze</h2></div>
+    <p class="sec-sub">Ein warmes, langsames Suchabenteuer für die Kleinsten — mit einem Geheimnis, das die
+      Kinder die ganze Zeit sehen können.</p>
+
+    <div class="panel story-grid">
+      <div>
+        <h3>Worum es geht</h3>
+        <p><b>Pysio</b> ist ein kleiner, neugieriger Schneemann. Er wohnt in einem riesigen, festlich
+          geschmückten Weihnachtsbaum — in einem runden Holzhaus mit drei Etagen: unten die Diele mit dem
+          Badezimmer und der Küche, darüber im 1. Obergeschoss sein <b>Schlafzimmer</b>, ganz oben unter dem
+          Dach sein <b>Spielzimmer</b>. Eines Morgens wacht er auf und merkt: <b>Seine Karottennase ist weg!</b>
+          Eigentlich ist sie ja sein Nasenersatz — und genau die fehlt.</p>
+        <p>Pysio fragt uns Zuschauer: „Habt ihr meine Karotte gesehen?“ Dann fällt ihm ein: Vielleicht ist
+          sie <b>oben in seinem Spielzimmer</b>! Also geht er die Treppe hinauf, ins Spielzimmer unter dem
+          Dach. Dort steht ein großes rotes <b>Spielzeug-Feuerwehrauto</b>; er hebt es an — darunter sitzt
+          nur ein grüner Dino. Beim Nachdenken („Saft getrunken … und Pipi gemacht!“) fällt ihm das
+          <b>Badezimmer</b> ein: Er geht hinunter und hebt den gestreiften Läufer hoch — darunter ist nur
+          eine gelbe Gummiente. Doch im Bad kommt ihm ein Gedanke: <b>Karotten sind doch normalerweise im
+          Kühlschrank!</b> Also geht er schnell in die <b>Küche</b> (EG, gegenüber dem Bad), öffnet den Kühlschrank
+          — Milch, Butter, Käse, Marmelade, Beeren … aber keine Karotte!</p>
+        <p>Schließlich geht er zurück in sein <b>Schlafzimmer</b>, setzt sich neben das große Kissen und
+          sagt: <i>„Die muss hier sein … die muss doch hier sein! Wo ist meine Karotte?“</i> Dann hebt er
+          das Kissen hoch — <b>und da liegt die Karotte!</b> Sie war die ganze Zeit unter dem Kissen,
+          genau wie in der Schlafszene am Anfang, wo die orange Spitze schon hervorschaut. Er steckt sie
+          sich wieder als Nase an (<i>Boop!</i>), winkt uns zu, sagt „Danke! Tschüss!“ — und zum Schluss
+          zoomt die Kamera ganz langsam vom Weihnachtsbaum zurück in den verschneiten Wald.</p>
+        <p><b>Der Trick für die Kinder:</b> Die orange Karottenspitze mit grünen Blättern schaut in der
+          Schlafszene (Beat 02) unter dem Kissen hervor. Danach ist sie unsichtbar, bis Pysio in Beat 10
+          das Kissen hochhebt — wohin er zurückgeht, weil ihm in der Küche einfällt: „Wo habe ich noch nicht
+          gesucht? In meinem Bett!“ Und weil Pysio das Haus nie verlässt und jeder Raum feste Farben und
+          Plätze hat, findet sich das Kind im Baum sofort zurecht.</p>
+        <div class="mini-beats">
+          <div class="mini-beat"><b>01 · Baum außen</b>Reinzoom zum Weihnachtsbaum</div>
+          <div class="mini-beat"><b>02 · Schlafzimmer (1. OG)</b>Pysio schläft · Karottenspitze unter dem Kissen</div>
+          <div class="mini-beat"><b>03 · Schlafzimmer</b>Aufwachen · Decke zurückziehen · Nase fehlt</div>
+          <div class="mini-beat"><b>04 · Kamera / Idee</b>Pysio fragt uns · „Vielleicht oben im Spielzimmer?“</div>
+          <div class="mini-beat"><b>05 · Treppe</b>Treppe HINAUF ins Spielzimmer (ohne Bett/Karotte im Bild)</div>
+          <div class="mini-beat"><b>06 · Spielzimmer (DG)</b>Feuerwehrauto hochheben · Dino darunter</div>
+          <div class="mini-beat"><b>07 · Spielzimmer</b>Nachdenken: Saft und Töpfchen → Badezimmer!</div>
+          <div class="mini-beat"><b>08 · Badezimmer (EG)</b>Unter dem Läufer: Gummiente · Idee: Kühlschrank!</div>
+          <div class="mini-beat"><b>09 · Küche (EG)</b>Kühlschrank auf: keine Karotten</div>
+          <div class="mini-beat"><b>10 · Schlafzimmer</b>„Die muss hier sein…“ · Kissen hoch · Karotte gefunden</div>
+          <div class="mini-beat"><b>11 · Schlafzimmer</b>Boop! Nase drauf · Danke · Tschüss</div>
+          <div class="mini-beat"><b>12 · Baum außen</b>Langsamer Rauszoom · Music-Box-Schluss</div>
+        </div>
+      </div>
+      <div>
+        <div class="story-imgs">
+          <figure>
+            <img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Schlafzimmer mit Bett, Kissen, Spielzeug und Treppentür">
+            <figcaption>Schlafzimmer (1. OG): Pysio schläft, die Karottenspitze schaut unter dem Kissen hervor; rechts die Treppe nach oben.</figcaption>
+          </figure>
+          <figure>
+            <img src="work/art/lookdev/raw/06-under-autko.jpg" alt="Spielzimmer unter dem Dach mit Teppich und Regalen">
+            <figcaption>Spielzimmer (Dachgeschoss): Komposition/Stil — im fertigen Bild steht hier das Feuerwehrauto statt des alten Autos.</figcaption>
+          </figure>
+          <figure>
+            <img src="work/art/lookdev/raw/07-bathroom.jpg" alt="Badezimmer mit Wanne, Waschbecken und Gummiente unter dem Läufer">
+            <figcaption>Badezimmer (EG): Der gestreifte Läufer und die Gummiente.</figcaption>
+          </figure>
+          <figure>
+            <img src="work/art/lookdev/raw/09-pillow-reveal.jpg" alt="Pysio hebt das Kissen und findet die Karotte">
+            <figcaption>Der Fund im Schlafzimmer: Unter dem Kissen liegt die Karotte.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BAUMHAUS ================= -->
+  <section id="baumhaus">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Das Weihnachtsbaum-Haus — verbindlicher Plan (3 Etagen)</h2></div>
+    <p class="sec-sub">Damit Pysios Zuhause in diesem Video und in allen künftigen Folgen exakt gleich
+      aussieht: drei Etagen im Stamm, klare Wege, feste Zimmer, feste Fenster. Jede Änderung braucht
+      zuerst ein Update des Plans und neue Referenzbilder.</p>
+
+    <div class="plan-grid">
+
+      <!-- Cross-section -->
+      <div class="diagram wide">
+        <h3>Querschnitt: der Baum von innen (drei Etagen)</h3>
+        <p class="cap">Süden = Vorderseite mit Haustür · Norden = Rückseite zum Wald. Die Wendeltreppe im
+          Osten verbindet EG (Diele + Bad) → 1. OG (Schlafzimmer) → Dachgeschoss (Spielzimmer). Pysio geht
+          nie nach draußen.</p>
+        <svg viewBox="0 0 960 700" role="img" aria-label="Querschnitt des Weihnachtsbaum-Hauses mit Erdgeschoss, erstem Obergeschoss, Dachgeschoss, Wendeltreppe und Haustür">
+          <rect x="0" y="0" width="960" height="700" fill="#fbf4e4"/>
+          <!-- distant firs -->
+          <g fill="#2F5D3A" opacity=".22">
+            <polygon points="88,520 36,635 140,635"/><polygon points="88,455 52,548 124,548"/>
+            <polygon points="874,515 818,635 930,635"/><polygon points="874,450 838,545 910,545"/>
+          </g>
+          <!-- big tree branches -->
+          <g>
+            <polygon points="480,96 250,275 335,275 190,435 300,435 130,640 830,640 660,435 770,435 625,275 710,275" fill="#2F5D3A"/>
+            <polygon points="480,96 400,215 445,215 330,355 385,355 260,610 330,610 480,180 630,610 700,610 575,355 630,355 515,215 560,215" fill="#3a6d46" opacity=".5"/>
+            <!-- snow on branches -->
+            <path d="M250 275 Q 320 258 390 272 L 376 290 Q 315 280 268 294 Z" fill="#F7F3EA" opacity=".9"/>
+            <path d="M710 275 Q 640 258 570 272 L 584 290 Q 645 280 692 294 Z" fill="#F7F3EA" opacity=".9"/>
+            <path d="M190 435 Q 265 418 340 433 L 327 452 Q 262 440 208 454 Z" fill="#F7F3EA" opacity=".9"/>
+            <path d="M770 435 Q 695 418 620 433 L 633 452 Q 698 440 752 454 Z" fill="#F7F3EA" opacity=".9"/>
+            <!-- star -->
+            <polygon points="480,22 491,54 526,54 498,74 509,108 480,87 451,108 462,74 434,54 469,54" fill="#F2C14E" stroke="#2B2118" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- baubles -->
+            <circle cx="365" cy="332" r="11" fill="#D6412E" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="596" cy="340" r="11" fill="#F2C14E" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="285" cy="455" r="11" fill="#4E7CA1" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="672" cy="472" r="11" fill="#D6412E" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="236" cy="575" r="10" fill="#F2C14E" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="724" cy="580" r="10" fill="#4E7CA1" stroke="#2B2118" stroke-width="2.5"/>
+            <circle cx="480" cy="255" r="10" fill="#D6412E" stroke="#2B2118" stroke-width="2.5"/>
+          </g>
+          <!-- ground -->
+          <path d="M0 646 Q 230 622 480 638 T 960 630 L 960 700 L 0 700 Z" fill="#eef5f8" stroke="#A9C4D8" stroke-width="3"/>
+          <!-- chimney -->
+          <rect x="666" y="470" width="20" height="62" fill="#B5723C" stroke="#2B2118" stroke-width="2.5"/>
+          <path d="M676 468 C 656 438 706 426 684 398 C 666 376 704 356 692 332" fill="none" stroke="#c9b79e" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+          <!-- trunk cutaway -->
+          <rect x="276" y="188" width="408" height="452" rx="34" fill="#b97a45" stroke="#2B2118" stroke-width="4.5"/>
+
+          <!-- ===== TOP FLOOR: PLAYROOM ===== -->
+          <rect x="304" y="212" width="314" height="128" rx="16" fill="#fdf6e7" stroke="#2B2118" stroke-width="3.5"/>
+          <text x="461" y="236" text-anchor="middle" class="svg-title">DACHGESCHOSS · SPIELZIMMER</text>
+          <!-- window -->
+          <circle cx="566" cy="268" r="15" fill="#BCD8E8" stroke="#2B2118" stroke-width="2.8"/>
+          <path d="M566 253 V283 M551 268 H581" stroke="#2B2118" stroke-width="2"/>
+          <text x="566" y="298" text-anchor="middle" class="svg-label">Fenster N</text>
+          <!-- rug + firetruck + dino -->
+          <ellipse cx="430" cy="314" rx="70" ry="18" fill="#ecd39f" stroke="#2B2118" stroke-width="2"/>
+          <ellipse cx="430" cy="314" rx="46" ry="10" fill="none" stroke="#D6412E" stroke-width="2" stroke-dasharray="5 3"/>
+          <rect x="330" y="286" width="66" height="24" rx="6" fill="#D6412E" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="376" y="276" width="22" height="34" rx="5" fill="#D6412E" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="382" y="281" width="10" height="12" rx="2" fill="#BCD8E8" stroke="#2B2118" stroke-width="1.5"/>
+          <line x1="338" y1="281" x2="366" y2="275" stroke="#e8d2a8" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="342" cy="312" r="6.5" fill="#2B2118"/><circle cx="372" cy="312" r="6.5" fill="#2B2118"/>
+          <circle cx="342" cy="312" r="2.3" fill="#cfc7b7"/><circle cx="372" cy="312" r="2.3" fill="#cfc7b7"/>
+          <path d="M442 300 q 12 -11 23 0 q 8 -4 11 3 l -5 4 q -17 5 -29 0 z" fill="#6aa84f" stroke="#2B2118" stroke-width="2"/>
+          <text x="350" y="335" text-anchor="middle" class="svg-small" style="font-weight:700">Feuerwehrauto</text>
+          <text x="486" y="335" text-anchor="middle" class="svg-small">Dino darunter</text>
+          <!-- shelves -->
+          <rect x="312" y="252" width="14" height="42" rx="3" fill="#d8b07a" stroke="#2B2118" stroke-width="1.8"/>
+          <rect x="600" y="286" width="12" height="38" rx="3" fill="#d8b07a" stroke="#2B2118" stroke-width="1.8"/>
+
+          <!-- ===== 1. OG: BEDROOM ===== -->
+          <rect x="304" y="364" width="314" height="128" rx="16" fill="#fdf6e7" stroke="#2B2118" stroke-width="3.5"/>
+          <text x="461" y="388" text-anchor="middle" class="svg-title">1. OG · SCHLAFZIMMER</text>
+          <!-- bed -->
+          <rect x="322" y="438" width="84" height="32" rx="6" fill="#e8d2a8" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="322" y="426" width="10" height="44" rx="4" fill="#8b5a33" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="334" y="430" width="27" height="13" rx="5" fill="#ffffff" stroke="#2B2118" stroke-width="2"/>
+          <circle cx="388" cy="422" r="10.5" fill="#fff" stroke="#2B2118" stroke-width="2.5"/>
+          <circle cx="385" cy="422" r="1.7" fill="#2B2118"/><circle cx="392" cy="422" r="1.7" fill="#2B2118"/>
+          <path d="M384 427 q 4 3 8 0" fill="none" stroke="#2B2118" stroke-width="1.5"/>
+          <path d="M376 411 q 12 -11 24 0" fill="#2F5D3A" stroke="#2B2118" stroke-width="2"/>
+          <text x="338" y="462" class="svg-small">Bett (W)</text>
+          <!-- window -->
+          <circle cx="480" cy="418" r="16" fill="#BCD8E8" stroke="#2B2118" stroke-width="2.8"/>
+          <path d="M480 402 V434 M464 418 H496" stroke="#2B2118" stroke-width="2"/>
+          <text x="502" y="422" class="svg-label">Fenster N</text>
+          <!-- door east -->
+          <rect x="605" y="428" width="12" height="42" rx="5" fill="#6E3F22" stroke="#2B2118" stroke-width="2.5"/>
+          <text x="601" y="422" text-anchor="end" class="svg-label">Tür O</text>
+          <!-- rug + lantern -->
+          <ellipse cx="468" cy="462" rx="34" ry="13" fill="#e6c98f" stroke="#2B2118" stroke-width="2"/>
+          <path d="M552 364 v12" stroke="#2B2118" stroke-width="2"/>
+          <rect x="544" y="377" width="16" height="19" rx="4" fill="#F2C14E" stroke="#2B2118" stroke-width="2"/>
+
+          <!-- ===== EG: HALL + BATHROOM ===== -->
+          <rect x="304" y="516" width="314" height="112" rx="16" fill="#fdf6e7" stroke="#2B2118" stroke-width="3.5"/>
+          <text x="461" y="537" text-anchor="middle" class="svg-title">ERDGESCHOSS</text>
+          <path d="M392 540 V624 M504 540 V624" stroke="#2B2118" stroke-width="3"/>
+          <text x="350" y="560" text-anchor="middle" class="svg-zone" style="font-size:10px">BAD</text>
+          <text x="448" y="560" text-anchor="middle" class="svg-zone" style="font-size:10px">DIELE</text>
+          <text x="560" y="560" text-anchor="middle" class="svg-zone" style="font-size:10px">KÜCHE</text>
+          <!-- bathroom icons -->
+          <rect x="316" y="574" width="54" height="26" rx="10" fill="#fff" stroke="#2B2118" stroke-width="2.5"/>
+          <path d="M324 600 l -4 10 M366 600 l 4 10" stroke="#2B2118" stroke-width="2.5"/>
+          <circle cx="332" cy="588" r="6.5" fill="#BCD8E8" stroke="#2B2118" stroke-width="2"/>
+          <text x="345" y="620" text-anchor="middle" class="svg-small">Wanne</text>
+          <rect x="364" y="592" width="20" height="10" rx="2" fill="#f2c14e" stroke="#2B2118" stroke-width="1.8"/>
+          <!-- hall icons: stairs direction, mat -->
+          <path d="M408 574 h 24 M408 582 h 24 M408 590 h 24" stroke="#8b5a33" stroke-width="3" stroke-linecap="round"/>
+          <text x="462" y="586" text-anchor="middle" class="svg-small">Fußmatte</text>
+          <!-- kitchen icons: fridge + table -->
+          <rect x="536" y="566" width="20" height="40" rx="5" fill="#fff7e6" stroke="#2B2118" stroke-width="2"/>
+          <line x1="542" y1="578" x2="542" y2="594" stroke="#D6412E" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="546" y="620" text-anchor="middle" class="svg-small" style="font-size:7.5px">Kühlschrank</text>
+          <rect x="572" y="586" width="30" height="12" rx="3" fill="#d8b07a" stroke="#2B2118" stroke-width="1.8"/>
+          <!-- front door -->
+          <path d="M436 628 V612 q 0 -16 25 -16 q 25 0 25 16 V628 Z" fill="#8b5a33" stroke="#2B2118" stroke-width="3.5"/>
+          <circle cx="480" cy="620" r="2.8" fill="#F2C14E" stroke="#2B2118" stroke-width="1.4"/>
+          <circle cx="461" cy="616" r="10" fill="none" stroke="#2F5D3A" stroke-width="3.5"/>
+          <text x="461" y="668" text-anchor="middle" class="svg-label">Haustür (Süd) · Pysio geht nie raus</text>
+
+          <!-- stair shaft -->
+          <rect x="628" y="198" width="46" height="432" rx="10" fill="#8d5a34" stroke="#2B2118" stroke-width="3.5"/>
+          <g stroke="#2B2118" stroke-width="2.2">
+            <path d="M630 240 H672 M630 276 H672 M630 312 H672 M630 348 H672 M630 384 H672 M630 420 H672 M630 456 H672 M630 492 H672 M630 528 H672 M630 564 H672 M630 600 H672"/>
+          </g>
+          <path d="M651 614 V214" stroke="#F2C14E" stroke-width="3" stroke-dasharray="2 7" marker-end="url(#arrowUp2)"/>
+          <defs>
+            <marker id="arrowUp2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M1 7 L4 1 L7 7" fill="none" stroke="#F2C14E" stroke-width="2"/></marker>
+          </defs>
+          <text x="694" y="320" class="svg-label">Wendeltreppe</text>
+          <text x="694" y="335" class="svg-small">EG ↔ 1. OG ↔ Dach</text>
+          <path d="M684 348 L 676 344" stroke="#2B2118" stroke-width="1.5"/>
+          <!-- labels -->
+          <text x="66" y="678" class="svg-small">Wald · Schnee · Morgenlicht · kein Hof, kein Auto draußen</text>
+        </svg>
+      </div>
+
+      <!-- EG plan -->
+      <div class="diagram">
+        <h3>Grundriss Erdgeschoss (EG)</h3>
+        <p class="cap">Haustür im Süden → Diele. Badezimmer links (West), Küche rechts (Ost), Treppe oben
+          rechts (Nordost) hinauf ins 1. OG (Schlafzimmer).</p>
+        <svg viewBox="0 0 760 500" role="img" aria-label="Grundriss Erdgeschoss: Diele in der Mitte, Badezimmer links, Treppe nordöstlich, Haustür südlich">
+          <rect width="760" height="500" fill="#fbf4e4"/>
+          <g transform="translate(46,48)">
+            <circle r="24" fill="#fff9ec" stroke="#2B2118" stroke-width="2"/>
+            <path d="M0 -18 L6 4 L0 0 L-6 4 Z" fill="#D6412E" stroke="#2B2118" stroke-width="1.5"/>
+            <text y="-28" text-anchor="middle" class="svg-label">N</text>
+          </g>
+          <!-- snow front -->
+          <rect x="0" y="420" width="760" height="80" fill="#eef5f8"/>
+          <path d="M0 420 H760" stroke="#A9C4D8" stroke-width="3" stroke-dasharray="7 5"/>
+          <!-- rooms -->
+          <circle cx="190" cy="260" r="95" fill="#dcebf1" stroke="#2B2118" stroke-width="4"/>
+          <circle cx="395" cy="240" r="150" fill="#f7ead0" stroke="#2B2118" stroke-width="4"/>
+          <circle cx="635" cy="250" r="95" fill="#f6e8cc" stroke="#2B2118" stroke-width="4"/>
+          <!-- doorway hall-bath -->
+          <rect x="258" y="228" width="44" height="38" fill="#fbf4e4"/>
+          <path d="M270 228 V266 M288 228 V266" stroke="#2B2118" stroke-width="3"/>
+          <!-- doorway hall-kitchen -->
+          <rect x="518" y="232" width="42" height="36" fill="#fbf4e4"/>
+          <path d="M530 232 V268 M550 232 V268" stroke="#2B2118" stroke-width="3"/>
+          <!-- stairs NE -->
+          <circle cx="528" cy="122" r="56" fill="#c9925a" stroke="#2B2118" stroke-width="4"/>
+          <g stroke="#2B2118" stroke-width="2">
+            <path d="M528 122 L528 70 M528 122 L568 98 M528 122 L578 122 M528 122 L568 146 M528 122 L528 174 M528 122 L488 146 M528 122 L478 122 M528 122 L488 98"/>
+          </g>
+          <circle cx="528" cy="122" r="8" fill="#2B2118"/>
+          <rect x="466" y="164" width="76" height="24" fill="#fbf4e4" transform="rotate(42 504 176)"/>
+          <text x="536" y="198" text-anchor="middle" class="svg-label">Treppe ↑ 1. OG</text>
+          <!-- windows -->
+          <path d="M96 240 A 95 95 0 0 1 96 280" fill="none" stroke="#6E3F22" stroke-width="8"/>
+          <path d="M98 243 A 91 91 0 0 1 98 277" fill="none" stroke="#BCD8E8" stroke-width="4"/>
+          <text x="110" y="228" class="svg-label">Fenster W</text>
+          <path d="M319 125 A 150 150 0 0 1 407 100" fill="none" stroke="#6E3F22" stroke-width="8"/>
+          <path d="M323 128 A 146 146 0 0 1 404 107" fill="none" stroke="#BCD8E8" stroke-width="4"/>
+          <text x="350" y="92" text-anchor="middle" class="svg-label">Fenster SW (vorn)</text>
+          <path d="M469 358 A 150 150 0 0 1 437 381" fill="none" stroke="#6E3F22" stroke-width="8"/>
+          <path d="M463 354 A 146 146 0 0 1 433 376" fill="none" stroke="#BCD8E8" stroke-width="4"/>
+          <text x="492" y="378" class="svg-label">Fenster SO</text>
+          <!-- room labels -->
+          <text x="190" y="142" text-anchor="middle" class="svg-zone" style="font-size:13px">BADEZIMMER</text>
+          <text x="190" y="156" text-anchor="middle" class="svg-small">EG · West</text>
+          <text x="395" y="256" text-anchor="middle" class="svg-zone" style="font-size:15px">DIELE</text>
+          <text x="395" y="271" text-anchor="middle" class="svg-small">EG · Eingang · Mitte</text>
+          <text x="635" y="186" text-anchor="middle" class="svg-zone" style="font-size:13px">KÜCHE</text>
+          <text x="635" y="200" text-anchor="middle" class="svg-small">EG · Ost</text>
+          <!-- bathroom furniture -->
+          <rect x="112" y="278" width="88" height="36" rx="14" fill="#fff" stroke="#2B2118" stroke-width="2.5"/>
+          <text x="156" y="332" text-anchor="middle" class="svg-small">Badewanne</text>
+          <circle cx="236" cy="326" r="17" fill="#fff" stroke="#2B2118" stroke-width="2.5"/>
+          <circle cx="236" cy="326" r="7" fill="#BCD8E8" stroke="#2B2118" stroke-width="2"/>
+          <text x="236" y="356" text-anchor="middle" class="svg-small">Waschbecken</text>
+          <rect x="138" y="334" width="58" height="17" rx="3" fill="#f0d9a6" stroke="#2B2118" stroke-width="2"/>
+          <path d="M146 334 v17 M157 334 v17 M168 334 v17 M179 334 v17 M190 334 v17" stroke="#D6412E" stroke-width="3"/>
+          <text x="167" y="366" text-anchor="middle" class="svg-small">gestreifter Läufer</text>
+          <!-- hall items -->
+          <ellipse cx="395" cy="300" rx="56" ry="28" fill="#ecd39f" stroke="#2B2118" stroke-width="2"/>
+          <path d="M352 300 q 19 -15 43 0 q 22 -12 43 0" fill="none" stroke="#D6412E" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <text x="395" y="340" text-anchor="middle" class="svg-small">Fußmatte</text>
+          <path d="M300 190 h 26 M300 200 h 26 M300 210 h 26" stroke="#8b5a33" stroke-width="3" stroke-linecap="round"/>
+          <text x="313" y="178" text-anchor="middle" class="svg-small">Garderobe</text>
+          <!-- kitchen items -->
+          <path d="M728 232 A 95 95 0 0 1 728 268" fill="none" stroke="#6E3F22" stroke-width="8"/>
+          <path d="M726 235 A 91 91 0 0 1 726 265" fill="none" stroke="#BCD8E8" stroke-width="4"/>
+          <text x="660" y="226" class="svg-label">Fenster O</text>
+          <rect x="648" y="270" width="30" height="48" rx="7" fill="#fff7e6" stroke="#2B2118" stroke-width="2.5"/>
+          <line x1="654" y1="284" x2="654" y2="302" stroke="#D6412E" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="663" y="336" text-anchor="middle" class="svg-small" style="font-weight:700;font-size:8.5px">Kühlschrank</text>
+          <rect x="580" y="286" width="44" height="26" rx="4" fill="#d8b07a" stroke="#2B2118" stroke-width="2"/>
+          <circle cx="594" cy="299" r="6" fill="#fff" stroke="#2B2118" stroke-width="1.5"/>
+          <circle cx="611" cy="299" r="6" fill="#fff" stroke="#2B2118" stroke-width="1.5"/>
+          <text x="602" y="328" text-anchor="middle" class="svg-small">Tisch</text>
+          <!-- front door -->
+          <path d="M368 388 q 0 -18 27 -18 q 27 0 27 18" fill="none" stroke="#6E3F22" stroke-width="7"/>
+          <path d="M373 388 q 0 -13 22 -13 q 22 0 22 13" fill="none" stroke="#BCD8E8" stroke-width="3"/>
+          <line x1="395" y1="390" x2="395" y2="424" stroke="#2B2118" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <path d="M387 416 L395 428 L403 416" fill="none" stroke="#2B2118" stroke-width="2.5"/>
+          <text x="395" y="448" text-anchor="middle" class="svg-label">HAUSTÜR (Süd)</text>
+          <!-- footprints toward stairs? small -->
+          <g fill="#A9C4D8">
+            <ellipse cx="430" cy="462" rx="8" ry="4.5"/><ellipse cx="464" cy="472" rx="8" ry="4.5"/>
+            <ellipse cx="498" cy="462" rx="8" ry="4.5"/>
+          </g>
+          <text x="16" y="492" class="svg-small">Schnee vor der Tür · EG: Diele + Bad (West) + Küche (Ost) · Pysio bleibt immer im Haus</text>
+        </svg>
+      </div>
+
+      <!-- 1. OG plan -->
+      <div class="diagram">
+        <h3>Grundriss 1. Obergeschoss (1. OG)</h3>
+        <p class="cap">Das Schlafzimmer nimmt die ganze Etage ein. Bett an der Westwand, großes Rundfenster
+          im Norden, Tür im Osten zum Treppenabsatz: Treppe hinunter ins EG und hinauf ins Spielzimmer.</p>
+        <svg viewBox="0 0 760 500" role="img" aria-label="Grundriss erstes Obergeschoss: Schlafzimmer mit Bett im Westen, Fenster im Norden, Treppenabsatz mit Treppe nach oben und unten im Osten">
+          <rect width="760" height="500" fill="#fbf4e4"/>
+          <g transform="translate(46,48)">
+            <circle r="24" fill="#fff9ec" stroke="#2B2118" stroke-width="2"/>
+            <path d="M0 -18 L6 4 L0 0 L-6 4 Z" fill="#D6412E" stroke="#2B2118" stroke-width="1.5"/>
+            <text y="-28" text-anchor="middle" class="svg-label">N</text>
+          </g>
+          <!-- bedroom -->
+          <circle cx="330" cy="240" r="152" fill="#f7ead0" stroke="#2B2118" stroke-width="4.5"/>
+          <!-- stair landing -->
+          <circle cx="588" cy="240" r="68" fill="#c9925a" stroke="#2B2118" stroke-width="4"/>
+          <rect x="470" y="220" width="80" height="40" fill="#fbf4e4"/>
+          <path d="M476 220 V260 M536 220 V260" stroke="#2B2118" stroke-width="3"/>
+          <!-- spiral stairs -->
+          <g stroke="#2B2118" stroke-width="2">
+            <path d="M588 240 L588 198 M588 240 L626 219 M588 240 L634 240 M588 240 L626 261 M588 240 L588 282 M588 240 L550 261 M588 240 L542 240 M588 240 L550 219"/>
+          </g>
+          <circle cx="588" cy="240" r="8" fill="#2B2118"/>
+          <!-- arrows -->
+          <path d="M660 218 q 22 22 0 44" fill="none" stroke="#D6412E" stroke-width="3" marker-end="url(#arrUp3)"/>
+          <path d="M516 218 q -22 22 0 44" fill="none" stroke="#2F5D3A" stroke-width="3" marker-end="url(#arrDn3)"/>
+          <defs>
+            <marker id="arrUp3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M1 7 L4 1 L7 7" fill="none" stroke="#D6412E" stroke-width="2"/></marker>
+            <marker id="arrDn3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M1 1 L4 7 L7 1" fill="none" stroke="#2F5D3A" stroke-width="2"/></marker>
+          </defs>
+          <text x="588" y="332" text-anchor="middle" class="svg-label">Treppe ↑ Spielzimmer (DG)</text>
+          <text x="588" y="348" text-anchor="middle" class="svg-label">Treppe ↓ EG / Bad</text>
+          <!-- window -->
+          <path d="M282 104 A 152 152 0 0 1 378 104" fill="none" stroke="#6E3F22" stroke-width="9"/>
+          <path d="M288 108 A 146 146 0 0 1 372 108" fill="none" stroke="#BCD8E8" stroke-width="4.5"/>
+          <text x="330" y="86" text-anchor="middle" class="svg-label">Großes Rundfenster N</text>
+          <!-- labels -->
+          <text x="330" y="146" text-anchor="middle" class="svg-zone" style="font-size:15px">SCHLAFZIMMER</text>
+          <text x="330" y="160" text-anchor="middle" class="svg-small">1. OG · gesamte Etage</text>
+          <!-- bed west -->
+          <rect x="196" y="170" width="104" height="150" rx="10" fill="#f1e3c2" stroke="#2B2118" stroke-width="3"/>
+          <rect x="184" y="166" width="16" height="158" rx="6" fill="#8b5a33" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="212" y="182" width="76" height="46" rx="12" fill="#ffffff" stroke="#2B2118" stroke-width="2.5"/>
+          <path d="M212 238 q 38 -12 76 0 L288 316 H212 Z" fill="#fbf6ea" stroke="#2B2118" stroke-width="2.5"/>
+          <path d="M232 250 q 20 10 44 2 M228 270 q 24 12 52 4 M226 292 q 28 12 58 6" fill="none" stroke="#d8c8a8" stroke-width="2.5"/>
+          <text x="245" y="340" text-anchor="middle" class="svg-label">Bett (West) · Kissen</text>
+          <!-- rug -->
+          <ellipse cx="392" cy="268" rx="52" ry="34" fill="#ead39f" stroke="#2B2118" stroke-width="2.5"/>
+          <ellipse cx="392" cy="268" rx="34" ry="20" fill="none" stroke="#D6412E" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <!-- toys SW -->
+          <rect x="236" y="336" width="15" height="15" fill="#F2C14E" stroke="#2B2118" stroke-width="2"/>
+          <rect x="251" y="336" width="15" height="15" fill="#4E7CA1" stroke="#2B2118" stroke-width="2"/>
+          <rect x="243" y="321" width="15" height="15" fill="#D6412E" stroke="#2B2118" stroke-width="2"/>
+          <path d="M286 342 q 12 -12 24 0 q 8 -5 12 3 l -6 4 q -18 6 -30 0 z" fill="#6aa84f" stroke="#2B2118" stroke-width="2"/>
+          <rect x="332" y="332" width="42" height="27" rx="3" fill="#fff" stroke="#2B2118" stroke-width="2"/>
+          <path d="M340 339 h 26 M340 345 h 26 M340 351 h 18" stroke="#8c9a6b" stroke-width="2"/>
+          <text x="318" y="378" text-anchor="middle" class="svg-small" style="font-weight:700;font-size:10px">Spielzeug-Ecke</text>
+          <!-- lantern -->
+          <path d="M330 160 v14" stroke="#2B2118" stroke-width="2"/>
+          <rect x="320" y="174" width="20" height="22" rx="5" fill="#F2C14E" stroke="#2B2118" stroke-width="2"/>
+          <!-- door -->
+          <rect x="470" y="226" width="14" height="28" rx="5" fill="#6E3F22" stroke="#2B2118" stroke-width="2"/>
+          <text x="470" y="210" class="svg-label">Tür O → Treppe</text>
+          <text x="16" y="486" class="svg-small">Hinweis: Das Feuerwehrauto ist ein Spielzeug im Spielzimmer (Dachgeschoss) — im Schlafzimmer steht kein Auto.</text>
+        </svg>
+      </div>
+
+      <!-- Dachgeschoss plan -->
+      <div class="diagram wide">
+        <h3>Grundriss Dachgeschoss (oberste Etage) — Spielzimmer</h3>
+        <p class="cap">Das Spielzimmer liegt ganz oben unter dem Dach. Treppe im Nordosten führt hinunter
+          ins 1. OG (Schlafzimmer). Auf dem Teppich steht das rote Spielzeug-Feuerwehrauto, darunter wohnt
+          der grüne Dino. Die Zeichenecke (Nische) bleibt für spätere Folgen definiert, wird in Episode 1
+          aber nicht besucht.</p>
+        <svg viewBox="0 0 960 500" role="img" aria-label="Grundriss Dachgeschoss: Spielzimmer mit Teppich, Feuerwehrauto, Regalen, Treppe nach unten und Zeichenecke-Nische">
+          <rect width="960" height="500" fill="#fbf4e4"/>
+          <g transform="translate(46,48)">
+            <circle r="24" fill="#fff9ec" stroke="#2B2118" stroke-width="2"/>
+            <path d="M0 -18 L6 4 L0 0 L-6 4 Z" fill="#D6412E" stroke="#2B2118" stroke-width="1.5"/>
+            <text y="-28" text-anchor="middle" class="svg-label">N</text>
+          </g>
+          <!-- toy room -->
+          <circle cx="360" cy="260" r="175" fill="#f7ead0" stroke="#2B2118" stroke-width="4.5"/>
+          <!-- stairs -->
+          <circle cx="560" cy="128" r="60" fill="#c9925a" stroke="#2B2118" stroke-width="4"/>
+          <g stroke="#2B2118" stroke-width="2">
+            <path d="M560 128 L560 74 M560 128 L602 102 M560 128 L614 128 M560 128 L602 154 M560 128 L560 182 M560 128 L518 154 M560 128 L506 128 M560 128 L518 102"/>
+          </g>
+          <circle cx="560" cy="128" r="8" fill="#2B2118"/>
+          <path d="M494 162 L 470 190 M508 172 L 486 202" stroke="#2B2118" stroke-width="3" stroke-linecap="round"/>
+          <text x="640" y="122" class="svg-label">Treppe ↓ 1. OG</text>
+          <text x="640" y="136" class="svg-small">(Schlafzimmer)</text>
+          <path d="M636 126 L 618 128" stroke="#2B2118" stroke-width="1.5"/>
+          <!-- drawing nook -->
+          <circle cx="600" cy="340" r="90" fill="#f6e8cc" stroke="#2B2118" stroke-width="4"/>
+          <rect x="508" y="314" width="38" height="42" fill="#fbf4e4"/>
+          <path d="M520 314 V356 M536 314 V356" stroke="#2B2118" stroke-width="3"/>
+          <!-- window (toy room N) -->
+          <path d="M310 98 A 175 175 0 0 1 410 98" fill="none" stroke="#6E3F22" stroke-width="9"/>
+          <path d="M316 102 A 169 169 0 0 1 404 102" fill="none" stroke="#BCD8E8" stroke-width="4.5"/>
+          <text x="360" y="76" text-anchor="middle" class="svg-label">Rundfenster N</text>
+          <!-- labels -->
+          <text x="345" y="178" text-anchor="middle" class="svg-zone" style="font-size:15px">SPIELZIMMER</text>
+          <text x="345" y="193" text-anchor="middle" class="svg-small">Dachgeschoss · oberste Etage</text>
+          <text x="600" y="296" text-anchor="middle" class="svg-zone" style="font-size:12px">ZEICHENECKE</text>
+          <text x="600" y="310" text-anchor="middle" class="svg-small">Nische · nicht in Ep. 1</text>
+          <!-- rug + firetruck + dino -->
+          <ellipse cx="345" cy="312" rx="92" ry="58" fill="#ecd39f" stroke="#2B2118" stroke-width="2.5"/>
+          <ellipse cx="345" cy="312" rx="66" ry="40" fill="none" stroke="#D6412E" stroke-width="3" stroke-dasharray="7 4"/>
+          <ellipse cx="345" cy="312" rx="42" ry="24" fill="none" stroke="#4E7CA1" stroke-width="3" stroke-dasharray="5 4"/>
+          <!-- firetruck icon -->
+          <g>
+            <rect x="286" y="292" width="84" height="32" rx="8" fill="#D6412E" stroke="#2B2118" stroke-width="2.8"/>
+            <rect x="346" y="276" width="30" height="48" rx="7" fill="#D6412E" stroke="#2B2118" stroke-width="2.8"/>
+            <rect x="354" y="283" width="14" height="16" rx="3" fill="#BCD8E8" stroke="#2B2118" stroke-width="1.8"/>
+            <line x1="294" y1="286" x2="340" y2="274" stroke="#e8d2a8" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="302" cy="326" r="10" fill="#2B2118"/><circle cx="302" cy="326" r="4" fill="#cfc7b7"/>
+            <circle cx="350" cy="326" r="10" fill="#2B2118"/><circle cx="350" cy="326" r="4" fill="#cfc7b7"/>
+            <circle cx="372" cy="280" r="5" fill="#4E7CA1" stroke="#2B2118" stroke-width="1.5"/>
+            <circle cx="330" cy="306" r="6" fill="#F2C14E" stroke="#2B2118" stroke-width="1.8"/>
+          </g>
+          <text x="345" y="398" text-anchor="middle" class="svg-label">FEUERWEHRAUTO (Spielzeug)</text>
+          <path d="M394 322 q 12 -12 24 0 q 8 -5 12 3 l -6 4 q -18 6 -30 0 z" fill="#6aa84f" stroke="#2B2118" stroke-width="2"/>
+          <text x="440" y="344" text-anchor="middle" class="svg-small">Dino darunter</text>
+          <!-- shelves -->
+          <rect x="204" y="200" width="26" height="64" rx="4" fill="#d8b07a" stroke="#2B2118" stroke-width="2"/>
+          <rect x="490" y="230" width="26" height="56" rx="4" fill="#d8b07a" stroke="#2B2118" stroke-width="2"/>
+          <text x="217" y="192" text-anchor="middle" class="svg-small">Regal W</text>
+          <text x="503" y="222" text-anchor="middle" class="svg-small">Regal O</text>
+          <!-- blocks + game -->
+          <rect x="240" y="356" width="15" height="15" fill="#F2C14E" stroke="#2B2118" stroke-width="2"/>
+          <rect x="255" y="356" width="15" height="15" fill="#4E7CA1" stroke="#2B2118" stroke-width="2"/>
+          <rect x="247" y="341" width="15" height="15" fill="#D6412E" stroke="#2B2118" stroke-width="2"/>
+          <text x="255" y="388" text-anchor="middle" class="svg-small">Bausteine</text>
+          <rect x="426" y="366" width="46" height="30" rx="3" fill="#fff" stroke="#2B2118" stroke-width="2"/>
+          <path d="M434 374 h 30 M434 380 h 30 M434 386 h 22" stroke="#8c9a6b" stroke-width="2"/>
+          <text x="449" y="410" text-anchor="middle" class="svg-small">Brettspiel</text>
+          <!-- drawing nook table -->
+          <rect x="562" y="348" width="72" height="26" rx="4" fill="#d8b07a" stroke="#2B2118" stroke-width="2.5"/>
+          <rect x="572" y="336" width="15" height="12" rx="2" fill="#F08A24" stroke="#2B2118" stroke-width="2"/>
+          <rect x="596" y="338" width="20" height="10" fill="#fff" stroke="#2B2118" stroke-width="1.5"/>
+          <text x="600" y="394" text-anchor="middle" class="svg-small">Tisch · Stiftebecher</text>
+          <text x="16" y="486" class="svg-small">Hinweis: Das rote Feuerwehrauto ist ein Spielzeug im Spielzimmer — kein Außenfahrzeug, keine Sirene. Das frühere Bobbycar gibt es nicht mehr.</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="rooms">
+      <div class="room">
+        <img src="work/art/lookdev/raw/02-tree-exterior-b.jpg" alt="Weihnachtsbaum von außen">
+        <div class="roombody"><div class="floor">Außen · nur Intro &amp; Abspann</div><h4>Der große Weihnachtsbaum</h4>
+          <p>Riesiger geschmückter Baum, goldener Stern, Kugeln, Lichter, Girlande. Am Stammfuß die runde Tür mit Kranz und <b>drei warme Rundfenster</b> (links, links neben der Tür, rechts der Tür — wie in <code>02-tree-exterior-b.jpg</code>), kleiner Kamin mit Rauchfaden. Kein Hof, kein Auto draußen.</p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Schlafzimmer">
+        <div class="roombody"><div class="floor">1. Obergeschoss · 1. OG</div><h4>Schlafzimmer</h4>
+          <p>Runde Holzwände, Girlande, Laterne, großes Rundfenster Nord. Bett an der Westwand mit cremefarbener Decke und riesigem weißen Kissen. Runder Webteppich; Spielzeug-Ecke Südwesten (Bausteine, Dino, Brettspiel — kein Auto). Tür Ost zum Treppenabsatz: Treppe hinauf ins Spielzimmer und hinunter ins EG.</p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/07-bathroom.jpg" alt="Badezimmer">
+        <div class="roombody"><div class="floor">Erdgeschoss · EG · West</div><h4>Badezimmer</h4>
+          <p>Hellblaue Fliesen unten, Holz oben. Badewanne links unter dem Rundfenster West, Waschbecken mit rundem Spiegel rechts, Handtuch, Regal mit Bade-Ente. Gestreifter Badematten-Läufer auf dem Boden — darunter wohnt die gelbe Gummiente.</p></div>
+      </div>
+      <div class="room">
+        <div class="img-placeholder">
+          <b>Küche — Referenzbild fehlt noch</b>
+          <span>Neuer Raum (EG Ost) · Startframe wird nach Freigabe erstellt</span>
+        </div>
+        <div class="roombody"><div class="floor">Erdgeschoss · EG · Ost</div><h4>Küche</h4>
+          <p>Gegenüber dem Bad, Tür von der Diele. Cremeweißer Retro-Kühlschrank mit rotem Griff an der Ostwand (links vom Rundfenster Ost), Arbeitsplatte mit Spüle und kleinem Herd, Regal mit Geschirr, kleiner Holztisch mit zwei Schemeln. Im Kühlschrank: Milch, Butter, Käse, Marmelade, Beeren — keine Karotten.</p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/10-stairs-peek.jpg" alt="Wendeltreppe">
+        <div class="roombody"><div class="floor">EG ↔ 1. OG ↔ Dachgeschoss</div><h4>Wendeltreppe</h4>
+          <p>Holzstufen mit Handlauf und Balustern, hängende Laternen, Girlanden, Rundfenster am Absatz. Verbindet alle drei Etagen. Wichtig für Beat 05: Kamera schaut die Treppe <b>hinauf</b> ins Spielzimmer — das Schlafzimmer mit Bett/Karotte ist nicht im Bild.</p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/06-under-autko.jpg" alt="Spielzimmer Komposition">
+        <div class="roombody"><div class="floor">Dachgeschoss · oberste Etage</div><h4>Spielzimmer</h4>
+          <p>Runder Raum unter dem Dach mit geschwungenen Holzbalken, Regale voller Spielzeug, Rundfenster Nord, großer bunter runder Teppich. Auf dem Teppich: <b>rotes Spielzeug-Feuerwehrauto</b> (statt Bobbycar), darunter der grüne Dino. Bausteine, Brettspiel, Ball, Korb. Treppentür im Nordosten (Ost/Nordost, siehe Grundriss). <i>Bild zeigt Komposition/Stil; im finalen Startframe steht hier das Feuerwehrauto.</i></p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/11-firetruck-outside.jpg" alt="Feuerwehrauto Design-Referenz">
+        <div class="roombody"><div class="floor">Design-Referenz (Außenszene gestrichen)</div><h4>Feuerwehrauto-Design</h4>
+          <p>Roter Oldtimer-Feuerwehrwagen mit Leiter, aufgerolltem Schlauch, vier Rädern, blauen Leuchten und runder gelber Glocke. Dieses Design wird als <b>Spielzeug im Spielzimmer</b> übernommen. Die frühere Hof-Szene mit Pysio draußen gibt es nicht mehr.</p></div>
+      </div>
+      <div class="room">
+        <img src="work/art/lookdev/raw/08-drawing-corner.jpg" alt="Zeichenecke">
+        <div class="roombody"><div class="floor">Dachgeschoss · Nische (nicht in Ep. 1)</div><h4>Zeichenecke</h4>
+          <p>Kleiner Holztisch, umgekippter Buntstiftbecher, Wachsmalstifte, weiße Papierbögen, Rundfenster, Girlande, Laterne. Bleibt als fester Bestandteil des Spielzimmers für spätere Folgen definiert — in Episode 1 wird sie nicht besucht.</p></div>
+      </div>
+    </div>
+
+    <table class="rooms-table">
+      <thead><tr><th>Zimmer</th><th>Etage / Lage</th><th>Türen &amp; Zugänge</th><th>Fenster</th><th>Feste Einrichtung</th></tr></thead>
+      <tbody>
+        <tr><td><b>Diele</b></td><td>EG · Mitte</td><td>Haustür Süd · Tür West zum Bad · Tür Ost zur Küche · Treppenaufgang Nordost</td><td>Rundfenster Südwest und Südost (vorn)</td><td>Fußmatte, Garderobenhaken; kein Spielzeug</td></tr>
+        <tr><td><b>Badezimmer</b></td><td>EG · West</td><td>Türbogen Ost zur Diele</td><td>Rundfenster West über der Wanne</td><td>Badewanne links; Waschbecken + Spiegel rechts; Handtuch; Regal; gestreifter Läufer; Gummiente unter dem Läufer</td></tr>
+        <tr><td><b>Küche</b></td><td>EG · Ost</td><td>Tür West zur Diele</td><td>Rundfenster Ost (neben dem Kühlschrank)</td><td>Cremeweißer Retro-Kühlschrank mit rotem Griff an der Ostwand; Arbeitsplatte mit Spüle + kleinem Herd; Kessel, Topf; Regal mit Geschirr; Holztisch mit zwei Schemeln. Im Kühlschrank: Milch, Butter, Käse, Marmelade, Beeren — keine Karotten</td></tr>
+        <tr><td><b>Schlafzimmer</b></td><td>1. OG · gesamte Etage</td><td>Tür Ost zum Treppenabsatz (Treppe ↓ EG / ↑ Dachgeschoss)</td><td>Großes vierteiliges Rundfenster Nord</td><td>Bett West mit Kissen + cremefarbener Decke; Webteppich; Girlande; Laterne; Bausteine, Dino, Brettspiel (kein Auto)</td></tr>
+        <tr><td><b>Treppe</b></td><td>EG ↔ 1. OG ↔ Dachgeschoss</td><td>EG-Diele Nordost · 1. OG Ost · DG Ost/Nordost</td><td>Rundfenster am Absatz</td><td>Wendelstufen; Handlauf; Baluster; Laternen; Girlande</td></tr>
+        <tr><td><b>Spielzimmer</b></td><td>Dachgeschoss · oberste Etage</td><td>Tür Ost/Nordost zum Treppenabsatz (Treppe ↓ 1. OG)</td><td>Großes Rundfenster Nord</td><td>Bunter runder Teppich; Regale West/Ost; <b>rotes Spielzeug-Feuerwehrauto</b>; grüner Dino darunter; Bausteine; Brettspiel; Ball; Korb</td></tr>
+        <tr><td><b>Zeichenecke</b></td><td>DG · Nische West/Nordwest</td><td>Offener Bogen vom Spielzimmer</td><td>Rundfenster Nordwest</td><td>Holztisch; Buntstiftbecher; Wachsmalstifte; Papier; Karotten-Zeichnung; Girlande; Laterne (nicht in Ep. 1)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= PYSIO LOCK ================= -->
+  <section id="pysio">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Pysio — Look-Lock</h2></div>
+    <p class="sec-sub">Der Schneemann soll überall genauso aussehen wie auf den Gemini-Referenzbildern.
+      Diese Merkmale sind für jedes Startbild und jeden Clip verbindlich.</p>
+    <div class="panel lock-grid">
+      <div>
+        <div class="lock-ref">
+          <img src="work/art/lookdev/raw/01-portrait-b.jpg" alt="Pysio Master-Referenz: grüne Bommelmütze, roter Schal, rote Fäustlinge, Karottennase, Kohlepunkt-Mund, vier Kohleknöpfe">
+          <div class="cap"><b>Master-Referenz:</b> <code>01-portrait-b.jpg</code> (= ElevenLabs-Upload <code>pysio-ref-1b.jpg</code>)</div>
+        </div>
+        <div class="lock-thumbs">
+          <figure><img src="work/art/lookdev/raw/04-noseless-closeup.jpg" alt="Pysio ohne Nase, Nahaufnahme"><figcaption>Ohne Nase: glatte weiße Schneefläche</figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/09-pillow-reveal.jpg" alt="Pysio lacht mit offenem Mund"><figcaption>Offener Mund: Kohlepunkte bleiben an den Mundwinkeln</figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <div class="lock-list">
+          <div class="lock-item"><b>Körper</b><span>Drei Schneebälle, der Kopf der größte (ca. 40 % der Größe); weiches, leicht unregelmäßiges Handzeichnen. Schneeweiß <code>#F7F3EA</code>, Schatten <code>#A9C4D8</code>.</span></div>
+          <div class="lock-item"><b>Gesicht</b><span>Große weiße Augen mit schwarzen Pupillen und kleinem Glanzpunkt; dünne geschwungene Augenbrauen; runde rosa Wangen <code>#F2A39A</code>.</span></div>
+          <div class="lock-item"><b>Mund</b><span><b>Kohlepunkt-Mund:</b> Ruhemund = Bogen aus <b>6 runden Kohlepunkten</b> mit kleinem geschwungenem Mundwinkel-Strich an beiden Enden. Kein durchgezogener Lippenstrich. Beim Sprechen/Gähnen/„Oh“ öffnet sich eine dunkle Mundform innerhalb des Lächelns; die äußeren Kohlepunkte bleiben sichtbar.</span></div>
+          <div class="lock-item"><b>Nase</b><span>Karotte: orange <code>#F08A24</code>, leicht gebogen, drei kleine Tusche-Rillen; grüner Blattansatz am dicken Ende (besonders sichtbar, wenn sie abgenommen ist). Auf dem Gesicht sitzt das dicke Ende in der Mitte, die Spitze zeigt leicht nach oben zu Pysios Linken (Bild rechts).</span></div>
+          <div class="lock-item"><b>Ohne Nase</b><span>An der Nasenstelle nur <b>glatter weißer Schnee</b> — keine Delle, kein Loch, kein Schatten, kein Karottenstumpf. In Beat 03–09 durchgehend ohne Nase; Beat 10 findet die Karotte; Beat 11 setzt sie die Nase wieder auf.</span></div>
+          <div class="lock-item"><b>Mütze</b><span>Dunkelgrüne Strick-Bommelmütze <code>#2F5D3A</code> mit umgeschlagenem geripptem Rand und Bommel. Nie ein Helm, nie Flügel.</span></div>
+          <div class="lock-item"><b>Schal</b><span>Rot-oranger Schal <code>#D6412E</code> mit Karo-/Streifenmuster und Fransen; ein Ende hängt vorn (Bild links) herunter, schwingt leicht beim Watscheln.</span></div>
+          <div class="lock-item"><b>Fäustlinge</b><span>Rote Fäustlinge mit gerippten Bündchen und sichtbaren Daumen; kurze Schneearme.</span></div>
+          <div class="lock-item"><b>Knöpfe</b><span><b>Vier Kohleknöpfe</b>: zwei auf dem mittleren Schneeball, zwei auf dem unteren (wie in <code>01-portrait-b</code> und <code>09-pillow-reveal</code>).</span></div>
+          <div class="lock-item"><b>Füße</b><span>Zwei kleine Schneestumpf-Füße; Gang = watschelndes Hüpfen, nie gleiten.</span></div>
+          <div class="lock-item"><b>Hände</b><span><b>Nie aus dem Nichts:</b> Jede Handlung mit Handkontakt beginnt mit dem sichtbaren Fäustling am Gegenstand (Decke, Feuerwehrauto, Badematte, Kissen, Karotte), dann bewegt sich der Gegenstand mit der Hand.</span></div>
+          <div class="lock-item"><b>Regeln</b><span>Pysio bleibt in jedem Clip identisch: Mütze, Schal, Fäustlinge, drei Schneebälle, vier Knöpfe, Kohlepunkt-Mund. Keine Extras, keine Schuhe, keine Karottennase während der Suche (Beat 03–09). Keine Schrift in generierten Bildern.</span></div>
+        </div>
+        <div class="callout red"><b class="lbl">Die Decken-Regel (Beat 03)</b>
+          Pysio greift mit seinem <b>rechten Fäustling</b> sichtbar die obere Kante der cremefarbenen Decke und
+          zieht sie langsam zur Seite. Die Decke folgt der Hand. Seine linke Hand bleibt auf der Matratze sichtbar.
+          Kein Rutschen von selbst, keine plötzlich auftauchenden Hände.</div>
+        <div class="callout"><b class="lbl">Requisiten-Korrektur</b>
+          Kein Bobbycar/Autko mehr. Im Spielzimmer steht ein <b>rotes Spielzeug-Feuerwehrauto</b>
+          (Oldtimer-Design mit Leiter, Schlauch, blauen Leuchten, gelber Glocke); Pysio hebt es mit beiden
+          Fäustlingen an, darunter sitzt der grüne Dino. Keine Sirene, kein „Tatü tata“.</div>
+        <div class="callout red"><b class="lbl">Achtung: Abweichungen in den Gemini-Lookdev-Bildern</b>
+          Die 12 Gemini-Bilder sind Konzept-/Stilreferenzen, keine konsistenten finalen Startframes.
+          Bekannte Abweichungen, die <b>nicht</b> übernommen werden dürfen: <code>06-under-autko.jpg</code>
+          zeigt nur 2 Kohleknöpfe, das alte rote Rutschauto und den Dino davor statt darunter;
+          <code>07-bathroom.jpg</code> zeigt 3 Knöpfe und eine zweite gelbe Ente im Regal;
+          <code>12-thinking-bubbles.jpg</code> zeigt 3 Knöpfe und das alte rote Auto;
+          <code>09-pillow-reveal.jpg</code> zeigt zwei Kissen auf dem Bett (nur <b>ein</b> Kissen, das Pysio hochhebt);
+          <code>03-bedroom-wide.jpg</code> zeigt das alte rote Auto und die Karotte fast vollständig neben dem Kissen;
+          <code>10-stairs-peek.jpg</code> zeigt Bett und Karotte im Hintergrund (für Beat 05 ungeeignet);
+          <code>04/06/07</code> lassen bei offenem Mund die äußeren Kohlepunkte weg. Verbindlich sind der Lock
+          (4 Knöpfe, 6-Punkt-Kohlemund, ein Kissen, kein Auto, keine zweite Ente) und der Baumhaus-Plan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORYBOARD ================= -->
+  <section id="storyboard">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Storyboard — Beat für Beat (V4 mit Küche &amp; Logik-Brücken)</h2></div>
+    <p class="sec-sub">12 Beats, 3:53 geplant. Jeder Shot ist ein kurzer Clip (ca. 4–9 s) mit genau einer
+      ruhigen, durchgehenden Aktion. Alle Zeitfenster sind <b>Planungsfenster</b> (Sekunden), die nach der
+      echten Stimmaufnahme exakt justiert werden. Die angegebenen Bilder sind Gemini-Referenzen für Raum,
+      Pose und Stimmung — noch keine finalen Startframes.</p>
+
+    <div class="callout green"><b class="lbl">So ist jeder Beat aufgebaut</b>
+      Referenzbild(er) · Shots mit Sekunden und Handlungsdetails · exakte Erzähler-/Pysio-Zeilen (PL &amp; DE)
+      mit geplantem Zeitfenster · Ton/Hinweise. <b>PYSIO</b> bewegt nur bei PYSIO-Zeilen den Mund;
+      bei <b>NARRATOR</b>-Zeilen hört er zu.</div>
+
+    <!-- BEAT 01 -->
+    <article class="beat" id="beat-01">
+      <div class="beat-head">
+        <div class="beat-num">01</div>
+        <div>
+          <h3>Der große Weihnachtsbaum</h3>
+          <div class="pl-title">Intro · Reinzoom · einzige Außenansicht am Anfang</div>
+          <div class="meta"><span class="time">0:00–0:14</span><span class="pill">14 s</span><span class="pill hidden">Karotte: —</span><span class="pill mood">ehrfürchtig · leise</span><span class="pill">Außen · Schneewald · Morgengrauen</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/02-tree-exterior-b.jpg" alt="Großer geschmückter Weihnachtsbaum im Schneewald"><figcaption>Referenz: <code>02-tree-exterior-b.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">01A</span><span class="shot-name">Weiter Wald → leuchtender Baum</span><span class="shot-time">0:00–0:08 · 8 s</span></div>
+              <p class="camera">Kamera: Sehr langsamer Push-in vom weiten, verschneiten Wald zum leuchtenden Baum; Schneeflocken ziehen an der Linse vorbei.</p>
+              <ol class="actions">
+                <li><span class="t">0:00–0:04</span><span>Weite des Winterwaldes; der riesige Weihnachtsbaum leuchtet wie ein Leuchtturm; goldener Stern, Kugeln, Girlande, Lichterketten.</span></li>
+                <li><span class="t">0:04–0:08</span><span>Am Stammfuß wird das runde Zuhause sichtbar: warme Rundfenster, runde Tür mit Kranz, dünner Rauchfaden aus dem kleinen Kamin. Schnee fällt ruhig. Kein Hof, kein Auto.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">01B</span><span class="shot-name">Titel erscheint</span><span class="shot-time">0:08–0:14 · 6 s</span></div>
+              <p class="camera">Kamera: Push-in kommt sanft auf dem Baum und dem runden Zuhause zur Ruhe.</p>
+              <ol class="actions">
+                <li><span class="t">0:08–0:09.5</span><span>Bild hält ruhig auf dem leuchtenden Baum; Schnee fällt weiter.</span></li>
+                <li><span class="t">0:09.5–0:13.8</span><span>Handgeletterter Titel <b>Pysio</b> erscheint über dem Baum; darunter der Folgentitel (PL: <i>Gdzie jest moja marchewka?</i> · DE: <i>Wo ist meine Karotte?</i>). Hält ca. 3 s, blendet sanft aus.</span></li>
+                <li><span class="t">0:13.8–0:14</span><span>Weiches Ausblenden des Titels; der Baum bleibt im Bild.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 0:02.5–0:09.5<br>DE 0:02.5–0:10.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>W wielkim, wielkim drzewie — w choince — mieszka mały bałwanek. Ma na imię Pysio.</p></div>
+              <div class="lang"><span class="code">DE</span><p>In einem großen, großen Baum — einem Tannenbaum — wohnt ein kleiner Schneemann. Er heißt Pysio.</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Weicher Schneewind; Music-Box-/Akkordeon-Thema beginnt; leises Glöckchen beim Titel.</p>
+          <p class="prodnote"><b>Regie:</b> Keine Figuren im Bild; keine Schrift im generierten Bild (Titel kommt in der Nachbearbeitung dazu). Einzige Außenansicht neben dem Schluss-Rauszoom (Beat 12).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 02 -->
+    <article class="beat" id="beat-02">
+      <div class="beat-head">
+        <div class="beat-num">02</div>
+        <div>
+          <h3>Der Schlafende und das Geheimnis</h3>
+          <div class="pl-title">Schlafzimmer (1. OG) · Karottenspitze unter dem Kissen</div>
+          <div class="meta"><span class="time">0:14–0:30</span><span class="pill">16 s</span><span class="pill peek">Karotte: Spitze unter dem Kissen</span><span class="pill mood">gemütlich · geheimnisvoll</span><span class="pill">Schlafzimmer · 1. OG</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Schlafzimmer mit schlafendem Pysio und Karottenspitze unter dem Kissen"><figcaption>Referenz: <code>03-bedroom-wide.jpg</code> · <code>bedroom-03-ref.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">02A</span><span class="shot-name">Ruhiger Schwenk durchs Schlafzimmer</span><span class="shot-time">0:14–0:20 · 6 s</span></div>
+              <p class="camera">Kamera: Sehr langsame, sanfte Fahrt vom Fenster über den Raum zum Bett.</p>
+              <ol class="actions">
+                <li><span class="t">0:14–0:20</span><span>Rundes Schlafzimmer im 1. OG: Holzwände, Girlande, Laterne, großes Rundfenster mit verschneiten Tannen und Morgensonne. Pysio schläft tief unter der cremefarbenen Decke; grüne Mütze schaut heraus, Augen zu, Gesicht ohne Nase.</span></li>
+                <li><span class="t">0:14–0:20</span><span>Die Decke hebt und senkt sich langsam mit seinem Atem. Schneeflocken ziehen am Fenster vorbei; Staubflocken glitzern im Sonnenstrahl.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">02B</span><span class="shot-name">Die Karottenspitze unter dem Kissen</span><span class="shot-time">0:20–0:26 · 6 s</span></div>
+              <p class="camera">Kamera: Die Fahrt kommt am großen Kissen zur Ruhe und hält ca. 4 s auf der Spitze.</p>
+              <ol class="actions">
+                <li><span class="t">0:20–0:26</span><span>Unter dem linken Rand des großen weißen Kissens schaut die <b>kleine orange Karottenspitze mit grünen Blättern</b> hervor — klein, aber deutlich erkennbar. Sie bleibt die ganze Zeile über sichtbar (0:20.2–0:26.0).</span></li>
+                <li><span class="t">0:20.5</span><span>Weiches „Ting“ beim Ankommen der Kamera.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">02C</span><span class="shot-name">Zurück zum Schlafenden</span><span class="shot-time">0:26–0:30 · 4 s</span></div>
+              <p class="camera">Kamera: Langsame Rückfahrt zum schlafenden Pysio; hält.</p>
+              <ol class="actions">
+                <li><span class="t">0:26–0:30</span><span>Pysio schläft weiter; ein Fäustling zuckt leicht; ein winziges schläfriges Quietschen; er kuschelt sich tiefer in die Decke.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 0:15.0–0:25.0<br>DE 0:15.0–0:25.3</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio jeszcze śpi. Ciii... A co to wystaje spod poduszki? Zapamiętaj to sobie!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio schläft noch. Pssst... Was schaut denn da unter dem Kissen hervor? Merk dir das gut!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Ruhige Morgen-Atmosphäre; leises Atmen; Musik dünnt zu wenigen Music-Box-Tönen; weiches „Ting“ auf der Karottenspitze.</p>
+          <p class="prodnote"><b>Regie:</b> Kein rotes Auto im Schlafzimmer (Ecke rechts unten im Referenzbild wird ohne Auto gesetzt). Die Karotte ist nur als Spitze unter dem Kissen zu sehen — dieselbe Stelle, unter der Pysio sie in Beat 10 wiederfindet.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 03 -->
+    <article class="beat" id="beat-03">
+      <div class="beat-head">
+        <div class="beat-num">03</div>
+        <div>
+          <h3>Aufwachen und die fehlende Nase</h3>
+          <div class="pl-title">Schlafzimmer · der Decken-Fix</div>
+          <div class="meta"><span class="time">0:30–0:52</span><span class="pill">22 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">schläfrig → erschrocken</span><span class="pill">Schlafzimmer · Bett · Halbnah</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Bett im Schlafzimmer als Ausgangspunkt für Pysio"><figcaption>Referenz: <code>03-bedroom-wide.jpg</code></figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/04-noseless-closeup.jpg" alt="Pysio ohne Nase, erschrocken"><figcaption>Referenz: <code>04-noseless-closeup.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">03A</span><span class="shot-name">Aufwachen, Strecken, Decke mit der Hand zurückziehen</span><span class="shot-time">0:30–0:37 · 7 s</span></div>
+              <p class="camera">Kamera: Halbnah am Bett; sehr langsamer, sanfter Push-in. Keine Schnitte.</p>
+              <ol class="actions">
+                <li><span class="t">0:30.0–0:31.5</span><span>Pysio liegt schlafend; Augen geschlossen; die Decke hebt und senkt sich einmal.</span></li>
+                <li><span class="t">0:31.5–0:32.3</span><span>Augen öffnen sich langsam mit einem Doppelblinzeln.</span></li>
+                <li><span class="t">0:32.3–0:33.5</span><span>Großes schläfriges Gähnen; beide Fäustlinge strecken sich hoch; die Mützenbommel hebt sich.</span></li>
+                <li><span class="t">0:33.5–0:35.0</span><span><b>Pysios rechter Fäustling greift sichtbar die obere Kante der cremefarbenen Decke und zieht sie langsam zur Seite.</b> Die Decke rutscht von der Brust auf seinen Schoß/das Bett und folgt der Hand. Der linke Fäustling bleibt sichtbar auf der Matratze.</span></li>
+                <li><span class="t">0:35.0–0:37.0</span><span>Er setzt sich langsam auf, lehnt sich vor; die zerknüllte Decke liegt auf seinem Schoß; beide Fäustlinge ruhen sichtbar auf der Matratze.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">03B</span><span class="shot-name">Gesicht abtasten</span><span class="shot-time">0:37–0:46 · 9 s</span></div>
+              <p class="camera">Kamera: Halbnah; hält ruhig, geht minimal näher.</p>
+              <ol class="actions">
+                <li><span class="t">0:37.0–0:39.5</span><span>Beide Fäustlinge tätscheln sanft seine Wangen: linke Wange, rechte Wange, beide Wangen.</span></li>
+                <li><span class="t">0:39.5–0:41.5</span><span>Langsam wandert der rechte Fäustling in die Mitte des Gesichts, wo die Karotte sein sollte: ein langsames Tätscheln, halten, noch einmal tätscheln. Nichts da — glatter weißer Schnee.</span></li>
+                <li><span class="t">0:41.5–0:44.0</span><span>Schnelleres, besorgtes Tätscheln: pat-pat-pat auf Wangen und Mitte; Brauen heben sich; Augen blicken nach links und rechts.</span></li>
+                <li><span class="t">0:44.0–0:46.0</span><span>Die Fäustlinge schweben; er schaut auf seine leeren Fäustlinge, dann auf. Halten.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">03C</span><span class="shot-name">Der Schreck und die Frage</span><span class="shot-time">0:46–0:52 · 6 s</span></div>
+              <p class="camera">Kamera: Ruhig; kleiner mitfühlender Push-in auf die Frage.</p>
+              <ol class="actions">
+                <li><span class="t">0:46.0–0:47.2</span><span>Augen werden groß, Brauen schießen hoch, Mund wird ein kleines rundes „Oh“; winziger Körper-Ruck; Mützenbommel hüpft.</span></li>
+                <li><span class="t">0:47.2–0:48.3</span><span>Schneller Blick nach links, Blick nach rechts, Blick auf die Fäustlinge.</span></li>
+                <li><span class="t">0:48.3–0:51.8</span><span><b>PYSIO</b> spricht zu uns, besorgte Brauen, Lippen bewegen sich zur Stimme (Mund-Animation). Halten bis 0:52.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 0:31.2–0:36.0<br>DE 0:31.0–0:36.2</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio budzi się. Przeciąga się... i dotyka swojej twarzy.</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio wacht auf. Er streckt sich... und berührt sein Gesicht.</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 0:48.3–0:51.8<br>DE 0:48.4–0:51.8</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Hm? ... Gdzie jest moja marchewka?!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Hm? ... Wo ist meine Karotte?!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Schläfriges Gähn-Quietschen; leise Tätschlaute (Fäustling auf Schnee); kleines „Pop“ beim großen Augenaufschlag; Musik hält kurz an, dann eine fragende Pizzicato-Note unter Pysios Zeile.</p>
+          <p class="prodnote"><b>Regie:</b> Dieser Beat wird in <b>drei Clips</b> (03A/03B/03C) generiert — je eine ruhige, durchgehende Aktion. Startframe 03A: Bett-Referenz, Pysio schlafend. <b>Decken-Regel beachten!</b> Keine Karotte sichtbar; im Bild kein Auto im Schlafzimmer.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 04 -->
+    <article class="beat" id="beat-04">
+      <div class="beat-head">
+        <div class="beat-num">04</div>
+        <div>
+          <h3>Pysio fragt uns — und denkt an sein Spielzimmer</h3>
+          <div class="pl-title">Schlafzimmer · Nahaufnahme · neue Idee: oben im Spielzimmer</div>
+          <div class="meta"><span class="time">0:52–1:12</span><span class="pill">20 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">hoffnungsvoll · einfallsreich</span><span class="pill">Schlafzimmer · Nah</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/05-ask-viewer.jpg" alt="Pysio ohne Nase, nah an der Kamera, breitet die Fäustlinge aus"><figcaption>Referenz: <code>05-ask-viewer.jpg</code></figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/12-thinking-bubbles.jpg" alt="Gedankenblase über Pysio"><figcaption>Stil-Referenz für die kleine Gedankenblase (Inhalt: Spielzimmer mit Feuerwehrauto)</figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">04A</span><span class="shot-name">Vorwärts zur Kamera</span><span class="shot-time">0:52–0:56 · 4 s</span></div>
+              <p class="camera">Kamera: Statisch auf Augenhöhe; sanfter Scale-in zur Nahaufnahme.</p>
+              <ol class="actions">
+                <li><span class="t">0:52–0:56</span><span>Pysio watschelt auf dem Bett schnell nach vorn Richtung Kamera; Kopf und Schultern füllen den Großteil des Bildes; das nasenlose Gesicht groß und nah; Fäustlinge nach beiden Seiten ausgebreitet; Kopf schief gelegt. Hinter ihm weich: das Bett mit großem Kissen (<b>keine Karotte sichtbar</b>), Girlande, rundes Sonnenfenster.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">04B</span><span class="shot-name">Die Frage an uns</span><span class="shot-time">0:56–1:02 · 6 s</span></div>
+              <p class="camera">Kamera: Kleiner mitfühlender Push-in auf seine Frage.</p>
+              <ol class="actions">
+                <li><span class="t">0:56.0–1:02.0</span><span>Er lehnt sich nach links, dann nach rechts; Brauen hoch; Mund öffnet sich auf seine Zeile (0:56.5–0:59.8); Fäustlinge bleiben offen nach beiden Seiten. Danach hält er inne und schaut uns fragend an.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">04C</span><span class="shot-name">Der Erzähler lädt ein</span><span class="shot-time">1:02–1:06 · 4 s</span></div>
+              <p class="camera">Kamera: Zieht sanft wieder etwas zurück.</p>
+              <ol class="actions">
+                <li><span class="t">1:02–1:06</span><span>Pysio hört zu (Mund geschlossen), während der Erzähler einlädt (1:03.0–1:05.3); kleines hoffnungsvolles Nicken.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">04D</span><span class="shot-name">Die Idee: oben im Spielzimmer!</span><span class="shot-time">1:06–1:12 · 6 s</span></div>
+              <p class="camera">Kamera: Ruhig; leichter Pull-back, als er sich zum Gehen wendet.</p>
+              <ol class="actions">
+                <li><span class="t">1:06.0–1:06.5</span><span>Pysios Augen wandern langsam nach oben zur Decke; Brauen heben sich neugierig.</span></li>
+                <li><span class="t">1:06.5–1:11.3</span><span>Eine weiche Comic-Gedankenblase erscheint über ihm und zeigt sein <b>Dachgeschoss-Spielzimmer</b> (Teppich, Regale, rotes Spielzeug-Feuerwehrauto). Er hebt einen Fäustling und zeigt nach oben: <b>PYSIO</b> PL „Może jest na górze? W moim pokoju zabaw!“ · DE „Vielleicht ist sie oben? In meinem Spielzimmer!“ (1:07.0–1:09.8). Die Blase platzt bei 1:11.0 („Pop“).</span></li>
+                <li><span class="t">1:11.0–1:12.0</span><span>Pysio dreht sich erwartungsvoll zur runden Treppentür, bereit loszugehen. Halten.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 0:56.5–0:59.8 &amp; 1:07.0–1:09.8<br>DE 0:56.6–0:59.7 &amp; 1:07.0–1:09.8</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Czy wy widzieliście moją marchewkę?!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Habt ihr meine Karotte gesehen?!</p></div>
+              <div class="lang"><span class="code">PL</span><p>Może jest na górze? W moim pokoju zabaw!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Vielleicht ist sie oben? In meinem Spielzimmer!</p></div>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 1:03.0–1:05.3<br>DE 1:03.0–1:05.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Rozejrzyjmy się razem!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Lasst uns zusammen suchen!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Leise Schritte / sanftes „Boing“ beim Näherkommen; fragende steigende Violin-Pizzicati unter der ersten Zeile; fröhliche kleine Antwortphrase beim Erzähler; helles kleines „Ding“ bei der Idee, „Pop“ beim Platzen der Blase.</p>
+          <p class="prodnote"><b>Regie:</b> Keine Karotte im Hintergrund. Die Gedankenblase zeigt das Spielzimmer mit <b>Feuerwehrauto</b> (kein Bobbycar). Nahtlose Fortsetzung von Beat 03; am Ende blickt er Richtung Treppentür.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 05 -->
+    <article class="beat" id="beat-05">
+      <div class="beat-head">
+        <div class="beat-num">05</div>
+        <div>
+          <h3>Treppe hinauf ins Spielzimmer</h3>
+          <div class="pl-title">Schlafzimmer (1. OG) → Treppe → Spielzimmer (DG) · ohne Karotte im Bild</div>
+          <div class="meta"><span class="time">1:12–1:28</span><span class="pill">16 s</span><span class="pill hidden">Karotte: versteckt – NICHT im Bild!</span><span class="pill mood">entschlossen · neugierig</span><span class="pill">1. OG → Treppe ↑ → DG</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/10-stairs-peek.jpg" alt="Wendeltreppe im Baumhaus"><figcaption>Treppen-Stil-Referenz <code>10-stairs-peek.jpg</code> — <b>Blickwinkel ändern:</b> Kamera schaut die Treppe hinauf, Schlafzimmer/Bett/Karotte nicht im Bild</figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Schlafzimmer"><figcaption>Raum-Referenz Schlafzimmer — für 05A/05B Kamera zur Tür gedreht, sodass das Kissen nicht im Bild ist</figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">05A</span><span class="shot-name">Aufstehen &amp; zur Treppentür</span><span class="shot-time">1:12–1:16.5 · 4.5 s</span></div>
+              <p class="camera">Kamera: Vom Türbereich aus auf Pysio gerichtet; das Bett mit Kissen bleibt außerhalb des Bildes. <b>Kein Blick zurück aufs Bett, keine Karotte.</b></p>
+              <ol class="actions">
+                <li><span class="t">1:12–1:16.5</span><span>Pysio hüpft vom Bett (Füße landen weich), nimmt zwei watschelnde Schritte in Richtung der runden Treppentür. Die Decke bleibt zerknüllt auf dem Bett, aber das Kissen/Bett ist nicht im Frame. <b>NARRATOR</b> setzt ein (1:12.8).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">05B</span><span class="shot-name">„Ich suche sie!“ &amp; durch die Tür</span><span class="shot-time">1:16.5–1:20.5 · 4 s</span></div>
+              <p class="camera">Kamera: Halbnah an der runden Tür; ruhig.</p>
+              <ol class="actions">
+                <li><span class="t">1:16.5–1:20.5</span><span>An der Tür dreht sich Pysio halb zurück, einen Fäustling erhoben; er sagt seine Zeile (PL 1:18.3–1:19.8 · DE 1:18.0–1:19.7) und verschwindet durch die Tür zur Treppe.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">05C</span><span class="shot-name">Treppe hinauf (Blick nach oben)</span><span class="shot-time">1:20.5–1:28 · 7.5 s</span></div>
+              <p class="camera">Kamera: Im Treppenhaus <b>die Treppe hinaufschauend</b> (von unten nach oben), weg vom Schlafzimmer. Kein Bett, kein Kissen, keine Karotte sichtbar.</p>
+              <ol class="actions">
+                <li><span class="t">1:20.5–1:28</span><span>Gewundene Holztreppe nach oben: Laternen, Tannengirlande, Rundfenster, Handlauf. Pysio steigt Stufe für Stufe <b>nach oben</b>, eine Hand am Handlauf, Schal und Bommel federn sanft. Leises „Tup“ bei jeder Stufe. Oben erreicht er den Absatz und die runde Tür zum Dachgeschoss-Spielzimmer; Ende 1:28.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 1:12.8–1:17.8<br>DE 1:12.8–1:17.2</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio wstaje i idzie po schodach na górę — do swojego pokoju zabaw.</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio steht auf und geht die Treppe hinauf — in sein Spielzimmer.</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 1:18.3–1:19.8<br>DE 1:18.0–1:19.7</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Idę szukać!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Ich suche sie!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Weicher Absprung vom Bett; watschelnde Schritte; leises „hm-hm“ der Musik; gleichmäßige weiche Holzstufen-Schritte <b>aufwärts</b>, jede Stufe ein sanftes „Tup“.</p>
+          <p class="prodnote"><b>Regie / Blickwinkel-Korrektur:</b> Alte Version zeigte beim Verlassen das Bett mit Karotte (falsch). Jetzt: Kamera zur Tür bzw. die Treppe hinauf; <b>das Schlafzimmer mit Kissen/Karotte ist nie im Bild</b>. Pysio geht <b>hinauf</b> ins Spielzimmer (nicht hinunter). Kein Spot-it in Beat 05.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 06 -->
+    <article class="beat" id="beat-06">
+      <div class="beat-head">
+        <div class="beat-num">06</div>
+        <div>
+          <h3>Spielzimmer (Dachgeschoss): unter dem Feuerwehrauto</h3>
+          <div class="pl-title">Spielzimmer · Refrain #1 · Feuerwehrauto statt Bobbycar</div>
+          <div class="meta"><span class="time">1:28–1:50</span><span class="pill">22 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">neugierig · suchend</span><span class="pill">Spielzimmer · Dachgeschoss</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/06-under-autko.jpg" alt="Spielzimmer Komposition mit Teppich, Regalen und Auto"><figcaption>Kompositions-/Stil-Referenz <code>06-under-autko.jpg</code> — <b>im finalen Bild steht hier das rote Spielzeug-Feuerwehrauto statt des Autos</b></figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/11-firetruck-outside.jpg" alt="Rotes Oldtimer-Feuerwehrauto"><figcaption>Design-Referenz für das Feuerwehrauto (Oldtimer, Leiter, Schlauch, blaue Leuchten, gelbe Glocke) — die Außenszene entfällt</figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">06A</span><span class="shot-name">Ankunft im Dachgeschoss &amp; Umschauen</span><span class="shot-time">1:28–1:32 · 4 s</span></div>
+              <p class="camera">Kamera: Ruhige Weitaufnahme des Spielzimmers unter dem Dach.</p>
+              <ol class="actions">
+                <li><span class="t">1:28–1:32</span><span>Pysio kommt durch die runde Treppentür herein, bleibt am Teppichrand stehen, schaut sich mit großen Augen um und legt einen Fäustling ans Kinn. Runde Dachbalken, Regale voller Spielzeug, Rundfenster mit Schnee; auf dem Teppich steht das <b>rote Spielzeug-Feuerwehrauto</b> — kein Bobbycar.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">06B</span><span class="shot-name">Refrain rufen</span><span class="shot-time">1:32–1:37 · 5 s</span></div>
+              <p class="camera">Kamera: Ruhige Halbnahaufnahme.</p>
+              <ol class="actions">
+                <li><span class="t">1:32.3–1:34.4</span><span>Pysio formt beide Fäustlinge zum Trichter um den Mund, lehnt sich vor und ruft: PL „Marchewko, gdzie jesteś?“ · DE „Karotte, wo bist du?“</span></li>
+                <li><span class="t">1:34.4–1:37</span><span>Er senkt die Fäustlinge und schaut zum Feuerwehrauto.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">06C</span><span class="shot-name">Feuerwehrauto anheben</span><span class="shot-time">1:37–1:42 · 5 s</span></div>
+              <p class="camera">Kamera: Geht tief mit, um mit Pysio unter das Feuerwehrauto zu schauen.</p>
+              <ol class="actions">
+                <li><span class="t">1:37–1:42</span><span>Pysio kniet neben dem roten Feuerwehrauto, nimmt die Leiter/Seite mit dem linken Fäustling und den hinteren Rand mit dem rechten Fäustling (beide Fäustlinge deutlich sichtbar am Fahrzeug) und hebt eine Seite langsam hoch. Das Spielzeug-Fahrzeug kippt mit einem leisen gummiartigen „Quietschen“; Pysio beugt sich tief und späht darunter.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">06D</span><span class="shot-name">Der Dino und die Erkenntnis</span><span class="shot-time">1:42–1:46.5 · 4.5 s</span></div>
+              <p class="camera">Kamera: Tiefe Nahaufnahme unter dem Feuerwehrauto; hält.</p>
+              <ol class="actions">
+                <li><span class="t">1:42–1:43.5</span><span>Unter dem Feuerwehrauto sitzt ein <b>grüner Spielzeug-Dino</b>. Er blinzelt einmal langsam. Pysio blinzelt zurück. Ein Moment Stille (leises „Tock“).</span></li>
+                <li><span class="t">1:43.5–1:45.6</span><span><b>PYSIO:</b> PL „Pod wozem strażackim? Nie ma!“ · DE „Unter dem Feuerwehrauto? Nichts!“ Er schüttelt den Kopf mit einem kleinen Seufzer, die Schultern sinken, und setzt das Feuerwehrauto sanft wieder ab (leises „Thunk“).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">06E</span><span class="shot-name">Erzählerfrage</span><span class="shot-time">1:46.5–1:50 · 3.5 s</span></div>
+              <p class="camera">Kamera: Ruhig, leicht zurück.</p>
+              <ol class="actions">
+                <li><span class="t">1:46.5–1:50</span><span>Pysio schaut zu uns hoch; Mund geschlossen, er hört zu, als der Erzähler fragt.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 1:32.3–1:34.2 &amp; 1:43.5–1:45.6<br>DE 1:32.3–1:34.4 &amp; 1:43.6–1:45.6</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Marchewko, gdzie jesteś? ... Pod wozem strażackim? Nie ma!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Karotte, wo bist du? ... Unter dem Feuerwehrauto? Nichts!</p></div>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 1:45.9–1:50.0<br>DE 1:45.8–1:50.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pod wozem strażackim marchewki nie ma. Gdzie jeszcze Pysio jej poszuka?</p></div>
+              <div class="lang"><span class="code">DE</span><p>Unter dem Feuerwehrauto ist die Karotte nicht. Wo sucht Pysio noch?</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Leise „Tup-Tup“-Ankunft; winziges zweitöniges „Such“-Motiv beim Refrain; Feuerwehrauto hochheben „Quietschen“; Dino-Blinzeln „Tock“; sanfte „Aww“-Posaune unter Pysios Zeile; Fahrzeug absetzen „Thunk“. <b>Keine Sirene, kein „Tatü tata“.</b></p>
+          <p class="prodnote"><b>Regie:</b> <b>Kein Bobbycar/Autko</b> — im Spielzimmer steht das rote <b>Spielzeug-Feuerwehrauto</b>. Beim Anheben müssen beide Fäustlinge sichtbar am Fahrzeug sein; darunter sitzt der grüne Dino. Das Feuerwehrauto ist ein Spielzeug, kein Außenfahrzeug.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 07 -->
+    <article class="beat" id="beat-07">
+      <div class="beat-head">
+        <div class="beat-num">07</div>
+        <div>
+          <h3>Nachdenken: Saft und Pipi</h3>
+          <div class="pl-title">Spielzimmer (DG) · Gedankenblasen → Badezimmer</div>
+          <div class="meta"><span class="time">1:50–2:15</span><span class="pill">25 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">verträumt · albern</span><span class="pill">Spielzimmer · Dachgeschoss · nah</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/12-thinking-bubbles.jpg" alt="Pysio denkt mit Gedankenblasen an Saft und Töpfchen"><figcaption>Referenz: <code>12-thinking-bubbles.jpg</code> (Stil/Komposition; im Hintergrund Feuerwehrauto statt Auto)</figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">07A</span><span class="shot-name">Überlegen</span><span class="shot-time">1:50–1:54.5 · 4.5 s</span></div>
+              <p class="camera">Kamera: Nahaufnahme auf Pysio; hält ruhig.</p>
+              <ol class="actions">
+                <li><span class="t">1:50–1:54.5</span><span>Pysio setzt sich auf den Teppich zurück, tippt mit einem Fäustling ans Kinn: tip-tip-tip; Augen blicken nach oben zur Decke.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">07B</span><span class="shot-name">Gedankenblase 1: Saft</span><span class="shot-time">1:54.5–2:00.5 · 6 s</span></div>
+              <p class="camera">Kamera: Ruhig; Blase erscheint weich über Pysios Kopf.</p>
+              <ol class="actions">
+                <li><span class="t">1:54.5–2:00.5</span><span>Weiche Comic-Gedankenblase erscheint über ihm: <b>Pysio von gestern</b> sitzt fröhlich mit einem großen Becher Saft da und trinkt durch einen Strohhalm — „Schlürf“. Gleicher Look, im Inneren der Blase etwas blasser.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">07C</span><span class="shot-name">Gedankenblase 2: Töpfchen</span><span class="shot-time">2:00.5–2:06.5 · 6 s</span></div>
+              <p class="camera">Kamera: Ruhig; zweite Blase bzw. Erweiterung.</p>
+              <ol class="actions">
+                <li><span class="t">2:00.5–2:06.5</span><span><b>Gedankenblase 2:</b> Pysio sitzt erleichtert und zufrieden auf seinem kleinen Töpfchen; ein winziges „Plink“ und ein glückliches Gesicht; süß und albern, nie vulgär (ein kleiner gelber Tropfen und ein Kichern).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">07D</span><span class="shot-name">„Aha! Das Badezimmer!“ — die Erinnerung &amp; los</span><span class="shot-time">2:06.5–2:15 · 8.5 s</span></div>
+              <p class="camera">Kamera: Kleiner Zoom-Bounce auf „Aha!“; dann weite Einstellung, wie er zur Treppentür läuft.</p>
+              <ol class="actions">
+                <li><span class="t">2:06.5–2:07.4</span><span>Die Blasen platzen („Pop“). Pysios Augen werden groß.</span></li>
+                <li><span class="t">2:07.2–2:12.6</span><span>Er schlägt sich mit einem Fäustling an die Stirn; helles „Ding!“ (2:07.5). Die Erinnerung verbindet sich: <b>PYSIO</b> PL „Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w łazience?“ (2:07.3–2:11.9) · DE „Aha! Das Badezimmer! Da war ich gestern... Vielleicht ist meine Karotte dort geblieben?“ (2:07.2–2:12.6). Eine kleine Erinnerungsblase zeigt das Badezimmer von gestern.</span></li>
+                <li><span class="t">2:12.6–2:14.0</span><span>Er hüpft auf, dreht sich und watschelt eilig zur Treppentür (hinunter ins Erdgeschoss zum Badezimmer) hinaus.</span></li>
+                <li><span class="t">2:14.0–2:15.0</span><span>Kurzes Halten auf dem leeren Spielzimmer.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 1:51.0–1:58.0<br>DE 1:51.0–1:58.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio myśli: co ja wczoraj robiłem? Piłem soczek... i zrobiłem siusiu!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio überlegt: Was habe ich gestern gemacht? Saft getrunken... und Pipi gemacht!</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 2:07.3–2:11.9<br>DE 2:07.2–2:12.6</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w łazience?</p></div>
+              <div class="lang"><span class="code">DE</span><p>Aha! Das Badezimmer! Da war ich gestern... Vielleicht ist meine Karotte dort geblieben?</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Kinn-Tippser (leises „Tock-Tock“); Schlürfen; süßes „Plink“ + Kichern; „Pop“ beim Platzen der Blasen; helles „Ding!“ bei „Aha!“; schnelle watschelnde Schritte.</p>
+          <p class="prodnote"><b>Regie:</b> Töpfchen-Moment warm und albern halten, nie derb. Die Blasen zeigen Pysio im gleichen Look (ohne Nase). Im Hintergrund des Spielzimmers steht das Feuerwehrauto, kein Auto. <b>Logik-Brücke:</b> Die Zeile erklärt, warum er als Nächstes ins Badezimmer geht („Da war ich gestern...“).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 08 -->
+    <article class="beat" id="beat-08">
+      <div class="beat-head">
+        <div class="beat-num">08</div>
+        <div>
+          <h3>Badezimmer (EG): unter dem Läufer → die Kühlschrank-Idee</h3>
+          <div class="pl-title">Badezimmer · Refrain #2 · Gummiente · neuer Gedanke: Kühlschrank!</div>
+          <div class="meta"><span class="time">2:15–2:40</span><span class="pill">25 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">neugierig → einfallsreich</span><span class="pill">Badezimmer · EG West</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/07-bathroom.jpg" alt="Badezimmer mit Badewanne, Waschbecken, gestreiftem Läufer und gelber Gummiente"><figcaption>Referenz: <code>07-bathroom.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">08A</span><span class="shot-name">Ankommen &amp; Wasserhahn</span><span class="shot-time">2:15–2:19 · 4 s</span></div>
+              <p class="camera">Kamera: Ruhige Halbweite des Badezimmers im Erdgeschoss.</p>
+              <ol class="actions">
+                <li><span class="t">2:15–2:19</span><span>Pysio eilt durch die runde Tür herein, schaut sich um. Ein einzelner Tropfen fällt vom Messinghahn: „Plip“ (2:16.0).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">08B</span><span class="shot-name">Refrain rufen</span><span class="shot-time">2:19–2:24 · 5 s</span></div>
+              <p class="camera">Kamera: Halbnah; hält.</p>
+              <ol class="actions">
+                <li><span class="t">2:19.5–2:21.5</span><span>Pysio formt beide Fäustlinge um den Mund: PL „Marchewko, gdzie jesteś?“ · DE „Karotte, wo bist du?“</span></li>
+                <li><span class="t">2:21.5–2:24</span><span>Er senkt die Fäustlinge und schaut auf den gestreiften Läufer.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">08C</span><span class="shot-name">Läufer hochheben</span><span class="shot-time">2:24–2:29 · 5 s</span></div>
+              <p class="camera">Kamera: Tiefe Einstellung, wenn er den Läufer hebt; Nah auf die Ente.</p>
+              <ol class="actions">
+                <li><span class="t">2:24–2:27.5</span><span>Pysio beugt sich, nimmt den gestreiften Badematten-Läufer mit beiden Fäustlingen (sichtbar am Rand greifend) und hebt ihn langsam hoch — „Fwip“.</span></li>
+                <li><span class="t">2:27.5–2:29</span><span>Unter dem Läufer sitzt eine <b>gelbe Gummiente</b>; sie schaut auf und quietscht fröhlich: PL „Kwa!“ · DE „Quak!“ (2:28.0).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">08D</span><span class="shot-name">Schulterzucken</span><span class="shot-time">2:29–2:33 · 4 s</span></div>
+              <p class="camera">Kamera: Halbnah; hält.</p>
+              <ol class="actions">
+                <li><span class="t">2:29.2–2:31.8</span><span>Pysio antwortet mit einem kleinen Lächeln trotz allem: PL „Pod dywanikiem? Kaczuszka!“ · DE „Unter dem Teppich? Nur die Ente!“</span></li>
+                <li><span class="t">2:31.8–2:33</span><span>Er zuckt mit den Schultern (Fäustlinge nach außen) und legt den Läufer sanft wieder ab.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">08E</span><span class="shot-name">Die Idee: Karotten sind im Kühlschrank!</span><span class="shot-time">2:33–2:40 · 7 s</span></div>
+              <p class="camera">Kamera: Halbnah an der Badezimmertür; kleiner heller Push-in auf Pysios Idee.</p>
+              <ol class="actions">
+                <li><span class="t">2:33.0–2:33.8</span><span>Auf dem Weg zur Tür bleibt Pysio stehen, legt einen Fäustling ans Kinn und schaut nach oben — ihm kommt ein Gedanke.</span></li>
+                <li><span class="t">2:33.8–2:37.2</span><span>Eine kleine weiche Gedankenblase zeigt einen <b>Kühlschrank</b> (Karotten sind doch normalerweise im Kühlschrank!). Pysio sagt: <b>PYSIO</b> PL „Czekaj... marchewki są zwykle w lodówce!“ (2:33.8–2:37.2) · DE „Moment... Karotten sind normalerweise im Kühlschrank!“ (2:33.6–2:37.0).</span></li>
+                <li><span class="t">2:37.4–2:40</span><span>Helles kleines „Ding!“; die Blase verschwindet; Pysio dreht sich um und watschelt eilig zur Tür hinaus — in die Küche gleich neben der Diele (Osten). Halten bis 2:40.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 2:19.5–2:21.4 &amp; 2:29.5–2:31.8<br>DE 2:19.5–2:21.5 &amp; 2:29.2–2:31.8</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Marchewko, gdzie jesteś? ... Pod dywanikiem? Kaczuszka!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Karotte, wo bist du? ... Unter dem Teppich? Nur die Ente!</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 2:33.8–2:37.2<br>DE 2:33.6–2:37.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Czekaj... marchewki są zwykle w lodówce!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Moment... Karotten sind normalerweise im Kühlschrank!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Eilige Schritte; Hahn-Tropfen „Plip“; Refrain-Motiv; Läufer „Fwip“; Enten-Quietschen; sanfte „Aww“-Note unter Pysios Zeile; helles kleines „Ding!“ bei der Kühlschrank-Idee; schnelle watschelnde Schritte zur Tür.</p>
+          <p class="prodnote"><b>Regie:</b> Läufer mit beiden Fäustlingen sichtbar greifen. Gelbe Gummiente unter dem Läufer. Keine Karotte. Badezimmer liegt im EG (West); die <b>Küche liegt gleich gegenüber im EG (Ost)</b> — dorthin läuft Pysio am Ende des Beats.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 09 NEU: KÜCHE -->
+    <article class="beat" id="beat-09">
+      <div class="beat-head">
+        <div class="beat-num">09</div>
+        <div>
+          <h3>Küche (EG): im Kühlschrank</h3>
+          <div class="pl-title">Küche · der Kühlschrank · keine Karotten</div>
+          <div class="meta"><span class="time">2:40–3:01</span><span class="pill">21 s</span><span class="pill hidden">Karotte: versteckt</span><span class="pill mood">hoffnungsvoll → enttäuscht</span><span class="pill">Küche · EG Ost</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <div class="img-placeholder">
+            <b>Küche — Referenzbild fehlt noch</b>
+            <span>Startframe für Beat 09 muss neu erstellt und freigegeben werden (kein Gemini-Bild vorhanden).</span>
+            <small>EG · Ost · cremeweißer Retro-Kühlschrank mit rotem Griff an der Ostwand · Rundfenster Ost · Spüle/Herd · Holztisch mit zwei Schemeln</small>
+          </div>
+          <figure style="border:1.5px solid var(--ink); border-radius:11px; background:#fff; overflow:hidden">
+            <figcaption style="border-top:0; background:#fff; font-size:11.5px; padding:6px 8px">
+              <b>Kühlschrank-Inhalt:</b> Milchflasche, Butter, Käse, Marmeladenglas, Schale mit Beeren — <b>keine Karotten</b>.
+            </figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">09A</span><span class="shot-name">Ankunft in der Küche</span><span class="shot-time">2:40–2:44 · 4 s</span></div>
+              <p class="camera">Kamera: Ruhige Halbweite der Küche im Erdgeschoss (Ost).</p>
+              <ol class="actions">
+                <li><span class="t">2:40–2:44</span><span>Pysio eilt durch die runde Tür von der Diele herein, schaut sich um und entdeckt den cremeweißen Kühlschrank mit rotem Griff an der Ostwand; er watschelt entschlossen hin.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">09B</span><span class="shot-name">Kühlschrank öffnen &amp; hineinschauen</span><span class="shot-time">2:44–2:50 · 6 s</span></div>
+              <p class="camera">Kamera: Halbnah, dann sanft über Pysios Schulter in den Kühlschrank hinein.</p>
+              <ol class="actions">
+                <li><span class="t">2:44–2:45.5</span><span>Pysio streckt sich, <b>greift mit dem rechten Fäustling sichtbar den roten Kühlschrankgriff</b> und zieht die Tür langsam auf — leises Saug-„Pff“, ein kleiner kühler Dunsthauch (sanft, nicht gruselig).</span></li>
+                <li><span class="t">2:45.5–2:50</span><span>Die Tür schwingt auf; Pysio beugt sich vor und späht hinein. Auf den Regalen: Milchflasche, Butter, Käse, Marmeladenglas, Schale mit Beeren — <b>keine Karotten</b>. <b>NARRATOR</b> spricht (PL 2:44.8–2:49.0 · DE 2:44.6–2:49.1).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">09C</span><span class="shot-name">„Im Kühlschrank? Auch nicht!“ &amp; Tür zu</span><span class="shot-time">2:50–2:54 · 4 s</span></div>
+              <p class="camera">Kamera: Nah auf Pysio am offenen Kühlschrank; hält.</p>
+              <ol class="actions">
+                <li><span class="t">2:50.4–2:52.3</span><span>Pysio lehnt sich zurück, die Schultern sinken mit einem kleinen Seufzer: <b>PYSIO</b> PL „W lodówce? Też nie ma!“ (2:50.5–2:52.3) · DE „Im Kühlschrank? Auch nicht!“ (2:50.4–2:52.2).</span></li>
+                <li><span class="t">2:52.3–2:54</span><span>Er drückt die Kühlschranktür mit einem Fäustling sanft zu (leises „Thump“, 2:53.0).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">09D</span><span class="shot-name">Schulterzucken, Stopp &amp; die Bett-Idee</span><span class="shot-time">2:54–3:01 · 7 s</span></div>
+              <p class="camera">Kamera: Halbnah; kleiner heller Push-in auf Pysios Einfall.</p>
+              <ol class="actions">
+                <li><span class="t">2:54–2:55.2</span><span>Pysio zuckt mit den Schultern (Fäustlinge nach außen), dreht sich zur Tür — und bleibt im Türrahmen stehen.</span></li>
+                <li><span class="t">2:55.2–2:55.8</span><span>Er legt einen Fäustling ans Kinn und schaut nach oben; eine kleine Gedankenblase zeigt sein <b>Bett mit dem großen Kissen</b>.</span></li>
+                <li><span class="t">2:55.6–2:59.6</span><span><b>PYSIO</b> PL „Czekaj... gdzie jeszcze nie szukałem? W moim łóżku!“ (2:55.8–2:59.4) · DE „Moment... wo habe ich noch nicht gesucht? In meinem Bett!“ (2:55.6–2:59.6).</span></li>
+                <li><span class="t">2:59.8–3:01.0</span><span>Helles kleines „Ding!“; die Blase platzt; Pysio watschelt eilig aus der Küche zurück zur Treppe, um wieder nach oben ins Schlafzimmer zu gehen.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 2:44.8–2:49.0<br>DE 2:44.6–2:49.1</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio zagląda do lodówki... Ale marchewki tam nie ma.</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio schaut in den Kühlschrank... Aber die Karotte ist nicht drin.</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 2:50.5–2:52.3<br>DE 2:50.4–2:52.2</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>W lodówce? Też nie ma!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Im Kühlschrank? Auch nicht!</p></div>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 2:55.8–2:59.4<br>DE 2:55.6–2:59.6</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Czekaj... gdzie jeszcze nie szukałem? W moim łóżku!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Moment... wo habe ich noch nicht gesucht? In meinem Bett!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Eilige Schritte; Kühlschranktür-Saugen „Pff“; kleiner kühler Lufthauch; sanftes „Thump“ beim Schließen; leise „Aww“-Note unter Pysios Zeile; helles „Ding!“ bei der Bett-Idee; watschelnde Schritte; Musik bleibt leicht und hoffnungsvoll.</p>
+          <p class="prodnote"><b>Regie:</b> Neuer Raum im EG (Ost), gegenüber dem Bad. Kühlschranktür mit dem rechten Fäustling sichtbar am roten Griff öffnen. Im Kühlschrank <b>keine Karotten</b>. <b>Kein Gemini-Referenzbild vorhanden</b> — Startframe neu erstellen. Am Ende fällt ihm ein: „Wo habe ich noch nicht gesucht? In meinem Bett!“ — <b>Logik-Brücke:</b> Deshalb geht er die Treppe hinauf ins Schlafzimmer (Beat 10).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 10 (alt 09) -->
+    <article class="beat" id="beat-10">
+      <div class="beat-head">
+        <div class="beat-num">10</div>
+        <div>
+          <h3>Zurück im Schlafzimmer: das Kissen</h3>
+          <div class="pl-title">Schlafzimmer (1. OG) · „Die muss hier sein…“ · der Fund</div>
+          <div class="meta"><span class="time">3:01–3:28</span><span class="pill">27 s</span><span class="pill found">Karotte: gefunden unter dem Kissen!</span><span class="pill mood">hoffend → überglücklich</span><span class="pill">Schlafzimmer · 1. OG · Bett</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/09-pillow-reveal.jpg" alt="Pysio hebt das Kissen, darunter liegt die Karotte"><figcaption>Referenz: <code>09-pillow-reveal.jpg</code></figcaption></figure>
+          <figure><img src="work/art/lookdev/raw/03-bedroom-wide.jpg" alt="Schlafzimmer mit Bett und Kissen"><figcaption>Raum-Referenz: <code>03-bedroom-wide.jpg</code> — dieselbe Kissenstelle wie in Beat 02</figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">10A</span><span class="shot-name">Ankunft &amp; aufs Bett</span><span class="shot-time">3:01–3:07 · 6 s</span></div>
+              <p class="camera">Kamera: Halbweit am Bett; folgt ihm sanft und kommt zur Ruhe.</p>
+              <ol class="actions">
+                <li><span class="t">3:01–3:07</span><span>Pysio kommt die Treppe von unten (EG) herauf, tritt durch die runde Tür ins Schlafzimmer (müdes kleines Watscheln), klettert aufs Bett und setzt sich neben das große flauschige Kissen. Weiche, müde Schritte.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">10B</span><span class="shot-name">„Die muss hier sein…“ &amp; Kissen greifen</span><span class="shot-time">3:07–3:13 · 6 s</span></div>
+              <p class="camera">Kamera: Ruhige Halbnahaufnahme; sehr langsamer Push-in auf Pysio und das Kissen.</p>
+              <ol class="actions">
+                <li><span class="t">3:07–3:13.0</span><span>Pysio sitzt einen Moment still und schaut auf das große Kissen. Dann sagt er, halb zu sich selbst: <b>PYSIO</b> PL „Musi tu być... Przecież musi tu być! Gdzie jest moja marchewka?“ (3:08.0–3:12.0) · DE „Die muss hier sein... die muss doch hier sein! Wo ist meine Karotte?“ (3:07.8–3:12.2).</span></li>
+                <li><span class="t">3:12.0–3:13.0</span><span>Er legt <b>beide Fäustlinge sichtbar an die Ecken des Kissens</b> und hält kurz inne — dann hebt er an.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">10C</span><span class="shot-name">Kissen hochheben &amp; der Fund</span><span class="shot-time">3:13–3:19 · 6 s</span></div>
+              <p class="camera">Kamera: Sanfter Push-in auf das Kissen, dann Halt auf der Karotte; warmes Morgenlicht, goldene Glitzerpunkte.</p>
+              <ol class="actions">
+                <li><span class="t">3:13.0–3:15.0</span><span>Pysio hebt das Kissen langsam mit <b>beiden Fäustlingen, die sichtbar die Ecken greifen</b>, hoch — „Fwump“ — und hält es über seinen Kopf. Leiser Trommelwirbel „Brrrrum“. <b>NARRATOR</b> setzt ein.</span></li>
+                <li><span class="t">3:15.0–3:19.2</span><span><b>Der Fund:</b> Auf dem weißen Laken liegt die <b>orangefarbene Karotte mit grünen Blättern</b> in einem warmen Sonnenstrahl, kleine goldene Glitzerpunkte um sie — genau dort, wo in Beat 02 die Spitze unter dem Kissen hervorschien. Große Enthüllung — halten. Helles Harfen-Glissando + fröhliches „Ta-da!“ (3:15.2).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">10D</span><span class="shot-name">Freude &amp; Umarmung</span><span class="shot-time">3:19–3:28 · 9 s</span></div>
+              <p class="camera">Kamera: Nah auf Pysios Gesicht; hält.</p>
+              <ol class="actions">
+                <li><span class="t">3:20.0–3:22.9</span><span>Pysios Gesicht: riesige Augen, Mund weit offen, Arme hoch: <b>PYSIO</b> PL „Moja marchewka! Była tutaj cały czas!“ (3:20.0–3:22.8) · DE „Meine Karotte! Sie war die ganze Zeit hier!“ (3:20.0–3:22.9).</span></li>
+                <li><span class="t">3:23.0–3:26.0</span><span>Er drückt die Karotte an seine Wange und macht einen kleinen Freudensprung auf dem Bett (fröhliches Quietschen).</span></li>
+                <li><span class="t">3:26.0–3:28.0</span><span>Glückliches Halten; Vorbereitung auf den „Boop“ in Beat 11.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 3:08.0–3:12.0 &amp; 3:20.0–3:22.8<br>DE 3:07.8–3:12.2 &amp; 3:20.0–3:22.9</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Musi tu być... Przecież musi tu być! Gdzie jest moja marchewka?</p></div>
+              <div class="lang"><span class="code">DE</span><p>Die muss hier sein... die muss doch hier sein! Wo ist meine Karotte?</p></div>
+              <div class="lang"><span class="code">PL</span><p>Moja marchewka! Była tutaj cały czas!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Meine Karotte! Sie war die ganze Zeit hier!</p></div>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 3:13.2–3:18.9<br>DE 3:13.0–3:19.2</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio podnosi poduszkę... TAM JEST! Marchewka była pod poduszką przez cały czas!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio hebt das Kissen hoch... DA IST SIE! Die Karotte war die ganze Zeit unter dem Kissen!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Weiche müde Schritte; leise Musik unter Pysios Frage; Trommelwirbel-„Brrrrum“; helles Harfen-Glissando und „Ta-da!“; Musik schwillt warm an; fröhliches Quietschen beim Hüpfer.</p>
+          <p class="prodnote"><b>Regie:</b> Kissen mit beiden Fäustlingen sichtbar an den Ecken greifen. Die Karotte liegt bereits unter dem Kissen (nicht hineinzaubern) — dieselbe Stelle wie in Beat 02. Neue Zeile vor dem Hochheben: „Die muss hier sein…“ / „Musi tu być…“.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 11 (alt 10) -->
+    <article class="beat" id="beat-11">
+      <div class="beat-head">
+        <div class="beat-num">11</div>
+        <div>
+          <h3>Nase drauf, Tschüss</h3>
+          <div class="pl-title">Schlafzimmer · Boop! · Verabschiedung</div>
+          <div class="meta"><span class="time">3:28–3:42</span><span class="pill">14 s</span><span class="pill face">Karotte: auf der Nase</span><span class="pill mood">warm · lächelnd</span><span class="pill">Schlafzimmer · 1. OG · Nah</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/01-portrait-b.jpg" alt="Pysio mit Karottennase, lächelnd und winkend"><figcaption>Referenz: <code>01-portrait-b.jpg</code> · <code>pysio-ref-1b.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">11A</span><span class="shot-name">Boop! Nase drauf</span><span class="shot-time">3:28–3:33 · 5 s</span></div>
+              <p class="camera">Kamera: Ruhige Nahaufnahme; winziger fröhlicher Push-in beim „Boop“.</p>
+              <ol class="actions">
+                <li><span class="t">3:28–3:33</span><span>Pysio hält die Karotte mit beiden Fäustlingen, schließt ein Auge und steckt sie sich zurück ins Gesicht: <b>BOOP!</b> Kleiner Sternenblitz; er wackelt einmal mit der Nase, um zu prüfen, ob sie sitzt. Großes Lächeln — sein Gesicht ist wieder vollständig (Karottennase drauf, vier Kohleknöpfe, Kohlepunkt-Mund).</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">11B</span><span class="shot-name">Winken &amp; „Danke! Tschüss!“</span><span class="shot-time">3:33–3:39 · 6 s</span></div>
+              <p class="camera">Kamera: Hält ruhig; warmes Morgenlicht.</p>
+              <ol class="actions">
+                <li><span class="t">3:33–3:39</span><span>Er dreht sich zu uns und winkt mit beiden Fäustlingen: <b>PYSIO</b> PL „Dziękuję! Pa, pa!“ (3:34.0–3:35.6) · DE „Danke! Tschüss!“ (3:34.0–3:35.3). Lächeln halten.</span></li>
+              </ol>
+            </div>
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">11C</span><span class="shot-name">Letztes Zimmerbild &amp; Übergang</span><span class="shot-time">3:39–3:42 · 3 s</span></div>
+              <p class="camera">Kamera: Ruhig; weicher Übergang (kurze Überblendung) nach draußen zum Baum in Beat 12.</p>
+              <ol class="actions">
+                <li><span class="t">3:39–3:42</span><span>Letztes Bild im Schlafzimmer: Pysio strahlt mit aufgesetzter Nase, das leere Kissen hinter ihm, warmes Licht. Sanfte Überblendung zum Weihnachtsbaum (Beat 12).</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say pysio">
+            <div class="who">PYSIO<small>PL 3:34.0–3:35.6<br>DE 3:34.0–3:35.3</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Dziękuję! Pa, pa!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Danke! Tschüss!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> „Boop!“-Quietschen; kleiner Funkel; warmer Schlussakkord der Musik; sanfter Übergang.</p>
+          <p class="prodnote"><b>Regie:</b> Ab jetzt Karottennase wieder auf dem Gesicht (Look-Lock Master-Referenz). Kein Endscreen, kein Call-to-Action.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BEAT 12 (alt 11) -->
+    <article class="beat" id="beat-12">
+      <div class="beat-head">
+        <div class="beat-num">12</div>
+        <div>
+          <h3>Der große Weihnachtsbaum — langsamer Rauszoom</h3>
+          <div class="pl-title">Abspann · einzige Außenansicht am Ende</div>
+          <div class="meta"><span class="time">3:42–3:53</span><span class="pill">11 s</span><span class="pill hidden">Karotte: —</span><span class="pill mood">warm · friedlich</span><span class="pill">Außen · Schneewald · Morgen</span></div>
+        </div>
+      </div>
+      <div class="beat-grid">
+        <div class="beat-media">
+          <figure><img src="work/art/lookdev/raw/02-tree-exterior-b.jpg" alt="Der große geschmückte Weihnachtsbaum im Schneewald"><figcaption>Referenz: <code>02-tree-exterior-b.jpg</code></figcaption></figure>
+        </div>
+        <div>
+          <div class="shots">
+            <div class="shot">
+              <div class="shot-head"><span class="shot-id">12A</span><span class="shot-name">Langsamer Rauszoom vom Baum</span><span class="shot-time">3:42–3:53 · 11 s</span></div>
+              <p class="camera">Kamera: Gegenbewegung zum Intro — langsame Rückwärtsfahrt (Zoom-out): Start auf dem leuchtenden runden Zuhause am Stammfuß, dann zurück bis zum ganzen geschmückten Baum im verschneiten Wald. Schneeflocken ziehen vorbei.</p>
+              <ol class="actions">
+                <li><span class="t">3:42–3:47</span><span>Ruhiger Zoom-out; warme Fenster und Tür am Baumfuß werden kleiner, der ganze Baum mit Stern, Kugeln, Girlande und Lichtern erscheint; Schnee fällt. <b>NARRATOR</b> spricht die Abschiedszeile.</span></li>
+                <li><span class="t">3:48.0–3:53</span><span>Kleiner handgeletterter Titel <b>Pysio</b> erscheint (hält ca. 2 s, blendet aus); eine letzte Music-Box-Note; sanftes Ausblenden zu warmem Papiercreme. Kein Endscreen, kein Call-to-Action.</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="say narrator">
+            <div class="who">NARRATOR<small>PL 3:43.2–3:47.4<br>DE 3:43.2–3:47.0</small></div>
+            <div class="langs">
+              <div class="lang"><span class="code">PL</span><p>Pysio ma swój nosek na miejscu. Do zobaczenia następnym razem!</p></div>
+              <div class="lang"><span class="code">DE</span><p>Pysio hat seine Nase wieder. Bis zum nächsten Mal!</p></div>
+            </div>
+          </div>
+          <p class="sfx"><b>Ton:</b> Weicher Schneewind; warmer Schlussakkord; letzte Music-Box-Note; sanftes Ausblenden.</p>
+          <p class="prodnote"><b>Regie:</b> Keine Figuren, kein Hof, kein Auto draußen. Einzige Außenansicht neben Beat 01. Der Baum bleibt exakt wie in <code>02-tree-exterior-b.jpg</code>.</p>
+        </div>
+      </div>
+    </article>
+
+    <details class="vid">
+      <summary>Bisherige Vorstudie ansehen (Beat 03, 5 s, Seedance 2.5 — nur als Referenz)</summary>
+      <p class="small">Diese frühe 5-Sekunden-Studie zeigt, warum Beat 03 ruhiger und in mehreren Clips aufgebaut wird:
+        Pysio wacht auf und tastet sein Gesicht ab, aber die Hände „erscheinen“ ohne die Decke mit der Hand zurückzuziehen.
+        Die neue Fassung (Beat 03A–03C, 22 s) behebt genau das.</p>
+      <video controls preload="none" poster="work/references/seedance-frames.jpg" src="work/prototypes/el-seedance25-beat03.mp4">
+        Dein Browser kann das Video nicht abspielen. Datei: <a href="work/prototypes/el-seedance25-beat03.mp4">el-seedance25-beat03.mp4</a>
+      </video>
+    </details>
+  </section>
+
+  <!-- ================= SKRIPT ================= -->
+  <section id="skript">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Vollständiges Skript zur Freigabe (V4 mit Küche &amp; Logik-Brücken)</h2></div>
+    <p class="sec-sub">Wortgetreue Sprechtexte für Erzähler und Pysio — Polnisch (Original) und Deutsch.
+      Grundlage: <code>spoken.pl.md</code> und <code>spoken.de.md</code> (V4). Die Zeitfenster sind Planungswerte
+      aus dem Storyboard und werden nach der Stimmaufnahme bestätigt. Englisch liegt weiterhin in
+      <code>spoken.en.md</code> bereit, wird für v1 aber nicht produziert.</p>
+
+    <table class="script-table">
+      <thead>
+        <tr><th style="width:74px">Beat</th><th style="width:86px">Rolle</th><th>Polnisch (Original)</th><th>Deutsch</th></tr>
+      </thead>
+      <tbody>
+        <tr class="beat-sep"><td colspan="4">Beat 01 · Der große Weihnachtsbaum (Intro, Reinzoom) · 0:00–0:14</td></tr>
+        <tr><td>01</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">W wielkim, wielkim drzewie — w choince — mieszka mały bałwanek. Ma na imię Pysio.<span class="w">0:02.5–0:09.5</span></td>
+          <td>In einem großen, großen Baum — einem Tannenbaum — wohnt ein kleiner Schneemann. Er heißt Pysio.<span class="w">0:02.5–0:10.0</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 02 · Der Schlafende und das Geheimnis (1. OG) · 0:14–0:30</td></tr>
+        <tr><td>02</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio jeszcze śpi. Ciii... A co to wystaje spod poduszki? Zapamiętaj to sobie!<span class="w">0:15.0–0:25.0</span></td>
+          <td>Pysio schläft noch. Pssst... Was schaut denn da unter dem Kissen hervor? Merk dir das gut!<span class="w">0:15.0–0:25.3</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 03 · Aufwachen und die fehlende Nase · 0:30–0:52</td></tr>
+        <tr><td>03</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio budzi się. Przeciąga się... i dotyka swojej twarzy.<span class="w">0:31.2–0:36.0</span></td>
+          <td>Pysio wacht auf. Er streckt sich... und berührt sein Gesicht.<span class="w">0:31.0–0:36.2</span></td></tr>
+        <tr><td>03</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Hm? ... Gdzie jest moja marchewka?!<span class="w">0:48.3–0:51.8</span></td>
+          <td>Hm? ... Wo ist meine Karotte?!<span class="w">0:48.4–0:51.8</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 04 · Pysio fragt uns — und denkt an sein Spielzimmer · 0:52–1:12</td></tr>
+        <tr><td>04</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Czy wy widzieliście moją marchewkę?!<span class="w">0:56.5–0:59.8</span></td>
+          <td>Habt ihr meine Karotte gesehen?!<span class="w">0:56.6–0:59.7</span></td></tr>
+        <tr><td>04</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Rozejrzyjmy się razem!<span class="w">1:03.0–1:05.3</span></td>
+          <td>Lasst uns zusammen suchen!<span class="w">1:03.0–1:05.0</span></td></tr>
+        <tr><td>04</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Może jest na górze? W moim pokoju zabaw!<span class="w">1:07.0–1:09.8</span></td>
+          <td>Vielleicht ist sie oben? In meinem Spielzimmer!<span class="w">1:07.0–1:09.8</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 05 · Treppe hinauf ins Spielzimmer · 1:12–1:28</td></tr>
+        <tr><td>05</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio wstaje i idzie po schodach na górę — do swojego pokoju zabaw.<span class="w">1:12.8–1:17.8</span></td>
+          <td>Pysio steht auf und geht die Treppe hinauf — in sein Spielzimmer.<span class="w">1:12.8–1:17.2</span></td></tr>
+        <tr><td>05</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Idę szukać!<span class="w">1:18.3–1:19.8</span></td>
+          <td>Ich suche sie!<span class="w">1:18.0–1:19.7</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 06 · Spielzimmer (Dachgeschoss): unter dem Feuerwehrauto · 1:28–1:50</td></tr>
+        <tr><td>06</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Marchewko, gdzie jesteś? ... Pod wozem strażackim? Nie ma!<span class="w">1:32.3–1:34.2 · 1:43.5–1:45.6</span></td>
+          <td>Karotte, wo bist du? ... Unter dem Feuerwehrauto? Nichts!<span class="w">1:32.3–1:34.4 · 1:43.6–1:45.6</span></td></tr>
+        <tr><td>06</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pod wozem strażackim marchewki nie ma. Gdzie jeszcze Pysio jej poszuka?<span class="w">1:45.9–1:50.0</span></td>
+          <td>Unter dem Feuerwehrauto ist die Karotte nicht. Wo sucht Pysio noch?<span class="w">1:45.8–1:50.0</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 07 · Nachdenken: Saft und Pipi · 1:50–2:15</td></tr>
+        <tr><td>07</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio myśli: co ja wczoraj robiłem? Piłem soczek... i zrobiłem siusiu!<span class="w">1:51.0–1:58.0</span></td>
+          <td>Pysio überlegt: Was habe ich gestern gemacht? Saft getrunken... und Pipi gemacht!<span class="w">1:51.0–1:58.0</span></td></tr>
+        <tr><td>07</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w łazience?<span class="w">2:07.3–2:11.9</span></td>
+          <td>Aha! Das Badezimmer! Da war ich gestern... Vielleicht ist meine Karotte dort geblieben?<span class="w">2:07.2–2:12.6</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 08 · Badezimmer (EG): unter dem Läufer → Kühlschrank-Idee · 2:15–2:40</td></tr>
+        <tr><td>08</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Marchewko, gdzie jesteś? ... Pod dywanikiem? Kaczuszka!<span class="w">2:19.5–2:21.4 · 2:29.5–2:31.8</span></td>
+          <td>Karotte, wo bist du? ... Unter dem Teppich? Nur die Ente!<span class="w">2:19.5–2:21.5 · 2:29.2–2:31.8</span></td></tr>
+        <tr><td>08</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Czekaj... marchewki są zwykle w lodówce!<span class="w">2:33.8–2:37.2</span></td>
+          <td>Moment... Karotten sind normalerweise im Kühlschrank!<span class="w">2:33.6–2:37.0</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 09 · Küche (EG): im Kühlschrank → Bett-Idee · 2:40–3:01</td></tr>
+        <tr><td>09</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio zagląda do lodówki... Ale marchewki tam nie ma.<span class="w">2:44.8–2:49.0</span></td>
+          <td>Pysio schaut in den Kühlschrank... Aber die Karotte ist nicht drin.<span class="w">2:44.6–2:49.1</span></td></tr>
+        <tr><td>09</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">W lodówce? Też nie ma!<span class="w">2:50.5–2:52.3</span></td>
+          <td>Im Kühlschrank? Auch nicht!<span class="w">2:50.4–2:52.2</span></td></tr>
+        <tr><td>09</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Czekaj... gdzie jeszcze nie szukałem? W moim łóżku!<span class="w">2:55.8–2:59.4</span></td>
+          <td>Moment... wo habe ich noch nicht gesucht? In meinem Bett!<span class="w">2:55.6–2:59.6</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 10 · Zurück im Schlafzimmer: das Kissen · 3:01–3:28</td></tr>
+        <tr><td>10</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Musi tu być... Przecież musi tu być! Gdzie jest moja marchewka?<span class="w">3:08.0–3:12.0</span></td>
+          <td>Die muss hier sein... die muss doch hier sein! Wo ist meine Karotte?<span class="w">3:07.8–3:12.2</span></td></tr>
+        <tr><td>10</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio podnosi poduszkę... TAM JEST! Marchewka była pod poduszką przez cały czas!<span class="w">3:13.2–3:18.9</span></td>
+          <td>Pysio hebt das Kissen hoch... DA IST SIE! Die Karotte war die ganze Zeit unter dem Kissen!<span class="w">3:13.0–3:19.2</span></td></tr>
+        <tr><td>10</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Moja marchewka! Była tutaj cały czas!<span class="w">3:20.0–3:22.8</span></td>
+          <td>Meine Karotte! Sie war die ganze Zeit hier!<span class="w">3:20.0–3:22.9</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 11 · Nase drauf, Tschüss · 3:28–3:42</td></tr>
+        <tr><td>11</td><td><span class="role p">PYSIO</span></td>
+          <td class="pl">Dziękuję! Pa, pa!<span class="w">3:34.0–3:35.6</span></td>
+          <td>Danke! Tschüss!<span class="w">3:34.0–3:35.3</span></td></tr>
+
+        <tr class="beat-sep"><td colspan="4">Beat 12 · Der große Weihnachtsbaum (Abspann, Rauszoom) · 3:42–3:53</td></tr>
+        <tr><td>12</td><td><span class="role n">NARRATOR</span></td>
+          <td class="pl">Pysio ma swój nosek na miejscu. Do zobaczenia następnym razem!<span class="w">3:43.2–3:47.4</span></td>
+          <td>Pysio hat seine Nase wieder. Bis zum nächsten Mal!<span class="w">3:43.2–3:47.0</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout"><b class="lbl">Freigabe-Hinweis</b>
+      Bitte prüfen: Sind alle Sätze so, wie du sie sagen möchtest (besonders die polnischen Zeilen sowie die
+      neuen Zeilen: „Vielleicht ist sie oben? In meinem Spielzimmer!“, „Aha! Łazienka! Wczoraj tam byłem...“ /
+      „Aha! Das Badezimmer! Da war ich gestern...“, „Czekaj... marchewki są zwykle w lodówce!“ / „Moment...
+      Karotten sind normalerweise im Kühlschrank!“, „Pysio zagląda do lodówki...“ / „Im Kühlschrank? Auch
+      nicht!“, „Czekaj... gdzie jeszcze nie szukałem? W moim łóżku!“ / „Moment... wo habe ich noch nicht
+      gesucht? In meinem Bett!“ und „Die muss hier sein... die muss doch hier sein! Wo ist meine Karotte?“)? Ist der Name überall <b>Pysio</b>? Stimmen die drei Etagen mit Küche, das Feuerwehrauto im
+      Spielzimmer und der Weg ohne Außenszene? Erst nach deinem „passt“ werden Stimmen und Clips erzeugt —
+      bis dahin keine ElevenLabs-Kosten.</div>
+  </section>
+
+  <!-- ================= PRODUKTION ================= -->
+  <section id="produktion">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Sprachfassungen, Untertitel &amp; Produktionsregeln</h2></div>
+
+    <div class="panel sub-grid">
+      <div>
+        <h3>Sprachfassungen &amp; Untertitel</h3>
+        <ul class="clean">
+          <li><b>Polnisch (Original):</b> eigener fertiger Film mit polnischer Stimme (Erzähler + Pysio) und
+            <b>polnischen Untertiteln</b>.</li>
+          <li><b>Deutsch:</b> eigener fertiger Film mit deutscher Stimme (Erzähler + Pysio) und
+            <b>deutschen Untertiteln</b>.</li>
+          <li><b>Englisch:</b> Texte bleiben in <code>spoken.en.md</code> / <code>script.md</code> für später;
+            für v1 nicht produziert.</li>
+          <li><b>Untertitel-Regeln:</b> UTF-8, 1–2 Zeilen, höchstens ~32 Zeichen pro Zeile, 1,2–6 s pro Einblendung,
+            nie überlappend, nicht gebrannt (weiche Spuren). Die Zeitfenster kommen aus der jeweiligen
+            Sprachfassung.</li>
+          <li><b>Pysio-Lippen:</b> Mund bewegt sich nur bei PYSIO-Zeilen; bei NARRATOR-Zeilen nicht.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>So wird produziert (nach Freigabe)</h3>
+        <ul class="clean">
+          <li><b>Schritt 1:</b> Stimmen PL + DE erzeugen (ElevenLabs, nach Freigabe) → echte Wort-Timings →
+            Storyboard-Zeiten final justieren.</li>
+          <li><b>Schritt 2:</b> Startbilder für jeden Shot aus den Gemini-Referenzen und dem Pysio-Lock bauen
+            und freigeben (Spielzimmer-Startframes mit <b>Feuerwehrauto</b>; Beat 05 mit Treppen-Blick nach oben;
+            <b>Küche/Beat 09 neu erstellen</b>, da kein Gemini-Bild vorhanden).</li>
+          <li><b>Schritt 3:</b> Jeden Shot als eigenen Clip mit Seedance 2.5 generieren — <b>eine ruhige,
+            durchgehende Aktion pro Clip</b>, Startframe-only, mit Negativliste. Zuerst Testclip Beat 03
+            (Decke mit der Hand zurückziehen!), dann alle weiteren.</li>
+          <li><b>Schritt 4:</b> Schnitt, Ton/Musik/SFX, Untertitel PL/DE, QA, Export.</li>
+          <li><b>Budget-Regel:</b> Jede bezahlte Generierung vorher schätzen und vom Nutzer freigeben lassen.
+            Aktuell: <b>0 € ausgegeben, keine ElevenLabs-Aufrufe zur Generierung.</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Produktionsregeln für alle Clips</h3>
+      <ol class="rule-list">
+        <li><b>Ein Clip = eine durchgehende Aktion.</b> Keine Mehrfach-Aktionen in einen kurzen Clip quetschen;
+          lieber Beat in mehrere Shots teilen (wie Beat 03A/03B/03C).</li>
+        <li><b>Startframe-only &amp; Pysio-Lock:</b> Jeder Clip startet von einem geprüften Startbild; Pysio sieht
+          überall aus wie in <code>01-portrait-b.jpg</code> (grüne Mütze, Schal, rote Fäustlinge, drei Schneebälle,
+          vier Kohleknöpfe, Kohlepunkt-Mund).</li>
+        <li><b>Hände und Physik:</b> Decke, Feuerwehrauto, Badematte, Kissen und Karotte werden sichtbar mit den
+          Fäustlingen ergriffen und bewegt — nichts erscheint aus dem Nichts.</li>
+        <li><b>Ruhiges Tempo:</b> Langsame Kameras, weiche Übergänge, lange Halten auf Gags (Karottenspitze,
+          Dino-Blinzeln, Gummiente, Kissen-Fund). Nichts Lautes, Hektisches, Blitzendes oder Erschreckendes;
+          keine Sirene.</li>
+        <li><b>Motivierte Zimmerwechsel:</b> Spielzimmer („Vielleicht oben? In meinem Spielzimmer!“) → Bad
+          („Da war ich gestern... Vielleicht ist meine Karotte dort geblieben?“) → Küche („Karotten sind
+          normalerweise im Kühlschrank!“) → Schlafzimmer („Wo habe ich noch nicht gesucht? In meinem Bett!“).</li>
+        <li><b>Drei Etagen &amp; Raum-Kontinuität:</b> EG Diele + Bad (West) + Küche (Ost) · 1. OG Schlafzimmer ·
+          Dachgeschoss Spielzimmer (siehe <code>content/bible/tree-house.md</code>). Pysio geht <b>nie nach
+          draußen</b>; Baum nur in Beat 01 (Reinzoom) und Beat 12 (Rauszoom). Kein Hof, kein Außen-Feuerwehrauto.</li>
+        <li><b>Requisiten:</b> Im Spielzimmer steht das <b>rote Spielzeug-Feuerwehrauto</b> (kein Bobbycar); darunter
+          der grüne Dino. Die Zeichenecke bleibt für spätere Folgen definiert, wird in Ep. 1 nicht besucht.</li>
+        <li><b>Karotte:</b> Nur in Beat 02 (Spitze unter dem Kissen) und Beat 10 (ganze Karotte auf dem Laken)
+          sichtbar; in Beat 03–09 nirgends — insbesondere nicht in Beat 05 und nicht im Kühlschrank (Beat 09).
+          In Beat 11 wieder auf der Nase.</li>
+        <li><b>Keine Schrift in generierten Bildern</b> — Titel und Untertitel kommen in der Nachbearbeitung.</li>
+        <li><b>Keine ElevenLabs-Generierung ohne ausdrückliche Freigabe</b> — dieses Storyboard kostet nichts.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Pysio · Episode 001</b> — Storyboard &amp; Skript V4 (mit Küche + Logik-Brücken) zur Freigabe · Stand 18.12.2026 · Vorschlag, keine Generierung.</div>
+    <div>Datei: <code>episodes/001-gdzie-jest-moja-marchewka/storyboard.html</code> · Referenzen:
+      <code>work/art/lookdev/raw/</code> + <code>work/references/</code></div>
+    <div>Whisper-Schreibweisen <i>Pico / Pitcher / Picher</i> = <b>Pysio</b>.</div>
+  </div>
+</footer>
+
+</body>
+</html>
