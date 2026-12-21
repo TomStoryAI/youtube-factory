@@ -5,7 +5,7 @@ description: Das Volk des Broses — und weitere Eigenbegriffe des Pumper-Papst-
 tags: [gag, eigenbegriff]
 sources:
   - id: ep002-spoken
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

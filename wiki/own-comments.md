@@ -9,7 +9,7 @@ sources:
   - id: youtube-client
     resource: repo:channels/pumper-papst/src/promo/youtube.ts
   - id: reply-history
-    resource: repo:channels/pumper-papst/src/comments/history.ts
+    resource: repo:packages/factory/comments/history.ts
   - id: wiki-voice
     resource: repo:channels/pumper-papst/docs/wiki/voice/tone.md
 generated:
@@ -30,7 +30,7 @@ Vorgabe des Menschen vom 2026-12-16: „you should also respond to comments."
 - **Ablauf:** `npm run comments:list` zeigt alle Threads mit `OPEN` /
   `ANSWERED`; `npm run comments:reply -- <commentId> "Antworttext"` postet
   (vorher `--dry-run` möglich).
-- **Ton:** trockener Prediger-Ton aus `docs/wiki/voice/`, kurz, kein Link,
+- **Ton:** trockener Prediger-Ton aus `channels/pumper-papst/docs/wiki/voice/`, kurz, kein Link,
   keine Eigenwerbung, keine Emojis. Bezug auf das Motiv des Kommentars, nicht
   auf Standard-Gags.
 - **Nach jedem Release:** `npm run comments:list` laufen lassen und offene
@@ -55,7 +55,7 @@ Vorgabe des Menschen vom 2026-12-16: „you should also respond to comments."
   `npm run comments:history` zeigt die Einträge.
 - **Lernrunden:** Wenn der Mensch eine Lernrunde anstößt, destilliert der
   Agent das Roh-Log in ein kleines Decision Log
-  `docs/wiki/decisions/<YYYY-MM-DD>-comments-<nn>.md`, arbeitet wiederkehrende
+  `channels/pumper-papst/docs/wiki/decisions/<YYYY-MM-DD>-comments-<nn>.md`, arbeitet wiederkehrende
   Lessons in `voice/` und `rules/` ein und hält sich an die Feedback-Regeln
   (Originalwortlaut erhalten, keine Gründe erfinden, `verified` erst nach
   ausdrücklichem „ok“). Das Dashboard schreibt nie selbst Wiki-Markdown.

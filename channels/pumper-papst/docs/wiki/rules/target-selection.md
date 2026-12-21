@@ -5,9 +5,9 @@ description: Nur deutschsprachige Videos; Mix aus Gym/Bodybuilding und allgemein
 tags: [rule, targets, language, mix]
 sources:
   - id: promo-config
-    resource: repo:content/promo/config.json
+    resource: repo:channels/pumper-papst/content/promo/config.json
   - id: promo-history
-    resource: repo:content/promo/history.jsonl
+    resource: repo:channels/pumper-papst/content/promo/history.jsonl
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-16T08:22:00Z"

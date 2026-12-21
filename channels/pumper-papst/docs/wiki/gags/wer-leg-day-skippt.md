@@ -5,9 +5,9 @@ description: Die härteste Regel der Pumper-Papst-Bibel — Beintraining als Gla
 tags: [gag, leg-day, beine]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
   - id: channel-description
-    resource: repo:content/channel/description.txt
+    resource: repo:channels/pumper-papst/content/channel/description.txt
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

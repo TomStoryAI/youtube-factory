@@ -5,9 +5,9 @@ description: Kommentare sind nie Werbung — keine Links, keine Kanal- oder Abo-
 tags: [rule, safety]
 sources:
   - id: promo-playbook
-    resource: repo:content/channel/promo-gratis.md
+    resource: repo:channels/pumper-papst/content/channel/promo-gratis.md
   - id: channel-description
-    resource: repo:content/channel/description.txt
+    resource: repo:channels/pumper-papst/content/channel/description.txt
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

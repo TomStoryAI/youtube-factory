@@ -2,6 +2,15 @@
 
 ## 2026-12-21
 
+**Struktur** OKF-v0.3-Angleichung für alle Wiki-Bundles: Pysio-Konzepte mit
+Frontmatter und `log.md` ergänzt; Wissens-Walter-Wiki um kanalspezifische
+OKF-Konzepte (Look, Stimme, Kommentarton, Quellenregel, Episoden 001/002)
+erweitert; `repo:`-Quellpfade im Pumper-Papst-Wiki auf
+`channels/pumper-papst/…` vereinheitlicht und fehlende Quellpfade hier
+(`packages/factory/…`) korrigiert. Veraltete `docs/wiki/factory/`-Verweise in
+Episoden-/Kanal-Dokumenten auf `wiki/` umgestellt. `npm run wiki:check` prüft
+jetzt alle Kanal-Wikis und `wiki/`.
+
 **Struktur** Repo aufgeräumt: Die alten Root-Kopien (`pumper-papst/`, `pysio/`,
 `wissens-walter/`) sind entfernt; Kanäle und Episoden liegen nur noch unter
 `channels/<slug>/`. `channels/wissens-walter/` ist flach (`channel.json`, `assets/`,

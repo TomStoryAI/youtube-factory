@@ -10,7 +10,7 @@ Derived from the `pumper-papst` factory; same episode pipeline, own look, voice,
 channels/<slug>/        channel.json, assets/ (avatar + banner), setup-brief.html
 content/bible/          look.md (style suffix), walter/ (6 character refs + prompts/)
 content/library/audio/  music + sfx copied from the library
-docs/wiki/index.md      Kanal-Wiki (Einstieg) + production-pipeline.md, instruction-*.md
+docs/wiki/index.md      Kanal-Wiki (OKF-v0.3-Einstieg) + Look-, Stimmen-, Kommentar-, Quellen- und Episoden-Konzepte + log.md
 episodes/<id>-<slug>/   content.md (creative source) + script.md, spoken.md, prompts.md, upload.md, work/
 src/                    factory code (episodes, images, audio, captions, render, qa, upload)
 tools/channel/          channel registry, Chrome launcher, setup wizard, asset generator

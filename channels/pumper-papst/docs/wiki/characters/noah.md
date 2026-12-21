@@ -5,7 +5,7 @@ description: Der erste Bodybuilder — Gott befahl ihm „Pump mir eine Arche", 
 tags: [character, noah]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

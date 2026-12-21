@@ -23,7 +23,8 @@ youtube-factory/ (dieses Repo)
 ## Wiki zuerst
 
 Das gemeinsame Gedächtnis liegt in [`wiki/index.md`](wiki/index.md). Jeder Kanal hat
-zusätzlich sein eigenes Wiki unter `channels/<slug>/docs/wiki/index.md`.
+zusätzlich sein eigenes OKF-v0.3-Wiki unter `channels/<slug>/docs/wiki/index.md`
+(Konzepte mit Frontmatter, `log.md` für Änderungen).
 
 - Erst `wiki/index.md` lesen, dann **nur** die Seiten, die für die Aufgabe nötig sind
   (Details: [`wiki/context-und-token-sparen.md`](wiki/context-und-token-sparen.md)).
@@ -47,7 +48,7 @@ Jeder Kanal liegt unter `channels/<slug>/`; die Factory findet ihn über
 
 ```bash
 npm run dashboard        # startet das Multi-Channel-Dashboard (http://127.0.0.1:4317)
-npm run wiki:check       # prüft Kanal-Wiki + wiki/ auf OKF-v0.3-Konformität
+npm run wiki:check       # prüft alle Kanal-Wikis + wiki/ auf OKF-v0.3-Konformität
 npm run typecheck        # tsc --noEmit in packages/factory + pumper-papst + wissens-walter
 npm run test             # vitest in packages/factory + pumper-papst + wissens-walter
 npm run check            # alles zusammen

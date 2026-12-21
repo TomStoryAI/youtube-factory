@@ -281,7 +281,7 @@ Speicher's für das nächste Mal, wenn du wieder im Flur stehst. 😄
 | Projektgerüst | Repo-Struktur `episodes/<id>-<slug>/`, `content/`, `src/cli/*`, `tools/*` | 1:1 kopieren/ableiten (neues Projekt `wissens-walter`), gleiche Skripte |
 | Episoden-Scaffold | `npm run episode:new -- 001 "Titel"` | Ordner `script.md`, `spoken.md`, `work/`, `prompts.md`, `upload.md` |
 | Shot-Plan & Prompts | `work/plan.json` (Zod-Schema), `npm run episode:check -- 001`, `npm run episode:prompts -- 001` | Plan aus diesem `content.md` schreiben: 11 Shots, `styleSuffix` = neuer Gouache-Suffix, `refs: { walter: [...] }`, `targetDuration` anpassen (s. u.) |
-| Bildgenerierung | `tools/gemini-cdp/shotgen.mjs` (Nano Banana 3, 9:16, Charakter-Referenzen, 1512×2688), `npm run episode:images -- 001` | 2 Optionen/Shot, 11 Shots, Referenzen `content/bible/walter/`; Limit-/Timeout-Hinweise aus `docs/wiki/factory/gemini-bilder.md` beachten |
+| Bildgenerierung | `tools/gemini-cdp/shotgen.mjs` (Nano Banana 3, 9:16, Charakter-Referenzen, 1512×2688), `npm run episode:images -- 001` | 2 Optionen/Shot, 11 Shots, Referenzen `content/bible/walter/`; Limit-/Timeout-Hinweise aus `wiki/gemini-bilder.md` beachten |
 | Kontaktbogen & Picks | `npm run contact -- 001` → `work/shots/contact.html`, `npm run pick -- 001` | Kontaktbogen im Browser öffnen (Pumper-Papst-Regel), Picks nach `picked/` |
 | Voice | ElevenLabs Web + `npm run episode:voice -- 001` (normalisiert, schneidet Stille, kürzt Pausen) | Neuer Voice (nicht Elderbark), `spoken.md` = Sprechtext aus Abschnitt 3 |
 | Captions | `tools/captions-from-elevenlabs.mjs 001` bzw. Whisper (`npm run transcribe`/`episode:captions`), 4-Wort-Gruppen, 150 ms | Captions gegen Audio prüfen (Tür-Effekt, Schnitt, Gedächtnis) |
@@ -373,7 +373,7 @@ Skript/Hook-Brief 30–45 min (nach Vorlage) · 11 Shot-Prompts generieren 15 mi
 - wunderstudios.com — Aktuelle TikTok Trends 2026 (Mythos vs. Fakt, Suche) — https://wunderstudios.com/artikel/tiktok-trends-aktuell-2026
 - Kapwing — Short-Form Video Statistics 2026 — https://www.kapwing.com/resources/short-form-video-statistics-tiktok-reels-and-shorts-by-the-numbers-in-2026/
 - Vidpal — Good Retention Rate for YouTube Shorts (Benchmarks 2026) — https://www.vidpal.ai/blog/good-retention-rate-for-youtube-shorts-benchmarks-2026
-- Pumper-Papst-Learnings: `<repo>\pumper-papst\docs\wiki\factory\hooks.md`, `growth-007.md`, `docs/wiki/factory/sound-design.md`
+- Pumper-Papst-Learnings: `wiki/hooks.md`, `wiki/growth-007.md`, `wiki/sound-design.md`
 
 **Backlog (für Folge-Episoden, Faktencheck vor Produktion)**
 - Schrumpelfinger: https://pubmed.ncbi.nlm.nih.gov/23302867/ · https://pubmed.ncbi.nlm.nih.gov/21701145/ · https://www.nature.com/articles/nature.2013.12175

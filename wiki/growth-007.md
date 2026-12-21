@@ -5,7 +5,7 @@ description: Analyse der ersten fünf Predigten über alle Plattformen und die d
 tags: [factory, growth, analyse, hook, predigt-007]
 sources:
   - id: dashboard-2026-12-19
-    resource: repo:channels/pumper-papst/src/stats/collect.ts
+    resource: repo:packages/factory/stats/collect.ts
   - id: hooks
     resource: repo:wiki/hooks.md
   - id: ep007-success

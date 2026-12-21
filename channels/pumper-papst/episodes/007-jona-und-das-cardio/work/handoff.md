@@ -3,7 +3,7 @@
 ## Warum diese Predigt (Kurzfassung)
 
 Analyse aller fünf veröffentlichten Predigten über alle Plattformen
-(`collectDashboard`, 2026-12-19 12:20 UTC) → `docs/wiki/factory/growth-007.md`:
+(`collectDashboard`, 2026-12-19 12:20 UTC) → `wiki/growth-007.md`:
 
 - **001 ist der einzige Ausreißer** (YouTube 181 Views, Instagram 1058 Views /
   33 Shares) und beginnt als einzige mit einem direkten Gottesbefehl:
@@ -80,9 +80,9 @@ Analyse aller fünf veröffentlichten Predigten über alle Plattformen
   - `comments:list` danach: 0 offene Threads.
 - **Erfolgs-Messplan:** `work/success.md` + `work/success.json`; Prüfung mit
   `npm run episode:success -- 007` (Logik in `src/stats/success.ts`, 5 Tests).
-- **Wiki:** `docs/wiki/factory/growth-007.md` (Analyse + Kurs), Einträge in
-  `docs/wiki/factory/index.md`, `docs/wiki/factory/lessons.md`,
-  `docs/wiki/index.md`, `docs/wiki/log.md`.
+- **Wiki:** `wiki/growth-007.md` (Analyse + Kurs), Einträge in
+  `wiki/index.md`, `wiki/lessons.md`,
+  `channels/pumper-papst/docs/wiki/index.md`, `channels/pumper-papst/docs/wiki/log.md`.
 
 ## Nächste Schritte
 

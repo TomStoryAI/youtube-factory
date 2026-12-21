@@ -5,11 +5,11 @@ description: Ein guter Pumper-Papst-Kommentar ist ein bis zwei trockene Sätze, 
 tags: [voice, comment]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
   - id: ep002-spoken
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
   - id: promo-playbook
-    resource: repo:content/channel/promo-gratis.md
+    resource: repo:channels/pumper-papst/content/channel/promo-gratis.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

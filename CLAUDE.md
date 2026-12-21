@@ -18,7 +18,13 @@ und lies **gezielt**:
 - Geteilte Erkenntnisse → `wiki/<seite>.md` + Eintrag oben in `wiki/log.md`.
 - Kanal-spezifische Erkenntnisse → `channels/<slug>/docs/wiki/` (+ dortiges `log.md`).
 - Nie Gelerntes in Skills oder Prompts duplizieren — Skills verweisen aufs Wiki.
-- Nach Wiki-Änderungen: `npm run wiki:check` (prüft Kanal-Wiki und `wiki/`).
+- Jedes Wiki-Bundle (`wiki/` und `channels/<slug>/docs/wiki/`) ist ein OKF-v0.3-Bundle:
+  Root-`index.md` trägt `okf_version: "0.3"`, `title`, `description`; jede andere
+  Nicht-Index-`.md` ist ein Konzept mit YAML-Frontmatter (mindestens `type`, dazu
+  `title`, `description`, `tags`, `sources` mit `repo:…`-Pfaden, `generated: {by, at}`,
+  `status: draft`). Unterordner-`index.md` und `log.md` haben kein Frontmatter;
+  Log-Daten `## YYYY-MM-DD`, neueste oben.
+- Nach Wiki-Änderungen: `npm run wiki:check` (prüft alle Kanal-Wikis und `wiki/`).
 - Bestehende Seiten selektiv patchen, nichts aus Vorlagen neu schreiben.
 
 ## Aufbau
@@ -35,7 +41,7 @@ und lies **gezielt**:
 
 ```bash
 npm run dashboard      # Multi-Channel-Dashboard (127.0.0.1:4317)
-npm run wiki:check     # OKF-Check für Kanal-Wiki + wiki/
+npm run wiki:check     # OKF-v0.3-Check für alle Kanal-Wikis + wiki/
 npm run typecheck      # tsc in packages/factory, pumper-papst, wissens-walter
 npm run test           # vitest in packages/factory, pumper-papst, wissens-walter
 npm run check          # alles

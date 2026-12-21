@@ -5,7 +5,7 @@ description: Alles Feedback zu den Promos — Urteile, Begründungen, Chat-Rück
 tags: [rule, process, feedback]
 sources:
   - id: promo-history
-    resource: repo:content/promo/history.jsonl
+    resource: repo:channels/pumper-papst/content/promo/history.jsonl
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-17T16:08:16Z"

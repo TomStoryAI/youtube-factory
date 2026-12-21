@@ -6,11 +6,11 @@ tags: [episode, 001]
 resource: https://www.youtube.com/shorts/4J35ZvC6YYI
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
   - id: ep001-script
-    resource: repo:episodes/001-die-arche-des-bizeps/script.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/script.md
   - id: ep001-upload
-    resource: repo:episodes/001-die-arche-des-bizeps/upload.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/upload.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

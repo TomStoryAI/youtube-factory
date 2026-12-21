@@ -23,8 +23,10 @@ festgehalten — nicht nur im Chat.
 ## Regeln
 
 - **Nach jeder Release-Runde** und nach jedem menschlichen Feedback zur
-  Produktion: Lessons unter `docs/wiki/factory/` anlegen oder patchen,
-  `docs/wiki/log.md` ergänzen und `npm run promo:wiki-check` ausführen.
+  Produktion: geteilte Lessons unter `wiki/` anlegen oder patchen (und
+  `wiki/log.md` ergänzen), kanalspezifische unter `channels/<slug>/docs/wiki/`
+  (und dortiges `log.md`), danach `npm run wiki:check` ausführen — prüft alle
+  Kanal-Wikis und `wiki/` gegen OKF v0.3.
 - **Lessons gehören ins Wiki, nicht in den Skill.** Der Skill
   (`.claude/skills/pumper-papst-factory/SKILL.md`) bleibt die reine
   Arbeitsanweisung und wird dafür nicht umgeschrieben. Mensch 2026-12-17:
@@ -38,7 +40,8 @@ festgehalten — nicht nur im Chat.
 - **Neue Konzepte starten als `draft`** mit `generated.by` und
   `generated.at` (RFC 3339 UTC); `verified`/`stable` nur nach ausdrücklichem
   menschlichem „ok".
-- **Vor dem Weitergehen `npm run promo:wiki-check`** ausführen.
+- **Vor dem Weitergehen `npm run wiki:check`** (im Repo-Root) bzw.
+  `npm run promo:wiki-check` (im Kanalordner) ausführen.
 - **Werkzeug-Fakten statt Vermutungen:** Was ein Tool wirklich tut (z. B.
   Uploader setzt Caption erst nach Upload-Ende), gehört hierher, damit die
   nächste Episode es nicht neu erraten muss.

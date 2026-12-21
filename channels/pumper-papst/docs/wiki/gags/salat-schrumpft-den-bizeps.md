@@ -5,9 +5,9 @@ description: Die Pumper-Papst-Lehre über Salat und die Veganer, die mit Kopfsal
 tags: [gag, salat, veganer]
 sources:
   - id: ep001-spoken
-    resource: repo:episodes/001-die-arche-des-bizeps/spoken.md
+    resource: repo:channels/pumper-papst/episodes/001-die-arche-des-bizeps/spoken.md
   - id: ep002-spoken
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

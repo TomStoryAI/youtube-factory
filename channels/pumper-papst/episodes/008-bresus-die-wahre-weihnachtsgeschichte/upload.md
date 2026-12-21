@@ -16,7 +16,7 @@ Predigt 008 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 
 #PumperPapst #Bodybuilding #GymHumor #GymTok #FitnessHumor #Shorts #Wheynachten #Bresus
 
-<!-- Hashtags/Tags nur Gym/Humor/Marke — keine religiösen/bibelbezogenen Hashtags oder Tags (#Predigt, #Bibel, #Bibelparodie, #Gott, #Jesus, #Kirche, #Jona, #Noah, #Weihnachten, #Weihnachtsgeschichte). Regel: docs/wiki/rules/hashtags-und-tags.md -->
+<!-- Hashtags/Tags nur Gym/Humor/Marke — keine religiösen/bibelbezogenen Hashtags oder Tags (#Predigt, #Bibel, #Bibelparodie, #Gott, #Jesus, #Kirche, #Jona, #Noah, #Weihnachten, #Weihnachtsgeschichte). Regel: channels/pumper-papst/docs/wiki/rules/hashtags-und-tags.md -->
 
 ## Instagram Reel
 
@@ -59,5 +59,5 @@ Predigt 008 des Pumper Papstes. Keine Pose. Nur Hingabe. Wheymen.
 - [ ] Instagram Reel caption filled in under `## Instagram Reel`
 - [ ] TikTok caption filled in under `## TikTok`
 - [ ] Licensing checked for every asset
-- [ ] Keine religiösen/bibelbezogenen Hashtags oder Tags (docs/wiki/rules/hashtags-und-tags.md)
+- [ ] Keine religiösen/bibelbezogenen Hashtags oder Tags (channels/pumper-papst/docs/wiki/rules/hashtags-und-tags.md)
 - [ ] Intro-Sound `choir` bei 0,1 s auf Feedback 2026-12-21 entfernt, `final.mp4` neu gebaut

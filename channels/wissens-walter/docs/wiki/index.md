@@ -1,24 +1,30 @@
 ---
 okf_version: "0.3"
 title: Wissens-Walter — Wiki
-description: Kanalspezifisches Wissen für Wissens-Walter (Look, Stimme, Episoden).
+description: Kanalspezifisches Wissen für Wissens-Walter (Look, Stimme, Kommentare, Quellenregeln, Episoden).
 ---
 
 # Wissens-Walter — Wiki
 
-Geteiltes Wissen über alle Kanäle (Format-Strategie, Kanal-Automatisierung, Hooks,
-Release, Context-Sparen) liegt im Wiki auf Repo-Ebene:
+Kanalspezifisches Wissen für Wissens-Walter. Geteiltes Wissen über alle Kanäle (Format-Strategie,
+Kanal-Automatisierung, Hooks, Release, Context-Sparen) liegt im
 [YouTube Factory Wiki](../../../../wiki/index.md). Erst dort `index.md` öffnen, dann nur
 die nötigen Seiten lesen.
 
 ## Kanal
 
-* [Stil-Bibel / Look](../../content/bible/look.md) - Stil-Suffix und Vorgaben für Wissens-Walter-Bilder
-* [Stimme](../../content/voice.md) - Stimmen-Besetzung
-* [Format-Strategie (geteilt)](../../../../wiki/format-strategy.md) - Format, Marktanalyse 2026, Retention-Mechanik
-* [Kanal-Automatisierung (geteilt)](../../../../wiki/channel-automation.md) - Konto-/Kanal-Anlage, Policies, Human-in-the-loop
+* [Look Bible](look.md) - Mid-Century-Editorial-Gouache, Palette, Komposition, True Loop, kein Text im Bild
+* [Stimme](voice.md) - Voice-ID „Rainer Dubois", ElevenLabs `eleven_v4`, Stilprofil, Tempo
+* [Antworten auf Kommentare](comment-voice.md) - Trockener, warmer Kommentarton in 1–2 Sätzen
+* [Quellen und Faktenprüfung](quellen-und-fakten.md) - Mindestens drei Quellen pro Kernaussage, Gegenprüfung 2026
 
 ## Episoden
 
-* [001 — Der Tür-Effekt](../../episodes/001-tuereffekt-warum-du-alles-vergisst/content.md)
-* [002 — Ohrwurm](../../episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/content.md)
+* [Episode 001 — Der Tür-Effekt](episode-001-tuereffekt.md) - „Du bist nicht vergesslich. Schuld ist die Tür." (YouTube, 2026-12-20)
+* [Episode 002 — Ohrwurm](episode-002-ohrwurm.md) - „Last Christmas ist nicht in deinem Kopf. Du bist in seinem." (YouTube, 2026-12-21)
+
+## Geteiltes Wissen
+
+* [Format-Strategie (geteilt)](../../../../wiki/format-strategy.md) - Format, Marktanalyse 2026, Retention-Mechanik
+* [Kanal-Automatisierung (geteilt)](../../../../wiki/channel-automation.md) - Konto-/Kanal-Anlage, Policies, Human-in-the-loop
+* [Log](log.md) - Chronik des Kanal-Wikis (neueste Einträge oben)

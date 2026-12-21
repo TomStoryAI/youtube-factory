@@ -1,11 +1,20 @@
-import { resolve } from 'node:path';
-import { promoPaths } from '../promo/paths';
+import { existsSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { validateWiki } from '../promo/wiki';
 
-const bundles = [
-  { label: 'channel wiki', dir: promoPaths().wikiDir },
-  { label: 'shared wiki', dir: resolve(import.meta.dirname, '../../../../wiki') },
-];
+const repoRoot = resolve(import.meta.dirname, '../../../..');
+const channelsDir = join(repoRoot, 'channels');
+
+const channelBundles = readdirSync(channelsDir, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((entry) => ({
+    label: `${entry.name} channel wiki`,
+    dir: join(channelsDir, entry.name, 'docs', 'wiki'),
+  }))
+  .filter((bundle) => existsSync(bundle.dir));
+
+const bundles = [{ label: 'shared wiki', dir: join(repoRoot, 'wiki') }, ...channelBundles];
 
 let failed = false;
 for (const bundle of bundles) {

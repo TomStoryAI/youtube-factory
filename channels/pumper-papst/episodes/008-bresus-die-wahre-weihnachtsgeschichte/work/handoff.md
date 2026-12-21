@@ -9,13 +9,13 @@
   finalen video." — `choir` bei Shot 01 entfernt).
 - **G5-Upload:** offen (menschlicher Trigger „go"/„release" nötig). `upload.md` und
   `work/upload.json` sind befüllt (2026-12-21, Hashtags/Tags ohne religiöse
-  Begriffe laut `docs/wiki/rules/hashtags-und-tags.md`); danach Multi-Plattform-Release.
+  Begriffe laut `channels/pumper-papst/docs/wiki/rules/hashtags-und-tags.md`); danach Multi-Plattform-Release.
 
 ## Skript (V2)
 
 - Hook: „Die wahre Weihnachtsgeschichte war anders." — erster Bildtext identisch.
 - 39 Zeilen, 139 Wörter; 17 Shots; Ende 91,0 s (Endcard ~3,7 s nach „Wheymen.").
-- Kein Rind, kein „Und siehe:" (siehe `docs/wiki/factory/skript-wiederholungen.md`).
+- Kein Rind, kein „Und siehe:" (siehe `wiki/skript-wiederholungen.md`).
 - Gaben der Pumperkönige: Erbsen, Wheyrauch, Magerquark.
 
 ## Referenzen / Bilder

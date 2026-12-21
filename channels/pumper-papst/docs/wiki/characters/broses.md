@@ -5,7 +5,7 @@ description: Die Moses-Parodie — langes graues Haar, voller grauer Bart, massi
 tags: [character, broses]
 sources:
   - id: ep002-spoken
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
   - id: factory-skill
     resource: repo:.claude/skills/pumper-papst-factory/SKILL.md
 generated:

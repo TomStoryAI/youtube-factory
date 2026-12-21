@@ -454,5 +454,5 @@ Profilbild-PNG (800×800) und 98×98-Icon.
   Lessons festhalten: geteiltes Wissen im Repo-Root unter `wiki/` (dort auch
   `wiki/log.md` ergänzen), kanalspezifisches im Kanal-Wiki `docs/wiki/`
   (`docs/wiki/log.md`); danach `npm run promo:wiki-check` ausführen (prüft
-  Kanal-Wiki und `wiki/`; neue Konzepte `draft`, `verified` nur nach
+  alle Kanal-Wikis und `wiki/`; neue Konzepte `draft`, `verified` nur nach
   ausdrücklichem menschlichem „ok").

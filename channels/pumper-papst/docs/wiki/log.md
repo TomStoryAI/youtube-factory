@@ -2,6 +2,11 @@
 
 ## 2026-12-21
 
+**Struktur** OKF-v0.3-Angleichung: `repo:`-Quellpfade aller Konzepte auf die
+Monorepo-Pfade (`repo:channels/pumper-papst/…`) umgestellt; die Quelle der
+Hashtag-Regel von `conversation` auf `chat:2026-12-21` präzisiert. Keine
+Inhaltsänderung. `npm run wiki:check` prüft jetzt alle Kanal-Wikis und `wiki/`.
+
 **Regel** [Keine religiösen Hashtags und Tags](rules/hashtags-und-tags.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „gucken dass für
 pumperpapst kein #predigt oder so kommt damit keine gläubigen menschen
@@ -119,8 +124,6 @@ aufgenommen (Originalwortlaut): „feedback to save into all episodes when
 contact is ready always open in browser" → Kontaktbogen
 (`episodes/<id>-<slug>/work/shots/contact.html`) nach `npm run contact -- <id>`
 sofort im Browser öffnen. `draft`.
-
-**Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
 
 **Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
 View-Analyse 001–005 über alle Plattformen (collectDashboard, 12:20 UTC).

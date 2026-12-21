@@ -5,7 +5,7 @@ description: Der Kommentar muss aus dem konkreten Motiv des Videos entstehen; Ru
 tags: [rule, fit, lesson]
 sources:
   - id: decisions-2026-12-15-batch-01
-    resource: repo:docs/wiki/decisions/2026-12-15-batch-01.md
+    resource: repo:channels/pumper-papst/docs/wiki/decisions/2026-12-15-batch-01.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-16T08:15:00Z"

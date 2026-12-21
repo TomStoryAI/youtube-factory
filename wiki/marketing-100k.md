@@ -5,7 +5,7 @@ description: Marketing-Analyse 2026-12-19 — warum die ersten Shorts bei 12–2
 tags: [factory, growth, marketing, strategie, hook, retention]
 sources:
   - id: dashboard-2026-12-19
-    resource: repo:channels/pumper-papst/src/stats/collect.ts
+    resource: repo:packages/factory/stats/collect.ts
   - id: growth-007
     resource: repo:wiki/growth-007.md
   - id: hooks

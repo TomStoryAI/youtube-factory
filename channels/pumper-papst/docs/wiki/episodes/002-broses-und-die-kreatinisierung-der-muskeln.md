@@ -6,11 +6,11 @@ tags: [episode, 002]
 resource: https://www.youtube.com/shorts/1asJEE4q89s
 sources:
   - id: ep002-spoken
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/spoken.md
   - id: ep002-script
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/script.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/script.md
   - id: ep002-upload
-    resource: repo:episodes/002-broses-und-die-kreatinisierung-der-muskeln/upload.md
+    resource: repo:channels/pumper-papst/episodes/002-broses-und-die-kreatinisierung-der-muskeln/upload.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

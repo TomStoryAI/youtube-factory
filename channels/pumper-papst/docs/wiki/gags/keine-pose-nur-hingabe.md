@@ -5,9 +5,9 @@ description: Der Leitspruch des Kanals — Askese im Gym statt Selbstdarstellung
 tags: [gag, leitspruch]
 sources:
   - id: channel-description
-    resource: repo:content/channel/description.txt
+    resource: repo:channels/pumper-papst/content/channel/description.txt
   - id: promo-playbook
-    resource: repo:content/channel/promo-gratis.md
+    resource: repo:channels/pumper-papst/content/channel/promo-gratis.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"

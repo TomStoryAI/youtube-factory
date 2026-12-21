@@ -25,7 +25,7 @@
   12 `sniff`, 14 `cry` (+0.1, −20 dB, albernes Weinen), 16 `slap`,
   18 `bass-drop` (−6 dB). `huh` (Frauenstimme, wirkte wie Stöhnen) und `boing`
   nicht mehr verwendet. `SOURCES.md` V9.
-  Lesson: `docs/wiki/factory/sound-design.md` (draft).
+  Lesson: `wiki/sound-design.md` (draft).
 - **Bilder:** Alle 18 Picks in `work/shots/picked/01–18.png`.
   - Neu am 2026-12-17 per Nano Banana (Gemini-Web/CDP, `SHOT_REFS_MAX=1`):
     01a (Spritzen-Kuss), 02a (Crowd drängelt an der Spritze), 03a (Leckszene),

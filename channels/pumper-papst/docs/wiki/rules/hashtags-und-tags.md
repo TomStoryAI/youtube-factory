@@ -5,7 +5,7 @@ description: Pumper Papst nutzt nur Gym-, Humor- und Marken-Hashtags/-Tags; kein
 tags: [rule, upload, hashtags, seo]
 sources:
   - id: human-feedback-2026-12-21
-    resource: conversation
+    resource: chat:2026-12-21
   - id: channel-description
     resource: repo:channels/pumper-papst/content/channel/description.txt
 generated:

@@ -1,3 +1,19 @@
+---
+type: Decision Log
+title: Pysio — Produktions-Pipeline (Entscheidungslog)
+description: Chronologisches Entscheidungslog der Pysio-Produktion — Storyboard- und Pipeline-Entscheidungen (Stand 2026-12-18, V4).
+tags: [pysio, produktion, pipeline, decision-log]
+sources:
+  - id: storyboard
+    resource: repo:channels/pysio/episodes/001-gdzie-jest-moja-marchewka/storyboard.html
+  - id: script
+    resource: repo:channels/pysio/episodes/001-gdzie-jest-moja-marchewka/script.md
+generated:
+  by: claude-code/deepseek-flash
+  at: "2026-12-21T08:20:11Z"
+status: draft
+---
+
 # Pysio — production pipeline (decision log)
 
 ## 2026-12-18 (V4) — Motivation bridges for every room change

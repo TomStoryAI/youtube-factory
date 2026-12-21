@@ -1,3 +1,23 @@
+---
+type: Workflow Rule
+title: "Instruktion: Pysio in Keyframes zerlegen & als 1080p-Sprite-Kit rendern"
+description: Copy-paste-fähige Arbeitsanweisung, Pysio in Keyframes zu zerlegen und als 1080p-Sprite-Kit zu rendern (Alternative zur Seedance-Pipeline).
+tags: [pysio, produktion, keyframes, sprite-kit, pipeline]
+sources:
+  - id: pysio-bible
+    resource: repo:channels/pysio/content/bible/pysio.md
+  - id: look-bible
+    resource: repo:channels/pysio/content/bible/look.md
+  - id: tree-house
+    resource: repo:channels/pysio/content/bible/tree-house.md
+  - id: review-elevenlabs
+    resource: repo:channels/pysio/episodes/001-gdzie-jest-moja-marchewka/review-elevenlabs.md
+generated:
+  by: claude-code/deepseek-flash
+  at: "2026-12-21T08:20:11Z"
+status: draft
+---
+
 # Instruktion für eine neue Session: Pysio in Keyframes zerlegen & als 1080p-Sprite-Kit rendern
 
 **Zweck:** Copy-paste-fähige Arbeitsanweisung für eine neue Session. Ziel ist ein konsistentes,

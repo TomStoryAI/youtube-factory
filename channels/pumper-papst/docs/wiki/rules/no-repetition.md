@@ -5,7 +5,7 @@ description: Kein Kommentar-Text wird zweimal gepostet; keine Fast-Kopien frühe
 tags: [rule, repetition]
 sources:
   - id: promo-playbook
-    resource: repo:content/channel/promo-gratis.md
+    resource: repo:channels/pumper-papst/content/channel/promo-gratis.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-15T09:50:00Z"
