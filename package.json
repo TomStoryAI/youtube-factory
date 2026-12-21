@@ -15,7 +15,7 @@
     "channels/deepbuildlab"
   ],
   "scripts": {
-    "dashboard": "tsx packages/factory/cli/dashboard.ts",
+    "dashboard": "npm run start -w @youtube-factory/dashboard --",
     "wiki:check": "npm run promo:wiki-check -w pumper-papst && npm run wiki:check -w deepbuildlab",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",

@@ -13,7 +13,7 @@ it('exits non-zero with a clear message when the port is in use', async () => {
       (resolve) => {
         const child = spawn(
           process.execPath,
-          ['--import', 'tsx', 'cli/dashboard.ts', '--port', String(port), '--no-open'],
+          ['--import', 'tsx', 'cli.ts', '--port', String(port), '--no-open'],
           { cwd: process.cwd(), env: { ...process.env, DASHBOARD_PORT: '' } },
         );
         let stdout = '';
@@ -42,7 +42,7 @@ it('exits 1 with the known channels when --channel is unknown', async () => {
     (resolve) => {
       const child = spawn(
         process.execPath,
-        ['--import', 'tsx', 'cli/dashboard.ts', '--channel', 'nope', '--no-open'],
+        ['--import', 'tsx', 'cli.ts', '--channel', 'nope', '--no-open'],
         { cwd: process.cwd(), env: { ...process.env, DASHBOARD_PORT: '' } },
       );
       let stdout = '';

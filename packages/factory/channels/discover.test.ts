@@ -44,11 +44,10 @@ it('discovers nested channels/*/channel.json sharing the project root', () => {
   expect(result.channels[1].configDir).toBe(join(gamma, 'channels', 'g2'));
 });
 
-it('skips node_modules, hidden folders, the factory itself and plain folders', () => {
+it('skips node_modules, hidden folders and plain folders', () => {
   const channelsDir = tempDir();
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
-  writeConfig(factoryRoot, { slug: 'self', name: 'Self' });
   writeConfig(join(channelsDir, 'node_modules'), { slug: 'nm', name: 'NM' });
   writeConfig(join(channelsDir, '.hidden'), { slug: 'hidden', name: 'Hidden' });
   mkdirSync(join(channelsDir, 'plain'));

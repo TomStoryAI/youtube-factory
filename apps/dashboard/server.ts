@@ -5,24 +5,24 @@ import {
   type Server,
   type ServerResponse,
 } from 'node:http';
-import { tiktokCdpPort } from '../channels/config';
-import { discoverChannels } from '../channels/discover';
-import type { ChannelInfo } from '../channels/types';
-import { appendReplyHistory } from '../comments/history';
-import { commentsPaths } from '../comments/paths';
+import { tiktokCdpPort } from '@youtube-factory/factory/channels/config';
+import { discoverChannels } from '@youtube-factory/factory/channels/discover';
+import type { ChannelInfo } from '@youtube-factory/factory/channels/types';
+import { appendReplyHistory } from '@youtube-factory/factory/comments/history';
+import { commentsPaths } from '@youtube-factory/factory/comments/paths';
 import {
   postCommentReply,
   type PostReplyInput,
   type PostReplyResult,
-} from '../comments/reply';
+} from '@youtube-factory/factory/comments/reply';
 import {
   commentKey,
   suggestComments,
   type SuggestResult,
   type SuggestionComment,
-} from '../comments/suggest';
-import { collectDashboard } from '../stats/collect';
-import type { CommentPlatform, DashboardData, OpenComment } from '../stats/types';
+} from '@youtube-factory/factory/comments/suggest';
+import { collectDashboard } from '@youtube-factory/factory/stats/collect';
+import type { CommentPlatform, DashboardData, OpenComment } from '@youtube-factory/factory/stats/types';
 
 export interface DashboardServerOptions {
   channels?: ChannelInfo[];
@@ -213,6 +213,16 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
   const now = options.now ?? (() => Date.now());
   const pageHtml =
     options.pageHtml ?? readFileSync(new URL('./page.html', import.meta.url), 'utf8');
+  const pageAssets: Record<string, { body: string; contentType: string }> = {
+    '/page.css': {
+      body: readFileSync(new URL('./page.css', import.meta.url), 'utf8'),
+      contentType: 'text/css; charset=utf-8',
+    },
+    '/page.js': {
+      body: readFileSync(new URL('./page.js', import.meta.url), 'utf8'),
+      contentType: 'text/javascript; charset=utf-8',
+    },
+  };
   const suggestFn =
     options.suggest ??
     ((input: {
@@ -416,6 +426,17 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(pageHtml);
+      return;
+    }
+
+    const asset = pageAssets[url.pathname];
+    if (asset) {
+      if (req.method !== 'GET') {
+        methodNotAllowed(res, 'GET');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': asset.contentType, 'Cache-Control': 'no-store' });
+      res.end(asset.body);
       return;
     }
 

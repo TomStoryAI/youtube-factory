@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+
+const html = readFileSync(new URL('./page.html', import.meta.url), 'utf8');
+const css = readFileSync(new URL('./page.css', import.meta.url), 'utf8');
+const js = readFileSync(new URL('./page.js', import.meta.url), 'utf8');
+
+it('contains the channel switcher hooks and channel-aware endpoints', () => {
+  expect(html).toContain('id="channel-tabs"');
+  expect(js).toContain('/api/channels');
+  expect(js).toContain('/api/stats?channel=');
+  expect(js).toContain('channel: active');
+  expect(js).toContain('Not connected yet');
+  expect(`${html}${css}${js}`).not.toContain('Pumper Papst');
+});
+
+it('loads its stylesheet and script as external files for a strict CSP', () => {
+  expect(html).toContain('<link rel="stylesheet" href="/page.css">');
+  expect(html).toContain('<script src="/page.js" defer></script>');
+  expect(html).not.toMatch(/<style[\s>]/);
+  expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[\s>]/);
+  expect(css.trim().length).toBeGreaterThan(0);
+});
+
+it('has a syntactically valid script', () => {
+  expect(() => new Function(js)).not.toThrow();
+});

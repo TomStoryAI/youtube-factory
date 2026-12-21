@@ -1,8 +1,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { FACTORY_ROOT } from '../channels/config';
-import { commentsVoiceFile } from '../paths';
+import { commentsVoiceFile, repoRoot } from '../paths';
 import type { CommentPlatform } from '../stats/types';
 import { appendCost, totalCostUsd } from './history';
 import { commentsPaths } from './paths';
@@ -149,7 +148,7 @@ export function buildSystemPrompt(options: SystemPromptOptions): string {
     const raw = readOptional(join(wiki, rel));
     if (raw) parts.push(stripFrontmatter(raw));
   }
-  const sharedWiki = sharedWikiDir ?? resolve(FACTORY_ROOT, '../../wiki');
+  const sharedWiki = sharedWikiDir ?? resolve(repoRoot(), 'wiki');
   const ownComments = readOptional(join(sharedWiki, 'own-comments.md'));
   if (ownComments) {
     const examples = extractSection(stripFrontmatter(ownComments), '## Beispiele aus der Praxis');

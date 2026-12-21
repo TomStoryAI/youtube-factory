@@ -1,13 +1,15 @@
 {
-  "name": "youtube-factory",
+  "name": "@youtube-factory/factory",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "YouTube Factory — shared multi-channel dashboard",
+  "description": "YouTube Factory — shared channel discovery, stats collectors, comments and YouTube OAuth",
+  "exports": {
+    "./*": "./*.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "dashboard": "tsx cli/dashboard.ts",
     "youtube:auth": "tsx cli/youtube-auth.ts"
   },
   "dependencies": {

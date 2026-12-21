@@ -26,7 +26,7 @@
     "episode:instagram:web": "node tools/instagram-upload/upload.mjs",
     "episode:tiktok": "node tools/tiktok-upload/upload.mjs",
     "wiki:check": "tsx src/cli/wiki-check.ts",
-    "dashboard": "tsx ../../packages/factory/cli/dashboard.ts --channel deepbuildlab"
+    "dashboard": "tsx ../../apps/dashboard/cli.ts --channel deepbuildlab"
   },
   "keywords": [],
   "author": "",

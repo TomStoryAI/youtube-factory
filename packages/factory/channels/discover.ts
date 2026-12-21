@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { FACTORY_ROOT, resolveChannel } from './config';
+import { repoRoot } from '../paths';
+import { resolveChannel } from './config';
 import type { ChannelInfo, RawChannelConfig } from './types';
 
 export interface DiscoverOptions {
@@ -40,8 +41,9 @@ function listDirectories(dir: string): string[] {
 }
 
 export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult {
-  const factoryRoot = resolve(options.factoryRoot ?? FACTORY_ROOT);
-  const channelsDir = resolve(options.channelsDir ?? resolve(factoryRoot, '..', '..', 'channels'));
+  const channelsDir = options.channelsDir
+    ? resolve(options.channelsDir)
+    : resolve(repoRoot(options.factoryRoot), 'channels');
   const channels: ChannelInfo[] = [];
   const errors: string[] = [];
   const bySlug = new Map<string, ChannelInfo>();
@@ -70,8 +72,6 @@ export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult 
   for (const name of listDirectories(channelsDir)) {
     if (name === 'node_modules' || name.startsWith('.')) continue;
     const projectDir = join(channelsDir, name);
-    if (resolve(projectDir) === factoryRoot) continue;
-
     const rootConfig = join(projectDir, 'channel.json');
     if (existsSync(rootConfig)) {
       add(rootConfig, projectDir, projectDir);

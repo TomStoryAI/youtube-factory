@@ -33,7 +33,7 @@
     "channel:setup": "node tools/channel/cli.mjs setup",
     "channel:assets": "node tools/channel/cli.mjs assets",
     "gemini:check": "node tools/gemini-cdp/check.mjs",
-    "dashboard": "tsx ../../packages/factory/cli/dashboard.ts --channel wissens-walter"
+    "dashboard": "tsx ../../apps/dashboard/cli.ts --channel wissens-walter"
   },
   "keywords": [],
   "author": "",

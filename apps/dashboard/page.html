@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Factory Dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/page.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">YouTube Factory</p>
+        <h1 id="channel-title">Dashboard</h1>
+      </div>
+      <div class="toolbar">
+        <span id="updated">Loading…</span>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+    </header>
+    <nav id="channel-tabs" class="channel-tabs" aria-label="Channels" hidden></nav>
+
+    <div id="fatal" class="banner banner--error" role="alert" hidden></div>
+
+    <main class="sections">
+      <section id="comments" class="section">
+        <div class="section-head">
+          <span class="dot dot--comments" aria-hidden="true"></span>
+          <h2>Unanswered comments</h2>
+          <span class="meta" id="comments-meta"></span>
+          <span class="meta" id="comments-cost"></span>
+        </div>
+        <div class="section-body"><p class="loading">Loading…</p></div>
+      </section>
+
+      <div class="platforms">
+        <section id="youtube" class="section">
+          <div class="section-head">
+            <span class="dot dot--youtube" aria-hidden="true"></span>
+            <h2>YouTube</h2>
+            <span class="meta" id="youtube-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+
+        <section id="tiktok" class="section">
+          <div class="section-head">
+            <span class="dot dot--tiktok" aria-hidden="true"></span>
+            <h2>TikTok</h2>
+            <span class="meta" id="tiktok-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+
+        <section id="instagram" class="section">
+          <div class="section-head">
+            <span class="dot dot--instagram" aria-hidden="true"></span>
+            <h2>Instagram</h2>
+            <span class="meta" id="instagram-meta"></span>
+          </div>
+          <div class="section-body"><p class="loading">Loading…</p></div>
+        </section>
+      </div>
+
+      <section id="promo" class="section">
+        <div class="section-head">
+          <span class="dot dot--promo" aria-hidden="true"></span>
+          <h2>Promo comments</h2>
+          <span class="meta" id="promo-meta"></span>
+        </div>
+        <div class="section-body"><p class="loading">Loading…</p></div>
+      </section>
+    </main>
+
+    <footer>Local dashboard · YouTube Data API + Instagram Graph API + TikTok public stats</footer>
+  </div>
+
+  <script src="/page.js" defer></script>
+</body>
+</html>
