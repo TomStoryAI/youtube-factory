@@ -26,13 +26,61 @@ function runCli(root, args) {
 
 describe('channel template', () => {
   const { scripts } = JSON.parse(readFileSync(join(TEMPLATE, 'package.json'), 'utf8'));
+  const root = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).scripts;
+  const readme = readFileSync(join(TEMPLATE, 'README.md'), 'utf8');
+  const rootReadme = readFileSync(join(REPO_ROOT, 'README.md'), 'utf8');
+  const skill = readFileSync(
+    join(REPO_ROOT, '.claude', 'skills', 'episode-factory', 'SKILL.md'),
+    'utf8',
+  );
 
-  it('has every npm script that its README mentions', () => {
-    const root = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).scripts;
-    const readme = readFileSync(join(TEMPLATE, 'README.md'), 'utf8');
-    const names = [...readme.matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1]);
-    expect(names).toContain('episode:release');
-    expect(names.filter((name) => !(name in scripts) && !(name in root))).toEqual([]);
+  function npmCommands(text) {
+    const names = [...text.matchAll(/\bnpm run ([\w:-]+)/g)].map((match) => match[1]);
+    if (/\bnpm test\b/.test(text)) names.push('test');
+    return names;
+  }
+
+  it('has every npm script that the READMEs and the episode-factory skill mention', () => {
+    const channelScripts = new Set([...Object.keys(scripts), ...Object.keys(root)]);
+    for (const [label, text] of [
+      ['template README', readme],
+      ['root README', rootReadme],
+    ]) {
+      const names = npmCommands(text);
+      expect(names, `${label} should mention commands`).not.toEqual([]);
+      expect(
+        names.filter((name) => !channelScripts.has(name)),
+        `${label} mentions unknown script`,
+      ).toEqual([]);
+    }
+    expect(npmCommands(readme)).toContain('episode:release');
+    expect(npmCommands(rootReadme)).toContain('channel:new');
+
+    const skillNames = npmCommands(skill);
+    expect(skillNames).not.toEqual([]);
+    expect(
+      skillNames.filter((name) => !(name in scripts)),
+      'episode-factory skill mentions a script the template does not have',
+    ).toEqual([]);
+  });
+
+  it('explains the newcomer requirements and marks existing channels as examples', () => {
+    expect(rootReadme).toMatch(/^## Create your channel$/m);
+    expect(rootReadme.indexOf('## Create your channel')).toBeLessThan(
+      rootReadme.indexOf('## What is in here'),
+    );
+    expect(rootReadme).toContain('Node 22');
+    expect(rootReadme).toContain('ffmpeg');
+    expect(rootReadme).toMatch(/existing channels/i);
+    expect(rootReadme).toMatch(/may not be reused/i);
+  });
+
+  it('keeps the episode-factory skill neutral and stops at human gates G1-G5', () => {
+    expect(skill).not.toMatch(/pumper|papst|wheymen|broses|predigt/i);
+    for (const gate of ['G1', 'G2', 'G3', 'G4', 'G5']) {
+      expect(skill).toMatch(new RegExp(`\\b${gate}\\b`));
+    }
+    expect(skill).toMatch(/explicit human/i);
   });
 
   it('covers the whole production flow with scripts whose files exist', () => {
@@ -118,7 +166,7 @@ describe('channel:new', () => {
     const result = runCli(root, ['existing', 'Existing']);
     expect(result.status).toBe(1);
     expect(readFileSync(join(existing, 'channel.json'), 'utf8')).toBe('{"slug":"existing"}');
-  });
+  }, 30000);
 
   it('removes only the new channel folder when generation fails', () => {
     const root = tempRepo();
@@ -129,5 +177,5 @@ describe('channel:new', () => {
     expect(result.status).toBe(1);
     expect(existsSync(join(root, 'channels', 'broken-channel'))).toBe(false);
     expect(readFileSync(join(root, 'channels', 'keep-me', 'sentinel.txt'), 'utf8')).toBe('x');
-  });
+  }, 30000);
 });

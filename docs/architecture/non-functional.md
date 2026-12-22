@@ -102,7 +102,8 @@ honest about what is not solved yet.
 - **Current state:** one workspace per concern (`apps/dashboard`, `packages/platforms`, channels);
   small focused modules with subpath imports; ~100 test files across workspaces plus hook tests;
   Biome lint/format; spec → plan → TDD workflow in `docs/superpowers/`; OKF-v0.3 wikis with
-  machine validation; scoped rules and skills in `.claude/`; ADRs in `docs/architecture/decisions/`.
+  machine validation; scoped rules and skills in `.claude/` (including the channel-neutral
+  `episode-factory` skill with gates G1–G5); ADRs in `docs/architecture/decisions/`.
 - **Why:** code is mostly written and maintained by AI agents; clear structure and fast
   verification keep agent changes safe and cheap.
 - **Shared pipeline:** the episode pipeline lives once in `packages/pipeline`; channel and
@@ -127,15 +128,19 @@ honest about what is not solved yet.
 
 ## 11. Extensibility
 
-- **Current state:** adding a channel is data-driven for the dashboard — drop a folder under
-  `channels/<slug>/` with `channel.json`; discovery picks it up with zero code changes. For
-  production, add `pipeline.config.ts` (or copy a skeleton), point the standard `package.json`
-  scripts at `packages/pipeline/cli/*` and `tools/*`, and provide the channel look in
-  `src/render/`. Wiki bundles are discovered by directory. Platform activation is a status switch
-  in `channel.json`.
-- **Why:** new test channels should start cheap without duplicating pipeline code.
-- **Gaps:** a new channel still needs a skeleton (no generator script yet); new platforms require
-  a collector module + UI wiring.
+- **Current state:** adding a channel is data-driven for the dashboard — discovery picks up any
+  folder under `channels/<slug>/` with `channel.json` with zero code changes. For production,
+  `npm run channel:new -- <slug> "<Name>"` generates a complete workspace from
+  `templates/channel/`: `package.json` scripts pointing at the shared CLIs/tools,
+  `pipeline.config.ts`, the neutral look on `@youtube-factory/pipeline/look`, a valid
+  `docs/wiki/`, a 4-second dry-run sample and neutral avatar/banner; it refuses existing folders
+  and leaves nothing behind on failure. `npm run test:new-channel` proves create → typecheck →
+  tests → `episode:new` → `dry-run` in a temporary channel and removes only that folder. Wiki
+  bundles are discovered by directory. Platform activation is a status switch in `channel.json`.
+- **Why:** new channels should start cheap without duplicating pipeline code or needing accounts
+  before the first preview.
+- **Gaps:** the template produces a single neutral default look, so a distinct design still needs
+  edits in `src/render/`; new platforms require a collector module + UI wiring.
 
 ## 12. Legal & compliance
 
