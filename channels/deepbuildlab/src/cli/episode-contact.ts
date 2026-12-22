@@ -3,13 +3,13 @@ import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { promisify } from 'node:util';
 import { loadPipelineConfig } from '@youtube-factory/pipeline/config';
+import { remotionCli } from '@youtube-factory/pipeline/episodes/build';
 import { episodePaths, stagedPath } from '@youtube-factory/pipeline/episodes/paths';
 import { loadPlan } from '@youtube-factory/pipeline/episodes/plan';
 import { buildPreviewManifest } from '@youtube-factory/pipeline/episodes/preview';
 import { renderEpisodeContactHtml } from '../contact/episode-sheet';
 
 const execFileAsync = promisify(execFile);
-const REMOTION_CLI = 'node_modules/@remotion/cli/remotion-cli.js';
 
 const args = process.argv.slice(2);
 const id = args.find((arg) => !arg.startsWith('--'));
@@ -22,6 +22,7 @@ if (!id) {
 
 async function main(episodeId: string) {
   const config = await loadPipelineConfig();
+  const cli = remotionCli(process.cwd());
   const plan = loadPlan(episodeId, '.', config);
   const paths = episodePaths(episodeId, plan.slug);
   const manifest = buildPreviewManifest(plan, paths, config);
@@ -53,10 +54,10 @@ async function main(episodeId: string) {
     await execFileAsync(
       process.execPath,
       [
-        REMOTION_CLI,
+        cli,
         'still',
-        'src/render/index.ts',
-        'Episode',
+        config.format.renderEntry,
+        config.format.compositionId,
         stillRel,
         `--props=${paths.previewManifest}`,
         `--frame=${frame}`,
