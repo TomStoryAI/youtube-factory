@@ -1,15 +1,15 @@
 # Eugen Sandow — Der erste Bodybuilder der Welt
 
-**Predigt 009 — Script V1 (Test: historische Figur)**
+**Predigt 020 — Script V1 (Test: historische Figur)**
 Format: 9:16 · 1080×1920 · ~60–65 Sek. · Deutsch · Predigerstimme (trocken, ernst) · eingebrannte Untertitel
 
 ## Titel
 
-1. Der erste Bodybuilder der Welt war ein Deutscher | Predigt 009
-2. Eugen Sandow: Der erste Bodybuilder der Welt | Predigt 009
-3. Er trug Leopardenfell und besiegte den stärksten Mann Englands | Predigt 009
+1. Der erste Bodybuilder der Welt war ein Deutscher | Predigt 020
+2. Eugen Sandow: Der erste Bodybuilder der Welt | Predigt 020
+3. Er trug Leopardenfell und besiegte den stärksten Mann Englands | Predigt 020
 
-**Empfehlung:** 1 — der erste Satz ist Hook, Titel und erste Caption-Zeile; „Bodybuilder", „erster" und „Deutscher" tragen die Suche, „Predigt 009" bleibt als Serien-Marke hinten dran.
+**Empfehlung:** 1 — der erste Satz ist Hook, Titel und erste Caption-Zeile; „Bodybuilder", „erster" und „Deutscher" tragen die Suche, „Predigt 020" bleibt als Serien-Marke hinten dran.
 
 ## Leitmotiv
 

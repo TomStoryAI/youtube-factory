@@ -60,7 +60,7 @@ slug is skipped and listed in `errors` (surfaced by `/api/channels`) — it neve
 | Instagram stats + comments + replies | `instagram.account` and `status !== "todo"` | token from `<project>/.secrets/instagram-token.txt` |
 | TikTok stats + comments + replies | `tiktok.account` and `status !== "todo"` | reads `content/tiktok/history.jsonl`; replies via the channel's CDP port |
 | Promo comments | `content/promo/config.json` exists | reads `content/promo/{history.jsonl,targets.json}` (local data, gitignored) |
-| Reply suggestions | every enabled platform | voice from `<project>/content/comments/voice.md` and `wiki/own-comments.md` |
+| Reply suggestions | every enabled platform | voice from `<project>/content/comments/voice.md` and the channel wiki's `factory/own-comments.md` |
 
 Disabled platforms are not collected at all (no API calls, no tokens read) — their data and
 errors are `null`.

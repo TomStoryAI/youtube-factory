@@ -298,7 +298,7 @@ Speicher's für das nächste Mal, wenn du wieder im Flur stehst. 😄
 3. **Neue Stimme:** ElevenLabs-Voice-ID + Stil-Prompt (Abschnitt 5), getrennt von Pumper Papst.
 4. **Längen-Schema:** Pumper-Papst `plan.ts` verlangt `targetDuration` **55–180 s**; Wissens-Walter braucht **25–180 s** (Episode 001 = 41 s). Im neuen Projekt `src/episodes/plan.ts` (und Tests) die Untergrenze auf 25 senken. Workaround ohne Codeänderung: `targetDuration: 55` im Plan lassen und die echte Länge über `work/episode.json` (letzter Shot `end`) setzen — wie bei Pumper-Papst 007 praktiziert.
 5. **Overlay-Stil:** `Overlays.tsx` prüfen und für Wissens-Walter einen Headline-Stil definieren (fette Ink-Kontur, Creme-Block bzw. Tomatenrot, oberes Drittel, max. 10 Wörter). Caption-Stil (`CaptionOverlay.tsx`: zentriert, 72 px, GROSSBUCHSTABEN) kann bleiben; ggf. Schriftart/Farbe an die Palette anpassen.
-6. **Format-Template & Redaktionsregeln:** 6-Beat-Skelett aus `docs/format-strategy.md` als Vorlage; pro Folge `work/hook.md` (Hook-Brief) mit Quelle + Datum; Faktencheck mit 2 Quellen vor G1.
+6. **Format-Template & Redaktionsregeln:** 6-Beat-Skelett aus `docs/wiki/format-strategy.md` als Vorlage; pro Folge `work/hook.md` (Hook-Brief) mit Quelle + Datum; Faktencheck mit 2 Quellen vor G1.
 7. **TikTok-Langfassung (später):** optionaler Bonus-Beat, der aus 40 s → 61–65 s macht (z. B. „Und nein: Zurück in den alten Raum gehen hilft nicht — das haben die Forscher auch getestet."), erst relevant ab 10k Followern.
 8. **Rechtliches/Compliance:** ElevenLabs-Free-Tier ist nicht kommerziell → vor Monetarisierung auf Bezahltarif; KI-Kennzeichnung auf allen drei Plattformen; Quellen in der Beschreibung; keine Rechts-/Finanz-/Gesundheitsberatung durch die Figur.
 
@@ -339,7 +339,7 @@ Skript/Hook-Brief 30–45 min (nach Vorlage) · 11 Shot-Prompts generieren 15 mi
 | Gute Kommentare, kaum Follows | Serienversprechen/Figur fehlt | Serien-Signatur „Wissens-Walter – Der wahre Grund" in Titel/Outro/Playlist, Kanal-Trailer, angepinnter Kommentar mit Thema der nächsten Folge |
 | TikTok > 1.000, IG/YT schwach | Format funktioniert, Packaging pro Plattform nicht | Caption/Titel/Cover pro Plattform anpassen, Format behalten |
 
-### 9.4 Kanal- und Portfolio-Ebene (Kurzfassung, Details in `docs/format-strategy.md`)
+### 9.4 Kanal- und Portfolio-Ebene (Kurzfassung, Details in `docs/wiki/format-strategy.md`)
 
 - **Kanal nach 4 Wochen oder 12 Folgen:** SCALE bei ≥ 2 SCALE-Episoden + Follower-Wachstum (z. B. +1.000 gesamt oder ≥ 5.000 auf einer Plattform) → Longform + 61-s-TikToks + Markenansprache. ITERATE bei 1 SCALE-Episode oder Median-Views ≥ 2× Seed-Pool → nur Gewinner-Template weiter. KILL bei 0 SCALE-Episoden, Median im Seed-Pool und ≥ 5 KILL-Episoden in Folge → Kanal archivieren, Zeit in nächsten Portfolio-Test.
 - **Portfolio:** 1–2 aktive Kanäle gleichzeitig; Wissens-Walter zuerst; danach der günstigste Zweittest („Falsch gefühlt" oder „Kopf-Kiste"). 4 Wochen pro Test, Montags-Review, Schwellen vorab festschreiben.
@@ -373,7 +373,7 @@ Skript/Hook-Brief 30–45 min (nach Vorlage) · 11 Shot-Prompts generieren 15 mi
 - wunderstudios.com — Aktuelle TikTok Trends 2026 (Mythos vs. Fakt, Suche) — https://wunderstudios.com/artikel/tiktok-trends-aktuell-2026
 - Kapwing — Short-Form Video Statistics 2026 — https://www.kapwing.com/resources/short-form-video-statistics-tiktok-reels-and-shorts-by-the-numbers-in-2026/
 - Vidpal — Good Retention Rate for YouTube Shorts (Benchmarks 2026) — https://www.vidpal.ai/blog/good-retention-rate-for-youtube-shorts-benchmarks-2026
-- Pumper-Papst-Learnings: `wiki/hooks.md`, `wiki/growth-007.md`, `wiki/sound-design.md`
+- Pumper-Papst-Learnings: `wiki/hooks.md`, `channels/pumper-papst/docs/wiki/factory/growth-007.md`, `wiki/sound-design.md`
 
 **Backlog (für Folge-Episoden, Faktencheck vor Produktion)**
 - Schrumpelfinger: https://pubmed.ncbi.nlm.nih.gov/23302867/ · https://pubmed.ncbi.nlm.nih.gov/21701145/ · https://www.nature.com/articles/nature.2013.12175

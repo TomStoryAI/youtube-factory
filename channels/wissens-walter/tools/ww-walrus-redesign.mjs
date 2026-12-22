@@ -1,7 +1,7 @@
 // One-off redesign: Wissens-Walter is an anthropomorphic WALRUS professor
 // (user feedback 2026-12-19: "sympathischer Walross-Professor statt echtem
 // Menschen"). Rewrites the character identity in content.md, look.md and
-// docs/format-strategy.md consistently.
+// docs/wiki/format-strategy.md consistently.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -46,7 +46,7 @@ const files = {
       '## The character: Wissens-Walter (identity-locked)\n\nRecurring host: a kindly anthropomorphic **walrus professor**, the same walrus in every episode. Never a human, never a realistic animal — a flat-gouache storybook walrus in a tweed jacket.',
     ],
   ],
-  'docs/format-strategy.md': [
+  'docs/wiki/format-strategy.md': [
     ...common,
     [
       'ein trocken-humorvoller Besserwisser Ende 50 mit buschigem grauem Schnauzbart, runder Messingbrille, Senfgelb-Tweedjacke, Bleistift hinterm Ohr und blauem Emaille-Pin.',

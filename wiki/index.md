@@ -22,9 +22,8 @@ siehe [Factory-Lessons pflegen](lessons.md).
 ## Hooks & Reichweite
 
 * [Hook-Recherche und Hook-Bau](hooks.md) - Hook vor dem Skript recherchieren: View-Analyse 004, Hook-Muster, Trendwörter/News 2026, Checkliste vor G1
-* [Marketing-Strategie 100k Views](marketing-100k.md) - Warum die ersten Shorts hängen (Retention, Serien, Berichts-Hooks) und die fünf Hebel zu 100.000+ Views
-* [Zuschauerwachstum — Predigt 007](growth-007.md) - Analyse 001–005 über alle Plattformen; Kurs für 007: kurze, eigenständige Mikro-Predigt mit direktem Gottesbefehl
-* [Kanal-Analyse 2026-12-20](analyse-2026-12-20.md) - Frische Zahlen 001–006 über alle Plattformen, Benchmark gegen 196 Nischen-Videos, Geldrechnung und Entscheidungs-Gates
+
+Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 
 ## Produktion
 
@@ -39,12 +38,7 @@ siehe [Factory-Lessons pflegen](lessons.md).
 
 * [Ein Go für alle Plattformen](multi-platform-release.md) - Ein „go“ gibt YouTube, Instagram und TikTok frei; Links für alle drei berichten
 * [TikTok-Release](tiktok-release.md) - QR-Login, Caption nach Upload-Ende, KI-Label, Veröffentlichen und Prüfstatus
-* [Kommentare auf eigenen Videos](own-comments.md) - Eigene YouTube-Kommentare im Kanal-Ton beantworten
 * [Kanal-Automatisierung: YouTube, Instagram & TikTok](channel-automation.md) - Was sich bei Kanal-/Konto-Anlage automatisieren lässt und was nicht (Human-in-the-loop)
-
-## Formate & Kanalaufbau
-
-* [Format-Strategie & Kanal-Portfolio](format-strategy.md) - Formatwahl, Marktanalyse 2026, Retention-Mechanik und Portfolio-Strategie für Testkanäle (DACH)
 
 ## Lernen & Pflege
 

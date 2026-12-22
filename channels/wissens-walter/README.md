@@ -45,8 +45,8 @@ Limits enforced by `src/episodes/plan.ts` and `schema.ts`: `targetDuration` **25
 Scale 1,0) an, S01 muss mit `zoomIn` bei Scale 1,0 öffnen, Frame 0 bleibt captionsfrei → letzter Frame =
 erster Frame. Audio: letzte Zeile läuft direkt in die erste Zeile zurück, Musikbett als nahtloser
 Crossfade-Loop in Episodenlänge (kein Fade-out, kein Dead Air, kein Klick). Details:
-`content/bible/look.md`; Format-Strategie und Kanal-Automatisierung im geteilten Wiki
-(`../../wiki/format-strategy.md`, `../../wiki/channel-automation.md`), Einstieg:
+`content/bible/look.md`; Format-Strategie im Kanal-Wiki (`docs/wiki/format-strategy.md`),
+Kanal-Automatisierung im geteilten Wiki (`../../wiki/channel-automation.md`), Einstieg:
 `../../wiki/index.md` (erst dort lesen, dann nur die nötigen Seiten — Context sparen).
 
 ## Channels & accounts

@@ -43,10 +43,11 @@ flowchart TB
 |---|---|---|
 | Dashboard app | `apps/dashboard` | HTTP server on `127.0.0.1:4317`, API routes, vanilla JS UI, CLI (`start`, `--port`, `--channel`, `--no-open`), tests |
 | Platforms library | `packages/platforms` | Channel discovery/config, channel CLI + upload/CDP tools (YouTube, Instagram, TikTok), stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
-| Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, generic CLIs and helper tools; parameterised by each channel's `pipeline.config.ts` |
-| Channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), `pipeline.config.ts` (format limits + brand templates), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki |
+| Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, default neutral look (`look/`), generic CLIs and helper tools; parameterised by each channel's `pipeline.config.ts` |
+| Channel template & generator | `templates/channel`, `packages/platforms/tools/channel` | `npm run channel:new -- <slug> "<Name>"` copies the neutral template (config, default look, channel wiki, 4-second dry-run sample), writes `channel.json`, generates neutral avatar/banner and refuses existing folders |
+| Example channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), `pipeline.config.ts` (format limits + brand templates), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki; creative content is not reusable |
 | Shared wiki | `wiki/` | OKF-v0.3 knowledge bundle shared by all channels (hooks, production, release, platforms, formats) |
-| Agent tooling | `.claude/` | Rules (scoped), skills (episode factory, promo), PreToolUse hook (security audit gate), settings |
+| Agent tooling | `.claude/` | Rules (scoped), channel-neutral skill (`episode-factory`) plus channel-specific skills, PreToolUse hook (security audit gate), settings |
 | Docs | `docs/` | `architecture/` (this), `superpowers/` (specs + plans for repo-wide changes) |
 
 Inside `packages/platforms` every component is a top-level folder and modules are imported via the
@@ -112,7 +113,7 @@ sequenceDiagram
 ```
 
 - Suggestions use the channel voice (`content/comments/voice.md`), the channel wiki voice/rules
-  and examples from `wiki/own-comments.md`.
+  and examples from the channel's `docs/wiki/factory/own-comments.md`.
 - Reply posting requires the channel's own token (YouTube) or account token (Instagram) or a
   logged-in Chrome profile on the channel CDP port (TikTok).
 - Rejected suggestions are appended to the history ledger for feedback.
@@ -128,10 +129,15 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 
 - Every channel has the same stage CLI shape; the scripts point to the generic CLIs in
   `packages/pipeline/cli/*` and run from the channel folder, which supplies `pipeline.config.ts`.
-- Looks (Remotion components, themes, fonts) are channel-specific; format parameters (duration
-  caps, shot counts, loop-back, motions, scenes on/off, Whisper language) and brand copy
-  (scaffold + upload sheet templates) live in `channels/<slug>/pipeline.config.ts`.
-- Human gates G1–G5 are enforced by the skills/rules, not by code.
+- New channels start from `templates/channel/` and the shared neutral look
+  `@youtube-factory/pipeline/look`; existing example channels keep their own Remotion looks.
+  `npm run test:new-channel` verifies the generator end to end (create, typecheck, test,
+  `episode:new`, `dry-run`) in a temporary folder and removes only that folder.
+- Format parameters (duration caps, shot counts, loop-back, motions, scenes on/off, Whisper
+  language) and brand copy (scaffold + upload sheet templates) live in
+  `channels/<slug>/pipeline.config.ts`.
+- Human gates G1–G5 are enforced by the skills/rules (channel-neutral
+  `.claude/skills/episode-factory/SKILL.md` plus channel-specific rules), not by code.
 
 ### 4. Release & platform automation
 
@@ -167,7 +173,9 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 
 | I want to… | Touch |
 |---|---|
-| add a channel | create `channels/<slug>/` with `channel.json` + `docs/wiki/`, add workspace entry if it has code |
+| add a channel | `npm run channel:new -- <slug> "<Name>"` (from root), then edit the generated look under `channels/<slug>/` |
+| change what new channels get | `templates/channel/` and `packages/platforms/tools/channel/new-channel.mjs` |
+| change the default look for new channels | `packages/pipeline/look/` |
 | change dashboard API/UI | `apps/dashboard/server.ts`, `page.{html,css,js}` + tests |
 | add/modify a platform collector | `packages/platforms/stats/` (+ tests) |
 | change comment reply behavior | `packages/platforms/comments/` |

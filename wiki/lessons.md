@@ -70,9 +70,9 @@ festgehalten — nicht nur im Chat.
 
 - [Ein Go für alle Plattformen](/multi-platform-release.md)
 - [TikTok-Release](/tiktok-release.md)
-- [Kommentare auf eigenen Videos](/own-comments.md)
+- [Kommentare auf eigenen Videos](../channels/pumper-papst/docs/wiki/factory/own-comments.md)
 - [Hook-Recherche und Hook-Bau](/hooks.md)
-- [Zuschauerwachstum — Predigt 007](/growth-007.md)
+- [Zuschauerwachstum — Predigt 007](../channels/pumper-papst/docs/wiki/factory/growth-007.md)
 - [Sounddesign in der Factory](/sound-design.md)
 - [Gemini-Bilder über Nano Banana (CDP)](/gemini-bilder.md)
 - [Timeline, Overlays und episode.json](/timeline-und-overlays.md)

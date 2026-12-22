@@ -7,7 +7,7 @@ sources:
   - id: dashboard-2026-12-19
     resource: repo:packages/platforms/stats/collect.ts
   - id: growth-007
-    resource: repo:wiki/growth-007.md
+    resource: repo:channels/pumper-papst/docs/wiki/factory/growth-007.md
   - id: hooks
     resource: repo:wiki/hooks.md
 generated:
