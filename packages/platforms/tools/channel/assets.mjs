@@ -22,12 +22,17 @@ const esc = (text) =>
 
 function initials(name) {
   const words = String(name ?? '')
-    .trim()
     .split(/\s+/)
-    .filter(Boolean);
+    .map((word) => [...word].filter((char) => /[\p{L}\p{N}]/u.test(char)))
+    .filter((chars) => chars.length > 0);
   if (words.length === 0) return 'C';
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  if (words.length === 1) return words[0].slice(0, 2).join('').toUpperCase();
   return `${words[0][0]}${words[1][0]}`.toUpperCase();
+}
+
+/** Shrinks long names so they stay inside YouTube's 1235 px banner safe area. */
+function bannerFontSize(name) {
+  return Math.min(118, Math.floor(1235 / ([...name].length * 0.75)));
 }
 
 export function avatarSvg(channel) {
@@ -45,7 +50,8 @@ export function avatarSvg(channel) {
 }
 
 export function bannerSvg(channel) {
-  const name = esc((channel.name || 'Channel').toUpperCase());
+  const title = (channel.name || 'Channel').toUpperCase();
+  const name = esc(title);
   const subtitle = esc(channel.tagline || channel.description || channel.handle || '');
   const rays = Array.from({ length: 7 }, (_, i) => {
     const x = 140 + i * 64;
@@ -59,7 +65,7 @@ export function bannerSvg(channel) {
   <rect x="110" y="250" width="1828" height="560" rx="42" fill="${THEME.surface}" stroke="${THEME.accent}" stroke-width="8"/>
   <text x="1024" y="500" text-anchor="middle"
     font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900"
-    font-size="118" fill="${THEME.text}" letter-spacing="2">${name}</text>
+    font-size="${bannerFontSize(title)}" fill="${THEME.text}" letter-spacing="2">${name}</text>
   <rect x="720" y="560" width="608" height="14" rx="7" fill="${THEME.accent}"/>
   <text x="1024" y="670" text-anchor="middle"
     font-family="Arial, Helvetica, sans-serif" font-weight="700"

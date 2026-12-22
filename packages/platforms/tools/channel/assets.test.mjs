@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
+import { avatarSvg, bannerSvg } from './assets.mjs';
 
 const CLI = resolve(import.meta.dirname, 'cli.mjs');
 const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
@@ -33,6 +34,20 @@ function runCli(root, args) {
     encoding: 'utf8',
   });
 }
+
+describe('channel art text', () => {
+  it('uses letters or digits as initials, not punctuation', () => {
+    expect(avatarSvg({ name: 'Tom\'s "Big" Show' })).toContain('>TB</text>');
+    expect(avatarSvg({ name: 'Solo' })).toContain('>SO</text>');
+    expect(avatarSvg({ name: '!!!' })).toContain('>C</text>');
+  });
+
+  it('shrinks long names on the banner', () => {
+    const size = (name) => Number(bannerSvg({ name }).match(/font-size="(\d+)"/)[1]);
+    expect(size('Demo')).toBe(118);
+    expect(size('A Really Long Channel Name')).toBeLessThan(70);
+  });
+});
 
 describe('channel assets', () => {
   it('creates neutral avatar and banner from the channel name and theme', () => {

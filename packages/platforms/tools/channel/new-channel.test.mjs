@@ -24,6 +24,29 @@ function runCli(root, args) {
   });
 }
 
+describe('channel template', () => {
+  const { scripts } = JSON.parse(readFileSync(join(TEMPLATE, 'package.json'), 'utf8'));
+
+  it('has every npm script that its README mentions', () => {
+    const root = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).scripts;
+    const readme = readFileSync(join(TEMPLATE, 'README.md'), 'utf8');
+    const names = [...readme.matchAll(/npm run ([\w:-]+)/g)].map((match) => match[1]);
+    expect(names).toContain('episode:release');
+    expect(names.filter((name) => !(name in scripts) && !(name in root))).toEqual([]);
+  });
+
+  it('covers the whole production flow with scripts whose files exist', () => {
+    for (const name of ['voice', 'captions', 'timeline', 'build', 'upload', 'release', 'tiktok']) {
+      expect(scripts).toHaveProperty([`episode:${name}`]);
+    }
+    const targets = Object.values(scripts).flatMap(
+      (command) => command.match(/\S+\.(?:ts|mjs)\b/g) ?? [],
+    );
+    const channel = join(REPO_ROOT, 'channels', 'any');
+    expect(targets.filter((target) => !existsSync(resolve(channel, target)))).toEqual([]);
+  });
+});
+
 describe('channel:new', () => {
   it('creates a renderable channel scaffold from the template', () => {
     const root = tempRepo();
