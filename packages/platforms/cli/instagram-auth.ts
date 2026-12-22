@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { createServer, type ServerResponse } from 'node:http';
 import { createInterface } from 'node:readline/promises';
+import { channelAccount } from '../channels/discover';
 import {
   buildAuthUrl,
   completeAuth,
@@ -10,19 +11,22 @@ import {
 } from '../instagram/auth';
 import { instagramPaths } from '../instagram/paths';
 
-const SETUP_HELP = `Instagram client file not found or invalid: %PATH%
+function setupHelp(clientFile: string, account: string): string {
+  const target = account ? `@${account}` : 'your Instagram account';
+  return `Instagram client file not found or invalid: ${clientFile}
 
 One-time setup in the Meta developer dashboard:
 1. Create an app at https://developers.facebook.com/apps and add the
-   "Instagram" product / Instagram Login for @pumperpapst.
-2. Add @pumperpapst (Professional/Business account) to the app and register
+   "Instagram" product / Instagram Login for ${target}.
+2. Add ${target} (Professional/Business account) to the app and register
    the redirect URI below under the Instagram Login OAuth settings.
-3. Copy the Instagram App ID and App Secret into %PATH%:
+3. Copy the Instagram App ID and App Secret into ${clientFile}:
    { "instagramAppId": "...", "instagramAppSecret": "...", "redirectUri": "http://127.0.0.1:8723/callback" }
    If Meta rejects an HTTP loopback redirect URI, register an HTTPS URI
    (e.g. https://localhost:8723/callback) and run: npm run instagram:auth -- --manual
 Then run: npm run instagram:auth
 `;
+}
 
 function send(res: ServerResponse, status: number, html: string): void {
   res.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -37,7 +41,7 @@ async function main(): Promise<void> {
   try {
     client = readClientFile(paths.clientFile);
   } catch (error) {
-    console.error(SETUP_HELP.replaceAll('%PATH%', paths.clientFile));
+    console.error(setupHelp(paths.clientFile, channelAccount(process.cwd(), 'instagram')));
     throw error;
   }
 

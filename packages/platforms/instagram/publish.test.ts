@@ -164,6 +164,28 @@ describe('preflightEpisode', () => {
         ?.containerId,
     ).toBe('CONTAINER1');
   });
+
+  it('names the Instagram account from channel.json in an unresolved intent error', () => {
+    const fixture = makeFixture();
+    writeFileSync(
+      join(fixture.root, 'channel.json'),
+      JSON.stringify({
+        slug: 'custom-channel',
+        name: 'Custom',
+        handle: '@fallback',
+        instagram: { account: 'customaccount', status: 'done' },
+      }),
+    );
+    writeHistory(fixture, [intentRecord()]);
+    let message = '';
+    try {
+      preflightEpisode('001', { root: fixture.root });
+    } catch (error) {
+      message = error instanceof Error ? error.message : String(error);
+    }
+    expect(message).toContain('@customaccount');
+    expect(message).not.toContain('@pumperpapst');
+  });
 });
 
 interface Harness {

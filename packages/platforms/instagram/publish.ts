@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { episodePaths, resolveEpisodeFolder } from '@youtube-factory/pipeline/episodes/paths';
+import { channelAccount } from '../channels/discover';
 import { createInstagramClient, type InstagramClient, type InstagramMedia } from './api';
 import { ensureTokenStore, fetchMe } from './auth';
 import { parseInstagramCaption } from './caption';
@@ -64,8 +65,10 @@ export function preflightEpisode(
       );
     }
     if (status.unresolvedIntent) {
+      const account = channelAccount(root, 'instagram');
+      const profile = account ? `@${account}` : 'the channel Instagram profile';
       throw new Error(
-        `episode ${id} has an unresolved publish attempt (container ${status.unresolvedIntent.containerId}). Check @pumperpapst; if the Reel is not there, rerun with --allow-repost.`,
+        `episode ${id} has an unresolved publish attempt (container ${status.unresolvedIntent.containerId}). Check ${profile}; if the Reel is not there, rerun with --allow-repost.`,
       );
     }
   }

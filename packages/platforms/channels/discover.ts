@@ -77,6 +77,26 @@ export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult 
   return { channels, errors };
 }
 
+export type ChannelAccountPlatform = 'instagram' | 'tiktok' | 'youtube';
+
+/** Reads the platform account (or handle) from `<root>/channel.json`; '' if unavailable. */
+export function channelAccount(root: string, platform: ChannelAccountPlatform): string {
+  try {
+    const channel = loadProjectChannel(root || '.');
+    const raw: unknown =
+      platform === 'instagram'
+        ? channel.config.instagram?.account
+        : platform === 'tiktok'
+          ? channel.config.tiktok?.account
+          : channel.config.youtube?.handle;
+    return String(raw ?? channel.handle ?? '')
+      .trim()
+      .replace(/^@/, '');
+  } catch {
+    return '';
+  }
+}
+
 export function loadProjectChannel(projectRoot: string): ChannelInfo {
   const root = resolve(projectRoot);
   const rootConfig = join(root, 'channel.json');
