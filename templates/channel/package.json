@@ -1,0 +1,35 @@
+{
+  "name": "__SLUG__",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "__NAME_JSON__ — YouTube Factory channel",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dry-run": "tsx ../../packages/pipeline/cli/dry-run.ts",
+    "episode:new": "tsx ../../packages/pipeline/cli/episode-new.ts",
+    "dashboard": "tsx ../../apps/dashboard/cli.ts --channel __SLUG__",
+    "channel:list": "node ../../packages/platforms/tools/channel/cli.mjs list",
+    "channel:launch": "node ../../packages/platforms/tools/channel/cli.mjs launch",
+    "channel:check": "node ../../packages/platforms/tools/channel/cli.mjs check",
+    "channel:setup": "node ../../packages/platforms/tools/channel/cli.mjs setup",
+    "channel:assets": "node ../../packages/platforms/tools/channel/cli.mjs assets"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@youtube-factory/pipeline": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

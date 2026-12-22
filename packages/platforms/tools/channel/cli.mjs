@@ -236,8 +236,9 @@ async function cmdSetup() {
 async function cmdAssets() {
   const slugs = positional();
   const targets = slugs.length ? slugs : listChannelSlugs();
+  const force = rest.includes('--force');
   for (const slug of targets) {
-    const assets = await generateAssets(slug);
+    const assets = await generateAssets(slug, { force });
     const brief = writeBrief(slug);
     console.log(`${slug}: ${assets.avatar} | ${assets.banner} | ${brief}`);
   }
@@ -258,7 +259,7 @@ try {
   launch <slug> --site <site>    start the channel Chrome (instagram|tiktok|youtube|brief)
   check [slug]                   CDP reachability + login status per platform
   setup <slug> [--platform p]    human-in-the-loop account setup wizard
-  assets <slug>                  regenerate avatar/banner + setup brief
+  assets <slug> [--force]        generate avatar/banner + setup brief (refuses to overwrite without --force)
   env <slug>                     print upload-tool env variables`);
     if (command) process.exit(1);
   }

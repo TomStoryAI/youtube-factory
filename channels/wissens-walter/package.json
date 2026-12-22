@@ -31,7 +31,7 @@
     "channel:launch": "node ../../packages/platforms/tools/channel/cli.mjs launch",
     "channel:check": "node ../../packages/platforms/tools/channel/cli.mjs check",
     "channel:setup": "node ../../packages/platforms/tools/channel/cli.mjs setup",
-    "channel:assets": "node ../../packages/platforms/tools/channel/cli.mjs assets",
+    "channel:assets": "node tools/assets.mjs",
     "gemini:check": "node ../../packages/pipeline/tools/gemini-cdp/check.mjs",
     "dashboard": "tsx ../../apps/dashboard/cli.ts --channel wissens-walter"
   },

@@ -38,9 +38,17 @@ describe('channel config', () => {
     });
     expect(created.cdpPort).toBe(9231);
     expect(created.cdpPort).toBeGreaterThanOrEqual(9230);
-    expect(created.profileDir).toContain('.chrome-profiles');
+    expect(created.profileDir).toBeUndefined();
+    expect(created.youtube.profileDir).toBeUndefined();
     expect(created.handle).toBe('@testkanal');
     expect(created.youtube.useSharedGoogleProfile).toBe(true);
+    expect(created.youtube.status).toBe('todo');
+    expect(created.instagram.status).toBe('todo');
+    expect(created.tiktok.status).toBe('todo');
+
+    const ig = platformSession(created, 'instagram', {});
+    expect(ig.profileDir).toContain('.chrome-profiles');
+    expect(ig.profileDir).toContain('test-kanal');
   });
 
   it('routes YouTube through the shared Google profile and IG/TikTok through the channel profile', () => {

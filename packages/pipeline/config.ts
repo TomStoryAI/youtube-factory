@@ -21,7 +21,7 @@ export interface ScaffoldTemplates {
  */
 export interface BrandConfig {
   name: string;
-  language: 'de' | 'en';
+  language: string;
   episodeLabel: string;
   scaffold(input: ScaffoldInput): ScaffoldTemplates;
   uploadSheet(plan: EpisodePlan): string;
