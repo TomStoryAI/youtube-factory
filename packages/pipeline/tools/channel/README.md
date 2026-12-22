@@ -33,8 +33,10 @@ node tools/channel/cli.mjs env <slug>             # env vars for the upload tool
 The setup wizard prints a `HUMAN STEP` banner, opens the right page in the right
 Chrome window and waits for ENTER. Login detection uses cookies (`sessionid` for
 Instagram/TikTok, `SID` for Google). The upload tools (`tools/*-upload/upload.mjs`)
-read the active channel from `channels/<slug>/channel.json` (`CHANNEL` env var,
-default `wissens-walter`); `IG_*`/`TT_*`/`YT_*` env vars still override.
+run from inside the channel folder (`cd channels/<slug>`) and read that channel's
+`channel.json`; `CHANNEL` may repeat the folder's slug but an upload stops if it
+names a different channel. `IG_*`/`TT_*`/`YT_*` env vars still override session
+settings.
 
 ## Ports & profiles
 

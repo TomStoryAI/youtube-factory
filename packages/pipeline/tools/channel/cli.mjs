@@ -3,10 +3,10 @@
 //
 //   npm run channel:list
 //   node tools/channel/cli.mjs new <slug> "<Name>" [--handle <handle>] [--port 9231]
-//   npm run channel:launch -- wissens-walter --site instagram|tiktok|youtube|brief
-//   npm run channel:check -- wissens-walter
-//   npm run channel:setup -- wissens-walter [--platform youtube|instagram|tiktok]
-//   npm run channel:assets -- wissens-walter
+//   npm run channel:launch -- <slug> --site instagram|tiktok|youtube|brief
+//   npm run channel:check -- <slug>
+//   npm run channel:setup -- <slug> [--platform youtube|instagram|tiktok]
+//   npm run channel:assets -- <slug>
 //   node tools/channel/cli.mjs env <slug>
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,6 +31,7 @@ import {
   nextFreePort,
   platformSession,
   REPO_ROOT,
+  resolveChannelSlug,
   saveChannel,
 } from './config.mjs';
 import { runSetup } from './setup.mjs';
@@ -123,7 +124,8 @@ async function cmdNew() {
 }
 
 async function cmdLaunch() {
-  const [slug = 'wissens-walter'] = positional();
+  const [slugArg] = positional();
+  const slug = slugArg ?? resolveChannelSlug({ env: process.env, cwd: process.cwd() });
   const site = arg('site', 'brief');
   const channel = loadChannel(slug);
   const brief = writeBrief(slug);
@@ -207,7 +209,8 @@ async function cmdCheck() {
 }
 
 function cmdEnv() {
-  const [slug = 'wissens-walter'] = positional();
+  const [slugArg] = positional();
+  const slug = slugArg ?? resolveChannelSlug({ env: process.env, cwd: process.cwd() });
   const channel = loadChannel(slug);
   const ig = platformSession(channel, 'instagram');
   const tt = platformSession(channel, 'tiktok');
@@ -224,7 +227,8 @@ function cmdEnv() {
 }
 
 async function cmdSetup() {
-  const [slug = 'wissens-walter'] = positional();
+  const [slugArg] = positional();
+  const slug = slugArg ?? resolveChannelSlug({ env: process.env, cwd: process.cwd() });
   const platform = arg('platform');
   await runSetup(slug, { platforms: platform ? [platform] : undefined });
 }

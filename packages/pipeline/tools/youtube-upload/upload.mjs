@@ -23,9 +23,16 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
+import { assertYoutubeChannelId, resolveUploadChannel } from '../channel/upload-guard.mjs';
 
 const ROOT = process.cwd();
-const CHANNEL = loadChannel();
+let CHANNEL_SLUG;
+try {
+  CHANNEL_SLUG = resolveUploadChannel({ cwd: ROOT, env: process.env });
+} catch (error) {
+  fail(error.message);
+}
+const CHANNEL = loadChannel(CHANNEL_SLUG);
 const YT_SESSION = platformSession(CHANNEL, 'youtube');
 const CDP_PORT = String(YT_SESSION.port);
 const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
@@ -136,7 +143,12 @@ if (meta.title.length > 100) fail(`title is ${meta.title.length} chars (max 100)
 const description =
   [...meta.description].length > 5000 ? meta.description.slice(0, 5000) : meta.description;
 
-const channelId = meta.channelId ?? CHANNEL.youtube?.channelId;
+let channelId;
+try {
+  channelId = assertYoutubeChannelId({ metaChannelId: meta.channelId, channel: CHANNEL });
+} catch (error) {
+  fail(error.message);
+}
 if (!channelId) {
   fail(
     `no YouTube channel id: set channels/${CHANNEL.slug}/channel.json → youtube.channelId ` +

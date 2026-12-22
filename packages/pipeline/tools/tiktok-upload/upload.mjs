@@ -26,9 +26,22 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
+import {
+  assertTiktokConfigAccount,
+  pickTiktokHandle,
+  resolveTiktokAccount,
+  resolveUploadChannel,
+} from '../channel/upload-guard.mjs';
 
 const ROOT = process.cwd();
-const TT_SESSION = platformSession(loadChannel(), 'tiktok');
+let CHANNEL_SLUG;
+try {
+  CHANNEL_SLUG = resolveUploadChannel({ cwd: ROOT, env: process.env });
+} catch (error) {
+  fail(error.message);
+}
+const CHANNEL = loadChannel(CHANNEL_SLUG);
+const TT_SESSION = platformSession(CHANNEL, 'tiktok');
 const CDP_PORT = String(TT_SESSION.port);
 const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
 const PROFILE_DIR = TT_SESSION.profileDir;
@@ -65,8 +78,7 @@ const norm = (s) =>
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .trim();
 
-function configuredAccount() {
-  if (process.env.TT_ACCOUNT) return process.env.TT_ACCOUNT.replace(/^@/, '');
+function configFileAccount() {
   if (existsSync(CONFIG)) {
     try {
       const raw = JSON.parse(readFileSync(CONFIG, 'utf8'));
@@ -74,7 +86,7 @@ function configuredAccount() {
         return raw.account.trim().replace(/^@/, '');
       }
     } catch {
-      // fall through to detection
+      // treat an unreadable config as absent
     }
   }
   return '';
@@ -210,7 +222,6 @@ async function checkLoggedIn(page) {
 }
 
 async function detectAccount(page) {
-  const fromConfig = configuredAccount();
   const handles = await page
     .evaluate(() => {
       const out = [];
@@ -226,10 +237,7 @@ async function detectAccount(page) {
       return out;
     })
     .catch(() => []);
-  if (fromConfig) return fromConfig;
-  const profileLink = handles.find((h) => /profil|profile/i.test(h.text) || h.hasImg);
-  if (profileLink) return profileLink.handle;
-  return handles[0]?.handle ?? '';
+  return pickTiktokHandle(handles);
 }
 
 async function loginFlow() {
@@ -457,7 +465,13 @@ if (!force) {
   }
 }
 
-const account = configuredAccount();
+const fileAccount = configFileAccount();
+try {
+  assertTiktokConfigAccount({ configAccount: fileAccount, channel: CHANNEL, configPath: CONFIG });
+} catch (error) {
+  fail(error.message);
+}
+const account = TT_SESSION.account || fileAccount;
 console.log(`[meta] episode ${episodeArg} (${slug || 'no-slug'})`);
 console.log(
   `[meta] account ${account ? `@${account}` : '(wird beim Upload erkannt)'} | video ${videoFile} | AI label ON`,
@@ -483,11 +497,13 @@ try {
       `nicht bei TikTok angemeldet (${state.reason}) - bitte zuerst im Chrome-Fenster anmelden: npm run episode:tiktok -- --login`,
     );
   }
-  let handle = account || (await detectAccount(page));
-  if (!handle)
-    console.warn(
-      '[warn] TikTok-Handle konnte nicht erkannt werden - Permalink wird aus der Seite gelesen',
-    );
+  const detected = await detectAccount(page);
+  let handle;
+  try {
+    handle = resolveTiktokAccount({ expected: account, detected });
+  } catch (error) {
+    fail(error.message);
+  }
   console.log(`[account] ${handle ? `@${handle}` : '(unbekannt)'}`);
 
   // Baseline video links on the profile to identify the new post afterwards.

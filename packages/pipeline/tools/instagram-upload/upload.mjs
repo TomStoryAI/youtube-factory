@@ -23,9 +23,16 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
+import { resolveUploadChannel } from '../channel/upload-guard.mjs';
 
 const ROOT = process.cwd();
-const IG_SESSION = platformSession(loadChannel(), 'instagram');
+let CHANNEL_SLUG;
+try {
+  CHANNEL_SLUG = resolveUploadChannel({ cwd: ROOT, env: process.env });
+} catch (error) {
+  fail(error.message);
+}
+const IG_SESSION = platformSession(loadChannel(CHANNEL_SLUG), 'instagram');
 const CDP_PORT = String(IG_SESSION.port);
 const CDP_HTTP = `http://127.0.0.1:${CDP_PORT}`;
 const PROFILE_DIR = IG_SESSION.profileDir;

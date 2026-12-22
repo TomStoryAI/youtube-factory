@@ -9,7 +9,7 @@
 //   TT_CDP_PORT / TT_CDP_PROFILE / TT_ACCOUNT, CHROME_PATH.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 
 function findRepoRoot() {
   let dir = resolve(import.meta.dirname);
@@ -33,7 +33,6 @@ export const REPO_ROOT = process.env.YOUTUBE_FACTORY_ROOT
   ? resolve(process.env.YOUTUBE_FACTORY_ROOT)
   : findRepoRoot();
 export const CHANNELS_DIR = resolve(REPO_ROOT, 'channels');
-export const DEFAULT_CHANNEL = process.env.CHANNEL ?? 'wissens-walter';
 
 /** Chrome profiles for channel sessions live at the repo root (outside any channel). */
 export function profileRoot() {
@@ -58,7 +57,36 @@ export function listChannelSlugs() {
     .sort();
 }
 
-export function loadChannel(slug = process.env.CHANNEL ?? DEFAULT_CHANNEL) {
+/** Slug of the `channels/<slug>` folder that contains `cwd`, or '' if none does. */
+export function channelSlugFromCwd(cwd = process.cwd()) {
+  const target = resolve(cwd);
+  for (const slug of listChannelSlugs()) {
+    const rel = relative(channelDir(slug), target);
+    if (rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))) {
+      return slug;
+    }
+  }
+  return '';
+}
+
+/**
+ * Resolves the channel slug: explicit slug, then `CHANNEL`, then the channel
+ * folder containing `cwd`. Throws with the valid slugs if none applies.
+ */
+export function resolveChannelSlug({ slug, env = process.env, cwd = process.cwd() } = {}) {
+  if (slug && String(slug).trim()) return String(slug).trim();
+  const fromEnv = (env.CHANNEL ?? '').trim();
+  if (fromEnv) return fromEnv;
+  const fromCwd = channelSlugFromCwd(cwd);
+  if (fromCwd) return fromCwd;
+  const valid = listChannelSlugs();
+  throw new Error(
+    `cannot resolve channel from ${resolve(cwd)} — run inside channels/<slug> or set CHANNEL. ` +
+      `Valid channels: ${valid.length ? valid.join(', ') : '(none)'}`,
+  );
+}
+
+export function loadChannel(slug = resolveChannelSlug({ env: process.env, cwd: process.cwd() })) {
   const file = channelFile(slug);
   if (!existsSync(file)) {
     throw new Error(

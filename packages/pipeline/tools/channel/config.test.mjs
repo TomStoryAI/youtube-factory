@@ -1,5 +1,14 @@
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { channelFile, listChannelSlugs, newChannelTemplate, platformSession } from './config.mjs';
+import {
+  channelDir,
+  channelFile,
+  listChannelSlugs,
+  newChannelTemplate,
+  platformSession,
+  REPO_ROOT,
+  resolveChannelSlug,
+} from './config.mjs';
 
 const channel = {
   slug: 'wissens-walter',
@@ -62,5 +71,36 @@ describe('channel config', () => {
     expect(ig).toEqual({ port: 9999, profileDir: 'X', account: 'other' });
     const yt = platformSession(channel, 'youtube', { YT_CDP_PORT: '9333' });
     expect(yt.port).toBe(9333);
+  });
+
+  it('resolves every channel folder and nested folders from cwd', () => {
+    const slugs = listChannelSlugs();
+    expect(slugs).toEqual(
+      expect.arrayContaining(['pumper-papst', 'wissens-walter', 'deepbuildlab']),
+    );
+    for (const slug of slugs) {
+      expect(resolveChannelSlug({ cwd: channelDir(slug), env: {} })).toBe(slug);
+      expect(
+        resolveChannelSlug({
+          cwd: join(channelDir(slug), 'episodes', '001-test', 'work'),
+          env: {},
+        }),
+      ).toBe(slug);
+    }
+  });
+
+  it('prefers explicit slug, then CHANNEL, then cwd', () => {
+    const cwd = channelDir('wissens-walter');
+    expect(
+      resolveChannelSlug({ slug: 'pumper-papst', env: { CHANNEL: 'deepbuildlab' }, cwd }),
+    ).toBe('pumper-papst');
+    expect(resolveChannelSlug({ env: { CHANNEL: 'deepbuildlab' }, cwd })).toBe('deepbuildlab');
+    expect(resolveChannelSlug({ env: {}, cwd })).toBe('wissens-walter');
+  });
+
+  it('throws at the repo root and lists the valid slugs', () => {
+    expect(() => resolveChannelSlug({ env: {}, cwd: REPO_ROOT })).toThrow(
+      /deepbuildlab, pumper-papst, wissens-walter/,
+    );
   });
 });
