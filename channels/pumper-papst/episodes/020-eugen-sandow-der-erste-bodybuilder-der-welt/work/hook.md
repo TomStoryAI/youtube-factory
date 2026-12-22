@@ -1,4 +1,4 @@
-# Hook-Brief — Predigt 009 (Eugen Sandow — Der erste Bodybuilder der Welt)
+# Hook-Brief — Predigt 020 (Eugen Sandow — Der erste Bodybuilder der Welt)
 
 - **Titel/Arbeitstitel:** Eugen Sandow — Der erste Bodybuilder der Welt
 - **Der eine absurde/verbotene/schockierende Moment:** Der erste Bodybuilder der Welt war ein Deutscher — Friedrich Wilhelm Müller, bekannt als Eugen Sandow. Er ging nach London, besiegte den stärksten Mann Englands, war nicht groß, nur perfekt gebaut, und trat in einem beleuchteten Kasten in Leopardenfell auf. Auf seiner Brust stand ein Podest mit drei Pferden. Nebenbei verkaufte er Kakao mit 26 Prozent Protein. 1901 richtete er den ersten Bodybuilding-Wettkampf der Welt aus — im Royal Albert Hall vor 15.000 Menschen, in der Jury der Erfinder von Sherlock Holmes. Der Sieger bekam eine goldene Statue von Sandow. Und der Mr. Olympia gewinnt bis heute diese Statue. **Der erste Bodybuilder der Welt. Keine Pose. Nur Hingabe. Wheymen.**

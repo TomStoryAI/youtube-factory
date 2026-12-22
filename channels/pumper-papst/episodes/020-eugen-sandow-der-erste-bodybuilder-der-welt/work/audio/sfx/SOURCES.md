@@ -31,7 +31,7 @@ Same pipeline: CC0 from Freesound via the Openverse API, trimmed/faded, peak-nor
 | strain-groan | UEGH.mp3 | nomiqbomi | 0.9 s | CC0 1.0 | https://freesound.org/people/nomiqbomi/sounds/578527 |
 | cult-chant | Low chant.wav | adharca | 4.5 s | CC0 1.0 | https://freesound.org/people/adharca/sounds/319253 |
 
-## Zusaetzliche Cues Predigt 009 (2026-12-21)
+## Zusaetzliche Cues Predigt 020 (2026-12-21)
 
 Aus Predigt 008 (CC0 1.0, Freesound) uebernommen.
 
