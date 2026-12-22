@@ -106,7 +106,7 @@ eigenständige Mikro-Predigt mit „Gott sprach zu …"-Hook.
 
 Baseline sind 004/005 (die beiden letzten Veröffentlichungen) sowie 001 als
 Best Case. Details, Schwellen und Prüfbefehl stehen in
-[`episodes/007-jona-und-das-cardio/work/success.md`](../channels/pumper-papst/episodes/007-jona-und-das-cardio/work/success.md).
+[`episodes/007-jona-und-das-cardio/work/success.md`](../../../episodes/007-jona-und-das-cardio/work/success.md).
 Kurz, 72 h nach Veröffentlichung über `collectDashboard()`:
 
 - **TikTok:** > 400 Views (raus aus dem 231–256-Seed-Pool) **und** Like-Rate ≥ 6,0 % (zurück auf 001–003-Niveau).

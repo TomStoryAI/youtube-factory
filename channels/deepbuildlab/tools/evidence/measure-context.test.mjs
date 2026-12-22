@@ -56,14 +56,20 @@ describe('writeSandboxes', () => {
   it('writes CLAUDE.md and wiki files in both sandboxes with the fat CLAUDE.md larger', () => {
     const root = mkdtempSync(join(tmpdir(), 'measure-sandbox-'));
     try {
-      const repoWiki = join(root, 'repo-wiki');
+      const repoRoot = join(root, 'repo');
+      const repoWiki = join(repoRoot, 'wiki');
+      const channelFactory = join(repoRoot, 'channels', 'pumper-papst', 'docs', 'wiki', 'factory');
       mkdirSync(repoWiki, { recursive: true });
+      mkdirSync(channelFactory, { recursive: true });
       writeFileSync(
         join(repoWiki, 'index.md'),
-        '# Index\n\n* [Hooks](hooks.md)\n* [Marketing](marketing-100k.md)\n* [Context](context-und-token-sparen.md)\n',
+        '# Index\n\n* [Hooks](hooks.md)\n* [Context](context-und-token-sparen.md)\n',
       );
       writeFileSync(join(repoWiki, 'hooks.md'), '# Hooks\n\nHook research and patterns.\n');
-      writeFileSync(join(repoWiki, 'marketing-100k.md'), '# Marketing\n\nRetention and series.\n');
+      writeFileSync(
+        join(channelFactory, 'marketing-100k.md'),
+        '# Marketing\n\nRetention and series.\n',
+      );
       writeFileSync(
         join(repoWiki, 'context-und-token-sparen.md'),
         '# Context\n\nRead only the page you need.\n',
@@ -71,7 +77,7 @@ describe('writeSandboxes', () => {
 
       const thinDir = join(root, 'thin');
       const fatDir = join(root, 'fat');
-      const sizes = writeSandboxes({ thinDir, fatDir, repoWikiDir: repoWiki });
+      const sizes = writeSandboxes({ thinDir, fatDir, repoRoot });
 
       for (const dir of [thinDir, fatDir]) {
         expect(existsSync(join(dir, 'CLAUDE.md'))).toBe(true);

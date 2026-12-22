@@ -273,24 +273,22 @@ it('parses structuredOutput, trims and caps suggestion text', () => {
   expect(parsed.errors).toEqual({});
 });
 
-it('builds the system prompt from wiki voice rules without frontmatter', () => {
+it('builds the system prompt from the channel wiki without frontmatter', () => {
   const root = tempRoot();
   mkdirSync(join(root, 'docs', 'wiki', 'voice'), { recursive: true });
-  mkdirSync(join(root, 'shared-wiki'), { recursive: true });
+  mkdirSync(join(root, 'docs', 'wiki', 'factory'), { recursive: true });
   writeFileSync(
     join(root, 'docs', 'wiki', 'voice', 'tone.md'),
     '---\ntype: Humor Rule\n---\nWheymen ist der Ton.\n',
   );
   writeFileSync(
-    join(root, 'shared-wiki', 'own-comments.md'),
+    join(root, 'docs', 'wiki', 'factory', 'own-comments.md'),
     '---\ntype: own\n---\n# Eigene\n\n## Beispiele aus der Praxis\n\nGenesis 1337\n\n## Andere\n\nIgnoriert\n',
   );
 
-  const sharedWikiDir = join(root, 'shared-wiki');
   const prompt = buildSystemPrompt({
     channelName: 'Pumper Papst',
     projectRoot: root,
-    sharedWikiDir,
   });
   expect(prompt).toContain('Pumper Papst');
   expect(prompt).toContain('Wheymen');
@@ -303,7 +301,6 @@ it('builds the system prompt from wiki voice rules without frontmatter', () => {
     buildSystemPrompt({
       channelName: 'Pumper Papst',
       projectRoot: 'does/not/exist',
-      sharedWikiDir,
     }),
   ).toContain('Pumper Papst');
   expect(commentKey('youtube', 'c1')).toBe('youtube:c1');
@@ -317,7 +314,6 @@ it('appends the per-channel voice file to the system prompt', () => {
   const prompt = buildSystemPrompt({
     channelName: 'Pumper Papst',
     projectRoot: root,
-    sharedWikiDir: join(root, 'no-shared-wiki'),
   });
   expect(prompt).toContain('Trockener Prediger-Ton');
 });
@@ -327,7 +323,6 @@ it('builds a generic prompt for another channel without voice or wiki files', ()
   const prompt = buildSystemPrompt({
     channelName: 'Wissens-Walter',
     projectRoot: root,
-    sharedWikiDir: join(root, 'no-shared-wiki'),
   });
   expect(prompt).toContain('Wissens-Walter');
   expect(prompt).not.toContain('Pumper Papst');

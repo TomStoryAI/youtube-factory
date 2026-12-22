@@ -6,8 +6,9 @@
 
 - Rules live in `.claude/rules/` (`channels.md`, `factory.md`, `git-push.md`, `secrets.md`,
   `wiki.md`); they are loaded by path scope.
-- Project skills: `pumper-papst-factory` (episode production from script to QA-passing MP4) and
-  `pumper-papst-promo` (channel-voice comment promotion). Both defer to `wiki/` for learnings.
+- Project skills: `episode-factory` (channel-neutral episode production with gates G1–G5),
+  `pumper-papst-factory` (Pumper Papst episode rules from script to QA-passing MP4) and
+  `pumper-papst-promo` (channel-voice comment promotion). All defer to `wiki/` for learnings.
 - A `PreToolUse` hook (`.claude/hooks/security-audit-gate.mjs`) blocks `git push` until a passed
   security audit is recorded for the current `HEAD`:
   `node .claude/hooks/security-audit-gate.mjs --pass` after running the `security-review` skill.

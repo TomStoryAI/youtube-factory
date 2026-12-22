@@ -5,7 +5,7 @@
 
 ## 48-h gate — retention
 
-- YouTube: **Avg. viewed ≥ 80 %** (shared gate from `wiki/marketing-100k.md`).
+- YouTube: **Avg. viewed ≥ 80 %** (gate from `channels/pumper-papst/docs/wiki/factory/marketing-100k.md`).
 - TikTok (if connected): Completion ≥ 50 %.
 - Instagram (if connected): Shares ≥ 3 %.
 
@@ -23,7 +23,7 @@
 - **After 3 shorts:** ≥ 2 of 3 pass the retention gate → SCALE template (next 3 shorts,
   set up IG/TikTok accounts, test a 61-s version); 1 of 3 → ITERATE on exactly one factor;
   0 of 3 → rethink template/hook concept (channel decision after 4 weeks / 12 episodes,
-  per `wiki/format-strategy.md`).
+  per `channels/wissens-walter/docs/wiki/format-strategy.md`).
 
 ## Recorded 48-h numbers (fill after release)
 

@@ -66,4 +66,4 @@ Vorgabe des Menschen vom 2026-12-16: „you should also respond to comments."
 - Auf „Genesis 1337 - Broses 67: ‚Muss nicht schmecke, muss wirke'":
   „So steht es geschrieben. Genesis 1337, Vers 67."
 
-Siehe auch [Ton](../channels/pumper-papst/docs/wiki/voice/tone.md) und [Kommentar-Form](../channels/pumper-papst/docs/wiki/voice/comment-format.md).
+Siehe auch [Ton](../voice/tone.md) und [Kommentar-Form](../voice/comment-format.md).

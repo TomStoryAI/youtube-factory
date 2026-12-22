@@ -2,6 +2,39 @@
 
 ## 2026-12-22
 
+**Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei
+Plattformen veröffentlicht: YouTube
+https://www.youtube.com/shorts/1h4nSFIBogA (oEmbed 200, API `public`/`processed`;
+Playlist „Die Fibel", angepinnter Kommentar mit Link zu Predigt 008, Cover aus
+Shot 01 — `post-release` 4/4 ok), Instagram
+https://www.instagram.com/pumperpapst/reel/DhQKxxpIYzR/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7722122096901426454 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. YouTube-Upload-Tool
+hing wegen eines versteckten „Wird hochgeladen…"-Spans; Studio-Dialog manuell
+abgeschlossen (Weiter → Vorabprüfung → Sichtbarkeit → Öffentlich →
+Veröffentlichen). Lektion in
+[Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md).
+
+**Analyse** TikTok-Durchbruch: Predigt 007 „Jona und das Cardio" (730 Views)
+und 008 „Bresus" (704 Views) brachen erstmals aus dem Seed-Pool aus (vorher
+232–258). 007 („Gott sprach zu Jona: ‚Jona. Cardio.'") ist auch auf YouTube
+stark (169 Views / 10 Likes). Nächster Engpass ist die Like-Rate (1,0–1,4 %
+gegen 6,1–7,6 % bei 001–003). Siehe [Kanal-Analyse 2026-12-22](factory/analyse-2026-12-22.md).
+
+**Produktion** Eugen Sandow (Leopardenfell, historische Test-Episode) auf
+Wunsch des Menschen von Predigt 009 auf **Predigt 020** verschoben (Ordner,
+Plan, Skript-/Hook-/Upload-Pfade, Sandow-Character-Sheet angepasst). Neue
+Predigt 009: „David und der erste Sleeper Build" — zurück zu Church Humor,
+Hook „Gott sprach zu David: ‚David. Sleeper Build.'", Skript V1 und
+Charakter-Sheet-Prompts (David, Goliath) angelegt; G1 wartet auf „script ok".
+
+**Struktur** Kanalspezifische Seiten aus dem geteilten Wiki übernommen:
+[Zuschauerwachstum — Predigt 007](factory/growth-007.md),
+[Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md),
+[Kanal-Analyse 2026-12-22](factory/analyse-2026-12-22.md),
+[Marketing-Strategie 100k Views](factory/marketing-100k.md) und
+[Kommentare auf eigenen Videos](factory/own-comments.md). Links und `repo:`-Quellen angepasst.
+
 **Struktur** `repo:`-Quellen bereinigt: lokale, nicht getrackte `content/promo/history.jsonl`-
 Verweise entfernt bzw. auf getrackte Queue/Config umgestellt; verschobene Promo-/Instagram-/
 CLI-Pfade nach `packages/platforms/` aktualisiert. Wiki-Prüfung läuft jetzt zentral über
@@ -94,7 +127,7 @@ wiederholen, „Und siehe:"/„Siehe:" nie wieder verwenden. In Predigt 008
 Magerquark statt Rind, „Und da war er. Bresus." / „Bresus sollte der krasseste
 Bodybuilder aller Zeiten werden." `draft`.
 
-**Konzept** [Kanal-Analyse 2026-12-20](../../../../wiki/analyse-2026-12-20.md)
+**Konzept** [Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „neue analyse der
 shorts videos. wie läuft der kanal im vergleich zu allen anderen. werden wir
 jemals geld einnehmen?" — Frische Zahlen (`collectDashboard`, 12:15 UTC):
@@ -110,7 +143,7 @@ erster Euro über Sponsoring ab 5k–10k Followern. Gates 31.01. und 31.03.2027.
 
 ## 2026-12-19
 
-**Konzept** [Marketing-Strategie 100k Views](../../../../wiki/marketing-100k.md)
+**Konzept** [Marketing-Strategie 100k Views](factory/marketing-100k.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „Ich will dass du
 für pumperpapst wie ein marketing experte denkst. wir haben schon einige
 shorts wie kiregen wir 100tausende views da drauf??" — Kurzurteil: das
@@ -153,7 +186,7 @@ contact is ready always open in browser" → Kontaktbogen
 (`episodes/<id>-<slug>/work/shots/contact.html`) nach `npm run contact -- <id>`
 sofort im Browser öffnen. `draft`.
 
-**Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
+**Konzept** [Zuschauerwachstum — Predigt 007](factory/growth-007.md) angelegt:
 View-Analyse 001–005 über alle Plattformen (collectDashboard, 12:20 UTC).
 Befund: 001 (direkter Gottesspruch, 58 s) ist der einzige Ausreißer (YouTube 181
 Views, Instagram 1058 Views / 33 Shares); 004/005 fallen auf 0 IG-Shares und
@@ -275,7 +308,7 @@ dass Lessons ins Wiki gehören. `draft`.
 (ein G5-„go“ lädt YouTube, Instagram und TikTok nacheinander hoch und
 berichtet Links für alle drei), [TikTok-Release](../../../../wiki/tiktok-release.md)
 (QR-Login, Caption erst nach Upload-Ende, KI-Label, Prüfstatus),
-[Kommentare auf eigenen Videos](../../../../wiki/own-comments.md) und
+[Kommentare auf eigenen Videos](factory/own-comments.md) und
 [Factory-Lessons pflegen](../../../../wiki/lessons.md). Alle `draft`, warten auf
 menschliche Bestätigung.
 **Konzept** Promo-Erfolg in [Entscheidungsprotokoll 2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)

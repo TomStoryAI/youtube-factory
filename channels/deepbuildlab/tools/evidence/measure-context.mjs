@@ -14,12 +14,16 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
 
-export const WIKI_PAGES = ['hooks.md', 'marketing-100k.md', 'context-und-token-sparen.md'];
+export const WIKI_PAGES = [
+  'wiki/hooks.md',
+  'channels/pumper-papst/docs/wiki/factory/marketing-100k.md',
+  'wiki/context-und-token-sparen.md',
+];
 export const DEFAULT_PROMPT = 'Reply with the single word OK.';
 const CAVEAT = 'Same prompt, same CLI/model; delta = cost of extra CLAUDE.md text per request.';
 
@@ -87,16 +91,16 @@ export function summarize({ thin, fat, measuredAt, model = 'unknown', prompt = D
 export function writeSandboxes({
   thinDir,
   fatDir,
-  repoWikiDir = resolve(import.meta.dirname, '../../../../wiki'),
+  repoRoot = resolve(import.meta.dirname, '../../../..'),
   pages = WIKI_PAGES,
 }) {
-  const indexPath = join(repoWikiDir, 'index.md');
+  const indexPath = join(repoRoot, 'wiki', 'index.md');
   if (!existsSync(indexPath)) throw new Error(`missing wiki index: ${indexPath}`);
   const indexText = readFileSync(indexPath, 'utf8');
   const pageTexts = pages.map((page) => {
-    const path = join(repoWikiDir, page);
+    const path = join(repoRoot, page);
     if (!existsSync(path)) throw new Error(`missing wiki page: ${path}`);
-    return { page, text: readFileSync(path, 'utf8') };
+    return { page: basename(page), text: readFileSync(path, 'utf8') };
   });
 
   const map = [
@@ -142,7 +146,7 @@ export async function defaultRun(sandboxDir, prompt) {
 }
 
 /**
- * Runs the measurement. `run`, `now` and `repoWikiDir` are injectable so the
+ * Runs the measurement. `run`, `now` and `repoRoot` are injectable so the
  * tool can be tested without spawning the CLI. Returns the persisted report.
  */
 export async function runMeasure({
@@ -151,7 +155,7 @@ export async function runMeasure({
   outFile,
   prompt = DEFAULT_PROMPT,
   run = defaultRun,
-  repoWikiDir = resolve(import.meta.dirname, '../../../../wiki'),
+  repoRoot = resolve(import.meta.dirname, '../../../..'),
   now = () => new Date().toISOString(),
 }) {
   let tempRoot;
@@ -161,7 +165,7 @@ export async function runMeasure({
     fatDir = fatDir ?? join(tempRoot, 'fat');
   }
   try {
-    const sizes = writeSandboxes({ thinDir, fatDir, repoWikiDir });
+    const sizes = writeSandboxes({ thinDir, fatDir, repoRoot });
     const thinResult = parseClaudeJson(await run(thinDir, prompt));
     const fatResult = parseClaudeJson(await run(fatDir, prompt));
     if (!(fatResult.inputTokens > thinResult.inputTokens)) {

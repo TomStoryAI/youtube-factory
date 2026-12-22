@@ -1,0 +1,946 @@
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 0,
+    "endMs": 880,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 0,
+        "endMs": 240
+      },
+      {
+        "text": "sprach",
+        "startMs": 320,
+        "endMs": 640
+      },
+      {
+        "text": "zu",
+        "startMs": 720,
+        "endMs": 880
+      }
+    ]
+  },
+  {
+    "text": "David:",
+    "startMs": 960,
+    "endMs": 1720,
+    "tokens": [
+      {
+        "text": "David:",
+        "startMs": 960,
+        "endMs": 1720
+      }
+    ]
+  },
+  {
+    "text": "David.",
+    "startMs": 2000,
+    "endMs": 2640,
+    "tokens": [
+      {
+        "text": "David.",
+        "startMs": 2000,
+        "endMs": 2640
+      }
+    ]
+  },
+  {
+    "text": "Sleeper Build.",
+    "startMs": 3200,
+    "endMs": 4160,
+    "tokens": [
+      {
+        "text": "Sleeper",
+        "startMs": 3200,
+        "endMs": 3680
+      },
+      {
+        "text": "Build.",
+        "startMs": 3760,
+        "endMs": 4160
+      }
+    ]
+  },
+  {
+    "text": "David war",
+    "startMs": 4720,
+    "endMs": 5280,
+    "tokens": [
+      {
+        "text": "David",
+        "startMs": 4720,
+        "endMs": 5120
+      },
+      {
+        "text": "war",
+        "startMs": 5200,
+        "endMs": 5280
+      }
+    ]
+  },
+  {
+    "text": "klein.",
+    "startMs": 5360,
+    "endMs": 6080,
+    "tokens": [
+      {
+        "text": "klein.",
+        "startMs": 5360,
+        "endMs": 6080
+      }
+    ]
+  },
+  {
+    "text": "Er hütete",
+    "startMs": 6320,
+    "endMs": 6880,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 6320,
+        "endMs": 6400
+      },
+      {
+        "text": "hütete",
+        "startMs": 6480,
+        "endMs": 6880
+      }
+    ]
+  },
+  {
+    "text": "Schafe.",
+    "startMs": 6960,
+    "endMs": 7640,
+    "tokens": [
+      {
+        "text": "Schafe.",
+        "startMs": 6960,
+        "endMs": 7640
+      }
+    ]
+  },
+  {
+    "text": "Und trainierte",
+    "startMs": 7840,
+    "endMs": 8480,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 7840,
+        "endMs": 8000
+      },
+      {
+        "text": "trainierte",
+        "startMs": 8120,
+        "endMs": 8480
+      }
+    ]
+  },
+  {
+    "text": "allein.",
+    "startMs": 8560,
+    "endMs": 9280,
+    "tokens": [
+      {
+        "text": "allein.",
+        "startMs": 8560,
+        "endMs": 9280
+      }
+    ]
+  },
+  {
+    "text": "Jeden Tag.",
+    "startMs": 9520,
+    "endMs": 10320,
+    "tokens": [
+      {
+        "text": "Jeden",
+        "startMs": 9520,
+        "endMs": 9840
+      },
+      {
+        "text": "Tag.",
+        "startMs": 9920,
+        "endMs": 10320
+      }
+    ]
+  },
+  {
+    "text": "Goliath war drei",
+    "startMs": 10960,
+    "endMs": 12080,
+    "tokens": [
+      {
+        "text": "Goliath",
+        "startMs": 10960,
+        "endMs": 11520
+      },
+      {
+        "text": "war",
+        "startMs": 11600,
+        "endMs": 11760
+      },
+      {
+        "text": "drei",
+        "startMs": 11840,
+        "endMs": 12080
+      }
+    ]
+  },
+  {
+    "text": "Meter",
+    "startMs": 12160,
+    "endMs": 12480,
+    "tokens": [
+      {
+        "text": "Meter",
+        "startMs": 12160,
+        "endMs": 12480
+      }
+    ]
+  },
+  {
+    "text": "siebenundsechzig",
+    "startMs": 12640,
+    "endMs": 13440,
+    "tokens": [
+      {
+        "text": "siebenundsechzig",
+        "startMs": 12640,
+        "endMs": 13440
+      }
+    ]
+  },
+  {
+    "text": "Komma",
+    "startMs": 13600,
+    "endMs": 13760,
+    "tokens": [
+      {
+        "text": "Komma",
+        "startMs": 13600,
+        "endMs": 13760
+      }
+    ]
+  },
+  {
+    "text": "drei",
+    "startMs": 13920,
+    "endMs": 14080,
+    "tokens": [
+      {
+        "text": "drei",
+        "startMs": 13920,
+        "endMs": 14080
+      }
+    ]
+  },
+  {
+    "text": "groß.",
+    "startMs": 14240,
+    "endMs": 14920,
+    "tokens": [
+      {
+        "text": "groß.",
+        "startMs": 14240,
+        "endMs": 14920
+      }
+    ]
+  },
+  {
+    "text": "So breit wie ein",
+    "startMs": 15120,
+    "endMs": 16080,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 15120,
+        "endMs": 15280
+      },
+      {
+        "text": "breit",
+        "startMs": 15360,
+        "endMs": 15760
+      },
+      {
+        "text": "wie",
+        "startMs": 15840,
+        "endMs": 15920
+      },
+      {
+        "text": "ein",
+        "startMs": 16000,
+        "endMs": 16080
+      }
+    ]
+  },
+  {
+    "text": "Kühlschrank.",
+    "startMs": 16240,
+    "endMs": 16960,
+    "tokens": [
+      {
+        "text": "Kühlschrank.",
+        "startMs": 16240,
+        "endMs": 16960
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 17360,
+    "endMs": 17520,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 17360,
+        "endMs": 17520
+      }
+    ]
+  },
+  {
+    "text": "größte",
+    "startMs": 17680,
+    "endMs": 18160,
+    "tokens": [
+      {
+        "text": "größte",
+        "startMs": 17680,
+        "endMs": 18160
+      }
+    ]
+  },
+  {
+    "text": "Bro der Welt.",
+    "startMs": 18320,
+    "endMs": 19440,
+    "tokens": [
+      {
+        "text": "Bro",
+        "startMs": 18320,
+        "endMs": 18640
+      },
+      {
+        "text": "der",
+        "startMs": 18720,
+        "endMs": 18880
+      },
+      {
+        "text": "Welt.",
+        "startMs": 18960,
+        "endMs": 19440
+      }
+    ]
+  },
+  {
+    "text": "Jedes Gewicht hatte",
+    "startMs": 20080,
+    "endMs": 21200,
+    "tokens": [
+      {
+        "text": "Jedes",
+        "startMs": 20080,
+        "endMs": 20480
+      },
+      {
+        "text": "Gewicht",
+        "startMs": 20560,
+        "endMs": 20960
+      },
+      {
+        "text": "hatte",
+        "startMs": 21000,
+        "endMs": 21200
+      }
+    ]
+  },
+  {
+    "text": "Angst vor ihm.",
+    "startMs": 21280,
+    "endMs": 22000,
+    "tokens": [
+      {
+        "text": "Angst",
+        "startMs": 21280,
+        "endMs": 21520
+      },
+      {
+        "text": "vor",
+        "startMs": 21600,
+        "endMs": 21680
+      },
+      {
+        "text": "ihm.",
+        "startMs": 21760,
+        "endMs": 22000
+      }
+    ]
+  },
+  {
+    "text": "Die",
+    "startMs": 22400,
+    "endMs": 22480,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 22400,
+        "endMs": 22480
+      }
+    ]
+  },
+  {
+    "text": "Hanteln zitterten.",
+    "startMs": 22640,
+    "endMs": 23840,
+    "tokens": [
+      {
+        "text": "Hanteln",
+        "startMs": 22640,
+        "endMs": 23120
+      },
+      {
+        "text": "zitterten.",
+        "startMs": 23200,
+        "endMs": 23840
+      }
+    ]
+  },
+  {
+    "text": "Niemand wollte gegen",
+    "startMs": 24320,
+    "endMs": 25360,
+    "tokens": [
+      {
+        "text": "Niemand",
+        "startMs": 24320,
+        "endMs": 24800
+      },
+      {
+        "text": "wollte",
+        "startMs": 24880,
+        "endMs": 25120
+      },
+      {
+        "text": "gegen",
+        "startMs": 25160,
+        "endMs": 25360
+      }
+    ]
+  },
+  {
+    "text": "ihn antreten.",
+    "startMs": 25440,
+    "endMs": 26240,
+    "tokens": [
+      {
+        "text": "ihn",
+        "startMs": 25440,
+        "endMs": 25600
+      },
+      {
+        "text": "antreten.",
+        "startMs": 25720,
+        "endMs": 26240
+      }
+    ]
+  },
+  {
+    "text": "Dann",
+    "startMs": 26960,
+    "endMs": 27200,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 26960,
+        "endMs": 27200
+      }
+    ]
+  },
+  {
+    "text": "kam David.",
+    "startMs": 27360,
+    "endMs": 28240,
+    "tokens": [
+      {
+        "text": "kam",
+        "startMs": 27360,
+        "endMs": 27600
+      },
+      {
+        "text": "David.",
+        "startMs": 27680,
+        "endMs": 28240
+      }
+    ]
+  },
+  {
+    "text": "Im Hoodie.",
+    "startMs": 28640,
+    "endMs": 29600,
+    "tokens": [
+      {
+        "text": "Im",
+        "startMs": 28640,
+        "endMs": 28800
+      },
+      {
+        "text": "Hoodie.",
+        "startMs": 28880,
+        "endMs": 29600
+      }
+    ]
+  },
+  {
+    "text": "Goliath lachte.",
+    "startMs": 29920,
+    "endMs": 31040,
+    "tokens": [
+      {
+        "text": "Goliath",
+        "startMs": 29920,
+        "endMs": 30480
+      },
+      {
+        "text": "lachte.",
+        "startMs": 30560,
+        "endMs": 31040
+      }
+    ]
+  },
+  {
+    "text": "David zog den Hoodie",
+    "startMs": 31600,
+    "endMs": 32720,
+    "tokens": [
+      {
+        "text": "David",
+        "startMs": 31600,
+        "endMs": 32000
+      },
+      {
+        "text": "zog",
+        "startMs": 32080,
+        "endMs": 32240
+      },
+      {
+        "text": "den",
+        "startMs": 32320,
+        "endMs": 32400
+      },
+      {
+        "text": "Hoodie",
+        "startMs": 32480,
+        "endMs": 32720
+      }
+    ]
+  },
+  {
+    "text": "aus.",
+    "startMs": 32800,
+    "endMs": 33360,
+    "tokens": [
+      {
+        "text": "aus.",
+        "startMs": 32800,
+        "endMs": 33360
+      }
+    ]
+  },
+  {
+    "text": "Darunter:",
+    "startMs": 33520,
+    "endMs": 34160,
+    "tokens": [
+      {
+        "text": "Darunter:",
+        "startMs": 33520,
+        "endMs": 34160
+      }
+    ]
+  },
+  {
+    "text": "Mega-Trizeps.",
+    "startMs": 34720,
+    "endMs": 36200,
+    "tokens": [
+      {
+        "text": "Mega-Trizeps.",
+        "startMs": 34720,
+        "endMs": 36200
+      }
+    ]
+  },
+  {
+    "text": "Goliath wollte",
+    "startMs": 36480,
+    "endMs": 37200,
+    "tokens": [
+      {
+        "text": "Goliath",
+        "startMs": 36480,
+        "endMs": 36880
+      },
+      {
+        "text": "wollte",
+        "startMs": 36920,
+        "endMs": 37200
+      }
+    ]
+  },
+  {
+    "text": "direkt angreifen.",
+    "startMs": 37360,
+    "endMs": 38400,
+    "tokens": [
+      {
+        "text": "direkt",
+        "startMs": 37360,
+        "endMs": 37680
+      },
+      {
+        "text": "angreifen.",
+        "startMs": 37800,
+        "endMs": 38400
+      }
+    ]
+  },
+  {
+    "text": "Aber David hatte eine",
+    "startMs": 38720,
+    "endMs": 39920,
+    "tokens": [
+      {
+        "text": "Aber",
+        "startMs": 38720,
+        "endMs": 38960
+      },
+      {
+        "text": "David",
+        "startMs": 39040,
+        "endMs": 39440
+      },
+      {
+        "text": "hatte",
+        "startMs": 39520,
+        "endMs": 39760
+      },
+      {
+        "text": "eine",
+        "startMs": 39813,
+        "endMs": 39920
+      }
+    ]
+  },
+  {
+    "text": "Schleuder gebaut.",
+    "startMs": 40000,
+    "endMs": 40960,
+    "tokens": [
+      {
+        "text": "Schleuder",
+        "startMs": 40000,
+        "endMs": 40400
+      },
+      {
+        "text": "gebaut.",
+        "startMs": 40480,
+        "endMs": 40960
+      }
+    ]
+  },
+  {
+    "text": "Aus einem",
+    "startMs": 41280,
+    "endMs": 41680,
+    "tokens": [
+      {
+        "text": "Aus",
+        "startMs": 41280,
+        "endMs": 41440
+      },
+      {
+        "text": "einem",
+        "startMs": 41520,
+        "endMs": 41680
+      }
+    ]
+  },
+  {
+    "text": "Trizeps-Kabelzug.",
+    "startMs": 41760,
+    "endMs": 43120,
+    "tokens": [
+      {
+        "text": "Trizeps-Kabelzug.",
+        "startMs": 41760,
+        "endMs": 43120
+      }
+    ]
+  },
+  {
+    "text": "Er warf eine Hantel.",
+    "startMs": 43600,
+    "endMs": 44800,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 43600,
+        "endMs": 43760
+      },
+      {
+        "text": "warf",
+        "startMs": 43840,
+        "endMs": 44160
+      },
+      {
+        "text": "eine",
+        "startMs": 44213,
+        "endMs": 44320
+      },
+      {
+        "text": "Hantel.",
+        "startMs": 44400,
+        "endMs": 44800
+      }
+    ]
+  },
+  {
+    "text": "Mitten ins Gesicht.",
+    "startMs": 45200,
+    "endMs": 46320,
+    "tokens": [
+      {
+        "text": "Mitten",
+        "startMs": 45200,
+        "endMs": 45520
+      },
+      {
+        "text": "ins",
+        "startMs": 45640,
+        "endMs": 45760
+      },
+      {
+        "text": "Gesicht.",
+        "startMs": 45800,
+        "endMs": 46320
+      }
+    ]
+  },
+  {
+    "text": "Goliath fiel wie ein",
+    "startMs": 46800,
+    "endMs": 48000,
+    "tokens": [
+      {
+        "text": "Goliath",
+        "startMs": 46800,
+        "endMs": 47360
+      },
+      {
+        "text": "fiel",
+        "startMs": 47440,
+        "endMs": 47680
+      },
+      {
+        "text": "wie",
+        "startMs": 47760,
+        "endMs": 47840
+      },
+      {
+        "text": "ein",
+        "startMs": 47920,
+        "endMs": 48000
+      }
+    ]
+  },
+  {
+    "text": "Sack Kartoffeln.",
+    "startMs": 48160,
+    "endMs": 49040,
+    "tokens": [
+      {
+        "text": "Sack",
+        "startMs": 48160,
+        "endMs": 48320
+      },
+      {
+        "text": "Kartoffeln.",
+        "startMs": 48360,
+        "endMs": 49040
+      }
+    ]
+  },
+  {
+    "text": "Das",
+    "startMs": 49520,
+    "endMs": 49680,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 49520,
+        "endMs": 49680
+      }
+    ]
+  },
+  {
+    "text": "ganze",
+    "startMs": 49840,
+    "endMs": 50160,
+    "tokens": [
+      {
+        "text": "ganze",
+        "startMs": 49840,
+        "endMs": 50160
+      }
+    ]
+  },
+  {
+    "text": "Gym war still.",
+    "startMs": 50320,
+    "endMs": 51280,
+    "tokens": [
+      {
+        "text": "Gym",
+        "startMs": 50320,
+        "endMs": 50560
+      },
+      {
+        "text": "war",
+        "startMs": 50640,
+        "endMs": 50720
+      },
+      {
+        "text": "still.",
+        "startMs": 50800,
+        "endMs": 51280
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 51840,
+    "endMs": 52000,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 51840,
+        "endMs": 52000
+      }
+    ]
+  },
+  {
+    "text": "erste",
+    "startMs": 52240,
+    "endMs": 52640,
+    "tokens": [
+      {
+        "text": "erste",
+        "startMs": 52240,
+        "endMs": 52640
+      }
+    ]
+  },
+  {
+    "text": "Sleeper Build der",
+    "startMs": 52800,
+    "endMs": 53760,
+    "tokens": [
+      {
+        "text": "Sleeper",
+        "startMs": 52800,
+        "endMs": 53200
+      },
+      {
+        "text": "Build",
+        "startMs": 53280,
+        "endMs": 53600
+      },
+      {
+        "text": "der",
+        "startMs": 53680,
+        "endMs": 53760
+      }
+    ]
+  },
+  {
+    "text": "Welt.",
+    "startMs": 53920,
+    "endMs": 54320,
+    "tokens": [
+      {
+        "text": "Welt.",
+        "startMs": 53920,
+        "endMs": 54320
+      }
+    ]
+  },
+  {
+    "text": "Merke:",
+    "startMs": 54880,
+    "endMs": 55360,
+    "tokens": [
+      {
+        "text": "Merke:",
+        "startMs": 54880,
+        "endMs": 55360
+      }
+    ]
+  },
+  {
+    "text": "Trau nie dem",
+    "startMs": 55840,
+    "endMs": 56720,
+    "tokens": [
+      {
+        "text": "Trau",
+        "startMs": 55840,
+        "endMs": 56160
+      },
+      {
+        "text": "nie",
+        "startMs": 56240,
+        "endMs": 56480
+      },
+      {
+        "text": "dem",
+        "startMs": 56600,
+        "endMs": 56720
+      }
+    ]
+  },
+  {
+    "text": "Jungen im Hoodie.",
+    "startMs": 56800,
+    "endMs": 57760,
+    "tokens": [
+      {
+        "text": "Jungen",
+        "startMs": 56800,
+        "endMs": 57120
+      },
+      {
+        "text": "im",
+        "startMs": 57200,
+        "endMs": 57280
+      },
+      {
+        "text": "Hoodie.",
+        "startMs": 57360,
+        "endMs": 57760
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 58320,
+    "endMs": 59040,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 58320,
+        "endMs": 59040
+      }
+    ]
+  }
+]

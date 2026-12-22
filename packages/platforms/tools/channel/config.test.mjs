@@ -109,9 +109,16 @@ describe('channel config', () => {
   });
 
   it('throws at the repo root and lists the valid slugs', () => {
-    expect(() => resolveChannelSlug({ env: {}, cwd: REPO_ROOT })).toThrow(
-      /deepbuildlab, pumper-papst, wissens-walter/,
-    );
+    let message = '';
+    try {
+      resolveChannelSlug({ env: {}, cwd: REPO_ROOT });
+    } catch (error) {
+      message = String(error);
+    }
+    expect(message).toContain('cannot resolve channel');
+    for (const slug of listChannelSlugs()) {
+      expect(message).toContain(slug);
+    }
   });
 
   it('expands %NAME% variables in profileDir', () => {
