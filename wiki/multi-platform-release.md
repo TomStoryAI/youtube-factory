@@ -12,7 +12,7 @@ sources:
     resource: repo:channels/pumper-papst/content/tiktok/config.json
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T11:09:56Z"
+  at: "2026-12-22T13:50:00Z"
 status: draft
 ---
 
@@ -129,6 +129,25 @@ alle 3 sources."
   scheitert `post-release` bei `commentThreads.list` mit 403. `release.json`
   danach mit frischem `apiStatus`/`oembedTitle`/`oembedStatus`/`checkedAt`
   aktualisieren.
+
+- **YouTube-Upload-Tool hängt auf verstecktem „Wird hochgeladen…" (2026-12-22,
+  Predigt 009):** Das Video ist bereits vollständig hochgeladen (Fortschritt
+  100 %, in Studio „Als ‚Privat' gespeichert", Videolink vorhanden), aber
+  `youtube-upload/upload.mjs` wartet weiter, weil `ytcp-uploads-dialog.textContent`
+  ein **unsichtbares** `<span>Wird hochgeladen…</span>` enthält und die
+  Busy-Erkennung `/Wird hochgeladen|Wird geprüft/` auf `textContent` statt auf
+  sichtbaren Text prüft. Dazu zeigt Studio „Die Verarbeitung des Videos dauert
+  länger als erwartet. Bitte warten." — trotzdem sind Vorabprüfung (Urheberrecht
+  + Community-Richtlinien „Keine Probleme gefunden") und Sichtbarkeit sofort
+  weiterklickbar. **Nicht auf den 40-min-Timeout warten:** Tool-Prozess
+  stoppen, im offenen Studio-Dialog `Weiter` (Video-Elemente) → `Weiter`
+  (Vorabprüfung) → `Weiter` (Sichtbarkeit) → Radio `Öffentlich` →
+  `Veröffentlichen` klicken; danach per oEmbed + Data API prüfen
+  (`privacyStatus: public`, `uploadStatus: processed`,
+  `processingStatus: succeeded`) und `work/release.json` schreiben, dann normal
+  mit Instagram → TikTok → Post-Release weitermachen. Menschliches Feedback:
+  „mach einfach trotzdem veröffentlichen. immer einfach weiter und los gehts."
+  Fix im Tool: Busy-Erkennung auf sichtbare Elemente/`nextDisabled` stützen.
 
 ## Vorbereitung vor dem Trigger
 

@@ -1,0 +1,454 @@
+{
+  "id": "009",
+  "title": "David und der erste Sleeper Build",
+  "slug": "david-und-der-erste-sleeper-build",
+  "sourceScript": "episodes/009-david-und-der-erste-sleeper-build/script.md",
+  "script": "episodes/009-david-und-der-erste-sleeper-build/spoken.md",
+  "targetDuration": 63,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "david": [
+      "content/bible/david/01-front.png"
+    ],
+    "goliath": [
+      "content/bible/goliath/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Gott sprach zu David — Sleeper Build",
+      "scriptLine": "Gott sprach zu David: „David. Sleeper Build.\"",
+      "keywords": [
+        "Gott sprach zu David",
+        "Sleeper Build",
+        "Hoodie",
+        "Lichtstrahl"
+      ],
+      "source": "capture",
+      "prompt": "Sakrale Komposition in einem antiken Steingym unter freiem Himmel: Ein breiter goldener Lichtstrahl bricht aus hellen Wolken und fällt auf David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, im übergroßen grauen Kapuzenpullover über wollweißem Leinenkittel, Ledergürtel und Ledersandalen, der mit ernstem, ruhigem Blick nach oben schaut, die Hände in den Hoodie-Taschen. Im Hintergrund schwere Steinhanteln, Holzringe und hohe Säulen; Staub und goldene Lichtpartikel schweben in der Luft, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.5
+    },
+    {
+      "id": "02",
+      "beat": "David war klein und hütete Schafe",
+      "scriptLine": "David war klein. Er hütete Schafe.",
+      "keywords": [
+        "David",
+        "klein",
+        "Schafe",
+        "Hirte"
+      ],
+      "source": "capture",
+      "prompt": "Weite Hirtenlandschaft bei warmem Nachmittagslicht: David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, im übergroßen grauen Kapuzenpullover über wollweißem Leinenkittel, Ledergürtel und Ledersandalen steht klein zwischen drei großen flauschigen Schafen auf einem Hügel und weidet sie; im Hintergrund das Tal mit einem gewaltigen antiken Steingym aus Holz und Stein. Weiches Ockerlicht, blauer Himmel, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 3.2
+    },
+    {
+      "id": "03",
+      "beat": "Allein trainieren — jeden Tag",
+      "scriptLine": "Und trainierte allein. Jeden Tag.",
+      "keywords": [
+        "trainierte allein",
+        "Steinhantel",
+        "Schafe"
+      ],
+      "source": "capture",
+      "prompt": "David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, im übergroßen grauen Kapuzenpullover über wollweißem Leinenkittel, Ledergürtel und Ledersandalen trainiert allein auf der Weide: Er stemmt eine lange schwere Eisenstange über Kopf, an deren beiden Enden jeweils ein flauschiges Schaf mit dicken Seilen wie eine schwere Hantelscheibe an der Stange festgebunden ist — die Schafe hängen als Gewichte an der Stange und blähen empört die Backen; der graue Hoodie hochgekrempelt, darunter definierte geölte Arme, Schweiß auf der Stirn, verbissen-konzentriertes Gesicht; weitere Schafe schauen gelangweilt zu, die Sonne steht tief, Staub in goldenen Strahlen, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "teen-strain",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.2
+    },
+    {
+      "id": "04",
+      "beat": "Goliath war drei Meter siebenundsechzig Komma drei groß",
+      "scriptLine": "Goliath war drei Meter siebenundsechzig Komma drei groß.",
+      "keywords": [
+        "Goliath",
+        "drei Meter",
+        "Riese",
+        "Tor"
+      ],
+      "source": "capture",
+      "prompt": "Dramatische Untersicht: Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln steht breitbeinig im Tor des antiken Steingyms und verschattet die Sonne; das staunende Volk winziger bärtiger Krieger wirkt neben ihm winzig, Staub und Funken in der Luft, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "shofar",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4.5
+    },
+    {
+      "id": "05",
+      "beat": "So breit wie ein Kühlschrank",
+      "scriptLine": "So breit wie ein Kühlschrank.",
+      "keywords": [
+        "breit",
+        "Kühlschrank",
+        "Türrahmen"
+      ],
+      "source": "capture",
+      "prompt": "Frontalansicht: Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln steht breit und massig in der Tür des Steingyms, seine gewaltigen geölten Schultern und Arme füllen den gesamten Türrahmen fast aus, kein Licht kommt mehr durch; er verschränkt trocken die Arme und blickt selbstzufrieden drein, die anderen Krieger neben ihm wirken wie Kinder. Warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 2.8
+    },
+    {
+      "id": "06",
+      "beat": "Der größte Bro der Welt",
+      "scriptLine": "Der größte Bro der Welt.",
+      "keywords": [
+        "größter Bro",
+        "Doppelbizeps",
+        "Menge"
+      ],
+      "source": "capture",
+      "prompt": "Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln posiert im Zentrum des antiken Steingyms vor einer ehrfürchtig staunenden Menge philistischer Krieger: Er spannt in einer kraftvollen Doppelbizeps-Pose, Öl glänzt auf den massiven Armen, der bronzene Helm und die Goldringe im Bart funkeln im Fackelschein; über ihm bricht ein einzelner Lichtstrahl durch eine Öffnung der Decke, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "panUp",
+      "sfx": [],
+      "durationHint": 3.2
+    },
+    {
+      "id": "07",
+      "beat": "Jedes Gewicht hatte Angst — die Hanteln zitterten",
+      "scriptLine": "Jedes Gewicht hatte Angst vor ihm. Die Hanteln zitterten.",
+      "keywords": [
+        "Gewicht",
+        "Angst",
+        "Hanteln",
+        "Augen",
+        "zittern"
+      ],
+      "source": "capture",
+      "prompt": "Trocken-komische Sakralszene im Steingym: Eine Reihe schwerer Steinhanteln und Eisenhanteln auf einem Holzregal erwacht zum Leben — jede Hantel hat große, erschrockene Augen und ein ängstliches, zitterndes Gesicht, die Scheiben beben und klirren, einige ducken sich und weichen zurück, während Goliaths gewaltiger geölter Schatten über das Regal fällt und seine bronzenen Lederstiefel riesig im Vordergrund zu sehen sind. Flackerndes Fackellicht, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "whimper",
+          "at": "+0.1",
+          "gainDb": -8
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "08",
+      "beat": "Niemand wollte gegen ihn antreten",
+      "scriptLine": "Niemand wollte gegen ihn antreten.",
+      "keywords": [
+        "Menge",
+        "Angst",
+        "zurückweichen",
+        "Goliath"
+      ],
+      "source": "capture",
+      "prompt": "Die Menge im Steingym weicht zurück: muskulöse bärtige Krieger in Bronze und Leder drücken sich an die Wand, einer versteckt sich hinter einer Steinhantel, ein anderer senkt den Blick; in der Mitte der leere freie Platz vor dem siegessicher grinsenden Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln. Flackerndes Fackellicht, warmer Ocker und tiefes Umbra, sakral gemalt, ernst, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 3.2
+    },
+    {
+      "id": "09",
+      "beat": "Dann kam David — im Hoodie",
+      "scriptLine": "Dann kam David. Im Hoodie.",
+      "keywords": [
+        "David",
+        "Hoodie",
+        "Tor",
+        "gelassen"
+      ],
+      "source": "capture",
+      "prompt": "David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, trägt einen modernen, übergroßen grauen Kapuzenpullover (Hoodie) mit deutlicher Kapuze, Kängurutasche und Kordelzügen über einem kurzen wollweißen Leinenkittel, Ledergürtel und Ledersandalen; er schlendert völlig gelassen allein durch das Tor ins antike Steingym, die Hände in der Hoodie-Tasche, die Kapuze locker auf dem Kopf, kein Umhang, keine Rüstung, keine Waffen; im Hintergrund wirken die muskulösen Krieger riesig, David aber schaut ruhig und freundlich geradeaus. Staub in warmen Lichtstrahlen, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "panLeft",
+      "sfx": [],
+      "durationHint": 2.8
+    },
+    {
+      "id": "10",
+      "beat": "Goliath lachte",
+      "scriptLine": "Goliath lachte.",
+      "keywords": [
+        "Goliath lacht",
+        "Finger",
+        "David",
+        "Hoodie"
+      ],
+      "source": "capture",
+      "prompt": "Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln beugt sich vor und lacht dröhnend, den Kopf in den Nacken geworfen, der geflochtene Bart mit Goldringen wippt, die bronzenen Schulterschienen glänzen; er zeigt mit einem gewaltigen geölten Finger auf den kleinen David im grauen Hoodie, der gelassen unten steht. Die Menge im Hintergrund lacht mit, Fackelschein, warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath",
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 2.4
+    },
+    {
+      "id": "11",
+      "beat": "David zog den Hoodie aus",
+      "scriptLine": "David zog den Hoodie aus.",
+      "keywords": [
+        "Hoodie ausziehen",
+        "Enthüllung",
+        "Stoff"
+      ],
+      "source": "capture",
+      "prompt": "Nahaufnahme: David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, im übergroßen grauen Kapuzenpullover über wollweißem Leinenkittel, Ledergürtel und Ledersandalen greift mit beiden Händen an den Saum seines übergroßen grauen Kapuzenpullovers und zieht ihn in einer fließenden Bewegung über den Kopf; der Stoff fliegt, sein rötlich-braunes lockiges Haar wird zerzaust, Spannung im Moment vor der Enthüllung. Goldener Lichtstrahl von oben, Staub, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 2.6
+    },
+    {
+      "id": "12",
+      "beat": "Darunter: Mega-Trizeps",
+      "scriptLine": "Darunter: Mega-Trizeps.",
+      "keywords": [
+        "Mega-Trizeps",
+        "Enthüllung",
+        "Pose",
+        "Heiligenschein"
+      ],
+      "source": "capture",
+      "prompt": "Enthüllung in voller Herrlichkeit: David — derselbe junge Schafhirte wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen und sauber rasiertem Gesicht, jetzt ohne Hoodie, muskulös und geölt im wollweißen Leinenkittel, die Arme und der Trizeps kraftvoll definiert und glänzend, ernst und gelassen steht im Steingym, der graue Hoodie liegt zu seinen Füßen, sein Arm ist erhoben in einer kraftvollen Trizeps-Pose — der gewaltige, geölte Trizeps wölbt sich wie ein Hufeisen, Adern und Sehnen treten hervor, im goldenen Licht glänzend; sein Gesicht bleibt ernst und gelassen. Ein breiter goldener Heiligenschein aus Licht umgibt ihn, die Menge und Goliath sind im Hintergrund erstarrt, sakral gemalt, feierlich, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "choir",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "13",
+      "beat": "Goliath wollte direkt angreifen",
+      "scriptLine": "Goliath wollte direkt angreifen.",
+      "keywords": [
+        "Goliath",
+        "wütend",
+        "stürmt",
+        "Fäuste"
+      ],
+      "source": "capture",
+      "prompt": "Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln stürmt wütend mit erhobenen Fäusten und geblähten Nüstern auf David zu, die bronzenen Schulterschienen funkeln, der geflochtene Bart fliegt, der Boden bebt, Staub wirbelt auf; im Hintergrund weicht die Menge erschrocken zurück. Dramatische Untersicht, Fackelschein, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "grunt",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "14",
+      "beat": "David hatte eine Schleuder gebaut — aus einem Trizeps-Kabelzug",
+      "scriptLine": "Aber David hatte eine Schleuder gebaut. Aus einem Trizeps-Kabelzug.",
+      "keywords": [
+        "Schleuder",
+        "Trizeps-Kabelzug",
+        "Kabel",
+        "Hantel"
+      ],
+      "source": "capture",
+      "prompt": "David — derselbe junge Schafhirte wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen und sauber rasiertem Gesicht, jetzt ohne Hoodie, muskulös und geölt im wollweißen Leinenkittel, die Arme und der Trizeps kraftvoll definiert und glänzend, ernst und gelassen steht ruhig und konzentriert da und hält eine selbstgebaute Schleuder aus einem Trizeps-Kabelzug in den Händen: ein straffes dickes Kabel mit Bronzerollen und einem Trizeps-Seil-Griff, zu einer Steinschleuder gespannt, in der Lederschlinge liegt eine schwere Steinhantel als Geschoss; hinter ihm die Überreste des antiken Kabelzugs mit hohem Holzgestell und Rollen. Sein Blick ist ernst und gelassen, goldener Lichtstrahl von oben, Staub, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "panUp",
+      "sfx": [],
+      "durationHint": 5
+    },
+    {
+      "id": "15",
+      "beat": "Er warf eine Hantel",
+      "scriptLine": "Er warf eine Hantel.",
+      "keywords": [
+        "wirft",
+        "Hantel",
+        "Schleuder",
+        "fliegt"
+      ],
+      "source": "capture",
+      "prompt": "Dynamische sakrale Actionkomposition: David — derselbe junge Schafhirte wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen und sauber rasiertem Gesicht, jetzt ohne Hoodie, muskulös und geölt im wollweißen Leinenkittel, die Arme und der Trizeps kraftvoll definiert und glänzend, ernst und gelassen schwingt die Schleuder aus dem Trizeps-Kabelzug in einer kraftvollen Bewegung über dem Kopf, die geölten Arme maximal angespannt, das Kabel straff gezogen — und die schwere Steinhantel löst sich und fliegt wie ein Geschoss durch die Luft, mit goldenen Bewegungsbögen und aufwirbelndem Staub. Goliath im Hintergrund stürmt noch heran, die Menge duckt sich. Blauer Himmel, warmes Ocker, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "slap",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3.2
+    },
+    {
+      "id": "16",
+      "beat": "Mitten ins Gesicht",
+      "scriptLine": "Mitten ins Gesicht.",
+      "keywords": [
+        "Hantel",
+        "Gesicht",
+        "Einschlag",
+        "Goliath"
+      ],
+      "source": "capture",
+      "prompt": "Der Einschlag: Die schwere Steinhantel trifft Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln mitten ins Gesicht — sein Kopf wird zur Seite gerissen, die Augen quellen entsetzt hervor, der Mund steht offen, der bronzene Helm verrutscht, der geflochtene Bart fliegt, Schweiß und Staub spritzen, aber kein Blut und keine Verletzung; im Vordergrund die noch gespannte Schleuder aus dem Trizeps-Kabelzug, im Hintergrund die erstarrte Menge. Dramatische Nahaufnahme, Fackelschein, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "stone-shatter",
+          "at": "+0.05",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "17",
+      "beat": "Goliath fiel wie ein Sack Kartoffeln — das ganze Gym war still",
+      "scriptLine": "Goliath fiel wie ein Sack Kartoffeln. Das ganze Gym war still.",
+      "keywords": [
+        "Goliath",
+        "fällt",
+        "Sack Kartoffeln",
+        "Stille"
+      ],
+      "source": "capture",
+      "prompt": "Goliath — derselbe fast drei Meter große philistische Champion wie auf dem Referenzbild mit bronzenem Helm und hohem Kamm, langem geflochtenem schwarzem Vollbart mit goldenen Ringen, gebräunter olivbrauner Haut, massivem geölten Oberkörper mit gewaltigen Schultern und Armen, bronzenen Schulterschienen, breitem Ledergurt, bronzenem Wickelrock und Lederstiefeln liegt lang ausgestreckt auf dem Rücken am Boden des Steingyms, die bronzene Rüstung verrutscht, der Helm rollt zur Seite, die Arme ausgebreitet, ohne jede Verletzung, nur völlig ausgeknockt; neben ihm ist ein umgekippter Leinensack mit Kartoffeln ausgeschüttet, die über den Boden rollen. Die strenge, muskulöse Menge und die Philister starren mit offenen Mündern, der junge David steht ruhig mit der Schleuder in der Hand daneben. Staub wirbelt auf, ein einzelner goldener Lichtstrahl fällt auf den am Boden liegenden Goliath, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "goliath",
+        "david"
+      ],
+      "motion": "zoomOut",
+      "sfx": [],
+      "durationHint": 5
+    },
+    {
+      "id": "18",
+      "beat": "Der erste Sleeper Build der Welt",
+      "scriptLine": "Der erste Sleeper Build der Welt.",
+      "keywords": [
+        "Sleeper Build",
+        "Siegerpose",
+        "Steinsockel"
+      ],
+      "source": "capture",
+      "prompt": "Triumphales Schlusstableau: David — derselbe junge Schafhirte wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen und sauber rasiertem Gesicht, jetzt ohne Hoodie, muskulös und geölt im wollweißen Leinenkittel, die Arme und der Trizeps kraftvoll definiert und glänzend, ernst und gelassen steht auf einem hohen Steinsockel im Steingym wie eine Heiligenstatue, den grauen Hoodie lässig über der Schulter, die Hände ruhig in Siegerpose, goldener Heiligenschein aus Licht; die Menge der Krieger kniet ehrfürchtig davor, im Hintergrund Goliath noch auf dem Boden und der umgebaute Trizeps-Kabelzug. Goldene Lichtstrahlen, Staub, sakral gemalt, feierlich. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4
+    },
+    {
+      "id": "19",
+      "beat": "Merke: Trau nie dem Jungen im Hoodie",
+      "scriptLine": "Merke: Trau nie dem Jungen im Hoodie.",
+      "keywords": [
+        "Merksatz",
+        "Hoodie",
+        "David",
+        "Goliath am Boden"
+      ],
+      "source": "capture",
+      "prompt": "David — derselbe schlanke, drahtige Schafhirte Ende Teenager wie auf dem Referenzbild mit rötlich-braunem lockigem Haar, Sommersprossen, grünen Augen, sauber rasiertem freundlichem Gesicht und warmer gebräunter Haut, im übergroßen grauen Kapuzenpullover über wollweißem Leinenkittel, Ledergürtel und Ledersandalen steht entspannt im Vordergrund mit dem grauen Hoodie wieder übergestülpt, die Kapuze auf, die Hände in den Taschen, verschmitzt-trockener ernster Blick; hinter ihm liegt Goliath immer noch ausgeknockt am Boden und die Menge schaut ihn ehrfürchtig an. Warmes Ockerlicht, tiefer Umbra, sakral gemalt, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "david"
+      ],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "crowd-ooh",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4
+    },
+    {
+      "id": "20",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Hoodie",
+        "Steinaltar",
+        "Lichtkranz",
+        "Wheymen"
+      ],
+      "source": "capture",
+      "prompt": "Nahaufnahme eines grauen Kapuzenpullovers, ordentlich gefaltet auf einem antiken Steinaltar, von einem einfachen goldenen Lichtkranz umstrahlt; im verschwommenen Hintergrund das Steingym mit Fackeln und die staunende Menge. Sakral gemalt, feierlich, warm. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 4.2
+    }
+  ],
+  "audio": {
+    "vo": "episodes/009-david-und-der-erste-sleeper-build/work/audio/vo/raw.mp3",
+    "music": "episodes/009-david-und-der-erste-sleeper-build/work/audio/music/epic-orchestra.mp3",
+    "musicGainDb": -16,
+    "sfxDir": "episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx"
+  }
+}

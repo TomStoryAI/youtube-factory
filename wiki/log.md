@@ -2,8 +2,33 @@
 
 ## 2026-12-22
 
+**Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei
+Plattformen veröffentlicht: YouTube https://www.youtube.com/shorts/1h4nSFIBogA
+(oEmbed 200, API `public`/`processed`; Playlist „Die Fibel", angepinnter
+Kommentar mit Link zu Predigt 008, Cover aus Shot 01 — `post-release` 4/4 ok),
+Instagram https://www.instagram.com/pumperpapst/reel/DhQKxxpIYzR/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7722122096901426454 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. Lektion in
+[Ein Go für alle Plattformen](multi-platform-release.md): `youtube-upload`
+blieb wegen eines versteckten „Wird hochgeladen…"-Spans im Dialog hängen;
+Studio-Dialog manuell über Weiter → Vorabprüfung → Sichtbarkeit → Öffentlich →
+Veröffentlichen abgeschlossen und per API verifiziert.
+
+**Analyse** Der TikTok-Durchbruch ist da: Predigt 007 „Jona und das Cardio"
+(730 Views) und 008 „Bresus" (704 Views) brachen erstmals aus dem Seed-Pool
+aus (vorher 232–258 Views). 007 validiert die „Gott sprach zu …"-Formel auch
+auf YouTube (169 Views / 10 Likes); Like-Rate (1,0–1,4 %) bleibt der nächste
+Engpass. Details in [Kanal-Analyse 2026-12-22](../channels/pumper-papst/docs/wiki/factory/analyse-2026-12-22.md).
+
+**Produktion** Menschliches Feedback 2026-12-22: Die historische
+Test-Episode Eugen Sandow („der erste Bodybuilder der Welt", Leopardenfell)
+wird als **Predigt 020** verschoben; Predigt 009 wird wieder Church Humor —
+„David und der erste Sleeper Build" (Gott sprach zu David: „David. Sleeper
+Build."; Hook-Brief, Skript und Charakter-Sheets für David/Goliath angelegt,
+G1 offen).
+
 **Struktur** Kanalspezifische Seiten aus dem geteilten Wiki in die Kanal-Wikis verschoben:
-`growth-007`, `analyse-2026-12-20`, `marketing-100k` und `own-comments` nach
+`growth-007`, `analyse-2026-12-20`, `analyse-2026-12-22`, `marketing-100k` und `own-comments` nach
 `channels/pumper-papst/docs/wiki/factory/`, `format-strategy` nach
 `channels/wissens-walter/docs/wiki/`. Links, `repo:`-Quellen und Code-Verweise angepasst.
 

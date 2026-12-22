@@ -1,0 +1,258 @@
+{
+  "id": "009",
+  "title": "David und der erste Sleeper Build",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.72,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 4.72,
+      "end": 7.84,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 7.84,
+      "end": 10.96,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/teen-strain.mp3",
+          "at": 7.94,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 10.96,
+      "end": 15.12,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/shofar.mp3",
+          "at": 11.06,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 15.12,
+      "end": 17.36,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 17.36,
+      "end": 20.08,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 20.08,
+      "end": 24.32,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/whimper.mp3",
+          "at": 20.18,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 24.32,
+      "end": 26.96,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/08.png"
+    },
+    {
+      "id": "09",
+      "start": 26.96,
+      "end": 29.92,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/09.png"
+    },
+    {
+      "id": "10",
+      "start": 29.92,
+      "end": 31.6,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/10.png"
+    },
+    {
+      "id": "11",
+      "start": 31.6,
+      "end": 33.52,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/11.png"
+    },
+    {
+      "id": "12",
+      "start": 33.52,
+      "end": 36.48,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/12.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/choir.mp3",
+          "at": 33.62,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 36.48,
+      "end": 38.72,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/13.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/grunt.mp3",
+          "at": 36.58,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 38.72,
+      "end": 43.6,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/14.png"
+    },
+    {
+      "id": "15",
+      "start": 43.6,
+      "end": 45.2,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/15.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/slap.mp3",
+          "at": 43.7,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "start": 45.2,
+      "end": 46.8,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/16.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/stone-shatter.mp3",
+          "at": 45.25,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "start": 46.8,
+      "end": 51.84,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/17.png"
+    },
+    {
+      "id": "18",
+      "start": 51.84,
+      "end": 54.88,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/18.png"
+    },
+    {
+      "id": "19",
+      "start": 54.88,
+      "end": 58.32,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/19.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/crowd-ooh.mp3",
+          "at": 54.98,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "start": 58.32,
+      "end": 63,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/009-david-und-der-erste-sleeper-build/work/shots/picked/20.png",
+      "sfx": [
+        {
+          "file": "public/episodes/009-david-und-der-erste-sleeper-build/work/audio/sfx/bass-drop.mp3",
+          "at": 59.07,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/009-david-und-der-erste-sleeper-build/work/captions.json"
+}

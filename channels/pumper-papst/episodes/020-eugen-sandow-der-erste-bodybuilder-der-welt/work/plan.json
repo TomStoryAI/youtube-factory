@@ -1,9 +1,9 @@
 {
-  "id": "009",
+  "id": "020",
   "title": "Eugen Sandow - Der erste Bodybuilder der Welt",
   "slug": "eugen-sandow-der-erste-bodybuilder-der-welt",
-  "sourceScript": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/script.md",
-  "script": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/spoken.md",
+  "sourceScript": "episodes/020-eugen-sandow-der-erste-bodybuilder-der-welt/script.md",
+  "script": "episodes/020-eugen-sandow-der-erste-bodybuilder-der-welt/spoken.md",
   "targetDuration": 70,
   "imageOptions": 1,
   "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
@@ -310,9 +310,9 @@
     }
   ],
   "audio": {
-    "vo": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/vo/raw.mp3",
-    "music": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/music/epic-orchestra.mp3",
+    "vo": "episodes/020-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/vo/raw.mp3",
+    "music": "episodes/020-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/music/epic-orchestra.mp3",
     "musicGainDb": -16,
-    "sfxDir": "episodes/009-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/sfx"
+    "sfxDir": "episodes/020-eugen-sandow-der-erste-bodybuilder-der-welt/work/audio/sfx"
   }
 }

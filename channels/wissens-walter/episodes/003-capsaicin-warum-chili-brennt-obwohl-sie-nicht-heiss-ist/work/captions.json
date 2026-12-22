@@ -1,0 +1,1014 @@
+[
+  {
+    "text": "Na dann beiße ich",
+    "startMs": 0,
+    "endMs": 900,
+    "tokens": [
+      {
+        "text": "Na",
+        "startMs": 0,
+        "endMs": 300
+      },
+      {
+        "text": "dann",
+        "startMs": 300,
+        "endMs": 500
+      },
+      {
+        "text": "beiße",
+        "startMs": 500,
+        "endMs": 750
+      },
+      {
+        "text": "ich",
+        "startMs": 750,
+        "endMs": 900
+      }
+    ]
+  },
+  {
+    "text": "mal wieder in die",
+    "startMs": 900,
+    "endMs": 1600,
+    "tokens": [
+      {
+        "text": "mal",
+        "startMs": 900,
+        "endMs": 1050
+      },
+      {
+        "text": "wieder",
+        "startMs": 1050,
+        "endMs": 1350
+      },
+      {
+        "text": "in",
+        "startMs": 1350,
+        "endMs": 1440
+      },
+      {
+        "text": "die",
+        "startMs": 1470,
+        "endMs": 1600
+      }
+    ]
+  },
+  {
+    "text": "Chili und",
+    "startMs": 1600,
+    "endMs": 2000,
+    "tokens": [
+      {
+        "text": "Chili",
+        "startMs": 1600,
+        "endMs": 1850
+      },
+      {
+        "text": "und",
+        "startMs": 1850,
+        "endMs": 2000
+      }
+    ]
+  },
+  {
+    "text": "Chili brennt",
+    "startMs": 2480,
+    "endMs": 3460,
+    "tokens": [
+      {
+        "text": "Chili",
+        "startMs": 2480,
+        "endMs": 2940
+      },
+      {
+        "text": "brennt",
+        "startMs": 2940,
+        "endMs": 3460
+      }
+    ]
+  },
+  {
+    "text": "nicht.",
+    "startMs": 3460,
+    "endMs": 4070,
+    "tokens": [
+      {
+        "text": "nicht.",
+        "startMs": 3460,
+        "endMs": 4070
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn glaubt das",
+    "startMs": 4320,
+    "endMs": 5380,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 4320,
+        "endMs": 4460
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 4460,
+        "endMs": 4880
+      },
+      {
+        "text": "glaubt",
+        "startMs": 4880,
+        "endMs": 5200
+      },
+      {
+        "text": "das",
+        "startMs": 5210,
+        "endMs": 5380
+      }
+    ]
+  },
+  {
+    "text": "nur. Es fühlt sich",
+    "startMs": 5380,
+    "endMs": 6560,
+    "tokens": [
+      {
+        "text": "nur.",
+        "startMs": 5380,
+        "endMs": 5650
+      },
+      {
+        "text": "Es",
+        "startMs": 5650,
+        "endMs": 6000
+      },
+      {
+        "text": "fühlt",
+        "startMs": 6000,
+        "endMs": 6290
+      },
+      {
+        "text": "sich",
+        "startMs": 6290,
+        "endMs": 6560
+      }
+    ]
+  },
+  {
+    "text": "wie Feuer an doch",
+    "startMs": 6560,
+    "endMs": 7510,
+    "tokens": [
+      {
+        "text": "wie",
+        "startMs": 6560,
+        "endMs": 6760
+      },
+      {
+        "text": "Feuer",
+        "startMs": 6760,
+        "endMs": 7100
+      },
+      {
+        "text": "an",
+        "startMs": 7100,
+        "endMs": 7360
+      },
+      {
+        "text": "doch",
+        "startMs": 7360,
+        "endMs": 7510
+      }
+    ]
+  },
+  {
+    "text": "nichts verbrennt.",
+    "startMs": 7810,
+    "endMs": 8790,
+    "tokens": [
+      {
+        "text": "nichts",
+        "startMs": 7810,
+        "endMs": 8040
+      },
+      {
+        "text": "verbrennt.",
+        "startMs": 8040,
+        "endMs": 8790
+      }
+    ]
+  },
+  {
+    "text": "Der Scharfstoff heißt",
+    "startMs": 9140,
+    "endMs": 10220,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 9140,
+        "endMs": 9150
+      },
+      {
+        "text": "Scharfstoff",
+        "startMs": 9150,
+        "endMs": 9850
+      },
+      {
+        "text": "heißt",
+        "startMs": 9850,
+        "endMs": 10220
+      }
+    ]
+  },
+  {
+    "text": "Capsaicin. Er",
+    "startMs": 10260,
+    "endMs": 10890,
+    "tokens": [
+      {
+        "text": "Capsaicin.",
+        "startMs": 10260,
+        "endMs": 10575
+      },
+      {
+        "text": "Er",
+        "startMs": 10575,
+        "endMs": 10890
+      }
+    ]
+  },
+  {
+    "text": "passt in den",
+    "startMs": 11230,
+    "endMs": 11720,
+    "tokens": [
+      {
+        "text": "passt",
+        "startMs": 11230,
+        "endMs": 11440
+      },
+      {
+        "text": "in",
+        "startMs": 11440,
+        "endMs": 11530
+      },
+      {
+        "text": "den",
+        "startMs": 11600,
+        "endMs": 11720
+      }
+    ]
+  },
+  {
+    "text": "Hitzerezeptor deiner",
+    "startMs": 11720,
+    "endMs": 12820,
+    "tokens": [
+      {
+        "text": "Hitzerezeptor",
+        "startMs": 11720,
+        "endMs": 12500
+      },
+      {
+        "text": "deiner",
+        "startMs": 12500,
+        "endMs": 12820
+      }
+    ]
+  },
+  {
+    "text": "Zunge",
+    "startMs": 12880,
+    "endMs": 13260,
+    "tokens": [
+      {
+        "text": "Zunge",
+        "startMs": 12880,
+        "endMs": 13260
+      }
+    ]
+  },
+  {
+    "text": "der schlägt sonst erst",
+    "startMs": 13480,
+    "endMs": 14680,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 13480,
+        "endMs": 13560
+      },
+      {
+        "text": "schlägt",
+        "startMs": 13560,
+        "endMs": 14090
+      },
+      {
+        "text": "sonst",
+        "startMs": 14090,
+        "endMs": 14420
+      },
+      {
+        "text": "erst",
+        "startMs": 14420,
+        "endMs": 14680
+      }
+    ]
+  },
+  {
+    "text": "ab dreiundvierzig Grad an.",
+    "startMs": 14680,
+    "endMs": 15720,
+    "tokens": [
+      {
+        "text": "ab",
+        "startMs": 14680,
+        "endMs": 14810
+      },
+      {
+        "text": "dreiundvierzig",
+        "startMs": 14810,
+        "endMs": 15190
+      },
+      {
+        "text": "Grad",
+        "startMs": 15240,
+        "endMs": 15450
+      },
+      {
+        "text": "an.",
+        "startMs": 15470,
+        "endMs": 15720
+      }
+    ]
+  },
+  {
+    "text": "Der Rezeptor",
+    "startMs": 15720,
+    "endMs": 16550,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 15720,
+        "endMs": 16040
+      },
+      {
+        "text": "Rezeptor",
+        "startMs": 16040,
+        "endMs": 16550
+      }
+    ]
+  },
+  {
+    "text": "meldet:",
+    "startMs": 16550,
+    "endMs": 16930,
+    "tokens": [
+      {
+        "text": "meldet:",
+        "startMs": 16550,
+        "endMs": 16930
+      }
+    ]
+  },
+  {
+    "text": "Verbrennung!",
+    "startMs": 16930,
+    "endMs": 17880,
+    "tokens": [
+      {
+        "text": "Verbrennung!",
+        "startMs": 16930,
+        "endMs": 17880
+      }
+    ]
+  },
+  {
+    "text": "Du fühlst",
+    "startMs": 17880,
+    "endMs": 18590,
+    "tokens": [
+      {
+        "text": "Du",
+        "startMs": 17880,
+        "endMs": 18170
+      },
+      {
+        "text": "fühlst",
+        "startMs": 18170,
+        "endMs": 18590
+      }
+    ]
+  },
+  {
+    "text": "Schmerz den",
+    "startMs": 18590,
+    "endMs": 19200,
+    "tokens": [
+      {
+        "text": "Schmerz",
+        "startMs": 18590,
+        "endMs": 19180
+      },
+      {
+        "text": "den",
+        "startMs": 19180,
+        "endMs": 19200
+      }
+    ]
+  },
+  {
+    "text": "Schutzalarm vor",
+    "startMs": 19430,
+    "endMs": 20230,
+    "tokens": [
+      {
+        "text": "Schutzalarm",
+        "startMs": 19430,
+        "endMs": 20120
+      },
+      {
+        "text": "vor",
+        "startMs": 20120,
+        "endMs": 20230
+      }
+    ]
+  },
+  {
+    "text": "echter Hitze.",
+    "startMs": 20320,
+    "endMs": 21200,
+    "tokens": [
+      {
+        "text": "echter",
+        "startMs": 20320,
+        "endMs": 20670
+      },
+      {
+        "text": "Hitze.",
+        "startMs": 20720,
+        "endMs": 21200
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn glaubt an",
+    "startMs": 21500,
+    "endMs": 22500,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 21500,
+        "endMs": 21640
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 21640,
+        "endMs": 22060
+      },
+      {
+        "text": "glaubt",
+        "startMs": 22060,
+        "endMs": 22480
+      },
+      {
+        "text": "an",
+        "startMs": 22480,
+        "endMs": 22500
+      }
+    ]
+  },
+  {
+    "text": "Feuer und",
+    "startMs": 22620,
+    "endMs": 23010,
+    "tokens": [
+      {
+        "text": "Feuer",
+        "startMs": 22620,
+        "endMs": 22970
+      },
+      {
+        "text": "und",
+        "startMs": 23000,
+        "endMs": 23010
+      }
+    ]
+  },
+  {
+    "text": "dein Körper",
+    "startMs": 23210,
+    "endMs": 23900,
+    "tokens": [
+      {
+        "text": "dein",
+        "startMs": 23210,
+        "endMs": 23450
+      },
+      {
+        "text": "Körper",
+        "startMs": 23450,
+        "endMs": 23900
+      }
+    ]
+  },
+  {
+    "text": "reagiert: Du",
+    "startMs": 23900,
+    "endMs": 24670,
+    "tokens": [
+      {
+        "text": "reagiert:",
+        "startMs": 23900,
+        "endMs": 24460
+      },
+      {
+        "text": "Du",
+        "startMs": 24460,
+        "endMs": 24670
+      }
+    ]
+  },
+  {
+    "text": "schwitzt, dein Gesicht",
+    "startMs": 24670,
+    "endMs": 25790,
+    "tokens": [
+      {
+        "text": "schwitzt,",
+        "startMs": 24670,
+        "endMs": 25230
+      },
+      {
+        "text": "dein",
+        "startMs": 25350,
+        "endMs": 25460
+      },
+      {
+        "text": "Gesicht",
+        "startMs": 25460,
+        "endMs": 25790
+      }
+    ]
+  },
+  {
+    "text": "wird rot.",
+    "startMs": 25840,
+    "endMs": 26320,
+    "tokens": [
+      {
+        "text": "wird",
+        "startMs": 25840,
+        "endMs": 26090
+      },
+      {
+        "text": "rot.",
+        "startMs": 26090,
+        "endMs": 26320
+      }
+    ]
+  },
+  {
+    "text": "Wasser wäscht Capsaicin",
+    "startMs": 26610,
+    "endMs": 27810,
+    "tokens": [
+      {
+        "text": "Wasser",
+        "startMs": 26610,
+        "endMs": 26850
+      },
+      {
+        "text": "wäscht",
+        "startMs": 26850,
+        "endMs": 27260
+      },
+      {
+        "text": "Capsaicin",
+        "startMs": 27290,
+        "endMs": 27810
+      }
+    ]
+  },
+  {
+    "text": "kaum ab es löst",
+    "startMs": 27810,
+    "endMs": 28770,
+    "tokens": [
+      {
+        "text": "kaum",
+        "startMs": 27810,
+        "endMs": 28050
+      },
+      {
+        "text": "ab",
+        "startMs": 28050,
+        "endMs": 28330
+      },
+      {
+        "text": "es",
+        "startMs": 28410,
+        "endMs": 28460
+      },
+      {
+        "text": "löst",
+        "startMs": 28470,
+        "endMs": 28770
+      }
+    ]
+  },
+  {
+    "text": "sich nicht in Wasser.",
+    "startMs": 28770,
+    "endMs": 29900,
+    "tokens": [
+      {
+        "text": "sich",
+        "startMs": 28770,
+        "endMs": 29010
+      },
+      {
+        "text": "nicht",
+        "startMs": 29010,
+        "endMs": 29320
+      },
+      {
+        "text": "in",
+        "startMs": 29320,
+        "endMs": 29440
+      },
+      {
+        "text": "Wasser.",
+        "startMs": 29440,
+        "endMs": 29900
+      }
+    ]
+  },
+  {
+    "text": "Milch schon:",
+    "startMs": 30170,
+    "endMs": 30930,
+    "tokens": [
+      {
+        "text": "Milch",
+        "startMs": 30170,
+        "endMs": 30440
+      },
+      {
+        "text": "schon:",
+        "startMs": 30440,
+        "endMs": 30930
+      }
+    ]
+  },
+  {
+    "text": "Fett und Eiweiß",
+    "startMs": 31100,
+    "endMs": 31930,
+    "tokens": [
+      {
+        "text": "Fett",
+        "startMs": 31100,
+        "endMs": 31290
+      },
+      {
+        "text": "und",
+        "startMs": 31290,
+        "endMs": 31480
+      },
+      {
+        "text": "Eiweiß",
+        "startMs": 31480,
+        "endMs": 31930
+      }
+    ]
+  },
+  {
+    "text": "binden es und spülen",
+    "startMs": 31930,
+    "endMs": 33080,
+    "tokens": [
+      {
+        "text": "binden",
+        "startMs": 31930,
+        "endMs": 32310
+      },
+      {
+        "text": "es",
+        "startMs": 32310,
+        "endMs": 32440
+      },
+      {
+        "text": "und",
+        "startMs": 32440,
+        "endMs": 32610
+      },
+      {
+        "text": "spülen",
+        "startMs": 32630,
+        "endMs": 33080
+      }
+    ]
+  },
+  {
+    "text": "es weg. In einem",
+    "startMs": 33080,
+    "endMs": 34130,
+    "tokens": [
+      {
+        "text": "es",
+        "startMs": 33080,
+        "endMs": 33210
+      },
+      {
+        "text": "weg.",
+        "startMs": 33210,
+        "endMs": 33500
+      },
+      {
+        "text": "In",
+        "startMs": 33500,
+        "endMs": 33850
+      },
+      {
+        "text": "einem",
+        "startMs": 33850,
+        "endMs": 34130
+      }
+    ]
+  },
+  {
+    "text": "Test mit 72",
+    "startMs": 34140,
+    "endMs": 35000,
+    "tokens": [
+      {
+        "text": "Test",
+        "startMs": 34140,
+        "endMs": 34390
+      },
+      {
+        "text": "mit",
+        "startMs": 34440,
+        "endMs": 34600
+      },
+      {
+        "text": "72",
+        "startMs": 34600,
+        "endMs": 35000
+      }
+    ]
+  },
+  {
+    "text": "Personen schlug",
+    "startMs": 35000,
+    "endMs": 35900,
+    "tokens": [
+      {
+        "text": "Personen",
+        "startMs": 35000,
+        "endMs": 35530
+      },
+      {
+        "text": "schlug",
+        "startMs": 35530,
+        "endMs": 35900
+      }
+    ]
+  },
+  {
+    "text": "Milch das Wasser",
+    "startMs": 35930,
+    "endMs": 36950,
+    "tokens": [
+      {
+        "text": "Milch",
+        "startMs": 35930,
+        "endMs": 36250
+      },
+      {
+        "text": "das",
+        "startMs": 36250,
+        "endMs": 36450
+      },
+      {
+        "text": "Wasser",
+        "startMs": 36450,
+        "endMs": 36950
+      }
+    ]
+  },
+  {
+    "text": "sogar fettarme.",
+    "startMs": 37200,
+    "endMs": 38090,
+    "tokens": [
+      {
+        "text": "sogar",
+        "startMs": 37200,
+        "endMs": 37410
+      },
+      {
+        "text": "fettarme.",
+        "startMs": 37410,
+        "endMs": 38090
+      }
+    ]
+  },
+  {
+    "text": "Der Trick:",
+    "startMs": 38400,
+    "endMs": 38830,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 38400,
+        "endMs": 38430
+      },
+      {
+        "text": "Trick:",
+        "startMs": 38430,
+        "endMs": 38830
+      }
+    ]
+  },
+  {
+    "text": "Milch statt Wasser",
+    "startMs": 39090,
+    "endMs": 40140,
+    "tokens": [
+      {
+        "text": "Milch",
+        "startMs": 39090,
+        "endMs": 39290
+      },
+      {
+        "text": "statt",
+        "startMs": 39290,
+        "endMs": 39620
+      },
+      {
+        "text": "Wasser",
+        "startMs": 39620,
+        "endMs": 40140
+      }
+    ]
+  },
+  {
+    "text": "eiskalt.",
+    "startMs": 40370,
+    "endMs": 41010,
+    "tokens": [
+      {
+        "text": "eiskalt.",
+        "startMs": 40370,
+        "endMs": 41010
+      }
+    ]
+  },
+  {
+    "text": "Wenn dein Mund also",
+    "startMs": 41340,
+    "endMs": 42280,
+    "tokens": [
+      {
+        "text": "Wenn",
+        "startMs": 41340,
+        "endMs": 41470
+      },
+      {
+        "text": "dein",
+        "startMs": 41470,
+        "endMs": 41740
+      },
+      {
+        "text": "Mund",
+        "startMs": 41740,
+        "endMs": 42010
+      },
+      {
+        "text": "also",
+        "startMs": 42010,
+        "endMs": 42280
+      }
+    ]
+  },
+  {
+    "text": "wieder brennt",
+    "startMs": 42280,
+    "endMs": 43190,
+    "tokens": [
+      {
+        "text": "wieder",
+        "startMs": 42280,
+        "endMs": 42690
+      },
+      {
+        "text": "brennt",
+        "startMs": 42690,
+        "endMs": 43190
+      }
+    ]
+  },
+  {
+    "text": "dann brennt nicht dein",
+    "startMs": 43460,
+    "endMs": 44420,
+    "tokens": [
+      {
+        "text": "dann",
+        "startMs": 43460,
+        "endMs": 43520
+      },
+      {
+        "text": "brennt",
+        "startMs": 43520,
+        "endMs": 43860
+      },
+      {
+        "text": "nicht",
+        "startMs": 43950,
+        "endMs": 44180
+      },
+      {
+        "text": "dein",
+        "startMs": 44180,
+        "endMs": 44420
+      }
+    ]
+  },
+  {
+    "text": "Mund.",
+    "startMs": 44420,
+    "endMs": 44740,
+    "tokens": [
+      {
+        "text": "Mund.",
+        "startMs": 44420,
+        "endMs": 44740
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn glaubt",
+    "startMs": 45040,
+    "endMs": 46120,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 45040,
+        "endMs": 45190
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 45190,
+        "endMs": 45650
+      },
+      {
+        "text": "glaubt",
+        "startMs": 45650,
+        "endMs": 46120
+      }
+    ]
+  },
+  {
+    "text": "an Feuer.",
+    "startMs": 46120,
+    "endMs": 46730,
+    "tokens": [
+      {
+        "text": "an",
+        "startMs": 46120,
+        "endMs": 46280
+      },
+      {
+        "text": "Feuer.",
+        "startMs": 46280,
+        "endMs": 46730
+      }
+    ]
+  },
+  {
+    "text": "Also:",
+    "startMs": 47080,
+    "endMs": 47570,
+    "tokens": [
+      {
+        "text": "Also:",
+        "startMs": 47080,
+        "endMs": 47570
+      }
+    ]
+  },
+  {
+    "text": "Milch.",
+    "startMs": 48000,
+    "endMs": 48720,
+    "tokens": [
+      {
+        "text": "Milch.",
+        "startMs": 48000,
+        "endMs": 48720
+      }
+    ]
+  }
+]

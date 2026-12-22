@@ -2,7 +2,7 @@
 
 ## Title (pick one, <=100 chars)
 
-1. Eugen Sandow - Der erste Bodybuilder der Welt | Predigt 009
+1. Eugen Sandow - Der erste Bodybuilder der Welt | Predigt 020
 2. <!-- Claude: hook line, <=100 chars -->
 3. <!-- Claude: punchline, <=100 chars -->
 
@@ -10,7 +10,7 @@
 
 ## Description
 
-<!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt 009 des Pumper Papstes." -->
+<!-- Claude: 3-4 sentences in German, deadpan preacher voice, ending with "Predigt 020 des Pumper Papstes." -->
 
 #PumperPapst #Bodybuilding #GymHumor #Shorts
 

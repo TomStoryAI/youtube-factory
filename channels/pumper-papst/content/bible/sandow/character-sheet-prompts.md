@@ -1,6 +1,6 @@
 # Eugen Sandow — Character Sheet Prompts (Gate G1)
 
-Kurze Einzelgeschichte (Predigt 009, Test: historische Figur) → nach
+Kurze Einzelgeschichte (Predigt 020, Test: historische Figur) → nach
 [Charakter-Referenzen für kurze Geschichten](../../../../../wiki/charakter-referenzen.md)
 werden **maximal 2 Referenzbilder** erzeugt: `01-front.png` und bei Bedarf
 `02-double-biceps.png`. Die weiteren Posen stehen nur als Vorrat bereit.
@@ -28,7 +28,7 @@ Nicht verändern.
 
 Dateinamen: `01-front.png` (1), `02-double-biceps.png` (2), `03-profile.png` (3),
 `04-back.png` (4), `05-full-body.png` (5), `06-laughing.png` (6),
-`07-furious.png` (7), `08-hero.png` (8). Für Predigt 009 werden nur 01 und 02 gebraucht.
+`07-furious.png` (7), `08-hero.png` (8). Für Predigt 020 werden nur 01 und 02 gebraucht.
 
 ---
 

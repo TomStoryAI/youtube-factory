@@ -2,9 +2,36 @@
 
 ## 2026-12-22
 
+**Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei
+Plattformen veröffentlicht: YouTube
+https://www.youtube.com/shorts/1h4nSFIBogA (oEmbed 200, API `public`/`processed`;
+Playlist „Die Fibel", angepinnter Kommentar mit Link zu Predigt 008, Cover aus
+Shot 01 — `post-release` 4/4 ok), Instagram
+https://www.instagram.com/pumperpapst/reel/DhQKxxpIYzR/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7722122096901426454 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. YouTube-Upload-Tool
+hing wegen eines versteckten „Wird hochgeladen…"-Spans; Studio-Dialog manuell
+abgeschlossen (Weiter → Vorabprüfung → Sichtbarkeit → Öffentlich →
+Veröffentlichen). Lektion in
+[Ein Go für alle Plattformen](../../../../wiki/multi-platform-release.md).
+
+**Analyse** TikTok-Durchbruch: Predigt 007 „Jona und das Cardio" (730 Views)
+und 008 „Bresus" (704 Views) brachen erstmals aus dem Seed-Pool aus (vorher
+232–258). 007 („Gott sprach zu Jona: ‚Jona. Cardio.'") ist auch auf YouTube
+stark (169 Views / 10 Likes). Nächster Engpass ist die Like-Rate (1,0–1,4 %
+gegen 6,1–7,6 % bei 001–003). Siehe [Kanal-Analyse 2026-12-22](factory/analyse-2026-12-22.md).
+
+**Produktion** Eugen Sandow (Leopardenfell, historische Test-Episode) auf
+Wunsch des Menschen von Predigt 009 auf **Predigt 020** verschoben (Ordner,
+Plan, Skript-/Hook-/Upload-Pfade, Sandow-Character-Sheet angepasst). Neue
+Predigt 009: „David und der erste Sleeper Build" — zurück zu Church Humor,
+Hook „Gott sprach zu David: ‚David. Sleeper Build.'", Skript V1 und
+Charakter-Sheet-Prompts (David, Goliath) angelegt; G1 wartet auf „script ok".
+
 **Struktur** Kanalspezifische Seiten aus dem geteilten Wiki übernommen:
 [Zuschauerwachstum — Predigt 007](factory/growth-007.md),
 [Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md),
+[Kanal-Analyse 2026-12-22](factory/analyse-2026-12-22.md),
 [Marketing-Strategie 100k Views](factory/marketing-100k.md) und
 [Kommentare auf eigenen Videos](factory/own-comments.md). Links und `repo:`-Quellen angepasst.
 
