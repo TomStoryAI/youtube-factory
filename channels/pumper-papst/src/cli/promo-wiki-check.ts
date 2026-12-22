@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { validateWiki } from '../promo/wiki';
+import { validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 
 const repoRoot = resolve(import.meta.dirname, '../../../..');
 const channelsDir = join(repoRoot, 'channels');

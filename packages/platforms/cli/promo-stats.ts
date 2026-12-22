@@ -1,8 +1,8 @@
-import { ensureToken } from '../promo/auth';
 import { appendHistory, readHistory } from '../promo/history';
 import { promoPaths } from '../promo/paths';
 import { collectStats } from '../promo/stats';
-import { createYouTubeClient } from '../promo/youtube';
+import { ensureToken } from '../youtube/auth';
+import { createYouTubeClient } from '../youtube/client';
 
 async function main(): Promise<void> {
   const paths = promoPaths();

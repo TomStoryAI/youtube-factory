@@ -1,8 +1,8 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { deriveTrust, validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 import { describe, expect, it } from 'vitest';
-import { deriveTrust, validateWiki } from './wiki';
 
 function bundle(files: Record<string, string>): string {
   const dir = mkdtempSync(join(tmpdir(), 'okf-'));

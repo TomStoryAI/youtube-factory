@@ -1,12 +1,12 @@
 import { accessSync, constants, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { ensureToken } from '../promo/auth';
 import { loadConfig } from '../promo/config';
 import { appendHistory, readHistory } from '../promo/history';
 import { promoPaths } from '../promo/paths';
 import { previewQueue, processQueue, type QueuePreview } from '../promo/post';
 import { parseQueue, renderQueue } from '../promo/queue';
-import { createYouTubeClient } from '../promo/youtube';
+import { ensureToken } from '../youtube/auth';
+import { createYouTubeClient } from '../youtube/client';
 
 function printReport(report: QueuePreview, withPost: boolean): void {
   for (const item of report.toPost) {

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { buildAuthUrl, exchangeCode, readClientFile, saveTokenStore } from '../promo/auth';
 import { promoPaths } from '../promo/paths';
+import { buildAuthUrl, exchangeCode, readClientFile, saveTokenStore } from '../youtube/auth';
 
 const SETUP_HELP = `OAuth client file not found: %PATH%
 

@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 import { expect, it } from 'vitest';
-import { validateWiki } from './wiki';
 
-const dir = 'docs/wiki';
+const dir = resolve(import.meta.dirname, '../../../channels/pumper-papst/docs/wiki');
 const expected = [
   'voice/tone',
   'voice/rhythm',

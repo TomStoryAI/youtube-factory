@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { DashboardData } from '../../../../packages/platforms/stats/types';
 import { evaluateSuccess, type SuccessConfig } from './success';
+import type { DashboardData } from './types';
 
 const config: SuccessConfig = {
   episodeId: '007',

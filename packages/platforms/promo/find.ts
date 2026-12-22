@@ -1,5 +1,5 @@
+import type { VideoDetails, YouTubeClient } from '../youtube/client';
 import type { PromoConfig } from './config';
-import type { VideoDetails, YouTubeClient } from './youtube';
 
 export interface TargetCandidate {
   videoId: string;

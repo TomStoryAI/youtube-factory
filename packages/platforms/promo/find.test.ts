@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { VideoDetails } from '../youtube/client';
 import type { PromoConfig } from './config';
 import { filterCandidates, findTargets } from './find';
-import type { VideoDetails } from './youtube';
 
 const config: PromoConfig = {
   humanId: 'owner',

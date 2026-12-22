@@ -1,11 +1,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { ensureToken } from '../promo/auth';
 import { loadConfig } from '../promo/config';
 import { findTargets, type TargetCandidate } from '../promo/find';
 import { promoPaths } from '../promo/paths';
 import { parseQueue } from '../promo/queue';
-import { createYouTubeClient } from '../promo/youtube';
+import { ensureToken } from '../youtube/auth';
+import { createYouTubeClient } from '../youtube/client';
 
 async function main(): Promise<void> {
   const paths = promoPaths();

@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
 import { parseConfig } from './config';
 import { promoPaths } from './paths';
+
+const channelRoot = resolve(import.meta.dirname, '../../../channels/pumper-papst');
 
 const base = {
   humanId: 'owner',
@@ -28,7 +31,7 @@ it('rejects an empty queries list and negative caps', () => {
 });
 
 it('content/promo/config.json is valid and keeps guardrail defaults', () => {
-  const cfg = parseConfig(JSON.parse(readFileSync(promoPaths().config, 'utf8')));
+  const cfg = parseConfig(JSON.parse(readFileSync(promoPaths(channelRoot).config, 'utf8')));
   expect(cfg.requireApproval).toBe(true);
   expect(cfg.maxCommentsPerDay).toBe(3);
   expect(cfg.minMinutesBetweenPosts).toBe(20);
