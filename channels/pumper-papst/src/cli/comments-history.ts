@@ -1,5 +1,5 @@
-import { readReplyHistory, totalCostUsd } from '../../../../packages/factory/comments/history';
-import { commentsPaths } from '../../../../packages/factory/comments/paths';
+import { readReplyHistory, totalCostUsd } from '../../../../packages/platforms/comments/history';
+import { commentsPaths } from '../../../../packages/platforms/comments/paths';
 
 function main(): void {
   const paths = commentsPaths();

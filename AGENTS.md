@@ -13,7 +13,7 @@ a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
 
 ```text
 apps/dashboard/        Local dashboard app (server, page.html/css/js, CLI, tests)
-packages/factory/      Shared library: channel discovery, stats collectors, comments, YouTube OAuth
+packages/platforms/      Shared library: channel discovery, stats collectors, comments, YouTube OAuth
 packages/pipeline/     Shared episode pipeline: schema, plan, timeline, audio, captions, QA, CLIs, tools
 channels/<slug>/       Channel projects (content, episodes, wikis, renderer, channel features)
 wiki/                  Shared OKF-v0.3 knowledge (hooks, production, release, formats)
@@ -58,7 +58,7 @@ The wiki is the repo's memory. Before reading code or long docs:
 
 ## Working rules
 
-- Channel folders: `.claude/rules/channels.md`; shared factory: `.claude/rules/factory.md`.
+- Channel folders: `.claude/rules/channels.md`; shared packages: `.claude/rules/factory.md`.
 - Secrets and local data: `.claude/rules/secrets.md`. Never commit `.secrets/`, tokens,
   ledgers, third-party snapshots or raw media; keep them local and gitignored.
 - Production has **human gates** (G1 script/look, G2 images, G3 voice, G4 cut, G5 upload). Stop

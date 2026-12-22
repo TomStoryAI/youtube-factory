@@ -12,7 +12,7 @@ flowchart TB
   subgraph Operator["Operator machine (Windows 11 / Node 22)"]
     UI[Browser<br/>127.0.0.1:4317]
     DASH[apps/dashboard<br/>HTTP server + CLI]
-    FACT[packages/factory<br/>collectors, comments, OAuth]
+    FACT[packages/platforms<br/>collectors, comments, OAuth]
     CH[pumper-papst<br/>wissens-walter<br/>deepbuildlab]
     WIKI[wiki/ + channels/&lt;slug&gt;/docs/wiki<br/>OKF-v0.3 bundles]
     AGENT[Claude Code / agents<br/>.claude hooks · rules · skills]
@@ -42,18 +42,18 @@ flowchart TB
 | Component | Location | Responsibility |
 |---|---|---|
 | Dashboard app | `apps/dashboard` | HTTP server on `127.0.0.1:4317`, API routes, vanilla JS UI, CLI (`start`, `--port`, `--channel`, `--no-open`), tests |
-| Factory library | `packages/factory` | Channel discovery/config, stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
+| Platforms library | `packages/platforms` | Channel discovery/config, stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
 | Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, generic CLIs and upload/CDP tools; parameterised by each channel's `pipeline.config.ts` |
 | Channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), `pipeline.config.ts` (format limits + brand templates), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki |
 | Shared wiki | `wiki/` | OKF-v0.3 knowledge bundle shared by all channels (hooks, production, release, platforms, formats) |
 | Agent tooling | `.claude/` | Rules (scoped), skills (episode factory, promo), PreToolUse hook (security audit gate), settings |
 | Docs | `docs/` | `architecture/` (this), `superpowers/` (specs + plans for repo-wide changes) |
 
-Inside `packages/factory` every component is a top-level folder and modules are imported via the
-package subpath export (`@youtube-factory/factory/<module>`):
+Inside `packages/platforms` every component is a top-level folder and modules are imported via the
+package subpath export (`@youtube-factory/platforms/<module>`):
 
 ```text
-packages/factory/
+packages/platforms/
   channels/   discover.ts, config.ts, types.ts
   stats/      youtube, instagram, tiktok, tiktok-comments, comments, promo, collect, concurrency
   comments/   history, paths, reply, suggest, tiktok-reply
@@ -72,7 +72,7 @@ packages/factory/
 sequenceDiagram
   participant B as Browser
   participant S as apps/dashboard server
-  participant F as packages/factory
+  participant F as packages/platforms
   participant P as Platform APIs
   B->>S: GET /api/stats?channel=<slug>
   S->>S: validate Host/Origin · check 60 s cache
@@ -97,7 +97,7 @@ sequenceDiagram
 sequenceDiagram
   participant B as Browser
   participant S as Dashboard server
-  participant F as packages/factory
+  participant F as packages/platforms
   participant C as claude CLI
   participant P as Platform API
   B->>S: POST /api/comments/suggest { channel, regenerate }
@@ -167,9 +167,9 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 |---|---|
 | add a channel | create `channels/<slug>/` with `channel.json` + `docs/wiki/`, add workspace entry if it has code |
 | change dashboard API/UI | `apps/dashboard/server.ts`, `page.{html,css,js}` + tests |
-| add/modify a platform collector | `packages/factory/stats/` (+ tests) |
-| change comment reply behavior | `packages/factory/comments/` |
-| adjust OAuth flow | `packages/factory/cli/youtube-auth.ts`, `packages/factory/youtube/` |
+| add/modify a platform collector | `packages/platforms/stats/` (+ tests) |
+| change comment reply behavior | `packages/platforms/comments/` |
+| adjust OAuth flow | `packages/platforms/cli/youtube-auth.ts`, `packages/platforms/youtube/` |
 | change a channel's look | `channels/<slug>/src/render/` |
 | change an episode format limit or brand copy | `channels/<slug>/pipeline.config.ts` |
 | change shared pipeline behaviour | `packages/pipeline/` (+ tests) |

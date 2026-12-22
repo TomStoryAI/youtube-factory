@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-22
+
+**Struktur** Gemeinsame Bibliothek von `packages/factory/` in `packages/platforms/`
+(`@youtube-factory/platforms`) umbenannt; `repo:`-Quellpfade in den Wiki-Seiten auf
+`packages/platforms/…` aktualisiert. Bestehende lokale `.secrets/` werden manuell vom alten
+Pfad in den neuen Paketordner verschoben.
+
 ## 2026-12-21
 
 **Struktur** Repo öffentlichkeitsfähig aufgeräumt: npm-Workspaces, Dashboard als eigene App

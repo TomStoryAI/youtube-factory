@@ -13,7 +13,7 @@ npm run dashboard  # http://127.0.0.1:4317
 ## Workspace layout
 
 - `apps/dashboard` — local dashboard app.
-- `packages/factory` — shared library (channels, stats, comments, YouTube OAuth).
+- `packages/platforms` — shared library (channels, stats, comments, YouTube OAuth).
 - `packages/pipeline` — shared episode pipeline (schema, plan, timeline, audio, captions, QA,
   generic CLIs and upload/CDP tools); channels bind it through `pipeline.config.ts`.
 - `channels/<slug>` — channel projects (Remotion look, channel-specific features, content);

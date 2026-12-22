@@ -3,12 +3,12 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { resolveChannel } from '@youtube-factory/factory/channels/config';
-import { discoverChannels } from '@youtube-factory/factory/channels/discover';
-import type { ChannelInfo, RawChannelConfig } from '@youtube-factory/factory/channels/types';
-import { readReplyHistory } from '@youtube-factory/factory/comments/history';
-import { commentsPaths } from '@youtube-factory/factory/comments/paths';
-import type { DashboardData } from '@youtube-factory/factory/stats/types';
+import { resolveChannel } from '@youtube-factory/platforms/channels/config';
+import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
+import type { ChannelInfo, RawChannelConfig } from '@youtube-factory/platforms/channels/types';
+import { readReplyHistory } from '@youtube-factory/platforms/comments/history';
+import { commentsPaths } from '@youtube-factory/platforms/comments/paths';
+import type { DashboardData } from '@youtube-factory/platforms/stats/types';
 import { afterEach, expect, it } from 'vitest';
 import { createDashboardServer } from './server';
 

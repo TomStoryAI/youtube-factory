@@ -1,6 +1,7 @@
 # ADR-0002: Dashboard as its own app, shared logic in packages/factory
 
-- **Status:** accepted
+- **Status:** superseded by ADR-0008 for the package name (`packages/factory` became
+  `packages/platforms`); the dashboard/library split remains in force
 - **Date:** 2026-12-21
 - **Context:** The dashboard HTTP server, its page and its CLI lived inside `packages/factory`
   next to the library code (collectors, comments, OAuth) that channels also import. The README

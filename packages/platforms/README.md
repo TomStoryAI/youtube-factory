@@ -1,4 +1,4 @@
-# @youtube-factory/factory
+# @youtube-factory/platforms
 
 Shared library for the YouTube Factory monorepo. Channel-agnostic logic used by the dashboard
 app and by channel scripts: channel discovery/config, platform stats collectors, open-comment
@@ -7,10 +7,10 @@ collection, reply posting and YouTube OAuth.
 ## Layout
 
 Every component is a top-level folder (no `src/` nesting); modules are imported by subpath
-(`@youtube-factory/factory/<module>`, backed by the package `exports` map).
+(`@youtube-factory/platforms/<module>`, backed by the package `exports` map).
 
 ```text
-packages/factory/
+packages/platforms/
   channels/      discovery + channel.json parsing + capabilities (config.ts)
   stats/         youtube, instagram, tiktok, tiktok-comments, comments, promo, collect, concurrency
   comments/      history, paths, reply, suggest, tiktok-reply
@@ -75,7 +75,7 @@ errors are `null`.
 ## Scripts
 
 ```bash
-npm run test -w @youtube-factory/factory       # vitest
-npm run typecheck -w @youtube-factory/factory  # tsc --noEmit
-npm run youtube:auth -w @youtube-factory/factory -- <slug>
+npm run test -w @youtube-factory/platforms       # vitest
+npm run typecheck -w @youtube-factory/platforms  # tsc --noEmit
+npm run youtube:auth -w @youtube-factory/platforms -- <slug>
 ```

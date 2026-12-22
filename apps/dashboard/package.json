@@ -10,7 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@youtube-factory/factory": "*"
+    "@youtube-factory/platforms": "*"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

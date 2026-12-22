@@ -1,1 +1,1 @@
-export * from '../../../../packages/factory/promo/history';
+export * from '../../../../packages/platforms/promo/history';

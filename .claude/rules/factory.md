@@ -1,12 +1,12 @@
 ---
 paths:
-  - "packages/factory/**"
+  - "packages/platforms/**"
 ---
 
 # Geteilte Pakete
 
 - `apps/dashboard/` ist die lokale Dashboard-App (Server, UI, CLI).
-- `packages/factory/` enthält Kanal-Discovery, Stats, Kommentare, Security-Redaction und
+- `packages/platforms/` enthält Kanal-Discovery, Stats, Kommentare, Security-Redaction und
   YouTube/OAuth.
 - `packages/pipeline/` enthält die gemeinsame Episoden-Pipeline (Schema, Plan, Timeline, Audio,
   Captions, QA, generische CLIs und Upload-/CDP-Tools). Kanäle liefern nur Brand- und

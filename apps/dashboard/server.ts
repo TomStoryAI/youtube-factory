@@ -1,29 +1,29 @@
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { tiktokCdpPort } from '@youtube-factory/factory/channels/config';
-import { discoverChannels } from '@youtube-factory/factory/channels/discover';
-import type { ChannelInfo } from '@youtube-factory/factory/channels/types';
-import { appendReplyHistory } from '@youtube-factory/factory/comments/history';
-import { commentsPaths } from '@youtube-factory/factory/comments/paths';
+import { tiktokCdpPort } from '@youtube-factory/platforms/channels/config';
+import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
+import type { ChannelInfo } from '@youtube-factory/platforms/channels/types';
+import { appendReplyHistory } from '@youtube-factory/platforms/comments/history';
+import { commentsPaths } from '@youtube-factory/platforms/comments/paths';
 import {
   type PostReplyInput,
   type PostReplyResult,
   postCommentReply,
   ReplyValidationError,
-} from '@youtube-factory/factory/comments/reply';
+} from '@youtube-factory/platforms/comments/reply';
 import {
   commentKey,
   type SuggestionComment,
   type SuggestResult,
   suggestComments,
-} from '@youtube-factory/factory/comments/suggest';
-import { redactSecrets } from '@youtube-factory/factory/security/redact';
-import { collectDashboard } from '@youtube-factory/factory/stats/collect';
+} from '@youtube-factory/platforms/comments/suggest';
+import { redactSecrets } from '@youtube-factory/platforms/security/redact';
+import { collectDashboard } from '@youtube-factory/platforms/stats/collect';
 import type {
   CommentPlatform,
   DashboardData,
   OpenComment,
-} from '@youtube-factory/factory/stats/types';
+} from '@youtube-factory/platforms/stats/types';
 
 export interface DashboardServerOptions {
   channels?: ChannelInfo[];

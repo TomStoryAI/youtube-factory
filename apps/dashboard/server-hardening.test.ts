@@ -1,8 +1,8 @@
 import { request as httpRequest, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { PassThrough } from 'node:stream';
-import { resolveChannel } from '@youtube-factory/factory/channels/config';
-import type { DashboardData } from '@youtube-factory/factory/stats/types';
+import { resolveChannel } from '@youtube-factory/platforms/channels/config';
+import type { DashboardData } from '@youtube-factory/platforms/stats/types';
 import { afterEach, expect, it } from 'vitest';
 import { createDashboardServer, readJsonBody } from './server';
 

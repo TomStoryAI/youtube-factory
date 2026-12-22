@@ -41,8 +41,8 @@ Trust boundaries:
 
 | Asset | Storage | Protection |
 |---|---|---|
-| YouTube OAuth client (desktop) | `packages/factory/.secrets/youtube-client.json` or `<channel>/.secrets/` | gitignored, never logged |
-| Shared YouTube read token | `packages/factory/.secrets/youtube-oauth.json` | gitignored, `0600` on POSIX |
+| YouTube OAuth client (desktop) | `packages/platforms/.secrets/youtube-client.json` or `<channel>/.secrets/` | gitignored, never logged |
+| Shared YouTube read token | `packages/platforms/.secrets/youtube-oauth.json` | gitignored, `0600` on POSIX |
 | Channel YouTube reply token | `<channel>/.secrets/youtube-oauth.json` | gitignored, `0600` on POSIX, channel-ID verified before saving |
 | Instagram token | `<channel>/.secrets/instagram-token.txt` | gitignored |
 | Chrome session profiles (TikTok/IG/Gemini/YouTube) | `.chrome-profiles/<slug>` or `%TEMP%\…` | gitignored, outside repo history, local only |
@@ -65,13 +65,13 @@ Trust boundaries:
   add `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self';
   img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none';
   form-action 'none'`. The page has no inline script or style.
-- All error messages pass through `redactSecrets` (`packages/factory/security/redact.ts`), which
+- All error messages pass through `redactSecrets` (`packages/platforms/security/redact.ts`), which
   hides `EAA…`, `ya29.…`, `GOCSPX-…`, `1//…`, `Bearer …` and `access_token=`/`refresh_token=`/
   `client_secret=` values. Collectors additionally replace the exact token string where they know it.
 - The UI builds DOM nodes with `textContent` (no `innerHTML`), so platform data cannot inject HTML.
 - Stats collection is deduplicated in flight per channel so bursts cannot multiply API calls.
 
-### OAuth loopback (`packages/factory/cli/youtube-auth.ts`)
+### OAuth loopback (`packages/platforms/cli/youtube-auth.ts`)
 
 - Callback server binds `127.0.0.1`, requires loopback `Host`, and checks `state` **before**
   looking at `error`/`code`.

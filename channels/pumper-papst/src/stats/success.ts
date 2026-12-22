@@ -1,4 +1,4 @@
-import type { DashboardData } from '../../../../packages/factory/stats/types';
+import type { DashboardData } from '../../../../packages/platforms/stats/types';
 
 export interface MetricTarget {
   min: number;

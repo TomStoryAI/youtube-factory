@@ -99,7 +99,7 @@ honest about what is not solved yet.
 
 ## 9. Maintainability & agent-friendliness
 
-- **Current state:** one workspace per concern (`apps/dashboard`, `packages/factory`, channels);
+- **Current state:** one workspace per concern (`apps/dashboard`, `packages/platforms`, channels);
   small focused modules with subpath imports; ~100 test files across workspaces plus hook tests;
   Biome lint/format; spec → plan → TDD workflow in `docs/superpowers/`; OKF-v0.3 wikis with
   machine validation; scoped rules and skills in `.claude/`; ADRs in `docs/architecture/decisions/`.

@@ -20,7 +20,7 @@ Jedes Wiki-Bundle (`wiki/` und `channels/<slug>/docs/wiki/`) ist ein OKF-v0.3-Bu
   dazu `title`, `description`, `tags`, `sources` und
   `generated: { by: "claude-code/<model>", at: <RFC 3339 UTC> }`, `status: draft`.
 - `sources[].resource`: `repo:<monorepo-pfad>` (z. B. `repo:channels/pumper-papst/…`,
-  `repo:packages/factory/…`, `repo:wiki/…`), `chat:<YYYY-MM-DD>` oder `https://…`.
+  `repo:packages/platforms/…`, `repo:wiki/…`), `chat:<YYYY-MM-DD>` oder `https://…`.
   `repo:`-Pfade müssen im Repo existieren; keine Pfade, die das Bundle verlassen.
 - Links: bundle-relativ (`/…`), relativ auf andere Wikis oder normale URLs; keine toten
   Links.

@@ -1,1 +1,1 @@
-export * from '../../../../packages/factory/youtube/client';
+export * from '../../../../packages/platforms/youtube/client';

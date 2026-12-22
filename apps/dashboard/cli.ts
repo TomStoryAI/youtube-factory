@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { discoverChannels } from '@youtube-factory/factory/channels/discover';
+import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
 import { createDashboardServer } from './server';
 
 const DEFAULT_PORT = 4317;

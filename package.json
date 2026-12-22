@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "YouTube Factory — monorepo with all Shorts channels, the shared factory package and the shared wiki",
+  "description": "YouTube Factory — monorepo with all Shorts channels, the shared platforms and pipeline packages and the shared wiki",
   "engines": {
     "node": ">=22"
   },

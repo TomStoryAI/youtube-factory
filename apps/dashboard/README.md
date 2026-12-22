@@ -2,7 +2,7 @@
 
 Local multi-channel dashboard app for the YouTube Factory monorepo. It serves a single
 page on `http://127.0.0.1:4317` (localhost only) and reads channel data through
-`@youtube-factory/factory`.
+`@youtube-factory/platforms`.
 
 ## Run
 

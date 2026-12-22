@@ -5,14 +5,14 @@ description: Analyse der ersten fünf Predigten über alle Plattformen und die d
 tags: [factory, growth, analyse, hook, predigt-007]
 sources:
   - id: dashboard-2026-12-19
-    resource: repo:packages/factory/stats/collect.ts
+    resource: repo:packages/platforms/stats/collect.ts
   - id: hooks
     resource: repo:wiki/hooks.md
   - id: ep007-success
     resource: repo:channels/pumper-papst/episodes/007-jona-und-das-cardio/work/success.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-19T12:20:00Z"
+  at: "2026-12-22T10:48:20Z"
 status: draft
 ---
 

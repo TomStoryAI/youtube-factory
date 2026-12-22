@@ -9,12 +9,12 @@ sources:
   - id: youtube-client
     resource: repo:channels/pumper-papst/src/promo/youtube.ts
   - id: reply-history
-    resource: repo:packages/factory/comments/history.ts
+    resource: repo:packages/platforms/comments/history.ts
   - id: wiki-voice
     resource: repo:channels/pumper-papst/docs/wiki/voice/tone.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-17T16:08:16Z"
+  at: "2026-12-22T10:48:20Z"
 status: draft
 ---
 

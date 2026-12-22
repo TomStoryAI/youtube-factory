@@ -1,1 +1,1 @@
-export * from '../../../../packages/factory/promo/paths';
+export * from '../../../../packages/platforms/promo/paths';
