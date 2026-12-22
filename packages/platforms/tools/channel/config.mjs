@@ -1,4 +1,4 @@
-// Channel registry + config resolution for the Wissens-Walter studio.
+// Channel registry + config resolution for the YouTube Factory channels.
 //
 // One channel = one folder under channels/<slug>/ with a channel.json:
 //   - YouTube: brand channel on the shared Google account (existing Chrome profile, port 9222)

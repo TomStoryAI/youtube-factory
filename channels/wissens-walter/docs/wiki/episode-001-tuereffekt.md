@@ -9,11 +9,9 @@ sources:
     resource: repo:channels/wissens-walter/episodes/001-tuereffekt-warum-du-alles-vergisst/content.md
   - id: ep001-upload
     resource: repo:channels/wissens-walter/episodes/001-tuereffekt-warum-du-alles-vergisst/upload.md
-  - id: instagram-history
-    resource: repo:channels/wissens-walter/content/instagram/history.jsonl
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-21T12:12:27Z"
+  at: "2026-12-22T11:10:44Z"
 status: draft
 ---
 

@@ -4,11 +4,11 @@ title: Feedback-Pflege
 description: Alles Feedback zu den Promos — Urteile, Begründungen, Chat-Rückmeldungen und Meta-Vorgaben — wird im Wiki dokumentiert.
 tags: [rule, process, feedback]
 sources:
-  - id: promo-history
-    resource: repo:channels/pumper-papst/content/promo/history.jsonl
+  - id: promo-queue
+    resource: repo:channels/pumper-papst/content/promo/queue.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-17T16:08:16Z"
+  at: "2026-12-22T11:10:44Z"
 status: draft
 ---
 

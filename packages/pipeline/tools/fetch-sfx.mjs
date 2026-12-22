@@ -171,7 +171,7 @@ for (const { cue, query, min, max, out, prefer } of cues) {
   });
 
   const response = await fetch(`${API}?${params}`, {
-    headers: { 'User-Agent': 'PumperPapstAssetFetch/1.0 (local video project)' },
+    headers: { 'User-Agent': 'YouTubeFactoryAssetFetch/1.0 (local video project)' },
   });
 
   if (!response.ok) {

@@ -14,7 +14,7 @@
  *   episodes/<id>-<slug>/work/release.json  { videoId, url, title, visibility, ... }
  *
  * Requires Chrome running with --remote-debugging-port=9222 on a profile that is
- * logged into the Google account with access to the Pumper Papst brand channel
+ * logged into the Google account with access to the channel's brand channel
  * (same profile as tools/gemini-cdp, default $TEMP/gemini-cdp-profile). If Chrome
  * is not running with that port, this script launches it.
  */

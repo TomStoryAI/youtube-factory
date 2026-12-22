@@ -35,7 +35,7 @@ export interface Shot {
   end: number;
   /** Capture/image shots; scene shots have `scene` instead. */
   image?: string;
-  /** Deep Build Lab typed Remotion scene. */
+  /** Typed Remotion scene. */
   scene?: SceneSpec;
   /** Closing loop-back segment re-showing the opening shot. */
   loopBack?: boolean;

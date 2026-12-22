@@ -7,14 +7,14 @@ sources:
   - id: sfx-sources-004
     resource: repo:channels/pumper-papst/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/SOURCES.md
   - id: fetch-sfx
-    resource: repo:channels/pumper-papst/tools/fetch-sfx.mjs
+    resource: repo:packages/pipeline/tools/fetch-sfx.mjs
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-17T12:50:00Z"
+  at: "2026-12-22T11:09:56Z"
 verified:
   - by: human:owner
     at: "2026-12-17T15:55:00Z"
-status: stable
+status: draft
 ---
 
 # Sounddesign in der Factory

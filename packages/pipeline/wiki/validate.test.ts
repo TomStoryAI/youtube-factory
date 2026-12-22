@@ -119,4 +119,24 @@ describe('validateWiki', () => {
       'human-reviewed',
     );
   });
+
+  it('checks repo: sources exist when a repoRoot is given', () => {
+    const repo = mkdtempSync(join(tmpdir(), 'okf-repo-'));
+    mkdirSync(join(repo, 'wiki'), { recursive: true });
+    writeFileSync(join(repo, 'wiki', 'exists.md'), '# exists');
+    const present = validateWiki(
+      bundle({
+        'index.md': ROOT,
+        'voice/ton.md': TON.replace('repo:episodes/001-x/spoken.md', 'repo:wiki/exists.md'),
+      }),
+      { repoRoot: repo },
+    );
+    expect(present.violations).toEqual([]);
+    const missing = validateWiki(bundle({ 'index.md': ROOT, 'voice/ton.md': TON }), {
+      repoRoot: repo,
+    });
+    expect(missing.violations.join('\n')).toMatch(
+      /voice\/ton\.md.*repo.*episodes\/001-x\/spoken\.md/,
+    );
+  });
 });

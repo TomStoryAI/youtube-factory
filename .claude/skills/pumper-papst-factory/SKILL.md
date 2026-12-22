@@ -466,6 +466,6 @@ Profilbild-PNG (800×800) und 98×98-Icon.
 - Nach jeder Release-Runde und jedem menschlichen Feedback zur Produktion
   Lessons festhalten: geteiltes Wissen im Repo-Root unter `wiki/` (dort auch
   `wiki/log.md` ergänzen), kanalspezifisches im Kanal-Wiki `docs/wiki/`
-  (`docs/wiki/log.md`); danach `npm run promo:wiki-check` ausführen (prüft
-  alle Kanal-Wikis und `wiki/`; neue Konzepte `draft`, `verified` nur nach
-  ausdrücklichem menschlichem „ok").
+  (`docs/wiki/log.md`); danach im Repo-Root `npm run wiki:check` ausführen
+  (prüft alle Kanal-Wikis und `wiki/`; neue Konzepte `draft`, `verified` nur
+  nach ausdrücklichem menschlichem „ok").

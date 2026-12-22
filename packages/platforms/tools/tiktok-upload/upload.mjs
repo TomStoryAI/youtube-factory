@@ -11,7 +11,7 @@
  *   episodes/<id>-<slug>/upload.md        ## TikTok caption section (falls back to ## Instagram Reel)
  *   episodes/<id>-<slug>/final.mp4        video file
  *   content/tiktok/history.jsonl          duplicate protection / publish log
- *   content/tiktok/config.json            optional { "account": "pumperpapst" }
+ *   content/tiktok/config.json            optional { "account": "<account>" }
  *
  * Writes:
  *   content/tiktok/history.jsonl          append-only publish log

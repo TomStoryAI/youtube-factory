@@ -26,7 +26,7 @@ nur die nötigen Seiten lesen.
   human-Bestätigung erfinden.
 - **Nie Begründungen für `reject` erfinden** — nur das protokollieren, was der
   Mensch geschrieben hat.
-- **Nie ohne `npm run promo:wiki-check` nach Wiki-Änderungen weitergehen.**
+- **Nie ohne `npm run wiki:check` (im Repo-Root) nach Wiki-Änderungen weitergehen.**
 - **Nur innerhalb des Workflows schreiben**: `docs/wiki/`, `content/promo/`,
   `content/promo/queue.md`. Keine anderen Dateien anfassen.
 - **Nicht auf Kommentare antworten, nicht auf eigene Videos kommentieren.**
@@ -64,7 +64,7 @@ Quellen lesen: `episodes/*/script.md`, `episodes/*/spoken.md`,
   kein Frontmatter), Root-`docs/wiki/index.md`-Frontmatter erhalten.
 - `docs/wiki/log.md`: Eintrag oben unter `## <YYYY-MM-DD>` ergänzen (neueste
   Daten oben, keine künftigen Daten).
-- `npm run promo:wiki-check` ausführen; bei Violations stoppen und melden.
+- Im Repo-Root `npm run wiki:check` ausführen; bei Violations stoppen und melden.
 - Dem Menschen eine kurze deutsche Diff-Zusammenfassung zeigen und auf ein
   ausdrückliches „ok" warten. Erst dann auf den bestätigten Konzepten
   `verified: [{ by: "human:<humanId aus config.json>", at: <jetzt> }]`
@@ -161,4 +161,4 @@ status: stable
 | `npm run promo:post` | Dry-Run der Queue |
 | `npm run promo:post -- --send` | Freigegebene Kommentare posten |
 | `npm run promo:stats` | Likes/Replies zu geposteten Kommentaren holen |
-| `npm run promo:wiki-check` | OKF-v0.3-Konformität + Trust-Tiers prüfen |
+| `npm run wiki:check` (Repo-Root) | OKF-v0.3-Konformität + Trust-Tiers + `repo:`-Quellen prüfen |

@@ -33,7 +33,6 @@
     "comments:list": "tsx ../../packages/platforms/cli/comments-list.ts",
     "comments:reply": "tsx ../../packages/platforms/cli/comments-reply.ts",
     "comments:history": "tsx ../../packages/platforms/cli/comments-history.ts",
-    "promo:wiki-check": "tsx src/cli/promo-wiki-check.ts",
     "promo:auth": "tsx ../../packages/platforms/cli/promo-auth.ts",
     "promo:find": "tsx ../../packages/platforms/cli/promo-find.ts",
     "promo:context": "tsx ../../packages/platforms/cli/promo-context.ts",

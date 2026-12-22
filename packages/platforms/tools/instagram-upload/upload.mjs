@@ -14,7 +14,7 @@
  *   content/instagram/history.jsonl       append-only publish record
  *
  * Requires Chrome running with --remote-debugging-port=9222 on a profile logged
- * into the Instagram account (default @pumperpapst). Same profile as
+ * into the channel's Instagram account (from channel.json). Same profile as
  * tools/youtube-upload and tools/gemini-cdp. If Chrome is not running with that
  * port, this script launches it.
  */

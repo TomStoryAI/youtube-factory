@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-22
+
+**Struktur** Nicht getrackte `content/instagram/history.jsonl`-Quellen aus den
+Episoden-Konzepten entfernt; Wiki-Prüfung läuft jetzt zentral über `npm run wiki:check`
+im Repo-Root.
+
 ## 2026-12-21
 
 **Struktur** Kanal-Wiki zu einem vollständigen OKF-v0.3-Bundle ausgebaut:

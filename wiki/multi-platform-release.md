@@ -7,12 +7,12 @@ sources:
   - id: factory-skill
     resource: repo:.claude/skills/pumper-papst-factory/SKILL.md
   - id: tiktok-uploader
-    resource: repo:channels/pumper-papst/tools/tiktok-upload/upload.mjs
-  - id: tiktok-history
-    resource: repo:channels/pumper-papst/content/tiktok/history.jsonl
+    resource: repo:packages/platforms/tools/tiktok-upload/upload.mjs
+  - id: tiktok-config
+    resource: repo:channels/pumper-papst/content/tiktok/config.json
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-16T15:32:09Z"
+  at: "2026-12-22T11:09:56Z"
 status: draft
 ---
 

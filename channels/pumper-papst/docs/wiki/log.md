@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-22
+
+**Struktur** `repo:`-Quellen bereinigt: lokale, nicht getrackte `content/promo/history.jsonl`-
+Verweise entfernt bzw. auf getrackte Queue/Config umgestellt; verschobene Promo-/Instagram-/
+CLI-Pfade nach `packages/platforms/` aktualisiert. Wiki-Prüfung läuft jetzt zentral über
+`npm run wiki:check` im Repo-Root.
+
 ## 2026-12-21
 
 **Release** Predigt 008 „Bresus — Die wahre Weihnachtsgeschichte" auf allen

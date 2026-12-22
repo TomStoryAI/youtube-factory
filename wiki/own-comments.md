@@ -5,16 +5,16 @@ description: Auf Kommentare unter eigenen Predigten wird im trockenen Prediger-T
 tags: [factory, comments, youtube]
 sources:
   - id: comments-cli
-    resource: repo:channels/pumper-papst/src/cli/comments-reply.ts
+    resource: repo:packages/platforms/cli/comments-reply.ts
   - id: youtube-client
-    resource: repo:channels/pumper-papst/src/promo/youtube.ts
+    resource: repo:packages/platforms/youtube/client.ts
   - id: reply-history
     resource: repo:packages/platforms/comments/history.ts
   - id: wiki-voice
     resource: repo:channels/pumper-papst/docs/wiki/voice/tone.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T10:48:20Z"
+  at: "2026-12-22T11:09:56Z"
 status: draft
 ---
 

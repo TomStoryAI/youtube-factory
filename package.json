@@ -16,7 +16,7 @@
   ],
   "scripts": {
     "dashboard": "npm run start -w @youtube-factory/dashboard --",
-    "wiki:check": "npm run promo:wiki-check -w pumper-papst && npm run wiki:check -w deepbuildlab",
+    "wiki:check": "tsx packages/pipeline/cli/wiki-check.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test:hooks && npm run test --workspaces --if-present",
     "check": "npm run typecheck && npm run lint && npm run test && npm run wiki:check",

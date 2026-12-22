@@ -145,7 +145,8 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 
 - `wiki/index.md` → shared pages (German, OKF-v0.3) with frontmatter, trust tiers and `log.md`.
 - `channels/<slug>/docs/wiki/` → channel-specific bundles (voice, look, rules, episodes, decisions).
-- `npm run wiki:check` validates structure and links for `wiki/` and every channel wiki.
+- `npm run wiki:check` validates structure, links and `repo:` sources for `wiki/` and every
+  channel wiki.
 - Learnings flow back from production into the wiki; skills point to the wiki instead of
   duplicating knowledge.
 

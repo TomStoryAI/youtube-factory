@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, posix } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, posix, resolve } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 export type TrustTier = 'human-reviewed' | 'machine-confirmed' | 'unverified';
@@ -16,6 +16,11 @@ export interface WikiReport {
   violations: string[];
   warnings: string[];
   concepts: ConceptInfo[];
+}
+
+export interface ValidateWikiOptions {
+  /** When set, every `repo:` source resource must exist below this root. */
+  repoRoot?: string;
 }
 
 const TIMESTAMP_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2}))?$/;
@@ -113,7 +118,7 @@ export function deriveTrust(
   return 'unverified';
 }
 
-export function validateWiki(dir: string): WikiReport {
+export function validateWiki(dir: string, options: ValidateWikiOptions = {}): WikiReport {
   const violations: string[] = [];
   const warnings: string[] = [];
   const concepts: ConceptInfo[] = [];
@@ -244,6 +249,12 @@ export function validateWiki(dir: string): WikiReport {
           continue;
         }
         checkPathField(source.resource, rel, 'sources[].resource', violations);
+        if (options.repoRoot && source.resource.startsWith('repo:')) {
+          const repoPath = source.resource.slice('repo:'.length).trim();
+          if (!repoPath || !existsSync(resolve(options.repoRoot, repoPath))) {
+            violations.push(`${rel}: repo source does not exist: ${source.resource}`);
+          }
+        }
       }
     }
     checkPathField(fm.resource, rel, 'resource', violations);

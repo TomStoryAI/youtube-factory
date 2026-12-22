@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+**Struktur** Ein gemeinsamer `npm run wiki:check` prüft `wiki/` und alle Kanal-Wikis, inklusive
+Existenz aller `repo:`-Quellen. Veraltete Quellpfade (verschobene Tools/Features, lokale
+`history.jsonl`/`targets.json`-Dateien) korrigiert oder durch getrackte Dateien ersetzt.
+
 **Struktur** Gemeinsame Bibliothek von `packages/factory/` in `packages/platforms/`
 (`@youtube-factory/platforms`) umbenannt; `repo:`-Quellpfade in den Wiki-Seiten auf
 `packages/platforms/…` aktualisiert. Bestehende lokale `.secrets/` werden manuell vom alten

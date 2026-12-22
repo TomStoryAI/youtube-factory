@@ -6,11 +6,9 @@ tags: [rule, targets, language, mix]
 sources:
   - id: promo-config
     resource: repo:channels/pumper-papst/content/promo/config.json
-  - id: promo-history
-    resource: repo:channels/pumper-papst/content/promo/history.jsonl
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-16T08:22:00Z"
+  at: "2026-12-22T11:10:44Z"
 status: draft
 ---
 

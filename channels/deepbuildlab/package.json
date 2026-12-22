@@ -25,7 +25,6 @@
     "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
     "episode:instagram:web": "node ../../packages/platforms/tools/instagram-upload/upload.mjs",
     "episode:tiktok": "node ../../packages/platforms/tools/tiktok-upload/upload.mjs",
-    "wiki:check": "tsx src/cli/wiki-check.ts",
     "dashboard": "tsx ../../apps/dashboard/cli.ts --channel deepbuildlab"
   },
   "keywords": [],

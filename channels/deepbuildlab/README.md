@@ -42,9 +42,9 @@ und einen Loop.
 6. Release erst nach Kanalanlage + `channelId` in `channel.json` + ausdrücklichem „go“ → **G5**
 
 Weitere Befehle: `npm run episodes`, `npm run episode:check -- 001`,
-`npm run episode:prompts -- 001`, `npm run qa -- 001`, `npm run wiki:check`,
-`npm run episode:release`, `npm run episode:instagram:web`, `npm run episode:tiktok`,
-`npm run dashboard`.
+`npm run episode:prompts -- 001`, `npm run qa -- 001`, `npm run episode:release`,
+`npm run episode:instagram:web`, `npm run episode:tiktok`, `npm run dashboard`.
+Im Repo-Root prüft `npm run wiki:check` alle Wikis inklusive `repo:`-Quellen.
 
 ## Lokale Daten
 

@@ -36,9 +36,9 @@ export interface FormatConfig {
   allowedMotions: MotionType[];
   /** Closing loop-back segment in seconds; 0 disables it. */
   loopBackSeconds: number;
-  /** Deep Build Lab: typed Remotion scenes as shot source. */
+  /** Typed Remotion scene shots as shot source. */
   scenes: boolean;
-  /** Prompt/ref/styleSuffix-based plans (pumper-papst, wissens-walter). */
+  /** Prompt/ref/styleSuffix-based plans. */
   promptBased: boolean;
   defaultTargetDuration: number;
   defaultImageOptions: number;

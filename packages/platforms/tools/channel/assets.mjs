@@ -1,5 +1,5 @@
 // Channel art generator: avatar (1080×1080) + banner (2048×1152) in the
-// Wissens-Walter gouache palette. Pure SVG → PNG (sharp), no AI spend.
+// default gouache palette. Pure SVG → PNG (sharp), no AI spend.
 // Host = anthropomorphic WALRUS professor (redesign 2026-12-19).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -94,7 +94,7 @@ export function avatarSvg(_channel) {
 }
 
 export function bannerSvg(channel) {
-  const name = (channel.name || 'Wissens-Walter').toUpperCase();
+  const name = (channel.name || 'Channel').toUpperCase();
   const tagline = channel.tagline || 'Der wahre Grund hinter deinem Alltag.';
   const sub = 'Psychologie · Alltag · Wissenschaft';
   const rays = Array.from({ length: 12 }, (_, i) => {

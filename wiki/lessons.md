@@ -10,7 +10,7 @@ sources:
     resource: repo:channels/pumper-papst/docs/wiki/rules/feedback-pflege.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-16T15:32:09Z"
+  at: "2026-12-22T11:10:44Z"
 status: draft
 ---
 
@@ -40,8 +40,7 @@ festgehalten — nicht nur im Chat.
 - **Neue Konzepte starten als `draft`** mit `generated.by` und
   `generated.at` (RFC 3339 UTC); `verified`/`stable` nur nach ausdrücklichem
   menschlichem „ok".
-- **Vor dem Weitergehen `npm run wiki:check`** (im Repo-Root) bzw.
-  `npm run promo:wiki-check` (im Kanalordner) ausführen.
+- **Vor dem Weitergehen `npm run wiki:check`** (im Repo-Root) ausführen.
 - **Werkzeug-Fakten statt Vermutungen:** Was ein Tool wirklich tut (z. B.
   Uploader setzt Caption erst nach Upload-Ende), gehört hierher, damit die
   nächste Episode es nicht neu erraten muss.
