@@ -113,7 +113,7 @@ sequenceDiagram
 ```
 
 - Suggestions use the channel voice (`content/comments/voice.md`), the channel wiki voice/rules
-  and examples from `wiki/own-comments.md`.
+  and examples from the channel's `docs/wiki/factory/own-comments.md`.
 - Reply posting requires the channel's own token (YouTube) or account token (Instagram) or a
   logged-in Chrome profile on the channel CDP port (TikTok).
 - Rejected suggestions are appended to the history ledger for feedback.
