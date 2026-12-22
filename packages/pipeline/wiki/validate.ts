@@ -107,19 +107,27 @@ function asList(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [value];
 }
 
-function gitIgnoredFiles(repoRoot: string): Set<string> {
+/**
+ * Files git tracks or would track, plus their folders. Lists these instead of the
+ * ignored files, which include all of node_modules. Null outside a git repository.
+ */
+function gitVisiblePaths(repoRoot: string): Set<string> | null {
   const result = spawnSync(
     'git',
-    ['ls-files', '--others', '--ignored', '--exclude-standard', '-z'],
-    { cwd: repoRoot, encoding: 'utf8' },
+    ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    { cwd: repoRoot, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 },
   );
-  if (result.status !== 0 || !result.stdout) return new Set();
-  return new Set(
-    result.stdout
-      .split('\0')
-      .filter(Boolean)
-      .map((file) => file.replace(/\\/g, '/')),
-  );
+  if (result.error && (result.error as NodeJS.ErrnoException).code !== 'ENOENT') throw result.error;
+  if (result.status !== 0) return null;
+  const paths = new Set<string>();
+  for (const file of result.stdout.split('\0').filter(Boolean)) {
+    let path = file;
+    while (path !== '.' && !paths.has(path)) {
+      paths.add(path);
+      path = posix.dirname(path);
+    }
+  }
+  return paths;
 }
 
 /** OKF v0.3 trust tier from `generated.at` and `verified` events. */
@@ -139,7 +147,7 @@ export function validateWiki(dir: string, options: ValidateWikiOptions = {}): Wi
   const warnings: string[] = [];
   const concepts: ConceptInfo[] = [];
   const files = walkMarkdown(dir);
-  const ignoredFiles = options.repoRoot ? gitIgnoredFiles(options.repoRoot) : new Set<string>();
+  const visiblePaths = options.repoRoot ? gitVisiblePaths(options.repoRoot) : null;
 
   if (!files.includes('index.md')) {
     violations.push('index.md: missing bundle-root index.md');
@@ -273,9 +281,7 @@ export function validateWiki(dir: string, options: ValidateWikiOptions = {}): Wi
             .replace(/\\/g, '/')
             .replace(/^\.\//, '');
           const normalized = posix.normalize(repoPath).replace(/\/+$/, '');
-          const ignored =
-            ignoredFiles.has(normalized) ||
-            [...ignoredFiles].some((file) => file.startsWith(`${normalized}/`));
+          const ignored = visiblePaths !== null && !visiblePaths.has(normalized);
           if (!repoPath || !existsSync(resolve(options.repoRoot, repoPath)) || ignored) {
             violations.push(
               `${rel}: repo source does not exist: ${source.resource} (missing or gitignored)`,

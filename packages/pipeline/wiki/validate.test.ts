@@ -155,4 +155,25 @@ describe('validateWiki', () => {
     );
     expect(report.violations.join('\n')).toMatch(/voice\/ton\.md.*repo.*ignored\.md.*gitignored/);
   });
+
+  it('accepts repo: folders with some ignored files, but not fully ignored ones', () => {
+    const repo = tempDir('okf-folder-');
+    execFileSync('git', ['init', '-q'], { cwd: repo });
+    writeFileSync(join(repo, '.gitignore'), '*.mp4\n');
+    for (const file of ['mixed/work/script.md', 'mixed/final.mp4', 'local/final.mp4']) {
+      mkdirSync(dirname(join(repo, file)), { recursive: true });
+      writeFileSync(join(repo, file), 'x');
+    }
+    const check = (source: string) =>
+      validateWiki(
+        bundle({
+          'index.md': ROOT,
+          'voice/ton.md': TON.replace('repo:episodes/001-x/spoken.md', source),
+        }),
+        { repoRoot: repo },
+      ).violations;
+    expect(check('repo:mixed/')).toEqual([]);
+    expect(check('repo:mixed/work')).toEqual([]);
+    expect(check('repo:local/').join('\n')).toMatch(/local.*gitignored/);
+  });
 });
