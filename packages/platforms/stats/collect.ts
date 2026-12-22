@@ -1,6 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { DEFAULT_SHARED_SECRETS_DIR } from '../channels/config';
+import {
+  assertSharedSecretsMigrated,
+  DEFAULT_SHARED_SECRETS_DIR,
+  LEGACY_SHARED_SECRETS_DIR,
+} from '../channels/config';
 import { loadProjectChannel } from '../channels/discover';
 import type { ChannelInfo } from '../channels/types';
 import { instagramTokenFile, youtubeOwnTokenFile } from '../paths';
@@ -23,6 +27,8 @@ export interface CollectDashboardOptions {
   readInstagramToken?: () => string;
   /** Default: DEFAULT_SHARED_SECRETS_DIR. */
   sharedSecretsDir?: string;
+  /** Old factory secrets path used only for the migration hint. */
+  legacySharedSecretsDir?: string;
 }
 
 function safeMessage(error: unknown, tokens: string[]): string {
@@ -48,12 +54,17 @@ function readTargets(path: string): PromoTarget[] {
   }
 }
 
-function defaultYouTubeTokenGetter(root: string, sharedSecretsDir: string): () => Promise<string> {
+function defaultYouTubeTokenGetter(
+  root: string,
+  sharedSecretsDir: string,
+  legacySharedSecretsDir: string,
+): () => Promise<string> {
   return () => {
     const envFile = process.env.YOUTUBE_TOKEN_FILE?.trim();
     if (envFile) return ensureToken(envFile);
     const own = youtubeOwnTokenFile(root);
     if (existsSync(own)) return ensureToken(own);
+    assertSharedSecretsMigrated(sharedSecretsDir, legacySharedSecretsDir);
     return ensureToken(join(sharedSecretsDir, 'youtube-oauth.json'));
   };
 }
@@ -74,6 +85,7 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
   const root = channel.projectRoot;
   const caps = channel.capabilities;
   const shared = options.sharedSecretsDir ?? DEFAULT_SHARED_SECRETS_DIR;
+  const legacyShared = options.legacySharedSecretsDir ?? LEGACY_SHARED_SECRETS_DIR;
   const fetchImpl = options.fetchImpl ?? fetch;
   const now = options.now ?? (() => new Date());
   const paths = promoPaths(root);
@@ -82,7 +94,9 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
   let youtubeTokenError: string | null = null;
   if (caps.youtube) {
     try {
-      youtubeToken = await (options.getYouTubeToken ?? defaultYouTubeTokenGetter(root, shared))();
+      youtubeToken = await (
+        options.getYouTubeToken ?? defaultYouTubeTokenGetter(root, shared, legacyShared)
+      )();
     } catch (error) {
       youtubeTokenError = safeMessage(error, []);
     }

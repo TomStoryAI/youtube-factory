@@ -4,6 +4,37 @@ import type { ChannelInfo, RawChannelConfig } from './types';
 
 export const FACTORY_ROOT: string = resolve(import.meta.dirname, '..');
 export const DEFAULT_SHARED_SECRETS_DIR: string = join(FACTORY_ROOT, '.secrets');
+export const LEGACY_SHARED_SECRETS_DIR: string = resolve(FACTORY_ROOT, '..', 'factory', '.secrets');
+const SHARED_SECRET_FILES = ['youtube-oauth.json', 'youtube-client.json'] as const;
+
+/**
+ * After the factory → platforms rename, local shared tokens may still live in
+ * `packages/factory/.secrets`. Returns an error naming both paths when a file
+ * is missing in the new location but present in the old one.
+ */
+export function sharedSecretsMigrationError(
+  currentDir: string = DEFAULT_SHARED_SECRETS_DIR,
+  legacyDir: string = LEGACY_SHARED_SECRETS_DIR,
+): string | null {
+  const stranded = SHARED_SECRET_FILES.filter(
+    (file) => !existsSync(join(currentDir, file)) && existsSync(join(legacyDir, file)),
+  );
+  if (stranded.length === 0) return null;
+  const missing = stranded.map((file) => join(currentDir, file)).join(', ');
+  const present = stranded.map((file) => join(legacyDir, file)).join(', ');
+  return (
+    `Shared YouTube secrets are missing from ${missing} but present at ${present}. ` +
+    `Move .secrets manually from ${legacyDir} to ${currentDir}.`
+  );
+}
+
+export function assertSharedSecretsMigrated(
+  currentDir: string = DEFAULT_SHARED_SECRETS_DIR,
+  legacyDir: string = LEGACY_SHARED_SECRETS_DIR,
+): void {
+  const message = sharedSecretsMigrationError(currentDir, legacyDir);
+  if (message) throw new Error(message);
+}
 
 function nonEmpty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;

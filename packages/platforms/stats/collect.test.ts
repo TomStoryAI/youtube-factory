@@ -610,3 +610,31 @@ it('resolves the YouTube read token own → shared → YOUTUBE_TOKEN_FILE overri
     if (process.env.YOUTUBE_TOKEN_FILE === envPath) delete process.env.YOUTUBE_TOKEN_FILE;
   }
 });
+
+it('reports shared tokens left in the old factory path with both paths named', async () => {
+  const root = fixtureRoot();
+  const shared = tempSharedSecrets();
+  const legacy = tempSharedSecrets();
+  writeFileSync(join(legacy, 'youtube-oauth.json'), freshStore('legacy-tok'));
+  const previous = process.env.YOUTUBE_TOKEN_FILE;
+  delete process.env.YOUTUBE_TOKEN_FILE;
+  const channel = fixtureChannel(root, {
+    instagram: { account: 'pumperpapst', status: 'todo' },
+    tiktok: { account: 'pumperpapst', status: 'todo' },
+  });
+  try {
+    const data = await collectDashboard({
+      channel,
+      sharedSecretsDir: shared,
+      legacySharedSecretsDir: legacy,
+      fetchImpl: async () => {
+        throw new Error('no network expected');
+      },
+    });
+    expect(data.errors.youtube).toContain(shared);
+    expect(data.errors.youtube).toContain(legacy);
+    expect(data.errors.youtube).toContain('youtube-oauth.json');
+  } finally {
+    if (previous !== undefined) process.env.YOUTUBE_TOKEN_FILE = previous;
+  }
+});

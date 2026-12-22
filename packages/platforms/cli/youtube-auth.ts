@@ -3,7 +3,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from 'node:net';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_SHARED_SECRETS_DIR } from '../channels/config';
+import { assertSharedSecretsMigrated, DEFAULT_SHARED_SECRETS_DIR } from '../channels/config';
 import { discoverChannels } from '../channels/discover';
 import { buildAuthUrl, exchangeCode, readClientFile, saveTokenStore } from '../youtube/auth';
 import {
@@ -130,7 +130,13 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const client = readClientFile(findYouTubeClientFile(channel, DEFAULT_SHARED_SECRETS_DIR));
+  let client: ReturnType<typeof readClientFile>;
+  try {
+    client = readClientFile(findYouTubeClientFile(channel, DEFAULT_SHARED_SECRETS_DIR));
+  } catch (error) {
+    assertSharedSecretsMigrated();
+    throw error;
+  }
   const state = randomUUID();
   const callback = await startOAuthCallback({ state });
   const redirectUri = `http://127.0.0.1:${callback.port}/oauth2/callback`;

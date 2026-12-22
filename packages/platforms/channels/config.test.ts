@@ -2,7 +2,12 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import { expect, it } from 'vitest';
-import { resolveChannel, tiktokCdpPort } from './config';
+import {
+  assertSharedSecretsMigrated,
+  resolveChannel,
+  sharedSecretsMigrationError,
+  tiktokCdpPort,
+} from './config';
 import type { RawChannelConfig } from './types';
 
 function tempProject(prefix = 'bf-channel-'): string {
@@ -91,4 +96,29 @@ it('resolves the tiktok CDP port in priority order', () => {
 
   const none = resolveChannel({ projectRoot: root, config: {} });
   expect(tiktokCdpPort(none, {})).toBe('9222');
+});
+
+it('names both paths when shared tokens exist only in the old factory package', () => {
+  for (const file of ['youtube-oauth.json', 'youtube-client.json']) {
+    const root = mkdtempSync(join(tmpdir(), 'platform-secrets-'));
+    const current = join(root, 'platforms', '.secrets');
+    const legacy = join(root, 'factory', '.secrets');
+    mkdirSync(legacy, { recursive: true });
+    writeFileSync(join(legacy, file), '{}');
+
+    const message = sharedSecretsMigrationError(current, legacy);
+    expect(message).toContain(current);
+    expect(message).toContain(legacy);
+    expect(message).toContain(file);
+    expect(() => assertSharedSecretsMigrated(current, legacy)).toThrow(message ?? '');
+
+    mkdirSync(current, { recursive: true });
+    writeFileSync(join(current, file), '{}');
+    expect(sharedSecretsMigrationError(current, legacy)).toBeNull();
+  }
+});
+
+it('does not report a migration when neither path has shared tokens', () => {
+  const root = mkdtempSync(join(tmpdir(), 'platform-secrets-empty-'));
+  expect(sharedSecretsMigrationError(join(root, 'new'), join(root, 'old'))).toBeNull();
 });
