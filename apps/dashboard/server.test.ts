@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { sharedTempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { resolveChannel } from '@youtube-factory/platforms/channels/config';
 import type { ChannelInfo, RawChannelConfig } from '@youtube-factory/platforms/channels/types';
 import { readReplyHistory } from '@youtube-factory/platforms/comments/history';
@@ -26,7 +26,7 @@ const sample: DashboardData = {
 };
 
 function tempRoot(slug: string): string {
-  return mkdtempSync(join(tmpdir(), `bf-server-${slug}-`));
+  return sharedTempDir(`bf-server-${slug}-`);
 }
 
 function testChannel(

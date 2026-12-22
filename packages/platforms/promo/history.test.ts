@@ -1,6 +1,6 @@
-import { appendFileSync, mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import {
   appendHistory,
@@ -12,11 +12,11 @@ import {
 } from './history';
 
 it('reads a missing history file as empty', () => {
-  expect(readHistory(join(mkdtempSync(join(tmpdir(), 'hist-')), 'missing.jsonl'))).toEqual([]);
+  expect(readHistory(join(tempDir('hist-'), 'missing.jsonl'))).toEqual([]);
 });
 
 it('appends and reads jsonl records without writing empty batches', () => {
-  const path = join(mkdtempSync(join(tmpdir(), 'hist-')), 'history.jsonl');
+  const path = join(tempDir('hist-'), 'history.jsonl');
   appendHistory(path, []);
   expect(() => readFileSync(path)).toThrow();
   const records: HistoryRecord[] = [
@@ -39,7 +39,7 @@ it('appends and reads jsonl records without writing empty batches', () => {
 });
 
 it('throws with the line number on malformed json', () => {
-  const path = join(mkdtempSync(join(tmpdir(), 'hist-')), 'history.jsonl');
+  const path = join(tempDir('hist-'), 'history.jsonl');
   appendHistory(path, [
     { kind: 'stats', at: '2026-12-16T10:00:00Z', commentId: 'c', likeCount: 0, replyCount: 0 },
   ]);

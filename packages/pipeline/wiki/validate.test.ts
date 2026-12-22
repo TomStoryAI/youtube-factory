@@ -1,12 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { tempDir } from '../testing/temp-dir';
 import { deriveTrust, validateWiki } from './validate';
 
 function bundle(files: Record<string, string>): string {
-  const dir = mkdtempSync(join(tmpdir(), 'okf-'));
+  const dir = tempDir('okf-');
   for (const [rel, body] of Object.entries(files)) {
     const p = join(dir, rel);
     mkdirSync(dirname(p), { recursive: true });
@@ -122,7 +122,7 @@ describe('validateWiki', () => {
   });
 
   it('checks repo: sources exist when a repoRoot is given', () => {
-    const repo = mkdtempSync(join(tmpdir(), 'okf-repo-'));
+    const repo = tempDir('okf-repo-');
     mkdirSync(join(repo, 'wiki'), { recursive: true });
     writeFileSync(join(repo, 'wiki', 'exists.md'), '# exists');
     const present = validateWiki(
@@ -142,7 +142,7 @@ describe('validateWiki', () => {
   });
 
   it('reports gitignored repo: sources as missing', () => {
-    const repo = mkdtempSync(join(tmpdir(), 'okf-ignored-'));
+    const repo = tempDir('okf-ignored-');
     execFileSync('git', ['init', '-q'], { cwd: repo });
     writeFileSync(join(repo, '.gitignore'), 'ignored.md\n');
     writeFileSync(join(repo, 'ignored.md'), '# local only');

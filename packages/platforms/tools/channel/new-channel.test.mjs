@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 
 const SCRIPT = resolve(import.meta.dirname, 'new-channel.mjs');
@@ -9,7 +9,7 @@ const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 const TEMPLATE = join(REPO_ROOT, 'templates', 'channel');
 
 function tempRepo() {
-  const root = mkdtempSync(join(tmpdir(), 'channel-new-'));
+  const root = tempDir('channel-new-');
   writeFileSync(join(root, 'package.json'), JSON.stringify({ workspaces: ['channels/*'] }));
   mkdirSync(join(root, 'channels'), { recursive: true });
   cpSync(TEMPLATE, join(root, 'templates', 'channel'), { recursive: true });

@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { resolveChannel } from '@youtube-factory/platforms/channels/config';
 import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
 import type { ChannelInfo, RawChannelConfig } from '@youtube-factory/platforms/channels/types';
@@ -33,7 +33,7 @@ async function start(server: Server): Promise<string> {
 }
 
 function tempProject(slug: string): string {
-  return mkdtempSync(join(tmpdir(), `bf-int-${slug}-`));
+  return tempDir(`bf-int-${slug}-`);
 }
 
 function disabledConfig(slug: string, name: string): RawChannelConfig {

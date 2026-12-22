@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { resolveChannel } from '@youtube-factory/platforms/channels/config';
 import { ReplyValidationError, validateReplyText } from '@youtube-factory/platforms/comments/reply';
 import type { DashboardData, OpenComment } from '@youtube-factory/platforms/stats/types';
@@ -28,7 +28,7 @@ it('throws ReplyValidationError for invalid reply text', () => {
 });
 
 it('maps reply validation errors to HTTP 400 instead of 500', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'yf-dash-validation-'));
+  const root = tempDir('yf-dash-validation-');
   mkdirSync(join(root, '.secrets'), { recursive: true });
   writeFileSync(join(root, '.secrets', 'youtube-oauth.json'), '{}');
   const channel = resolveChannel({

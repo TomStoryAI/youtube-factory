@@ -1,11 +1,11 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { channelsDir, listChannelLocations, listChannelSlugs, repoRoot } from './workspace.mjs';
 
 it('shares repo root and channel slug discovery for flat and nested layouts', () => {
-  const root = mkdtempSync(join(tmpdir(), 'platform-workspace-'));
+  const root = tempDir('platform-workspace-');
   writeFileSync(
     join(root, 'package.json'),
     JSON.stringify({ name: 'root', workspaces: ['channels/*'] }),

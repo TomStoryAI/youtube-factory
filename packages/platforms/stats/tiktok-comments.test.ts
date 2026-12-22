@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokComments } from './tiktok-comments';
@@ -10,7 +10,7 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 function tiktokRoot(options: { history?: unknown[]; account?: string } = {}): string {
-  const root = mkdtempSync(join(tmpdir(), 'pp-tt-comments-'));
+  const root = tempDir('pp-tt-comments-');
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   if (options.history) {
     writeFileSync(
@@ -265,7 +265,7 @@ it('returns an empty list without warnings when no TikTok videos were published'
 });
 
 it('reports malformed TikTok history without throwing', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'pp-tt-comments-bad-'));
+  const root = tempDir('pp-tt-comments-bad-');
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   writeFileSync(join(root, 'content', 'tiktok', 'history.jsonl'), '{bad json\n');
   const stats = await collectTikTokComments({

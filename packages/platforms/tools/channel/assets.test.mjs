@@ -1,14 +1,14 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 
 const CLI = resolve(import.meta.dirname, 'cli.mjs');
 const REPO_ROOT = resolve(import.meta.dirname, '../../../..');
 
 function tempRepo() {
-  const root = mkdtempSync(join(tmpdir(), 'channel-assets-'));
+  const root = tempDir('channel-assets-');
   const dir = join(root, 'channels', 'test-channel');
   mkdirSync(dir, { recursive: true });
   writeFileSync(

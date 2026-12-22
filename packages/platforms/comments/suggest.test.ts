@@ -1,6 +1,6 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { commentsPaths } from './paths';
 import {
@@ -14,7 +14,7 @@ import {
 } from './suggest';
 
 function tempRoot(): string {
-  return mkdtempSync(join(tmpdir(), 'pp-suggest-'));
+  return tempDir('pp-suggest-');
 }
 
 const comments: SuggestionComment[] = [

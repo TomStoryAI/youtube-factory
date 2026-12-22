@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { commentsVoiceFile, instagramTokenFile, repoRoot, youtubeOwnTokenFile } from './paths';
 
@@ -17,7 +17,7 @@ it('returns expected posix paths for root variants', () => {
 });
 
 it('walks up to the directory whose package.json declares workspaces', () => {
-  const root = mkdtempSync(join(tmpdir(), 'yf-repo-'));
+  const root = tempDir('yf-repo-');
   writeFileSync(
     join(root, 'package.json'),
     JSON.stringify({ name: 'root', workspaces: ['apps/*'] }),
@@ -29,6 +29,6 @@ it('walks up to the directory whose package.json declares workspaces', () => {
 });
 
 it('prefers YOUTUBE_FACTORY_ROOT over the walk-up lookup', () => {
-  const override = mkdtempSync(join(tmpdir(), 'yf-env-'));
+  const override = tempDir('yf-env-');
   expect(repoRoot(process.cwd(), { YOUTUBE_FACTORY_ROOT: override })).toBe(override);
 });

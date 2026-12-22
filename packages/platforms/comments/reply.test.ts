@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { OpenComment } from '../stats/types';
 import type { FetchLike } from '../youtube/client';
@@ -15,7 +15,7 @@ import {
 } from './reply';
 
 function tempRoot(): string {
-  return mkdtempSync(join(tmpdir(), 'pp-reply-'));
+  return tempDir('pp-reply-');
 }
 
 const ytComment: OpenComment = {

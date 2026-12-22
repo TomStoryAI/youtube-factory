@@ -1,9 +1,9 @@
 import type { spawn } from 'node:child_process';
 import { EventEmitter } from 'node:events';
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PassThrough } from 'node:stream';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { FetchLike } from './config';
 import {
@@ -22,10 +22,6 @@ afterEach(async () => {
     await servers.pop()!.close();
   }
 });
-
-function tempDir(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
-}
 
 describe('startVideoServer', () => {
   it('serves only GET/HEAD on the random video path with correct headers and bytes', async () => {

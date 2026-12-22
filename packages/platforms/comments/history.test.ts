@@ -1,6 +1,4 @@
-import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import {
   appendCost,
@@ -12,7 +10,7 @@ import {
 import { commentsPaths } from './paths';
 
 function tempRoot(): string {
-  return mkdtempSync(join(tmpdir(), 'pp-comments-'));
+  return tempDir('pp-comments-');
 }
 
 function record(commentId: string, action: ReplyHistoryRecord['action']): ReplyHistoryRecord {

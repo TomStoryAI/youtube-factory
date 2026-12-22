@@ -1,6 +1,6 @@
-import { mkdtempSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 import {
   buildAuthUrl,
@@ -30,13 +30,13 @@ function store(overrides: Partial<TokenStore> = {}): TokenStore {
 
 describe('readClientFile', () => {
   it('parses a Google desktop client JSON', () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'client.json');
+    const path = join(tempDir('auth-'), 'client.json');
     writeFileSync(path, JSON.stringify({ installed: { client_id: 'cid', client_secret: 'sec' } }));
     expect(readClientFile(path)).toEqual({ clientId: 'cid', clientSecret: 'sec' });
   });
 
   it('mentions the path when the file is missing', () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'missing.json');
+    const path = join(tempDir('auth-'), 'missing.json');
     expect(() => readClientFile(path)).toThrow(path);
   });
 });
@@ -116,7 +116,7 @@ describe('refreshAccessToken', () => {
 
 describe('ensureToken', () => {
   it('returns the cached token while unexpired without calling fetch', async () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'token.json');
+    const path = join(tempDir('auth-'), 'token.json');
     saveTokenStore(path, store());
     const fetchImpl: FetchLike = async () => {
       throw new Error('should not fetch');
@@ -125,7 +125,7 @@ describe('ensureToken', () => {
   });
 
   it('refreshes when the token is expired or inside the 60s buffer', async () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'token.json');
+    const path = join(tempDir('auth-'), 'token.json');
     saveTokenStore(path, store({ accessTokenExpiresAt: '2026-12-15T10:59:30.000Z' }));
     const fetchImpl: FetchLike = async () =>
       new Response(JSON.stringify({ access_token: 'at3', expires_in: 3600 }), { status: 200 });
@@ -133,7 +133,7 @@ describe('ensureToken', () => {
   });
 
   it('writes the token file with owner-only permissions', () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'secrets', 'token.json');
+    const path = join(tempDir('auth-'), 'secrets', 'token.json');
     saveTokenStore(path, store());
     if (process.platform !== 'win32') {
       expect(statSync(path).mode & 0o777).toBe(0o600);
@@ -142,7 +142,7 @@ describe('ensureToken', () => {
   });
 
   it('persists the refreshed store and returns the new token', async () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'token.json');
+    const path = join(tempDir('auth-'), 'token.json');
     saveTokenStore(path, store({ accessTokenExpiresAt: '2026-12-15T09:00:00.000Z' }));
     const fetchImpl: FetchLike = async () =>
       new Response(JSON.stringify({ access_token: 'fresh', expires_in: 3600 }), { status: 200 });
@@ -152,7 +152,7 @@ describe('ensureToken', () => {
   });
 
   it('reports the missing token file path without pumper-specific hints', async () => {
-    const path = join(mkdtempSync(join(tmpdir(), 'auth-')), 'missing-token.json');
+    const path = join(tempDir('auth-'), 'missing-token.json');
     await expect(ensureToken(path)).rejects.toThrow(`YouTube token file missing at ${path}`);
     await expect(ensureToken(path)).rejects.not.toThrow(/promo:auth/);
   });

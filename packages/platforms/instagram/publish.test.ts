@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, truncateSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, truncateSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 import type { InstagramClient, InstagramMedia, ReelContainerInput } from './api';
 import type { FetchLike } from './config';
@@ -21,7 +21,7 @@ interface Fixture {
 function makeFixture(
   opts: { caption?: boolean; token?: boolean; withFinal?: boolean } = {},
 ): Fixture {
-  const root = mkdtempSync(join(tmpdir(), 'ig-publish-'));
+  const root = tempDir('ig-publish-');
   const episodeDir = join(root, 'episodes', '001-test');
   mkdirSync(episodeDir, { recursive: true });
   const uploadLines = [

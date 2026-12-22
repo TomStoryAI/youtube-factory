@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { resolveChannel } from '../channels/config';
 import type { ChannelInfo } from '../channels/types';
@@ -10,10 +10,6 @@ import {
   findYouTubeClientFile,
   verifyGrantedChannel,
 } from './oauth-grant';
-
-function tempDir(prefix: string): string {
-  return mkdtempSync(join(tmpdir(), prefix));
-}
 
 function channelAt(root: string): ChannelInfo {
   return resolveChannel({

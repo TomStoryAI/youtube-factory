@@ -1,11 +1,11 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { deriveTrust, validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 import { describe, expect, it } from 'vitest';
 
 function bundle(files: Record<string, string>): string {
-  const dir = mkdtempSync(join(tmpdir(), 'okf-'));
+  const dir = tempDir('okf-');
   for (const [rel, body] of Object.entries(files)) {
     const p = join(dir, rel);
     mkdirSync(dirname(p), { recursive: true });

@@ -1,12 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { discoverChannels, loadProjectChannel } from './discover';
-
-function tempDir(): string {
-  return mkdtempSync(join(tmpdir(), 'bf-discover-'));
-}
 
 function writeConfig(dir: string, config: unknown): void {
   mkdirSync(dir, { recursive: true });
@@ -14,7 +10,7 @@ function writeConfig(dir: string, config: unknown): void {
 }
 
 it('discovers a sibling with a root channel.json', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   const alpha = join(channelsDir, 'alpha');
@@ -29,7 +25,7 @@ it('discovers a sibling with a root channel.json', () => {
 });
 
 it('discovers nested channels/*/channel.json sharing the project root', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   const gamma = join(channelsDir, 'gamma');
@@ -53,7 +49,7 @@ it('discovers nested channels/*/channel.json sharing the project root', () => {
 });
 
 it('skips node_modules, hidden folders and plain folders', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   writeConfig(join(channelsDir, 'node_modules'), { slug: 'nm', name: 'NM' });
@@ -67,7 +63,7 @@ it('skips node_modules, hidden folders and plain folders', () => {
 });
 
 it('reports malformed JSON without throwing and keeps other channels', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   const broken = join(channelsDir, 'broken');
@@ -86,7 +82,7 @@ it('reports malformed JSON without throwing and keeps other channels', () => {
 });
 
 it('keeps the first channel on duplicate slugs and reports an error', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   const first = join(channelsDir, 'first');
@@ -102,7 +98,7 @@ it('keeps the first channel on duplicate slugs and reports an error', () => {
 });
 
 it('sorts channels by display name', () => {
-  const channelsDir = tempDir();
+  const channelsDir = tempDir('bf-discover-');
   const factoryRoot = join(channelsDir, 'youtube-factory');
   mkdirSync(factoryRoot);
   writeConfig(join(channelsDir, 'a'), { slug: 'z', name: 'Zebra' });
@@ -114,21 +110,21 @@ it('sorts channels by display name', () => {
 });
 
 it('loads a project channel from root, single nested config, or throws', () => {
-  const root = tempDir();
+  const root = tempDir('bf-discover-');
   writeConfig(root, { slug: 'root-ch', name: 'Root' });
   expect(loadProjectChannel(root).slug).toBe('root-ch');
 
-  const nested = tempDir();
+  const nested = tempDir('bf-discover-');
   writeConfig(join(nested, 'channels', 'only'), { slug: 'only', name: 'Only' });
   const loaded = loadProjectChannel(nested);
   expect(loaded.slug).toBe('only');
   expect(loaded.projectRoot).toBe(nested);
   expect(loaded.configDir).toBe(join(nested, 'channels', 'only'));
 
-  const none = tempDir();
+  const none = tempDir('bf-discover-');
   expect(() => loadProjectChannel(none)).toThrow('no channel.json found');
 
-  const multiple = tempDir();
+  const multiple = tempDir('bf-discover-');
   writeConfig(join(multiple, 'channels', 'one'), { slug: 'one', name: 'One' });
   writeConfig(join(multiple, 'channels', 'two'), { slug: 'two', name: 'Two' });
   expect(() => loadProjectChannel(multiple)).toThrow();

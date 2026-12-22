@@ -1,6 +1,6 @@
-import { mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 import {
   appendInstagramHistory,
@@ -11,7 +11,7 @@ import {
 } from './history';
 
 function tempPath(name = 'history.jsonl'): string {
-  return join(mkdtempSync(join(tmpdir(), 'ig-history-')), name);
+  return join(tempDir('ig-history-'), name);
 }
 
 function intent(overrides: Partial<PublishIntentRecord> = {}): PublishIntentRecord {

@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokStats } from './tiktok';
@@ -16,7 +16,7 @@ function fixtureRoot(
   history: unknown[],
   config: string | null = '{"account":"pumperpapst"}',
 ): string {
-  const root = mkdtempSync(join(tmpdir(), 'tiktok-stats-'));
+  const root = tempDir('tiktok-stats-');
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   writeFileSync(
     join(root, 'content', 'tiktok', 'history.jsonl'),
@@ -170,7 +170,7 @@ it('keeps a row with null metrics and a warning when a video page fails', async 
 });
 
 it('renders empty videos when the history file is missing', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'tiktok-empty-'));
+  const root = tempDir('tiktok-empty-');
   const fetchImpl: FetchLike = async () => pageResponse(profileScope);
 
   const stats = await collectTikTokStats({ root, account: 'pumperpapst', fetchImpl });

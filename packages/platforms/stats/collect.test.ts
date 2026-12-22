@@ -1,6 +1,6 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { resolveChannel } from '../channels/config';
 import type { ChannelInfo, RawChannelConfig } from '../channels/types';
@@ -16,7 +16,7 @@ function fixtureRoot(
   targetsContent: string | null = '[]',
   tiktokHistory: unknown[] = [],
 ): string {
-  const root = mkdtempSync(join(tmpdir(), 'dashboard-'));
+  const root = tempDir('dashboard-');
   mkdirSync(join(root, 'content', 'promo'), { recursive: true });
   writeFileSync(
     join(root, 'content', 'promo', 'history.jsonl'),
@@ -37,7 +37,7 @@ function fixtureRoot(
 }
 
 function tempSharedSecrets(): string {
-  return mkdtempSync(join(tmpdir(), 'shared-secrets-'));
+  return tempDir('shared-secrets-');
 }
 
 function fixtureChannel(root: string, patch: Partial<RawChannelConfig> = {}): ChannelInfo {

@@ -1,12 +1,12 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokComments } from './tiktok-comments';
 
 it('caps concurrent TikTok comment requests', async () => {
-  const root = mkdtempSync(join(tmpdir(), 'yf-tt-limit-'));
+  const root = tempDir('yf-tt-limit-');
   mkdirSync(join(root, 'content', 'tiktok'), { recursive: true });
   const publishes = Array.from({ length: 10 }, (_, index) => ({
     kind: 'publish',

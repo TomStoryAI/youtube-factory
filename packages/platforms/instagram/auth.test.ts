@@ -1,6 +1,6 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 import {
   buildAuthUrl,
@@ -26,7 +26,7 @@ const client: InstagramClient = {
 const now = new Date('2026-12-16T10:00:00Z');
 
 function tempPath(name: string): string {
-  return join(mkdtempSync(join(tmpdir(), 'ig-auth-')), name);
+  return join(tempDir('ig-auth-'), name);
 }
 
 function tokenStore(overrides: Partial<InstagramTokenStore> = {}): InstagramTokenStore {
