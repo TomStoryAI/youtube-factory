@@ -7,7 +7,7 @@ sources:
   - id: ep002-content
     resource: repo:channels/wissens-walter/episodes/002-ohrwurm-warum-last-christmas-nicht-aus-deinem-kopf-geht/content.md
   - id: format-strategy
-    resource: repo:wiki/format-strategy.md
+    resource: repo:channels/wissens-walter/docs/wiki/format-strategy.md
 generated:
   by: claude-code/deepseek-flash
   at: "2026-12-21T12:12:27Z"

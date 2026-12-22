@@ -6,8 +6,8 @@ description: Kanalspezifisches Wissen für Wissens-Walter (Look, Stimme, Komment
 
 # Wissens-Walter — Wiki
 
-Kanalspezifisches Wissen für Wissens-Walter. Geteiltes Wissen über alle Kanäle (Format-Strategie,
-Kanal-Automatisierung, Hooks, Release, Context-Sparen) liegt im
+Kanalspezifisches Wissen für Wissens-Walter. Geteiltes Wissen über alle Kanäle
+(Kanal-Automatisierung, Hooks, Release, Context-Sparen) liegt im
 [YouTube Factory Wiki](../../../../wiki/index.md). Erst dort `index.md` öffnen, dann nur
 die nötigen Seiten lesen.
 
@@ -17,6 +17,7 @@ die nötigen Seiten lesen.
 * [Stimme](voice.md) - Voice-ID „Rainer Dubois", ElevenLabs `eleven_v4`, Stilprofil, Tempo
 * [Antworten auf Kommentare](comment-voice.md) - Trockener, warmer Kommentarton in 1–2 Sätzen
 * [Quellen und Faktenprüfung](quellen-und-fakten.md) - Mindestens drei Quellen pro Kernaussage, Gegenprüfung 2026
+* [Format-Strategie & Kanal-Portfolio](format-strategy.md) - Formatwahl, Marktanalyse 2026, Retention-Mechanik und Portfolio-Strategie für Testkanäle (DACH)
 
 ## Episoden
 
@@ -25,6 +26,5 @@ die nötigen Seiten lesen.
 
 ## Geteiltes Wissen
 
-* [Format-Strategie (geteilt)](../../../../wiki/format-strategy.md) - Format, Marktanalyse 2026, Retention-Mechanik
 * [Kanal-Automatisierung (geteilt)](../../../../wiki/channel-automation.md) - Konto-/Kanal-Anlage, Policies, Human-in-the-loop
 * [Log](log.md) - Chronik des Kanal-Wikis (neueste Einträge oben)

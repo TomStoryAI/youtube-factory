@@ -2,6 +2,12 @@
 
 ## 2026-12-22
 
+**Struktur** Kanalspezifische Seiten aus dem geteilten Wiki übernommen:
+[Zuschauerwachstum — Predigt 007](factory/growth-007.md),
+[Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md),
+[Marketing-Strategie 100k Views](factory/marketing-100k.md) und
+[Kommentare auf eigenen Videos](factory/own-comments.md). Links und `repo:`-Quellen angepasst.
+
 **Struktur** `repo:`-Quellen bereinigt: lokale, nicht getrackte `content/promo/history.jsonl`-
 Verweise entfernt bzw. auf getrackte Queue/Config umgestellt; verschobene Promo-/Instagram-/
 CLI-Pfade nach `packages/platforms/` aktualisiert. Wiki-Prüfung läuft jetzt zentral über
@@ -94,7 +100,7 @@ wiederholen, „Und siehe:"/„Siehe:" nie wieder verwenden. In Predigt 008
 Magerquark statt Rind, „Und da war er. Bresus." / „Bresus sollte der krasseste
 Bodybuilder aller Zeiten werden." `draft`.
 
-**Konzept** [Kanal-Analyse 2026-12-20](../../../../wiki/analyse-2026-12-20.md)
+**Konzept** [Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „neue analyse der
 shorts videos. wie läuft der kanal im vergleich zu allen anderen. werden wir
 jemals geld einnehmen?" — Frische Zahlen (`collectDashboard`, 12:15 UTC):
@@ -110,7 +116,7 @@ erster Euro über Sponsoring ab 5k–10k Followern. Gates 31.01. und 31.03.2027.
 
 ## 2026-12-19
 
-**Konzept** [Marketing-Strategie 100k Views](../../../../wiki/marketing-100k.md)
+**Konzept** [Marketing-Strategie 100k Views](factory/marketing-100k.md)
 angelegt aus dem menschlichen Feedback (Originalwortlaut): „Ich will dass du
 für pumperpapst wie ein marketing experte denkst. wir haben schon einige
 shorts wie kiregen wir 100tausende views da drauf??" — Kurzurteil: das
@@ -153,7 +159,7 @@ contact is ready always open in browser" → Kontaktbogen
 (`episodes/<id>-<slug>/work/shots/contact.html`) nach `npm run contact -- <id>`
 sofort im Browser öffnen. `draft`.
 
-**Konzept** [Zuschauerwachstum — Predigt 007](../../../../wiki/growth-007.md) angelegt:
+**Konzept** [Zuschauerwachstum — Predigt 007](factory/growth-007.md) angelegt:
 View-Analyse 001–005 über alle Plattformen (collectDashboard, 12:20 UTC).
 Befund: 001 (direkter Gottesspruch, 58 s) ist der einzige Ausreißer (YouTube 181
 Views, Instagram 1058 Views / 33 Shares); 004/005 fallen auf 0 IG-Shares und
@@ -275,7 +281,7 @@ dass Lessons ins Wiki gehören. `draft`.
 (ein G5-„go“ lädt YouTube, Instagram und TikTok nacheinander hoch und
 berichtet Links für alle drei), [TikTok-Release](../../../../wiki/tiktok-release.md)
 (QR-Login, Caption erst nach Upload-Ende, KI-Label, Prüfstatus),
-[Kommentare auf eigenen Videos](../../../../wiki/own-comments.md) und
+[Kommentare auf eigenen Videos](factory/own-comments.md) und
 [Factory-Lessons pflegen](../../../../wiki/lessons.md). Alle `draft`, warten auf
 menschliche Bestätigung.
 **Konzept** Promo-Erfolg in [Entscheidungsprotokoll 2026-12-16 — Batch 02](/decisions/2026-12-16-batch-02.md)

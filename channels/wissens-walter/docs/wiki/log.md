@@ -2,6 +2,9 @@
 
 ## 2026-12-22
 
+**Struktur** [Format-Strategie & Kanal-Portfolio](format-strategy.md) aus dem geteilten
+Wiki übernommen; `index.md` und `repo:`-Quellen angepasst.
+
 **Struktur** Nicht getrackte `content/instagram/history.jsonl`-Quellen aus den
 Episoden-Konzepten entfernt; Wiki-Prüfung läuft jetzt zentral über `npm run wiki:check`
 im Repo-Root.

@@ -10,8 +10,9 @@
    each request carries the system prompt, `CLAUDE.md` and the conversation. The measured
    delta in the same CLI/model confirms the extra `CLAUDE.md` text is paid per request.
 3. **Repo pattern:** the thin map points at `wiki/index.md` and the wiki pages
-   (`wiki/hooks.md`, `wiki/marketing-100k.md`, `wiki/context-und-token-sparen.md`) in this
-   repo — these are the three pages inlined in the fat sandbox.
+   (`wiki/hooks.md`, `channels/pumper-papst/docs/wiki/factory/marketing-100k.md`,
+   `wiki/context-und-token-sparen.md`) in this repo — these are the three pages inlined in
+   the fat sandbox.
 4. **Audio assets:** `content/library/audio/music/SOURCES.md`,
    `content/library/audio/sfx/SOURCES.md` (ElevenLabs-generated 2026-12-21; provenance and
    prompts listed there).

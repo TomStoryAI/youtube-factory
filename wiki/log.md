@@ -2,6 +2,11 @@
 
 ## 2026-12-22
 
+**Struktur** Kanalspezifische Seiten aus dem geteilten Wiki in die Kanal-Wikis verschoben:
+`growth-007`, `analyse-2026-12-20`, `marketing-100k` und `own-comments` nach
+`channels/pumper-papst/docs/wiki/factory/`, `format-strategy` nach
+`channels/wissens-walter/docs/wiki/`. Links, `repo:`-Quellen und Code-Verweise angepasst.
+
 **Struktur** Ein gemeinsamer `npm run wiki:check` prüft `wiki/` und alle Kanal-Wikis, inklusive
 Existenz aller `repo:`-Quellen. Veraltete Quellpfade (verschobene Tools/Features, lokale
 `history.jsonl`/`targets.json`-Dateien) korrigiert oder durch getrackte Dateien ersetzt.

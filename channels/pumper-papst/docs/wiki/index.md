@@ -56,4 +56,8 @@ Die Entscheidungen des Menschen zu Kommentarvorschlägen liegen unter
 
 ## Factory
 
-* [Geteiltes Wissen — YouTube Factory Wiki](../../../../wiki/index.md) - Release über alle Plattformen, TikTok-Release, Kommentare auf eigenen Videos, Hook-Bau, Lessons-Pflege, Zuschauerwachstum (Predigt 007), Marketing-Strategie 100k Views, Kanal-Analyse 2026-12-20, Format-Strategie und Kanal-Automatisierung
+* [Geteiltes Wissen — YouTube Factory Wiki](../../../../wiki/index.md) - Release über alle Plattformen, TikTok-Release, Hook-Bau, Lessons-Pflege und Kanal-Automatisierung
+* [Zuschauerwachstum — Predigt 007](factory/growth-007.md) - Analyse 001–005 über alle Plattformen; Kurs für 007: kurze, eigenständige Mikro-Predigt mit direktem Gottesbefehl
+* [Kanal-Analyse 2026-12-20](factory/analyse-2026-12-20.md) - Frische Zahlen 001–006 über alle Plattformen, Benchmark gegen 196 Nischen-Videos, Geldrechnung und Entscheidungs-Gates
+* [Marketing-Strategie 100k Views](factory/marketing-100k.md) - Warum die ersten Shorts hängen (Retention, Serien, Berichts-Hooks) und die fünf Hebel zu 100.000+ Views
+* [Kommentare auf eigenen Videos](factory/own-comments.md) - Eigene YouTube-Kommentare im Kanal-Ton beantworten
