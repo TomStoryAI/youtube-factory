@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix, resolve } from 'node:path';
 import { parse as parseYaml } from 'yaml';
@@ -106,6 +107,21 @@ function asList(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [value];
 }
 
+function gitIgnoredFiles(repoRoot: string): Set<string> {
+  const result = spawnSync(
+    'git',
+    ['ls-files', '--others', '--ignored', '--exclude-standard', '-z'],
+    { cwd: repoRoot, encoding: 'utf8' },
+  );
+  if (result.status !== 0 || !result.stdout) return new Set();
+  return new Set(
+    result.stdout
+      .split('\0')
+      .filter(Boolean)
+      .map((file) => file.replace(/\\/g, '/')),
+  );
+}
+
 /** OKF v0.3 trust tier from `generated.at` and `verified` events. */
 export function deriveTrust(
   generatedAt: string | undefined,
@@ -123,6 +139,7 @@ export function validateWiki(dir: string, options: ValidateWikiOptions = {}): Wi
   const warnings: string[] = [];
   const concepts: ConceptInfo[] = [];
   const files = walkMarkdown(dir);
+  const ignoredFiles = options.repoRoot ? gitIgnoredFiles(options.repoRoot) : new Set<string>();
 
   if (!files.includes('index.md')) {
     violations.push('index.md: missing bundle-root index.md');
@@ -250,9 +267,19 @@ export function validateWiki(dir: string, options: ValidateWikiOptions = {}): Wi
         }
         checkPathField(source.resource, rel, 'sources[].resource', violations);
         if (options.repoRoot && source.resource.startsWith('repo:')) {
-          const repoPath = source.resource.slice('repo:'.length).trim();
-          if (!repoPath || !existsSync(resolve(options.repoRoot, repoPath))) {
-            violations.push(`${rel}: repo source does not exist: ${source.resource}`);
+          const repoPath = source.resource
+            .slice('repo:'.length)
+            .trim()
+            .replace(/\\/g, '/')
+            .replace(/^\.\//, '');
+          const normalized = posix.normalize(repoPath).replace(/\/+$/, '');
+          const ignored =
+            ignoredFiles.has(normalized) ||
+            [...ignoredFiles].some((file) => file.startsWith(`${normalized}/`));
+          if (!repoPath || !existsSync(resolve(options.repoRoot, repoPath)) || ignored) {
+            violations.push(
+              `${rel}: repo source does not exist: ${source.resource} (missing or gitignored)`,
+            );
           }
         }
       }

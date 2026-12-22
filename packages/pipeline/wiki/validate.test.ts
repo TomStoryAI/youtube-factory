@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -138,5 +139,20 @@ describe('validateWiki', () => {
     expect(missing.violations.join('\n')).toMatch(
       /voice\/ton\.md.*repo.*episodes\/001-x\/spoken\.md/,
     );
+  });
+
+  it('reports gitignored repo: sources as missing', () => {
+    const repo = mkdtempSync(join(tmpdir(), 'okf-ignored-'));
+    execFileSync('git', ['init', '-q'], { cwd: repo });
+    writeFileSync(join(repo, '.gitignore'), 'ignored.md\n');
+    writeFileSync(join(repo, 'ignored.md'), '# local only');
+    const report = validateWiki(
+      bundle({
+        'index.md': ROOT,
+        'voice/ton.md': TON.replace('repo:episodes/001-x/spoken.md', 'repo:ignored.md'),
+      }),
+      { repoRoot: repo },
+    );
+    expect(report.violations.join('\n')).toMatch(/voice\/ton\.md.*repo.*ignored\.md.*gitignored/);
   });
 });
