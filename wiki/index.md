@@ -25,6 +25,7 @@ siehe [Factory-Lessons pflegen](lessons.md).
 * [Marketing-Strategie 100k Views](marketing-100k.md) - Warum die ersten Shorts hängen (Retention, Serien, Berichts-Hooks) und die fünf Hebel zu 100.000+ Views
 * [Zuschauerwachstum — Predigt 007](growth-007.md) - Analyse 001–005 über alle Plattformen; Kurs für 007: kurze, eigenständige Mikro-Predigt mit direktem Gottesbefehl
 * [Kanal-Analyse 2026-12-20](analyse-2026-12-20.md) - Frische Zahlen 001–006 über alle Plattformen, Benchmark gegen 196 Nischen-Videos, Geldrechnung und Entscheidungs-Gates
+* [Kanal-Analyse 2026-12-22](analyse-2026-12-22.md) - 007 und 008 brechen auf TikTok mit ~700 Views aus dem Seed-Pool aus; Like-Rate als nächster Engpass, Sandow auf 020 verschoben, David/Sleeper Build als Predigt 009
 
 ## Produktion
 
