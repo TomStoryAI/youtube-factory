@@ -2,9 +2,10 @@
 
 - **Status:** accepted
 - **Date:** 2026-12-22
-- **Context:** The shared library `packages/factory` held YouTube/Instagram/TikTok upload,
-  OAuth, stats and comment platform integrations, but its name did not say what it owned and
-  `packages/pipeline` still contained platform upload tools. Channel creation was manual copy
+- **Context:** The shared library `packages/factory` held channel discovery, stats collectors,
+  comments, promo history and YouTube OAuth, while the YouTube/Instagram/TikTok upload tools
+  lived in `packages/pipeline/tools`. The `factory` name did not say what it owned and the
+  pipeline package still contained platform upload tools. Channel creation was manual copy
   work and `channel.json` relied on a Wissens-Walter default. Package names and import
   directions were not enforced, so boundaries drifted.
 - **Decision:** rename `packages/factory` to `packages/platforms`
