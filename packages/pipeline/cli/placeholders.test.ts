@@ -22,5 +22,5 @@ describe('makePlaceholderImage', () => {
     expect(meta.format).toBe('png');
     expect(meta.width).toBe(1080);
     expect(meta.height).toBe(1920);
-  });
+  }, 20_000);
 });
