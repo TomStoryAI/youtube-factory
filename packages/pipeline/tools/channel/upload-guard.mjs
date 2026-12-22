@@ -61,10 +61,33 @@ export function assertTiktokConfigAccount({
   }
 }
 
-/** Picks the logged-in profile handle from links found on a TikTok page. */
+function isOwnProfileLink(handle) {
+  const labels = [handle?.text, handle?.ariaLabel]
+    .map((value) => String(value ?? '').trim())
+    .filter(Boolean);
+  if (
+    labels.some(
+      (label) =>
+        /^(?:(?:mein|dein|my|your)\s+)?(?:profil|profile)$/i.test(label) ||
+        /^(?:account|konto)$/i.test(label) ||
+        /\b(?:own|eigenes)\s+(?:profil|profile)\b/i.test(label),
+    )
+  ) {
+    return true;
+  }
+  const dataE2e = String(handle?.dataE2e ?? '').trim();
+  return Boolean(
+    dataE2e &&
+      /(?:^|[-_])(?:(?:my|user|own)[-_]?)?profile(?:[-_](?:icon|link|button|menu))?(?:$|[-_])/i.test(
+        dataE2e,
+      ),
+  );
+}
+
+/** Picks the handle of a link clearly marked as the user's own profile. */
 export function pickTiktokHandle(handles) {
-  const profileLink = handles.find((h) => /profil|profile/i.test(h.text || '') || h.hasImg);
-  return profileLink?.handle ?? handles[0]?.handle ?? '';
+  const ownProfile = (handles ?? []).find(isOwnProfileLink);
+  return ownProfile?.handle ?? '';
 }
 
 /**

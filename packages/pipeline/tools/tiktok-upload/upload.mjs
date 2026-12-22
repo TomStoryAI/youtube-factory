@@ -231,7 +231,8 @@ async function detectAccount(page) {
           out.push({
             handle: m[1],
             text: (a.textContent || '').trim(),
-            hasImg: !!a.querySelector('img'),
+            ariaLabel: (a.getAttribute('aria-label') || '').trim(),
+            dataE2e: (a.getAttribute('data-e2e') || '').trim(),
           });
       }
       return out;

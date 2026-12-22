@@ -4,6 +4,7 @@ import { channelDir, REPO_ROOT } from './config.mjs';
 import {
   assertTiktokConfigAccount,
   assertYoutubeChannelId,
+  pickTiktokHandle,
   resolveTiktokAccount,
   resolveUploadChannel,
 } from './upload-guard.mjs';
@@ -90,5 +91,59 @@ describe('TikTok account guards', () => {
       'pumperpapst',
     );
     expect(warn).toHaveBeenCalledWith(expect.stringMatching(/could not detect.*@pumperpapst/i));
+  });
+});
+
+describe('TikTok handle detection', () => {
+  it("ignores another creator's avatar and picks the clearly marked own profile", () => {
+    const handles = [
+      {
+        handle: 'creator',
+        text: 'Creator',
+        ariaLabel: 'Profilbild von Creator',
+        dataE2e: 'video-avatar',
+        hasImg: true,
+      },
+      { handle: 'pumperpapst', text: 'Mein Profil', ariaLabel: '', dataE2e: 'profile-icon' },
+    ];
+    expect(pickTiktokHandle(handles)).toBe('pumperpapst');
+  });
+
+  it('recognises own-profile markers in aria-label and data-e2e', () => {
+    const aria = [
+      { handle: 'creator', text: 'Creator', ariaLabel: '', dataE2e: 'video-avatar', hasImg: true },
+      { handle: 'aria-own', text: '', ariaLabel: 'Your profile', dataE2e: '' },
+    ];
+    expect(pickTiktokHandle(aria)).toBe('aria-own');
+    const e2e = [
+      { handle: 'creator', text: 'Creator', ariaLabel: '', dataE2e: 'video-avatar', hasImg: true },
+      { handle: 'e2e-own', text: '', ariaLabel: '', dataE2e: 'profile-icon' },
+    ];
+    expect(pickTiktokHandle(e2e)).toBe('e2e-own');
+  });
+
+  it('returns an empty handle when only unrelated links are present', () => {
+    const handles = [
+      {
+        handle: 'creator',
+        text: 'Creator',
+        ariaLabel: 'Creator profile',
+        dataE2e: 'video-avatar',
+        hasImg: true,
+      },
+      { handle: 'other', text: 'Other', ariaLabel: '', dataE2e: 'feed-author' },
+    ];
+    expect(pickTiktokHandle(handles)).toBe('');
+  });
+
+  it('stops when the clearly marked own profile belongs to another account', () => {
+    const detected = pickTiktokHandle([
+      { handle: 'creator', text: 'Creator', ariaLabel: '', dataE2e: 'video-avatar', hasImg: true },
+      { handle: 'other', text: '', ariaLabel: 'Your profile', dataE2e: 'profile-icon' },
+    ]);
+    expect(detected).toBe('other');
+    expect(() =>
+      resolveTiktokAccount({ expected: 'pumperpapst', detected, warn: () => {} }),
+    ).toThrow(/@other.*@pumperpapst/);
   });
 });
