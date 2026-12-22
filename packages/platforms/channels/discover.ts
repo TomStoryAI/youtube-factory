@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { repoRoot } from '../paths';
+import { channelsDir, listChannelLocations, repoRoot } from '../workspace.mjs';
 import { resolveChannel } from './config';
 import type { ChannelInfo, RawChannelConfig } from './types';
 
@@ -41,9 +41,9 @@ function listDirectories(dir: string): string[] {
 }
 
 export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult {
-  const channelsDir = options.channelsDir
+  const dir = options.channelsDir
     ? resolve(options.channelsDir)
-    : resolve(repoRoot(options.factoryRoot), 'channels');
+    : channelsDir(repoRoot(options.factoryRoot));
   const channels: ChannelInfo[] = [];
   const errors: string[] = [];
   const bySlug = new Map<string, ChannelInfo>();
@@ -69,22 +69,8 @@ export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult 
     channels.push(channel);
   };
 
-  for (const name of listDirectories(channelsDir)) {
-    if (name === 'node_modules' || name.startsWith('.')) continue;
-    const projectDir = join(channelsDir, name);
-    const rootConfig = join(projectDir, 'channel.json');
-    if (existsSync(rootConfig)) {
-      add(rootConfig, projectDir, projectDir);
-      continue;
-    }
-
-    const nestedRoot = join(projectDir, 'channels');
-    if (!existsSync(nestedRoot)) continue;
-    for (const nestedName of listDirectories(nestedRoot)) {
-      const configDir = join(nestedRoot, nestedName);
-      const nestedConfig = join(configDir, 'channel.json');
-      if (existsSync(nestedConfig)) add(nestedConfig, projectDir, configDir);
-    }
+  for (const location of listChannelLocations(dir)) {
+    add(location.configPath, location.projectRoot, location.configDir);
   }
 
   channels.sort((a, b) => a.name.localeCompare(b.name, 'de'));

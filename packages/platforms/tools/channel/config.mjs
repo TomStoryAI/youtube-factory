@@ -7,63 +7,50 @@
 // Env overrides stay compatible with the upload tools:
 //   YT_CDP_PORT / YT_CDP_PROFILE, IG_CDP_PORT / IG_CDP_PROFILE / IG_ACCOUNT,
 //   TT_CDP_PORT / TT_CDP_PROFILE / TT_ACCOUNT, CHROME_PATH.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import {
+  channelsDir,
+  listChannelLocations,
+  repoRoot,
+  listChannelSlugs as sharedListChannelSlugs,
+} from '../../workspace.mjs';
 
-function findRepoRoot() {
-  let dir = resolve(import.meta.dirname);
-  while (true) {
-    const pkg = join(dir, 'package.json');
-    if (existsSync(pkg)) {
-      try {
-        if (JSON.parse(readFileSync(pkg, 'utf8')).workspaces) return dir;
-      } catch {
-        // keep walking
-      }
-    }
-    const parent = resolve(dir, '..');
-    if (parent === dir) break;
-    dir = parent;
-  }
-  return resolve(import.meta.dirname, '../../../..');
-}
-
-export const REPO_ROOT = process.env.YOUTUBE_FACTORY_ROOT
-  ? resolve(process.env.YOUTUBE_FACTORY_ROOT)
-  : findRepoRoot();
-export const CHANNELS_DIR = resolve(REPO_ROOT, 'channels');
+export const REPO_ROOT = repoRoot(import.meta.dirname, process.env);
+export const CHANNELS_DIR = channelsDir(REPO_ROOT);
 
 /** Chrome profiles for channel sessions live at the repo root (outside any channel). */
 export function profileRoot() {
   return process.env.CHANNEL_PROFILES_DIR ?? resolve(REPO_ROOT, '.chrome-profiles');
 }
 
+function channelLocation(slug) {
+  return listChannelLocations(CHANNELS_DIR).find((location) => location.slug === slug);
+}
+
 export function channelDir(slug) {
-  return join(CHANNELS_DIR, slug);
+  return channelLocation(slug)?.projectRoot ?? join(CHANNELS_DIR, slug);
 }
 
 export function channelFile(slug) {
-  return join(channelDir(slug), 'channel.json');
+  return channelLocation(slug)?.configPath ?? join(channelDir(slug), 'channel.json');
 }
 
 export function listChannelSlugs() {
-  if (!existsSync(CHANNELS_DIR)) return [];
-  return readdirSync(CHANNELS_DIR, { withFileTypes: true })
-    .filter(
-      (entry) => entry.isDirectory() && existsSync(join(CHANNELS_DIR, entry.name, 'channel.json')),
-    )
-    .map((entry) => entry.name)
-    .sort();
+  return sharedListChannelSlugs(CHANNELS_DIR);
 }
 
 /** Slug of the `channels/<slug>` folder that contains `cwd`, or '' if none does. */
 export function channelSlugFromCwd(cwd = process.cwd()) {
   const target = resolve(cwd);
-  for (const slug of listChannelSlugs()) {
-    const rel = relative(channelDir(slug), target);
-    if (rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))) {
-      return slug;
+  for (const location of listChannelLocations(CHANNELS_DIR)) {
+    const dirs = new Set([location.projectRoot, location.configDir]);
+    for (const dir of dirs) {
+      const rel = relative(dir, target);
+      if (rel === '' || (rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel))) {
+        return location.slug;
+      }
     }
   }
   return '';
