@@ -154,6 +154,26 @@ export function nextFreePort() {
   return port;
 }
 
+/** Expands `%NAME%` placeholders in a Chrome profile path. */
+export function expandProfileDir(value, { env = process.env, platform = process.platform } = {}) {
+  const raw = String(value ?? '');
+  const template = platform === 'win32' ? raw : raw.replace(/\\/g, '/');
+  return template.replace(/%([^%]+)%/g, (_match, name) => {
+    if (platform !== 'win32' && name.toUpperCase() === 'TEMP') return tmpdir();
+    let resolved = env[name];
+    if (resolved === undefined) {
+      const key = Object.keys(env).find(
+        (candidate) => candidate.toLowerCase() === name.toLowerCase(),
+      );
+      if (key !== undefined) resolved = env[key];
+    }
+    if (resolved === undefined || resolved === '') {
+      throw new Error(`profileDir "${raw}" references missing environment variable %${name}%`);
+    }
+    return resolved;
+  });
+}
+
 /** CDP port + profile dir for a platform, with env overrides winning. */
 export function platformSession(channel, platform, env = process.env) {
   const prefix = { youtube: 'YT', instagram: 'IG', tiktok: 'TT' }[platform];
@@ -167,7 +187,7 @@ export function platformSession(channel, platform, env = process.env) {
       channel.cdpPort ??
       9222,
   );
-  const profileDir =
+  const rawProfileDir =
     env[`${prefix}_CDP_PROFILE`] ??
     (isYoutubeShared
       ? (channel.youtube?.profileDir ?? join(tmpdir(), 'gemini-cdp-profile'))
@@ -175,6 +195,7 @@ export function platformSession(channel, platform, env = process.env) {
     block.profileDir ??
     channel.profileDir ??
     join(profileRoot(), channel.slug);
+  const profileDir = expandProfileDir(rawProfileDir, { env });
   const account =
     platform === 'instagram'
       ? (env.IG_ACCOUNT ?? block.account ?? channel.handle ?? '').replace(/^@/, '')

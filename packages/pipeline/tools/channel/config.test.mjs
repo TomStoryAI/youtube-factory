@@ -1,8 +1,10 @@
-import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   channelDir,
   channelFile,
+  expandProfileDir,
   listChannelSlugs,
   newChannelTemplate,
   platformSession,
@@ -102,5 +104,54 @@ describe('channel config', () => {
     expect(() => resolveChannelSlug({ env: {}, cwd: REPO_ROOT })).toThrow(
       /deepbuildlab, pumper-papst, wissens-walter/,
     );
+  });
+
+  it('expands %NAME% variables in profileDir', () => {
+    expect(
+      expandProfileDir('%TEMP%\\gemini-cdp-profile', {
+        env: { TEMP: 'C:\\Users\\test\\Temp' },
+        platform: 'win32',
+      }),
+    ).toBe('C:\\Users\\test\\Temp\\gemini-cdp-profile');
+    const root = resolve('profile-root');
+    const expanded = platformSession(
+      { ...channel, profileDir: `%PROFILE_ROOT%${sep}gemini-cdp-profile` },
+      'instagram',
+      { PROFILE_ROOT: root },
+    );
+    expect(expanded.profileDir).toBe(join(root, 'gemini-cdp-profile'));
+  });
+
+  it('maps %TEMP% to os.tmpdir() on Linux and macOS', () => {
+    for (const platform of ['linux', 'darwin']) {
+      expect(expandProfileDir('%TEMP%\\gemini-cdp-profile', { env: {}, platform })).toBe(
+        `${tmpdir()}/gemini-cdp-profile`,
+      );
+      expect(expandProfileDir('%TEMP%/gemini-cdp-profile', { env: {}, platform })).toBe(
+        `${tmpdir()}/gemini-cdp-profile`,
+      );
+    }
+  });
+
+  it('throws when a profileDir variable is missing', () => {
+    expect(() =>
+      expandProfileDir('%MISSING_PROFILE_VAR%\\profile', { env: {}, platform: 'win32' }),
+    ).toThrow(/MISSING_PROFILE_VAR/);
+    expect(() =>
+      platformSession(
+        { ...channel, profileDir: `%MISSING_PROFILE_VAR%${sep}profile` },
+        'instagram',
+        {},
+      ),
+    ).toThrow(/MISSING_PROFILE_VAR/);
+  });
+
+  it('still lets an env profile override win and expands it too', () => {
+    const root = resolve('override-root');
+    const ig = platformSession(channel, 'instagram', {
+      IG_CDP_PROFILE: `%PROFILE_ROOT%${sep}override`,
+      PROFILE_ROOT: root,
+    });
+    expect(ig.profileDir).toBe(join(root, 'override'));
   });
 });
