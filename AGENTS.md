@@ -13,7 +13,7 @@ a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
 
 ```text
 apps/dashboard/        Local dashboard app (server, page.html/css/js, CLI, tests)
-packages/platforms/      Shared library: channel discovery, stats collectors, comments, YouTube OAuth
+packages/platforms/      Shared library: channel discovery, channel/upload tools, stats, comments, OAuth
 packages/pipeline/     Shared episode pipeline: schema, plan, timeline, audio, captions, QA, CLIs, tools
 channels/<slug>/       Channel projects (content, episodes, wikis, renderer, channel features)
 wiki/                  Shared OKF-v0.3 knowledge (hooks, production, release, formats)

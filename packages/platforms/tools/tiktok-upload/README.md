@@ -1,8 +1,8 @@
 # TikTok Release via Playwright (Chrome CDP)
 
 Uploads `episodes/<id>-<slug>/final.mp4` to TikTok through TikTok Studio Web in
-the logged-in Chrome profile — same profile as `tools/youtube-upload`,
-`tools/instagram-upload` and `tools/gemini-cdp`.
+the logged-in Chrome profile — same profile as `packages/platforms/tools/youtube-upload`,
+`packages/platforms/tools/instagram-upload` and `packages/pipeline/tools/gemini-cdp`.
 
 ## One-time setup
 
@@ -43,7 +43,8 @@ The tool reads the `## TikTok` section of `episodes/<id>-<slug>/upload.md`
 ## Run
 
 ```bash
-node tools/tiktok-upload/upload.mjs 001 --dry-run
+cd channels/<slug>
+node ../../packages/platforms/tools/tiktok-upload/upload.mjs 001 --dry-run
 npm run episode:tiktok -- 001
 ```
 

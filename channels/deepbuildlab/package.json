@@ -22,9 +22,9 @@
     "episode:timeline": "tsx ../../packages/pipeline/cli/episode-timeline.ts",
     "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
     "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
-    "episode:release": "node ../../packages/pipeline/tools/youtube-upload/upload.mjs",
-    "episode:instagram:web": "node ../../packages/pipeline/tools/instagram-upload/upload.mjs",
-    "episode:tiktok": "node ../../packages/pipeline/tools/tiktok-upload/upload.mjs",
+    "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
+    "episode:instagram:web": "node ../../packages/platforms/tools/instagram-upload/upload.mjs",
+    "episode:tiktok": "node ../../packages/platforms/tools/tiktok-upload/upload.mjs",
     "wiki:check": "tsx src/cli/wiki-check.ts",
     "dashboard": "tsx ../../apps/dashboard/cli.ts --channel deepbuildlab"
   },

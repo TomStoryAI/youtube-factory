@@ -105,10 +105,11 @@ honest about what is not solved yet.
   machine validation; scoped rules and skills in `.claude/`; ADRs in `docs/architecture/decisions/`.
 - **Why:** code is mostly written and maintained by AI agents; clear structure and fast
   verification keep agent changes safe and cheap.
-- **Shared pipeline:** the episode pipeline and upload/CDP tools live once in
-  `packages/pipeline`; channels supply a `pipeline.config.ts` (format limits + brand templates)
-  and keep only their Remotion look and channel-specific features. Duplicate copies were removed
-  and behaviour is covered by format-variant tests per channel.
+- **Shared pipeline:** the episode pipeline lives once in `packages/pipeline`; channel and
+  platform upload tools live in `packages/platforms/tools`; channels supply a
+  `pipeline.config.ts` (format limits + brand templates) and keep only their Remotion look and
+  channel-specific features. Duplicate copies were removed and behaviour is covered by
+  format-variant tests per channel.
 - **Gaps / known tech debt:** the dashboard server is hand-rolled `node:http` without a framework;
   `page.js` is plain ES5-style code; some historical specs reference pre-monorepo paths; the
   Remotion look components themselves are still separate per channel (intentional).

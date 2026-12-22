@@ -18,8 +18,8 @@ channels/deepbuildlab/
   content/library/audio/    Musik/SFX + SOURCES.md
   docs/wiki/                OKF-v0.3-Kanal-Wiki (index.md, look-pine-and-paper.md, log.md)
   episodes/<id>-<slug>/     Episoden (script, spoken, prompts, upload, work/, final.mp4 lokal)
-  src/                      Pipeline: Episoden, Szenen/Captures, Captions, Audio, Render, QA, Upload
-  tools/                    Channel-Config, Upload-Tools (YouTube/Instagram/TikTok), fetch-sfx, Evidenz
+  src/                      Kanal-Code: Szenen/Captures, Render, Kontaktbogen, Episoden-CLIs
+  tools/                    Evidenz-Tools (measure-context); Upload/Channel-Tools shared unter ../../packages/platforms/tools/
 ```
 
 Das channel-spezifische Wissen liegt in [`docs/wiki/index.md`](docs/wiki/index.md); das

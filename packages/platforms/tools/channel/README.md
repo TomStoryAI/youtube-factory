@@ -26,13 +26,13 @@ npm run channel:setup -- wissens-walter --platform youtube   # wizard (human ste
 npm run channel:setup -- wissens-walter --platform instagram
 npm run channel:setup -- wissens-walter --platform tiktok
 npm run channel:assets -- <slug>                  # after `new`
-node tools/channel/cli.mjs new <slug> "<Name>" [--handle <handle>] [--port 9231]
-node tools/channel/cli.mjs env <slug>             # env vars for the upload tools
+node packages/platforms/tools/channel/cli.mjs new <slug> "<Name>" [--handle <handle>] [--port 9231]
+node packages/platforms/tools/channel/cli.mjs env <slug>     # env vars for the upload tools
 ```
 
 The setup wizard prints a `HUMAN STEP` banner, opens the right page in the right
 Chrome window and waits for ENTER. Login detection uses cookies (`sessionid` for
-Instagram/TikTok, `SID` for Google). The upload tools (`tools/*-upload/upload.mjs`)
+Instagram/TikTok, `SID` for Google). The upload tools (`packages/platforms/tools/*-upload/upload.mjs`)
 run from inside the channel folder (`cd channels/<slug>`) and read that channel's
 `channel.json`; `CHANNEL` may repeat the folder's slug but an upload stops if it
 names a different channel. `IG_*`/`TT_*`/`YT_*` env vars still override session

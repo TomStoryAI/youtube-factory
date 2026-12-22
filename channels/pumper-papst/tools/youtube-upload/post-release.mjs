@@ -13,7 +13,7 @@
  *   node tools/youtube-upload/post-release.mjs <episodeId> [options]
  *
  * Reads:
- *   episodes/<id>-<slug>/work/release.json       videoId (written by upload.mjs)
+ *   episodes/<id>-<slug>/work/release.json       videoId (written by the shared upload.mjs)
  *   episodes/<id>-<slug>/work/post-release.json  optional per-episode config:
  *     {
  *       "playlist": "Die Fibel",
@@ -33,7 +33,7 @@
  *   --no-pin               post the comment but do not pin it
  *
  * Requires Chrome with CDP on port 9231 (pumper-papst release profile, same
- * profile as upload.mjs).
+ * profile as packages/platforms/tools/youtube-upload/upload.mjs).
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';

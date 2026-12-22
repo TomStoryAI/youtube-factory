@@ -13,9 +13,10 @@ npm run dashboard  # http://127.0.0.1:4317
 ## Workspace layout
 
 - `apps/dashboard` — local dashboard app.
-- `packages/platforms` — shared library (channels, stats, comments, YouTube OAuth).
+- `packages/platforms` — shared library (channel/upload tools, channel discovery, stats,
+  comments, YouTube OAuth).
 - `packages/pipeline` — shared episode pipeline (schema, plan, timeline, audio, captions, QA,
-  generic CLIs and upload/CDP tools); channels bind it through `pipeline.config.ts`.
+  generic CLIs and helper tools); channels bind it through `pipeline.config.ts`.
 - `channels/<slug>` — channel projects (Remotion look, channel-specific features, content);
   scripts run inside the channel folder.
 - `wiki/` and `channels/<slug>/docs/wiki/` — OKF-v0.3 knowledge bundles.

@@ -2,7 +2,7 @@
 
 Uploads `episodes/<id>-<slug>/final.mp4` and publishes it through YouTube Studio using
 the logged-in Chrome profile — no API audit restrictions, same browser profile as
-`tools/gemini-cdp`.
+`packages/pipeline/tools/gemini-cdp`.
 
 ## One-time setup
 
@@ -48,8 +48,9 @@ dropdown; `alteredContent: true` sets the AI disclosure to "Ja".
 ## Run
 
 ```bash
+cd channels/<slug>
 npm run episode:release -- 003
-# or: node tools/youtube-upload/upload.mjs 003 [--force]
+# or: node ../../packages/platforms/tools/youtube-upload/upload.mjs 003 [--force]
 ```
 
 What it does:

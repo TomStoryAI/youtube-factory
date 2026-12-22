@@ -13,9 +13,8 @@ content/library/audio/  music + sfx copied from the library
 docs/wiki/index.md      Kanal-Wiki (OKF-v0.3-Einstieg) + Look-, Stimmen-, Kommentar-, Quellen- und Episoden-Konzepte + log.md
 episodes/<id>-<slug>/   content.md (creative source) + script.md, spoken.md, prompts.md, upload.md, work/
 src/                    factory code (episodes, images, audio, captions, render, qa, upload)
-tools/channel/          channel registry, Chrome launcher, setup wizard, asset generator
-tools/gemini-cdp/       Gemini web via Chrome CDP (image generation: gemini.mjs gen, shotgen.mjs)
-tools/*-upload/         YouTube Studio / Instagram / TikTok Studio web upload via Playwright CDP
+tools*                  shared: ../../packages/platforms/tools (channel, *-upload) and
+                        ../../packages/pipeline/tools (gemini-cdp, fetch-sfx)
 ```
 
 ## Episode pipeline
@@ -24,7 +23,7 @@ tools/*-upload/         YouTube Studio / Instagram / TikTok Studio web upload vi
 npm run episodes                                   # status of all episodes
 npm run episode:check -- 001                       # validate plan + files
 npm run episode:prompts -- 001                     # prompts.md from plan
-SHOT_REFS_MAX=2 node tools/gemini-cdp/shotgen.mjs 001 01 a   # one raw image (Gemini CDP, port 9222)
+SHOT_REFS_MAX=2 node ../../packages/pipeline/tools/gemini-cdp/shotgen.mjs 001 01 a   # one raw image (Gemini CDP, port 9222)
 npm run episode:images -- 001 --manual             # list missing raw images
 npm run contact -- 001                             # work/shots/contact.html
 node tools/ww-contact-preview.mjs 001              # contact-preview.png (fast visual QA)
@@ -52,7 +51,7 @@ Crossfade-Loop in Episodenlänge (kein Fade-out, kein Dead Air, kein Klick). Det
 
 ## Channels & accounts
 
-See `tools/channel/README.md`. Quick start:
+See `../../packages/platforms/tools/channel/README.md`. Quick start:
 
 ```bash
 npm run channel:list

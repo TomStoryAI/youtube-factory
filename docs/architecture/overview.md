@@ -42,8 +42,8 @@ flowchart TB
 | Component | Location | Responsibility |
 |---|---|---|
 | Dashboard app | `apps/dashboard` | HTTP server on `127.0.0.1:4317`, API routes, vanilla JS UI, CLI (`start`, `--port`, `--channel`, `--no-open`), tests |
-| Platforms library | `packages/platforms` | Channel discovery/config, stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
-| Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, generic CLIs and upload/CDP tools; parameterised by each channel's `pipeline.config.ts` |
+| Platforms library | `packages/platforms` | Channel discovery/config, channel CLI + upload/CDP tools (YouTube, Instagram, TikTok), stats collectors (YouTube, Instagram, TikTok, promo), comment collection/suggestions/replies, redaction, OAuth CLI |
+| Episode pipeline | `packages/pipeline` | Shared schema/plan/timeline/scaffold, audio mix, captions/Whisper alignment, QA (spec + loop seam), upload sheets, generic CLIs and helper tools; parameterised by each channel's `pipeline.config.ts` |
 | Channel projects | `channels/<slug>` | Content & look bible, episodes (`script.md`, `spoken.md`, `work/`), channel renderer (`src/render`), `pipeline.config.ts` (format limits + brand templates), channel-specific features (promo, instagram auth, stats, evidence, scenes), channel wiki |
 | Shared wiki | `wiki/` | OKF-v0.3 knowledge bundle shared by all channels (hooks, production, release, platforms, formats) |
 | Agent tooling | `.claude/` | Rules (scoped), skills (episode factory, promo), PreToolUse hook (security audit gate), settings |
@@ -62,6 +62,7 @@ packages/platforms/
   security/   redact
   paths.ts    per-channel paths + repoRoot()
   cli/        youtube-auth.ts
+  tools/      channel/ + youtube-upload/, instagram-upload/, tiktok-upload/
 ```
 
 ## Runtime flows
@@ -170,6 +171,7 @@ episode:new (scaffold) → script/look/characters [G1] → prompts & images [G2]
 | add/modify a platform collector | `packages/platforms/stats/` (+ tests) |
 | change comment reply behavior | `packages/platforms/comments/` |
 | adjust OAuth flow | `packages/platforms/cli/youtube-auth.ts`, `packages/platforms/youtube/` |
+| change a channel or upload tool | `packages/platforms/tools/` |
 | change a channel's look | `channels/<slug>/src/render/` |
 | change an episode format limit or brand copy | `channels/<slug>/pipeline.config.ts` |
 | change shared pipeline behaviour | `packages/pipeline/` (+ tests) |

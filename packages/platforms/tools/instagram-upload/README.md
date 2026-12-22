@@ -1,8 +1,8 @@
 # Instagram Reel Release via Playwright (Chrome CDP)
 
 Uploads `episodes/<id>-<slug>/final.mp4` as an Instagram Reel through the logged-in
-Instagram web composer — same Chrome profile as `tools/youtube-upload` and
-`tools/gemini-cdp`.
+Instagram web composer — same Chrome profile as `packages/platforms/tools/youtube-upload` and
+`packages/pipeline/tools/gemini-cdp`.
 
 ## One-time setup
 
@@ -37,7 +37,8 @@ Add a `## Instagram Reel` section to the episode's `upload.md`:
 ## Run
 
 ```bash
-node tools/instagram-upload/upload.mjs 001 --dry-run
+cd channels/<slug>
+node ../../packages/platforms/tools/instagram-upload/upload.mjs 001 --dry-run
 npm run episode:instagram:web -- 001
 ```
 

@@ -14,8 +14,8 @@ wiki as long-term agent memory, skills, hooks, CI gates and mandatory human appr
 | Workspace | What it does |
 |---|---|
 | `apps/dashboard` | Local multi-channel dashboard (`127.0.0.1:4317`): stats, comments, reply drafting, promo tracking |
-| `packages/platforms` | Shared platform library: channel discovery, YouTube/Instagram/TikTok collectors, comment replies, OAuth |
-| `packages/pipeline` | Shared episode pipeline: schema, plan, timeline, audio, captions, QA, generic CLIs and upload/CDP tools, driven by each channel's `pipeline.config.ts` |
+| `packages/platforms` | Shared platform library: channel discovery and channel/upload tools, YouTube/Instagram/TikTok collectors, comment replies, OAuth |
+| `packages/pipeline` | Shared episode pipeline: schema, plan, timeline, audio, captions, QA and generic CLIs, driven by each channel's `pipeline.config.ts` |
 | `channels/pumper-papst` | Bibelparodie-Gym-Shorts (DE) — Remotion look, humor wiki, promo/Instagram/stats features, channel config |
 | `channels/wissens-walter` | Knowledge Shorts (DE) — Remotion look, channel wiki, channel config |
 | `channels/deepbuildlab` | Deep Build Lab (EN, in setup) — evidence-based tech Shorts with Remotion scenes and shot sheets |

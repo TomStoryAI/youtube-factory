@@ -10,7 +10,9 @@ Skill sind relativ dazu). Vorher lesen: `content/bible/look.md`, das Episoden-Sk
 `content/voice.md` und `docs/superpowers/specs/2026-12-10-pumper-papst-factory-design.md`.
 Geteiltes Wissen über alle Kanäle liegt im Repo-Root unter `wiki/` — erst
 `wiki/index.md` öffnen und nur die nötigen Seiten lesen (Context sparen).
-Hilfswerkzeuge liegen unter `tools/` (siehe `tools/gemini-cdp/README.md`).
+Geteilte Hilfswerkzeuge liegen unter `../../packages/platforms/tools/` (Upload, Channel) und
+`../../packages/pipeline/tools/` (Gemini-CDP, Skript-Tools; siehe
+`../../packages/pipeline/tools/gemini-cdp/README.md`).
 
 Ablage: Jede Episode liegt in `episodes/<id>-<slug>/`. Oben stehen die Dateien für den
 Menschen (`script.md`, `spoken.md`, `prompts.md`, `upload.md`, `final.mp4`),
@@ -104,14 +106,14 @@ Provider-Reihenfolge:
 1. **`agy`** nur, wenn der Spike aufgezeichnet ist und die Bildgenerierung
    funktioniert. Bei HTTP 500 einmal probieren, dann stoppen — nicht mehrfach
    wiederholen (kostet Credits/Quota).
-2. **Chrome/Gemini-Web-Automation** über `tools/gemini-cdp/shotgen.mjs`, wenn
+2. **Chrome/Gemini-Web-Automation** über `../../packages/pipeline/tools/gemini-cdp/shotgen.mjs`, wenn
    Chrome mit `--remote-debugging-port=9222` läuft und bei Gemini angemeldet ist
-   (Setup in `tools/gemini-cdp/README.md`).
+   (Setup in `../../packages/pipeline/tools/gemini-cdp/README.md`).
 3. **Manueller Fallback:** `npm run episode:images -- <id> --manual`, die
    Prompts in `episodes/<id>-<slug>/prompts.md` zeigen; der Mensch speichert die Dateien.
 
 ```bash
-node tools/gemini-cdp/shotgen.mjs <id> <shotId> a
+node ../../packages/pipeline/tools/gemini-cdp/shotgen.mjs <id> <shotId> a
 ```
 
 - Generiert genau eine Option pro Shot, lädt die Referenzen hoch (Standard:
@@ -132,7 +134,7 @@ Kontaktbogen und Auswahl:
 
 ```bash
 npm run contact -- <id>            # alle Rohoptionen: episodes/<id>-<slug>/work/shots/contact.html
-node tools/build-picked-html.mjs <id>  # nur akzeptierte: episodes/<id>-<slug>/work/shots/picked.html
+node ../../packages/pipeline/tools/build-picked-html.mjs <id>  # nur akzeptierte: episodes/<id>-<slug>/work/shots/picked.html
 npm run pick -- <id> 01a 02b ...
 ```
 
@@ -184,7 +186,7 @@ npm run episode:voice -- <id> --force --max-pause 0.5 --atempo 1.00
 - Bevorzugt, wenn `episodes/<id>-<slug>/work/elevenlabs-words.json` existiert:
 
   ```bash
-  node tools/captions-from-elevenlabs.mjs <id>
+  node ../../packages/pipeline/tools/captions-from-elevenlabs.mjs <id>
   ```
 
   Nutzt die exakten ElevenLabs-Wortzeiten, sprechtextbasierten Text und trennt
@@ -320,9 +322,9 @@ Dann hochladen und veröffentlichen:
 npm run episode:release -- <id>
 ```
 
-- Nutzt `tools/youtube-upload/upload.mjs` mit `playwright-core` über
+- Nutzt `../../packages/platforms/tools/youtube-upload/upload.mjs` mit `playwright-core` über
   `chromium.connectOverCDP('http://127.0.0.1:9231')` (Setup und Details:
-  `tools/youtube-upload/README.md`). Chrome läuft mit dem pumper-papst-Release-Profil
+  `../../packages/platforms/tools/youtube-upload/README.md`). Chrome läuft mit dem pumper-papst-Release-Profil
   (`%TEMP%\pumper-release-profile`) und ist bei Google mit Zugriff auf die
   Markenkanal-Seite **Pumper Papst** (`UCDYuYD2jEMrWHX7BQssVc0w`, aus
   `content/promo/config.json`) angemeldet; das Tool startet Chrome bei Bedarf
@@ -395,7 +397,7 @@ Pro Episode:
 
 1. Im `upload.md` den Abschnitt `## Instagram Reel` mit der Caption füllen
    (deutsch, Predigerstimme, Hashtags).
-2. Dry-Run: `node tools/instagram-upload/upload.mjs <id> --dry-run` bzw.
+2. Dry-Run: `node ../../packages/platforms/tools/instagram-upload/upload.mjs <id> --dry-run` bzw.
    `npm run episode:instagram:web -- <id> --dry-run` und dem Menschen zeigen.
 3. Bei G5-Trigger (einmal für YouTube, Instagram und TikTok, siehe oben):
    `npm run episode:instagram:web -- <id>`.
@@ -405,7 +407,7 @@ setzt die Caption, aktiviert das **KI-Label**, lässt „Auf Facebook teilen" au
 wartet auf die echte Bestätigung „Dein Reel wurde geteilt" (Transcoding dauert
 ggf. Minuten — Seite nicht neu laden) und schreibt den Permalink in
 `content/instagram/history.jsonl`. Doppel-Uploads werden verweigert
-(`--force` nur bewusst). Setup/Details: `tools/instagram-upload/README.md`.
+(`--force` nur bewusst). Setup/Details: `../../packages/platforms/tools/instagram-upload/README.md`.
 Die API-Variante `episode:instagram` (Instagram Login + cloudflared) ist
 weiterhin im Repo, passt aber nicht zur aktuellen Unified-Login-App
 „PumperPapst Publisher" und ist nicht der Standardweg.
@@ -433,7 +435,7 @@ ab, setzt die Caption, aktiviert die **KI-Kennzeichnung** („Mehr anzeigen" →
 „KI-generierter Inhalt" → „Aktivieren"), klickt **Veröffentlichen**, löst den
 Permalink auf, prüft oEmbed und schreibt `content/tiktok/history.jsonl`.
 Doppel-Uploads werden verweigert (`--force` nur bewusst). Setup/Details:
-`tools/tiktok-upload/README.md`. Handle optional in
+`../../packages/platforms/tools/tiktok-upload/README.md`. Handle optional in
 `content/tiktok/config.json` (`{ "account": "pumperpapst" }`).
 
 **Kommentare auf eigenen Videos beantworten (YouTube):**

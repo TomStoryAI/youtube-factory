@@ -1,8 +1,9 @@
 # @youtube-factory/platforms
 
 Shared library for the YouTube Factory monorepo. Channel-agnostic logic used by the dashboard
-app and by channel scripts: channel discovery/config, platform stats collectors, open-comment
-collection, reply posting and YouTube OAuth.
+app and by channel scripts: channel discovery/config, channel CLI and asset setup, YouTube/
+Instagram/TikTok upload tools, platform stats collectors, open-comment collection, reply
+posting and YouTube OAuth.
 
 ## Layout
 
@@ -19,6 +20,7 @@ packages/platforms/
   security/      redact.ts (token redaction for errors/logs)
   paths.ts       per-channel file paths + repoRoot()
   cli/           youtube-auth.ts (per-channel OAuth loopback flow)
+  tools/         channel/ (registry, Chrome, setup, assets) + youtube|instagram|tiktok-upload/
   .secrets/      shared YouTube read token + OAuth client (gitignored)
 ```
 
