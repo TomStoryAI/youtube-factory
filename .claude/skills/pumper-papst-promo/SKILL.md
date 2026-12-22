@@ -8,8 +8,8 @@ description: Use when promoting Pumper Papst with YouTube comments — maintain 
 Alle Befehle im Kanalordner `channels/pumper-papst/` ausführen (alle Pfade in
 diesem Skill sind relativ dazu). Dieses Skill orchestriert die AI-Schritte
 (Wiki pflegen, Ziele wählen, Kommentare entwerfen, lernen); die CLIs unter
-`src/cli/promo-*.ts` erledigen alles Deterministische (Suche, Guardrails,
-Posten, OKF-Validierung).
+`../../packages/platforms/cli/promo-*.ts` erledigen alles Deterministische (Suche,
+Guardrails, Posten).
 
 Vorher lesen: `docs/wiki/index.md`, `docs/wiki/voice/`, `docs/wiki/rules/`,
 `content/promo/config.json`. Geteiltes Wissen über alle Kanäle (Hooks, Release,
