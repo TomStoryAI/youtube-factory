@@ -63,9 +63,15 @@ async function main() {
 
   mkdirSync(dirname(paths.outVisual), { recursive: true });
   await stage('render', () =>
-    execFileAsync(process.execPath, remotionRenderArgs(paths.manifest, paths.outVisual), {
-      maxBuffer: 64 * 1024 * 1024,
-    }),
+    execFileAsync(
+      process.execPath,
+      remotionRenderArgs(paths.manifest, paths.outVisual, {
+        root: process.cwd(),
+        renderEntry: config.format.renderEntry,
+        compositionId: config.format.compositionId,
+      }),
+      { maxBuffer: 64 * 1024 * 1024 },
+    ),
   );
 
   mkdirSync(dirname(paths.final), { recursive: true });

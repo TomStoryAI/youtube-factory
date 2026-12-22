@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { promisify } from 'node:util';
 import { mixAudio } from '../audio/mix';
 import { loadPipelineConfig } from '../config';
+import { remotionRenderArgs } from '../episodes/build';
 import { episodePaths, stagedPath } from '../episodes/paths';
 import { parseEpisode } from '../episodes/schema';
 import { checkProbe, type ExpectedSpec, parseLoudness } from '../qa/check';
@@ -11,19 +12,6 @@ import { makePlaceholderImage } from './placeholders';
 import { prepareAssets } from './prepare-assets';
 
 const execFileAsync = promisify(execFile);
-const remotionCli = 'node_modules/@remotion/cli/remotion-cli.js';
-
-const spec: ExpectedSpec = {
-  width: 1080,
-  height: 1920,
-  fps: 30,
-  codec: 'h264',
-  audioCodec: 'aac',
-  sampleRate: 48000,
-  maxDurationSec: 55,
-  targetLufs: -14,
-  toleranceLufs: 1,
-};
 
 async function tone(out: string, frequency: number, seconds: number): Promise<void> {
   mkdirSync(dirname(out), { recursive: true });
@@ -46,6 +34,17 @@ async function main() {
   const paths = episodePaths('dry-run', '');
   const manifestPath = paths.manifest;
   const config = await loadPipelineConfig();
+  const spec: ExpectedSpec = {
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    codec: 'h264',
+    audioCodec: 'aac',
+    sampleRate: 48000,
+    maxDurationSec: config.format.maxEpisodeSec,
+    targetLufs: -14,
+    toleranceLufs: 1,
+  };
   const episode = parseEpisode(JSON.parse(readFileSync(manifestPath, 'utf8')), config);
   const duration = episode.shots[episode.shots.length - 1].end;
 
@@ -69,14 +68,11 @@ async function main() {
   mkdirSync(dirname(paths.outVisual), { recursive: true });
   await execFileAsync(
     process.execPath,
-    [
-      remotionCli,
-      'render',
-      'src/render/index.ts',
-      'Episode',
-      paths.outVisual,
-      `--props=${manifestPath}`,
-    ],
+    remotionRenderArgs(manifestPath, paths.outVisual, {
+      root: process.cwd(),
+      renderEntry: config.format.renderEntry,
+      compositionId: config.format.compositionId,
+    }),
     { maxBuffer: 64 * 1024 * 1024 },
   );
   console.log('dry-run: visual rendered');

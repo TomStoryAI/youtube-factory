@@ -12,7 +12,6 @@
     "contact": "tsx ../../packages/pipeline/cli/contact-sheet.ts",
     "pick": "tsx ../../packages/pipeline/cli/pick.ts",
     "transcribe": "tsx ../../packages/pipeline/cli/transcribe.ts",
-    "render": "tsx src/cli/prepare-assets.ts episodes/001-die-arche-des-bizeps/work/episode.json && remotion render src/render/index.ts Episode build/out/001-visual.mp4 --props=episodes/001-die-arche-des-bizeps/work/episode.json",
     "mix": "tsx ../../packages/pipeline/cli/mix.ts",
     "qa": "tsx ../../packages/pipeline/cli/qa.ts",
     "dry-run": "tsx ../../packages/pipeline/cli/dry-run.ts",
