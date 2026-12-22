@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 import { validateWiki } from '@youtube-factory/pipeline/wiki/validate';
 import { expect, it } from 'vitest';
 
-const dir = resolve(import.meta.dirname, '../../../channels/pumper-papst/docs/wiki');
+const dir = resolve(import.meta.dirname, '../docs/wiki');
 const expected = [
   'voice/tone',
   'voice/rhythm',
