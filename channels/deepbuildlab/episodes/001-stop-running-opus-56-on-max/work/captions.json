@@ -1,0 +1,654 @@
+[
+  {
+    "text": "Stop running Opus 5.6",
+    "startMs": 160,
+    "endMs": 1280,
+    "tokens": [
+      {
+        "text": "Stop",
+        "startMs": 160,
+        "endMs": 400
+      },
+      {
+        "text": "running",
+        "startMs": 520,
+        "endMs": 640
+      },
+      {
+        "text": "Opus",
+        "startMs": 720,
+        "endMs": 960
+      },
+      {
+        "text": "5.6",
+        "startMs": 1040,
+        "endMs": 1120
+      }
+    ]
+  },
+  {
+    "text": "on max.",
+    "startMs": 1280,
+    "endMs": 2880,
+    "tokens": [
+      {
+        "text": "on",
+        "startMs": 1280,
+        "endMs": 1472
+      },
+      {
+        "text": "max.",
+        "startMs": 1600,
+        "endMs": 2600
+      }
+    ]
+  },
+  {
+    "text": "We gave it one",
+    "startMs": 2880,
+    "endMs": 3840,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 2880,
+        "endMs": 2960
+      },
+      {
+        "text": "gave",
+        "startMs": 3000,
+        "endMs": 3120
+      },
+      {
+        "text": "it",
+        "startMs": 3240,
+        "endMs": 3360
+      },
+      {
+        "text": "one",
+        "startMs": 3520,
+        "endMs": 3680
+      }
+    ]
+  },
+  {
+    "text": "broken tower defense game.",
+    "startMs": 3840,
+    "endMs": 5280,
+    "tokens": [
+      {
+        "text": "broken",
+        "startMs": 3840,
+        "endMs": 4000
+      },
+      {
+        "text": "tower",
+        "startMs": 4080,
+        "endMs": 4240
+      },
+      {
+        "text": "defense",
+        "startMs": 4320,
+        "endMs": 4640
+      },
+      {
+        "text": "game.",
+        "startMs": 4760,
+        "endMs": 5200
+      }
+    ]
+  },
+  {
+    "text": "Three runs each on",
+    "startMs": 5280,
+    "endMs": 6320,
+    "tokens": [
+      {
+        "text": "Three",
+        "startMs": 5280,
+        "endMs": 5360
+      },
+      {
+        "text": "runs",
+        "startMs": 5440,
+        "endMs": 5680
+      },
+      {
+        "text": "each",
+        "startMs": 5760,
+        "endMs": 6000
+      },
+      {
+        "text": "on",
+        "startMs": 6080,
+        "endMs": 6240
+      }
+    ]
+  },
+  {
+    "text": "low, medium and max.",
+    "startMs": 6320,
+    "endMs": 8240,
+    "tokens": [
+      {
+        "text": "low,",
+        "startMs": 6320,
+        "endMs": 6720
+      },
+      {
+        "text": "medium",
+        "startMs": 6800,
+        "endMs": 7200
+      },
+      {
+        "text": "and",
+        "startMs": 7280,
+        "endMs": 7360
+      },
+      {
+        "text": "max.",
+        "startMs": 7560,
+        "endMs": 8160
+      }
+    ]
+  },
+  {
+    "text": "Every single run fixed everything.",
+    "startMs": 8240,
+    "endMs": 10640,
+    "tokens": [
+      {
+        "text": "Every",
+        "startMs": 8240,
+        "endMs": 8560
+      },
+      {
+        "text": "single",
+        "startMs": 8720,
+        "endMs": 8880
+      },
+      {
+        "text": "run",
+        "startMs": 8960,
+        "endMs": 9200
+      },
+      {
+        "text": "fixed",
+        "startMs": 9400,
+        "endMs": 9600
+      },
+      {
+        "text": "everything.",
+        "startMs": 9680,
+        "endMs": 10560
+      }
+    ]
+  },
+  {
+    "text": "Max took seven times",
+    "startMs": 10640,
+    "endMs": 11920,
+    "tokens": [
+      {
+        "text": "Max",
+        "startMs": 10640,
+        "endMs": 10880
+      },
+      {
+        "text": "took",
+        "startMs": 10960,
+        "endMs": 11200
+      },
+      {
+        "text": "seven",
+        "startMs": 11280,
+        "endMs": 11600
+      },
+      {
+        "text": "times",
+        "startMs": 11720,
+        "endMs": 11840
+      }
+    ]
+  },
+  {
+    "text": "as long and cost",
+    "startMs": 11920,
+    "endMs": 12880,
+    "tokens": [
+      {
+        "text": "as",
+        "startMs": 11920,
+        "endMs": 12000
+      },
+      {
+        "text": "long",
+        "startMs": 12080,
+        "endMs": 12320
+      },
+      {
+        "text": "and",
+        "startMs": 12400,
+        "endMs": 12560
+      },
+      {
+        "text": "cost",
+        "startMs": 12680,
+        "endMs": 12800
+      }
+    ]
+  },
+  {
+    "text": "almost five times as much.",
+    "startMs": 12880,
+    "endMs": 14880,
+    "tokens": [
+      {
+        "text": "almost",
+        "startMs": 12880,
+        "endMs": 13280
+      },
+      {
+        "text": "five",
+        "startMs": 13360,
+        "endMs": 13600
+      },
+      {
+        "text": "times",
+        "startMs": 13720,
+        "endMs": 13840
+      },
+      {
+        "text": "as",
+        "startMs": 13920,
+        "endMs": 14080
+      },
+      {
+        "text": "much.",
+        "startMs": 14240,
+        "endMs": 14800
+      }
+    ]
+  },
+  {
+    "text": "So rule one:",
+    "startMs": 14880,
+    "endMs": 16080,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 14880,
+        "endMs": 14960
+      },
+      {
+        "text": "rule",
+        "startMs": 15040,
+        "endMs": 15200
+      },
+      {
+        "text": "one:",
+        "startMs": 15280,
+        "endMs": 15920
+      }
+    ]
+  },
+  {
+    "text": "start on medium.",
+    "startMs": 16080,
+    "endMs": 17280,
+    "tokens": [
+      {
+        "text": "start",
+        "startMs": 16080,
+        "endMs": 16240
+      },
+      {
+        "text": "on",
+        "startMs": 16320,
+        "endMs": 16480
+      },
+      {
+        "text": "medium.",
+        "startMs": 16560,
+        "endMs": 17200
+      }
+    ]
+  },
+  {
+    "text": "Go deeper only when",
+    "startMs": 17280,
+    "endMs": 18480,
+    "tokens": [
+      {
+        "text": "Go",
+        "startMs": 17280,
+        "endMs": 17360
+      },
+      {
+        "text": "deeper",
+        "startMs": 17440,
+        "endMs": 17840
+      },
+      {
+        "text": "only",
+        "startMs": 17920,
+        "endMs": 18240
+      },
+      {
+        "text": "when",
+        "startMs": 18320,
+        "endMs": 18400
+      }
+    ]
+  },
+  {
+    "text": "medium fails.",
+    "startMs": 18480,
+    "endMs": 19880,
+    "tokens": [
+      {
+        "text": "medium",
+        "startMs": 18480,
+        "endMs": 18800
+      },
+      {
+        "text": "fails.",
+        "startMs": 18880,
+        "endMs": 19760
+      }
+    ]
+  },
+  {
+    "text": "Rule two:",
+    "startMs": 19880,
+    "endMs": 20840,
+    "tokens": [
+      {
+        "text": "Rule",
+        "startMs": 19880,
+        "endMs": 20000
+      },
+      {
+        "text": "two:",
+        "startMs": 20080,
+        "endMs": 20720
+      }
+    ]
+  },
+  {
+    "text": "ask for the plan",
+    "startMs": 20840,
+    "endMs": 21600,
+    "tokens": [
+      {
+        "text": "ask",
+        "startMs": 20840,
+        "endMs": 20960
+      },
+      {
+        "text": "for",
+        "startMs": 21000,
+        "endMs": 21040
+      },
+      {
+        "text": "the",
+        "startMs": 21120,
+        "endMs": 21200
+      },
+      {
+        "text": "plan",
+        "startMs": 21320,
+        "endMs": 21440
+      }
+    ]
+  },
+  {
+    "text": "first, then let it swim.",
+    "startMs": 21600,
+    "endMs": 23880,
+    "tokens": [
+      {
+        "text": "first,",
+        "startMs": 21600,
+        "endMs": 22240
+      },
+      {
+        "text": "then",
+        "startMs": 22440,
+        "endMs": 22640
+      },
+      {
+        "text": "let",
+        "startMs": 22720,
+        "endMs": 22800
+      },
+      {
+        "text": "it",
+        "startMs": 22880,
+        "endMs": 22960
+      },
+      {
+        "text": "swim.",
+        "startMs": 23000,
+        "endMs": 23760
+      }
+    ]
+  },
+  {
+    "text": "Rule three:",
+    "startMs": 23880,
+    "endMs": 24800,
+    "tokens": [
+      {
+        "text": "Rule",
+        "startMs": 23880,
+        "endMs": 24000
+      },
+      {
+        "text": "three:",
+        "startMs": 24080,
+        "endMs": 24720
+      }
+    ]
+  },
+  {
+    "text": "tell it to run",
+    "startMs": 24800,
+    "endMs": 25440,
+    "tokens": [
+      {
+        "text": "tell",
+        "startMs": 24800,
+        "endMs": 24880
+      },
+      {
+        "text": "it",
+        "startMs": 24960,
+        "endMs": 25040
+      },
+      {
+        "text": "to",
+        "startMs": 25080,
+        "endMs": 25120
+      },
+      {
+        "text": "run",
+        "startMs": 25200,
+        "endMs": 25360
+      }
+    ]
+  },
+  {
+    "text": "slow checks in parallel.",
+    "startMs": 25440,
+    "endMs": 27109,
+    "tokens": [
+      {
+        "text": "slow",
+        "startMs": 25440,
+        "endMs": 25680
+      },
+      {
+        "text": "checks",
+        "startMs": 25760,
+        "endMs": 26000
+      },
+      {
+        "text": "in",
+        "startMs": 26080,
+        "endMs": 26160
+      },
+      {
+        "text": "parallel.",
+        "startMs": 26240,
+        "endMs": 27040
+      }
+    ]
+  },
+  {
+    "text": "In Anthropic's tests,",
+    "startMs": 27109,
+    "endMs": 28240,
+    "tokens": [
+      {
+        "text": "In",
+        "startMs": 27109,
+        "endMs": 27120
+      },
+      {
+        "text": "Anthropic's",
+        "startMs": 27200,
+        "endMs": 27680
+      },
+      {
+        "text": "tests,",
+        "startMs": 27880,
+        "endMs": 28160
+      }
+    ]
+  },
+  {
+    "text": "that saved about fifteen",
+    "startMs": 28240,
+    "endMs": 29360,
+    "tokens": [
+      {
+        "text": "that",
+        "startMs": 28240,
+        "endMs": 28400
+      },
+      {
+        "text": "saved",
+        "startMs": 28520,
+        "endMs": 28640
+      },
+      {
+        "text": "about",
+        "startMs": 28800,
+        "endMs": 28960
+      },
+      {
+        "text": "fifteen",
+        "startMs": 29000,
+        "endMs": 29280
+      }
+    ]
+  },
+  {
+    "text": "percent of the time.",
+    "startMs": 29360,
+    "endMs": 30773,
+    "tokens": [
+      {
+        "text": "percent",
+        "startMs": 29360,
+        "endMs": 29680
+      },
+      {
+        "text": "of",
+        "startMs": 29720,
+        "endMs": 29760
+      },
+      {
+        "text": "the",
+        "startMs": 29800,
+        "endMs": 29840
+      },
+      {
+        "text": "time.",
+        "startMs": 30000,
+        "endMs": 30560
+      }
+    ]
+  },
+  {
+    "text": "Hard bug?",
+    "startMs": 30773,
+    "endMs": 31520,
+    "tokens": [
+      {
+        "text": "Hard",
+        "startMs": 30773,
+        "endMs": 30800
+      },
+      {
+        "text": "bug?",
+        "startMs": 30920,
+        "endMs": 31360
+      }
+    ]
+  },
+  {
+    "text": "Fine, turn it up.",
+    "startMs": 31520,
+    "endMs": 32840,
+    "tokens": [
+      {
+        "text": "Fine,",
+        "startMs": 31520,
+        "endMs": 31920
+      },
+      {
+        "text": "turn",
+        "startMs": 32000,
+        "endMs": 32080
+      },
+      {
+        "text": "it",
+        "startMs": 32120,
+        "endMs": 32160
+      },
+      {
+        "text": "up.",
+        "startMs": 32240,
+        "endMs": 32800
+      }
+    ]
+  },
+  {
+    "text": "But for everything else,",
+    "startMs": 32840,
+    "endMs": 33967,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 32840,
+        "endMs": 32880
+      },
+      {
+        "text": "for",
+        "startMs": 32960,
+        "endMs": 33040
+      },
+      {
+        "text": "everything",
+        "startMs": 33200,
+        "endMs": 33360
+      },
+      {
+        "text": "else,",
+        "startMs": 33440,
+        "endMs": 33967
+      }
+    ]
+  }
+]

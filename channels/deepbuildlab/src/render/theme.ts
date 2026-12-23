@@ -18,6 +18,17 @@ export const PALETTE = {
   sky: '#BCD8E8',
   pink: '#F2A39A',
   cream: '#F7F3EA',
+  // Deep Dive (story scenes): warm figure colours against teal water.
+  foam: '#EFFBF6',
+  shallow: '#8FD8D2',
+  lagoon: '#2FA39F',
+  reef: '#17737A',
+  deep: '#0F4F5C',
+  abyss: '#08313D',
+  sun: '#FFC94A',
+  coral: '#FF6A4D',
+  rust: '#C9571F',
+  kelp: '#2FA866',
 } as const;
 
 export type PaletteRole = keyof typeof PALETTE;

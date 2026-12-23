@@ -5,9 +5,9 @@ import { DISPLAY_FONT } from './fonts';
 import { PALETTE } from './theme';
 
 /**
- * Pine & Paper caption boxes at the bottom of the frame: uppercase display
- * type on a paper-card with an ink border and a hard shadow. Frame 0 stays
- * clean so the closing loop-back frame matches the opening frame.
+ * Caption line at the bottom of the frame: uppercase display type on a dark
+ * water plate, the spoken word lights up. Frame 0 stays clean so the closing
+ * loop-back frame matches the opening frame.
  */
 export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) => {
   const frame = useCurrentFrame();
@@ -50,12 +50,10 @@ export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) =>
             lineHeight: 1.08,
             letterSpacing: '-0.01em',
             textTransform: 'uppercase',
-            color: PALETTE.ink,
-            background: PALETTE.paperLight,
-            border: `6px solid ${PALETTE.ink}`,
-            borderRadius: 14,
-            boxShadow: `8px 8px 0 ${PALETTE.ink}`,
-            padding: '8px 18px',
+            color: PALETTE.foam,
+            background: PALETTE.abyss,
+            borderRadius: 26,
+            padding: '14px 28px',
             opacity: enterEase,
             transform: `translateY(${(1 - enterEase) * 14}px) scale(${0.96 + 0.04 * enterEase})`,
           }}
@@ -69,7 +67,7 @@ export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) =>
                     style={{
                       display: 'inline-block',
                       marginRight: index < tokens.length - 1 ? '0.24em' : 0,
-                      color: active ? PALETTE.orange : PALETTE.ink,
+                      color: active ? PALETTE.sun : PALETTE.foam,
                       transform: active ? 'translateY(-2px)' : undefined,
                     }}
                   >

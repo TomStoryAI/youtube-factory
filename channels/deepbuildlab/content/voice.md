@@ -1,6 +1,6 @@
 # Deep Build Lab — Voice Bible
 
-**Status:** Zielprofil festgelegt; finale Voice-ID nach Gate G3 (Audition) eintragen.
+**Status:** Stimme gewählt: Marcus (Mensch, 2026-12-23: „Nimm Marcus“).
 
 ## Zielprofil
 
@@ -26,7 +26,19 @@ mit `spoken.md`.
 
 ## Voice-ID
 
-- Ausgewählte Voice-ID: _(nach G3 eintragen)_
-- Datum der Auswahl: _(nach G3)_
-- Charakter: _(nach G3)_
+- Ausgewählte Voice-ID: `y0s2ExEMuum3muUnA6Zd` („Marcus - Bright, Upbeat and Clear“)
+- Datum der Auswahl: 2026-12-23
+- Charakter: junger Amerikaner, hell, energisch, klar
 - Model: `eleven_v4`.
+
+## Audition 2026-12-23 (Folge 001, gewählt: Marcus)
+
+Drei Takes des ganzen Skripts, `eleven_v4`, je 295 Credits, gleiche Audio-Tags:
+
+| Kandidat | Voice-ID | Länge | Typ |
+|---|---|---|---|
+| Haven Sands | `x8xv0H8Ako6Iw3cKXLoC` | 36,4 s | trocken, leicht sarkastisch |
+| Marcus | `y0s2ExEMuum3muUnA6Zd` | 34,0 s | hell, energisch |
+| Zara | `jqcCZkN6Knx8BJ5TBdYR` | 36,2 s | warm, locker |
+
+Rohdateien lokal: `episodes/001-stop-running-opus-56-on-max/work/audio/vo/take-<name>.mp3`.

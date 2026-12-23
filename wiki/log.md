@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-23
+
+**Kanal-Anlage** Deep Build Lab auf YouTube angelegt. Auf ausdrücklichen Wunsch des Menschen hat
+Playwright das Formular ausgefüllt und einmal abgeschickt, nach manuellem Google-Login im eigenen
+Profil. Wege für die nächste Anlage: `youtube.com/channel_switcher` → „Kanal erstellen“; das Bild
+über den Tab „Vom Computer“ im eingebetteten Google-Auswahlfenster; Banner und Beschreibung in
+Studio unter „Anpassen“. Die öffentliche Seite zeigt das neue Profilbild verzögert.
+
 ## 2026-12-22
 
 **Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei

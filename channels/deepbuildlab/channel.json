@@ -2,17 +2,17 @@
   "slug": "deepbuildlab",
   "name": "Deep Build Lab",
   "handle": "@deepbuildlab",
-  "tagline": "Deep dives into how we actually build with DeepSeek.",
-  "bio": "Deep dives into how we actually build with DeepSeek. Unofficial. Not affiliated with DeepSeek.",
-  "description": "Deep Build Lab — deep dives into how we actually build with DeepSeek: context, tokens, LLM wikis, coding workflows and the tools around them. Every short shows one real run from our repo, one takeaway and one loop. Unofficial. Not affiliated with DeepSeek. AI-generated content is disclosed.",
+  "tagline": "We test how to build with AI agents.",
+  "bio": "We test how to build with AI agents: Claude, DeepSeek and real projects. Unofficial. Not affiliated with DeepSeek or Anthropic.",
+  "description": "Deep Build Lab tests how to build with AI coding agents. We run Claude and DeepSeek on real work from our game and video projects, measure what happens, and show you one thing to copy in about 30 seconds. Unofficial. Not affiliated with DeepSeek or Anthropic. AI-generated content is disclosed.",
   "cdpPort": 9232,
   "youtube": {
-    "channelId": "",
+    "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
     "handle": "@deepbuildlab",
-    "useSharedGoogleProfile": true,
-    "cdpPort": 9222,
-    "profileDir": "%TEMP%\\gemini-cdp-profile",
-    "status": "todo"
+    "useSharedGoogleProfile": false,
+    "cdpPort": 9232,
+    "status": "done",
+    "updatedAt": "2026-12-23T13:00:00.611Z"
   },
   "instagram": {
     "account": "deepbuildlab",

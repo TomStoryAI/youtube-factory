@@ -1,0 +1,188 @@
+{
+  "measuredAt": "2026-12-23",
+  "model": "claude-opus-5-6",
+  "cli": "Claude Code 2.1.357",
+  "summary": {
+    "low": {
+      "runs": 3,
+      "wallSec": 71,
+      "costUsd": 0.39,
+      "outputTokens": 8901,
+      "checks": [
+        11,
+        11,
+        11
+      ]
+    },
+    "medium": {
+      "runs": 3,
+      "wallSec": 71,
+      "costUsd": 0.41,
+      "outputTokens": 9001,
+      "checks": [
+        11,
+        11,
+        11
+      ]
+    },
+    "max": {
+      "runs": 3,
+      "wallSec": 499,
+      "costUsd": 1.97,
+      "outputTokens": 62664,
+      "checks": [
+        11,
+        11,
+        11
+      ]
+    },
+    "timeFactor": 7,
+    "costFactor": 4.8
+  },
+  "runs": [
+    {
+      "effort": "low",
+      "rep": 1,
+      "wallMs": 71079,
+      "apiMs": 66428,
+      "turns": 16,
+      "outputTokens": 8901,
+      "costUsd": 0.3908956,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "low",
+      "rep": 2,
+      "wallMs": 65318,
+      "apiMs": 61370,
+      "turns": 15,
+      "outputTokens": 8335,
+      "costUsd": 0.3587326,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "low",
+      "rep": 3,
+      "wallMs": 71396,
+      "apiMs": 66960,
+      "turns": 17,
+      "outputTokens": 9231,
+      "costUsd": 0.39946819999999994,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "max",
+      "rep": 1,
+      "wallMs": 376622,
+      "apiMs": 372303,
+      "turns": 24,
+      "outputTokens": 47758,
+      "costUsd": 1.4993392,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "max",
+      "rep": 2,
+      "wallMs": 499094,
+      "apiMs": 490263,
+      "turns": 24,
+      "outputTokens": 62664,
+      "costUsd": 1.9658996000000002,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "max",
+      "rep": 3,
+      "wallMs": 539779,
+      "apiMs": 531305,
+      "turns": 24,
+      "outputTokens": 66876,
+      "costUsd": 2.0967298000000003,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "medium",
+      "rep": 1,
+      "wallMs": 73794,
+      "apiMs": 69236,
+      "turns": 16,
+      "outputTokens": 9377,
+      "costUsd": 0.4068366,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "medium",
+      "rep": 2,
+      "wallMs": 71346,
+      "apiMs": 65704,
+      "turns": 14,
+      "outputTokens": 9001,
+      "costUsd": 0.4094924,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    },
+    {
+      "effort": "medium",
+      "rep": 3,
+      "wallMs": 54996,
+      "apiMs": 51016,
+      "turns": 16,
+      "outputTokens": 6619,
+      "costUsd": 0.2973408,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "hiddenPass": 11,
+      "hiddenTotal": 11,
+      "failed": []
+    }
+  ]
+}

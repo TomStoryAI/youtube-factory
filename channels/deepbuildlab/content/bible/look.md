@@ -1,83 +1,75 @@
-# Deep Build Lab — Look Bible (Pine & Paper)
+# Deep Build Lab — Look Bible (Deep Dive)
 
-V2 „Pine & Paper“: Pysios Wärme, erwachsen angezogen. Ein echter Tech-Kanal ohne Figur und
-ohne Gesicht — Papiercreme, warme Sepia-Tuschekonturen, flache Cel-Farben, Aquarell-/
-Gouache-Himmel, runde Fensterform und ein Augenzwinkern. Verspielt im Strich, präzise im
-Inhalt. Kein dunkles Standard-Terminal, kein Neon, keine lila KI-Gradienten, keine
-DeepSeek-Markenfarben/-Logos, kein Maskottchen.
+V3 „Deep Dive“ (2026-12-23, ersetzt „Pine & Paper“): Jede Folge ist ein Tauchgang. Ein kleiner
+Tiefseetaucher führt durch flache, warme Vektor-Szenen unter Wasser. Alles bewegt sich, alles
+ist Code (Remotion/SVG), nichts ist ein generiertes Bild.
+
+**Vom Menschen gewünscht:** „moderne Animation“, „schicke Animationen“, „mehr als Walter, damit
+sich da auch mal was bewegt“.
+
+## Figur
+
+- Tiefseetaucher mit orangem Anzug, weißem Helm, rundem Visier, gelbem Tank und gelben Flossen.
+- Gesicht nur aus Augen und Mund im Visier: `calm`, `strain`, `happy`. Kein Text auf der Figur.
+- Eine einzige Quelle: `src/render/scenes/story/Diver.tsx`. Posen über Props, nie neu zeichnen.
+- Avatar und Banner nutzen dieselbe Figur (`src/render/ChannelArt.tsx`).
 
 ## Palette
 
 | Rolle | Hex | Einsatz |
 |---|---|---|
-| Papier | `#F3E7C9` | Seiten-/Szenenhintergrund |
-| Papier hell | `#FBF6EA` | Karten, Caption-Boxen |
-| Papier tief | `#EADBB8` | gestreifte Balken-Reste, Schattenflächen |
-| Tusche | `#2B2118` | Konturen, Text, harte Cel-Schatten |
-| Tusche weich | `#5E4F3F` | Eyebrows, Labels, Fließtext |
-| Tannengrün | `#2F5D3A` / `#1E3D2A` | Terminal-Panels, „echt“-Tags, ruhige Flächen |
-| Karottenorange | `#F08A24` | Primärakzent, Kosten, Highlights |
-| Goldgelb | `#F2C14E` | Marker, Notizen, Callouts |
-| Schalrot | `#D6412E` | Fehler, Loop-Tag, Warnungen |
-| Schneeblau | `#A9C4D8` / `#BCD8E8` | Himmel, Diagramme, Schatten |
-| Rosa | `#F2A39A` | Doodle-Akzente, Wärme |
-| Creme | `#F7F3EA` | Text auf dunklen Panels |
+| Foam | `#EFFBF6` | Text, Karten, Helm |
+| Shallow | `#8FD8D2` | helles Wasser, niedrigster Wert |
+| Lagoon | `#2FA39F` | Wasser oben |
+| Reef | `#17737A` | Wasser Mitte |
+| Deep | `#0F4F5C` | Wasser unten |
+| Abyss | `#08313D` | dunkelster Ton, Text auf hell |
+| Sun | `#FFC94A` | Highlight-Zeile, empfohlener Wert |
+| Orange | `#F08A24` | Taucher |
+| Coral | `#FF6A4D` | Warnung, höchster Wert |
+| Kelp | `#2FA866` | bestanden |
+
+Wasser wird mit der Tiefe dunkler, bleibt aber immer Petrol. Kein schwarzes Terminal, kein Neon,
+keine lila KI-Verläufe.
 
 ## Typografie
 
-- **Display & Captions:** `Bricolage Grotesque` 600–800, uppercase, leicht schräg/freundlich.
-- **Fließtext:** `Figtree`.
-- **Code, Labels, Zahlen:** `JetBrains Mono` (via `@remotion/google-fonts`).
+- **Headline und Captions:** `Bricolage Grotesque` 800, Großbuchstaben. Genau eine Zeile liegt
+  auf Sun.
+- **Labels, Werte, Befehle:** `JetBrains Mono` 700.
 
-## Format & Layout (9:16, 1080×1920, 30 fps)
+## Szenen (`kind: "story"`)
 
-- **Länge:** 25–40 s inkl. 0,8 s Loop-Back, Ziel 30–32 s; 8–18 Plan-Shots.
-- **Captions:** eingebrannt, wortgenau, GROSSBUCHSTABEN, 4-Wort-Gruppen, unten
-  (`bottom: 150`, `left: 8%`, `width: 84%`), Papier-Boxen mit Tusche-Rahmen und hartem
-  Schatten. Frame 0 bleibt captionsfrei.
-- **Safe-Zones:** Inhalt oben/unten 140 px, links 80 px; das untere Viertel bleibt für
-  Captions frei; die rechten 12 % bleiben ruhig (UI-Safe-Zone).
-- **10:1-Regel:** jede Szene ist 1080×1920 und trägt genau einen Gedanken. Ein Gedanke pro
-  Shot, harte Schnitte alle 1,2–2,5 s, nie mehr als 2,5 s statisch.
-- **True Loop:** S01 öffnet bei Scale 1,0; Timeline hängt 0,8 s Loop-Back auf S01 an
-  (`frozenFrame: 0` bei Szenen, gleiches Bild bei Captures), letzter Frame = Frame 0,
-  Frame 0 captionsfrei, Musikbett nahtlos geloopt ohne Fade-out, letzte Zeile greift den
-  Hook wörtlich auf.
+| `act` | Zeigt | Braucht |
+|---|---|---|
+| `dial` | Effort-Regler, Taucher hängt an der Nadel; ohne `fromLevel` = Eröffnung | `level`, `fromLevel?` |
+| `game` | Tower Defense mit Check-Leiste rot → grün | `checks` |
+| `race` | Taucher sinken so tief wie ihr Messwert | `items` |
+| `bars` | Balken laufen voll, Taucher reagiert | `items` |
+| `route` | erst wird der Weg gezeichnet, dann geschwommen | – |
+| `swarm` | eine Schlange wird zu vier parallelen Bahnen | – |
+| `command` | ein Befehl wird getippt | `command` |
 
-## Szenen-Kinds
+Die älteren Szenenarten (`hook`, `statement`, `terminal`, `bars`, `file-tree`, `loop`) sind noch
+im Code, gehören aber zum alten Look und kommen nicht in neue Folgen.
 
-Alle Szenen sind typisierte Remotion-Komponenten, deterministisch frame-basiert
-(`useCurrentFrame()` / `interpolate`, 30 fps), Werte aus dem freigegebenen Mockup:
+## Layout und Tempo (1080×1920, 30 fps)
 
-- `hook` — Mini-Terminal-Panel + große Hook-Zeilen (Display 800, uppercase), letzte Zeile
-  auf Orange mit Tuscherahmen; optional Sticker-Pill.
-- `statement` — große Zeilen, Highlight-Zeile auf Orange oder Tannengrün, optionale Notiz.
-- `terminal` — großes Tannengrün-Terminal-Panel, Typewriter-Zeilen ab `atMs`, optionale
-  Kontext-Bar (`fillPct`, Wert zählt mit), gelber Callout.
-- `bars` — Balkenreihen ab `atMs` (Orange = Last, Tannengrün = on demand), Tag rechts,
-  Legende unten.
-- `file-tree` — Datei-Karte mit gelber Titelleiste, Zeilen mit `mark`-Segmenten, Baum mit
-  Root/Leaves/Pick, Notiz.
-- `loop` — große Loop-Zeilen, orangener Loop-Ring über die Szenendauer, Notiz-Chip.
+- Quelle oben (`y` 150), Headline ab 226, Bild 620–1450, Notiz 1452, Captions unten
+  (`bottom: 150`). Rechts 12 % ruhig halten.
+- 25–40 s, 8–18 Shots, ein Gedanke pro Shot, 2,4–3,2 s pro Shot. Weil in jedem Shot etwas
+  läuft (Kamera, Wasser, Blasen, Figur), darf er länger stehen als ein Standbild.
+- **True Loop:** Frame 0 zeigt die komplette Hook-Zeile ohne Caption und ist Thumbnail,
+  Loop-Start und Loop-Ende. Die letzte Sprechzeile läuft in die erste.
 
-## Hybrid-Regel
+## Belege
 
-- **Mindestens 50 % echte Evidenz pro Episode:** echte Messwerte/Logs/Code aus realen
-  Läufen in den Terminal-/Bars-/File-Tree-Szenen oder echte Captures; der Rest sind
-  animierte Remotion-Szenen. Keine erfundenen Screens oder Zahlen.
-- **Echte Screens** werden als flache Cel-Panels inszeniert: tannengrünes Terminal,
-  Tusche-Rahmen, versetzter Schatten.
-- **Capture-Redaktionscheckliste** (vor jedem Pick unter `work/shots/picked/<id>.png`
-  abhaken): keine Secrets/Tokens/API-Keys, keine privaten Pfade/Namen/E-Mails, keine
-  Chrome-Profile oder Browser-Leisten mit persönlichen Daten, keine DeepSeek-/Claude-Logos;
-  nur redigierte Picks, 1080×1920 oder passend zugeschnitten; Quelle + Bestätigung in
-  `work/captures-notes.md`; Grep-Scan auf Tokens/Pfade.
+- Jede Zahl im Bild ist gemessen oder aus einer genannten Quelle; das `source`-Label sagt woher.
+- Eigene Messung heißt im Bild „Our test“ mit Anzahl der Läufe. Rohdaten: `work/evidence/`.
+- Balken und Tauchtiefen werden aus den Messwerten berechnet, nicht frei gesetzt.
 
 ## Verboten
 
-- Figur, Gesicht, Maskottchen oder Charakter-Referenzbilder.
-- DeepSeek-Logo oder offizielle Anmutung; DeepSeek-Markenfarben.
-- Neon, lila Gradienten, dunkles Standard-Terminal.
-- Text in generierten Bildern — alle Schrift und Captions kommen aus Remotion.
-- Erfundene Zahlen oder Demo-Werte (z. B. `2,140 tok`, `38 %`) — nur echte Evidenz aus
-  `work/evidence/`.
+- Logos oder offizielle Anmutung von DeepSeek, Claude oder Anthropic.
+- Erfundene Zahlen, erfundene Screens, private Pfade, Namen oder Tokens.
+- Generierte Bilder mit Text.

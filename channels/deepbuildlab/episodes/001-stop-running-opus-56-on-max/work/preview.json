@@ -1,0 +1,372 @@
+{
+  "id": "001",
+  "title": "Stop Running Opus 5.6 on Max",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/001-stop-running-opus-56-on-max/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.681,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "lines": [
+            "Stop running",
+            "Opus 5.6",
+            "on max"
+          ],
+          "highlightIndex": 2,
+          "level": 4
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/error-buzz.mp3",
+          "at": 0.1,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.681,
+      "end": 5.775,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "game",
+          "lines": [
+            "One broken",
+            "tower defense"
+          ],
+          "highlightIndex": 0,
+          "source": "Our test: 9 runs, 1 small repo",
+          "note": "2 of 11 hidden checks pass",
+          "checks": {
+            "from": 2,
+            "pass": 2,
+            "total": 11
+          }
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/glitch.mp3",
+          "at": 2.731,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.775,
+      "end": 8.869,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "race",
+          "lines": [
+            "Same task",
+            "3 effort levels"
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "items": [
+            {
+              "label": "low",
+              "value": "71 s",
+              "amount": 14
+            },
+            {
+              "label": "medium",
+              "value": "71 s",
+              "amount": 14,
+              "highlight": true
+            },
+            {
+              "label": "max",
+              "value": "8:19",
+              "amount": 100
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 8.869,
+      "end": 11.963,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "game",
+          "lines": [
+            "All fixed.",
+            "Every run."
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "note": "11 of 11 on low, medium and max",
+          "checks": {
+            "from": 2,
+            "pass": 11,
+            "total": 11
+          }
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/success-ding.mp3",
+          "at": 10.469,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 11.963,
+      "end": 15.881,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "Max cost",
+            "almost 5x"
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "items": [
+            {
+              "label": "low",
+              "value": "$0.39",
+              "amount": 20
+            },
+            {
+              "label": "medium",
+              "value": "$0.41",
+              "amount": 21,
+              "highlight": true
+            },
+            {
+              "label": "max",
+              "value": "$1.97",
+              "amount": 100
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 15.881,
+      "end": 18.356,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "lines": [
+            "1. Start",
+            "on medium"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6",
+          "level": 1,
+          "fromLevel": 4
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/keyboard-clack.mp3",
+          "at": 16.231,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 18.356,
+      "end": 20.831,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Go deeper",
+            "when it fails"
+          ],
+          "highlightIndex": 1,
+          "command": "claude --effort medium"
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/keyboard-clack.mp3",
+          "at": 18.506,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 20.831,
+      "end": 23.925,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "route",
+          "lines": [
+            "2. Ask for",
+            "the plan first"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6"
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/whoosh.mp3",
+          "at": 22.231,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 23.925,
+      "end": 27.225,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "swarm",
+          "lines": [
+            "3. Run slow",
+            "checks together"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6"
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-stop-running-opus-56-on-max/work/audio/sfx/whoosh.mp3",
+          "at": 25.625,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 27.225,
+      "end": 30.113,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "About 15%",
+            "less time"
+          ],
+          "highlightIndex": 0,
+          "source": "Anthropic's own testing",
+          "note": "sent after a slow command",
+          "items": [
+            {
+              "label": "without the reminder",
+              "value": "100%",
+              "amount": 100
+            },
+            {
+              "label": "with the reminder",
+              "value": "~85%",
+              "amount": 85,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11",
+      "start": 30.113,
+      "end": 32.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "lines": [
+            "Hard bug?",
+            "Turn it up."
+          ],
+          "highlightIndex": 1,
+          "level": 4,
+          "fromLevel": 1
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11-loop",
+      "start": 32.2,
+      "end": 33,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "lines": [
+            "Stop running",
+            "Opus 5.6",
+            "on max"
+          ],
+          "highlightIndex": 2,
+          "level": 4
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}

@@ -26,7 +26,9 @@ describe('deepbuildlab brand', () => {
     const md = buildUploadSheet(capturePlan, config);
     expect(md).toContain('Deep Build Lab Upload Sheet');
     expect(md).toContain('Deep Build Lab #002');
-    expect(md).toContain('Unofficial. Not affiliated with DeepSeek.');
+    expect(md).toContain('Unofficial. Not affiliated with DeepSeek or Anthropic.');
+    expect(md).toContain('No DeepSeek, Claude or Anthropic logo');
+    expect(md).not.toContain('mascot');
     expect(md).toContain('<=40 s');
     expect(md).toContain('Loop seam QA passed');
     expect(md).not.toContain('Wissens-Walter');
@@ -42,6 +44,7 @@ describe('deepbuildlab brand', () => {
     });
     expect(tpl.script).toContain('**Episode 003**');
     expect(tpl.script).toContain('English · Deep Build Lab');
+    expect(tpl.script).toContain('Deep Dive');
     expect(tpl.spokenScript).toContain('Spoken Script');
   });
 

@@ -48,7 +48,7 @@ const config: PipelineConfig = definePipelineConfig({
 
 ## Notes
 
-- Look: \`content/bible/look.md\` — Pine & Paper; scene kinds: hook, statement, terminal, bars, file-tree, loop
+- Look: \`content/bible/look.md\` — Deep Dive; scene kind \`story\` with acts dial, game, race, bars, route, swarm, command
 - Hybrid rule: >= 50% real evidence (real runs, logs, code, redacted captures); no invented numbers
 - Format: 25–40 s (target 30), 8–18 plan shots, 0.8 s loop-back, frame 0 caption-free
 - Evidence lives in \`work/evidence/\`; numbers in the script must point at it
@@ -70,13 +70,13 @@ const config: PipelineConfig = definePipelineConfig({
 
 ## Description
 
-<!-- Claude: 3-4 sentences in English, sharp friendly developer voice, no hype. State the real run / measurement behind the numbers, include "Unofficial. Not affiliated with DeepSeek." and the AI-generated content disclosure, list sources, end with the loop line. -->
+<!-- Claude: 3-4 sentences in English, sharp friendly developer voice, no hype. State the real run / measurement behind the numbers, include "Unofficial. Not affiliated with DeepSeek or Anthropic." and the AI-generated content disclosure, list sources, end with the loop line. -->
 
-Unofficial. Not affiliated with DeepSeek.
+Unofficial. Not affiliated with DeepSeek or Anthropic.
 
 Source / evidence: <!-- Claude: work/evidence/ file + method + date -->
 
-#DeepBuildLab #DeepSeek #Shorts
+#DeepBuildLab #AgenticCoding #Shorts
 
 ## Instagram Reel
 
@@ -110,8 +110,8 @@ Source / evidence: <!-- Claude: work/evidence/ file + method + date -->
 - [ ] Numbers match \`work/evidence/\`; no invented benchmarks or demo data
 - [ ] No text artifacts inside images; all scene text comes from Remotion
 - [ ] First frame reads as a hook without sound
-- [ ] Description contains "Unofficial. Not affiliated with DeepSeek." and lists sources
-- [ ] No DeepSeek/Claude logo, no figure/face/mascot
+- [ ] Description contains "Unofficial. Not affiliated with DeepSeek or Anthropic." and lists sources
+- [ ] No DeepSeek, Claude or Anthropic logo; the only figure is our diver
 - [ ] AI disclosure enabled on YouTube, Instagram and TikTok
 - [ ] Instagram Reel caption filled in under \`## Instagram Reel\` (max. 5 hashtags)
 - [ ] TikTok caption filled in under \`## TikTok\`

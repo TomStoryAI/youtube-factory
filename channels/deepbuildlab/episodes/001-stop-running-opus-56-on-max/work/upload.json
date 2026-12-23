@@ -1,0 +1,26 @@
+{
+  "title": "Stop Running Opus 5.6 on Max",
+  "description": "We gave Claude Opus 5.6 the same broken tower defense game nine times: three runs each on low, medium and max effort. Every run fixed every hidden check. Max took 7 times as long as medium and cost 4.8 times as much.\n\nMedian per run:\n• low: 71 s, $0.39\n• medium: 71 s, $0.41\n• max: 8 min 19 s, $1.97\n\nIt was one small task, so save max for the bugs that beat medium.\n\nThe three rules:\n1. Start on medium: claude --effort medium\n2. Ask for the plan first.\n3. Tell it to run slow checks in parallel.\n\nSources:\n• Our own test, 9 runs in Claude Code, December 23, 2026\n• Anthropic, Prompting Claude Opus 5.6 (written for API users; the 15 percent is their number): https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6\n\nVoice, script and animation are made with AI tools.\nUnofficial. Not affiliated with DeepSeek or Anthropic.\n\n#AgenticCoding #ClaudeCode #Shorts",
+  "tags": [
+    "Claude Opus 5.6",
+    "Opus 5.6",
+    "Claude Code",
+    "agentic coding",
+    "AI coding",
+    "effort level",
+    "coding agent",
+    "AI agents",
+    "Anthropic",
+    "developer tools",
+    "tower defense",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

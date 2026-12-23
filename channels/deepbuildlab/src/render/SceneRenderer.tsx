@@ -5,6 +5,7 @@ import type {
   LoopSceneProps,
   SceneSpec,
   StatementSceneProps,
+  StorySceneProps,
   TerminalSceneProps,
 } from '@youtube-factory/pipeline/episodes/scenes';
 import type React from 'react';
@@ -14,6 +15,7 @@ import { FileTreeScene } from './scenes/FileTreeScene';
 import { HookScene } from './scenes/HookScene';
 import { LoopScene } from './scenes/LoopScene';
 import { StatementScene } from './scenes/StatementScene';
+import { StoryScene } from './scenes/story/StoryScene';
 import { TerminalScene } from './scenes/TerminalScene';
 
 export interface SceneRendererProps {
@@ -61,6 +63,11 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
           props={scene.props as FileTreeSceneProps}
           durationInFrames={durationInFrames}
         />
+      );
+      break;
+    case 'story':
+      content = (
+        <StoryScene props={scene.props as StorySceneProps} durationInFrames={durationInFrames} />
       );
       break;
     case 'loop':

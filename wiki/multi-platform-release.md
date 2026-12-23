@@ -147,7 +147,8 @@ alle 3 sources."
   `processingStatus: succeeded`) und `work/release.json` schreiben, dann normal
   mit Instagram → TikTok → Post-Release weitermachen. Menschliches Feedback:
   „mach einfach trotzdem veröffentlichen. immer einfach weiter und los gehts."
-  Fix im Tool: Busy-Erkennung auf sichtbare Elemente/`nextDisabled` stützen.
+  Fix im Tool (2026-12-23): Die Busy-Erkennung liest jetzt nur sichtbaren Text; der Upload
+  von Deep Build Lab 001 lief damit ohne Hänger durch.
 
 ## Vorbereitung vor dem Trigger
 

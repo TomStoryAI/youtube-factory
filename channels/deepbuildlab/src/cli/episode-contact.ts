@@ -40,37 +40,49 @@ async function main(episodeId: string) {
     copyFileSync(source, dest);
   }
 
-  const stills: Record<string, string> = {};
-  let renderedStills = 0;
-  for (const shot of plan.shots) {
-    if (shot.source !== 'scene') continue;
-    const stillRel = `${paths.stillsDir}/${shot.id}.png`;
-    stills[shot.id] = `stills/${shot.id}.png`;
-    if (noRender) continue;
-    const timed = manifest.shots.find((candidate) => candidate.id === shot.id);
-    if (!timed) throw new Error(`shot ${shot.id} missing from preview manifest`);
-    const frame = Math.round((timed.start + 0.65 * (timed.end - timed.start)) * manifest.fps);
-    mkdirSync(dirname(stillRel), { recursive: true });
+  // One small render serves every card: the clips loop their part of it and the
+  // stills are cut from it. Three workers at most, so other work keeps running.
+  const preview = `${paths.stillsDir}/preview.mp4`;
+  mkdirSync(paths.stillsDir, { recursive: true });
+  if (!noRender) {
     await execFileAsync(
       process.execPath,
       [
         cli,
-        'still',
+        'render',
         config.format.renderEntry,
         config.format.compositionId,
-        stillRel,
+        preview,
         `--props=${paths.previewManifest}`,
-        `--frame=${frame}`,
+        '--scale=0.5',
+        '--concurrency=3',
+        '--muted',
       ],
       { maxBuffer: 64 * 1024 * 1024 },
     );
-    renderedStills += 1;
+  }
+
+  const stills: Record<string, string> = {};
+  const ranges: Record<string, [number, number]> = {};
+  for (const shot of plan.shots) {
+    if (shot.source !== 'scene') continue;
+    const timed = manifest.shots.find((candidate) => candidate.id === shot.id);
+    if (!timed) throw new Error(`shot ${shot.id} missing from preview manifest`);
+    stills[shot.id] = `stills/${shot.id}.png`;
+    ranges[shot.id] = [timed.start, timed.end];
+    if (noRender) continue;
+    const at = timed.start + 0.8 * (timed.end - timed.start);
+    await execFileAsync('ffmpeg', [
+      ...['-hide_banner', '-loglevel', 'error', '-y', '-ss', at.toFixed(3), '-i', preview],
+      ...['-frames:v', '1', `${paths.stillsDir}/${shot.id}.png`],
+    ]);
   }
 
   mkdirSync(dirname(paths.contact), { recursive: true });
-  writeFileSync(paths.contact, renderEpisodeContactHtml(plan, stills));
+  const clips = existsSync(preview) ? { src: 'stills/preview.mp4', ranges } : undefined;
+  writeFileSync(paths.contact, renderEpisodeContactHtml(plan, stills, clips));
   console.log(
-    `wrote ${paths.contact} (${plan.shots.length} shots, ${captureCount} captures, ${renderedStills} stills rendered)`,
+    `wrote ${paths.contact} (${plan.shots.length} shots, ${captureCount} captures, ${clips ? 'animated' : 'stills only'})`,
   );
 }
 
