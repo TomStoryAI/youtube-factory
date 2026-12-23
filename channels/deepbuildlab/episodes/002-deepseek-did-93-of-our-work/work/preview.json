@@ -1,0 +1,456 @@
+{
+  "id": "002",
+  "title": "DeepSeek Did 93% of My Work",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.571,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "DeepSeek did",
+            "93% of",
+            "my work"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "02",
+      "start": 2.571,
+      "end": 5.24,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "Claude was",
+            "83% of the bill"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "unit": "coins"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "03",
+      "start": 5.24,
+      "end": 9.986,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "logbook",
+          "lines": [
+            "My real history:",
+            "17 days"
+          ],
+          "highlightIndex": 1,
+          "source": "My Claude Code logs, December 2026",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "days": [
+            [
+              128,
+              0
+            ],
+            [
+              2591,
+              0
+            ],
+            [
+              697,
+              0
+            ],
+            [
+              310,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              737,
+              0
+            ],
+            [
+              506,
+              0
+            ],
+            [
+              1580,
+              0
+            ],
+            [
+              785,
+              0
+            ],
+            [
+              1039,
+              0
+            ],
+            [
+              666,
+              0
+            ],
+            [
+              1014,
+              0
+            ],
+            [
+              2517,
+              0
+            ],
+            [
+              1198,
+              691
+            ],
+            [
+              507,
+              302
+            ]
+          ],
+          "firstDay": 7
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.986,
+      "end": 14.534,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "lines": [
+            "One answer:",
+            "69 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.0024",
+              "amount": 1
+            },
+            {
+              "label": "Opus 5.6",
+              "value": "$0.16",
+              "amount": 69
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 14.534,
+      "end": 18.291,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Not \"which",
+            "is better?\""
+          ],
+          "highlightIndex": 1,
+          "note": "What's the job?",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 18.291,
+      "end": 21.257,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "When to use",
+            "DeepSeek"
+          ],
+          "highlightIndex": 1,
+          "source": "My rule, not a benchmark",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "07",
+      "start": 21.257,
+      "end": 26.201,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "blueprint",
+          "lines": [
+            "When to use",
+            "Claude"
+          ],
+          "highlightIndex": 1,
+          "source": "Drawn in code with Opus 5.6"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 26.201,
+      "end": 29.76,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Start cheap.",
+            "Then switch."
+          ],
+          "highlightIndex": 0,
+          "source": "My rule, not a benchmark",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "09",
+      "start": 29.76,
+      "end": 33.121,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "lines": [
+            "Count your",
+            "own split"
+          ],
+          "highlightIndex": 1,
+          "source": "Free, MIT, runs on your computer",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "repo": "TomStoryAI/youtube-factory",
+          "command": "npm run usage"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10",
+      "start": 33.121,
+      "end": 34.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "Post your split",
+            "in the comments"
+          ],
+          "highlightIndex": 0,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 34.2,
+      "end": 35,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "DeepSeek did",
+            "93% of",
+            "my work"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}

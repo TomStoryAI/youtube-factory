@@ -9,9 +9,17 @@ const hookProps = {
 };
 
 describe('parseScene', () => {
-  it('accepts all six scene kinds and rejects unknown/missing props', () => {
+  it('accepts all seven scene kinds and rejects unknown/missing props', () => {
     expect(parseScene({ kind: 'hook', props: hookProps }).kind).toBe('hook');
-    expect(SCENE_KINDS).toEqual(['hook', 'statement', 'terminal', 'bars', 'file-tree', 'loop']);
+    expect(SCENE_KINDS).toEqual([
+      'hook',
+      'statement',
+      'terminal',
+      'bars',
+      'file-tree',
+      'loop',
+      'story',
+    ]);
     expect(() => parseScene({ kind: 'nope', props: {} })).toThrow(/invalid scene/);
     expect(() =>
       parseScene({ kind: 'hook', props: { eyebrow: 'x', tag: 'y', terminal: [], lines: [] } }),
@@ -145,5 +153,49 @@ describe('parseScene', () => {
         },
       }),
     ).toThrow(/invalid scene/);
+  });
+
+  it('validates illustrated story scenes and the data their act needs', () => {
+    const story = (props: Record<string, unknown>) =>
+      parseScene({ kind: 'story', props: { lines: ['One idea.'], ...props } });
+
+    expect(story({ act: 'dial', level: 4, fromLevel: 1 }).kind).toBe('story');
+    expect(story({ act: 'game', checks: { pass: 2, total: 11 } }).kind).toBe('story');
+    expect(
+      story({ act: 'race', items: [{ label: 'low', value: '71 s', amount: 40 }] }).kind,
+    ).toBe('story');
+    expect(story({ act: 'route' }).kind).toBe('story');
+
+    expect(() => story({ act: 'nope' })).toThrow(/invalid scene/);
+    expect(() => story({ act: 'dial' })).toThrow(/level/);
+    expect(() => story({ act: 'dial', level: 5 })).toThrow(/invalid scene/);
+    expect(() => story({ act: 'game', checks: { pass: 12, total: 11 } })).toThrow(/checks/);
+    expect(() => story({ act: 'race' })).toThrow(/items/);
+    expect(() => story({ act: 'command' })).toThrow(/command/);
+    expect(() => story({ act: 'route', lines: ['a'], highlightIndex: 1 })).toThrow(/out of range/);
+  });
+
+  it('validates the comparison and build acts of story scenes', () => {
+    const story = (props: Record<string, unknown>) =>
+      parseScene({ kind: 'story', props: { lines: ['One idea.'], ...props } });
+    const pair = [
+      { label: 'A', value: '93%', amount: 93 },
+      { label: 'B', value: '7%', amount: 7 },
+    ];
+
+    for (const act of ['balance', 'coins', 'gates']) {
+      expect(story({ act, items: pair }).kind).toBe('story');
+      expect(() => story({ act })).toThrow(/two items/);
+      expect(() => story({ act, items: pair.slice(1) })).toThrow(/two items/);
+    }
+    expect(story({ act: 'balance', items: pair, previous: pair, unit: 'coins' }).kind).toBe('story');
+    expect(() => story({ act: 'balance', items: pair, previous: pair.slice(1) })).toThrow(/previous/);
+    expect(() => story({ act: 'balance', items: pair, unit: 'fish' })).toThrow(/invalid scene/);
+    expect(story({ act: 'logbook', days: [[3, 0], [5, 1]], firstDay: 7 }).kind).toBe('story');
+    expect(() => story({ act: 'logbook' })).toThrow(/days/);
+    expect(story({ act: 'repo', repo: 'owner/name', command: 'npm test' }).kind).toBe('story');
+    expect(() => story({ act: 'repo', repo: 'owner/name' })).toThrow(/command/);
+    expect(() => story({ act: 'repo', repo: 'no-slash', command: 'x' })).toThrow(/invalid scene/);
+    expect(story({ act: 'blueprint' }).kind).toBe('story');
   });
 });

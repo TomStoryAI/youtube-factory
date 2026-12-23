@@ -1,0 +1,435 @@
+{
+  "id": "001",
+  "title": "Stop Running Opus 5.6 on Max",
+  "slug": "stop-running-opus-56-on-max",
+  "sourceScript": "episodes/001-stop-running-opus-56-on-max/script.md",
+  "script": "episodes/001-stop-running-opus-56-on-max/spoken.md",
+  "targetDuration": 34.2,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Stop running Opus 5.6 on max.",
+      "keywords": [
+        "max"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "level": 4,
+          "lines": [
+            "Stop running",
+            "Opus 5.6",
+            "on max"
+          ],
+          "highlightIndex": 2
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "scale-creak",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2.6
+    },
+    {
+      "id": "02",
+      "beat": "The test",
+      "scriptLine": "We gave it one broken tower defense game.",
+      "keywords": [
+        "game"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "game",
+          "checks": {
+            "from": 2,
+            "pass": 2,
+            "total": 11
+          },
+          "lines": [
+            "One broken",
+            "tower defense"
+          ],
+          "highlightIndex": 0,
+          "source": "Our test: 9 runs, 1 small repo",
+          "note": "2 of 11 hidden checks pass"
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "rubber-band-pluck",
+          "at": "+0.35",
+          "gainDb": -8
+        },
+        {
+          "cue": "toy-squeak",
+          "at": "+1.25",
+          "gainDb": -13
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "03",
+      "beat": "Setup",
+      "scriptLine": "Three runs each on low, medium and max.",
+      "keywords": [
+        "low",
+        "medium",
+        "max"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "race",
+          "lines": [
+            "Same task",
+            "3 effort levels"
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "items": [
+            {
+              "label": "low",
+              "value": "71 s",
+              "amount": 14
+            },
+            {
+              "label": "medium",
+              "value": "71 s",
+              "amount": 14,
+              "highlight": true
+            },
+            {
+              "label": "max",
+              "value": "8:19",
+              "amount": 100
+            }
+          ]
+        }
+      },
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "cannon-splash",
+          "at": "+0",
+          "gainDb": -13
+        },
+        {
+          "cue": "echo-boop",
+          "at": "+1.95",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Result",
+      "scriptLine": "Every single run fixed everything.",
+      "keywords": [
+        "every"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "game",
+          "checks": {
+            "from": 2,
+            "pass": 11,
+            "total": 11
+          },
+          "lines": [
+            "All fixed.",
+            "Every run."
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "note": "11 of 11 on low, medium and max"
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "bubble-scale",
+          "at": "+0.3",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "05",
+      "beat": "The bill",
+      "scriptLine": "Max took seven times as long and cost almost five times as much.",
+      "keywords": [
+        "seven",
+        "five"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "Max cost",
+            "almost 5x"
+          ],
+          "highlightIndex": 1,
+          "source": "Our test: 9 runs, 1 small repo",
+          "items": [
+            {
+              "label": "low",
+              "value": "$0.39",
+              "amount": 20
+            },
+            {
+              "label": "medium",
+              "value": "$0.41",
+              "amount": 21,
+              "highlight": true
+            },
+            {
+              "label": "max",
+              "value": "$1.97",
+              "amount": 100
+            }
+          ]
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8,
+      "sfx": [
+        {
+          "cue": "whale-moan",
+          "at": "+0.45",
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Rule 1",
+      "scriptLine": "So rule one: start on medium.",
+      "keywords": [
+        "medium"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "fromLevel": 4,
+          "level": 1,
+          "lines": [
+            "1. Start",
+            "on medium"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6"
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "stopwatch-click",
+          "at": "+0.28",
+          "gainDb": -8
+        }
+      ],
+      "durationHint": 2.4
+    },
+    {
+      "id": "07",
+      "beat": "Rule 1, how",
+      "scriptLine": "Go deeper only when medium fails.",
+      "keywords": [
+        "effort"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "claude --effort medium",
+          "lines": [
+            "Go deeper",
+            "when it fails"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "bubble-typing",
+          "at": "+0.12",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.4
+    },
+    {
+      "id": "08",
+      "beat": "Rule 2",
+      "scriptLine": "Rule two: ask for the plan first, then let it swim.",
+      "keywords": [
+        "plan"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "route",
+          "lines": [
+            "2. Ask for",
+            "the plan first"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6"
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "pencil-tick",
+          "at": "+0.15",
+          "gainDb": -8
+        },
+        {
+          "cue": "bubble-swim",
+          "at": "+1.95",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "09",
+      "beat": "Rule 3",
+      "scriptLine": "Rule three: tell it to run slow checks in parallel.",
+      "keywords": [
+        "parallel"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "swarm",
+          "lines": [
+            "3. Run slow",
+            "checks together"
+          ],
+          "highlightIndex": 1,
+          "source": "Anthropic docs, Opus 5.6"
+        }
+      },
+      "motion": "static",
+      "sfx": [
+        {
+          "cue": "bubble-dash",
+          "at": "+1.55",
+          "gainDb": -9
+        }
+      ],
+      "durationHint": 3.2
+    },
+    {
+      "id": "10",
+      "beat": "Rule 3, proof",
+      "scriptLine": "In Anthropic's tests, that saved about fifteen percent of the time.",
+      "keywords": [
+        "fifteen"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "About 15%",
+            "less time"
+          ],
+          "highlightIndex": 0,
+          "source": "Anthropic's own testing",
+          "note": "sent after a slow command",
+          "items": [
+            {
+              "label": "without the reminder",
+              "value": "100%",
+              "amount": 100
+            },
+            {
+              "label": "with the reminder",
+              "value": "~85%",
+              "amount": 85,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "wheel-squeak",
+          "at": "+0.1",
+          "gainDb": -18
+        },
+        {
+          "cue": "rubber-stamp",
+          "at": "+1.75",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Loop",
+      "scriptLine": "Hard bug? Fine, turn it up. But for everything else,",
+      "keywords": [
+        "deeper"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "dial",
+          "fromLevel": 1,
+          "level": 4,
+          "lines": [
+            "Hard bug?",
+            "Turn it up."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "crickets",
+          "at": "+0.6",
+          "gainDb": -15
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/001-stop-running-opus-56-on-max/work/audio/vo/raw.mp3",
+    "music": "episodes/001-stop-running-opus-56-on-max/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/001-stop-running-opus-56-on-max/work/audio/sfx"
+  }
+}

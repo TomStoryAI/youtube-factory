@@ -8,6 +8,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "trends": "node ../../packages/platforms/trends/scan.mjs deepbuildlab",
     "episodes": "tsx ../../packages/pipeline/cli/episodes-status.ts",
     "transcribe": "tsx ../../packages/pipeline/cli/transcribe.ts",
     "mix": "tsx ../../packages/pipeline/cli/mix.ts",

@@ -1,5 +1,6 @@
 import type React from 'react';
-import { Composition } from 'remotion';
+import { Composition, Still } from 'remotion';
+import { Avatar, Banner } from './ChannelArt';
 import { type EpisodeProps, EpisodeVideo } from './Episode';
 
 const fallbackProps: EpisodeProps = {
@@ -15,13 +16,8 @@ const fallbackProps: EpisodeProps = {
       start: 0,
       end: 4,
       scene: {
-        kind: 'hook',
-        props: {
-          eyebrow: '01 · The hook',
-          tag: 'Real run',
-          terminal: ['$ claude', '› read CLAUDE.md 2,140 tok'],
-          lines: ['Your CLAUDE.md', 'is eating your context.'],
-        },
+        kind: 'story',
+        props: { act: 'dial', level: 4, lines: ['Deep', 'Build Lab'], highlightIndex: 1 },
       },
       motion: { type: 'static' },
     },
@@ -32,24 +28,28 @@ const RootEpisode = EpisodeVideo as unknown as React.FC<Record<string, unknown>>
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="Episode"
-      component={RootEpisode}
-      durationInFrames={Math.round(
-        fallbackProps.shots[fallbackProps.shots.length - 1].end * fallbackProps.fps,
-      )}
-      fps={fallbackProps.fps}
-      width={fallbackProps.width}
-      height={fallbackProps.height}
-      defaultProps={fallbackProps as unknown as Record<string, unknown>}
-      calculateMetadata={({ props: current }) => {
-        const episodeProps = current as unknown as EpisodeProps;
-        return {
-          durationInFrames: Math.round(
-            episodeProps.shots[episodeProps.shots.length - 1].end * episodeProps.fps,
-          ),
-        };
-      }}
-    />
+    <>
+      <Still id="Avatar" component={Avatar} width={1080} height={1080} />
+      <Still id="Banner" component={Banner} width={2048} height={1152} />
+      <Composition
+        id="Episode"
+        component={RootEpisode}
+        durationInFrames={Math.round(
+          fallbackProps.shots[fallbackProps.shots.length - 1].end * fallbackProps.fps,
+        )}
+        fps={fallbackProps.fps}
+        width={fallbackProps.width}
+        height={fallbackProps.height}
+        defaultProps={fallbackProps as unknown as Record<string, unknown>}
+        calculateMetadata={({ props: current }) => {
+          const episodeProps = current as unknown as EpisodeProps;
+          return {
+            durationInFrames: Math.round(
+              episodeProps.shots[episodeProps.shots.length - 1].end * episodeProps.fps,
+            ),
+          };
+        }}
+      />
+    </>
   );
 };

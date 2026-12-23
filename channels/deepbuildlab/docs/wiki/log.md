@@ -1,5 +1,43 @@
 # Log
 
+## 2026-12-23
+
+**Produktion** Folge 002: Mensch gab Fassung 3 frei („very nice yeah record it“). Stimme, Sounds und
+Video fertig (36,9 s), QA ok. Der Mensch veröffentlicht selbst.
+
+**Feedback** Zu viele Sounds und ein ekliger Rülpser: jetzt vier leise Sounds. Das Zählwerkzeug
+liegt im neuen öffentlichen Repo https://github.com/TomStoryAI/agent-tools. Gelerntes in [Schnitt und Ton](schnitt-und-ton.md).
+
+**Produktion** Folge 002 „DeepSeek Did 93% of Our Work“: Mensch gab grünes Licht für das Thema
+(Anteile aus der eigenen History, Skripte mit DeepSeek, Animation mit Claude). Messung, Skript,
+neue Szenen und Kontaktbogen fertig; wartet auf G1/G2.
+
+**Feedback** Mensch zu Fassung 1 von Folge 002: unklar, was „the scripts“ sind; kein Aufruf zum
+Handeln; GitHub-Repo oder „when to use what“ zeigen; ein paar Sekunden länger; als persönliche
+History einer Person erzählen. Fassung 2: Ich-Form, Tagesbalken, echte Skriptzeilen und
+Videobilder, Liste für beide Modelle, Repo mit Zählwerkzeug. Regel daraus: Worüber gesprochen wird,
+muss im Bild zu sehen sein, und jede Folge endet mit einer konkreten Handlung.
+
+**Feedback** Mensch zu Fassung 2: Niemand weiß von den anderen Kanälen, also ergibt das
+Samson-Skript keinen Sinn; die Textkarten wurden nie veröffentlicht. Fassung 3 zeigt nur noch, was
+ein neuer Zuschauer ohne Vorwissen versteht. Regel in [Look Bible](look-deep-dive.md).
+Seite [DeepSeek gegen Claude](modell-anteile-messen.md) angelegt.
+
+**Release** Folge 001 „Stop Running Opus 5.6 on Max“ öffentlich auf YouTube:
+https://www.youtube.com/shorts/nuSUqf9bLGI. Stimme Marcus. Gelerntes: [Schnitt und Ton](schnitt-und-ton.md).
+Zahlen nach 48 Stunden in `work/success.md` eintragen.
+
+**Neustart** Alte Folge 001 (CLAUDE.md und Kontext) auf Wunsch des Menschen verworfen. Neuer
+Look [Deep Dive](look-deep-dive.md) mit Taucher-Figur ersetzt Pine & Paper. Neue Folge 001
+„Stop Running Opus 5.6 on Max“. Messung:
+[Opus 5.6: Effort messen](effort-messung.md).
+
+**Konten** YouTube-Kanal angelegt: https://www.youtube.com/@deepbuildlab
+(`UCldBCb1S99qVu0XgFY_UTcQ`), mit Avatar, Banner und Beschreibung. Der Mensch hat sich
+angemeldet, Playwright hat das Formular ausgefüllt und abgeschickt; Captcha und SMS kamen nicht.
+YouTube läuft über ein eigenes Chrome-Profil (Port 9232), weil 9222 von anderen Sessions für
+Gemini-Bilder belegt ist.
+
 ## 2026-12-21
 
 **Creation** Kanal-Wiki angelegt.

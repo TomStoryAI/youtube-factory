@@ -13,5 +13,8 @@ die nötigen Seiten lesen.
 
 ## Kanal
 
-* [Look Bible — Pine & Paper](look-pine-and-paper.md) - Palette, Typografie, Szenen-Kinds, Hybrid-Regel, Capture-Redaktion
+* [Look Bible — Deep Dive](look-deep-dive.md) - Taucher-Figur, animierte Szenen, Kontaktbogen mit Clips, Belegregeln
+* [Opus 5.6: Effort messen](effort-messung.md) - low, medium und max im Vergleich, Messmethode und Fallen
+* [DeepSeek gegen Claude: Anteile messen](modell-anteile-messen.md) - Antworten und Listenpreis aus der eigenen History, Zählfallen, Grenzen
+* [Schnitt und Ton](schnitt-und-ton.md) - Untertitel aus ElevenLabs-Wortzeiten, Länge für die Schleife, Sounds ohne ElevenLabs
 * [Log](log.md) - Chronik des Kanal-Wikis (neueste Einträge oben)

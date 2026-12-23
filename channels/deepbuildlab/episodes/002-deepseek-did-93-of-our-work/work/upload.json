@@ -1,0 +1,26 @@
+{
+  "title": "DeepSeek Did 93% of My Work. Claude Was 83% of the Bill.",
+  "description": "I counted every AI answer in my own Claude Code history, December 7 to 23:\n• DeepSeek: 14,275 answers, $34 at API list prices\n• Claude Opus 5.6: 993 answers, $163 at API list prices\n\nWhen I use what:\n• DeepSeek: writing, docs, daily code\n• Claude: animation, 3D scenes, new looks\n\nCount your own split (free, runs on your computer):\nnpx github:TomStoryAI/agent-tools\nhttps://github.com/TomStoryAI/agent-tools\n\nThen post your split in the comments.\n\nThis is one person's history, not a head-to-head test. The two models got different jobs.\n\nPrices: https://api-docs.deepseek.com/quick_start/pricing and https://platform.claude.com/docs/en/about-claude/pricing\n\nThe animation is code (Remotion), written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with DeepSeek or Anthropic.\n\n#DeepBuildLab #AgenticCoding #Shorts",
+  "tags": [
+    "DeepSeek",
+    "DeepSeek vs Claude",
+    "Claude Code",
+    "Claude Opus 5.6",
+    "agentic coding",
+    "AI coding",
+    "AI cost",
+    "AI agents",
+    "coding agent",
+    "developer tools",
+    "open source",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

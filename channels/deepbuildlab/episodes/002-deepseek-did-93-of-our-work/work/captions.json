@@ -1,0 +1,755 @@
+[
+  {
+    "text": "DeepSeek did ninety-three percent",
+    "startMs": 55,
+    "endMs": 1935,
+    "tokens": [
+      {
+        "text": "DeepSeek",
+        "startMs": 55,
+        "endMs": 455
+      },
+      {
+        "text": "did",
+        "startMs": 535,
+        "endMs": 775
+      },
+      {
+        "text": "ninety-three",
+        "startMs": 855,
+        "endMs": 1495
+      },
+      {
+        "text": "percent",
+        "startMs": 1655,
+        "endMs": 1895
+      }
+    ]
+  },
+  {
+    "text": "of my work.",
+    "startMs": 1935,
+    "endMs": 2935,
+    "tokens": [
+      {
+        "text": "of",
+        "startMs": 1935,
+        "endMs": 1975
+      },
+      {
+        "text": "my",
+        "startMs": 2055,
+        "endMs": 2135
+      },
+      {
+        "text": "work.",
+        "startMs": 2215,
+        "endMs": 2695
+      }
+    ]
+  },
+  {
+    "text": "Claude was eighty-three percent",
+    "startMs": 2935,
+    "endMs": 4495,
+    "tokens": [
+      {
+        "text": "Claude",
+        "startMs": 2935,
+        "endMs": 3335
+      },
+      {
+        "text": "was",
+        "startMs": 3495,
+        "endMs": 3655
+      },
+      {
+        "text": "eighty-three",
+        "startMs": 3735,
+        "endMs": 4135
+      },
+      {
+        "text": "percent",
+        "startMs": 4215,
+        "endMs": 4455
+      }
+    ]
+  },
+  {
+    "text": "of the bill.",
+    "startMs": 4495,
+    "endMs": 5497,
+    "tokens": [
+      {
+        "text": "of",
+        "startMs": 4495,
+        "endMs": 4535
+      },
+      {
+        "text": "the",
+        "startMs": 4615,
+        "endMs": 4695
+      },
+      {
+        "text": "bill.",
+        "startMs": 4855,
+        "endMs": 5215
+      }
+    ]
+  },
+  {
+    "text": "This is my real history:",
+    "startMs": 5497,
+    "endMs": 7337,
+    "tokens": [
+      {
+        "text": "This",
+        "startMs": 5497,
+        "endMs": 5737
+      },
+      {
+        "text": "is",
+        "startMs": 5817,
+        "endMs": 5897
+      },
+      {
+        "text": "my",
+        "startMs": 5977,
+        "endMs": 6137
+      },
+      {
+        "text": "real",
+        "startMs": 6217,
+        "endMs": 6377
+      },
+      {
+        "text": "history:",
+        "startMs": 6457,
+        "endMs": 7257
+      }
+    ]
+  },
+  {
+    "text": "one developer,",
+    "startMs": 7337,
+    "endMs": 8297,
+    "tokens": [
+      {
+        "text": "one",
+        "startMs": 7337,
+        "endMs": 7417
+      },
+      {
+        "text": "developer,",
+        "startMs": 7497,
+        "endMs": 8217
+      }
+    ]
+  },
+  {
+    "text": "seventeen days,",
+    "startMs": 8297,
+    "endMs": 9337,
+    "tokens": [
+      {
+        "text": "seventeen",
+        "startMs": 8297,
+        "endMs": 8617
+      },
+      {
+        "text": "days,",
+        "startMs": 8697,
+        "endMs": 9257
+      }
+    ]
+  },
+  {
+    "text": "fifteen thousand AI answers.",
+    "startMs": 9337,
+    "endMs": 11657,
+    "tokens": [
+      {
+        "text": "fifteen",
+        "startMs": 9337,
+        "endMs": 9737
+      },
+      {
+        "text": "thousand",
+        "startMs": 9977,
+        "endMs": 10377
+      },
+      {
+        "text": "AI",
+        "startMs": 10457,
+        "endMs": 10697
+      },
+      {
+        "text": "answers.",
+        "startMs": 10777,
+        "endMs": 11457
+      }
+    ]
+  },
+  {
+    "text": "On DeepSeek,",
+    "startMs": 11657,
+    "endMs": 12457,
+    "tokens": [
+      {
+        "text": "On",
+        "startMs": 11657,
+        "endMs": 11737
+      },
+      {
+        "text": "DeepSeek,",
+        "startMs": 11817,
+        "endMs": 12377
+      }
+    ]
+  },
+  {
+    "text": "an answer cost a",
+    "startMs": 12457,
+    "endMs": 13337,
+    "tokens": [
+      {
+        "text": "an",
+        "startMs": 12457,
+        "endMs": 12537
+      },
+      {
+        "text": "answer",
+        "startMs": 12657,
+        "endMs": 12777
+      },
+      {
+        "text": "cost",
+        "startMs": 12857,
+        "endMs": 13097
+      },
+      {
+        "text": "a",
+        "startMs": 13177,
+        "endMs": 13257
+      }
+    ]
+  },
+  {
+    "text": "quarter of a cent.",
+    "startMs": 13337,
+    "endMs": 14590,
+    "tokens": [
+      {
+        "text": "quarter",
+        "startMs": 13337,
+        "endMs": 13577
+      },
+      {
+        "text": "of",
+        "startMs": 13617,
+        "endMs": 13657
+      },
+      {
+        "text": "a",
+        "startMs": 13697,
+        "endMs": 13737
+      },
+      {
+        "text": "cent.",
+        "startMs": 13817,
+        "endMs": 14297
+      }
+    ]
+  },
+  {
+    "text": "On Opus,",
+    "startMs": 14590,
+    "endMs": 15537,
+    "tokens": [
+      {
+        "text": "On",
+        "startMs": 14590,
+        "endMs": 14617
+      },
+      {
+        "text": "Opus,",
+        "startMs": 14697,
+        "endMs": 15417
+      }
+    ]
+  },
+  {
+    "text": "sixteen cents.",
+    "startMs": 15537,
+    "endMs": 16697,
+    "tokens": [
+      {
+        "text": "sixteen",
+        "startMs": 15537,
+        "endMs": 15817
+      },
+      {
+        "text": "cents.",
+        "startMs": 15897,
+        "endMs": 16457
+      }
+    ]
+  },
+  {
+    "text": "So I don't ask",
+    "startMs": 16697,
+    "endMs": 17577,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 16697,
+        "endMs": 16857
+      },
+      {
+        "text": "I",
+        "startMs": 17017,
+        "endMs": 17057
+      },
+      {
+        "text": "don't",
+        "startMs": 17097,
+        "endMs": 17257
+      },
+      {
+        "text": "ask",
+        "startMs": 17337,
+        "endMs": 17497
+      }
+    ]
+  },
+  {
+    "text": "which one is better.",
+    "startMs": 17577,
+    "endMs": 18817,
+    "tokens": [
+      {
+        "text": "which",
+        "startMs": 17577,
+        "endMs": 17737
+      },
+      {
+        "text": "one",
+        "startMs": 17777,
+        "endMs": 17817
+      },
+      {
+        "text": "is",
+        "startMs": 17897,
+        "endMs": 17977
+      },
+      {
+        "text": "better.",
+        "startMs": 18137,
+        "endMs": 18777
+      }
+    ]
+  },
+  {
+    "text": "I ask what the",
+    "startMs": 18817,
+    "endMs": 19417,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 18817,
+        "endMs": 18857
+      },
+      {
+        "text": "ask",
+        "startMs": 18937,
+        "endMs": 19097
+      },
+      {
+        "text": "what",
+        "startMs": 19177,
+        "endMs": 19257
+      },
+      {
+        "text": "the",
+        "startMs": 19297,
+        "endMs": 19337
+      }
+    ]
+  },
+  {
+    "text": "job is.",
+    "startMs": 19417,
+    "endMs": 20377,
+    "tokens": [
+      {
+        "text": "job",
+        "startMs": 19417,
+        "endMs": 19657
+      },
+      {
+        "text": "is.",
+        "startMs": 19737,
+        "endMs": 20137
+      }
+    ]
+  },
+  {
+    "text": "Writing, docs,",
+    "startMs": 20377,
+    "endMs": 21617,
+    "tokens": [
+      {
+        "text": "Writing,",
+        "startMs": 20377,
+        "endMs": 20937
+      },
+      {
+        "text": "docs,",
+        "startMs": 21177,
+        "endMs": 21497
+      }
+    ]
+  },
+  {
+    "text": "daily code?",
+    "startMs": 21617,
+    "endMs": 22497,
+    "tokens": [
+      {
+        "text": "daily",
+        "startMs": 21617,
+        "endMs": 21737
+      },
+      {
+        "text": "code?",
+        "startMs": 21817,
+        "endMs": 22377
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek.",
+    "startMs": 22497,
+    "endMs": 23365,
+    "tokens": [
+      {
+        "text": "DeepSeek.",
+        "startMs": 22497,
+        "endMs": 23257
+      }
+    ]
+  },
+  {
+    "text": "Anything that has to move?",
+    "startMs": 23365,
+    "endMs": 24645,
+    "tokens": [
+      {
+        "text": "Anything",
+        "startMs": 23365,
+        "endMs": 23525
+      },
+      {
+        "text": "that",
+        "startMs": 23565,
+        "endMs": 23605
+      },
+      {
+        "text": "has",
+        "startMs": 23685,
+        "endMs": 23765
+      },
+      {
+        "text": "to",
+        "startMs": 23845,
+        "endMs": 23925
+      },
+      {
+        "text": "move?",
+        "startMs": 24085,
+        "endMs": 24565
+      }
+    ]
+  },
+  {
+    "text": "Claude.",
+    "startMs": 24645,
+    "endMs": 25445,
+    "tokens": [
+      {
+        "text": "Claude.",
+        "startMs": 24645,
+        "endMs": 25365
+      }
+    ]
+  },
+  {
+    "text": "It drew this diver",
+    "startMs": 25445,
+    "endMs": 26325,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 25445,
+        "endMs": 25525
+      },
+      {
+        "text": "drew",
+        "startMs": 25578,
+        "endMs": 25685
+      },
+      {
+        "text": "this",
+        "startMs": 25805,
+        "endMs": 25925
+      },
+      {
+        "text": "diver",
+        "startMs": 26045,
+        "endMs": 26245
+      }
+    ]
+  },
+  {
+    "text": "in pure code,",
+    "startMs": 26325,
+    "endMs": 27510,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 26325,
+        "endMs": 26485
+      },
+      {
+        "text": "pure",
+        "startMs": 26645,
+        "endMs": 26805
+      },
+      {
+        "text": "code,",
+        "startMs": 26965,
+        "endMs": 27445
+      }
+    ]
+  },
+  {
+    "text": "no video AI.",
+    "startMs": 27510,
+    "endMs": 28790,
+    "tokens": [
+      {
+        "text": "no",
+        "startMs": 27510,
+        "endMs": 27590
+      },
+      {
+        "text": "video",
+        "startMs": 27670,
+        "endMs": 27910
+      },
+      {
+        "text": "AI.",
+        "startMs": 27990,
+        "endMs": 28710
+      }
+    ]
+  },
+  {
+    "text": "My rule:",
+    "startMs": 28790,
+    "endMs": 29670,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 28790,
+        "endMs": 28870
+      },
+      {
+        "text": "rule:",
+        "startMs": 28950,
+        "endMs": 29510
+      }
+    ]
+  },
+  {
+    "text": "start cheap,",
+    "startMs": 29670,
+    "endMs": 30350,
+    "tokens": [
+      {
+        "text": "start",
+        "startMs": 29670,
+        "endMs": 29830
+      },
+      {
+        "text": "cheap,",
+        "startMs": 29950,
+        "endMs": 30230
+      }
+    ]
+  },
+  {
+    "text": "and switch when it",
+    "startMs": 30350,
+    "endMs": 31110,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 30350,
+        "endMs": 30470
+      },
+      {
+        "text": "switch",
+        "startMs": 30630,
+        "endMs": 30790
+      },
+      {
+        "text": "when",
+        "startMs": 30870,
+        "endMs": 30950
+      },
+      {
+        "text": "it",
+        "startMs": 30990,
+        "endMs": 31030
+      }
+    ]
+  },
+  {
+    "text": "has to move.",
+    "startMs": 31110,
+    "endMs": 32123,
+    "tokens": [
+      {
+        "text": "has",
+        "startMs": 31110,
+        "endMs": 31270
+      },
+      {
+        "text": "to",
+        "startMs": 31310,
+        "endMs": 31350
+      },
+      {
+        "text": "move.",
+        "startMs": 31430,
+        "endMs": 31830
+      }
+    ]
+  },
+  {
+    "text": "Want your own split?",
+    "startMs": 32123,
+    "endMs": 33110,
+    "tokens": [
+      {
+        "text": "Want",
+        "startMs": 32123,
+        "endMs": 32150
+      },
+      {
+        "text": "your",
+        "startMs": 32230,
+        "endMs": 32310
+      },
+      {
+        "text": "own",
+        "startMs": 32350,
+        "endMs": 32390
+      },
+      {
+        "text": "split?",
+        "startMs": 32470,
+        "endMs": 33030
+      }
+    ]
+  },
+  {
+    "text": "My counter is free",
+    "startMs": 33110,
+    "endMs": 34030,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 33110,
+        "endMs": 33190
+      },
+      {
+        "text": "counter",
+        "startMs": 33310,
+        "endMs": 33430
+      },
+      {
+        "text": "is",
+        "startMs": 33510,
+        "endMs": 33670
+      },
+      {
+        "text": "free",
+        "startMs": 33750,
+        "endMs": 33990
+      }
+    ]
+  },
+  {
+    "text": "on GitHub.",
+    "startMs": 34030,
+    "endMs": 34910,
+    "tokens": [
+      {
+        "text": "on",
+        "startMs": 34030,
+        "endMs": 34070
+      },
+      {
+        "text": "GitHub.",
+        "startMs": 34150,
+        "endMs": 34870
+      }
+    ]
+  },
+  {
+    "text": "Run it and post yours.",
+    "startMs": 34910,
+    "endMs": 36390,
+    "tokens": [
+      {
+        "text": "Run",
+        "startMs": 34910,
+        "endMs": 34950
+      },
+      {
+        "text": "it",
+        "startMs": 35030,
+        "endMs": 35110
+      },
+      {
+        "text": "and",
+        "startMs": 35190,
+        "endMs": 35270
+      },
+      {
+        "text": "post",
+        "startMs": 35350,
+        "endMs": 35510
+      },
+      {
+        "text": "yours.",
+        "startMs": 35590,
+        "endMs": 36230
+      }
+    ]
+  },
+  {
+    "text": "Mine?",
+    "startMs": 36390,
+    "endMs": 36700,
+    "tokens": [
+      {
+        "text": "Mine?",
+        "startMs": 36390,
+        "endMs": 36700
+      }
+    ]
+  }
+]

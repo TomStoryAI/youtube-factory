@@ -1,0 +1,485 @@
+{
+  "id": "002",
+  "title": "DeepSeek Did 93% of My Work",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.935,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "DeepSeek did",
+            "93% of",
+            "my work"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "02",
+      "start": 2.935,
+      "end": 5.497,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "Claude was",
+            "83% of the bill"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "unit": "coins"
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/sfx/coin-rain.mp3",
+          "at": 2.935,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.497,
+      "end": 11.657,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "logbook",
+          "lines": [
+            "My real history:",
+            "17 days"
+          ],
+          "highlightIndex": 1,
+          "source": "My Claude Code logs, December 2026",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "days": [
+            [
+              128,
+              0
+            ],
+            [
+              2591,
+              0
+            ],
+            [
+              697,
+              0
+            ],
+            [
+              310,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              737,
+              0
+            ],
+            [
+              506,
+              0
+            ],
+            [
+              1580,
+              0
+            ],
+            [
+              785,
+              0
+            ],
+            [
+              1039,
+              0
+            ],
+            [
+              666,
+              0
+            ],
+            [
+              1014,
+              0
+            ],
+            [
+              2517,
+              0
+            ],
+            [
+              1198,
+              691
+            ],
+            [
+              507,
+              302
+            ]
+          ],
+          "firstDay": 7
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/sfx/day-melody.mp3",
+          "at": 5.497,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 11.657,
+      "end": 16.697,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "lines": [
+            "One answer:",
+            "69 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.0024",
+              "amount": 1
+            },
+            {
+              "label": "Opus 5.6",
+              "value": "$0.16",
+              "amount": 69
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/sfx/coin-tower.mp3",
+          "at": 12.324,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 16.697,
+      "end": 20.377,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Not \"which",
+            "is better?\""
+          ],
+          "highlightIndex": 1,
+          "note": "What's the job?",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 20.377,
+      "end": 23.365,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "When to use",
+            "DeepSeek"
+          ],
+          "highlightIndex": 1,
+          "source": "My rule, not a benchmark",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "start": 23.365,
+      "end": 28.79,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "blueprint",
+          "lines": [
+            "When to use",
+            "Claude"
+          ],
+          "highlightIndex": 1,
+          "source": "Drawn in code with Opus 5.6"
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 28.79,
+      "end": 32.123,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Start cheap.",
+            "Then switch."
+          ],
+          "highlightIndex": 0,
+          "source": "My rule, not a benchmark",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 32.123,
+      "end": 34.91,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "lines": [
+            "Count your",
+            "own split"
+          ],
+          "highlightIndex": 1,
+          "source": "Free, MIT, runs on your computer",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "repo": "TomStoryAI/agent-tools",
+          "command": "npx github:TomStoryAI/agent-tools"
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-deepseek-did-93-of-our-work/work/audio/sfx/key-taps.mp3",
+          "at": 32.656,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 34.91,
+      "end": 36.1,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "Post your split",
+            "in the comments"
+          ],
+          "highlightIndex": 0,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 36.1,
+      "end": 36.9,
+      "loopBack": true,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "DeepSeek did",
+            "93% of",
+            "my work"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/002-deepseek-did-93-of-our-work/work/captions.json"
+}

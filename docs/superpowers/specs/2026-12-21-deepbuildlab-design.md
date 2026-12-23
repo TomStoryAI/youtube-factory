@@ -6,6 +6,29 @@
 
 ---
 
+## Nachtrag 2026-12-23: Neustart
+
+Entscheidungen des Menschen; sie gehen dem Text darunter vor:
+
+- Alte Folge 001 komplett verworfen. Neues Thema: Best Practices für Agentic Coding, zuerst
+  Claude Opus 5.6.
+- Stoff kommt aus der Video-Factory und der Spielefactory, dazu wann man DeepSeek und wann
+  Claude nimmt.
+- Moderne Animation statt Textkarten. Sprache bleibt Englisch.
+- Kanal im eigenen YouTube-Konto anlegen, mit Playwright.
+
+Umsetzung (Vorschlag des Agenten, Freigabe bei G1/G2):
+
+- Eine animierte Figur, der Tiefseetaucher, ersetzt „keine Figur“. Der Look „Deep Dive“ ersetzt
+  „Pine & Paper“ (§6): `channels/deepbuildlab/content/bible/look.md`.
+- Neuer Szenentyp `story` in `packages/pipeline/episodes/scenes.ts`, gezeichnet im Kanal.
+  Verworfen: Blender (langsamer, Lastgrenze) und generierte Bilder wie bei Walter (keine
+  Bewegung).
+- Der Kontaktbogen zeigt Clips statt Standbilder.
+- YouTube bekommt ein eigenes Chrome-Profil (Port 9232) statt des geteilten auf 9222.
+
+---
+
 ## 1. Absicht und Warum
 
 **Deep Build Lab** (bis 21.12.2026 Arbeitstitel „DeepSeeker“) ist der nächste Test-Kanal im Portfolio: ein **echter Tech-Kanal ohne Gesicht und ohne Figur**, der zeigt, **wie wir mit DeepSeek arbeiten** — Claude Code mit DeepSeek, Kontext, LLM-Wiki, Token-Nutzung, Coding-Workflows und Best Practices, dazu Generatives wie Blender. Zwischendurch Allgemeinfakten über LLMs, solange sie genau dieses Arbeiten besser machen.

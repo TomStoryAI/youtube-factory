@@ -1,0 +1,24 @@
+{
+  "countedAt": "2026-12-23",
+  "method": "Write and Edit calls by unique id in the sessions of this repo and its former folders, grouped by path. 'scene code' = render folders and Blender scenes. Totals only.",
+  "edits": {
+    "scripts": {
+      "deepseek": 415,
+      "claude-opus-5-6": 0
+    },
+    "scene code": {
+      "deepseek": 137,
+      "claude-opus-5-6": 53
+    },
+    "everything else": {
+      "deepseek": 3815,
+      "claude-opus-5-6": 236
+    }
+  },
+  "charactersWritten": {
+    "scene code": {
+      "deepseek": 249437,
+      "claude-opus-5-6": 503753
+    }
+  }
+}

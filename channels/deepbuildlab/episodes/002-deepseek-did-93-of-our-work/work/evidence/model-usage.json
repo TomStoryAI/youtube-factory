@@ -1,0 +1,154 @@
+{
+  "from": "2026-12-07T12:45:54.673Z",
+  "until": "2026-12-23T18:00:00Z",
+  "method": "Answers by unique message id in the local Claude Code history. Price = tokens times API list price, DeepSeek with its peak hours. Not an invoice.",
+  "prices": {
+    "deepseek-flash": {
+      "miss": 0.15,
+      "hit": 0.003,
+      "out": 0.6,
+      "peak": 2
+    },
+    "deepseek-v4-pro": {
+      "miss": 0.66,
+      "hit": 0.022,
+      "out": 1.98,
+      "peak": 2
+    },
+    "claude-fable-5-2": {
+      "miss": 8,
+      "hit": 0.2,
+      "write5m": 10,
+      "write1h": 16,
+      "out": 40
+    },
+    "claude-opus-5-6": {
+      "miss": 4,
+      "hit": 0.2,
+      "write5m": 5,
+      "write1h": 8,
+      "out": 20
+    },
+    "claude-opus-5-5": {
+      "miss": 4,
+      "hit": 0.2,
+      "write5m": 5,
+      "write1h": 8,
+      "out": 20
+    },
+    "claude-opus-5": {
+      "miss": 5,
+      "hit": 0.5,
+      "write5m": 6.25,
+      "write1h": 10,
+      "out": 25
+    },
+    "claude-sonnet-5-6": {
+      "miss": 2,
+      "hit": 0.1,
+      "write5m": 2.5,
+      "write1h": 4,
+      "out": 10
+    },
+    "claude-sonnet-5-5": {
+      "miss": 2,
+      "hit": 0.1,
+      "write5m": 2.5,
+      "write1h": 4,
+      "out": 10
+    },
+    "claude-sonnet-5": {
+      "miss": 2,
+      "hit": 0.2,
+      "write5m": 2.5,
+      "write1h": 4,
+      "out": 10
+    }
+  },
+  "models": {
+    "claude-opus-5-6": {
+      "answers": 993,
+      "toolCalls": 2039,
+      "inputTokens": 2328,
+      "cachedTokens": 315394147,
+      "cacheWriteTokens": 7891586,
+      "outputTokens": 1940342,
+      "usd": 163.49
+    },
+    "deepseek-flash": {
+      "answers": 12980,
+      "toolCalls": 19439,
+      "inputTokens": 21307066,
+      "cachedTokens": 3029110397,
+      "cacheWriteTokens": 0,
+      "outputTokens": 14176739,
+      "usd": 26.96
+    },
+    "deepseek-v4-pro": {
+      "answers": 1295,
+      "toolCalls": 1833,
+      "inputTokens": 2399442,
+      "cachedTokens": 110288256,
+      "cacheWriteTokens": 0,
+      "outputTokens": 1411679,
+      "usd": 7.12
+    },
+    "claude-haiku-5-5": {
+      "answers": 2,
+      "toolCalls": 8,
+      "inputTokens": 4,
+      "cachedTokens": 3962,
+      "cacheWriteTokens": 36819,
+      "outputTokens": 7135,
+      "usd": null
+    }
+  },
+  "days": {
+    "2026-12-07": {
+      "deepseek-v4-pro": 128
+    },
+    "2026-12-08": {
+      "deepseek-flash": 1424,
+      "deepseek-v4-pro": 1167
+    },
+    "2026-12-09": {
+      "deepseek-flash": 697
+    },
+    "2026-12-10": {
+      "deepseek-flash": 310
+    },
+    "2026-12-14": {
+      "deepseek-flash": 737
+    },
+    "2026-12-15": {
+      "deepseek-flash": 506
+    },
+    "2026-12-16": {
+      "deepseek-flash": 1580
+    },
+    "2026-12-17": {
+      "deepseek-flash": 785
+    },
+    "2026-12-18": {
+      "deepseek-flash": 1039
+    },
+    "2026-12-19": {
+      "deepseek-flash": 666
+    },
+    "2026-12-20": {
+      "deepseek-flash": 1014
+    },
+    "2026-12-21": {
+      "deepseek-flash": 2517
+    },
+    "2026-12-22": {
+      "claude-opus-5-6": 691,
+      "deepseek-flash": 1198
+    },
+    "2026-12-23": {
+      "claude-opus-5-6": 302,
+      "deepseek-flash": 507,
+      "claude-haiku-5-5": 2
+    }
+  }
+}

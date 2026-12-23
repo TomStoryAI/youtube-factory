@@ -1,0 +1,489 @@
+{
+  "id": "002",
+  "title": "DeepSeek Did 93% of My Work",
+  "slug": "deepseek-did-93-of-our-work",
+  "sourceScript": "episodes/002-deepseek-did-93-of-our-work/script.md",
+  "script": "episodes/002-deepseek-did-93-of-our-work/spoken.md",
+  "targetDuration": 36.9,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "DeepSeek did ninety-three percent of my work.",
+      "keywords": [
+        "ninety-three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "lines": [
+            "DeepSeek did",
+            "93% of",
+            "my work"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.6
+    },
+    {
+      "id": "02",
+      "beat": "The bill",
+      "scriptLine": "Claude was eighty-three percent of the bill.",
+      "keywords": [
+        "eighty-three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "unit": "coins",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "lines": [
+            "Claude was",
+            "83% of the bill"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.7,
+      "sfx": [
+        {
+          "cue": "coin-rain",
+          "at": "+0",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "My history",
+      "scriptLine": "This is my real history: one developer, seventeen days, fifteen thousand AI answers.",
+      "keywords": [
+        "real",
+        "history"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "logbook",
+          "days": [
+            [
+              128,
+              0
+            ],
+            [
+              2591,
+              0
+            ],
+            [
+              697,
+              0
+            ],
+            [
+              310,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              737,
+              0
+            ],
+            [
+              506,
+              0
+            ],
+            [
+              1580,
+              0
+            ],
+            [
+              785,
+              0
+            ],
+            [
+              1039,
+              0
+            ],
+            [
+              666,
+              0
+            ],
+            [
+              1014,
+              0
+            ],
+            [
+              2517,
+              0
+            ],
+            [
+              1198,
+              691
+            ],
+            [
+              507,
+              302
+            ]
+          ],
+          "firstDay": 7,
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "lines": [
+            "My real history:",
+            "17 days"
+          ],
+          "highlightIndex": 1,
+          "source": "My Claude Code logs, December 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.8,
+      "sfx": [
+        {
+          "cue": "day-melody",
+          "at": "+0",
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "The price",
+      "scriptLine": "On DeepSeek, an answer cost a quarter of a cent. On Opus, sixteen cents.",
+      "keywords": [
+        "quarter",
+        "sixteen"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.0024",
+              "amount": 1
+            },
+            {
+              "label": "Opus 5.6",
+              "value": "$0.16",
+              "amount": 69
+            }
+          ],
+          "lines": [
+            "One answer:",
+            "69 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices, Dec 7 to 23"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.6,
+      "sfx": [
+        {
+          "cue": "coin-tower",
+          "at": "+0.667",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "The question",
+      "scriptLine": "So I don't ask which one is better. I ask what the job is.",
+      "keywords": [
+        "better",
+        "job"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Not \"which",
+            "is better?\""
+          ],
+          "highlightIndex": 1,
+          "note": "What's the job?"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8
+    },
+    {
+      "id": "06",
+      "beat": "When to use DeepSeek",
+      "scriptLine": "Writing, docs, daily code? DeepSeek.",
+      "keywords": [
+        "deepseek"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "When to use",
+            "DeepSeek"
+          ],
+          "highlightIndex": 1,
+          "source": "My rule, not a benchmark"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "07",
+      "beat": "When to use Claude",
+      "scriptLine": "Anything that has to move? Claude. It drew this diver in pure code, no video AI.",
+      "keywords": [
+        "move",
+        "claude"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "blueprint",
+          "lines": [
+            "When to use",
+            "Claude"
+          ],
+          "highlightIndex": 1,
+          "source": "Drawn in code with Opus 5.6"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5
+    },
+    {
+      "id": "08",
+      "beat": "The rule",
+      "scriptLine": "My rule: start cheap, and switch when it has to move.",
+      "keywords": [
+        "cheap",
+        "switch"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "writing, docs, daily code",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Claude",
+              "value": "animation, 3D scenes, new looks",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Start cheap.",
+            "Then switch."
+          ],
+          "highlightIndex": 0,
+          "source": "My rule, not a benchmark"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "09",
+      "beat": "Call to action",
+      "scriptLine": "Want your own split? My counter is free on GitHub.",
+      "keywords": [
+        "free",
+        "github"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "repo": "TomStoryAI/agent-tools",
+          "command": "npx github:TomStoryAI/agent-tools",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "lines": [
+            "Count your",
+            "own split"
+          ],
+          "highlightIndex": 1,
+          "source": "Free, MIT, runs on your computer"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4,
+      "sfx": [
+        {
+          "cue": "key-taps",
+          "at": "+0.533",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Loop",
+      "scriptLine": "Run it and post yours. Mine?",
+      "keywords": [
+        "post",
+        "yours"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "93%",
+              "amount": 93
+            },
+            {
+              "label": "Claude",
+              "value": "7%",
+              "amount": 7
+            }
+          ],
+          "previous": [
+            {
+              "label": "DeepSeek",
+              "value": "17%",
+              "amount": 17
+            },
+            {
+              "label": "Claude",
+              "value": "83%",
+              "amount": 83
+            }
+          ],
+          "lines": [
+            "Post your split",
+            "in the comments"
+          ],
+          "highlightIndex": 0
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.9
+    }
+  ],
+  "audio": {
+    "vo": "episodes/002-deepseek-did-93-of-our-work/work/audio/vo/raw.mp3",
+    "music": "episodes/002-deepseek-did-93-of-our-work/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/002-deepseek-did-93-of-our-work/work/audio/sfx"
+  }
+}

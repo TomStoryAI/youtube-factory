@@ -1,22 +1,21 @@
 # Deep Build Lab
 
 Englischer Tech-Shorts-Kanal ([@deepbuildlab](https://www.youtube.com/@deepbuildlab)):
-„Deep dives into how we actually build with DeepSeek.“ Kein Gesicht, keine Figur — echte
-Evidenz aus diesem Repo (Messwerte, Logs, Code, redigierte Captures) plus typisierte
-Remotion-Szenen im Look „Pine & Paper“.
+„We test how to build with AI agents.“ Eigene Messungen und Erfahrungen aus der Video- und der
+Spielefactory, erzählt von einem animierten Tiefseetaucher (Remotion, Look „Deep Dive“).
 
-**Unofficial. Not affiliated with DeepSeek.** KI-generierte Inhalte werden gekennzeichnet.
+**Unofficial. Not affiliated with DeepSeek or Anthropic.** KI-generierte Inhalte werden gekennzeichnet.
 
 ## Aufbau
 
 ```text
 channels/deepbuildlab/
   channel.json              slug deepbuildlab, Handle @deepbuildlab, Plattformen status todo
-  content/bible/look.md     Look-Bibel Pine & Paper (Palette, Typo, Szenen, Hybrid-Regel, Redaktion)
+  content/bible/look.md     Look-Bibel Deep Dive (Figur, Palette, Szenen, Belege)
   content/voice.md          Voice-Bibel (Englisch, eleven_v4, Voice-ID nach G3)
   content/comments/voice.md Kommentar-Ton (englisch, hilfsbereit, kein Hype)
   content/library/audio/    Musik/SFX + SOURCES.md
-  docs/wiki/                OKF-v0.3-Kanal-Wiki (index.md, look-pine-and-paper.md, log.md)
+  docs/wiki/                OKF-v0.3-Kanal-Wiki (index.md, look-deep-dive.md, log.md)
   episodes/<id>-<slug>/     Episoden (script, spoken, prompts, upload, work/, final.mp4 lokal)
   src/                      Kanal-Code: Szenen/Captures, Render, Kontaktbogen, Episoden-CLIs
   tools/                    Evidenz-Tools (measure-context); Upload/Channel-Tools shared unter ../../packages/platforms/tools/
