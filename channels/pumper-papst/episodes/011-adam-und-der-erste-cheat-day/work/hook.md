@@ -1,0 +1,25 @@
+# Hook-Brief — Predigt 011 (Adam und der erste Cheat Day)
+
+- **Titel/Arbeitstitel:** Adam und der erste Cheat Day
+- **Der eine absurde/verbotene/schockierende Moment:** Gott sprach zu Adam: „Adam. Kein Cheat Day." Adam lebte im Paradies — mit Eva und der Schlange, alle mit dicken Muskeln (die Schlange mit einem riesigen Bizeps-Arm als Schwanzende). Das Paradies war ein Gym: kostenloses Protein, unbegrenzte Hanteln, kein Cardio. Aber mitten im Paradies stand ein Baum. **Ein Dönerbaum. Mit alles.** Die Schlange war der erste Fitness-Influencer und sagte: „Ein Cheat Day schadet nicht." Eva glaubte ihr, Adam glaubte Eva, Adam aß einen Döner, dann noch einen, und noch einen. Am nächsten Morgen stand Adam auf der Waage: **Zwei Kilo mehr.** Gott sprach: „Raus." Ein Engel mit Brokkolischwert sperrte das Gym zu und aß Pute mit Reis und Brokkoli. **Der erste Cheat Day der Welt. Merke: Der erste Bissen kostet das Paradies. Wheymen.**
+- **Recherche am:** 2026-12-23
+- **Was wir gelernt haben (Grundlage des Konzepts):**
+  - **Bewährte Formel:** „Gott sprach zu [bekanntem Namen]: ‚[Name]. [absurder Gym-Befehl].'" ist der stärkste Hook des Kanals (001 Arche: Instagram-Ausreißer 1.062 Views / 34 Shares; 007 Jona/Cardio: 730 TikTok-Views, 169 YouTube-Views; 008 Bresus: 704 TikTok-Views) — siehe [Analyse 2026-12-22](../../../docs/wiki/factory/analyse-2026-12-22.md) und [Hook-Recherche](../../../../../wiki/hooks.md).
+  - **Eigenständig, bekannte Geschichte, eine Pointe:** kein „Teil X von Y", keine Lore; Adam & Eva kennt jeder. Die Auflösung (Döner statt Apfel, Cheat Day) kommt in Sekunde 10–20, der Merksatz am Ende.
+  - **Kurz und dicht:** 24 Zeilen, ~106 Wörter → ~60 s bei `eleven_v4` (wie 007/009), 22 Shots; keine langen Leerlaufphasen.
+  - **Teilbare Zeile / Share-Trigger:** „Der verbotene Apfel war ein Döner. Mit alles.", „Ein Cheat Day schadet nicht.", „Der erste Cheat Day der Welt.", „Merke: Der erste Bissen kostet das Paradies." — Sätze, die man in die Gym-/Weihnachts-Gruppe schickt.
+  - **Saison:** Ende Dezember 2026 — Weihnachtsfeiertage sind die Cheat-Day-Zeit des Jahres; der Witz passt saisonal, ohne von Weihnachten abhängig zu sein (Evergreen).
+  - **Sound:** Dauerregel „immer neue lustige Sounds, dicht gesetzt (ca. 1 Cue pro Shot), ElevenLabs nur für Voice" ([Sounddesign](../../../../../wiki/sound-design.md)) — Cues werden in Stage 2 frisch als CC0/Freesound besorgt.
+- **Trend/News/Quelle:** Google Trends Deutschland RSS (`https://trends.google.de/trending/rss?geo=DE`, abgerufen 2026-12-23): u. a. „kartoffelsalat" (saisonal Essen), sonst Personen/Politik/Sport → kein Newsjacking, nur der saisonale Cheat-Day-Kontext. GymTok: „Cheat Day / Meal Prep / Fitness-Influencer" als evergreen-relatable Themen.
+- **Muster:** Direkter Gottesbefehl (direkte Rede, bekannter Name, absurder Gym-Begriff) — wie 001, 007, 009, 010.
+- **Hook-Zeile (gesprochen):** „Gott sprach zu Adam: ‚Adam. Kein Cheat Day.'"
+- **Hook-Bildtext (identisch, ≤ 10 Wörter):** GOTT SPRACH ZU ADAM: „ADAM. KEIN CHEAT DAY."
+- **Erster Shot (Bild, Plan):** Gleißender goldener Lichtstrahl bricht aus dramatischen Wolken auf Adam (erster Mann, sportlich-athletisch, sandblondes verwuscheltes Haar, grüner Feigenblatt-Lendenschurz) im paradiesischen Garten-Gym; im Hintergrund ein überladener Baum mit riesigen Döner-Spießen als Früchten. Sakral, total übertrieben, absurd, kein Text.
+- **Erster Sound:** keiner in Shot 01 — nur Orchestermusik. Erster Cue auf Shot 02/03 (frischer CC0-Sound).
+- **Warum bleibt man bis zum Ende? (Payoff):** „Kein Cheat Day" → Paradies-Gym (Protein, Hanteln, kein Cardio) → Baum mit Döner statt Apfel („Mit alles.") → Schlange = erster Fitness-Influencer („Ein Cheat Day schadet nicht.") → Eva glaubt ihr, Adam glaubt Eva, drei Döner → Waage: zwei Kilo mehr → „Raus." → Engel mit Flammenschwert → der erste Cheat Day der Welt → „Der erste Bissen kostet das Paradies." → Wheymen. Die offene Schleife („Kein Cheat Day" — was passiert, wenn doch?) löst sich in der Waage und in „Raus." auf.
+- **Verworfene Alternativen:**
+  1. „Der verbotene Apfel war ein Döner." — starker Absurd-Satz, aber ohne Gottesbefehl/Name als Hook schwächer; bleibt als Pointe in Shot 07.
+  2. „Die Schlange war der erste Fitness-Influencer." — lustig, aber setzt die Kenntnis der Story voraus; bleibt als Gag in Shot 10.
+  3. „Gott sprach zu Adam: ‚Adam. Meal Prep.'" — Meal Prep ist weniger saisonal und weniger teilbar als Cheat Day; Cheat Day passt zu Weihnachtsfeiertagen.
+  4. „Merke: Der erste Bissen kostet das Paradies." — starker Schluss, als Hook zu erklärend; bleibt als Merksatz.
+- **Brand-Fit/Nicht dagegen:** Bibelparodie im trockenen Prediger-Ton, Adam & Eva respektvoll-absurd, Gott nur als Licht/Stimme, keine Nacktheit (grüne Feigenblätter), keine Anzüglichkeit, keine Angriffe auf echte Personen oder Religion, keine Politik ([Was zu vermeiden ist](../../../docs/wiki/rules/avoid.md)). Kein Rind, kein „Und siehe:", kein Kreatin/Testo, kein „Keine Pose. Nur Hingabe." ([Witz-Hygiene](../../../../../wiki/skript-wiederholungen.md)). Kein „Teil X von Y".

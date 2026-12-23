@@ -1,0 +1,366 @@
+{
+  "id": "011",
+  "title": "Adam und der erste Cheat Day",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -6
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.99,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 4.99,
+      "end": 7.23,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/paradise-birds.mp3",
+          "at": 5.09,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7.23,
+      "end": 8.51,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/eva-fanfare.mp3",
+          "at": 7.33,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 8.51,
+      "end": 10.19,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/snake-hiss.mp3",
+          "at": 8.61,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 10.19,
+      "end": 12.31,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 12.31,
+      "end": 15.95,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 15.95,
+      "end": 17.39,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/crickets.mp3",
+          "at": 16.05,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 17.39,
+      "end": 20.51,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/08.png"
+    },
+    {
+      "id": "09",
+      "start": 20.51,
+      "end": 22.03,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/harp-gliss.mp3",
+          "at": 20.61,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 22.03,
+      "end": 23.55,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/stomach-growl.mp3",
+          "at": 22.13,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 23.55,
+      "end": 25.31,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/11.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/snake-hiss-2.mp3",
+          "at": 23.65,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "start": 25.31,
+      "end": 28.35,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/12.png"
+    },
+    {
+      "id": "13",
+      "start": 28.35,
+      "end": 31.63,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/13.png"
+    },
+    {
+      "id": "14",
+      "start": 31.63,
+      "end": 33.23,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/14.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/eva-crunch.mp3",
+          "at": 31.73,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "start": 33.23,
+      "end": 35.23,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/15.png"
+    },
+    {
+      "id": "16",
+      "start": 35.23,
+      "end": 37.39,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/16.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/adam-chomp.mp3",
+          "at": 35.33,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "start": 37.39,
+      "end": 40.27,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/17.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/tummy-burp.mp3",
+          "at": 37.49,
+          "gainDb": -40
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "start": 40.27,
+      "end": 43.23,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/18.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/scale-creak.mp3",
+          "at": 40.37,
+          "gainDb": -27
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "start": 43.23,
+      "end": 45.07,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/19.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/gong.mp3",
+          "at": 43.33,
+          "gainDb": -25
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "start": 45.07,
+      "end": 47.23,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/20.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/thunder-crack.mp3",
+          "at": 45.17,
+          "gainDb": -25
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "start": 47.23,
+      "end": 50.83,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/21.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/fire-whoosh.mp3",
+          "at": 47.33,
+          "gainDb": -25
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "start": 50.83,
+      "end": 54.11,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/22.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/plate-clink.mp3",
+          "at": 50.93,
+          "gainDb": -25
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "start": 54.11,
+      "end": 56.67,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/23.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/fail-fanfare.mp3",
+          "at": 54.21,
+          "gainDb": -25
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "start": 56.67,
+      "end": 60.67,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/24.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/sigh.mp3",
+          "at": 56.77,
+          "gainDb": -27
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "start": 60.67,
+      "end": 66,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/011-adam-und-der-erste-cheat-day/work/shots/picked/25.png",
+      "sfx": [
+        {
+          "file": "public/episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx/bass-drop.mp3",
+          "at": 61.42,
+          "gainDb": -21
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/011-adam-und-der-erste-cheat-day/work/captions.json"
+}

@@ -1,0 +1,648 @@
+{
+  "id": "011",
+  "title": "Adam und der erste Cheat Day",
+  "slug": "adam-und-der-erste-cheat-day",
+  "sourceScript": "episodes/011-adam-und-der-erste-cheat-day/script.md",
+  "script": "episodes/011-adam-und-der-erste-cheat-day/spoken.md",
+  "targetDuration": 66,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "adam": [
+      "content/bible/adam/01-front.png"
+    ],
+    "eva": [
+      "content/bible/eva/01-front.png"
+    ],
+    "schlange": [
+      "content/bible/schlange/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Gott sprach zu Adam — Kein Cheat Day",
+      "scriptLine": "Gott sprach zu Adam: „Adam. Kein Cheat Day.\"",
+      "keywords": [
+        "Gott sprach zu Adam",
+        "Kein Cheat Day",
+        "Adam",
+        "Eva",
+        "Schlange",
+        "Dönerbaum"
+      ],
+      "prompt": "Monumentale, total übertriebene Sakralszene im paradiesischen Garten-Gym unter strahlendem Himmel: Ein breiter, gleißender goldener Lichtstrahl bricht aus dramatischen hellen Wolken und fällt auf Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen, der mit ernstem, naivem Blick nach oben schaut und seine gewaltigen Arme angespannt hält. Neben ihm stehen Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen mit vor der dicken Brust verschränkten muskulösen Armen und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals, die sich hoch aufrichtet und ihren gigantischen Bizeps-Körper zur Schau stellt. Im Hintergrund der gewaltige Dönerbaum mit riesigen Döner-Spießen als Früchten, hohe Steinsäulen und schwere Steinhanteln; wirbelnder Staub und funkelnde goldene Lichtpartikel, der Himmel überladen mit pathetischen Wolkenbänken, warmes Ocker und tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.5
+    },
+    {
+      "id": "02",
+      "beat": "Adam lebte im Paradies — mit Eva und der Schlange",
+      "scriptLine": "Adam lebte im Paradies.",
+      "keywords": [
+        "Adam",
+        "Paradies",
+        "Eva",
+        "Schlange",
+        "Garten"
+      ],
+      "prompt": "Weites, überladenes Paradies-Panorama: Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen steht breitbeinig und muskelbepackt im üppigen Garten zwischen blühenden Bäumen, sanften Flüssen, friedlichen Tieren wie Löwe und Lamm und antiken Steinsäulen; direkt neben ihm Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen mit dicken geölten Armen und wehendem kupferrotem Haar und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals, die ihren muskulösen Bizeps-Schlangenkörper stolz präsentiert. Überall glitzert warmes Sonnenlicht, Schmetterlinge und goldene Staubpartikel, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "paradise-birds",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "03",
+      "beat": "Mit Eva",
+      "scriptLine": "Mit Eva.",
+      "keywords": [
+        "Eva",
+        "Doppelbizeps",
+        "Muskeln",
+        "Adam",
+        "Schlange"
+      ],
+      "prompt": "Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen beugt ihre dicken geölten Arme in einer selbstbewussten Doppelbizeps-Pose und lächelt verschmitzt, die Muskeln treten prall hervor; Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen schaut bewundernd zu, und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals grinst im Hintergrund mit angespanntem Bizeps-Körper. Paradies-Garten mit Steinsäulen, warmes Ockerlicht, dramatische Wolken, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "eva",
+        "adam",
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "eva-fanfare",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.6
+    },
+    {
+      "id": "04",
+      "beat": "Und der Schlange — ein grüner Bizeps",
+      "scriptLine": "Und der Schlange.",
+      "keywords": [
+        "Schlange",
+        "Bizeps",
+        "goldene Kette",
+        "Muskeln"
+      ],
+      "prompt": "Total übertriebenes Porträt im Paradies: die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals richtet sich hoch auf, ihr gesamter smaragdgrüner Körper ist ein gigantischer, stahlharter, geölter Bizeps-Arm mit glänzenden grünen Schuppen, der sich wie eine Schlange windet; der Schlangenkopf mit gelben Schlitzpupillen und spöttischem Grinsen blickt siegessicher drein, die goldene Hantel-Kette blitzt. Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen stehen klein daneben und schauen beeindruckt. Warmes Ocker, goldene Lichtstrahlen, dramatische Wolken, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "schlange",
+        "adam",
+        "eva"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "snake-hiss",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.6
+    },
+    {
+      "id": "05",
+      "beat": "Das Paradies war ein Gym",
+      "scriptLine": "Das Paradies war ein Gym.",
+      "keywords": [
+        "Paradies",
+        "Gym",
+        "Steinhanteln",
+        "Whey-Bach",
+        "alle drei"
+      ],
+      "prompt": "Die große Enthüllung, total übertrieben: Das Paradies ist ein gewaltiges antikes Garten-Gym — zwischen blühenden Bäumen stehen reihenweise schwere Steinhanteln, Hantelbänke aus Marmor, Kabelzüge aus Seil und Holzrollen, hohe Steinsäulen und ein Bach aus schimmerndem Whey; Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen, Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals trainieren und posieren alle drei mit dicken Muskeln, das goldene Licht fällt auf sie. Überladene Sakralmalerei, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panRight",
+      "sfx": [],
+      "durationHint": 3.2
+    },
+    {
+      "id": "06",
+      "beat": "Kostenloses Protein — unbegrenzte Hanteln",
+      "scriptLine": "Kostenloses Protein. Unbegrenzte Hanteln.",
+      "keywords": [
+        "Protein",
+        "Hanteln",
+        "Proteinschrein",
+        "Adam",
+        "Eva",
+        "Schlange"
+      ],
+      "prompt": "Ein überladener Proteinschrein im Paradies-Gym: Auf einem antiken Steintisch türmen sich riesige Krüge und Schalen mit weißem Proteinpulver, Quark, Eiern, Nüssen und dampfendem Whey, umstrahlt von goldenem Licht; daneben reihen sich endlose Steinhanteln in allen Größen bis zum Horizont, und Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen, Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals greifen mit ernsten Gesichtern nach riesigen Stein-Bechern und Hanteln. Sakral gemalt, feierlich, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panLeft",
+      "sfx": [],
+      "durationHint": 3.6
+    },
+    {
+      "id": "07",
+      "beat": "Kein Cardio",
+      "scriptLine": "Kein Cardio.",
+      "keywords": [
+        "Kein Cardio",
+        "Laufbahn",
+        "überwuchert",
+        "Spinnweben",
+        "Bank"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Eine antike Laufbahn aus gestampfter Erde im Paradies liegt völlig verlassen da und ist von Blumen, Efeu und hohem Gras überwuchert; ein vergessenes hölzernes Laufband mit Spinnweben steht am Rand, während Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen seelenruhig auf einer Marmorbank sitzen und große Steinbecher Protein trinken und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals daneben im Gras ihren grünen Bizeps-Körper sonnt. Warmes Ockerlicht, blauer Himmel, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "crickets",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "08",
+      "beat": "Aber mitten im Paradies stand ein Baum",
+      "scriptLine": "Aber mitten im Paradies stand ein Baum.",
+      "keywords": [
+        "Baum",
+        "Paradies",
+        "Döner-Spieße",
+        "alle drei"
+      ],
+      "prompt": "Dramatische Sakralkomposition: Mitten im Paradies-Gym, zwischen Hantelbänken und Säulen, steht ein einziger gewaltiger, überladener Baum, dessen Äste bis zum Himmel reichen; an seinen Zweigen hängen riesige, saftige Döner-Spieße wie schwere Früchte, glänzend von Fleisch, Salat, Tomaten und Sauce, umgeben von einem geheimnisvollen goldenen Glühen. Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen, Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals stehen klein davor und schauen hinauf. Der Himmel dahinter ist dramatisch verdunkelt, ein einzelner Lichtstrahl fällt auf den Baum, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomOut",
+      "sfx": [],
+      "durationHint": 4.2
+    },
+    {
+      "id": "09",
+      "beat": "Ein Dönerbaum",
+      "scriptLine": "Ein Dönerbaum.",
+      "keywords": [
+        "Dönerbaum",
+        "Döner",
+        "Früchte",
+        "staunend"
+      ],
+      "prompt": "Prachtvolle, absurde Enthüllung: Der ganze Baum ist ein Dönerbaum — an jedem Ast hängen dutzende gigantische, perfekt aufgerollte Döner im Fladenbrot mit Fleisch, Salat, Tomaten, Zwiebeln und Soße wie schwere Früchte, die den Baum tief herunterbiegen; goldenes Licht bricht durch das Blätterdach, und Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen, Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals stehen ehrfürchtig staunend darunter. Total übertrieben, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "harp-gliss",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "10",
+      "beat": "Mit alles",
+      "scriptLine": "Mit alles.",
+      "keywords": [
+        "Döner",
+        "mit alles",
+        "Nahaufnahme",
+        "Hand",
+        "Schlange"
+      ],
+      "prompt": "Absurde Sakral-Nahaufnahme eines riesigen Döners: Fladenbrot, Fleischlagen, Salat, Tomaten, Gurken, Kraut, Zwiebeln, Schafskäse und zwei Soßen (Kräuter und Knoblauch) quellen üppig heraus, glänzend im goldenen Licht wie eine heilige Reliquie; daneben die gespaltene Hand von Adam oder Eva, die nach ihm greift, und die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals grinst wissend im Hintergrund. Total übertrieben, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "schlange",
+        "eva"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "stomach-growl",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.4
+    },
+    {
+      "id": "11",
+      "beat": "Da kam die Schlange",
+      "scriptLine": "Da kam die Schlange.",
+      "keywords": [
+        "Schlange",
+        "Dönerbaum",
+        "Ast",
+        "Eva"
+      ],
+      "prompt": "die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals windet sich langsam und geschmeidig einen blühenden Ast des Dönerbaums hinab — ihr Bizeps-Körper schlängelt sich, die goldenen Schuppen glänzen, der Schlangenkopf grinst spöttisch und die goldene Hantel-Kette baumelt. Im Hintergrund verschwommen Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen mit kupferrotem Haar und grünem Feigenblattkleid. Dramatisches Licht, tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "schlange",
+        "eva"
+      ],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "snake-hiss-2",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.6
+    },
+    {
+      "id": "12",
+      "beat": "Die Schlange war der erste Fitness-Influencer",
+      "scriptLine": "Die Schlange war der erste Fitness-Influencer.",
+      "keywords": [
+        "Schlange",
+        "Influencer",
+        "Steinsockel",
+        "Spiegel",
+        "goldene Kette"
+      ],
+      "prompt": "Total übertriebene Satire: die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals richtet sich auf einem antiken Steinsockel wie ein selbstverliebter Influencer auf, die goldene Hantel-Kette blitzt, sie grinst spöttisch und hält mit ihrer Schwanzspitze einen polierten Bronzespiegel hoch, in dem sich ihr Gesicht spiegelt; ihr grüner Bizeps-Körper ist stolz angespannt. Um sie herum schwirren goldene Lichtpartikel und kleine Funken wie Applaus, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.4
+    },
+    {
+      "id": "13",
+      "beat": "Sie sagte: Ein Cheat Day schadet nicht",
+      "scriptLine": "Sie sagte: „Ein Cheat Day schadet nicht.\"",
+      "keywords": [
+        "Schlange",
+        "Eva",
+        "flüstern",
+        "Döner",
+        "Versuchung"
+      ],
+      "prompt": "die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals flüstert dicht an Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalens Ohr: Eva neigt neugierig den Kopf und hebt eine Augenbraue, während die muskulöse Schlange mit spöttischem Grinsen ihren Kopf umwirbt und ihren grünen Bizeps-Körper anspannt. Im Hintergrund hängt der riesige Döner im goldenen Licht. Dramatische Nahaufnahme, tiefes Umbra, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "schlange",
+        "eva"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.6
+    },
+    {
+      "id": "14",
+      "beat": "Eva glaubte ihr",
+      "scriptLine": "Eva glaubte ihr.",
+      "keywords": [
+        "Eva",
+        "Döner",
+        "beißen",
+        "Schlange",
+        "Dönerbaum"
+      ],
+      "prompt": "Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen beißt herzhaft in einen riesigen Döner, den sie vom Ast gepflückt hat; Soße tropft, ihre Augen leuchten selig, ihre dicken geölten Arme halten den Döner fest, während die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals daneben zufrieden grinst. Der Dönerbaum und das Paradies-Gym im Hintergrund im warmen Sonnenlicht. Total übertriebene Sakralmalerei, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "eva-crunch",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "15",
+      "beat": "Adam glaubte Eva",
+      "scriptLine": "Adam glaubte Eva.",
+      "keywords": [
+        "Eva",
+        "Adam",
+        "Döner",
+        "verführerisch",
+        "Schlange"
+      ],
+      "prompt": "Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen hält Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen einen zweiten gigantischen Döner verführerisch unter die Nase; Adam, der massive sandblonde Muskelmann im grünen Feigenblatt-Lendenschurz, schaut mit hungrigem, naivem Ernst auf den Döner, die dicken geölten Arme halb erhoben, um ihn zu greifen. Eva lächelt verschmitzt, die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals schaut aus dem Hintergrund zu. Warmes, dramatisches Licht, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 2.8
+    },
+    {
+      "id": "16",
+      "beat": "Adam aß einen Döner",
+      "scriptLine": "Adam aß einen Döner.",
+      "keywords": [
+        "Adam",
+        "Döner",
+        "essen",
+        "Knoblauchsauce",
+        "Eva"
+      ],
+      "prompt": "Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen beißt genüsslich in einen gigantischen Döner, der fast so groß ist wie sein Kopf; Knoblauchsauce läuft ihm über das Kinn, seine Augen sind weit und glücklich, die massiven geölten Arme angespannt, als er den Döner mit beiden Händen hält. Neben ihm nickt Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen zufrieden, die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals grinst breit. Überladene Sakralmalerei, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "adam-chomp",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.8
+    },
+    {
+      "id": "17",
+      "beat": "Dann noch einen. Und noch einen.",
+      "scriptLine": "Dann noch einen. Und noch einen.",
+      "keywords": [
+        "Adam",
+        "Fressgelage",
+        "Döner",
+        "Teller",
+        "offener Mund"
+      ],
+      "prompt": "Absurdes Fressgelage im Paradies-Gym: Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen sitzt auf einer Marmorbank vor einem wachsenden Turm leerer Teller und Dönerpapiere und hält bereits den nächsten gigantischen Döner in jeder Hand; Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen reicht ihm grinsend noch einen, die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals thront auf dem Tisch wie eine Siegerin. Der Dönerbaum ist sichtlich leerer geworden. Warmes Ocker, Fackelschein, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "tummy-burp",
+          "at": "+0.1",
+          "gainDb": -40
+        }
+      ],
+      "durationHint": 3.2
+    },
+    {
+      "id": "18",
+      "beat": "Am nächsten Morgen stand Adam auf der Waage",
+      "scriptLine": "Am nächsten Morgen stand Adam auf der Waage.",
+      "keywords": [
+        "Adam",
+        "Waage",
+        "Bäuchlein",
+        "Morgen",
+        "Eva",
+        "Schlange"
+      ],
+      "prompt": "Morgenlicht im Paradies-Gym: Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen steht leicht verkatert und mit einem deutlich runderen Bäuchlein auf einer antiken Steinwaage, die bedenklich nach unten kippt; er schaut besorgt und naiv auf die Anzeige, Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen steht mit verschränkten muskulösen Armen daneben und schaut ebenfalls nervös. die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals beobachtet das Ganze grinsend aus einem Ast. Sakral gemalt, ernst, absurd, trockene Komik, keine Zahlen, keine Schrift. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "scale-creak",
+          "at": "+0.1",
+          "gainDb": -27
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "19",
+      "beat": "Zwei Kilo mehr",
+      "scriptLine": "Zwei Kilo mehr.",
+      "keywords": [
+        "Waage",
+        "Steingewichte",
+        "Schock",
+        "Adam"
+      ],
+      "prompt": "Dramatische Nahaufnahme der antiken Steinwaage: Auf der einen Seite liegen zwei große, schwere Steingewichte zusätzlich zu den vorhandenen Gewichten, und die Waage neigt sich bedrohlich; daneben Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalens entsetztes, übertrieben tragisches Gesicht mit weit aufgerissenen Augen und offenem Mund. Tiefes Umbra, ein dramatischer Lichtstrahl auf die Waage, sakral gemalt, ernst, absurd, trockene Komik, keine Zahlen, keine Schrift. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "gong",
+          "at": "+0.1",
+          "gainDb": -25
+        }
+      ],
+      "durationHint": 2.4
+    },
+    {
+      "id": "20",
+      "beat": "Gott sprach: Raus.",
+      "scriptLine": "Gott sprach: „Raus.\"",
+      "keywords": [
+        "Raus",
+        "Tor",
+        "Lichtstrahl",
+        "Adam",
+        "Eva",
+        "Schlange"
+      ],
+      "prompt": "Gewaltige Sakralszene am Tor des Paradies-Gyms: Aus hellen Wolken bricht ein gleißender goldener Lichtstrahl und öffnet das schwere Steintor; Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen, beide mit grünem Feigenblatt-Outfit, leicht rundem Bauch und gesenktem Kopf, schreiten kleinlaut hinaus, umgeben von dramatischem Licht; die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals grinst ihnen vom Tor aus hinterher. Hinter ihnen leuchtet das Paradies. Tiefes Umbra, goldene Strahlen, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva",
+        "schlange"
+      ],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "thunder-crack",
+          "at": "+0.1",
+          "gainDb": -25
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "21",
+      "beat": "Ein Engel mit Brokkolischwert sperrte das Gym zu",
+      "scriptLine": "Ein Engel mit Brokkolischwert sperrte das Gym zu.",
+      "keywords": [
+        "Engel",
+        "Brokkolischwert",
+        "Brokkoli",
+        "Tor",
+        "Adam",
+        "Eva"
+      ],
+      "prompt": "Ein großer, ernster, geflügelter Engel in wallendem Gewand steht vor dem verschlossenen Tor des Paradies-Gyms und hält statt eines flammenden Schwerts einen gigantischen, leuchtenden Brokkoli wie ein mächtiges Schwert quer davor — der Brokkoli-Kopf ist so groß wie ein Schild, umrankt von heiligen Flammen und Funken, das Licht wirft dramatische Schatten. Im Vordergrund schauen Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen klein und traurig von draußen zu. Überladene Sakralmalerei, feierlich, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "fire-whoosh",
+          "at": "+0.1",
+          "gainDb": -25
+        }
+      ],
+      "durationHint": 4.6
+    },
+    {
+      "id": "22",
+      "beat": "Der Engel aß Pute mit Reis und Brokkoli",
+      "scriptLine": "Der Engel aß Pute mit Reis und Brokkoli.",
+      "keywords": [
+        "Engel",
+        "Pute",
+        "Reis",
+        "Brokkoli",
+        "Teller",
+        "Brokkolischwert"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Derselbe große, geflügelte Engel sitzt vor dem Tor des Paradies-Gyms auf einer Steinbank und isst genüsslich von einem antiken Steinteller mit geschnetzelter Pute, einem Berg Reis und gedämpftem Brokkoli; der riesige leuchtende Brokkoli-Schwert-Brokkoli lehnt ernst an der Steinbank neben ihm. Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen schauen hungrig und traurig von draußen zu. Warmes, dramatisches Licht, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "plate-clink",
+          "at": "+0.1",
+          "gainDb": -25
+        }
+      ],
+      "durationHint": 4.4
+    },
+    {
+      "id": "23",
+      "beat": "Der erste Cheat Day der Welt",
+      "scriptLine": "Der erste Cheat Day der Welt.",
+      "keywords": [
+        "Adam",
+        "Eva",
+        "Tor",
+        "Döner-Verpackung",
+        "Engel",
+        "Brokkolischwert"
+      ],
+      "prompt": "Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen und Eva — dieselbe schöne, massiv-muskulöse Frau wie auf dem Referenzbild mit dicken geölten Armen und Schultern, definierten Muskeln wie eine Bodybuilderin, heller sommersprossiger Haut, langem offenem kupferrotem Haar, grünen Augen, frechem neugierigem Blick, grünem Feigenblattkleid aus Blättern und Ranken, goldenem Blätterarmreif und Sandalen sitzen draußen vor dem verschlossenen Paradies-Tor auf einem Stein, zwischen ihnen eine leere Döner-Verpackung und ein vertrocknetes Feigenblatt; Adam hält sich beschämt den Bauch, Eva schaut trotzig, im Hintergrund wacht der Engel mit dem leuchtenden Brokkolischwert über das Tor. Warmes, melancholisches Licht, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "eva"
+      ],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "fail-fanfare",
+          "at": "+0.1",
+          "gainDb": -25
+        }
+      ],
+      "durationHint": 3.4
+    },
+    {
+      "id": "24",
+      "beat": "Merke: Der erste Bissen kostet das Paradies",
+      "scriptLine": "Merke: Der erste Bissen kostet das Paradies.",
+      "keywords": [
+        "Adam",
+        "Döner",
+        "Reliquie",
+        "Schlange",
+        "Merksatz"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Adam — derselbe massive, extrem muskulöse Mann wie auf dem Referenzbild mit dicken geölten Muskeln, breiten Schultern, gewaltigen Armen und Brust wie ein Bodybuilder, sonnengebräunter honigbrauner Haut, kurzem verwuscheltem sandblondem Haar, warmen haselnussbraunen Augen, kräftigem Kiefer, leichtem goldenem Bartschatten, nacktem geölten Oberkörper, grünem Feigenblatt-Lendenschurz und Ledersandalen steht allein im Vordergrund und hält einen letzten, halb gegessenen Döner wie eine traurige Reliquie in der Hand, sein Blick ist schwermütig und naiv; im verschwommenen Hintergrund schlängelt sich die Schlange — dieselbe smaragdgrüne Schlange wie auf dem Referenzbild, die selbst ein einziger gigantischer, angespannter grüner Bizeps ist: ihr ganzer Körper ist ein stahlharter, smaragdgrüner Bizeps-Arm mit glänzenden grünen Schuppen und goldenen Schuppen entlang des Rückens, der sich wie eine Schlange windet, mit einem Schlangenkopf mit gelben Schlitzpupillen, gespaltener Zunge und spöttischem Grinsen an einem Ende, einem geringelten Schlangenschwanzende am anderen Ende und einer goldenen Kette mit kleinem Hantel-Anhänger um den Hals grinsend mit der goldenen Hantel-Kette davon. Warmes Ockerlicht, tiefes Umbra, sakral gemalt, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "adam",
+        "schlange"
+      ],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "sigh",
+          "at": "+0.1",
+          "gainDb": -27
+        }
+      ],
+      "durationHint": 4.2
+    },
+    {
+      "id": "25",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Döner",
+        "Steinaltar",
+        "Lichtkranz",
+        "Feigenblatt",
+        "Apfel"
+      ],
+      "prompt": "Feierliches Schlussbild: Ein gigantischer Döner mit „alles\" liegt wie eine heilige Reliquie auf einem antiken Steinaltar, umstrahlt von einem breiten goldenen Lichtkranz; daneben liegt ein vertrocknetes Feigenblatt und ein halber Apfel. Im verschwommenen Hintergrund das verschlossene Paradies-Gym mit Fackeln. Sakral gemalt, feierlich, warm, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -21
+        }
+      ],
+      "durationHint": 3.5
+    }
+  ],
+  "audio": {
+    "vo": "episodes/011-adam-und-der-erste-cheat-day/work/audio/vo/raw.mp3",
+    "music": "episodes/011-adam-und-der-erste-cheat-day/work/audio/music/epic-orchestra.mp3",
+    "musicGainDb": -6,
+    "sfxDir": "episodes/011-adam-und-der-erste-cheat-day/work/audio/sfx"
+  }
+}

@@ -1,0 +1,1065 @@
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 0,
+    "endMs": 830,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 0,
+        "endMs": 270
+      },
+      {
+        "text": "sprach",
+        "startMs": 390,
+        "endMs": 670
+      },
+      {
+        "text": "zu",
+        "startMs": 750,
+        "endMs": 830
+      }
+    ]
+  },
+  {
+    "text": "Adam:",
+    "startMs": 990,
+    "endMs": 1470,
+    "tokens": [
+      {
+        "text": "Adam:",
+        "startMs": 990,
+        "endMs": 1470
+      }
+    ]
+  },
+  {
+    "text": "Adam.",
+    "startMs": 1950,
+    "endMs": 2750,
+    "tokens": [
+      {
+        "text": "Adam.",
+        "startMs": 1950,
+        "endMs": 2750
+      }
+    ]
+  },
+  {
+    "text": "Kein",
+    "startMs": 2990,
+    "endMs": 3310,
+    "tokens": [
+      {
+        "text": "Kein",
+        "startMs": 2990,
+        "endMs": 3310
+      }
+    ]
+  },
+  {
+    "text": "Cheat Day.",
+    "startMs": 3470,
+    "endMs": 4190,
+    "tokens": [
+      {
+        "text": "Cheat",
+        "startMs": 3470,
+        "endMs": 3710
+      },
+      {
+        "text": "Day.",
+        "startMs": 3790,
+        "endMs": 4190
+      }
+    ]
+  },
+  {
+    "text": "Adam lebte im",
+    "startMs": 4990,
+    "endMs": 5950,
+    "tokens": [
+      {
+        "text": "Adam",
+        "startMs": 4990,
+        "endMs": 5390
+      },
+      {
+        "text": "lebte",
+        "startMs": 5470,
+        "endMs": 5790
+      },
+      {
+        "text": "im",
+        "startMs": 5870,
+        "endMs": 5950
+      }
+    ]
+  },
+  {
+    "text": "Paradies.",
+    "startMs": 6030,
+    "endMs": 6990,
+    "tokens": [
+      {
+        "text": "Paradies.",
+        "startMs": 6030,
+        "endMs": 6990
+      }
+    ]
+  },
+  {
+    "text": "Mit Eva.",
+    "startMs": 7230,
+    "endMs": 8030,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 7230,
+        "endMs": 7470
+      },
+      {
+        "text": "Eva.",
+        "startMs": 7550,
+        "endMs": 8030
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 8510,
+    "endMs": 8750,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 8510,
+        "endMs": 8750
+      }
+    ]
+  },
+  {
+    "text": "der Schlange.",
+    "startMs": 8910,
+    "endMs": 9870,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 8910,
+        "endMs": 9070
+      },
+      {
+        "text": "Schlange.",
+        "startMs": 9150,
+        "endMs": 9870
+      }
+    ]
+  },
+  {
+    "text": "Das Paradies war ein",
+    "startMs": 10190,
+    "endMs": 11390,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 10190,
+        "endMs": 10270
+      },
+      {
+        "text": "Paradies",
+        "startMs": 10350,
+        "endMs": 10990
+      },
+      {
+        "text": "war",
+        "startMs": 11070,
+        "endMs": 11150
+      },
+      {
+        "text": "ein",
+        "startMs": 11230,
+        "endMs": 11390
+      }
+    ]
+  },
+  {
+    "text": "Gym.",
+    "startMs": 11470,
+    "endMs": 12270,
+    "tokens": [
+      {
+        "text": "Gym.",
+        "startMs": 11470,
+        "endMs": 12270
+      }
+    ]
+  },
+  {
+    "text": "Kostenloses",
+    "startMs": 12310,
+    "endMs": 13070,
+    "tokens": [
+      {
+        "text": "Kostenloses",
+        "startMs": 12310,
+        "endMs": 13070
+      }
+    ]
+  },
+  {
+    "text": "Protein.",
+    "startMs": 13150,
+    "endMs": 13950,
+    "tokens": [
+      {
+        "text": "Protein.",
+        "startMs": 13150,
+        "endMs": 13950
+      }
+    ]
+  },
+  {
+    "text": "Unbegrenzte",
+    "startMs": 14110,
+    "endMs": 14990,
+    "tokens": [
+      {
+        "text": "Unbegrenzte",
+        "startMs": 14110,
+        "endMs": 14990
+      }
+    ]
+  },
+  {
+    "text": "Hanteln.",
+    "startMs": 15070,
+    "endMs": 15550,
+    "tokens": [
+      {
+        "text": "Hanteln.",
+        "startMs": 15070,
+        "endMs": 15550
+      }
+    ]
+  },
+  {
+    "text": "Kein Cardio.",
+    "startMs": 15950,
+    "endMs": 16830,
+    "tokens": [
+      {
+        "text": "Kein",
+        "startMs": 15950,
+        "endMs": 16190
+      },
+      {
+        "text": "Cardio.",
+        "startMs": 16270,
+        "endMs": 16830
+      }
+    ]
+  },
+  {
+    "text": "Aber mitten im",
+    "startMs": 17390,
+    "endMs": 18190,
+    "tokens": [
+      {
+        "text": "Aber",
+        "startMs": 17390,
+        "endMs": 17630
+      },
+      {
+        "text": "mitten",
+        "startMs": 17710,
+        "endMs": 18030
+      },
+      {
+        "text": "im",
+        "startMs": 18110,
+        "endMs": 18190
+      }
+    ]
+  },
+  {
+    "text": "Paradies stand ein",
+    "startMs": 18270,
+    "endMs": 19470,
+    "tokens": [
+      {
+        "text": "Paradies",
+        "startMs": 18270,
+        "endMs": 18910
+      },
+      {
+        "text": "stand",
+        "startMs": 18990,
+        "endMs": 19310
+      },
+      {
+        "text": "ein",
+        "startMs": 19390,
+        "endMs": 19470
+      }
+    ]
+  },
+  {
+    "text": "Baum.",
+    "startMs": 19630,
+    "endMs": 20030,
+    "tokens": [
+      {
+        "text": "Baum.",
+        "startMs": 19630,
+        "endMs": 20030
+      }
+    ]
+  },
+  {
+    "text": "Ein",
+    "startMs": 20510,
+    "endMs": 20750,
+    "tokens": [
+      {
+        "text": "Ein",
+        "startMs": 20510,
+        "endMs": 20750
+      }
+    ]
+  },
+  {
+    "text": "Dönerbaum.",
+    "startMs": 20910,
+    "endMs": 21830,
+    "tokens": [
+      {
+        "text": "Dönerbaum.",
+        "startMs": 20910,
+        "endMs": 21830
+      }
+    ]
+  },
+  {
+    "text": "Mit",
+    "startMs": 22030,
+    "endMs": 22270,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 22030,
+        "endMs": 22270
+      }
+    ]
+  },
+  {
+    "text": "alles.",
+    "startMs": 22510,
+    "endMs": 22990,
+    "tokens": [
+      {
+        "text": "alles.",
+        "startMs": 22510,
+        "endMs": 22990
+      }
+    ]
+  },
+  {
+    "text": "Da",
+    "startMs": 23550,
+    "endMs": 23710,
+    "tokens": [
+      {
+        "text": "Da",
+        "startMs": 23550,
+        "endMs": 23710
+      }
+    ]
+  },
+  {
+    "text": "kam die Schlange.",
+    "startMs": 23870,
+    "endMs": 24830,
+    "tokens": [
+      {
+        "text": "kam",
+        "startMs": 23870,
+        "endMs": 24110
+      },
+      {
+        "text": "die",
+        "startMs": 24190,
+        "endMs": 24270
+      },
+      {
+        "text": "Schlange.",
+        "startMs": 24350,
+        "endMs": 24830
+      }
+    ]
+  },
+  {
+    "text": "Die Schlange",
+    "startMs": 25310,
+    "endMs": 25790,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 25310,
+        "endMs": 25390
+      },
+      {
+        "text": "Schlange",
+        "startMs": 25470,
+        "endMs": 25790
+      }
+    ]
+  },
+  {
+    "text": "war der erste",
+    "startMs": 25950,
+    "endMs": 26670,
+    "tokens": [
+      {
+        "text": "war",
+        "startMs": 25950,
+        "endMs": 26030
+      },
+      {
+        "text": "der",
+        "startMs": 26150,
+        "endMs": 26270
+      },
+      {
+        "text": "erste",
+        "startMs": 26350,
+        "endMs": 26670
+      }
+    ]
+  },
+  {
+    "text": "Fitness-Influencer.",
+    "startMs": 26830,
+    "endMs": 27950,
+    "tokens": [
+      {
+        "text": "Fitness-Influencer.",
+        "startMs": 26830,
+        "endMs": 27950
+      }
+    ]
+  },
+  {
+    "text": "Sie sagte:",
+    "startMs": 28350,
+    "endMs": 29190,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 28350,
+        "endMs": 28510
+      },
+      {
+        "text": "sagte:",
+        "startMs": 28550,
+        "endMs": 29190
+      }
+    ]
+  },
+  {
+    "text": "Ein Cheat Day",
+    "startMs": 29390,
+    "endMs": 30190,
+    "tokens": [
+      {
+        "text": "Ein",
+        "startMs": 29390,
+        "endMs": 29550
+      },
+      {
+        "text": "Cheat",
+        "startMs": 29630,
+        "endMs": 29870
+      },
+      {
+        "text": "Day",
+        "startMs": 29950,
+        "endMs": 30190
+      }
+    ]
+  },
+  {
+    "text": "schadet nicht.",
+    "startMs": 30270,
+    "endMs": 31150,
+    "tokens": [
+      {
+        "text": "schadet",
+        "startMs": 30270,
+        "endMs": 30670
+      },
+      {
+        "text": "nicht.",
+        "startMs": 30710,
+        "endMs": 31150
+      }
+    ]
+  },
+  {
+    "text": "Eva glaubte ihr.",
+    "startMs": 31630,
+    "endMs": 32830,
+    "tokens": [
+      {
+        "text": "Eva",
+        "startMs": 31630,
+        "endMs": 32030
+      },
+      {
+        "text": "glaubte",
+        "startMs": 32110,
+        "endMs": 32510
+      },
+      {
+        "text": "ihr.",
+        "startMs": 32590,
+        "endMs": 32830
+      }
+    ]
+  },
+  {
+    "text": "Adam",
+    "startMs": 33230,
+    "endMs": 33630,
+    "tokens": [
+      {
+        "text": "Adam",
+        "startMs": 33230,
+        "endMs": 33630
+      }
+    ]
+  },
+  {
+    "text": "glaubte Eva.",
+    "startMs": 33790,
+    "endMs": 34950,
+    "tokens": [
+      {
+        "text": "glaubte",
+        "startMs": 33790,
+        "endMs": 34190
+      },
+      {
+        "text": "Eva.",
+        "startMs": 34270,
+        "endMs": 34950
+      }
+    ]
+  },
+  {
+    "text": "Adam",
+    "startMs": 35230,
+    "endMs": 35630,
+    "tokens": [
+      {
+        "text": "Adam",
+        "startMs": 35230,
+        "endMs": 35630
+      }
+    ]
+  },
+  {
+    "text": "aß einen",
+    "startMs": 35790,
+    "endMs": 36350,
+    "tokens": [
+      {
+        "text": "aß",
+        "startMs": 35790,
+        "endMs": 36110
+      },
+      {
+        "text": "einen",
+        "startMs": 36150,
+        "endMs": 36350
+      }
+    ]
+  },
+  {
+    "text": "Döner.",
+    "startMs": 36510,
+    "endMs": 36910,
+    "tokens": [
+      {
+        "text": "Döner.",
+        "startMs": 36510,
+        "endMs": 36910
+      }
+    ]
+  },
+  {
+    "text": "Dann noch einen.",
+    "startMs": 37390,
+    "endMs": 38270,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 37390,
+        "endMs": 37550
+      },
+      {
+        "text": "noch",
+        "startMs": 37630,
+        "endMs": 37790
+      },
+      {
+        "text": "einen.",
+        "startMs": 37870,
+        "endMs": 38270
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 38670,
+    "endMs": 38910,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 38670,
+        "endMs": 38910
+      }
+    ]
+  },
+  {
+    "text": "noch",
+    "startMs": 39070,
+    "endMs": 39230,
+    "tokens": [
+      {
+        "text": "noch",
+        "startMs": 39070,
+        "endMs": 39230
+      }
+    ]
+  },
+  {
+    "text": "einen.",
+    "startMs": 39390,
+    "endMs": 39990,
+    "tokens": [
+      {
+        "text": "einen.",
+        "startMs": 39390,
+        "endMs": 39990
+      }
+    ]
+  },
+  {
+    "text": "Am nächsten Morgen",
+    "startMs": 40270,
+    "endMs": 41150,
+    "tokens": [
+      {
+        "text": "Am",
+        "startMs": 40270,
+        "endMs": 40350
+      },
+      {
+        "text": "nächsten",
+        "startMs": 40430,
+        "endMs": 40750
+      },
+      {
+        "text": "Morgen",
+        "startMs": 40830,
+        "endMs": 41150
+      }
+    ]
+  },
+  {
+    "text": "stand Adam auf der",
+    "startMs": 41230,
+    "endMs": 42270,
+    "tokens": [
+      {
+        "text": "stand",
+        "startMs": 41230,
+        "endMs": 41550
+      },
+      {
+        "text": "Adam",
+        "startMs": 41630,
+        "endMs": 41950
+      },
+      {
+        "text": "auf",
+        "startMs": 42030,
+        "endMs": 42110
+      },
+      {
+        "text": "der",
+        "startMs": 42190,
+        "endMs": 42270
+      }
+    ]
+  },
+  {
+    "text": "Waage.",
+    "startMs": 42350,
+    "endMs": 42750,
+    "tokens": [
+      {
+        "text": "Waage.",
+        "startMs": 42350,
+        "endMs": 42750
+      }
+    ]
+  },
+  {
+    "text": "Zwei",
+    "startMs": 43230,
+    "endMs": 43550,
+    "tokens": [
+      {
+        "text": "Zwei",
+        "startMs": 43230,
+        "endMs": 43550
+      }
+    ]
+  },
+  {
+    "text": "Kilo",
+    "startMs": 43710,
+    "endMs": 44030,
+    "tokens": [
+      {
+        "text": "Kilo",
+        "startMs": 43710,
+        "endMs": 44030
+      }
+    ]
+  },
+  {
+    "text": "mehr.",
+    "startMs": 44190,
+    "endMs": 44790,
+    "tokens": [
+      {
+        "text": "mehr.",
+        "startMs": 44190,
+        "endMs": 44790
+      }
+    ]
+  },
+  {
+    "text": "Gott sprach:",
+    "startMs": 45070,
+    "endMs": 45990,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 45070,
+        "endMs": 45230
+      },
+      {
+        "text": "sprach:",
+        "startMs": 45310,
+        "endMs": 45990
+      }
+    ]
+  },
+  {
+    "text": "Raus.",
+    "startMs": 46190,
+    "endMs": 46830,
+    "tokens": [
+      {
+        "text": "Raus.",
+        "startMs": 46190,
+        "endMs": 46830
+      }
+    ]
+  },
+  {
+    "text": "Ein",
+    "startMs": 47230,
+    "endMs": 47390,
+    "tokens": [
+      {
+        "text": "Ein",
+        "startMs": 47230,
+        "endMs": 47390
+      }
+    ]
+  },
+  {
+    "text": "Engel mit",
+    "startMs": 47550,
+    "endMs": 48030,
+    "tokens": [
+      {
+        "text": "Engel",
+        "startMs": 47550,
+        "endMs": 47790
+      },
+      {
+        "text": "mit",
+        "startMs": 47870,
+        "endMs": 48030
+      }
+    ]
+  },
+  {
+    "text": "Brokkolischwert",
+    "startMs": 48150,
+    "endMs": 48990,
+    "tokens": [
+      {
+        "text": "Brokkolischwert",
+        "startMs": 48150,
+        "endMs": 48990
+      }
+    ]
+  },
+  {
+    "text": "sperrte das Gym",
+    "startMs": 49070,
+    "endMs": 50030,
+    "tokens": [
+      {
+        "text": "sperrte",
+        "startMs": 49070,
+        "endMs": 49470
+      },
+      {
+        "text": "das",
+        "startMs": 49590,
+        "endMs": 49710
+      },
+      {
+        "text": "Gym",
+        "startMs": 49790,
+        "endMs": 50030
+      }
+    ]
+  },
+  {
+    "text": "zu.",
+    "startMs": 50110,
+    "endMs": 50590,
+    "tokens": [
+      {
+        "text": "zu.",
+        "startMs": 50110,
+        "endMs": 50590
+      }
+    ]
+  },
+  {
+    "text": "Der Engel",
+    "startMs": 50830,
+    "endMs": 51310,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 50830,
+        "endMs": 50910
+      },
+      {
+        "text": "Engel",
+        "startMs": 50990,
+        "endMs": 51310
+      }
+    ]
+  },
+  {
+    "text": "aß Pute mit",
+    "startMs": 51470,
+    "endMs": 52430,
+    "tokens": [
+      {
+        "text": "aß",
+        "startMs": 51470,
+        "endMs": 51790
+      },
+      {
+        "text": "Pute",
+        "startMs": 51830,
+        "endMs": 52190
+      },
+      {
+        "text": "mit",
+        "startMs": 52270,
+        "endMs": 52430
+      }
+    ]
+  },
+  {
+    "text": "Reis und",
+    "startMs": 52510,
+    "endMs": 52990,
+    "tokens": [
+      {
+        "text": "Reis",
+        "startMs": 52510,
+        "endMs": 52830
+      },
+      {
+        "text": "und",
+        "startMs": 52910,
+        "endMs": 52990
+      }
+    ]
+  },
+  {
+    "text": "Brokkoli.",
+    "startMs": 53150,
+    "endMs": 53910,
+    "tokens": [
+      {
+        "text": "Brokkoli.",
+        "startMs": 53150,
+        "endMs": 53910
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 54110,
+    "endMs": 54270,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 54110,
+        "endMs": 54270
+      }
+    ]
+  },
+  {
+    "text": "erste",
+    "startMs": 54430,
+    "endMs": 54830,
+    "tokens": [
+      {
+        "text": "erste",
+        "startMs": 54430,
+        "endMs": 54830
+      }
+    ]
+  },
+  {
+    "text": "Cheat Day der",
+    "startMs": 54990,
+    "endMs": 55710,
+    "tokens": [
+      {
+        "text": "Cheat",
+        "startMs": 54990,
+        "endMs": 55230
+      },
+      {
+        "text": "Day",
+        "startMs": 55310,
+        "endMs": 55470
+      },
+      {
+        "text": "der",
+        "startMs": 55550,
+        "endMs": 55710
+      }
+    ]
+  },
+  {
+    "text": "Welt.",
+    "startMs": 55790,
+    "endMs": 56390,
+    "tokens": [
+      {
+        "text": "Welt.",
+        "startMs": 55790,
+        "endMs": 56390
+      }
+    ]
+  },
+  {
+    "text": "Merke:",
+    "startMs": 56670,
+    "endMs": 57270,
+    "tokens": [
+      {
+        "text": "Merke:",
+        "startMs": 56670,
+        "endMs": 57270
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 57470,
+    "endMs": 57630,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 57470,
+        "endMs": 57630
+      }
+    ]
+  },
+  {
+    "text": "erste Bissen",
+    "startMs": 57790,
+    "endMs": 58590,
+    "tokens": [
+      {
+        "text": "erste",
+        "startMs": 57790,
+        "endMs": 58110
+      },
+      {
+        "text": "Bissen",
+        "startMs": 58190,
+        "endMs": 58590
+      }
+    ]
+  },
+  {
+    "text": "kostet das",
+    "startMs": 58750,
+    "endMs": 59310,
+    "tokens": [
+      {
+        "text": "kostet",
+        "startMs": 58750,
+        "endMs": 59150
+      },
+      {
+        "text": "das",
+        "startMs": 59230,
+        "endMs": 59310
+      }
+    ]
+  },
+  {
+    "text": "Paradies.",
+    "startMs": 59390,
+    "endMs": 60390,
+    "tokens": [
+      {
+        "text": "Paradies.",
+        "startMs": 59390,
+        "endMs": 60390
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 60670,
+    "endMs": 61470,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 60670,
+        "endMs": 61470
+      }
+    ]
+  }
+]
