@@ -51,8 +51,14 @@ Bilderzeugung läuft über Chrome mit `--remote-debugging-port=9222` und Profil
   `%TEMP%\gemini-dcdl` nach `raw/` speichern.
 - **Bilder prüfen:** 9:16, kein Text im Bild, Szene passt zur Zeile, Figur
   auf Modell. Abgelehnte nach `work/shots/raw/rejected/` verschieben.
-- Chrome-Fenster offen lassen; der CDP-Chrome ist dasselbe Profil wie für
-  YouTube-/Instagram-/TikTok-Upload.
+- **Chrome-Fenster nach Gebrauch beenden (2026-12-23).** Mensch: „wichtig ist,
+  dass für wissenswalter und für pumperpapst - sobald wir fertig mit den chrome
+  fenstern sind beende sie auch!!" — Sobald die Bildgenerierung fertig ist,
+  die eigenen Gemini-Chrome-Fenster (CDP-Port 9222/`%TEMP%\gemini-cdp-profile`)
+  schließen statt offen zu lassen; sonst blockieren sie Port, Profil und
+  Rechner-Ressourcen für andere Sessions und Releases. Nur die eigenen Fenster
+  schließen (per CDP `Browser.close` oder Prozess mit dem eigenen
+  `--user-data-dir`), nicht fremde Sessions.
 - **Fortschritt melden (2026-12-18):** Mensch: „merke dir bei der
   bildgenerierung mir immer zu sagen wie weit du bist". Während Watcher/Shot-
   Generierung bei jeder Statusmeldung nennen: wie viele Shots fertig sind

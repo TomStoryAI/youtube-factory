@@ -147,7 +147,8 @@ alle 3 sources."
   `processingStatus: succeeded`) und `work/release.json` schreiben, dann normal
   mit Instagram → TikTok → Post-Release weitermachen. Menschliches Feedback:
   „mach einfach trotzdem veröffentlichen. immer einfach weiter und los gehts."
-  Fix im Tool: Busy-Erkennung auf sichtbare Elemente/`nextDisabled` stützen.
+  Fix im Tool (2026-12-23): Die Busy-Erkennung liest jetzt nur sichtbaren Text; der Upload
+  von Deep Build Lab 001 lief damit ohne Hänger durch.
   Tritt auch bei Predigt 010 (2026-12-23) wieder auf: Progress 100 %, Schritt
   DETAILS, `Weiter` → Vorabprüfung → Sichtbarkeit (Öffentlich war vorausgewählt)
   → `Veröffentlichen`; danach lief das Tool selbst zu Ende und schrieb
@@ -165,6 +166,13 @@ alle 3 sources."
   `@pumperpapst` auf TikTok eingeloggt. Port 9222 nicht mit einer anderen
   Claude-Session teilen. Ist Port 9231 von einem stale Chrome blockiert,
   siehe Lektion „Eigenes pumper-papst-Release-Profil".
+- **Chrome-Fenster nach Gebrauch beenden (2026-12-23).** Mensch: „wichtig ist,
+  dass für wissenswalter und für pumperpapst - sobald wir fertig mit den chrome
+  fenstern sind beende sie auch!!" — Nach dem Release die eigene
+  Release-Chrome-Instanz (`%TEMP%\pumper-release-profile`, Port 9231) und alle
+  eigenen Gemini-Fenster schließen statt offen zu lassen; die Logins bleiben
+  im Profil gespeichert und das nächste Tool startet Chrome bei Bedarf neu.
+  Nur die eigenen Fenster beenden, keine fremden Sessions.
 
 Siehe auch [TikTok-Release](/tiktok-release.md) und
 [Factory-Lessons pflegen](/lessons.md).

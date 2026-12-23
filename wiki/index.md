@@ -13,6 +13,7 @@ eigenes Wiki:
 * [Pumper Papst — Humor-Wiki](../channels/pumper-papst/docs/wiki/index.md)
 * [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md)
 * [Pysio](../channels/pysio/docs/wiki/index.md)
+* [Render Bots](../channels/renderbots/docs/wiki/index.md)
 
 **Sparsam lesen:** Erst diese Seite, dann gezielt nur die Seiten, die du wirklich
 brauchst — siehe [Context und Token sparen](context-und-token-sparen.md). Neues
@@ -21,6 +22,7 @@ siehe [Factory-Lessons pflegen](lessons.md).
 
 ## Hooks & Reichweite
 
+* [Trend-Check vor jeder Folge](trend-check.md) - Zuerst schauen, was gerade Views bekommt, dann drei Themen im festen Kanalthema empfehlen
 * [Hook-Recherche und Hook-Bau](hooks.md) - Hook vor dem Skript recherchieren: View-Analyse 004, Hook-Muster, Trendwörter/News 2026, Checkliste vor G1
 
 Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).

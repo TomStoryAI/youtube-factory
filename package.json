@@ -16,6 +16,7 @@
     "channel:new": "node packages/platforms/tools/channel/new-channel.mjs",
     "test:new-channel": "node packages/platforms/tools/channel/test-new-channel.mjs",
     "dashboard": "npm run start -w @youtube-factory/dashboard --",
+    "trends": "node packages/platforms/trends/scan.mjs",
     "wiki:check": "tsx packages/pipeline/cli/wiki-check.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test:hooks && npm run test --workspaces --if-present",

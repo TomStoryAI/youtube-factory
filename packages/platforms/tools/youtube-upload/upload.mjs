@@ -315,7 +315,8 @@ try {
         .filter((b) => (b.textContent || '').trim() === 'Weiter')
         .pop();
       return {
-        text: d?.textContent || '',
+        // biome-ignore lint/performance/useDomNodeTextContent: textContent would include Studio's hidden "Wird hochgeladen…"
+        text: d?.innerText || '',
         nextDisabled: next?.getAttribute('aria-disabled') === 'true',
       };
     });

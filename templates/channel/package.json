@@ -7,6 +7,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "trends": "node ../../packages/platforms/trends/scan.mjs __SLUG__",
     "episodes": "tsx ../../packages/pipeline/cli/episodes-status.ts",
     "contact": "tsx ../../packages/pipeline/cli/contact-sheet.ts",
     "pick": "tsx ../../packages/pipeline/cli/pick.ts",

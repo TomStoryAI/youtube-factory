@@ -1,6 +1,6 @@
 ---
 name: episode-factory
-description: Use when producing an episode in any channel under channels/<slug>. Runs scaffold, plan, images, voice, captions, timeline, build and upload with mandatory human gates G1-G5.
+description: Use when producing an episode in any channel under channels/<slug>, or when asked what the next video should be about. Checks current trends first, then runs scaffold, plan, images, voice, captions, timeline, build and upload with mandatory human gates G1-G5.
 ---
 
 # Episode Factory
@@ -27,6 +27,28 @@ At every gate, **stop and wait for an explicit human answer** before continuing.
 images (or character references) before G1 approval. Never claim a stage passed without running
 its command and reading the output. Pass `--force` only when the human asks to regenerate an
 artifact.
+
+## Trend check — before every new episode
+
+Do this before scaffolding or writing a script, in any channel that has `content/trends.json`:
+
+```bash
+npm run trends
+```
+
+1. Read the ranked list. `views per day` shows what is moving now. "Not read" means unknown, never
+   zero views.
+2. Look for the pattern behind the winners: the promise in the first line, the length, what is
+   seen in the first second. Borrow the pattern, never the script, title or pictures.
+3. Recommend three topics and name your favourite. For each: the working title, the hook for the
+   first two seconds, two or three linked videos with their views as evidence, and what we would
+   build or measure ourselves.
+4. **The channel's subject stays fixed.** It is the `subject` line in `content/trends.json`. Drop
+   any idea outside it, however many views it gets. Only the human changes that line.
+5. Stop and wait until the human picks a topic. Skip this stop only when they already named the
+   topic; then use the list to sharpen the hook.
+
+How to read the numbers: `wiki/trend-check.md`.
 
 ## Stage 0 — Scaffold
 

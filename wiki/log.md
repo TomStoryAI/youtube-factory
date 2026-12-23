@@ -2,6 +2,27 @@
 
 ## 2026-12-23
 
+**Kanal-Anlage** Render Bots auf YouTube angelegt (@renderbots3d). Neu gelernt: Nach dem Anlegen bleibt
+das Fenster im alten Kanal; Studio meldet dann „nicht berechtigt“. Erst in `channel_switcher` auf den
+neuen Kanal wechseln, dann Bild, Banner und Beschreibung setzen.
+
+**Creation** [Trend-Check vor jeder Folge](trend-check.md): neuer erster Schritt im Skill
+`episode-factory` für alle Kanäle mit `content/trends.json` (bisher Deep Build Lab und Render Bots).
+Der neue Kanal Render Bots ist angelegt.
+
+**Kanal-Anlage** Deep Build Lab auf YouTube angelegt. Auf ausdrücklichen Wunsch des Menschen hat
+Playwright das Formular ausgefüllt und einmal abgeschickt, nach manuellem Google-Login im eigenen
+Profil. Wege für die nächste Anlage: `youtube.com/channel_switcher` → „Kanal erstellen“; das Bild
+über den Tab „Vom Computer“ im eingebetteten Google-Auswahlfenster; Banner und Beschreibung in
+Studio unter „Anpassen“. Die öffentliche Seite zeigt das neue Profilbild verzögert.
+
+**Regel** Chrome-Fenster nach Gebrauch beenden (Mensch, Originalwortlaut:
+„wichtig ist, dass für wissenswalter und für pumperpapst - sobald wir fertig
+mit den chrome fenstern sind beende sie auch!!"): Gemini- und Release-Chrome
+der eigenen Session schließen, sobald die Arbeit durch ist — Logins bleiben im
+Profil. Eingetragen in [Gemini-Bilder](gemini-bilder.md) und
+[Ein Go für alle Plattformen](multi-platform-release.md). `draft`.
+
 **Release** Predigt 010 „Simson und der Friseur" auf allen drei Plattformen
 veröffentlicht: YouTube https://www.youtube.com/shorts/Q_NG2LxKvsI (oEmbed 200,
 API `public`/`processed`/`succeeded`; Playlist „Die Fibel", angepinnter Kommentar
