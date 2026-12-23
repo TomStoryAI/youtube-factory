@@ -5,6 +5,10 @@ paths:
 
 # Kanäle
 
+- **Neuer Kanal: nur Namen, deren Handle exakt frei ist.** Vor dem Vorschlag
+  `npm run channel:handle -- <handle> …` in der Repo-Wurzel ausführen. Nie Zahlen oder Zusätze wie
+  „3d“ anhängen; ist der Handle vergeben, stoppen und dem Menschen andere freie Namen zeigen.
+  Details: `wiki/channel-automation.md`.
 - Jeder Kanal liegt unter `channels/<slug>/` mit `channel.json`, `content/`, `episodes/`,
   `src/`, `tools/` und `docs/wiki/`.
 - Kanal-Scripts und npm-Befehle immer im Kanalordner ausführen:

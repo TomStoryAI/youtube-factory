@@ -150,6 +150,8 @@ async function main() {
   const options = parseChannelArgs(process.argv.slice(2));
   const created = await createChannel(options);
   console.log(`created channel ${created.slug} at ${created.dir}`);
+  console.log(`first: npm run channel:handle -- ${created.channel.handle.replace(/^@/, '')}`);
+  console.log('  (repo root; if the handle is not free, pick another name before you go on)');
   console.log('next steps:');
   console.log('  npm install');
   console.log(`  cd channels/${created.slug}`);

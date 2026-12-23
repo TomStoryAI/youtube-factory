@@ -2,6 +2,9 @@
 
 ## 2026-12-23
 
+**Regel** [Kanal-Automatisierung](channel-automation.md): Kanalnamen nur vorschlagen, wenn der Handle
+exakt frei ist; nie Zusätze wie „3d“ anhängen. Neuer Befehl `npm run channel:handle`.
+
 **Kanal-Anlage** Render Bots auf YouTube angelegt (@renderbots3d). Neu gelernt: Nach dem Anlegen bleibt
 das Fenster im alten Kanal; Studio meldet dann „nicht berechtigt“. Erst in `channel_switcher` auf den
 neuen Kanal wechseln, dann Bild, Banner und Beschreibung setzen.

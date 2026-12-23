@@ -14,6 +14,20 @@ Stand: 2026-12-19 · Read-only-Recherche (keine Konten erstellt, nichts gepostet
 
 ---
 
+## Regel: Der Name muss frei sein
+
+Vorgabe des Menschen vom 2026-12-23, nachdem Render Bots als @renderbots3d angelegt wurde:
+
+- **Zuerst prüfen, dann vorschlagen.** Nur Namen nennen, deren Handle exakt so frei ist.
+- **Nichts anhängen.** Keine Zahlen, kein „3d“, kein „lab“, nur um einen vergebenen Namen zu retten.
+- **Vergeben heißt stoppen.** Auch mitten in der Anlage: nicht ausweichen, sondern dem Menschen drei
+  andere freie Namen zeigen und auf die Antwort warten.
+- **Befehl:** `npm run channel:handle -- name1 name2 name3`. Er tippt die Handles in das Formular von
+  YouTube und bricht dann ab; es wird nichts angelegt.
+- **Eine fehlende Seite beweist nichts.** `youtube.com/@renderbots` zeigte 404, das Formular lehnte
+  den Handle trotzdem ab.
+- Instagram und TikTok im Anmeldeformular mitprüfen, bevor der Name feststeht.
+
 ## 1. Executive Summary – geht das automatisch?
 
 | Plattform | Konto/Kanal vollautomatisch anlegen? | Offizielle API für Konto-/Kanal-Erstellung? | Halbautomatisch (UI-Automation via CDP) | Was zwingend ein Mensch tun muss | Ban-Risiko bei Automatisierung |
@@ -327,7 +341,7 @@ Vorschlag:
 
 - [ ] Im bestehenden Chrome (Profil `%TEMP%\gemini-cdp-profile`, Port 9222) als `owner@example.com` eingeloggt sein.
 - [ ] `https://www.youtube.com/channel_switcher` (oder Studio → Profil → Einstellungen → „Add or manage channel(s)“) öffnen → **Create a channel**.
-- [ ] Name **Wissens-Walter**, Handle (z. B. `@wissenswalter`, Verfügbarkeit prüfen), Avatar wählen → **Create channel**.
+- [ ] Name **Wissens-Walter**, Handle (z. B. `@wissenswalter`, vorher mit `npm run channel:handle` geprüft), Avatar wählen → **Create channel**.
 - [ ] Falls abgefragt: „Confirm you're not a robot“/Telefon-Verifizierung (SMS-Code) **selbst** abschließen. Nummern-Budget beachten: **max. 2 Channels/Jahr pro Nummer**.
 - [ ] Channel-ID aus der Studio-URL (`studio.youtube.com/channel/UC…`) kopieren → in `channel.json` (`youtube.channelId`).
 - [ ] Studio → **Anpassung**: Beschreibung, Banner, Links, Avatar (kann später automatisiert werden; einmalig manuell oder per Skript).
