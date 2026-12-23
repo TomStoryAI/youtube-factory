@@ -46,7 +46,7 @@ Eigenständige Predigt — keine Vorkenntnisse nötig, kein „Teil X von Y". Si
 **Bild:** Trocken-epische Sakralszene: Simson reißt ein gewaltiges antikes Stadttor aus schwerem Holz und Bronze mit bloßen Händen aus den Angeln und hebt es über den Kopf — ein monströses Doppeltor mit dicken Balken, bronzenen Beschlägen und zerbröselndem Mauerwerk, Funken fliegen von den gebrochenen Angeln, Staub wirbelt auf; Simson grinst ruhig und angestrengt zugleich, die geölten Arme maximal angespannt. Blauer Himmel, warmes Ocker, sakral gemalt, ernst, absurd, kein Text.
 **Text:** ER RISS DAS STADTTOR AUS DEN ANGELN.
 **VO:** „Er riss das Stadttor aus den Angeln."
-**Ton:** `iron-clank` — schweres Eisen kreischt und bricht (−14 dB), darunter treibende Orgel.
+**Ton:** `gate-rip` — ein schweres Tor kreischt und bricht krachend aus den Angeln (−12 dB), darunter treibende Orgel.
 
 ### 4 — Dann machte er Klimmzüge daran.
 
@@ -102,35 +102,35 @@ Eigenständige Predigt — keine Vorkenntnisse nötig, kein „Teil X von Y". Si
 **Bild:** Simson steht breitbeinig im Steingym und beugt in einer selbstsicheren Bizeps-Curl-Bewegung zwei riesige Steinhanteln nach oben, die geölten Arme prall und angespannt, das Gesicht treuherzig-ernst; neben ihm schaut Delila mit schmalen Augen und ungläubigem Lächeln zu. Warmes Ocker, Fackelschein, sakral gemalt, ernst, absurd, trockene Komik, kein Text.
 **Text:** SIMSON SAGTE: „BIZEPS-CURLS."
 **VO:** „Simson sagte: ‚Bizeps-Curls.'"
-**Ton:** ruhige, trockene Orgel.
+**Ton:** `dumbbell-clank` — metallisches Hantel-Klirren (+0,1 s, −10 dB), darunter ruhige Orgel.
 
 ### 12 — Delila glaubte ihm nicht. Sie fragte nochmal. Und nochmal.
 
 **Bild:** Delila steht dicht vor Simson, die Arme verschränkt, eine Augenbraue hochgezogen, den Mund zu einer weiteren Frage geöffnet, und beugt sich ungeduldig immer weiter zu ihm; Simson lehnt mit verschränkten Armen an einer Steinsäule und schaut angestrengt zur Seite, die Stirn in Falten, die langen Haare hängen ihm ins Gesicht. Der Mond steht schon blass über dem Steingym, eine Fackel flackert. Sakral gemalt, ernst, absurd, trockene Komik, kein Text.
 **Text:** DELILA GLAUBTE IHM NICHT. SIE FRAGTE NOCHMAL. UND NOCHMAL.
 **VO:** „Delila glaubte ihm nicht. Sie fragte nochmal. Und nochmal."
-**Ton:** geduldige, leicht komische Orgel.
+**Ton:** `hen-cluck` — aufdringliches Hühnergackern als Genervt-Sein (+0,1 s, −12 dB), darunter geduldige Orgel.
 
 ### 13 — Irgendwann sagte Simson: „Meine Haare."
 
-**Bild:** Simson sitzt erschöpft auf einem Steinblock, die Schultern hängend, die Augen gerötet und müde, und hebt schwach einen großen Finger in Richtung seines endlosen dunkelbraunen Lockenhaars; Delila sitzt neben ihm und lächelt wissend. Nachtlager unter einem steinernen Torbogen, eine einzelne Öllampe wirft warmes Licht, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text.
+**Bild:** Simson sitzt mit verschränkten Armen und zusammengepressten Lippen auf einem gewaltigen Steinblock und versucht angestrengt, nichts zu verraten, den Blick starr zur Seite — doch **sein Haar verrät ihn**: Mehrere lebendige Locken mit großen Augen und winzigen geölten Ärmchen lösen sich aus der Haarpracht, zeigen mit kleinen Fingern auf sich selbst und beugen stolz ihre Bizepse, als wollten sie rufen: „Wir sind es!" Delila sitzt neben ihm, die Arme verschränkt, und lächelt wissend auf die verräterischen Locken hinunter. Nachtlager unter einem steinernen Torbogen, eine einzelne Öllampe wirft warmes, dramatisches Licht, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text.
 **Text:** IRGENDWANN SAGTE SIMSON: „MEINE HAARE."
 **VO:** „Irgendwann sagte Simson: ‚Meine Haare.'"
-**Ton:** leise, dunkle Orgel.
+**Ton:** `sneaky-cello` — eine schleichende Cello-Phrase (+0,1 s, −12 dB), darunter leise Orgel.
 
 ### 14 — Nachts holte Delila einen Friseur.
 
 **Bild:** Mondbeschienene Nachtszene: Delila öffnet vorsichtig die schwere Holztür eines Hauses und lässt einen kleinen, schmächtigen, nervösen alten Friseur mit kahlem Kopf, schmutzig-beiger Tunika und Lederschürze herein — er trägt eine Laterne und eine übergroße bronzene Schere, eine Umhängetasche mit Kamm, und blickt sich ängstlich um; dabei legt Delila einen Finger an die Lippen. Kaltes Mondlicht, warmes Laternenlicht, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text.
 **Text:** NACHTS HOLTE DELILA EINEN FRISEUR.
 **VO:** „Nachts holte Delila einen Friseur."
-**Ton:** `thunder` — ein tiefes, trockenes Grollen in der Ferne (−14 dB), darunter leise Orgel.
+**Ton:** `owl-hoot` — ein nächtliches Eulenrufen (+0,1 s, −12 dB), darunter dunkle Orgel.
 
 ### 15 — Der Friseur schnitt ihm die Haare ab.
 
 **Bild:** Dunkle Schlafkammer bei Kerzenschein: Simson liegt tief schlafend auf einer niedrigen Steinbank ausgestreckt, das endlose dunkelbraune Haar ergießt sich über den ganzen Boden; der kleine alte Friseur beugt sich mit einer übergroßen bronzenen Schere darüber und schneidet eine dicke Locke ab, die langsam zu Boden fällt, während Delila im Hintergrund mit verschränkten Armen wacht. Eine Öllampe wirft warmes Licht, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text.
 **Text:** DER FRISEUR SCHNITT IHM DIE HAARE AB.
 **VO:** „Der Friseur schnitt ihm die Haare ab."
-**Ton:** `fire-whoosh` — ein kurzer Schwung fallender Haare (−14 dB), darunter angespannte Orgel.
+**Ton:** `scissor-snips` — schnelle Schnipp-Schnipp-Schnitte der Friseurschere (−10 dB), darunter angespannte Orgel.
 
 ### 16 — Am Morgen waren die Gains weg. Simsons Bizeps weinte.
 
@@ -151,53 +151,55 @@ Eigenständige Predigt — keine Vorkenntnisse nötig, kein „Teil X von Y". Si
 **Bild:** Die Menge der muskulösen, bärtigen Philister-Krieger in Bronze und Leder bricht in dröhnendes Gelächter aus: Köpfe in den Nacken geworfen, offene Münder, einer zeigt mit dem Finger auf den kleinen Simson im Vordergrund, ein anderer hält sich den Bauch; im Hintergrund die Ruine des herausgerissenen Stadttors. Fackelschein, warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text.
 **Text:** DIE PHILISTER LACHTEN.
 **VO:** „Die Philister lachten."
-**Ton:** `crowd-groan` — ein dröhnendes, höhnisches Lachen/Getöse der Menge (−12 dB), darunter schwere Orgel.
+**Ton:** schwere, dröhnende Orgel.
 
 ### 19 — Sie warfen ihn in den Kerker.
 
 **Bild:** Kaltes, dunkles Steingefängnis: Simson sitzt mit kurzem Stoppelhaar und hängenden Schultern auf dem Steinboden einer engen Zelle, die schwere Eisentür fällt im Vordergrund mit einem dumpfen Ruck zu, Staub rieselt von der Decke; ein einzelner schmaler Lichtstrahl fällt durch ein vergittertes Loch hoch oben in die Zelle. Tiefes Umbra, kühles Blaugrau mit einem warmen Lichtstreifen, sakral gemalt, ernst, kein Text.
 **Text:** SIE WARFEN IHN IN DEN KERKER.
 **VO:** „Sie warfen ihn in den Kerker."
-**Ton:** `stone-shatter` — ein dumpfer, schwerer Aufprall der Eisentür (−12 dB), darunter leise Orgel.
+**Ton:** `door-slam` — eine schwere Eisentür kracht zu (+0,1 s, −12 dB), darunter leise Orgel.
 
 ### 20 — Im Kerker wuchsen die Haare nach. Und die Gains kamen zurück.
 
 **Bild:** Die dunkle Zelle leuchtet plötzlich golden: Simson kniet auf dem Steinboden, den Kopf erhoben, und aus seinem kurzen Stoppelhaar wachsen in weichen Wellen endlose dunkelbraune Locken bis auf den Boden, umspielt von einem breiten goldenen Lichtkranz und schwebenden Lichtpartikeln; gleichzeitig wölben sich seine geölten Arme und Schultern wieder zu gewaltiger Muskulatur. **Die frisch nachwachsenden Locken sind lebendig: Ein paar von ihnen strecken winzige muskulöse Ärmchen mit geölten Bizepsen aus und beugen sie triumphierend, mit kleinen ernsten Augen.** Der schmale Lichtstrahl von oben bricht sich in Gold, sakral gemalt, feierlich, absurd, kein Text.
 **Text:** IM KERKER WUCHSEN DIE HAARE NACH. UND DIE GAINS KAMEN ZURÜCK.
 **VO:** „Im Kerker wuchsen die Haare nach. Und die Gains kamen zurück."
-**Ton:** ein anschwellender Chorklang (`choir`, −10 dB), darunter feierliche Orgel.
+**Ton:** `heavenly-choir` — ein feierlicher, anschwellender Engelschor (−10 dB), darunter Orgel.
 
 ### 21 — Simson war stärker als je zuvor.
 
-**Bild:** Heroisches Schlussbild: Simson steht in mächtiger Pose vor der aufgebrochenen Zellentür, die herausgerissene Eisentür in einer Hand wie eine leichte Hantel hochhaltend, die andere Faust geballt, endloses dunkelbraunes Lockenhaar fließt wie ein Umhang über seinen Rücken, das Löwenfell über der Schulter, ein goldener Heiligenschein aus Licht umgibt ihn; die Philister im Hintergrund weichen erschrocken zurück. Goldene Lichtstrahlen, Staub, sakral gemalt, feierlich, kein Text.
+**Bild:** Heroisches, total übertriebenes Actionbild aus der **Rückenansicht**: Simson vollführt eine gewaltige **Arschbombe** — mit angezogenen Knien springt er rückwärts, den Rücken zur Kamera und den Hintern voran, mitten durch das schwere hölzerne Tor des Kerkers, das in Holz und Eisen zersplittert, Steinbrocken, Funken und Staub fliegen; sein mächtiger, geölter, stahlharter Hintern mit deutlich hervortretenden Gesäßmuskeln dominiert den Vordergrund wie eine Kanonenkugel, der burnt-rote Lendenschurz flattert, das endlose dunkelbraune Lockenhaar fliegt wie ein Umhang hinter ihm her, das Löwenfell über der Schulter, ein gleißender goldener Heiligenschein aus Licht umgibt ihn; im Hintergrund werden die Philister von der Druckwelle umgeworfen. Goldene Lichtstrahlen, Staub, sakral gemalt, feierlich, absurd, kein Text.
 **Text:** SIMSON WAR STÄRKER ALS JE ZUVOR.
 **VO:** „Simson war stärker als je zuvor."
-**Ton:** volle, triumphierende Orgel.
+**Ton:** `cannon-splash` — ein riesiges „PLATSCH" wie bei einer Arschbombe (+0,1 s, −10 dB), darunter volle, triumphierende Orgel.
 
 ### 22 — Merke: Geh nie zum Friseur.
 
 **Bild:** Simson steht ruhig und ernst im Vordergrund, die gewaltigen Arme verschränkt, das endlose dunkelbraune Lockenhaar weht im Wind, das Löwenfell über der Schulter; hinter ihm flieht der kleine alte Friseur mit seiner übergroßen bronzenen Schere und der Laterne eilig die staubige Gasse hinunter. Warmes Ockerlicht, tiefes Umbra, sakral gemalt, trockene Komik, kein Text.
 **Text:** MERKE: GEH NIE ZUM FRISEUR.
 **VO:** „Merke: Geh nie zum Friseur."
-**Ton:** ruhige, selbstzufriedene Orgel.
+**Ton:** `barber-flee` — alberne flüchtende Schritte mit Krawall (+0,6 s, −12 dB), darunter ruhige Orgel.
 
 ### 23 — Wheymen.
 
 **Bild:** Feierliches, total übertriebenes Schlussbild: eine große Strähne von Simsons langem, dunklem Lockenhaar liegt ordentlich gefaltet auf einem antiken Steinaltar, umstrahlt von einem einfachen goldenen Lichtkranz; **die Locke hat ein kleines zufriedenes Gesicht und beugt ein winziges geöltes Ärmchen zum Bizeps**, daneben liegt eine zerbrochene bronzene Friseur-Schere, im verschwommenen Hintergrund das antike Steingym mit Fackeln. Sakral gemalt, feierlich, warm, kein Text.
 **Text:** WHEYMEN.
 **VO:** „Wheymen."
-**Ton:** `bass-drop` (−6 dB) erst nach „Wheymen." (+0,75 s), dann ~3 s Ausklang.
+**Ton:** `bass-drop` (−6 dB) erst nach „Wheymen." (+0,75 s), dann ~4,3 s Ausklang.
 
 ## Notizen
 
 - **Look:** `content/bible/look.md` — vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark
-- **Länge:** 28 Sprechzeilen, 141 Wörter → VO bei `eleven_v4` geschätzt ~85–90 s (009: 108 Wörter = 59 s; 008: 139 Wörter = 87 s). `targetDuration` 90 (Plan-Schema 14–26 Shots, 23 Shots). Kürzungsreserve, falls der Mensch kürzen will: Shot 8 („Er ging nie zum Friseur. Nicht einmal."), Shot 12 („Sie fragte nochmal. Und nochmal.") oder Shot 17 („Er konnte nicht mal eine Hantel heben.").
+- **Länge:** 28 Sprechzeilen, 141 Wörter → VO bei `eleven_v4` tatsächlich 71,49 s (Take 1). `targetDuration` 76 (Plan-Schema 14–26 Shots, 23 Shots; ~4,3 s Ausklang nach „Wheymen."). Kürzungsreserve, falls der Mensch kürzen will: Shot 8 („Er ging nie zum Friseur. Nicht einmal."), Shot 12 („Sie fragte nochmal. Und nochmal.") oder Shot 17 („Er konnte nicht mal eine Hantel heben.").
 - **Bibelgrundlage:** Richter 13–16. Simson war Nasiräer; sein Haar durfte nie geschoren werden. Er riss die Tore von Gaza aus den Angeln und trug sie auf einen Berg (Ri 16,3); Delila entlockte ihm sein Geheimnis, die Philister schoren ihn und warfen ihn ins Gefängnis; im Kerker wuchsen die Haare nach (Ri 16,22). Die Geschichte wird als Gym-Legende nacherzählt, nie verächtlich; kein Tempel-Einsturz und keine Gewalt-Darstellung.
 - **Frische/Witz-Hygiene:** Kein Rind, kein „Und siehe:", kein Kreatin, kein Testo, kein „Keine Pose. Nur Hingabe."; „Wheymen." bleibt als Signatur. Der Witz ist neu: „Gains sitzen in den Haaren", „Bizeps-Curls" als Ausrede, der Friseur als heimlicher Dieb der Gains, „Simsons Bizeps weinte.", „Merke: Geh nie zum Friseur."
 - **Menschliches Feedback 2026-12-22 (G1-Freigabe):** „ja sieht ganz gut aus ein paar lebendige muskulöse haare zwischendrin und wirklich alles wieder total übertriebene gemälde und ab dafür." → In den Bildern (Shots 06, 07, 20, 23) leben einzelne Locken als kleine muskulöse Bodybuilder mit Augen und geölten Ärmchen; alle Prompts sind bewusst maximal übertrieben, pathetisch und absurd gemalt (wie 009). Der Sprechtext bleibt unverändert.
 - **Charakter-Referenzen:** drei neue Figuren — `content/bible/simson/`, `content/bible/delila/`, `content/bible/friseur/`, jeweils `character-sheet-prompts.md`. Für die kurze Einzelgeschichte zuerst nur das Frontporträt generieren und vom Menschen freigeben lassen (Simson muss klar anders als Goliath, Broses, Jona, Able, Gain und David wirken; Delila klar anders als Maria; der Friseur klar anders als Noah); danach bei Bedarf `02-double-biceps.png`. Keine Referenzbilder früherer Episoden verwenden.
 - **Musik:** `content/library/audio/music/epic-orchestra.mp3` (wie 009), `musicGainDb: -16`.
-- **SFX (6–9 Cues, jede Datei höchstens einmal; kein `flood`, kein Anfangssound in Shot 01):** 03 `iron-clank` (−14), 04 `strain-groan` (−10), 09 `footsteps` (−14), 14 `thunder` (−14), 15 `fire-whoosh` (−14), 18 `crowd-groan` (−12), 19 `stone-shatter` (−12), 20 `choir` (−10), 23 `bass-drop` (−6, +0,75 s).
+- **SFX (15 Cues, jede Datei höchstens einmal; 14 frische CC0-Cues + Signatur `bass-drop`):** 02 `flex-grunt` (−10), 03 `gate-rip` (−12), 04 `pullup-squeak` (−12), 06 `hair-flex-squeak` (−10), 07 `hair-swoosh` (−12), 11 `dumbbell-clank` (−10), 12 `hen-cluck` (−12), 13 `sneaky-cello` (−12), 14 `owl-hoot` (−12), 15 `scissor-snips` (−10), 19 `door-slam` (−12), 20 `heavenly-choir` (−10), 21 `cannon-splash` (−10), 22 `barber-flee` (+0,6 s, −12), 23 `bass-drop` (−6, +0,75 s). Auf Wunsch 2026-12-23 entfernt: 05 `wrong-buzzer`, 08 `clipper-buzz`, 09 `dramatic-sting`, 10 `cat-ask`, 16 `biceps-cry`, 17 `deflate-balloon`, 18 `crowd-laugh`. Quellen: `work/audio/sfx/SOURCES.md`.
 - **Voice:** Elderbark `2HmIg4yvRgcH2ZDgiwGz` (siehe `content/voice.md`), `eleven_v4`, 1 Take. Aussprache: „Simson" deutsch, „Delila" deutsch (De-li-la), „Bizeps-Curls" englisch „Curls", „Gains" englisch, „Wheymen" wie „Wei-men".
 - **Keine Schrift im Bild:** Stadttor, Hanteln, Schere, Laterne, Zelle und Altar tragen keine Buchstaben/Zahlen; alle Texte kommen aus Remotion.
 - **Saison/Timing:** Evergreen; läuft Ende Dezember 2026/Januar 2027 (Neujahrsvorsatz ist durch 007 belegt, Weihnachten durch 008).
+
+- **Sound-Feedback 2026-12-23:** Menschliches Feedback 2026-12-23 (Originalwortlaut): „jetzt sind zu wenige sounds drin lange pausen ohne sounds. der sound bei 50 is richtig scheisse und das philister lachen sollte anders sein" → dichter vertont (22 Cues), `sad-trombone` durch `biceps-cry` ersetzt, `crowd-laugh` neu als großes Gruppenlachen (Crowd Laughing Walla).

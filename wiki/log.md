@@ -1,5 +1,43 @@
 # Log
 
+## 2026-12-23
+
+**Release** Predigt 010 „Simson und der Friseur" auf allen drei Plattformen
+veröffentlicht: YouTube https://www.youtube.com/shorts/Q_NG2LxKvsI (oEmbed 200,
+API `public`/`processed`/`succeeded`; Playlist „Die Fibel", angepinnter Kommentar
+mit Link zu Predigt 009, Cover aus Shot 06 — `post-release` 4/4 ok), Instagram
+https://www.instagram.com/pumperpapst/reel/DhSTGBGoGTF/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7722428748351655171 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. YouTube-Upload-Tool hing
+wieder am versteckten „Wird hochgeladen…"-Span; Dialog per CDP manuell
+abgeschlossen (Weiter → Vorabprüfung → Sichtbarkeit → Veröffentlichen).
+
+**Regel** [Sounddesign in der Factory](sound-design.md) um die Dauerregel
+„immer neue lustige Sounds“ ergänzt (Mensch, Originalwortlaut: „merke die auch
+für die nächsten episoden. wir wollen IMMER wieder neue lustige sounds und ich
+wills nich immer wiecer sagen. da sollen ein paar shcöne überraschungen
+kommen.“): jede Episode braucht frische Cues (mindestens die Hälfte neu, keine
+Standard-Scaffold-Wiederverwendung) und ein paar überraschende
+Situationswitze/Sounds; nicht mehr jedes Mal vom Menschen einfordern lassen.
+Nachtrag: **ElevenLabs ist nur für die Stimme da** (Mensch: „warum rufst du
+elvenlabs für witzige sounds auf? Eigentlich ist elevenlabs nur für voice
+gedacht") — SFX nur über CC0/Freesound (`tools/fetch-sfx.mjs`) oder eigene
+lizenzfreie Aufbereitung. Predigt 010: 8 frische CC0-Cues über Openverse
+(`gate-rip`, `hair-flex-squeak`, `clipper-buzz`, `scissor-snips`,
+`sad-trombone`, `crowd-laugh`, `heavenly-choir`, `cannon-splash`) + Signatur
+`bass-drop`; Timeline neu gebaut, `final.mp4` neu gebaut, `qa -- 010` ok.
+Nachtrag Feedback: zu wenige Sounds / lange Pausen, `sad-trombone` bei ~50 s
+raus, Philister-Lachen anders → jetzt 22 Cues (1 pro Shot, Lücken ≤ ~3 s),
+`biceps-cry` (Baby-Weinen) statt Trombone, `crowd-laugh` als großes
+Gruppenlachen; Regel Sounddichte in [Sounddesign in der Factory](sound-design.md).
+`draft`.
+
+**Produktion** Predigt 010 „Simson und der Friseur“: Skript V1 mit
+lebendigen muskulösen Haaren (Shots 06, 07, 13, 20, 23), 23 Gemini-Shots
+(inkl. neuem Shot 13 „Haare verraten Simson“ und Shot 21 „Arschbombe durchs
+Tor“), Voice Take 1 (71,52 s roh → 71,49 s), 137 Wörter / 69 Caption-Seiten,
+Timeline 76 s, `final.mp4` gebaut und `qa -- 010` ok; G4 wartet auf Freigabe.
+
 ## 2026-12-22
 
 **Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei

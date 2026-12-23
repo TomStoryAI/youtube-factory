@@ -1,0 +1,1170 @@
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 0,
+    "endMs": 843,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 0,
+        "endMs": 203
+      },
+      {
+        "text": "sprach",
+        "startMs": 283,
+        "endMs": 603
+      },
+      {
+        "text": "zu",
+        "startMs": 683,
+        "endMs": 843
+      }
+    ]
+  },
+  {
+    "text": "Simson:",
+    "startMs": 923,
+    "endMs": 1763,
+    "tokens": [
+      {
+        "text": "Simson:",
+        "startMs": 923,
+        "endMs": 1763
+      }
+    ]
+  },
+  {
+    "text": "Simson.",
+    "startMs": 2043,
+    "endMs": 2923,
+    "tokens": [
+      {
+        "text": "Simson.",
+        "startMs": 2043,
+        "endMs": 2923
+      }
+    ]
+  },
+  {
+    "text": "Kein Friseur.",
+    "startMs": 3163,
+    "endMs": 4203,
+    "tokens": [
+      {
+        "text": "Kein",
+        "startMs": 3163,
+        "endMs": 3483
+      },
+      {
+        "text": "Friseur.",
+        "startMs": 3563,
+        "endMs": 4203
+      }
+    ]
+  },
+  {
+    "text": "Simson war der",
+    "startMs": 5163,
+    "endMs": 6043,
+    "tokens": [
+      {
+        "text": "Simson",
+        "startMs": 5163,
+        "endMs": 5643
+      },
+      {
+        "text": "war",
+        "startMs": 5723,
+        "endMs": 5803
+      },
+      {
+        "text": "der",
+        "startMs": 5883,
+        "endMs": 6043
+      }
+    ]
+  },
+  {
+    "text": "stärkste Mann der",
+    "startMs": 6123,
+    "endMs": 7163,
+    "tokens": [
+      {
+        "text": "stärkste",
+        "startMs": 6123,
+        "endMs": 6683
+      },
+      {
+        "text": "Mann",
+        "startMs": 6763,
+        "endMs": 6923
+      },
+      {
+        "text": "der",
+        "startMs": 7003,
+        "endMs": 7163
+      }
+    ]
+  },
+  {
+    "text": "Welt.",
+    "startMs": 7243,
+    "endMs": 7803,
+    "tokens": [
+      {
+        "text": "Welt.",
+        "startMs": 7243,
+        "endMs": 7803
+      }
+    ]
+  },
+  {
+    "text": "Er riss das",
+    "startMs": 8043,
+    "endMs": 8763,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 8043,
+        "endMs": 8203
+      },
+      {
+        "text": "riss",
+        "startMs": 8283,
+        "endMs": 8523
+      },
+      {
+        "text": "das",
+        "startMs": 8643,
+        "endMs": 8763
+      }
+    ]
+  },
+  {
+    "text": "Stadttor aus den",
+    "startMs": 8843,
+    "endMs": 9723,
+    "tokens": [
+      {
+        "text": "Stadttor",
+        "startMs": 8843,
+        "endMs": 9323
+      },
+      {
+        "text": "aus",
+        "startMs": 9403,
+        "endMs": 9483
+      },
+      {
+        "text": "den",
+        "startMs": 9563,
+        "endMs": 9723
+      }
+    ]
+  },
+  {
+    "text": "Angeln.",
+    "startMs": 9803,
+    "endMs": 10203,
+    "tokens": [
+      {
+        "text": "Angeln.",
+        "startMs": 9803,
+        "endMs": 10203
+      }
+    ]
+  },
+  {
+    "text": "Dann machte er",
+    "startMs": 10683,
+    "endMs": 11403,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 10683,
+        "endMs": 10923
+      },
+      {
+        "text": "machte",
+        "startMs": 11003,
+        "endMs": 11243
+      },
+      {
+        "text": "er",
+        "startMs": 11323,
+        "endMs": 11403
+      }
+    ]
+  },
+  {
+    "text": "Klimmzüge daran.",
+    "startMs": 11483,
+    "endMs": 12523,
+    "tokens": [
+      {
+        "text": "Klimmzüge",
+        "startMs": 11483,
+        "endMs": 12043
+      },
+      {
+        "text": "daran.",
+        "startMs": 12123,
+        "endMs": 12523
+      }
+    ]
+  },
+  {
+    "text": "Aber seine Gains",
+    "startMs": 13163,
+    "endMs": 14283,
+    "tokens": [
+      {
+        "text": "Aber",
+        "startMs": 13163,
+        "endMs": 13403
+      },
+      {
+        "text": "seine",
+        "startMs": 13443,
+        "endMs": 13723
+      },
+      {
+        "text": "Gains",
+        "startMs": 13803,
+        "endMs": 14283
+      }
+    ]
+  },
+  {
+    "text": "saßen nicht im",
+    "startMs": 14443,
+    "endMs": 15243,
+    "tokens": [
+      {
+        "text": "saßen",
+        "startMs": 14443,
+        "endMs": 14763
+      },
+      {
+        "text": "nicht",
+        "startMs": 14843,
+        "endMs": 15083
+      },
+      {
+        "text": "im",
+        "startMs": 15163,
+        "endMs": 15243
+      }
+    ]
+  },
+  {
+    "text": "Bizeps.",
+    "startMs": 15323,
+    "endMs": 15963,
+    "tokens": [
+      {
+        "text": "Bizeps.",
+        "startMs": 15323,
+        "endMs": 15963
+      }
+    ]
+  },
+  {
+    "text": "Sie saßen in den",
+    "startMs": 16363,
+    "endMs": 17403,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 16363,
+        "endMs": 16523
+      },
+      {
+        "text": "saßen",
+        "startMs": 16603,
+        "endMs": 17003
+      },
+      {
+        "text": "in",
+        "startMs": 17083,
+        "endMs": 17163
+      },
+      {
+        "text": "den",
+        "startMs": 17283,
+        "endMs": 17403
+      }
+    ]
+  },
+  {
+    "text": "Haaren.",
+    "startMs": 17483,
+    "endMs": 18283,
+    "tokens": [
+      {
+        "text": "Haaren.",
+        "startMs": 17483,
+        "endMs": 18283
+      }
+    ]
+  },
+  {
+    "text": "Sein Haar war",
+    "startMs": 18603,
+    "endMs": 19403,
+    "tokens": [
+      {
+        "text": "Sein",
+        "startMs": 18603,
+        "endMs": 18843
+      },
+      {
+        "text": "Haar",
+        "startMs": 18923,
+        "endMs": 19163
+      },
+      {
+        "text": "war",
+        "startMs": 19243,
+        "endMs": 19403
+      }
+    ]
+  },
+  {
+    "text": "lächerlich",
+    "startMs": 19563,
+    "endMs": 20203,
+    "tokens": [
+      {
+        "text": "lächerlich",
+        "startMs": 19563,
+        "endMs": 20203
+      }
+    ]
+  },
+  {
+    "text": "lang.",
+    "startMs": 20363,
+    "endMs": 20603,
+    "tokens": [
+      {
+        "text": "lang.",
+        "startMs": 20363,
+        "endMs": 20603
+      }
+    ]
+  },
+  {
+    "text": "Er ging nie zum",
+    "startMs": 21003,
+    "endMs": 21883,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 21003,
+        "endMs": 21083
+      },
+      {
+        "text": "ging",
+        "startMs": 21163,
+        "endMs": 21403
+      },
+      {
+        "text": "nie",
+        "startMs": 21483,
+        "endMs": 21643
+      },
+      {
+        "text": "zum",
+        "startMs": 21723,
+        "endMs": 21883
+      }
+    ]
+  },
+  {
+    "text": "Friseur.",
+    "startMs": 21963,
+    "endMs": 22443,
+    "tokens": [
+      {
+        "text": "Friseur.",
+        "startMs": 21963,
+        "endMs": 22443
+      }
+    ]
+  },
+  {
+    "text": "Nicht",
+    "startMs": 22843,
+    "endMs": 23083,
+    "tokens": [
+      {
+        "text": "Nicht",
+        "startMs": 22843,
+        "endMs": 23083
+      }
+    ]
+  },
+  {
+    "text": "einmal.",
+    "startMs": 23243,
+    "endMs": 23883,
+    "tokens": [
+      {
+        "text": "einmal.",
+        "startMs": 23243,
+        "endMs": 23883
+      }
+    ]
+  },
+  {
+    "text": "Dann",
+    "startMs": 24763,
+    "endMs": 25003,
+    "tokens": [
+      {
+        "text": "Dann",
+        "startMs": 24763,
+        "endMs": 25003
+      }
+    ]
+  },
+  {
+    "text": "kam Delila.",
+    "startMs": 25163,
+    "endMs": 26043,
+    "tokens": [
+      {
+        "text": "kam",
+        "startMs": 25163,
+        "endMs": 25403
+      },
+      {
+        "text": "Delila.",
+        "startMs": 25523,
+        "endMs": 26043
+      }
+    ]
+  },
+  {
+    "text": "Delila fragte:",
+    "startMs": 26683,
+    "endMs": 27643,
+    "tokens": [
+      {
+        "text": "Delila",
+        "startMs": 26683,
+        "endMs": 27083
+      },
+      {
+        "text": "fragte:",
+        "startMs": 27163,
+        "endMs": 27643
+      }
+    ]
+  },
+  {
+    "text": "Simson.",
+    "startMs": 28203,
+    "endMs": 29003,
+    "tokens": [
+      {
+        "text": "Simson.",
+        "startMs": 28203,
+        "endMs": 29003
+      }
+    ]
+  },
+  {
+    "text": "Woher kommen deine",
+    "startMs": 29243,
+    "endMs": 30203,
+    "tokens": [
+      {
+        "text": "Woher",
+        "startMs": 29243,
+        "endMs": 29563
+      },
+      {
+        "text": "kommen",
+        "startMs": 29643,
+        "endMs": 29883
+      },
+      {
+        "text": "deine",
+        "startMs": 29963,
+        "endMs": 30203
+      }
+    ]
+  },
+  {
+    "text": "Gains?",
+    "startMs": 30283,
+    "endMs": 30923,
+    "tokens": [
+      {
+        "text": "Gains?",
+        "startMs": 30283,
+        "endMs": 30923
+      }
+    ]
+  },
+  {
+    "text": "Simson sagte:",
+    "startMs": 31403,
+    "endMs": 32523,
+    "tokens": [
+      {
+        "text": "Simson",
+        "startMs": 31403,
+        "endMs": 31803
+      },
+      {
+        "text": "sagte:",
+        "startMs": 31883,
+        "endMs": 32523
+      }
+    ]
+  },
+  {
+    "text": "Bizeps-Curls.",
+    "startMs": 32763,
+    "endMs": 33883,
+    "tokens": [
+      {
+        "text": "Bizeps-Curls.",
+        "startMs": 32763,
+        "endMs": 33883
+      }
+    ]
+  },
+  {
+    "text": "Delila glaubte ihm",
+    "startMs": 34443,
+    "endMs": 35483,
+    "tokens": [
+      {
+        "text": "Delila",
+        "startMs": 34443,
+        "endMs": 34843
+      },
+      {
+        "text": "glaubte",
+        "startMs": 34923,
+        "endMs": 35323
+      },
+      {
+        "text": "ihm",
+        "startMs": 35363,
+        "endMs": 35483
+      }
+    ]
+  },
+  {
+    "text": "nicht.",
+    "startMs": 35563,
+    "endMs": 35883,
+    "tokens": [
+      {
+        "text": "nicht.",
+        "startMs": 35563,
+        "endMs": 35883
+      }
+    ]
+  },
+  {
+    "text": "Sie fragte",
+    "startMs": 36203,
+    "endMs": 36683,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 36203,
+        "endMs": 36363
+      },
+      {
+        "text": "fragte",
+        "startMs": 36483,
+        "endMs": 36683
+      }
+    ]
+  },
+  {
+    "text": "nochmal.",
+    "startMs": 36763,
+    "endMs": 37443,
+    "tokens": [
+      {
+        "text": "nochmal.",
+        "startMs": 36763,
+        "endMs": 37443
+      }
+    ]
+  },
+  {
+    "text": "Und nochmal.",
+    "startMs": 37643,
+    "endMs": 38443,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 37643,
+        "endMs": 37803
+      },
+      {
+        "text": "nochmal.",
+        "startMs": 37883,
+        "endMs": 38443
+      }
+    ]
+  },
+  {
+    "text": "Irgendwann sagte",
+    "startMs": 39003,
+    "endMs": 39883,
+    "tokens": [
+      {
+        "text": "Irgendwann",
+        "startMs": 39003,
+        "endMs": 39563
+      },
+      {
+        "text": "sagte",
+        "startMs": 39643,
+        "endMs": 39883
+      }
+    ]
+  },
+  {
+    "text": "Simson:",
+    "startMs": 39963,
+    "endMs": 40523,
+    "tokens": [
+      {
+        "text": "Simson:",
+        "startMs": 39963,
+        "endMs": 40523
+      }
+    ]
+  },
+  {
+    "text": "Meine Haare.",
+    "startMs": 41003,
+    "endMs": 42123,
+    "tokens": [
+      {
+        "text": "Meine",
+        "startMs": 41003,
+        "endMs": 41323
+      },
+      {
+        "text": "Haare.",
+        "startMs": 41403,
+        "endMs": 42123
+      }
+    ]
+  },
+  {
+    "text": "Nachts holte",
+    "startMs": 42843,
+    "endMs": 43563,
+    "tokens": [
+      {
+        "text": "Nachts",
+        "startMs": 42843,
+        "endMs": 43243
+      },
+      {
+        "text": "holte",
+        "startMs": 43323,
+        "endMs": 43563
+      }
+    ]
+  },
+  {
+    "text": "Delila einen",
+    "startMs": 43643,
+    "endMs": 44363,
+    "tokens": [
+      {
+        "text": "Delila",
+        "startMs": 43643,
+        "endMs": 44123
+      },
+      {
+        "text": "einen",
+        "startMs": 44203,
+        "endMs": 44363
+      }
+    ]
+  },
+  {
+    "text": "Friseur.",
+    "startMs": 44443,
+    "endMs": 45243,
+    "tokens": [
+      {
+        "text": "Friseur.",
+        "startMs": 44443,
+        "endMs": 45243
+      }
+    ]
+  },
+  {
+    "text": "Der Friseur schnitt ihm",
+    "startMs": 45483,
+    "endMs": 46683,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 45483,
+        "endMs": 45643
+      },
+      {
+        "text": "Friseur",
+        "startMs": 45723,
+        "endMs": 46123
+      },
+      {
+        "text": "schnitt",
+        "startMs": 46203,
+        "endMs": 46523
+      },
+      {
+        "text": "ihm",
+        "startMs": 46563,
+        "endMs": 46683
+      }
+    ]
+  },
+  {
+    "text": "die Haare ab.",
+    "startMs": 46763,
+    "endMs": 47563,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 46763,
+        "endMs": 46843
+      },
+      {
+        "text": "Haare",
+        "startMs": 46923,
+        "endMs": 47163
+      },
+      {
+        "text": "ab.",
+        "startMs": 47243,
+        "endMs": 47563
+      }
+    ]
+  },
+  {
+    "text": "Am Morgen",
+    "startMs": 48043,
+    "endMs": 48683,
+    "tokens": [
+      {
+        "text": "Am",
+        "startMs": 48043,
+        "endMs": 48203
+      },
+      {
+        "text": "Morgen",
+        "startMs": 48283,
+        "endMs": 48683
+      }
+    ]
+  },
+  {
+    "text": "waren die Gains",
+    "startMs": 48923,
+    "endMs": 49803,
+    "tokens": [
+      {
+        "text": "waren",
+        "startMs": 48923,
+        "endMs": 49163
+      },
+      {
+        "text": "die",
+        "startMs": 49243,
+        "endMs": 49323
+      },
+      {
+        "text": "Gains",
+        "startMs": 49403,
+        "endMs": 49803
+      }
+    ]
+  },
+  {
+    "text": "weg.",
+    "startMs": 49883,
+    "endMs": 50203,
+    "tokens": [
+      {
+        "text": "weg.",
+        "startMs": 49883,
+        "endMs": 50203
+      }
+    ]
+  },
+  {
+    "text": "Simsons Bizeps",
+    "startMs": 50763,
+    "endMs": 51883,
+    "tokens": [
+      {
+        "text": "Simsons",
+        "startMs": 50763,
+        "endMs": 51323
+      },
+      {
+        "text": "Bizeps",
+        "startMs": 51403,
+        "endMs": 51883
+      }
+    ]
+  },
+  {
+    "text": "weinte.",
+    "startMs": 52043,
+    "endMs": 52523,
+    "tokens": [
+      {
+        "text": "weinte.",
+        "startMs": 52043,
+        "endMs": 52523
+      }
+    ]
+  },
+  {
+    "text": "Er konnte nicht mal",
+    "startMs": 52923,
+    "endMs": 53803,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 52923,
+        "endMs": 53003
+      },
+      {
+        "text": "konnte",
+        "startMs": 53083,
+        "endMs": 53323
+      },
+      {
+        "text": "nicht",
+        "startMs": 53403,
+        "endMs": 53563
+      },
+      {
+        "text": "mal",
+        "startMs": 53643,
+        "endMs": 53803
+      }
+    ]
+  },
+  {
+    "text": "eine Hantel heben.",
+    "startMs": 53843,
+    "endMs": 54923,
+    "tokens": [
+      {
+        "text": "eine",
+        "startMs": 53843,
+        "endMs": 54043
+      },
+      {
+        "text": "Hantel",
+        "startMs": 54123,
+        "endMs": 54443
+      },
+      {
+        "text": "heben.",
+        "startMs": 54523,
+        "endMs": 54923
+      }
+    ]
+  },
+  {
+    "text": "Die Philister",
+    "startMs": 55403,
+    "endMs": 56123,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 55403,
+        "endMs": 55483
+      },
+      {
+        "text": "Philister",
+        "startMs": 55563,
+        "endMs": 56123
+      }
+    ]
+  },
+  {
+    "text": "lachten.",
+    "startMs": 56203,
+    "endMs": 56763,
+    "tokens": [
+      {
+        "text": "lachten.",
+        "startMs": 56203,
+        "endMs": 56763
+      }
+    ]
+  },
+  {
+    "text": "Sie warfen ihn in",
+    "startMs": 57083,
+    "endMs": 58123,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 57083,
+        "endMs": 57243
+      },
+      {
+        "text": "warfen",
+        "startMs": 57323,
+        "endMs": 57723
+      },
+      {
+        "text": "ihn",
+        "startMs": 57843,
+        "endMs": 57963
+      },
+      {
+        "text": "in",
+        "startMs": 58043,
+        "endMs": 58123
+      }
+    ]
+  },
+  {
+    "text": "den Kerker.",
+    "startMs": 58203,
+    "endMs": 58923,
+    "tokens": [
+      {
+        "text": "den",
+        "startMs": 58203,
+        "endMs": 58283
+      },
+      {
+        "text": "Kerker.",
+        "startMs": 58363,
+        "endMs": 58923
+      }
+    ]
+  },
+  {
+    "text": "Im Kerker",
+    "startMs": 59483,
+    "endMs": 60203,
+    "tokens": [
+      {
+        "text": "Im",
+        "startMs": 59483,
+        "endMs": 59643
+      },
+      {
+        "text": "Kerker",
+        "startMs": 59723,
+        "endMs": 60203
+      }
+    ]
+  },
+  {
+    "text": "wuchsen die Haare",
+    "startMs": 60443,
+    "endMs": 61243,
+    "tokens": [
+      {
+        "text": "wuchsen",
+        "startMs": 60443,
+        "endMs": 60763
+      },
+      {
+        "text": "die",
+        "startMs": 60843,
+        "endMs": 60923
+      },
+      {
+        "text": "Haare",
+        "startMs": 61003,
+        "endMs": 61243
+      }
+    ]
+  },
+  {
+    "text": "nach.",
+    "startMs": 61323,
+    "endMs": 61723,
+    "tokens": [
+      {
+        "text": "nach.",
+        "startMs": 61323,
+        "endMs": 61723
+      }
+    ]
+  },
+  {
+    "text": "Und die Gains kamen",
+    "startMs": 62123,
+    "endMs": 63323,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 62123,
+        "endMs": 62283
+      },
+      {
+        "text": "die",
+        "startMs": 62363,
+        "endMs": 62443
+      },
+      {
+        "text": "Gains",
+        "startMs": 62523,
+        "endMs": 63003
+      },
+      {
+        "text": "kamen",
+        "startMs": 63043,
+        "endMs": 63323
+      }
+    ]
+  },
+  {
+    "text": "zurück.",
+    "startMs": 63403,
+    "endMs": 63883,
+    "tokens": [
+      {
+        "text": "zurück.",
+        "startMs": 63403,
+        "endMs": 63883
+      }
+    ]
+  },
+  {
+    "text": "Simson war",
+    "startMs": 64363,
+    "endMs": 65083,
+    "tokens": [
+      {
+        "text": "Simson",
+        "startMs": 64363,
+        "endMs": 64843
+      },
+      {
+        "text": "war",
+        "startMs": 64923,
+        "endMs": 65083
+      }
+    ]
+  },
+  {
+    "text": "stärker als je",
+    "startMs": 65163,
+    "endMs": 66203,
+    "tokens": [
+      {
+        "text": "stärker",
+        "startMs": 65163,
+        "endMs": 65643
+      },
+      {
+        "text": "als",
+        "startMs": 65723,
+        "endMs": 65963
+      },
+      {
+        "text": "je",
+        "startMs": 66043,
+        "endMs": 66203
+      }
+    ]
+  },
+  {
+    "text": "zuvor.",
+    "startMs": 66283,
+    "endMs": 66843,
+    "tokens": [
+      {
+        "text": "zuvor.",
+        "startMs": 66283,
+        "endMs": 66843
+      }
+    ]
+  },
+  {
+    "text": "Merke:",
+    "startMs": 67403,
+    "endMs": 67883,
+    "tokens": [
+      {
+        "text": "Merke:",
+        "startMs": 67403,
+        "endMs": 67883
+      }
+    ]
+  },
+  {
+    "text": "Geh",
+    "startMs": 68283,
+    "endMs": 68443,
+    "tokens": [
+      {
+        "text": "Geh",
+        "startMs": 68283,
+        "endMs": 68443
+      }
+    ]
+  },
+  {
+    "text": "nie zum",
+    "startMs": 68603,
+    "endMs": 69163,
+    "tokens": [
+      {
+        "text": "nie",
+        "startMs": 68603,
+        "endMs": 68843
+      },
+      {
+        "text": "zum",
+        "startMs": 68923,
+        "endMs": 69163
+      }
+    ]
+  },
+  {
+    "text": "Friseur.",
+    "startMs": 69243,
+    "endMs": 70203,
+    "tokens": [
+      {
+        "text": "Friseur.",
+        "startMs": 69243,
+        "endMs": 70203
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 70683,
+    "endMs": 71490,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 70683,
+        "endMs": 71490
+      }
+    ]
+  }
+]

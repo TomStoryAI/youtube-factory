@@ -25,7 +25,7 @@
     "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
     "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
     "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
-    "episode:postrelease": "node tools/youtube-upload/post-release.mjs",
+    "episode:postrelease": "node ../../packages/platforms/tools/youtube-upload/post-release.mjs",
     "instagram:auth": "tsx ../../packages/platforms/cli/instagram-auth.ts",
     "episode:instagram": "tsx ../../packages/platforms/cli/episode-instagram.ts",
     "episode:instagram:web": "node ../../packages/platforms/tools/instagram-upload/upload.mjs",

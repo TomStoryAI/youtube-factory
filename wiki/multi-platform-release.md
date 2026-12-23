@@ -148,6 +148,10 @@ alle 3 sources."
   mit Instagram → TikTok → Post-Release weitermachen. Menschliches Feedback:
   „mach einfach trotzdem veröffentlichen. immer einfach weiter und los gehts."
   Fix im Tool: Busy-Erkennung auf sichtbare Elemente/`nextDisabled` stützen.
+  Tritt auch bei Predigt 010 (2026-12-23) wieder auf: Progress 100 %, Schritt
+  DETAILS, `Weiter` → Vorabprüfung → Sichtbarkeit (Öffentlich war vorausgewählt)
+  → `Veröffentlichen`; danach lief das Tool selbst zu Ende und schrieb
+  `release.json` (public/processed/succeeded).
 
 ## Vorbereitung vor dem Trigger
 

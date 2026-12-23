@@ -1,0 +1,327 @@
+{
+  "id": "010",
+  "title": "Simson und der Friseur",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/010-simson-und-der-friseur/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/010-simson-und-der-friseur/work/audio/music/epic-orchestra.mp3",
+    "gainDb": -16
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 5.163,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 5.163,
+      "end": 8.043,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/flex-grunt.mp3",
+          "at": 5.263,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 8.043,
+      "end": 10.683,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/gate-rip.mp3",
+          "at": 8.143,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 10.683,
+      "end": 13.163,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/pullup-squeak.mp3",
+          "at": 10.783,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 13.163,
+      "end": 16.363,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 16.363,
+      "end": 18.603,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/hair-flex-squeak.mp3",
+          "at": 16.463,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 18.603,
+      "end": 21.003,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/hair-swoosh.mp3",
+          "at": 18.703,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 21.003,
+      "end": 24.763,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/08.png"
+    },
+    {
+      "id": "09",
+      "start": 24.763,
+      "end": 26.683,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/09.png"
+    },
+    {
+      "id": "10",
+      "start": 26.683,
+      "end": 31.403,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/10.png"
+    },
+    {
+      "id": "11",
+      "start": 31.403,
+      "end": 34.443,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/11.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/dumbbell-clank.mp3",
+          "at": 31.503,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "start": 34.443,
+      "end": 39.003,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/12.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/hen-cluck.mp3",
+          "at": 34.543,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 39.003,
+      "end": 42.843,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/13.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/sneaky-cello.mp3",
+          "at": 39.103,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 42.843,
+      "end": 45.483,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/14.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/owl-hoot.mp3",
+          "at": 42.943,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "start": 45.483,
+      "end": 48.043,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/15.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/scissor-snips.mp3",
+          "at": 45.583,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "start": 48.043,
+      "end": 52.923,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/16.png"
+    },
+    {
+      "id": "17",
+      "start": 52.923,
+      "end": 55.403,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/17.png"
+    },
+    {
+      "id": "18",
+      "start": 55.403,
+      "end": 57.083,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/18.png"
+    },
+    {
+      "id": "19",
+      "start": 57.083,
+      "end": 59.483,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/19.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/door-slam.mp3",
+          "at": 57.183,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "start": 59.483,
+      "end": 64.363,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/20.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/heavenly-choir.mp3",
+          "at": 59.583,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "start": 64.363,
+      "end": 67.403,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/21.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/cannon-splash.mp3",
+          "at": 64.463,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "start": 67.403,
+      "end": 70.683,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/22.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/barber-flee.mp3",
+          "at": 68.003,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "start": 70.683,
+      "end": 76,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/010-simson-und-der-friseur/work/shots/picked/23.png",
+      "sfx": [
+        {
+          "file": "public/episodes/010-simson-und-der-friseur/work/audio/sfx/bass-drop.mp3",
+          "at": 71.433,
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "captionsFile": "episodes/010-simson-und-der-friseur/work/captions.json"
+}

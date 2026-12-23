@@ -2,6 +2,7 @@
   "slug": "pumper-papst",
   "name": "Pumper Papst",
   "handle": "@pumperpapst",
+  "order": 1,
   "cdpPort": 9231,
   "profileDir": "%TEMP%\\pumper-release-profile",
   "youtube": {

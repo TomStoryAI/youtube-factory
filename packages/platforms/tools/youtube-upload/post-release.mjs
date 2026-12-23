@@ -9,19 +9,21 @@
  *      (Videodetails → Thumbnail: custom file via CDP DOM.setFileInputFiles
  *       into input#file-loader, or one of the 3 auto-generated frames)
  *
- * Usage:
- *   node tools/youtube-upload/post-release.mjs <episodeId> [options]
+ * Run from a channel folder (channels/<slug>/), like upload.mjs:
+ *   node ../../packages/platforms/tools/youtube-upload/post-release.mjs <episodeId> [options]
+ *   npm run episode:postrelease -- <episodeId> [options]
  *
  * Reads:
  *   episodes/<id>-<slug>/work/release.json       videoId (written by the shared upload.mjs)
  *   episodes/<id>-<slug>/work/post-release.json  optional per-episode config:
  *     {
- *       "playlist": "Die Fibel",
+ *       "playlist": "<playlist name>",
  *       "pinnedComment": "…",
  *       "cover": "episodes/<id>-<slug>/work/cover.jpg",
  *       "coverAuto": 1
  *     }
  *   .secrets/youtube-oauth.json                  OAuth token (youtube.force-ssl)
+ *   channel.json                                 YouTube session (cdpPort / profileDir)
  *
  * Options:
  *   --dry-run              print the plan; no API writes, no browser
@@ -32,21 +34,30 @@
  *   --skip-playlist | --skip-comment | --skip-cover
  *   --no-pin               post the comment but do not pin it
  *
- * Requires Chrome with CDP on port 9231 (pumper-papst release profile, same
- * profile as packages/platforms/tools/youtube-upload/upload.mjs).
+ * Requires Chrome with CDP on the channel's YouTube session (channel.json →
+ * `platformSession(channel, 'youtube')`, same profile as upload.mjs).
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
+import { loadChannel, platformSession } from '../channel/config.mjs';
+import { resolveUploadChannel } from '../channel/upload-guard.mjs';
 
-const ROOT = resolve(import.meta.dirname, '../..');
-const CDP_HTTP = `http://127.0.0.1:${process.env.YT_CDP_PORT ?? '9231'}`;
+const ROOT = process.cwd();
+let CHANNEL_SLUG;
+try {
+  CHANNEL_SLUG = resolveUploadChannel({ cwd: ROOT, env: process.env });
+} catch (error) {
+  fail(error.message);
+}
+const YT_SESSION = platformSession(loadChannel(CHANNEL_SLUG), 'youtube');
+const CDP_HTTP = `http://127.0.0.1:${YT_SESSION.port}`;
 const args = process.argv.slice(2);
 const episodeArg = args.find((a) => !a.startsWith('--'));
 
 if (!episodeArg) {
   console.error(
-    'usage: node tools/youtube-upload/post-release.mjs <episodeId> [--dry-run] [options]',
+    'usage: node ../../packages/platforms/tools/youtube-upload/post-release.mjs <episodeId> [--dry-run] [options]',
   );
   process.exit(1);
 }
@@ -69,7 +80,6 @@ function findEpisodeDir(id) {
   return resolve(eps, match);
 }
 
-const _sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const dryRun = flag('--dry-run');
 const noPin = flag('--no-pin');
 
@@ -376,24 +386,65 @@ async function stepPin() {
         await page.keyboard.press('Escape');
         return { pinned: true, note: 'already pinned (menu shows unpin)' };
       }
-      const clickedPin = await page.evaluate(() => {
-        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
-        const item = [
-          ...document.querySelectorAll(
-            'tp-yt-paper-item, [role=menuitem], ytcp-menu-item, ytcp-text-menu-item',
-          ),
-        ]
-          .filter(vis)
-          .find((e) => (e.textContent || '').trim() === 'Anpinnen');
-        if (!item) return false;
-        item.click();
-        return true;
-      });
+      // Studio renders each menu entry twice (wrapper + inner tp-yt-paper-item);
+      // a plain .click() on the wrapper does nothing — use a real click on the
+      // visible paper item, with a pointer-event fallback.
+      const pinItem = page
+        .locator('tp-yt-paper-item')
+        .filter({ hasText: /^\s*Anpinnen\s*$/ })
+        .first();
+      let clickedPin = false;
+      try {
+        if ((await pinItem.count()) > 0) {
+          await pinItem.click({ timeout: 5000 });
+          clickedPin = true;
+        }
+      } catch {
+        clickedPin = false;
+      }
+      if (!clickedPin) {
+        clickedPin = await page.evaluate(() => {
+          const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+          const candidates = [
+            ...document.querySelectorAll('tp-yt-paper-item, [role=menuitem], ytcp-menu-item'),
+          ]
+            .filter(vis)
+            .filter((e) => (e.textContent || '').trim() === 'Anpinnen');
+          // Prefer the innermost element (the clickable paper item).
+          const item = candidates.find((e) => ![...e.children].some((c) => candidates.includes(c)));
+          if (!item) return false;
+          for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
+            item.dispatchEvent(
+              new MouseEvent(type, { bubbles: true, cancelable: true, view: window }),
+            );
+          }
+          return true;
+        });
+      }
       if (!clickedPin)
         throw new Error(
           `"Anpinnen" not in action menu (items: ${pinItems.slice(0, 12).join(' | ')})`,
         );
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(3000);
+
+      // Studio may block pinning until the channel's phone number is verified:
+      // „Um Kommentare anpinnen zu können, musst du deine Telefonnummer bestätigen."
+      // Detect that and do NOT click "Bestätigen" (it opens the phone setup).
+      const phoneBlock = await page.evaluate(() => {
+        const vis = (e) => !!(e.offsetWidth || e.offsetHeight);
+        const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
+          .filter(vis)
+          .find((d) => /Telefonnummer|phone number/i.test(d.textContent || ''));
+        return dlg
+          ? (dlg.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200)
+          : null;
+      });
+      if (phoneBlock) {
+        return {
+          pinned: false,
+          note: `comment posted, pin needs channel phone verification: ${phoneBlock}`,
+        };
+      }
 
       // Optional confirmation dialog.
       await page.evaluate(() => {

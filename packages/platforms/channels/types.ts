@@ -2,6 +2,8 @@ export interface RawChannelConfig {
   slug?: string;
   name?: string;
   handle?: string;
+  /** Optional display order (lower first) in channel lists such as the dashboard tabs. */
+  order?: number;
   cdpPort?: number;
   youtube?: { channelId?: string; status?: string; [k: string]: unknown };
   instagram?: { account?: string; status?: string; [k: string]: unknown };

@@ -1,5 +1,41 @@
 # Log
 
+## 2026-12-23
+
+**Release** Predigt 010 „Simson und der Friseur" auf allen drei Plattformen
+veröffentlicht: YouTube https://www.youtube.com/shorts/Q_NG2LxKvsI (oEmbed 200,
+API `public`/`processed`; Playlist „Die Fibel", angepinnter Kommentar mit Link
+zu Predigt 009, Cover aus Shot 06 — `post-release` 4/4 ok), Instagram
+https://www.instagram.com/pumperpapst/reel/DhSTGBGoGTF/, TikTok
+https://www.tiktok.com/@pumperpapst/video/7722428748351655171 (oEmbed 200,
+KI-Label an). `comments:list` danach: 0 offene Threads. YouTube-Upload-Tool hing
+am versteckten „Wird hochgeladen…"-Span; Dialog per CDP manuell abgeschlossen.
+Handoff: `episodes/010-simson-und-der-friseur/work/handoff.md`.
+
+**Produktion** Predigt 010 „Simson und der Friseur“: G1–G4 durchlaufen —
+Skript V1 (lebendige muskulöse Haare in Shots 06, 07, 13, 20, 23), 23
+Gemini-Shots (Shot 13 neu: Haare verraten Simson; Shot 21 neu: Arschbombe
+durchs Tor), Voice Take 1 (71,49 s), 137 Wörter / 69 Caption-Seiten, Timeline
+76 s, `final.mp4` gebaut, `qa -- 010` ok. G4 wartet auf Freigabe.
+
+**Regel** Sounddesign-Dauerregel im geteilten Wiki ergänzt: immer neue lustige
+Sounds und ein paar Überraschungen pro Episode; ElevenLabs nur für die Stimme,
+SFX nur CC0/Freesound (siehe
+[Sounddesign in der Factory](../../../../wiki/sound-design.md)).
+
+**Produktion** Predigt 010 neu vertont (Sound): 8 frische CC0-Cues von Freesound
+über Openverse + Signatur `bass-drop` (9 Cues, je einmal): 03 `gate-rip`,
+06 `hair-flex-squeak`, 08 `clipper-buzz`, 15 `scissor-snips`, 16 `sad-trombone`,
+18 `crowd-laugh`, 20 `heavenly-choir`, 21 `cannon-splash`, 23 `bass-drop`;
+Quellen `work/audio/sfx/SOURCES.md`. Timeline neu gebaut, `final.mp4` neu
+gebaut, `qa -- 010` ok; G4 wartet.
+
+**Sound-Feedback 2026-12-23:** „jetzt sind zu wenige sounds drin lange pausen
+ohne sounds. der sound bei 50 is richtig scheisse und das philister lachen
+sollte anders sein" → auf 22 Cues verdichtet (1 pro Shot, Lücken ≤ ~3 s),
+`sad-trombone` durch `biceps-cry` (Baby-Weinen) ersetzt, `crowd-laugh` durch
+großes Gruppenlachen (Crowd Laughing Walla) ersetzt; Timeline/Build/QA neu ok.
+
 ## 2026-12-22
 
 **Release** Predigt 009 „David und der erste Sleeper Build" auf allen drei

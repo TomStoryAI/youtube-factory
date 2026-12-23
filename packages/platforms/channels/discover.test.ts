@@ -109,6 +109,19 @@ it('sorts channels by display name', () => {
   expect(result.channels.map((c) => c.name)).toEqual(['Äpfel', 'Maus', 'Zebra']);
 });
 
+it('places channels with an explicit order first, then sorts by display name', () => {
+  const channelsDir = tempDir('bf-discover-');
+  const factoryRoot = join(channelsDir, 'youtube-factory');
+  mkdirSync(factoryRoot);
+  writeConfig(join(channelsDir, 'z'), { slug: 'z', name: 'Zebra', order: 2 });
+  writeConfig(join(channelsDir, 'a'), { slug: 'a', name: 'Äpfel' });
+  writeConfig(join(channelsDir, 'p'), { slug: 'p', name: 'Pumper', order: 1 });
+  writeConfig(join(channelsDir, 'm'), { slug: 'm', name: 'Maus' });
+
+  const result = discoverChannels({ channelsDir, factoryRoot });
+  expect(result.channels.map((c) => c.name)).toEqual(['Pumper', 'Zebra', 'Äpfel', 'Maus']);
+});
+
 it('loads a project channel from root, single nested config, or throws', () => {
   const root = tempDir('bf-discover-');
   writeConfig(root, { slug: 'root-ch', name: 'Root' });

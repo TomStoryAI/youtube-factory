@@ -350,7 +350,7 @@ npm run episode:release -- <id>
   YouTube auf „privat" gesperrt). Die Data API bleibt für Verifikation und Promo.
 - **Post-Release (nach dem YouTube-Upload, automatisch):** Playlist,
   angepinnten Kommentar zur vorherigen Predigt und Shorts-Cover setzt
-  `node tools/youtube-upload/post-release.mjs <id>` (Dry-Run mit `--dry-run`,
+  `node ../../packages/platforms/tools/youtube-upload/post-release.mjs <id>` (Dry-Run mit `--dry-run`,
   npm: `npm run episode:postrelease -- <id>`). Pro Episode
   `episodes/<id>-<slug>/work/post-release.json` anlegen:
 

@@ -68,6 +68,34 @@ What it does:
 If `work/release.json` already exists the tool refuses to upload again unless
 `--force` is passed (prevents duplicate uploads).
 
+## Post-release (playlist, pinned comment, cover)
+
+After the upload, `post-release.mjs` adds the video to a playlist, posts the pinned
+comment (usually linking another episode) and sets the Shorts cover in Studio:
+
+```bash
+cd channels/<slug>
+npm run episode:postrelease -- <id> --dry-run   # plan only, no writes
+npm run episode:postrelease -- <id>             # apply
+```
+
+Per-episode config `episodes/<id>-<slug>/work/post-release.json` (all fields optional):
+
+```json
+{
+  "playlist": "Wissens-Walter – Der wahre Grund",
+  "pinnedComment": "<hook line>\n<punchline>\nFolge 003 (<title>): https://www.youtube.com/shorts/<videoId>",
+  "cover": "episodes/<id>-<slug>/work/cover.jpg",
+  "coverAuto": 1
+}
+```
+
+It reads `work/release.json` for the `videoId`, the channel's YouTube session from
+`channel.json` (CDP port + Chrome profile) and `.secrets/youtube-oauth.json`. The
+comment is posted via the Data API and pinned in Studio (the API cannot pin); an
+identical comment and an existing playlist entry are skipped. The cover is a
+custom file (< 2 MB, JPEG/PNG) or one of Studio's three auto-generated frames.
+
 ## Why not the YouTube Data API?
 
 The existing OAuth token has `youtube.force-ssl`; `videos.insert` additionally needs

@@ -73,7 +73,15 @@ export function discoverChannels(options: DiscoverOptions = {}): DiscoverResult 
     add(location.configPath, location.projectRoot, location.configDir);
   }
 
-  channels.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  const orderOf = (channel: ChannelInfo): number => {
+    const value = channel.config.order;
+    return typeof value === 'number' && Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
+  };
+  channels.sort((a, b) => {
+    const byOrder = orderOf(a) - orderOf(b);
+    if (byOrder !== 0 && !Number.isNaN(byOrder)) return byOrder;
+    return a.name.localeCompare(b.name, 'de');
+  });
   return { channels, errors };
 }
 

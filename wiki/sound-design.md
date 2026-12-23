@@ -8,9 +8,11 @@ sources:
     resource: repo:channels/pumper-papst/episodes/004-broses-und-die-10-kraftakte-teil-2/work/audio/sfx/SOURCES.md
   - id: fetch-sfx
     resource: repo:packages/pipeline/tools/fetch-sfx.mjs
+  - id: human-2026-12-23
+    resource: chat:2026-12-23
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T11:09:56Z"
+  at: "2026-12-23T08:30:00Z"
 verified:
   - by: human:owner
     at: "2026-12-17T15:55:00Z"
@@ -48,8 +50,47 @@ einfach ins wiki zu legen") — der Skill bleibt die reine Arbeitsanweisung.
   woman voice take that out in the last edit there was a kiss at the start.
   take that instead"
 - 2026-12-17: „perfection."
+- 2026-12-23: „merke die auch für die nächsten episoden. wir wollen IMMER
+  wieder neue lustige sounds und ich wills nich immer wiecer sagen. da sollen
+  ein paar shcöne überraschungen kommen."
+- 2026-12-23: „warum rufst du elvenlabs für witzige sounds auf? Eigentlich
+  ist elevenlabs nur für voice gedacht"
+- 2026-12-23 (Predigt 010): „jetzt sind zu wenige sounds drin lange pausen
+  ohne sounds. der sound bei 50 is richtig scheisse und das philister lachen
+  sollte anders sein"
 
 ## Regeln
+
+- **Jede Episode braucht neue, lustige Sounds — Dauerregel, nicht jedes Mal
+  neu sagen lassen (2026-12-23).** Episode-übergreifend gilt: Pro Predigt
+  aktiv frische, witzige Cues besorgen/erfinden, nicht den Standard-Satz aus
+  dem Scaffold-`sfx/`-Ordner oder dieselben Cues der Vorepisode
+  wiederverwenden (jede Datei weiterhin höchstens einmal pro Episode). Dazu
+  gehören **ein paar schöne Überraschungen**: unerwartete Situationswitze und
+  alberne Lautmalereien passend zur Handlung (Tier-/Stimm-/Cartoon-Foley,
+  quietschende Gegenstände, trockene Zwischenrufe, absurde Kontraste), nicht
+  nur der naheliegende Standard-Cue. Kreative Quellen aktiv nutzen:
+  Openverse/Freesound (`tools/fetch-sfx.mjs`, CC0) oder eigene Aufbereitung
+  lizenzfreier Sounds; Vorschläge mit Begründung im Plan/Handoff festhalten,
+  damit der Mensch die Überraschung sieht. Mindestens die Hälfte der Cues soll
+  neu für die Episode sein.
+- **Sounddichte: keine langen Pausen ohne Cue (2026-12-23, Predigt 010).**
+  Der Mensch: „jetzt sind zu wenige sounds drin lange pausen ohne sounds."
+  Richtschnur: ca. 1 Cue pro Shot (rund 18–22 Cues bei 23 Shots), Lücken
+  zwischen Cues höchstens ~2–3 s, außer Shot 01 bleibt am Anfang ruhig. Auch
+  Zwischen-Shots bekommen einen kleinen Situations-Sound, nicht nur die
+  offensichtlichen Action-Shots.
+- **Cue-Auswahl streng prüfen (2026-12-23).** Ein generischer `sad-trombone`
+  bei ~50 s wurde abgelehnt („der sound bei 50 is richtig scheisse"); ein
+  Zwei-Männer-Lachen passte nicht zu „Die Philister lachten" („das philister
+  lachen sollte anders sein") → durch ein großes Gruppenlachen ersetzt. Bei
+  Menschenmengen echte Crowd-/Gruppen-Cues nehmen; traurige Klischees lieber
+  mit einem absurden, spezifischen Sound lösen.
+- **ElevenLabs ist ausschließlich für die Stimme da (2026-12-23).** SFX nie
+  über ElevenLabs/MCP generieren (auch nicht als „SFX“-Node) — der Mensch:
+  „warum rufst du elvenlabs für witzige sounds auf? Eigentlich ist elevenlabs
+  nur für voice gedacht." Neue Sounds ausschließlich über CC0/Freesound
+  (`tools/fetch-sfx.mjs`) oder lizenzfreie eigene Aufbereitung holen.
 
 - **Erster Sound = Witz des Hooks.** Ein Cartoon-`boing` trägt den Hook
   nicht. In V5 steckte im ersten Bild ein langer nasser Männerkuss (`kiss`).
