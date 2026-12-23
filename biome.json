@@ -11,6 +11,7 @@
       "!**/archive",
       "!**/.cache",
       "!**/build",
+      "!**/sets",
       "!**/.chrome-profiles",
       "!**/.secrets",
       "!**/.superpowers",

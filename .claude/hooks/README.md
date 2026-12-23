@@ -34,3 +34,9 @@ audited separately.
 
 Note: this hook only gates pushes executed through Claude Code's Bash or
 PowerShell tools. Manual pushes typed in a terminal are not intercepted.
+
+# Render Guard (PreToolUse hook)
+
+`render-guard.mjs` (same matcher) **denies** commands that start `blender.exe` directly. Too many Blenders at once took
+the whole computer down on 2026-12-22. `channels/pysio/tools/blender/guard.py` limits them for the whole machine; the hook
+only makes sure nobody goes around it. Allowed: `kit.py ...`, `guard.py blender ...`, `guard.py check ...`.

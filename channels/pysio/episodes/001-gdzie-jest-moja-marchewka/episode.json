@@ -1,0 +1,40 @@
+{
+  "number": "001",
+  "title": {
+    "pl": "Gdzie jest moja marchewka?",
+    "de": "Wo ist meine Karotte?",
+    "en": "Where is my carrot?"
+  },
+  "languages": [
+    "pl",
+    "de"
+  ],
+  "scenes": [
+    {
+      "folder": "00-weihnachtsbaum",
+      "title": "Der Weihnachtsbaum",
+      "dissolve": 0.8
+    },
+    {
+      "folder": "01-schlafzimmer",
+      "title": "Im Schlafzimmer"
+    },
+    {
+      "folder": "02-spielzimmer",
+      "title": "Im Spielzimmer"
+    },
+    {
+      "folder": "03-badezimmer",
+      "title": "Im Badezimmer"
+    },
+    {
+      "folder": "04-karotte-gefunden",
+      "title": "Die Karotte ist da",
+      "dissolve": 0.8
+    },
+    {
+      "folder": "05-abspann",
+      "title": "Abspann"
+    }
+  ]
+}

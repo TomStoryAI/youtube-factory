@@ -1,0 +1,278 @@
+"""What Pysio can do, ready to use in every scene: breathe, blink, talk, reach, hop, waddle, climb.
+
+Positions of arms are (elbow x, y, wrist x, y, direction of the mitten x, y) in units of his drawing; names ending in _L
+belong to the arm on the left of the picture. How the mitten is rolled follows from its direction (poses.natural); give
+"roll" only if he holds something. One hand to his face goes past his belly: pass BEFORE_L / BEFORE_R (where="front" all the way), then the
+mitten does not roll at all. Both arms up or out: pass SIDE_L / SIDE_R. Times are seconds. Tables are read with timing.tr().
+"""
+import math
+
+import numpy as np
+
+import acting as ac
+import poses as ps
+import props
+from acting import Body
+from timing import ease, mix, tr
+
+# ================================================================== usual arm positions
+REST_L, REST_R = (118, 652, 104, 748, .10, .99), (652, 648, 668, 744, -.06, 1.0)            # sitting, mittens beside him; draw with where="mid0", so that
+                                                                                            # the arms come out from behind the chest
+SIDE_L, SIDE_R = (92, 664, 56, 640, -.30, -.95), (700, 664, 726, 640, .30, -.95)            # both arms on the way up or down
+BEFORE_L, BEFORE_R = (74, 676, 176, 652, .97, -.24), (688, 676, 586, 652, -.97, -.24)       # one hand on the way to his face and back
+UP_L, UP_R = (98, 470, 66, 330, -.25, -.97), (660, 440, 700, 300, .30, -.95)                # big stretch
+OUT_L, OUT_R = (92, 640, 8, 560, -.86, -.50), (690, 636, 776, 548, .88, -.46)
+OFF_LC, CHEEK_L = (80, 648, 142, 508, .30, -.95), (92, 640, 170, 484, .45, -.89)            # beside the cheek, on the cheek
+OFF_RC, CHEEK_R = (712, 628, 628, 488, -.22, -.97), (700, 620, 596, 462, -.38, -.92)
+NEAR_N, NOSE = (712, 616, 592, 462, -.80, -.60), (700, 610, 556, 446, -.86, -.50)           # before and on the empty nose spot (thumb=-1)
+OPEN_L, OPEN_R = (104, 694, 236, 652, .62, -.78), (676, 690, 540, 640, -.62, -.78)          # empty mittens in front of him
+SHRUG_L, SHRUG_R = (92, 640, 48, 520, -.45, -.89), (680, 640, 724, 520, .48, -.88)
+BEG_L, BEG_R = (100, 664, 10, 590, -.72, -.70), (690, 664, 770, 588, .74, -.68)             # asking us: arms wide
+CHIN, POINT_UP = (688, 662, 536, 520, -.84, -.54), (668, 470, 676, 332, .10, -1)
+STAND_L, STAND_R = ac.hanging("L", 0)[1], ac.hanging("R", 0)[1]                             # standing, as at the start of waddle()
+FLY_L, FLY_R = (88, 540, 0, 470, -.80, -.60), (676, 530, 768, 456, .82, -.57)
+
+
+# ================================================================== small things that keep him alive
+def breath(t, every=2.6):
+    return math.sin(t * 2 * math.pi / every)
+
+
+def shut(t, times, long=.10):
+    """Is he blinking?"""
+    return any(b <= t < b + long for b in times)
+
+
+def three(a, b, c, k):
+    return mix(a, b, k) if k <= 1 else mix(b, c, k - 1)
+
+
+def hump(x, a, b):
+    return math.sin(math.pi * min(1.0, max(0.0, (x - a) / (b - a))))
+
+
+def pats(times, there, away, d=.13, hold=.16):
+    """Keys for patting: quick there, short rest, softer back. At 24 pictures a second not faster than d=.13."""
+    keys = []
+    for t0 in times:
+        keys += [(t0 - d, away), (t0, there), (t0 + hold, there), (t0 + hold + d + .05, away)]
+    return keys
+
+
+# ================================================================== talking
+VOWEL = {"a": (24, 25), "e": (26, 17), "i": (27, 11), "o": (17, 21), "u": (12, 14)}         # half width and height of the open mouth
+
+
+def mouth_at(t, talk, still):
+    """talk: [(from, to, vowel or "m")]. still: his mouth when he is silent."""
+    for a, b, v in talk:
+        if a <= t < b:
+            if v == "m":
+                return "hmm"
+            k = .55 + .45 * math.sin(math.pi * (t - a + .02) / (b - a + .04))
+            return ("talk", VOWEL[v][0] * (.8 + .2 * k), VOWEL[v][1] * k)
+    for (_, a, v), (b, _, _) in zip(talk, talk[1:]):           # between two syllables the lips stay half open: no flutter
+        if a <= t < b and b - a < .12 and v != "m":
+            return ("talk", VOWEL[v][0] * .92, VOWEL[v][1] * .58)
+    return still
+
+
+def nod(t, talk):
+    """A little nod on every syllable, 0 to .5."""
+    return sum(.5 * math.sin(math.pi * (t - a) / (b - a)) for a, b, v in talk if a <= t < b and v != "m")
+
+
+# ================================================================== hopping down from something
+class Hop:
+    """From a seat to the floor: crouch, push off, fly, land soft. a, b: picture points of his base."""
+
+    def __init__(self, a, b, start, land, size_a, size_b, high=540):
+        self.a, self.b, self.t0, self.t1, self.sa, self.sb, self.high = a, b, start, land, size_a, size_b, high
+
+    def fly(self, t):
+        return min(1.0, max(0.0, (t - self.t0) / (self.t1 - self.t0)))
+
+    def base(self, t):
+        f = self.fly(t)
+        x, y = mix(self.a, self.b, f)
+        return x, y - self.high * f * (1 - f) * (1 - .25 * f)
+
+    def size(self, t):
+        return mix(self.sa, self.sb, self.fly(t))
+
+    def squash(self, t):
+        a, b = self.t0, self.t1
+        return tr(t, [(a - .55, 0.0), (a - .12, .10), (a + .08, -.07, "out"), (b, -.04), (b + .17, .15, "out"), (b + .42, -.03), (b + .62, 0.0)])
+
+    def dip(self, t):
+        b = self.t1
+        return tr(t, [(b, 0.0), (b + .25, 18.0, "out"), (b + .50, -4.0), (b + .68, 0.0)])
+
+    def swing(self, t):
+        a, b = self.t0, self.t1
+        return tr(t, [(a, 0.0), (a + .2, .16), (b, -.10), (b + .2, .06), (b + .5, 0.0)])
+
+    def feet(self, t):
+        x = self.fly(t)
+        f = math.sin(math.pi * x)
+        return (mix(18, 20, x), 26 * f, .12 * f), (-6, 34 * f, .18 * f), max(0.0, 1 - 1.6 * x)
+
+    def arms(self, t):
+        """Both mittens push off beside him, fly up and come down."""
+        a, b = self.t0, self.t1
+        seat = Body(self.a, self.sa, -.09, .10)
+        k = tr(t, [(a, 0.0), (a + .34, 1.0), (b - .10, 1.0), (b + .25, 2.0)])
+        l = three(seat.held("L", (self.a[0] - 142, self.a[1] - 62), (-.25, .97), 1), FLY_L, STAND_L, k)
+        r = three(seat.held("R", (self.a[0] + 150, self.a[1] - 56), (.25, .97), -1), FLY_R, STAND_R, k)
+        return dict(side="L", a=l, where="mid0"), dict(side="R", a=r, where="mid0")
+
+
+# ================================================================== waddling
+def curve(points, n=40):
+    p = [np.array(q, float) for q in points]
+    p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]
+    c = [.5 * (2 * b + (c_ - a) * t + (2 * a - 5 * b + 4 * c_ - d) * t * t + (3 * b - a - 3 * c_ + d) * t ** 3)
+         for a, b, c_, d in zip(p, p[1:], p[2:], p[3:]) for t in np.linspace(0, 1, n, endpoint=False)]
+    return np.array(c + [p[-2]])
+
+
+class Way:
+    """A way over the floor of a room, in metres. view: name in props.VIEWS.
+
+    size: how big he is drawn (as in poses.py) when he stands at the picture point `at`; everywhere else it follows from the room.
+    """
+
+    def __init__(self, view, points, size, at, step=.32, time=.5):
+        self.view, self.time = view, time
+        self.k = size / props.on_floor(view, *props.floor_at(view, *at))[2]
+        self.p = curve(points)
+        self.s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(self.p, axis=0), axis=1))])
+        self.steps = round(self.s[-1] / step)
+        self.seconds = self.steps * time
+
+    def at(self, q):
+        """Floor point after q steps."""
+        s = min(1.0, max(0.0, q / self.steps)) * self.s[-1]
+        return np.array([np.interp(s, self.s, self.p[:, 0]), np.interp(s, self.s, self.p[:, 1])])
+
+    def px(self, xy):
+        return np.array(props.on_floor(self.view, *xy)[:2])
+
+    def size(self, xy):
+        return self.k * props.on_floor(self.view, *xy)[2]
+
+    def facing(self, begin=None, end=None):
+        """Where he looks at every twentieth of a step, in radians: 0 to us, + right, pi away. It follows the way he goes.
+
+        begin, end: the angle in which he stands before the first and after the last step (None: he is on his way).
+        Walking sideways he is shown half from the front: a pure profile only passes by while he turns.
+        """
+        n = self.steps * 20
+        p = np.array([self.at(i / 20) for i in range(n + 1)])
+        d = np.gradient(np.array([p[max(0, i - 6):i + 7].mean(0) for i in range(n + 1)]), axis=0)
+        h = np.degrees(np.unwrap(np.arctan2(d[:, 0], -d[:, 1])))
+        g = np.sign(h) * np.interp(np.abs(h), [0, 40, 80, 103, 113, 140, 180], [0, 26, 48, 58, 138, 160, 180])
+        q = np.arange(n + 1) / 20
+        if begin is not None:
+            g = np.where(q < .7, math.degrees(begin), g)
+        if end is not None:
+            g = np.where(q > self.steps - .7, math.degrees(end), g)
+        w = np.exp(-(np.arange(-24, 25) / 20 / .36) ** 2 / 2)
+        return np.radians(np.convolve(np.pad(g, 24, mode="edge"), w / w.sum(), mode="valid"))
+
+    def feet(self, q, body, ahead=.40):
+        """Shifts of both feet. A foot stands still while it carries him, then swings past the other one."""
+        shifts = []
+        for side in (0, 1):                      # left foot lands on even steps, right foot on odd ones
+            k = math.floor((q + side) / 2) * 2 - side          # last landing of this foot
+            x = q - k                            # 0..2 since then: stands for 1, swings for 1
+            where, up = (k + ahead, 0.0) if x < 1 else (k + ahead + 2 * ease(x - 1), math.sin(math.pi * (x - 1)))
+            x_, y_ = self.px(self.at(min(self.steps, max(0.0, where))))
+            here = body.local((x_, y_ - 12 * body.s / .66))
+            shifts.append((here[0] - ac.BASE[0], here[1] - ac.BASE[1] - 38 * up, (-.22 if side else .16) * up - body.lean))        # flat on the floor, however he rolls
+        return shifts
+
+
+def linger(t, begin, end, more):
+    """Time that runs slower from `begin` to `end`: that stretch lasts `more` seconds longer, softly in and out.
+
+    For a waddle() in which he turns half round: more than about 12 degrees from one picture to the next look like a cut."""
+    return t - more * ease((t - begin) / (end - begin + more))
+
+
+def waddle(M, way, t, begin=0.0, end=None, seed=15, gaze=None, blinks=(1.15,), mouth="smile", brows="up"):
+    """He waddles along `way`; t seconds after the first step. He rolls from foot to foot and looks where he goes.
+
+    begin, end: how he stands before and after (0: to us, None: he comes from or goes out of the picture), see Way.facing().
+    gaze: table over steps, else he looks ahead, once at us, ahead again. blinks: in steps.
+    """
+    q = min(t / way.time, way.steps)
+    key = begin, end
+    if key not in way.__dict__.setdefault("turns", {}):
+        way.turns[key] = way.facing(begin, end)
+    line = way.turns[key]
+    face_to = lambda x: float(np.interp(x * 20, np.arange(len(line)), line))
+    phi, look = face_to(q), face_to(q + .30)
+    at = way.at(max(0.0, q - .46 * math.sin(2 * math.pi * q) / (2 * math.pi)))        # he waits a little over each foot, then swings on
+    s, px = way.size(at), way.px(at)
+    ph = q * math.pi
+    live = (ease(q) if begin is not None else 1.0) * (ease(way.steps - q) if end is not None else 1.0)          # 0 while he still stands
+    side = -math.sin(ph + .30) * live                  # left foot carries him: he rolls to the left, then to the right
+    late = -math.sin(ph - .35) * live                  # head, scarf and bobble come after
+    c, sn = math.cos(phi), math.sin(phi)
+    roll = side * (1 if c >= 0 else -1) * max(.35, abs(c))
+    body = Body((px[0] + roll * 17 * s, px[1] - 12 * s / .66 - abs(math.sin(ph)) * 15 * live * s), s, .10 * roll + .045 * sn * live, .026 * math.cos(2 * ph) * live)
+    ac.ground(M, px[0], px[1], s)
+    feet = [(max(-78, min(78, x)) * live, max(-46, min(40, y)) * live, r * live) for x, y, r in way.feet(q, body)]
+    swing = 74 * math.sin(ph - .15) * live
+    look_ = tr(q, gaze or [(0, (9, -2)), (1.0, (9, -2)), (1.4, (0, -2)), (2.6, (0, -2)), (3.0, (8, -3))])
+    closed = any(b < q < b + .25 for b in blinks)
+    ac.turned(M, body, phi, (swing, -swing), head=.05 * live + .10 * late * max(.4, abs(c)) + .03 * (1 - live), shift=(6 * late, 0), face=dict(eyes="shut" if closed else "open", gaze=look_, brows=brows, mouth=mouth),
+              feet=feet, scarf=-.14 * late, seed=seed, bob=-16 * late, look=look)
+
+
+# ================================================================== climbing stairs, seen from behind
+# picture points and distance of the middle of each tread, and of the handrail above it (from set_bedroom.py)
+TREAD = [(872, 1113, 2.84), (868, 986, 3.08), (888, 879, 3.30), (930, 786, 3.50), (986, 706, 3.67), (1054, 634, 3.79), (1130, 567, 3.84), (1210, 500, 3.82), (1291, 432, 3.75), (1370, 357, 3.62), (1444, 273, 3.43)]
+RAIL = [(559, 851), (586, 726), (654, 631), (747, 556), (853, 494), (968, 438), (1089, 384), (1215, 326), (1345, 260), (1479, 180), (1600, 90)]
+
+
+def on_table(i, table):
+    i = min(max(i, 0.0), len(table) - 1.001)
+    return mix(table[int(i)], table[int(i) + 1], i - int(i))
+
+
+def climb(M, q, treads, rail, near=1.98, grab=.55, ahead=((0, 1.30), (3.0, 1.15), (5.0, .80), (8.0, .60)), seed=16):
+    """q steps up. treads: picture x, y and distance of the middle of each step; rail: the handrail above it.
+
+    near: his size times the distance. From step `grab` on he reaches forward on every step, takes the rail before him and pulls
+    himself up to it. ahead: how many steps before him his mitten takes the rail.
+    """
+    k, x = int(q), q - int(q)
+    first = k % 2                               # which foot goes first: they take turns
+    b = on_table(k + ease((x - .22) / .50), treads)            # the body follows the first foot
+    s = near / b[2]
+    sq = .035 * hump(x, 0, .24) - .03 * hump(x, .24, .64) + .045 * hump(x, .72, 1)
+    side = (1 if first else -1) * hump(x, 0, .9)
+    body = Body((b[0] + 9 * side, b[1] - 6), s, .085 * side + .03, sq)
+
+    def foot_on(i, up):
+        p = on_table(i, treads)
+        return (p[0] - body.base[0]) / s * .6, max(-120, min(46, (p[1] - body.base[1]) / s)) - up
+    lead = foot_on(k + ease(x / .42), 46 * hump(x, 0, .45))
+    trail = foot_on(k + ease((x - .48) / .38), 22 * hump(x, .48, .86))
+    fl, fr = (trail, lead) if first else (lead, trail)
+    ac.ground(M, b[0], b[1] + 6, s, .8)
+    # he goes up a winding stair: he turns to the right with it
+    phi = math.radians(tr(q, [(0, 182), (1.5, 172), (4.5, 150), (8.0, 128)]))
+    # first the mitten goes forward, then it stays on the rail while he comes up to it. From behind his right arm (R) is on the left.
+    h = on_table(k - 1 + ease((x + .06) / .34) + tr(q, ahead), rail)
+    shoulder = ac.hanging("R", phi)[0][:2]
+    w = body.local((h[0] - 6 * s / .6, h[1] + 34 * s / .6))
+    c, sn = math.cos(-body.lean), math.sin(-body.lean)
+    d = (.05 * c + 1.0 * sn, .05 * sn - 1.0 * c)          # the fingers reach over the rail
+    kk = min(1.0, max(.55, math.dist(w, shoulder) * 1.28 / 308))
+    e = ac.reach(shoulder, w, -1, 158 * kk, 150 * kk)
+    swing = 60 * math.sin(q * math.pi)
+    ac.turned(M, body, phi, (swing, -swing), (.75, .9), .05 + .06 * side, (8, -2 + 180 * max(0, sq)), feet=((fl[0], fl[1], 0), (fr[0], min(30, fr[1]), -.08)), seed=seed, bob=-12 * side,
+              hold={"R": ((*e, *w, *d), ps.natural("L", d), ease((q - grab) / .60))}, ahead=("R",))

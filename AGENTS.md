@@ -66,6 +66,8 @@ The wiki is the repo's memory. Before reading code or long docs:
   its command and reading the output.
 - Non-trivial changes: write or update a spec in `docs/superpowers/specs/` and a plan in
   `docs/superpowers/plans/`; implement test-first (`TDD`), keep `npm run check` green per commit.
+- Never start `blender.exe` directly: use `channels/pysio/tools/blender/guard.py` (or `kit.py`), which limits
+  how much runs at once. Unlimited parallel renders crashed the whole computer on 2026-12-22.
 - Architecture decisions are recorded as ADRs in `docs/architecture/decisions/`.
 - Before `git push`: follow `.claude/rules/git-push.md` (security review + audit gate).
 

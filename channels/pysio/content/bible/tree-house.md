@@ -12,7 +12,7 @@ und im Abspann (Rauszoom). Einen Hof mit Feuerwehrauto gibt es nicht. Das Feuerw
 **Spielzeug im Spielzimmer** (ersetzt das frühere rote Autko); darunter sitzt der grüne Dino.
 
 Die Referenzbilder liegen in `episodes/001-gdzie-jest-moja-marchewka/work/art/lookdev/raw/`
-(Gemini-Keyframes) und `episodes/001-gdzie-jest-moja-marchewka/work/references/`
+(Look-Referenzen) und `episodes/001-gdzie-jest-moja-marchewka/work/references/`
 (ElevenLabs-Uploads). Die verbindliche visuelle Fassung der Räume sind diese Bilder; wo ein
 Referenzbild einen alten Gegenstand zeigt (rotes Auto in `06-under-autko.jpg` / `03-bedroom-wide.jpg`,
 Außen-Feuerwehrauto in `11-firetruck-outside.jpg`), gilt für die neuen Startframes dieser Plan.
@@ -87,7 +87,7 @@ derselben Stelle im Osten/Nordosten.
 |---------|------|--------|---------|-------------------|
 | **Diele / Eingang** | Mitte | Haustür Süd; Tür West zum Bad; Tür Ost zur Küche; Treppenaufgang Nordost | zwei kleine Rundfenster Südwest und Südost (vorn, beidseits der Tür) | runde Holzwände, Fußmatte, Garderobenhaken, Blick zur Treppe; hier steht kein Spielzeug |
 | **Badezimmer** | Westen | runde Tür von der Diele (Ost) | großes Rundfenster West über der Badewanne | hellblaue Wandfliesen unten, Holz oben, Holzbalken; freistehende Badewanne auf Füßen links; Waschbecken mit rundem Spiegel rechts; Handtuch am Haken; Regal mit Badezimmer-Ente und Bürsten; **gestreifter Badematten-Läufer** (blau/rot/gelb, Fransen) mitten auf dem Boden; die gelbe Gummiente wohnt unter dem Läufer |
-| **Küche** | Osten (gegenüber dem Bad) | runde Tür von der Diele (West) | Rundfenster Ost (neben dem Kühlschrank) | runde Holzwände, warmer Holzboden, cremefarbene Kacheln hinter der Arbeitsfläche; **cremeweißer Retro-Kühlschrank** mit abgerundeten Ecken und rotem Griff an der Ostwand (links vom Fenster); Arbeitsplatte mit Spüle und kleinem Herd, Kessel und Topf; Regal mit Tassen, Tellern, Teekanne; kleiner Holztisch mit zwei Schemeln. **Im Kühlschrank:** Milchflasche, Butter, Käse, Marmeladenglas, Schale mit Beeren — **keine Karotten**. Kein Gemini-Referenzbild vorhanden; Startframe für Beat 09 neu erstellen |
+| **Küche** | Osten (gegenüber dem Bad) | runde Tür von der Diele (West) | Rundfenster Ost (neben dem Kühlschrank) | runde Holzwände, warmer Holzboden, cremefarbene Kacheln hinter der Arbeitsfläche; **cremeweißer Retro-Kühlschrank** mit abgerundeten Ecken und rotem Griff an der Ostwand (links vom Fenster); Arbeitsplatte mit Spüle und kleinem Herd, Kessel und Topf; Regal mit Tassen, Tellern, Teekanne; kleiner Holztisch mit zwei Schemeln. **Im Kühlschrank:** Milchflasche, Butter, Käse, Marmeladenglas, Schale mit Beeren — **keine Karotten**. Kein Referenzbild vorhanden; in Blender nach dieser Beschreibung bauen |
 | **Treppenhaus** | Nordosten | von der Diele | Rundfenster am Treppenabsatz | hölzerne Wendeltreppe nach oben (zum 1. OG = Schlafzimmer); Handlauf mit Balustern; hängende Laternen; Tannengirlande |
 
 ---
@@ -101,12 +101,11 @@ im Türbogen.
 
 | Bereich | Lage | Zugang | Fenster | Feste Einrichtung |
 |---------|------|--------|---------|-------------------|
-| **Schlafzimmer** | ganze Etage | runde Tür Ost zum Treppenabsatz (Treppe ↓ EG und ↑ Dachgeschoss) | großes vierteiliges Rundfenster Nord (Morgenhimmel, verschneite Tannen) | runde Holzwände und Holzboden, geschwungene Deckenbalken; Tannengirlande mit Zapfen; hängende Laterne in der Mitte; **Bett an der Westwand** (Kopfteil West/Südwest), Holzgestell mit Kugelknäufen, cremefarbene Decke, **riesiges flauschiges weißes Kissen** am Kopfende; runder Webteppich in der Mitte; Spielzeug-Ecke Südwesten: Holzbausteine, grüner Dino, Brettspiel (keine Schrift); Schneeflecken an den Wänden |
+| **Schlafzimmer** | ganze Etage | runde Tür Ost zum Treppenabsatz (Treppe ↓ EG und ↑ Dachgeschoss) | großes vierteiliges Rundfenster Nord (Morgenhimmel, verschneite Tannen) | runde Holzwände und Holzboden, geschwungene Deckenbalken; Tannengirlande mit Zapfen; hängende Laterne in der Mitte; **Bett an der Westwand** (Kopfteil West/Südwest), Holzgestell mit Kugelknäufen, cremefarbene Decke, **riesiges flauschiges weißes Kissen** am Kopfende; runder Webteppich in der Mitte; Spielzeug auf dem Boden verstreut: Bausteine mit Noppen, grüner Dino, **rotes Rutschauto** (rechts, beim Teppich); Schneeflecken an den Wänden |
 
-**Kontinuitäts-Korrektur Autko:** Das frühere rote *Autko* gibt es nicht mehr. Im Schlafzimmer
-steht keins (die Ecke rechts unten in `03-bedroom-wide.jpg` wird in den finalen Startframes
-ohne Auto gesetzt — dort bleiben Holzbausteine/Dino). Im Spielzimmer steht stattdessen das
-**rote Spielzeug-Feuerwehrauto**. Die Gemini-Referenzbilder selbst bleiben unverändert erhalten.
+**Rutschauto (geändert 2026-12-22, Nutzer):** Im **Schlafzimmer** steht wieder ein rotes Rutschauto, dazu liegen
+Bausteine und der Dino auf dem Boden. Alles ohne Marken, Logos und Schrift. Im **Spielzimmer** bleibt das
+**rote Spielzeug-Feuerwehrauto**.
 
 ---
 

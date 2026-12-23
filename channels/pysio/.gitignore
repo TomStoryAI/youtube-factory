@@ -16,9 +16,17 @@ episodes/*/work/audio/*/vo/raw/
 episodes/*/work/audio/*/vo/*.mp3
 
 # local art experiments (not in repo)
-episodes/*/work/art/aufstehen-proto/
-episodes/*/work/art/blender-poc/
-episodes/*/work/art/gemini-anim-poc/
-episodes/*/work/art/pilot-aufstehen/
 episodes/*/work/art/schlafzimmer-aufstehen/
-episodes/*/work/art/sprite-kit/
+
+# scenes: in git are script.md, scene.py, pictures.py and the timing of the voices (voice/*/*.json)
+episodes/*/film.*.mp4
+episodes/*/scenes/*/build/
+episodes/*/scenes/*/old/
+episodes/*/scenes/*/pictures/
+episodes/*/scenes/*/*.mp4
+episodes/*/scenes/*/voice/*/*.mp3
+episodes/*/scenes/*/voice/*/*.wav
+
+# rooms: pictures rendered from tools/blender (can be made again)
+sets/
+__pycache__/

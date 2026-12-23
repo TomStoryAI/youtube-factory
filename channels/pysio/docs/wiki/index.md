@@ -11,5 +11,9 @@ Plattformen, Context-Sparen) liegt im [YouTube-Factory-Wiki](../../../../wiki/in
 
 ## Produktion
 
-* [Produktions-Pipeline](production-pipeline.md) - Entscheidungslog und Ablauf der Pysio-Produktion
-* [Arbeitsanweisung 1080p-Sprite-Kit](instruction-pysio-1080p-sprite-kit.md) - Pysio-Keyframes/1080p-Sprite-Kit als Alternative zur Seedance-Pipeline
+* [Neue Pysio-Folge anfangen](new-episode.md) - **Hier anfangen:** was wann lesen, Ordner anlegen, was es schon gibt, bekannte Lücken, Lehren und Renderzeiten
+* [Pysio animieren in Blender](blender-animation.md) - Befehle, Überlastschutz, Regeln und Fehlerbilder beim Animieren
+* [Szenen-Baukasten](scene-kit.md) - Nachschlagen statt Code lesen: Bewegungen, Armhaltungen, Gesichter, Räume, Requisiten, Stimmen
+* [Räume bauen](blender-rooms.md) - Nur für ein neues Zimmer
+* [Produktions-Pipeline](production-pipeline.md) - Entscheidungslog; Geschichte, für die Arbeit nicht nötig
+* [Log](log.md) - Chronik dieses Wikis

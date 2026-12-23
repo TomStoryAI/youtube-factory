@@ -6,24 +6,19 @@ cel colours on the characters, gouache-painted backgrounds, warm earthy palette,
 noses and eyes, a twinkle of humour in every line. It is a style homage only: original
 characters, never Asterix, Obelix, Idéfix or any existing comic character, logo or lettering.
 
-## The method: Gemini look + Seedance start frames (ElevenLabs only)
+## The method: everything is built in Blender
 
-The old Remotion/code-puppet pipeline is archived and no longer used. Production runs exclusively
-through ElevenLabs:
+Since 2026-12-22 the pictures are made in Blender only: room, props and Pysio are 3D models, and a
+paint-and-ink look turns them into comic pages (guide: `docs/wiki/blender-animation.md`, code:
+`tools/blender/`). No image generator is used, and no drawing is cut out or pasted in.
 
-- **Look-dev keyframes (Gemini) = visual canon.** They define the inked character look, the
-  gouache/watercolour rooms and the palette. They are concept art, not final animation frames, and
-  contain known continuity deviations (see `pysio.md` and `tree-house.md`).
-- **Approved start frames = the per-shot art.** For every shot, a 16:9 start frame is built from the
-  look-dev references and the Pysio look-lock, corrected for continuity (4 coal buttons, 6-dot coal
-  mouth, one pillow, toy fire engine instead of the old car, no carrot where it should be hidden,
-  kitchen designed from the plan), and approved by the human before any video generation.
-- **One Seedance 2.5 clip per shot, start-frame-only.** Each clip shows one calm continuous action,
-  keeps the room, camera and Pysio's appearance from the start frame, and adds no dialogue audio in
-  the video model — voices, music, SFX, title and subtitles are added in post-production. Feeding an
-  extra character reference alongside the room caused drift in the Kling prototype and is avoided.
-- **One paper world.** Paper grain, light and palette stay consistent across start frames, clips and
-  the hand-lettered title card added in the edit.
+- **The look-dev pictures are a style target.** They show the inked character, the gouache rooms and
+  the palette. They are looked at, never used as an asset, and contain known continuity deviations
+  (see `pysio.md` and `tree-house.md`).
+- **One set, one puppet.** Each room is built once and Pysio is one rig, so he and his house look the
+  same in every shot and from every side.
+- **One paper world.** Paper grain, ink, light, palette and the ragged painted border are the same in
+  all scenes. Voices, music, SFX, title and subtitles are added in the edit.
 
 ## Approved look (G1, 2026-12-16)
 
@@ -72,58 +67,34 @@ cosy — never gloomy, never harsh contrast.
 
 ## Hard rules
 
-1. **No text of any kind in generated art** — no lettering, signage, logos or watermarks. The
+1. **No text of any kind in the pictures** — no lettering, signage, logos or watermarks. The
    only on-screen lettering is the hand-lettered title card and the subtitles, both added in
    post-production.
-2. **No extra characters in backgrounds.** The approved start frame defines Pysio, the room and the
-   interactive props for the whole clip. (Look-dev keyframes are concept art for review, not final
-   animation frames.)
-3. **Never name Asterix, Obelix, Idéfix, Uderzo or any existing comic in an image prompt.**
-   Describe the craft in the words above. No copyrighted reference scans are committed; the
-   style lives in this document.
+2. **No extra characters in backgrounds.** Only Pysio and the props the scene needs.
+3. **Homage, not a copy.** No character, logo or lettering from Asterix or any other existing comic, and
+   no copyrighted reference scans in the repo; the style lives in this document.
 4. **16:9 widescreen** (1920×1080 delivery; start frames composed in 16:9, at least 1920×1080
    when available). Keep the lower ~12 % and the outer edges free of critical detail for
    subtitles, clouds, sparks and title overlays.
 5. **No scary, loud or flashing imagery.** Faces are friendly; shadows are soft and blue; even
    the "problem" (the missing nose) is played for warmth and giggles.
 
-## The exact style suffix (image prompts)
-
-Every image prompt for Pysio ends with this text, verbatim (German prompts, as in look-dev):
-
-```
-STIL: handgezeichneter klassischer frankobelgischer Comic-Album-Stil der 1960er/70er Jahre — Tuschekonturen in warmem Schwarzbraun mit variierender Strichstärke, klare runde Formen, flächige leuchtende Farben bei den Figuren, Hintergründe wie mit Gouache und Aquarell auf Papier gemalt (sichtbare Papierstruktur, weiche Pinselränder), warme Erdtöne: Ocker, Ziegelrot, Tannengrün, Schneeweiß mit eisblauen Schatten, Karottenorange. Liebenswürdige karikaturistische Figuren mit großen Nasen und sehr ausdrucksstarken Augen. Kein 3D-Look, kein Digitalglanz, kein Neon. Bildformat Querformat 16:9 (widescreen). Keine Schrift, keine Buchstaben, keine Logos, kein Wasserzeichen.
-```
-
-English equivalent (for tools that prompt in English):
-
-```
-STYLE: hand-drawn classic Franco-Belgian comic album style of the 1960s/70s — warm sepia-black
-ink contours with varying line weight, clear rounded shapes, flat bright cel colours on the
-characters, backgrounds painted in gouache and watercolour on paper (visible paper grain, soft
-brush edges), warm earth palette of ochre, brick red, pine green, snow white with ice-blue
-shadows and carrot orange; friendly caricatured figures with big expressive eyes and noses.
-No 3D look, no digital gloss, no neon. 16:9 widescreen. No text, no letters, no logos, no
-watermark.
-```
-
 ## Rooms of the tree house
 
 | Room | Description |
 |------|-------------|
 | Tree exterior | Giant snowy Christmas tree in a winter forest at dawn; round cottage in the trunk with **three glowing round windows** (as in `02-tree-exterior-b.jpg`), round wooden door with wreath, chimney thread of smoke. Shown **only** in the intro (zoom in) and outro (zoom out) — no yard, no outdoor fire engine |
-| Bedroom | **1st floor (1. OG):** round warm wooden walls, pine garland, lantern, big round window north, small wooden bed on the west wall with cream blanket and huge fluffy white pillow, toys scattered (blocks, dino, board game — no car), round doorway east to the winding stairs (down to EG, up to the attic playroom) |
+| Bedroom | **1st floor (1. OG):** round warm wooden walls, pine garland, lantern, big round window north, small wooden bed on the west wall with cream blanket and huge fluffy white pillow, toys scattered (building bricks, dino, red ride-on car), round doorway east to the winding stairs (down to EG, up to the attic playroom) |
 | Stairs | Inside the trunk: winding wooden stairs connecting all three floors (EG hallway + bathroom + kitchen ↔ 1. OG bedroom ↔ attic playroom), warm lanterns, pine garlands, round window with snow |
 | Toy room / playroom | **Attic (top floor):** round room under the roof, colourful round rug, shelves of toys, **red toy fire engine** (not a bobby car), green toy dinosaur underneath it, wooden blocks, board game without readable writing, ball, basket |
 | Bathroom | **Ground floor (EG, west):** round room with pale-blue tiles, bathtub on feet, washbasin and round mirror, towel, shelf with bath toys, striped bath mat, yellow rubber duck under the mat |
-| Kitchen | **Ground floor (EG, east, opposite the bathroom):** round warm wooden walls, cream tiles behind the counter, round window east, cream/white vintage fridge with red handle on the east wall, counter with sink and little stove, shelf with cups/plates/teapot, small wooden table with two stools. Inside the fridge: milk, butter, cheese, jam, berries — no carrots. **No Gemini reference image yet — start frame to be created** |
+| Kitchen | **Ground floor (EG, east, opposite the bathroom):** round warm wooden walls, cream tiles behind the counter, round window east, cream/white vintage fridge with red handle on the east wall, counter with sink and little stove, shelf with cups/plates/teapot, small wooden table with two stools. Inside the fridge: milk, butter, cheese, jam, berries — no carrots. **No reference picture; built from this description.** |
 | Drawing corner | Nook in the attic playroom (not visited in Episode 1, kept for later episodes): small wooden table, cup of coloured pencils, crayons, white sheets, a child's wax-crayon drawing of an orange carrot |
 
 See `content/bible/tree-house.md` for the binding room layout and continuity rules.
 
 ## Look-dev versus production art
 
-Look-dev keyframes (Gemini) exist to choose the style, palette, Pysio's design and mood. They
-are **not** final frames and are not consistent in every detail (see the deviation list in
-`pysio.md`). Production uses approved, continuity-corrected start frames built from these
-references plus one Seedance 2.5 clip per shot (see `docs/wiki/production-pipeline.md`).
+The look-dev pictures exist to judge style, palette, Pysio's design and mood. They are **not** final
+frames and are not consistent in every detail (see the deviation list in `pysio.md`). Production
+pictures come from the Blender scenes, which follow the written rules in this folder.

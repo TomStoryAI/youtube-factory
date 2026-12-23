@@ -10,6 +10,12 @@
             "timeout": 15,
             "onFailure": "block",
             "statusMessage": "Checking security audit gate before push..."
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/render-guard.mjs\"",
+            "timeout": 15,
+            "statusMessage": "Checking for unguarded Blender starts..."
           }
         ]
       }

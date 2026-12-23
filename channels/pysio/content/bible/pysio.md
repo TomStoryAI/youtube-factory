@@ -8,10 +8,10 @@ friend. For a 2-year-old he is the child in the story: small, safe, funny, never
 > *Pitcher* or *Picher* — always the same snowman, always spelled **Pysio** in scripts,
 > subtitles and prompts.
 
-## Canonical visual reference (Gemini keyframes — binding)
+## Visual reference (style target)
 
-The Gemini look-dev keyframes are the visual canon. `01-portrait-b.jpg` (uploaded to
-ElevenLabs as `pysio-ref-1b.jpg`) is the **master Pysio reference**.
+The look-dev pictures show how Pysio should feel; the model that is actually used is the Blender rig
+in `tools/blender/pysio_rig.py`. `01-portrait-b.jpg` is the **master** for his look.
 
 | Reference | Shows |
 |-----------|-------|
@@ -27,7 +27,7 @@ ElevenLabs as `pysio-ref-1b.jpg`) is the **master Pysio reference**.
 | `10-stairs-peek.jpg` | On the winding stairs, hand on rail, noseless (shows bed + carrot behind him — do NOT reuse this angle in Beat 05) |
 | `12-thinking-bubbles.jpg` | Toy room, thinking bubbles (juice + potty); old red car in background, 3 buttons visible |
 
-> **Known deviations in the Gemini look-dev images — do NOT copy into final start frames.**
+> **Known deviations in the look-dev pictures — do NOT copy into scenes.**
 > The 12 keyframes are concept/style references, not consistent character sheets. Observed:
 > `06-under-autko.jpg` shows only 2 coal buttons, the old red ride-on car, and the green dino in
 > front of it instead of underneath; `07-bathroom.jpg` shows 3 buttons and a second yellow duck on
@@ -36,9 +36,9 @@ ElevenLabs as `pysio-ref-1b.jpg`) is the **master Pysio reference**.
 > shows the old red car and the carrot almost fully visible beside the pillow; `01-portrait-b.jpg`
 > draws the resting smile with 7 coal marks (6 clear dots plus one fused with the left dimple;
 > the lock is 6 dots); open-mouth images (`04`, `06`, `07`) omit the corner coal dots. **Binding for every final frame:** 4 coal buttons (2+2), 6-dot
-> coal mouth (outer dots stay visible when the mouth opens), one pillow, no car in the bedroom,
-> no car in the playroom (toy fire engine instead), no second duck, nose off in Beats 02–10 and
-> on again in Beat 11. `lookdev/_pysio.txt` has been corrected accordingly.
+> coal mouth (outer dots stay visible when the mouth opens), one pillow, a red ride-on car in the
+> bedroom but none in the playroom (toy fire engine instead), no second duck, nose off in Beats 02–10 and
+> on again in Beat 11.
 
 ## Design details (locked)
 
@@ -78,7 +78,7 @@ ElevenLabs as `pysio-ref-1b.jpg`) is the **master Pysio reference**.
   shading, no digital gloss.
 - One simple soft blue ground shadow underneath; no cast shadows on the body.
 
-## Movement and continuity rules (video generation)
+## Movement and continuity rules
 
 1. **Hands never appear out of nowhere.** Every action with hand contact starts with the
    mitten visibly gripping the object, then the object moves with the hand.
@@ -96,7 +96,7 @@ ElevenLabs as `pysio-ref-1b.jpg`) is the **master Pysio reference**.
 6. **Lip sync:** Pysio only moves his mouth on PYSIO lines; NARRATOR lines never move his
    mouth (he listens, looks at us, reacts).
 
-## Acting beats (prompt vocabulary)
+## Acting beats
 
 `sleep` (breathing bob) · `wake` (eyes open, double blink) · `yawnStretch` (big yawn, arms up)
 · `pullBlanket` (hand grips and pulls the blanket) · `sitUp` · `touchFaceSlow` (pat cheeks,
@@ -134,8 +134,8 @@ child-like voice. Key lines are short and musical; his refrain „Marchewko, gdz
 - Beat 08: after the duck he gets the idea **„Moment... Karotten sind normalerweise im Kühlschrank!“**
   and hurries next door into the **kitchen (EG east)**.
 - Beat 09: in the kitchen he opens the **fridge** (red handle, visible mitten grip) — milk, butter,
-  cheese, jam, berries, **no carrots** — and says „Im Kühlschrank? Auch nicht!“. No Gemini kitchen
-  reference exists yet; the start frame must be created.
+  cheese, jam, berries, **no carrots** — and says „Im Kühlschrank? Auch nicht!“. There is no reference
+  picture of the kitchen; it is built from the description in `tree-house.md`.
 - Beat 10: back in the bedroom he says „Die muss hier sein... die muss doch hier sein! Wo ist
   meine Karotte?" before lifting the pillow and finding the carrot — just as in the sleeping scene.
 - Motivation bridges (V4): Beat 07 „Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w
@@ -144,14 +144,9 @@ child-like voice. Key lines are short and musical; his refrain „Marchewko, gdz
   gesucht? In meinem Bett!“.
 - Beat 11: carrot boop + goodbye. Beat 12: exterior slow zoom-out.
 
-## Rules for image and video prompts
+## Rules for every scene
 
-- Always describe Pysio with the character block in `lookdev/_pysio.txt` (or the German
-  translation) and refer to the master reference image. When he is missing his nose, say it
-  explicitly: *„PYSIO HAT KEINE KAROTTENNASE — an der Stelle der Nase nur glatter weißer
-  Schnee."*
-- Keep the pose, framing and background different per beat; Pysio stays the same.
-- Every clip starts from a **freigegebenes Startbild**; first frames are built from the room
-  and Pysio references and must preserve room, furniture, palette and Pysio's look.
+- Use the one Pysio rig; never build a second version of him for a single shot.
+- Without his nose the face is only smooth white snow.
 - Room layout, doors, windows and fixed furniture follow `content/bible/tree-house.md`.
-- Look-dev keyframes show Pysio; final video clips follow the same style and palette.
+- Pose, framing and background change per beat; Pysio, his hat, scarf and mittens stay the same.

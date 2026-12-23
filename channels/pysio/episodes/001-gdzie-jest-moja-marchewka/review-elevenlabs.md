@@ -1,5 +1,9 @@
 # Episode 001 — Kritisches Review vor der ElevenLabs-Produktion
 
+> **Überholt seit 2026-12-22:** Die Bilder entstehen jetzt komplett in Blender
+> (`docs/wiki/blender-animation.md`). Dieses Review betrifft nur noch den alten Videoweg;
+> `lookdev/_pysio.txt` und die Sprite-Kit-Anleitung sind archiviert.
+
 **Stand:** 2026-12-18 · **Geprüfter Stand:** V4 (Commit `227e709`, Dokument-Fixes `a3f823a`)  
 **Scope:** Storyboard, Skript, Sprechtexte, Bibeln, Referenzbilder, HTML, ElevenLabs-Machbarkeit  
 **Ausgaben:** **0 €** · **keine ElevenLabs-Generierungen oder -Toolaufrufe** · nur lesende Prüfung und Dokument-Korrekturen
@@ -15,7 +19,7 @@ wortgetreu synchron, und die 12 Beats summieren sich exakt auf 3:53. Für den St
 Produktion fehlen aber noch:
 
 1. vier Regie-/Handphysik-Widersprüche (Beat 05, 08D, 10C→10D),
-2. ein verbindlicher Umgang mit den Look-Lock-Abweichungen der Gemini-Lookdev-Bilder,
+2. ein verbindlicher Umgang mit den Look-Lock-Abweichungen der Lookdev-Bilder,
 3. die Küche als komplett neuer Raum ohne Referenzbild,
 4. Stimmen-Casting, Lip-Sync-Entscheidung PL/DE, Startframes, 1080p-Test und Budgetrahmen.
 
@@ -82,7 +86,7 @@ Spielzimmer · Wendeltreppe Ost/Nordost. Kein Keller, kein Hof.
   relevant, vor späterer Folge klären.
 
 **Weiter offen / visuell:**
-- **Küche (Beat 09) hat kein Gemini-Referenzbild.** Startframes 09A–09D (inkl. Kühlschrank-Innenraum
+- **Küche (Beat 09) hat kein Referenzbild.** Startframes 09A–09D (inkl. Kühlschrank-Innenraum
   mit Milch, Butter, Käse, Marmelade, Beeren, keine Karotten) müssen neu gestaltet und freigegeben
   werden.
 - **Badezimmer-Referenz 07** zeigt eine zweite gelbe Ente im Regal – nimmt dem Gag „Ente unter dem
@@ -106,7 +110,7 @@ Spielzimmer · Wendeltreppe Ost/Nordost. Kein Keller, kein Hof.
 - Griffe an Feuerwehrauto (beide Fäustlinge), Badematte (beide), Kissen (beide Ecken),
   Kühlschrankgriff (rechter Fäustling) sind beschrieben.
 
-**Abweichungen in den Gemini-Lookdev-Bildern (dokumentiert in `content/bible/pysio.md`):**
+**Abweichungen in den Lookdev-Bildern (dokumentiert in `content/bible/pysio.md`):**
 
 | Referenz | Abweichung |
 |---|---|
@@ -185,7 +189,7 @@ bezahlten Generierung:
   (Decke/Hand).
 - **Gedankenblasen:** Beat 04 (Spielzimmer), Beat 07 (Saft + Töpfchen), Beat 08E (Kühlschrank),
   Beat 09D (Bett), Beat 07D (Badezimmer-Erinnerung). Empfehlung: als separate Still-Inserts
-  (Gemini/Nano Banana, ohne Text) produzieren und in der Nachbearbeitung einblenden statt sie in
+  (in Blender, ohne Text) produzieren und in der Nachbearbeitung einblenden statt sie in
   Seedance zu prompten.
 - **Seedance-Drift:** Startframe-only ist stabiler als zwei Referenzen (Kling-Prototyp driftete).
   Trotzdem muss jeder Clip geprüft werden auf: 4 Knöpfe, 6 Mundpunkte, Nase, kein Auto, keine
