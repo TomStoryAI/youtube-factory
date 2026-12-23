@@ -1,0 +1,945 @@
+[
+  {
+    "text": "Deine Zunge schmeckt",
+    "startMs": 0,
+    "endMs": 1130,
+    "tokens": [
+      {
+        "text": "Deine",
+        "startMs": 0,
+        "endMs": 310
+      },
+      {
+        "text": "Zunge",
+        "startMs": 310,
+        "endMs": 620
+      },
+      {
+        "text": "schmeckt",
+        "startMs": 620,
+        "endMs": 1130
+      }
+    ]
+  },
+  {
+    "text": "nur fünf Dinge. Den",
+    "startMs": 1130,
+    "endMs": 2280,
+    "tokens": [
+      {
+        "text": "nur",
+        "startMs": 1130,
+        "endMs": 1310
+      },
+      {
+        "text": "fünf",
+        "startMs": 1310,
+        "endMs": 1630
+      },
+      {
+        "text": "Dinge.",
+        "startMs": 1630,
+        "endMs": 2000
+      },
+      {
+        "text": "Den",
+        "startMs": 2130,
+        "endMs": 2280
+      }
+    ]
+  },
+  {
+    "text": "Rest riechst",
+    "startMs": 2280,
+    "endMs": 3270,
+    "tokens": [
+      {
+        "text": "Rest",
+        "startMs": 2280,
+        "endMs": 2640
+      },
+      {
+        "text": "riechst",
+        "startMs": 2650,
+        "endMs": 3270
+      }
+    ]
+  },
+  {
+    "text": "du. Augen",
+    "startMs": 3270,
+    "endMs": 4060,
+    "tokens": [
+      {
+        "text": "du.",
+        "startMs": 3270,
+        "endMs": 3500
+      },
+      {
+        "text": "Augen",
+        "startMs": 3610,
+        "endMs": 4060
+      }
+    ]
+  },
+  {
+    "text": "zu, Nase",
+    "startMs": 4060,
+    "endMs": 4940,
+    "tokens": [
+      {
+        "text": "zu,",
+        "startMs": 4060,
+        "endMs": 4500
+      },
+      {
+        "text": "Nase",
+        "startMs": 4500,
+        "endMs": 4940
+      }
+    ]
+  },
+  {
+    "text": "zu: Apfel oder",
+    "startMs": 4940,
+    "endMs": 6060,
+    "tokens": [
+      {
+        "text": "zu:",
+        "startMs": 4940,
+        "endMs": 5350
+      },
+      {
+        "text": "Apfel",
+        "startMs": 5350,
+        "endMs": 5740
+      },
+      {
+        "text": "oder",
+        "startMs": 5740,
+        "endMs": 6060
+      }
+    ]
+  },
+  {
+    "text": "Kartoffel du",
+    "startMs": 6060,
+    "endMs": 6910,
+    "tokens": [
+      {
+        "text": "Kartoffel",
+        "startMs": 6060,
+        "endMs": 6800
+      },
+      {
+        "text": "du",
+        "startMs": 6860,
+        "endMs": 6910
+      }
+    ]
+  },
+  {
+    "text": "schmeckst kaum einen",
+    "startMs": 6910,
+    "endMs": 7890,
+    "tokens": [
+      {
+        "text": "schmeckst",
+        "startMs": 6910,
+        "endMs": 7400
+      },
+      {
+        "text": "kaum",
+        "startMs": 7400,
+        "endMs": 7610
+      },
+      {
+        "text": "einen",
+        "startMs": 7620,
+        "endMs": 7890
+      }
+    ]
+  },
+  {
+    "text": "Unterschied. Deine",
+    "startMs": 7890,
+    "endMs": 8950,
+    "tokens": [
+      {
+        "text": "Unterschied.",
+        "startMs": 7890,
+        "endMs": 8700
+      },
+      {
+        "text": "Deine",
+        "startMs": 8790,
+        "endMs": 8950
+      }
+    ]
+  },
+  {
+    "text": "Zunge kennt nur fünf",
+    "startMs": 8950,
+    "endMs": 9880,
+    "tokens": [
+      {
+        "text": "Zunge",
+        "startMs": 8950,
+        "endMs": 9210
+      },
+      {
+        "text": "kennt",
+        "startMs": 9210,
+        "endMs": 9470
+      },
+      {
+        "text": "nur",
+        "startMs": 9470,
+        "endMs": 9620
+      },
+      {
+        "text": "fünf",
+        "startMs": 9620,
+        "endMs": 9880
+      }
+    ]
+  },
+  {
+    "text": "Geschmäcker:",
+    "startMs": 9880,
+    "endMs": 10560,
+    "tokens": [
+      {
+        "text": "Geschmäcker:",
+        "startMs": 9880,
+        "endMs": 10560
+      }
+    ]
+  },
+  {
+    "text": "süß, sauer,",
+    "startMs": 10770,
+    "endMs": 11830,
+    "tokens": [
+      {
+        "text": "süß,",
+        "startMs": 10770,
+        "endMs": 11250
+      },
+      {
+        "text": "sauer,",
+        "startMs": 11330,
+        "endMs": 11830
+      }
+    ]
+  },
+  {
+    "text": "salzig,",
+    "startMs": 11910,
+    "endMs": 12480,
+    "tokens": [
+      {
+        "text": "salzig,",
+        "startMs": 11910,
+        "endMs": 12480
+      }
+    ]
+  },
+  {
+    "text": "bitter, umami.",
+    "startMs": 12670,
+    "endMs": 13710,
+    "tokens": [
+      {
+        "text": "bitter,",
+        "startMs": 12670,
+        "endMs": 13280
+      },
+      {
+        "text": "umami.",
+        "startMs": 13280,
+        "endMs": 13710
+      }
+    ]
+  },
+  {
+    "text": "Das meiste ist",
+    "startMs": 14070,
+    "endMs": 14870,
+    "tokens": [
+      {
+        "text": "Das",
+        "startMs": 14070,
+        "endMs": 14210
+      },
+      {
+        "text": "meiste",
+        "startMs": 14220,
+        "endMs": 14650
+      },
+      {
+        "text": "ist",
+        "startMs": 14660,
+        "endMs": 14870
+      }
+    ]
+  },
+  {
+    "text": "Aroma.",
+    "startMs": 14880,
+    "endMs": 15300,
+    "tokens": [
+      {
+        "text": "Aroma.",
+        "startMs": 14880,
+        "endMs": 15300
+      }
+    ]
+  },
+  {
+    "text": "Es steigt beim Kauen",
+    "startMs": 15540,
+    "endMs": 16460,
+    "tokens": [
+      {
+        "text": "Es",
+        "startMs": 15540,
+        "endMs": 15610
+      },
+      {
+        "text": "steigt",
+        "startMs": 15610,
+        "endMs": 15950
+      },
+      {
+        "text": "beim",
+        "startMs": 15950,
+        "endMs": 16170
+      },
+      {
+        "text": "Kauen",
+        "startMs": 16180,
+        "endMs": 16460
+      }
+    ]
+  },
+  {
+    "text": "durch den Rachen in",
+    "startMs": 16460,
+    "endMs": 17350,
+    "tokens": [
+      {
+        "text": "durch",
+        "startMs": 16460,
+        "endMs": 16740
+      },
+      {
+        "text": "den",
+        "startMs": 16740,
+        "endMs": 16910
+      },
+      {
+        "text": "Rachen",
+        "startMs": 16910,
+        "endMs": 17230
+      },
+      {
+        "text": "in",
+        "startMs": 17250,
+        "endMs": 17350
+      }
+    ]
+  },
+  {
+    "text": "deine Nase.",
+    "startMs": 17350,
+    "endMs": 17890,
+    "tokens": [
+      {
+        "text": "deine",
+        "startMs": 17350,
+        "endMs": 17630
+      },
+      {
+        "text": "Nase.",
+        "startMs": 17630,
+        "endMs": 17890
+      }
+    ]
+  },
+  {
+    "text": "Dort lösen die",
+    "startMs": 18210,
+    "endMs": 18930,
+    "tokens": [
+      {
+        "text": "Dort",
+        "startMs": 18210,
+        "endMs": 18360
+      },
+      {
+        "text": "lösen",
+        "startMs": 18360,
+        "endMs": 18740
+      },
+      {
+        "text": "die",
+        "startMs": 18740,
+        "endMs": 18930
+      }
+    ]
+  },
+  {
+    "text": "Duftstoffe ein",
+    "startMs": 18930,
+    "endMs": 19760,
+    "tokens": [
+      {
+        "text": "Duftstoffe",
+        "startMs": 18930,
+        "endMs": 19570
+      },
+      {
+        "text": "ein",
+        "startMs": 19570,
+        "endMs": 19760
+      }
+    ]
+  },
+  {
+    "text": "Signal aus",
+    "startMs": 19760,
+    "endMs": 20390,
+    "tokens": [
+      {
+        "text": "Signal",
+        "startMs": 19760,
+        "endMs": 20150
+      },
+      {
+        "text": "aus",
+        "startMs": 20150,
+        "endMs": 20390
+      }
+    ]
+  },
+  {
+    "text": "dein Gehirn sagt:",
+    "startMs": 20660,
+    "endMs": 21500,
+    "tokens": [
+      {
+        "text": "dein",
+        "startMs": 20660,
+        "endMs": 20900
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 20900,
+        "endMs": 21350
+      },
+      {
+        "text": "sagt:",
+        "startMs": 21350,
+        "endMs": 21500
+      }
+    ]
+  },
+  {
+    "text": "Apfel.",
+    "startMs": 21780,
+    "endMs": 22180,
+    "tokens": [
+      {
+        "text": "Apfel.",
+        "startMs": 21780,
+        "endMs": 22180
+      }
+    ]
+  },
+  {
+    "text": "In einer Hirn-Studie",
+    "startMs": 22560,
+    "endMs": 23680,
+    "tokens": [
+      {
+        "text": "In",
+        "startMs": 22560,
+        "endMs": 22640
+      },
+      {
+        "text": "einer",
+        "startMs": 22640,
+        "endMs": 22990
+      },
+      {
+        "text": "Hirn-Studie",
+        "startMs": 22990,
+        "endMs": 23680
+      }
+    ]
+  },
+  {
+    "text": "mit 25 Personen",
+    "startMs": 23790,
+    "endMs": 24900,
+    "tokens": [
+      {
+        "text": "mit",
+        "startMs": 23790,
+        "endMs": 23900
+      },
+      {
+        "text": "25",
+        "startMs": 23900,
+        "endMs": 24320
+      },
+      {
+        "text": "Personen",
+        "startMs": 24320,
+        "endMs": 24900
+      }
+    ]
+  },
+  {
+    "text": "lösten Gerüche fast",
+    "startMs": 24900,
+    "endMs": 25900,
+    "tokens": [
+      {
+        "text": "lösten",
+        "startMs": 24900,
+        "endMs": 25270
+      },
+      {
+        "text": "Gerüche",
+        "startMs": 25270,
+        "endMs": 25650
+      },
+      {
+        "text": "fast",
+        "startMs": 25750,
+        "endMs": 25900
+      }
+    ]
+  },
+  {
+    "text": "dasselbe Muster aus",
+    "startMs": 25900,
+    "endMs": 27000,
+    "tokens": [
+      {
+        "text": "dasselbe",
+        "startMs": 25900,
+        "endMs": 26310
+      },
+      {
+        "text": "Muster",
+        "startMs": 26310,
+        "endMs": 26700
+      },
+      {
+        "text": "aus",
+        "startMs": 26700,
+        "endMs": 27000
+      }
+    ]
+  },
+  {
+    "text": "wie Süßes oder",
+    "startMs": 27000,
+    "endMs": 27920,
+    "tokens": [
+      {
+        "text": "wie",
+        "startMs": 27000,
+        "endMs": 27200
+      },
+      {
+        "text": "Süßes",
+        "startMs": 27200,
+        "endMs": 27660
+      },
+      {
+        "text": "oder",
+        "startMs": 27670,
+        "endMs": 27920
+      }
+    ]
+  },
+  {
+    "text": "Herzhaftes.",
+    "startMs": 27920,
+    "endMs": 28570,
+    "tokens": [
+      {
+        "text": "Herzhaftes.",
+        "startMs": 27920,
+        "endMs": 28570
+      }
+    ]
+  },
+  {
+    "text": "Dein Gehirn hält den",
+    "startMs": 28880,
+    "endMs": 29790,
+    "tokens": [
+      {
+        "text": "Dein",
+        "startMs": 28880,
+        "endMs": 29020
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 29020,
+        "endMs": 29340
+      },
+      {
+        "text": "hält",
+        "startMs": 29340,
+        "endMs": 29620
+      },
+      {
+        "text": "den",
+        "startMs": 29620,
+        "endMs": 29790
+      }
+    ]
+  },
+  {
+    "text": "Geruch für Geschmack",
+    "startMs": 29790,
+    "endMs": 30740,
+    "tokens": [
+      {
+        "text": "Geruch",
+        "startMs": 29790,
+        "endMs": 30050
+      },
+      {
+        "text": "für",
+        "startMs": 30170,
+        "endMs": 30340
+      },
+      {
+        "text": "Geschmack",
+        "startMs": 30340,
+        "endMs": 30740
+      }
+    ]
+  },
+  {
+    "text": "und verortet ihn im",
+    "startMs": 30970,
+    "endMs": 32060,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 30970,
+        "endMs": 31120
+      },
+      {
+        "text": "verortet",
+        "startMs": 31120,
+        "endMs": 31700
+      },
+      {
+        "text": "ihn",
+        "startMs": 31700,
+        "endMs": 31920
+      },
+      {
+        "text": "im",
+        "startMs": 31920,
+        "endMs": 32060
+      }
+    ]
+  },
+  {
+    "text": "Mund. Die",
+    "startMs": 32060,
+    "endMs": 32740,
+    "tokens": [
+      {
+        "text": "Mund.",
+        "startMs": 32060,
+        "endMs": 32600
+      },
+      {
+        "text": "Die",
+        "startMs": 32620,
+        "endMs": 32740
+      }
+    ]
+  },
+  {
+    "text": "Zungenkarte aus der",
+    "startMs": 32780,
+    "endMs": 33730,
+    "tokens": [
+      {
+        "text": "Zungenkarte",
+        "startMs": 32780,
+        "endMs": 33390
+      },
+      {
+        "text": "aus",
+        "startMs": 33390,
+        "endMs": 33520
+      },
+      {
+        "text": "der",
+        "startMs": 33580,
+        "endMs": 33730
+      }
+    ]
+  },
+  {
+    "text": "Schule? Falsch.",
+    "startMs": 33730,
+    "endMs": 34820,
+    "tokens": [
+      {
+        "text": "Schule?",
+        "startMs": 33730,
+        "endMs": 34300
+      },
+      {
+        "text": "Falsch.",
+        "startMs": 34350,
+        "endMs": 34820
+      }
+    ]
+  },
+  {
+    "text": "Jede Zunge schmeckt",
+    "startMs": 35020,
+    "endMs": 36000,
+    "tokens": [
+      {
+        "text": "Jede",
+        "startMs": 35020,
+        "endMs": 35140
+      },
+      {
+        "text": "Zunge",
+        "startMs": 35140,
+        "endMs": 35490
+      },
+      {
+        "text": "schmeckt",
+        "startMs": 35490,
+        "endMs": 36000
+      }
+    ]
+  },
+  {
+    "text": "überall.",
+    "startMs": 36140,
+    "endMs": 36680,
+    "tokens": [
+      {
+        "text": "überall.",
+        "startMs": 36140,
+        "endMs": 36680
+      }
+    ]
+  },
+  {
+    "text": "Der Trick: Nase",
+    "startMs": 37010,
+    "endMs": 38000,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 37010,
+        "endMs": 37110
+      },
+      {
+        "text": "Trick:",
+        "startMs": 37110,
+        "endMs": 37700
+      },
+      {
+        "text": "Nase",
+        "startMs": 37700,
+        "endMs": 38000
+      }
+    ]
+  },
+  {
+    "text": "zuhalten,",
+    "startMs": 38000,
+    "endMs": 38690,
+    "tokens": [
+      {
+        "text": "zuhalten,",
+        "startMs": 38000,
+        "endMs": 38690
+      }
+    ]
+  },
+  {
+    "text": "kauen,",
+    "startMs": 38850,
+    "endMs": 39310,
+    "tokens": [
+      {
+        "text": "kauen,",
+        "startMs": 38850,
+        "endMs": 39310
+      }
+    ]
+  },
+  {
+    "text": "dann auf der",
+    "startMs": 39510,
+    "endMs": 40430,
+    "tokens": [
+      {
+        "text": "dann",
+        "startMs": 39510,
+        "endMs": 39840
+      },
+      {
+        "text": "auf",
+        "startMs": 39840,
+        "endMs": 40300
+      },
+      {
+        "text": "der",
+        "startMs": 40300,
+        "endMs": 40430
+      }
+    ]
+  },
+  {
+    "text": "Apfel kommt",
+    "startMs": 40480,
+    "endMs": 41080,
+    "tokens": [
+      {
+        "text": "Apfel",
+        "startMs": 40480,
+        "endMs": 40780
+      },
+      {
+        "text": "kommt",
+        "startMs": 40780,
+        "endMs": 41080
+      }
+    ]
+  },
+  {
+    "text": "zurück. Wenn dein",
+    "startMs": 41080,
+    "endMs": 42220,
+    "tokens": [
+      {
+        "text": "zurück.",
+        "startMs": 41080,
+        "endMs": 41700
+      },
+      {
+        "text": "Wenn",
+        "startMs": 41720,
+        "endMs": 41960
+      },
+      {
+        "text": "dein",
+        "startMs": 41960,
+        "endMs": 42220
+      }
+    ]
+  },
+  {
+    "text": "Essen wieder fad",
+    "startMs": 42220,
+    "endMs": 43415,
+    "tokens": [
+      {
+        "text": "Essen",
+        "startMs": 42220,
+        "endMs": 42530
+      },
+      {
+        "text": "wieder",
+        "startMs": 42530,
+        "endMs": 42930
+      },
+      {
+        "text": "fad",
+        "startMs": 42930,
+        "endMs": 43415
+      }
+    ]
+  },
+  {
+    "text": "schmeckt frag nicht",
+    "startMs": 43415,
+    "endMs": 44510,
+    "tokens": [
+      {
+        "text": "schmeckt",
+        "startMs": 43415,
+        "endMs": 43900
+      },
+      {
+        "text": "frag",
+        "startMs": 43970,
+        "endMs": 44170
+      },
+      {
+        "text": "nicht",
+        "startMs": 44170,
+        "endMs": 44510
+      }
+    ]
+  },
+  {
+    "text": "deine Zunge.",
+    "startMs": 44510,
+    "endMs": 45400,
+    "tokens": [
+      {
+        "text": "deine",
+        "startMs": 44510,
+        "endMs": 44850
+      },
+      {
+        "text": "Zunge.",
+        "startMs": 44850,
+        "endMs": 45400
+      }
+    ]
+  },
+  {
+    "text": "Frag deine",
+    "startMs": 45410,
+    "endMs": 46230,
+    "tokens": [
+      {
+        "text": "Frag",
+        "startMs": 45410,
+        "endMs": 45730
+      },
+      {
+        "text": "deine",
+        "startMs": 45780,
+        "endMs": 46230
+      }
+    ]
+  },
+  {
+    "text": "Nase.",
+    "startMs": 46230,
+    "endMs": 46840,
+    "tokens": [
+      {
+        "text": "Nase.",
+        "startMs": 46230,
+        "endMs": 46840
+      }
+    ]
+  }
+]

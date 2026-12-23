@@ -18,7 +18,7 @@ sources:
     resource: repo:channels/wissens-walter/docs/wiki/format-strategy.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T15:40:51Z"
+  at: "2026-12-23T09:40:00Z"
 status: draft
 ---
 
@@ -35,7 +35,8 @@ hält die Bestandsaufnahme, die Archetypen für Abwechslung und die Loop-Nähte 
 | 001 Tür-Effekt | „Na dann gehe ich mal wieder durch die Tür und … Du bist nicht vergesslich. Schuld ist die Tür." | „Du bist nicht vergesslich. Schuld ist die Tür." (8 W.) | Konträre Behauptung, 2. Person | „Na dann … ich mal wieder …" (~6 W.) | Auftakt ⇄ „Es war die Tür." | 140 Views / 7 Likes |
 | 002 Ohrwurm | „Na dann kaue ich mal wieder Kaugummi und … Last Christmas ist nicht in deinem Kopf. Du bist in seinem." | „Last Christmas ist nicht in deinem Kopf. Du bist in seinem." (9 W.) | Konträre Behauptung, Wortspiel | gleiche Formel (~5 W.) | Auftakt ⇄ „Also: Kaugummi raus." | 32 Views / 1 Like |
 | 003 Capsaicin | „Na dann beiße ich mal wieder in die Chili und … Chili brennt nicht. Dein Gehirn glaubt das nur." | „Chili brennt nicht. Dein Gehirn glaubt das nur." (8 W.) | Konträre Behauptung | gleiche Formel (~9 W.) | Auftakt ⇄ „Also: Milch." | veröffentlicht 2026-12-22 (Zahlen offen) |
-| 004 Geschmack (v2) | „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." | identisch (10 W.) | Konträre Behauptung, ab Frame 0 | **kein Lead-in mehr** | Antwort-Echo: „… Frag deine Nase." → „… Den Rest riechst du." | Entwurf, wartet auf G1 |
+| 004 Geschmack (v2) | „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." | identisch (10 W.) | Konträre Behauptung, ab Frame 0 | **kein Lead-in mehr** | Antwort-Echo: „… Frag deine Nase." → „… Den Rest riechst du." | veröffentlicht 2026-12-23 |
+| 005 Selbstkitzeln (Entwurf) | „Kitzel dich selbst. Es kitzelt nicht." | identisch (6 W.) | Kommando / Selbsttest, ab Frame 0 | kein Lead-in | Kommando-Loop: „… Also: Kitzel jemand anderen." → „Kitzel dich selbst. Es kitzelt nicht." | Entwurf, wartet auf G1 |
 
 ## Diagnose
 

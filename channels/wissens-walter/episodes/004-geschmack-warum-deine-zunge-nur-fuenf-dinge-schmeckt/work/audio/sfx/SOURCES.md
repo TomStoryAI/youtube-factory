@@ -1,8 +1,10 @@
-# Episode 001 — sound effects
+# Episode 004 — sound effects
 
-All effects are CC0 (Creative Commons Zero) from Freesound, found through the Openverse
-public API. No attribution is required; sources are listed for provenance. Files were
-trimmed/faded to cue length, peak-normalized to -3 dBFS, and converted to 48 kHz stereo MP3.
+Alle Effekte sind CC0 (Creative Commons Zero) von Freesound, gefunden über die
+Openverse-API. Keine Attributionspflicht; Quellen nur zur Herkunft. Dateien wurden auf
+Cue-Länge getrimmt/gefadet, auf −3 dBFS Peak normalisiert, 48 kHz Stereo MP3.
+
+## Library-Cues (aus `content/library/audio/sfx/` kopiert)
 
 | Cue | Sound | Author | Length | License | Source |
 |---|---|---|---|---|---|
@@ -14,13 +16,6 @@ trimmed/faded to cue length, peak-normalized to -3 dBFS, and converted to 48 kHz
 | footsteps | Footsteps on Wooden Floor.aif | ftpalad | 2.5 s | CC0 1.0 | https://freesound.org/people/ftpalad/sounds/119914 |
 | flood | Rapidly Flowing Water (loopable).wav | Osiruswaltz | 4.0 s | CC0 1.0 | https://freesound.org/people/Osiruswaltz/sounds/530168 |
 | bass-drop | Bass Drop Huge | david_werecat | 1.8 s | CC0 1.0 | https://freesound.org/people/david_werecat/sounds/231660 |
-
-## Additional library cues (Episode 003, fresh wind)
-
-Same pipeline: CC0 from Freesound via the Openverse API, trimmed/faded, peak-normalized to -3 dBFS, 48 kHz stereo MP3.
-
-| Cue | Sound | Author | Length | License | Source |
-|---|---|---|---|---|---|
 | iron-clank | Anvil Hit 1 | michorvath | 1.0 s | CC0 1.0 | https://freesound.org/people/michorvath/sounds/270589 |
 | shimmer | Shimmery.wav | opticaillusions | 3.0 s | CC0 1.0 | https://freesound.org/people/opticaillusions/sounds/521886 |
 | crowd-groan | crowd `oh - - disappointed.mp3 | mrrap4food | 3.0 s | CC0 1.0 | https://freesound.org/people/mrrap4food/sounds/619007 |
@@ -33,8 +28,15 @@ Same pipeline: CC0 from Freesound via the Openverse API, trimmed/faded, peak-nor
 
 ## Episode 004 cues (2026-12-22)
 
-Geplant (noch keine finale Mischung):
-- Reused from episode 003 (same files): ding (Freesound CC0, 5ro4), pencil-tick (Freesound CC0, elliotlp).
-- Reused from episode 001 (same files): rubber-stamp (CC0, Freesound), pop (CC0, Freesound).
-- Reused from library: shimmer (CC0, opticaillusions).
-- Pending: apple-crunch — geplant als ElevenLabs Sound Effects v3 (1 Generation, ca. 8 Credits), NUR nach ausdruecklicher User-Freigabe; Alternative ohne neue Credits: S01/S10 nur mit ding + Musikbett.
+| Cue | Verwendung | Herkunft | Lizenz |
+|---|---|---|---|
+| ding | S01 + S10 (Loop-Naht, +0,4 s) | aus Episode 003 kopiert (Freesound CC0, 5ro4) | CC0 1.0 |
+| pencil-tick | S03 + S06 | aus Episode 003 kopiert (Freesound CC0, elliotlp) | CC0 1.0 |
+| rubber-stamp | S08 | aus Episode 001 kopiert (Freesound CC0) | CC0 1.0 |
+| pop | S09 (−10 dB) | aus Episode 001 kopiert (Freesound CC0) | CC0 1.0 |
+| shimmer | S04 (−16 dB) | Library (opticaillusions, s. o.) | CC0 1.0 |
+| apple-crunch | S01 + S10 (Hook-/Loop-Sound) | „Bite (Apple)" by wadaltmon, Freesound 275015, via Openverse (`fetch-sfx.mjs`), 0,5 s, 48 kHz stereo, Peak −3 dBFS | CC0 1.0 |
+
+Hinweis: Der geplante ElevenLabs-SFX `apple-crunch` war wegen eines ElevenLabs-MCP-Backend-Fehlers
+(„Query rejected by admin query settings", Code 411) nicht generierbar; stattdessen CC0-Freesound-Cue
+über Openverse geladen (keine Credits, keine ElevenLabs-Nutzung).

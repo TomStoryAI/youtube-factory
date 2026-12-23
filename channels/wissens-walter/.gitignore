@@ -21,3 +21,6 @@ episodes/*/work/shots/human-v1/
 episodes/*/work/shots/contact-preview.png
 %TEMP%/
 content/bible/*/*/*.png
+
+episodes/*/work/audio/music/*.wav
+episodes/*/work/frame*.png

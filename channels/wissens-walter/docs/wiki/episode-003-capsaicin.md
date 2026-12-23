@@ -36,5 +36,5 @@ status: draft
   nano-banana-3 (Gemini-Tageslimit).
 - **Status:** YouTube öffentlich veröffentlicht 2026-12-22 10:06 UTC
   (https://www.youtube.com/shorts/ECnmkIe9RlA); Instagram Reel 2026-12-22 10:10 UTC
-  (https://www.instagram.com/wissenswalter/reel/DhPzed0IH1-/). TikTok blockiert: nicht angemeldet
-  im Channel-Profil (`tiktok.status: todo`); Login per QR-Code nötig, danach Upload nachholen.
+  (https://www.instagram.com/wissenswalter/reel/DhPzed0IH1-/). TikTok: Wissens-Walter hat kein
+  TikTok-Konto (User 2026-12-23) — nicht Teil des Releases.

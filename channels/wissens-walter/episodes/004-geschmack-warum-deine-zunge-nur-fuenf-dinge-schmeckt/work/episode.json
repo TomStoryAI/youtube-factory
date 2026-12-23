@@ -1,0 +1,174 @@
+{
+  "id": "004",
+  "title": "Geschmack: Warum deine Zunge nur fünf Dinge schmeckt",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/music/retro-groove.mp3",
+    "gainDb": -21
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.61,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/apple-crunch.mp3",
+          "at": 0,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/ding.mp3",
+          "at": 0.4,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.61,
+      "end": 8.79,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 8.79,
+      "end": 14.07,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/pencil-tick.mp3",
+          "at": 8.79,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 14.07,
+      "end": 18.21,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/shimmer.mp3",
+          "at": 14.07,
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 18.21,
+      "end": 22.56,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 22.56,
+      "end": 28.88,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/pencil-tick.mp3",
+          "at": 22.56,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 28.88,
+      "end": 32.62,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/07.png"
+    },
+    {
+      "id": "08",
+      "start": 32.62,
+      "end": 37.01,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/rubber-stamp.mp3",
+          "at": 32.62,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 37.01,
+      "end": 41.72,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/pop.mp3",
+          "at": 37.01,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 41.72,
+      "end": 47.2,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/apple-crunch.mp3",
+          "at": 41.72,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/audio/sfx/ding.mp3",
+          "at": 42.12,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "10-loop",
+      "start": 47.2,
+      "end": 48,
+      "loopBack": true,
+      "image": "public/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/shots/picked/01.png",
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/work/captions.json"
+}

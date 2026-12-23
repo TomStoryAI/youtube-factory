@@ -10,7 +10,7 @@ sources:
     resource: repo:channels/wissens-walter/episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/upload.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T15:40:51Z"
+  at: "2026-12-23T09:27:00Z"
 status: draft
 ---
 
@@ -36,5 +36,22 @@ status: draft
   Musikbett `retro-groove.mp3` (aus 003/001-Loop) übernommen, im Build auf 48,0 s schneiden; SFX
   `ding`/`pencil-tick` (003), `rubber-stamp`/`pop` (001), `shimmer` (Library); neuer SFX
   `apple-crunch` geplant (ElevenLabs, nur nach User-Freigabe), Alternative nur `ding`.
-- **Status:** **wartet auf G1** (Hook-Variante A v2 + Skript + Faktencheck) → G2 Bilder (10 Shots),
-  G3 Voice (Rainer Dubois, 1 Take), G4 Build/QA/True Loop, G5 Upload. Noch nichts veröffentlicht.
+- **Status:** **G1 + G2 freigegeben** („g1 ja" / „alles super", 2026-12-22): Picks
+  `work/shots/picked/01.png`–`10.png`; Musikbett 48,0 s (`work/audio/music/retro-groove.mp3`,
+  −18,9 LUFS); `apple-crunch` als CC0-Cue (`work/audio/sfx/apple-crunch.mp3`). **G3 blockiert:**
+  ElevenLabs-MCP-Generationen (Voice Rainer Dubois `eleven_v4`, 1 Take; auch SFX) scheiterten mit
+  Backend-Fehler Code 411 „Query rejected by admin query settings" (Nodes `not_run`, nichts
+  charged). **2026-12-23 Retry erfolgreich:** Voice-Take erzeugt (Flow `FnYE9LWobOHtxkf8AVuD`,
+  Generation `w2ixhRxuWcykrl2hdDyy`, 469,5 Credits, raw 50,56 s) → normalisiert `vo.mp3` 47,68 s;
+  Word-Timings `work/elevenlabs-words.json`; `vo.mp3` 47,01 s (`--atempo 1.075`). **G3 ok**
+  (User: „bau die episode als mp4"), **final.mp4 gebaut, G4 offen:** 48,0 s, 1080×1920, 30 fps,
+  1440 Frames, 73,4 MB, −14,6 LUFS, TP −3,4 dBFS, QA ok, True Loop SSIM 0,9912 / PSNR 44,2 dB
+  (Bild-Track mit `--crf=14 --jpeg-quality=95`; Default-CRF ergab 0,9890); Captions Whisper 120
+  Wörter / 49 Seiten (letzte 46,84 s). **G4 + G5 freigegeben und veröffentlicht (2026-12-23):**
+  YouTube öffentlich 08:53 UTC https://www.youtube.com/shorts/694N-k2Kdx8 (Video-ID `694N-k2Kdx8`,
+  public/processed); Instagram Reel 08:59 UTC
+  https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/. **TikTok:** Wissens-Walter hat kein
+  TikTok-Konto (User 2026-12-23) — nicht Teil des Releases. **Post-Release-Kommentar (2026-12-23):**
+  Kommentar mit Link zu Folge 003 gepostet (`Ugworkf7_lBPQG4PfiF4AaABAg`, Text in
+  `work/post-release.json`); Anpinnen noch offen, Studio verlangt Telefonnummer-Bestätigung
+  (siehe [Antworten auf Kommentare](comment-voice.md)).

@@ -1,12 +1,12 @@
-# Geschmack: Warum deine Zunge nur fünf Dinge schmeckt — Upload Sheet (v2, Entwurf)
+# Geschmack: Warum deine Zunge nur fünf Dinge schmeckt — Upload Sheet (v2, veröffentlicht 2026-12-23)
 
-**Status:** **ENTWURF v2 — wartet auf G1 (Hook + Skript)**. Seit 2026-12-22 Hook ab Frame 0 ohne „Na dann"-Lead-in (User-Feedback). Noch keine Bilder (G2), kein Voice-Take (G3), kein Render (G4), kein Upload (G5). Metadaten unten sind für G5 vorbereitet und werden nach Voice-/Build-Ergebnissen ergänzt.
+**Status:** **VERÖFFENTLICHT 2026-12-23 — YouTube öffentlich 08:53 UTC (https://www.youtube.com/shorts/694N-k2Kdx8) · Instagram Reel 08:59 UTC (https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/).** TikTok: kein Kanal-Konto vorhanden (User 2026-12-23) — nicht Teil des Releases. `final.mp4` 48,000 s, 1080×1920, 30 fps, 1440 Frames, 73,4 MB, **QA ok**, **True Loop verifiziert** (Frame 0 vs. 1439: SSIM 0,9912 / PSNR 44,2 dB; Audio-Naht ok). Bild-Track mit Remotion `--crf=14 --jpeg-quality=95` gerendert (Default-CRF ergab SSIM 0,9890 < 0,99), danach Mix + QA.
 
-**Ziel-Render:** `episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/final.mp4` · 48,000 s · 1080×1920 (9:16) · 30 fps · 1440 Frames · H.264 + AAC 48 kHz stereo · Ziel **−14 LUFS ± 1** · **True Peak ≤ −1 dBFS** · QA ok · True Loop verifiziert.
-**Sprecher (geplant):** Rainer Dubois – Knowledge Transfer (`1R5QO3JCMyxptmE5d2S1`, `eleven_v4`), 1 Take, danach `--max-pause 0.35 --atempo ~1.0` (Ziel ~47,2 s Sprachende). **Noch nicht generiert.**
-**Musik (geplant):** `retro-groove.mp3` — aus dem 50,0-s-Loop von Episode 003/001 (nahtlos, −18,7 LUFS, `musicGainDb: -21`) im Build auf **48,0 s** als nahtloser Crossfade-Loop schneiden; kein neuer ElevenLabs-Credit. **Noch nicht geschnitten/gemischt.**
-**SFX (geplant):** `apple-crunch` + `ding` (Loop-Cues S01/S10, +0,4 s), `pencil-tick` (S03/S06), `shimmer` (S04, −16 dB), `rubber-stamp` (S08), `pop` (S09, −10 dB); `ding`/`pencil-tick` aus 003, `rubber-stamp`/`pop` aus 001, `shimmer` aus Library. **`apple-crunch` fehlt noch** — 1 ElevenLabs-SFX-Generation (~8 Credits) nur nach ausdrücklicher User-Freigabe; Alternative: Start nur mit `ding` + Musikbett.
-**Recherche:** 2026-12-22 · 12 Quellen, jede Kernaussage mit ≥ 3 Quellen, 2025/2026 gegengeprüft (Details `content.md` Abschnitt 3 und 11). **Noch nicht durch G1 bestätigt.**
+**Final-Render:** `episodes/004-geschmack-warum-deine-zunge-nur-fuenf-dinge-schmeckt/final.mp4` · 48,000 s · 1080×1920 (9:16) · 30 fps · 1440 Frames · H.264 + AAC 48 kHz stereo · 73,4 MB · **−14,6 LUFS** · **True Peak −3,4 dBFS** · **QA ok** · **True Loop verifiziert** (Frame 0 vs. 1439 SSIM 0,9912 / PSNR 44,2 dB; letzte 0,5 s Musikbett mean −32,1 dB, kein Dead Air).
+**Sprecher:** Rainer Dubois – Knowledge Transfer (`1R5QO3JCMyxptmE5d2S1`, `eleven_v4`), 1 Take, Flow `FnYE9LWobOHtxkf8AVuD`, Generation `w2ixhRxuWcykrl2hdDyy` (50,56 s roh, 469,5 Credits ≈ 0,09 USD) → normalisiert `--max-pause 0.35 --atempo 1.075` → **47,01 s**; Captions per Whisper (120 Wörter / 49 Seiten, letzte Caption 46,84 s, endet vor dem Loop-Back 47,20 s).
+**Musik:** `retro-groove.mp3` — 48,0-s-Loop aus Episode 003/001 (1,5-s-Crossfade, −18,9 LUFS, `musicGainDb: -21`); kein neuer ElevenLabs-Credit.
+**SFX:** `apple-crunch` (CC0 Freesound „Bite (Apple)", wadaltmon, 0,5 s) + `ding` (Loop-Cues S01/S10, +0,4 s), `pencil-tick` (S03/S06), `shimmer` (S04, −16 dB), `rubber-stamp` (S08), `pop` (S09, −10 dB); `ding`/`pencil-tick` aus 003, `rubber-stamp`/`pop` aus 001, `shimmer` aus Library.
+**Recherche:** 2026-12-22 · 12 Quellen, jede Kernaussage mit ≥ 3 Quellen, 2025/2026 gegengeprüft (Details `content.md` Abschnitt 3 und 11). G1 „g1 ja" 2026-12-22.
 
 ## Title (pick one, <=100 chars)
 
@@ -77,29 +77,32 @@ Wissens-Walter – der wahre Grund hinter deinem Alltag. Neue Folge jeden Tag.
 | Visibility | **`public`** — sofort veröffentlichen (nach G5) |
 | Cover / Thumbnail | 2160×3840 9:16, in der YouTube-App setzen; Frame ~0:00,8–1,2 (S01: Walter mit zugehaltener Nase und Apfel am Mund, Gedankenblase mit Nase + Aroma-Wirbeln + Apfel) |
 | Playlist | Wissens-Walter – Der wahre Grund |
-| Pinned comment | „Apfel oder Kartoffel – trau dich! 🍎🥔 Und: Wie oft hast du schon „Nase zu" probiert? 👇" |
+| Pinned comment | „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du. / Augen zu, Nase zu: Apfel oder Kartoffel – kaum ein Unterschied. 👃 / Folge 003 (Capsaicin – warum Chili brennt): https://www.youtube.com/shorts/ECnmkIe9RlA" (`work/post-release.json`) |
+| Post-Release | `npm run episode:postrelease -- 004` — Kommentar gepostet (`Ugworkf7_lBPQG4PfiF4AaABAg`); Anpinnen offen (Studio: Telefonnummer bestätigen, dann erneut ausführen) |
 | Video language dropdown | `Deutsch` |
 
 ## Offene Punkte vor G5
 
-- [ ] G1: Hook-Variante A (v2: ab Frame 0, ohne Lead-in) + Skript + Faktencheck freigeben
-- [ ] SFX-Entscheidung: `apple-crunch` per ElevenLabs SFX (~8 Credits, nur mit Zustimmung) oder Start nur mit `ding`
-- [ ] G2: 10 Shots generieren + picken (01a–10a → `picked/01..10.png`); S01/S10-Loopnaht prüfen
-- [ ] G3: Voice-Take Rainer Dubois + Normalisierung; Captions prüfen
-- [ ] G4: `final.mp4` bauen, QA + True Loop verifizieren
-- [ ] G5: Release-Ziele (YouTube, Instagram, TikTok) nach Freigabe; IG-Upload zeitlich versetzt
+- [x] G1: Hook-Variante A (v2: ab Frame 0, ohne Lead-in) + Skript + Faktencheck („g1 ja", 2026-12-22)
+- [x] SFX: `apple-crunch` als CC0-Freesound-Cue geladen (keine ElevenLabs-Credits)
+- [x] G2: 10 Shots generiert + gepickt (`picked/01..10.png`; „alles super", 2026-12-22)
+- [x] G3: Voice-Take Rainer Dubois (1 Take, 2026-12-23) + Normalisierung; Captions per Whisper; User: „bau die episode als mp4"
+- [x] G4: `final.mp4` gebaut, QA ok, True Loop verifiziert; User: „ok los gehts upload go"
+- [x] G5 YouTube: öffentlich 2026-12-23 08:53 UTC — https://www.youtube.com/shorts/694N-k2Kdx8 (`work/release.json`)
+- [x] G5 Instagram Reel: 2026-12-23 08:59 UTC — https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/
+- [x] G5 TikTok: **entfällt** — Wissens-Walter hat kein TikTok-Konto (User 2026-12-23)
 
 ## Checklist before upload
 
-- [ ] Final render passes (1080×1920, 30 fps, ≤55 s, −14 LUFS, true peak ≤ −1 dBTP)
-- [ ] True Loop verifiziert: Frame 0 vs. letzter Frame SSIM > 0,99; Audio-Naht ohne Klick/Dead Air
-- [ ] `work/captions.json` non-empty und Stichprobe gegen Skript geprüft („Geschmäcker", „umami", „Aroma", „Rachen", „verortet", „Zungenkarte", „herzhaft", „Nase zuhalten")
-- [ ] No text artifacts inside any image; all text comes from Remotion (Kontaktbogen + Final-Stichproben geprüft)
-- [ ] Wissens-Walter consistent across shots; reference sheet respected
-- [ ] First frame readable as a hook without sound (S01-Pick, captionsfrei; erste Caption ab Frame 1)
-- [ ] Facts verified against ≥ 3 sources and checked against 2025/2026; sources listed in description; caveats (keine „80 %", N = 25, Textur/Temperatur) transparent genannt
-- [ ] Licensing checked for every asset (SFX: Library/001/003 + ggf. 1× ElevenLabs; Musik: 003-Loop; Bilder: Gemini)
-- [ ] AI disclosure enabled on YouTube, Instagram and TikTok
+- [x] Final render passes (1080×1920, 30 fps, 48,0 s ≤ 55 s, −14,6 LUFS, True Peak −3,4 dBFS) — `qa` ok
+- [x] True Loop verifiziert: Frame 0 vs. 1439 SSIM 0,9912 / PSNR 44,2 dB; letzte 0,5 s Musikbett mean −32,1 dB, kein Dead Air; `checkLoopSeam` ok
+- [x] `work/captions.json` non-empty (49 Seiten, 120 Wörter, letzte Caption 46,84 s) und Stichprobe gegen Skript geprüft („Geschmäcker", „umami", „Aroma", „Rachen", „verortet", „Zungenkarte", „herzhaft", „Frag deine Nase" korrekt)
+- [x] No text artifacts inside any image; all text comes from Remotion (Kontaktbogen + Final-Stichproben geprüft)
+- [x] Wissens-Walter consistent across shots; reference sheet respected
+- [x] First frame readable as a hook without sound (S01-Pick, captionsfrei; erste Caption ab Frame 1)
+- [x] Facts verified against ≥ 3 sources and checked against 2025/2026; sources listed in description; caveats (keine „80 %", N = 25, Textur/Temperatur) transparent genannt
+- [x] Licensing checked for every asset (SFX: Library/001/003 + CC0 `apple-crunch`; Musik: 003-Loop; Bilder: Gemini; Voice: ElevenLabs 1 Take)
+- [x] AI disclosure enabled on YouTube (`alteredContent: true`), Instagram (`isAiGenerated: true`)
 - [ ] Instagram Reel caption filled in under `## Instagram Reel` (max. 5 hashtags)
 - [ ] TikTok caption filled in under `## TikTok`
 - [ ] Cover in der YouTube-App wählen (empfohlen ~0:00,8–1,2 S01)

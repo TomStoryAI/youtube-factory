@@ -24,8 +24,9 @@ die nötigen Seiten lesen.
 
 * [Episode 001 — Der Tür-Effekt](episode-001-tuereffekt.md) - „Du bist nicht vergesslich. Schuld ist die Tür." (YouTube, 2026-12-20)
 * [Episode 002 — Ohrwurm](episode-002-ohrwurm.md) - „Last Christmas ist nicht in deinem Kopf. Du bist in seinem." (YouTube, 2026-12-21)
-* [Episode 003 — Capsaicin](episode-003-capsaicin.md) - „Chili brennt nicht. Dein Gehirn glaubt das nur." (YouTube + Instagram, 2026-12-22; TikTok offen)
-* [Episode 004 — Geschmack](episode-004-geschmack.md) - „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." (Entwurf v1, wartet auf G1)
+* [Episode 003 — Capsaicin](episode-003-capsaicin.md) - „Chili brennt nicht. Dein Gehirn glaubt das nur." (YouTube + Instagram, 2026-12-22)
+* [Episode 004 — Geschmack](episode-004-geschmack.md) - „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." (YouTube + Instagram, 2026-12-23)
+* [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md) - „Kitzel dich selbst. Es kitzelt nicht." (in Vorbereitung, G1 offen)
 * [Episoden-Analyse 2026-12-22](episoden-analyse-2026-12-22.md) - Frühe Zahlen 001 vs. 002 (YouTube/Instagram) und Ableitung für Folge 003 (Chili/Capsaicin)
 
 ## Geteiltes Wissen

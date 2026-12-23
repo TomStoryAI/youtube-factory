@@ -1,6 +1,92 @@
 # Log
 
+## 2026-12-23
+
+**Episode 005 vorbereitet — G1 offen** [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md):
+Thema Selbstkitzeln nach aktuellem Feedback (Hook-Archetyp **Kommando/Selbsttest** statt Konträre
+Behauptung, Kommando-Loop „… Also: Kitzel jemand anderen." → „Kitzel dich selbst. Es kitzelt
+nicht."; neue, lustige CC0-Sounds statt Scaffold-Standard, kein ElevenLabs-SFX). Recherche mit 12
+Quellen (2025/2026 gegengeprüft: Blakemore 1998/1999/2000, Kilteni & Ehrsson 2020/2024, Gu et al.
+2025 Metaanalyse, Kilteni 2025, Ishiyama 2025, Enmalm et al. 2026, Van Doorn et al. 2014, Lemaitre
+et al. 2016). 124 Wörter, 10 Shots, 48,0 s inkl. 0,8 s Loop-Back. `content.md`, `script.md`,
+`spoken.md`, `work/plan.json`, `prompts.md`, `upload.md` (mit Post-Release-Kommentar zu 004),
+`work/post-release.json` gebaut; `episode:check -- 005` ok. Status: **G1 offen** — keine Bilder,
+kein Voice-Take.
+
+**Post-Release-Kommentar wie Pumper Papst übernommen (004 → 003)** User-Vorgabe: Pumper Papst
+postet immer einen Kommentar mit einer anderen Folge, das für Walter übernehmen. Pumper Papsts
+`post-release.mjs` in das geteilte `packages/platforms/tools/youtube-upload/post-release.mjs`
+verschoben (kanal-neutral: löst Kanal/Session aus `channel.json` wie `upload.mjs`), npm-Script
+`episode:postrelease` bei beiden Kanälen; Pumper-Factory-Skill + Upload-README aktualisiert.
+Für 004 `work/post-release.json` angelegt (Hook-Zeile + Alltagsbild + Link zu 003 Capsaicin) und
+Kommentar gepostet: ID `Ugworkf7_lBPQG4PfiF4AaABAg` (Text: „Deine Zunge schmeckt nur fünf Dinge.
+Den Rest riechst du. / Augen zu, Nase zu: Apfel oder Kartoffel – kaum ein Unterschied. 👃 /
+Folge 003 (Capsaicin – warum Chili brennt): https://www.youtube.com/shorts/ECnmkIe9RlA").
+**Anpinnen blockiert:** Studio verlangt Telefonnummer-Bestätigung („Um Kommentare anpinnen zu
+können, musst du deine Telefonnummer bestätigen"); Tool erkennt das jetzt und klickt nicht auf
+„Bestätigen". Nach Verifizierung `npm run episode:postrelease -- 004` erneut ausführen. Regeln in
+[Antworten auf Kommentare](comment-voice.md) dokumentiert. Hinweis: Pumper-OAuth-Token ist
+abgelaufen (`invalid_grant` bei 009-Dry-Run) — betrifft nur die Data-API-Schritte dort.
+
+**Episode 004 veröffentlicht (YouTube + Instagram); TikTok offen** User: „ok los gehts upload go"
+(G4 + G5). YouTube öffentlich **08:53 UTC** (https://www.youtube.com/shorts/694N-k2Kdx8,
+Video-ID `694N-k2Kdx8`, API: public/processed/succeeded, Kategorie 27 Education); Instagram Reel
+**08:59 UTC** (https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/, KI-Label an,
+Facebook-Crosspost aus; `content/instagram/history.jsonl`). **TikTok: entfällt** — Wissens-Walter
+hat kein TikTok-Konto (User-Korrektur 2026-12-23; auch bei 003 kein offener Kanal mehr).
+Upload-Tool-Hinweise: `youtube-upload` blieb nach „Videoupload abgeschlossen" in der
+Warteschleife hängen (versteckter DOM-Text „Wird hochgeladen…" matcht den Busy-Regex) und die
+Pflichtfrage „nicht für Kinder" war nicht gesetzt — Dialog manuell über CDP zu Ende gebracht
+(`work/release.json` geschrieben); `instagram-upload` klappte beim 2. Versuch (1. Mal
+„video file input not found in composer"). Lehre für Tools: Sichtbarkeit vor Regex/Selektor prüfen
+bzw. Composer-Öffnung mit Retry.
+
+**Episode 004: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User: „bau die episode als
+mp4". `vo.mp3` mit `--atempo 1.075` auf 47,01 s nachgezogen (1.06 → 47,68 s, letzte Caption lief in
+den Loop-Back); Captions per Whisper (120 Wörter / 49 Seiten, letzte 46,84 s). `episode:timeline`
+→ 48,0 s inkl. 0,8 s Loop-Back (47,20–48,00). Erster `episode:build` scheiterte am
+Chrome-Verbindungs-Timeout (paralleler pumper-papst-010-Render, ~18 MB RAM frei); Retry lief, aber
+Default-Remotion-CRF ergab Loop-SSIM **0,9890** (< 0,99). Bild-Track mit
+`npx remotion render … --crf=14 --jpeg-quality=95` neu gerendert, Mix/QA/Loop-Check per Skript →
+**QA ok**, **True Loop SSIM 0,9912 / PSNR 44,2 dB**, −14,6 LUFS, TP −3,4 dBFS, 48,000 s,
+1080×1920, 30 fps, 1440 Frames, 73,4 MB; letzte 0,5 s Musikbett mean −32,1 dB (kein Dead Air).
+**G4-Cut-Review (User) offen**; Upload (G5) noch nicht. Lehre: Bei Loop-SSIM knapp unter 0,99
+Bild-Track mit `--crf=14 --jpeg-quality=95` rendern (Datei 003/004 handhabbar, +~15 MB).
+
+**Episode 004: Voice-Take erzeugt, G3 offen** ElevenLabs-MCP funktioniert wieder (Retry auf
+User-„continue"): `creative_generate_speech` Rainer Dubois (`1R5QO3JCMyxptmE5d2S1`), `eleven_v4`,
+1 Take, Flow `FnYE9LWobOHtxkf8AVuD`, Node `GPN28baHkeKzBLHxv5jy`, Session `5SYhhQ6o0SqX998mBjOj`,
+Generation `w2ixhRxuWcykrl2hdDyy`, 469,5 Credits (≈ 0,09 USD), raw 50,56 s. Word-Timings (125 Tokens
+inkl. Gedankenstriche, Tags gefiltert) → `work/elevenlabs-words.json`. Normalisiert
+`--max-pause 0.35 --atempo 1.06` → `vo.mp3` 47,68 s (Ziel 48 s). `SOURCES.md` geschrieben. Status:
+**G3 offen** — wartet auf User-„voice ok" vor Captions/Timeline/Build.
+
 ## 2026-12-22
+
+**Episode 004: SFX `apple-crunch` (CC0) geladen, G3 Voice durch ElevenLabs-MCP-Fehler blockiert**
+User-Go für ElevenLabs („yup schau dass das ne banger folge wird"). `creative_generate_speech`
+und `creative_generate_in_flow`/`creative_run_flow_nodes` (Voice Rainer Dubois, `eleven_v4`, 1 Take;
+ebenso SFX) scheiterten reproduzierbar mit Backend-Fehler **„Query rejected by admin query settings"
+(Code 411)**; Flow `YK4B8dVqpa3ht3p99CTi` hat 2 tts-Nodes im Status `not_run` (nichts erzeugt/charged),
+Estimate/Read-Tools funktionieren. Fallback SFX: `apple-crunch` als CC0-Freesound-Cue („Bite (Apple)",
+wadaltmon, 0,5 s) per `fetch-sfx.mjs`/Openverse geladen → `work/audio/sfx/apple-crunch.mp3`, keine
+Credits. Voice-Take fehlt weiter; Optionen: später erneut versuchen oder manuell in ElevenLabs
+generieren und als `work/audio/vo/raw.mp3` speichern. Status: **G3 blockiert**.
+
+**Episode 004: G2 freigegeben, Picks gesetzt, Musik-Loop 48 s** User: „alles super" → G2
+freigegeben; `npm run pick -- 004 01a … 10a` → `work/shots/picked/01.png`–`10.png`. Musikbett
+aus dem 50-s-Loop (003/001) per `acrossfade` auf **48,0 s** geschnitten (`retro-groove.mp3`,
+−18,9 LUFS; 50-s-Version als `retro-groove-50s.mp3` Reserve). Status: **G3 offen** — Voice-Take
+(Rainer Dubois, ElevenLabs, 1 Take) braucht vorher ausdrückliche User-Freigabe (ebenso SFX
+`apple-crunch`). Kein Voice-Take erzeugt, nichts veröffentlicht.
+
+**Episode 004: G1 freigegeben, G2-Bilder erzeugt** User: „g1 ja" (Hook-Variante A v2 + Skript +
+Faktencheck freigegeben). 10 Rohbilder via Gemini CDP (`shotgen.mjs 004 01..10 a`,
+`SHOT_REFS_MAX=2`, `recovered`), `episode:images -- 004 --manual` → alle 10 Optionen da;
+Kontaktbogen `work/shots/contact.html` + `contact-preview.png` gebaut und im Browser geöffnet.
+Status: **G2 offen** — wartet auf User-Picks (01a–10a → `picked/01..10.png`); noch kein
+Voice-Take. SFX `apple-crunch` weiter unentschieden (ElevenLabs nur nach ausdrücklicher Freigabe;
+sonst nur `ding`).
 
 **Hook-Feedback 2026-12-22 + Episode 004 v2** Neues Kanal-Konzept
 [Hooks und Loop-Nähte](hooks.md): Bestandsaufnahme 001–004, Diagnose („Na dann … ich mal

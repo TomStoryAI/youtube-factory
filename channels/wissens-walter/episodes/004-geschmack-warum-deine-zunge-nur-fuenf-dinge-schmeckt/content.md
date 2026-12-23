@@ -8,10 +8,10 @@
 | **Ziel-Länge** | 48,0 s inkl. 0,8 s Loop-Back (Ziel 47,2 s Sprachende; harte Obergrenze 55 s) |
 | **Persona** | Wissens-Walter (trockener Besserwisser, Ende 50) |
 | **Sprache** | Deutsch (DACH) |
-| **Plattformen** | YouTube Shorts · Instagram Reels · TikTok (ein Master-Render, drei Uploads) |
+| **Plattformen** | YouTube Shorts · Instagram Reels (TikTok: kein Kanal-Konto vorhanden) |
 | **Look** | Mid-Century-Editorial-Gouache (Retro-Bildungsposter), Palette Senfgelb / Teal / Creme / Tomatenrot / Ink |
 | **Saison / Trend** | Evergreen (kein Saison-Thema) — 001-Formel: Alltag, konträre Behauptung, testbarer Trick |
-| **Status** | **Entwurf v2 — wartet auf G1** (Hook + Skript + Faktencheck); seit 2026-12-22 **kein „Na dann"-Lead-in mehr**, Hook ab Frame 0; noch keine Bilder, kein Voice-Take |
+| **Status** | **Veröffentlicht 2026-12-23:** YouTube öffentlich 08:53 UTC (https://www.youtube.com/shorts/694N-k2Kdx8), Instagram Reel 08:59 UTC (https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/); TikTok: kein Kanal-Konto vorhanden (nicht Teil des Releases) |
 | **Quellen** | siehe Abschnitt 11 (mind. 3 unabhängige Quellen pro Kernaussage, 2025/2026 gegengeprüft) |
 
 ---
@@ -326,7 +326,7 @@ Schick das dem, der beim Essen immer „schmeckt nach nichts" sagt. 😄
 ### 8.2 Was neu ist
 1. **Thema komplett neu** (Geschmack/Zunge/Nase statt Chili, Ohrwurm, Tür-Effekt) — Evergreen, Alltag Essen, testbarer Trick.
 2. **Länge:** 48,0 s (121 Wörter, 10 Shots) — kürzer als 001–003, näher an 001 (45 s); unter der 55-s-Grenze.
-3. **Loop-Seam-Sound:** `apple-crunch` (Apfelbiss) + `ding` in S01 und S10 identisch. **`apple-crunch` ist noch nicht vorhanden** — geplant als ElevenLabs-SFX (1 Generation, ~8 Credits, nur mit ausdrücklicher User-Freigabe; Alternative ohne neue Kosten: nur `ding` + Musikbett). Weitere Cues: `pencil-tick` (S03/S06, aus 003 kopiert), `shimmer` (S04, Library), `rubber-stamp` (S08, aus 001 kopiert), `pop` (S09, aus 001 kopiert). Kein `tada`/`spring-boing` (Soundschnitt-Regel aus 002).
+3. **Loop-Seam-Sound:** `apple-crunch` (Apfelbiss) + `ding` in S01 und S10 identisch. **`apple-crunch`** liegt als CC0-Freesound-Cue vor (`work/audio/sfx/apple-crunch.mp3`, „Bite (Apple)", wadaltmon, 0,5 s, via Openverse/`fetch-sfx.mjs`, keine Credits; der geplante ElevenLabs-SFX war wegen MCP-Backendfehler Code 411 nicht generierbar). Weitere Cues: `pencil-tick` (S03/S06, aus 003 kopiert), `shimmer` (S04, Library), `rubber-stamp` (S08, aus 001 kopiert), `pop` (S09, aus 001 kopiert). Kein `tada`/`spring-boing` (Soundschnitt-Regel aus 002).
 4. **Musikbett:** `retro-groove.mp3` (aus 003/001-Loop, getestet nahtlos, −18,7 LUFS) ohne neue Credits übernommen; im Build auf **48,0 s** als nahtloser Loop schneiden (`-stream_loop` + 1,5-s-Crossfade wie bei 003) — kein Fade-out. Ein neues ElevenLabs-Music-Bett nur nach ausdrücklicher User-Freigabe. `musicGainDb: -21`.
 5. **Keine neuen Bilder-Ressourcen:** S01–S10 via Gemini Web (`shotgen.mjs`, Nano Banana 3, `SHOT_REFS_MAX=2`). Falls Gemini-Tageslimit erreicht: ElevenLabs nano-banana-3 nur nach ausdrücklicher User-Freigabe.
 6. **Hook-/Loop-Logik (v2, User-Feedback 2026-12-22):** Hook direkt ab Frame 0 = „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." (kein „Na dann"-Lead-in mehr); Loop = Antwort-Echo S10 „… Frag deine Nase." → S01 „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du."
@@ -365,12 +365,12 @@ Recherche/Skript 30–45 min · 10 Shot-Prompts 15 min · Bildgenerierung 1 Opti
 ## 10. Offene Punkte vor G1/G2
 
 - [x] **User-Feedback 2026-12-22:** „Na dann …"-Lead-in verworfen — Hook direkt ab Frame 0, Loop über Antwort-Echo („Frag deine Nase." → „Deine Zunge schmeckt nur fünf Dinge."); Hook-Analyse in `docs/wiki/hooks.md` festgehalten.
-- [ ] **G1 (menschlich):** Hook-Variante A (v2: ab Frame 0, ohne Lead-in) + Skript + Faktencheck freigeben (oder Änderungen nennen).
-- [ ] **SFX-Entscheidung (User):** neuen `apple-crunch` per ElevenLabs SFX generieren lassen (1 Generation, ~8 Credits) oder ohne neuen SFX starten (nur `ding`)?
-- [ ] G2: Shot-Prompts generieren, Kontaktbogen bauen, alle 10 Shots picken (01a–10a → `picked/01..10.png`); S01/S10-Komposition auf Loop-Naht prüfen.
-- [ ] G3: Voice-Take (Rainer Dubois, 1 Take) + Normalisierung (~47,2 s Sprachende); Captions prüfen.
-- [ ] G4: `final.mp4` bauen (48,0 s, 1080×1920, 30 fps, −14 LUFS ± 1, TP ≤ −1 dBTP, QA ok), True Loop verifizieren (Frame 0 vs. letzter Frame SSIM > 0,99; Audio-Naht).
-- [ ] G5: `upload.md` + `work/upload.json` fertigstellen (Titel, Beschreibung, Tags, Cover, angepinnter Kommentar) und nach Freigabe veröffentlichen; IG-Upload zeitlich versetzt (nicht am selben Tag wie ein anderes Reel).
+- [x] **G1 (menschlich):** Hook-Variante A (v2: ab Frame 0, ohne Lead-in) + Skript + Faktencheck freigegeben (User „g1 ja", 2026-12-22).
+- [x] **SFX `apple-crunch`:** nicht per ElevenLabs (MCP-Backendfehler Code 411), sondern als CC0-Freesound-Cue via Openverse geladen (`work/audio/sfx/apple-crunch.mp3`, 0,5 s) — keine Credits.
+- [x] G2: 10 Rohbilder erzeugt (`work/shots/raw/01a–10a.png`), Kontaktbogen gebaut/geöffnet; User „alles super" → G2 freigegeben; Picks 01a–10a → `picked/01..10.png` gesetzt; Musik-Loop 48,0 s (`retro-groove.mp3`, −18,9 LUFS).
+- [x] G3: Voice-Take erzeugt (Rainer Dubois, 1 Take, Flow `FnYE9LWobOHtxkf8AVuD`, raw 50,56 s → `vo.mp3` 47,01 s, `--max-pause 0.35 --atempo 1.075`); Whisper-Captions (120 Wörter / 49 Seiten, letzte Caption 46,84 s); User: „bau die episode als mp4".
+- [x] G4-Build: `final.mp4` 48,0 s, 1080×1920, 30 fps, 1440 Frames, −14,6 LUFS, TP −3,4 dBFS, QA ok, True Loop SSIM 0,9912 / PSNR 44,2 dB; Bild-Track mit Remotion `--crf=14 --jpeg-quality=95` (Default ergab SSIM 0,9890). **G4-Cut-Review (User) offen.**
+- [x] G5: `upload.md` + `work/upload.json` fertig; YouTube veröffentlicht 2026-12-23 08:53 UTC (https://www.youtube.com/shorts/694N-k2Kdx8), Instagram Reel 08:59 UTC (https://www.instagram.com/wissenswalter/reel/DhSQDWVouV6/). **TikTok: kein Kanal-Konto** (User 2026-12-23) — entfällt.
 
 ---
 
