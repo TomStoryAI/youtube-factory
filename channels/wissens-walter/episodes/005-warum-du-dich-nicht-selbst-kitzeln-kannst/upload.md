@@ -1,6 +1,6 @@
 # Kitzeln: Warum du dich nicht selbst kitzeln kannst — Upload Sheet (v1, G1 offen)
 
-**Status:** **G1 OFFEN** — Skript, Hook-Varianten, Faktencheck, Plan und Prompts vorbereitet; keine Bilder, kein Voice-Take, kein Build. `episode:check -- 005` ok.
+**Status:** **G4 OFFEN** — `final.mp4` gebaut (48,000 s, 1080×1920, 30 fps, 1440 Frames, 69,4 MB, **QA ok**, **True Loop SSIM 0,9904 / PSNR 44,4 dB**, **−14,7 LUFS**, TP −3,6 dBFS; Bild-Track mit `--crf=14 --jpeg-quality=95`; letzte 0,5 s mean −33,0 dB). Voice: Rainer Dubois (`1R5QO3JCMyxptmE5d2S1`, `eleven_v4`, 1 Take, Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits), raw 52,24 s → `vo.mp3` **46,98 s** (`--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten (letzte 46,78 s). Picks `picked/01–10.png`; 10 neue CC0-SFX + `ding`/`pencil-tick`; Musikbett `retro-groove.mp3` 48,0 s. `episode:check -- 005` ok.
 
 ## Title (pick one, <=100 chars)
 
@@ -16,7 +16,7 @@
 Kitzel dich selbst. Es kitzelt nicht. 👉
 Fremde Finger kitzeln sofort – deine eigene Hand? Fast nichts. Warum? Bevor du dich bewegst, schickt dein Gehirn eine Kopie des Befehls ins Kleinhirn. Das Kleinhirn rechnet aus, wann und wo deine Hand ankommt, und sagt die Berührung voraus. Trifft sie genau wie vorhergesagt ein, dämpft dein Gehirn das Signal: Das bin ich. Schon 1998 zeigte eine Hirn-Studie, dass bei eigenen Berührungen das Tastzentrum leiser bleibt (Blakemore, Wolpert & Frith 1998, Nature Neuroscience). Und je stärker Kleinhirn und Tastzentrum miteinander verbunden sind, desto weniger kitzelt es (Kilteni & Ehrsson 2020, Journal of Neuroscience; Metaanalyse Gu et al. 2025).
 
-Im Experiment genügte schon eine Verzögerung von 200 Millisekunden zwischen Bewegung und Berührung, damit die eigene Berührung deutlich kitzliger wurde (Blakemore, Frith & Wolpert 1999, Journal of Cognitive Neuroscience). Ehrlich eingeordnet: Ganz weg ist es nicht. Leichtes Streicheln kann man sich selbst ein bisschen geben – das Lach-Kitzeln dagegen ist im Wesentlichen selbst-inhibitorisch (Ishiyama 2025, Neuroscience Research; Kilteni 2025, Science Advances). Und bei manchen Menschen ist die Dämpfung schwächer (Lemaitre, Luyat & Lafargue 2016). Das alles ist ein Laborbefund zur Selbstwahrnehmung – kein medizinischer Rat.
+Im Experiment genügte schon eine Verzögerung von 200 Millisekunden zwischen Bewegung und Berührung, damit die eigene Berührung deutlich kitzliger wurde (Blakemore, Frith & Wolpert 1999, Journal of Cognitive Neuroscience). Ehrlich eingeordnet: Ganz weg ist es nicht. Leichtes Streicheln kann man sich selbst ein bisschen geben – das Lach-Kitzeln dagegen ist im Wesentlichen selbst-inhibitorisch (Ishiyama 2025, Neuroscience Research; Kilteni 2025, Science Advances). Und bei manchen Menschen ist die Dämpfung schwächer (Lemaitre, Luyat & Lafargue 2016). Einen bewiesenen „Selbstkitzel-Ort" am Körper gibt es nicht — auch der oft genannte Trick mit der Zunge am Gaumen ist höchstens leichtes Kribbeln, kein Lach-Kitzeln; die kitzligsten Regionen für fremde Berührungen sind Hals, Achseln, Bauch und Fußsohlen (Xiong & Kilteni 2026, Nature Human Behaviour). Das alles ist ein Befund zur Selbstwahrnehmung – kein medizinischer Rat.
 
 Quellen:
 • Blakemore, S.-J., Wolpert, D. M. & Frith, C. D. (1998), Nature Neuroscience 1(7), 635–640 – https://doi.org/10.1038/2870
@@ -31,6 +31,8 @@ Quellen:
 • Kilteni, K. (2025), Science Advances 11(21), eadt0350 – https://doi.org/10.1126/sciadv.adt0350
 • Ishiyama, S. (2025), Neuroscience Research 217, 104907 – https://doi.org/10.1016/j.neures.2025.05.002
 • Enmalm, A., Vagnoni, E., Falk, P., Fotopoulou, A. & Boehme, R. (2026), Collabra: Psychology 12(1), 160692 – https://doi.org/10.1525/collabra.160692
+• Xiong, Z. & Kilteni, K. (2026), Nature Human Behaviour – https://doi.org/10.1038/s41562-026-02535-z
+• Proelss, S., Ishiyama, S., Maier, E., Schultze-Kraft, M. & Brecht, M. (2022), Philosophical Transactions of the Royal Society B 377(1863), 20210185 – https://doi.org/10.1098/rstb.2021.0185
 
 Wissens-Walter – der wahre Grund hinter deinem Alltag. Neue Folge jeden Tag.
 #WissensWalter #Kitzeln #Gehirn #Kleinhirn #Wissen #Shorts
@@ -71,12 +73,12 @@ Wissens-Walter – der wahre Grund hinter deinem Alltag. Neue Folge jeden Tag.
 
 ## Offene Punkte vor G5
 
-- [ ] **G1:** Hook-Variante A („Kitzel dich selbst. Es kitzelt nicht.") + Skript + Faktencheck + Prompts
-- [ ] Nach G1: 10 neue CC0-SFX via `fetch-sfx.mjs` laden + `SOURCES.md`; Musikbett `retro-groove.mp3` aus 004 kopiert
-- [ ] Nach G1: 10 Rohbilder via Gemini CDP (`shotgen.mjs 005 01..10 a`, `SHOT_REFS_MAX=2`), Kontaktbogen, Picks
-- [ ] G2: Bild-Review + Picks (`picked/01..10.png`)
-- [ ] G3: Voice-Take Rainer Dubois (nur nach ausdrücklicher User-Freigabe) + Normalisierung; Captions per Whisper
-- [ ] G4: `final.mp4` bauen, QA ok, True Loop verifiziert (SSIM > 0,99)
+- [x] **G1:** Hook-Variante A („Kitzel dich selbst. Es kitzelt nicht.") + Skript + Faktencheck + Prompts („ok dann bau die episode", 2026-12-23); Gaumen-Frage in Faktencheck/Beschreibung ergänzt (14 Quellen)
+- [x] Nach G1: 10 neue CC0-SFX geladen + `SOURCES.md` (Freesound-Direktsuche, CC0 geprüft; Openverse 429); Musikbett `retro-groove.mp3` aus 004 kopiert
+- [x] Nach G1: 10 Rohbilder via Gemini CDP (`shotgen.mjs 005 01..10 a`, `SHOT_REFS_MAX=2`), Kontaktbogen, Picks
+- [x] G2: Bild-Review + Picks (`picked/01..10.png`) — „alles super", 2026-12-23
+- [x] G3: Voice-Take Rainer Dubois erzeugt („jo", 2026-12-23; 483 Credits) + Normalisierung → `vo.mp3` 46,98 s; User „ok" → freigegeben; Captions per Whisper
+- [x] G4: `final.mp4` gebaut, QA ok, True Loop verifiziert (SSIM 0,9904) — **wartet auf User-G4**
 - [ ] G5: YouTube + Instagram veröffentlichen, Post-Release-Kommentar mit Link zu 004 (Anpinnen braucht Telefonnummer-Bestätigung)
 
 ## Checklist before upload

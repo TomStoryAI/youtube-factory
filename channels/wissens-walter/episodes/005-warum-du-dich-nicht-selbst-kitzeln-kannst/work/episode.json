@@ -1,0 +1,205 @@
+{
+  "id": "005",
+  "title": "Warum du dich nicht selbst kitzeln kannst",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/music/retro-groove.mp3",
+    "gainDb": -21
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.48,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/feather-swoosh.mp3",
+          "at": 0,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/ding.mp3",
+          "at": 0.4,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.48,
+      "end": 6.52,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/tickle-giggle.mp3",
+          "at": 2.48,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/cricket-chirp.mp3",
+          "at": 4.88,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.52,
+      "end": 11.26,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/whoosh-paper.mp3",
+          "at": 7.72,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 11.26,
+      "end": 16.18,
+      "motion": {
+        "type": "panUp"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/clock-tick.mp3",
+          "at": 11.26,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 16.18,
+      "end": 21.04,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/balloon-deflate.mp3",
+          "at": 16.18,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 21.04,
+      "end": 26.81,
+      "motion": {
+        "type": "panLeft"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/pencil-tick.mp3",
+          "at": 21.04,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 26.81,
+      "end": 31.11,
+      "motion": {
+        "type": "panDown"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/rubber-band-pluck.mp3",
+          "at": 26.81,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 31.11,
+      "end": 36.63,
+      "motion": {
+        "type": "panRight"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/echo-boop.mp3",
+          "at": 31.31,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 36.63,
+      "end": 42.44,
+      "motion": {
+        "type": "zoomIn"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/toy-squeak.mp3",
+          "at": 36.83,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/giggle-burst.mp3",
+          "at": 38.43,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 42.44,
+      "end": 47.2,
+      "motion": {
+        "type": "zoomOut"
+      },
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/feather-swoosh.mp3",
+          "at": 42.44,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/ding.mp3",
+          "at": 42.84,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "10-loop",
+      "start": 47.2,
+      "end": 48,
+      "loopBack": true,
+      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/01.png",
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/captions.json"
+}

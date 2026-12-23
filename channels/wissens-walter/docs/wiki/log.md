@@ -2,6 +2,48 @@
 
 ## 2026-12-23
 
+**Episode 005: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User: „ok" (G3 ok).
+`episode:captions` (Whisper: 127 Wörter / 50 Seiten, letzte Caption 46,78 s), `episode:timeline`
+→ 48,0 s inkl. 0,8 s Loop-Back (47,20–48,00), `episode:build` ok. Default-Remotion-CRF ergab
+Loop-SSIM **0,9879** (< 0,99) → Bild-Track mit `npx remotion render … --crf=14 --jpeg-quality=95`
+neu gerendert, Mix/QA/Loop-Check per `.cache/finish-005.ts` → **QA ok**, **True Loop SSIM 0,9904 /
+PSNR 44,4 dB**, **−14,7 LUFS**, TP −3,6 dBFS, 48,000 s, 1080×1920, 30 fps, 1440 Frames, 69,4 MB;
+letzte 0,5 s mean −33,0 dB (kein Dead Air), `checkLoopSeam` ok. **G4-Cut-Review (User) offen**;
+Upload (G5) noch nicht.
+
+**Episode 005: Voice-Take erzeugt, G3 offen** User: „jo" (ElevenLabs-Freigabe).
+`creative_generate_speech` Rainer Dubois (`1R5QO3JCMyxptmE5d2S1`), `eleven_v4`, 1 Take, Flow
+`nkNdXWJ5wCLhJtVWQ9dL`, Node `gm0N1TGz8Br7Meg3Jb9f`, Session `yfRQOfp98jOREdIc3rIA`, Generation
+`1hWwtRwsTgYDGcvYOIZM`, 483 Credits (≈ 0,097 USD), raw **52,24 s** (Word-Timings in der
+Generation enthalten). Normalisiert `--max-pause 0.35 --atempo 1.11` → `vo.mp3` **46,98 s**
+(160 Wörter/Min; passt vor den Loop-Back 47,2 s). Status: **G3 offen** — wartet auf User-„voice
+ok" vor Captions/Timeline/Build.
+
+**Episode 005: G2 freigegeben, Picks + 10 neue CC0-Sounds** User: „alles super" → G2 ok;
+`npm run pick -- 005 01a … 10a` → `work/shots/picked/01–10.png`. **SFX:** Openverse-API war
+rate-limited (429, anon_search 10/day erschöpft, Reset ~20 h) → `fetch-sfx.mjs` schlug für alle
+Cues fehl; stattdessen Freesound-Suche mit Filter „Creative Commons 0" direkt gescrapt
+(`.cache/fs-search.mjs`, `.cache/fetch-sfx-fs.mjs`), Lizenz auf jeder Sound-Seite geprüft, Previews
+getrimmt/gefadet, Peak −3 dBFS, 48 kHz Stereo: **10 neue CC0-Cues** (`feather-swoosh`,
+`tickle-giggle`, `cricket-chirp`, `whoosh-paper`, `clock-tick`, `balloon-deflate`,
+`rubber-band-pluck`, `echo-boop`, `toy-squeak`, `giggle-burst`) + wiederverwendet `ding`,
+`pencil-tick`; `work/audio/sfx/SOURCES.md` geschrieben. Musikbett `retro-groove.mp3` (48,0 s) aus
+004 kopiert. **Status: G3 offen** — Voice-Take Rainer Dubois (ElevenLabs, 1 Take) nur nach
+ausdrücklicher User-Freigabe; kein Voice-Take erzeugt.
+
+**Episode 005: 10 Rohbilder generiert, G2 offen** `SHOT_REFS_MAX=2 shotgen.mjs 005 01..10 a` →
+alle 10 Optionen `work/shots/raw/01a–10a.png` (`recovered: true`), `episode:images -- 005 --manual`
+„all 10 options present", Kontaktbogen `work/shots/contact.html` + `contact-preview.png` gebaut und
+im Browser geöffnet. Status: **G2 offen** — wartet auf User-Picks (01a–10a → `picked/01..10.png`);
+noch kein Voice-Take, SFX-Download und Build stehen aus.
+
+**Episode 005: G1 freigegeben** User: „ok dann bau die episode" (G1 ok). Vorher Rückfrage „gibt es
+eine Stelle, an der man sich selbst kitzeln kann?" beantwortet: kein bewiesener Selbstkitzel-Ort;
+Gaumen-Trick = Folklore/höchstens Knismesis; kitzligste Regionen für fremde Berührung Hals,
+Achseln, Bauch, Fußsohlen (Xiong & Kilteni 2026, *Nature Human Behaviour*; Proelss et al. 2022).
+In `content.md`, `upload.md`-Beschreibung und Wiki nachgetragen (14 Quellen), gesprochenes Skript
+unverändert. Nächster Schritt: 10 Rohbilder via Gemini CDP → G2.
+
 **Episode 005 vorbereitet — G1 offen** [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md):
 Thema Selbstkitzeln nach aktuellem Feedback (Hook-Archetyp **Kommando/Selbsttest** statt Konträre
 Behauptung, Kommando-Loop „… Also: Kitzel jemand anderen." → „Kitzel dich selbst. Es kitzelt

@@ -32,7 +32,12 @@ status: draft
   Ganz weg ist es nicht — leichtes Streicheln (Knismesis) geht auch selbst ein bisschen, das
   Lach-Kitzeln (Gargalesis) nicht (Ishiyama 2025; Kilteni 2025); bei manchen Menschen ist die
   Dämpfung schwächer (Lemaitre et al. 2016; Enmalm et al. 2026 zu Vorhersagbarkeit/Agency).
-- **Länge/Shots:** 48,0 s inkl. 0,8 s Loop-Back (124 Wörter, 10 Shots). Quellen: 12, 2025/2026
+  **Kein bewiesener Selbstkitzel-Ort:** Der oft genannte Gaumen-Trick (Zunge am Munddach) ist
+  Folklore ohne Studienbeleg (höchstens leichtes Kribbeln); die kitzligsten Regionen für fremde
+  Berührung sind Hals, Achseln, Bauch und Fußsohlen (Xiong & Kilteni 2026, *Nature Human
+  Behaviour*, 448 Erwachsene); gleichzeitiges Selbstkitzeln dämpft auch fremd ausgelöstes Kitzeln
+  (Proelss et al. 2022).
+- **Länge/Shots:** 48,0 s inkl. 0,8 s Loop-Back (124 Wörter, 10 Shots). Quellen: 14, 2025/2026
   gegengeprüft. Keine Diagnosen, kein medizinischer Rat; 200-ms-Befund als Labor-Roboter-Setup
   eingeordnet.
 - **Sound (User-Feedback 2026-12-23):** 12 Cues, 10 neu als CC0-Freesound (`fetch-sfx.mjs`) —
@@ -42,4 +47,10 @@ status: draft
   `retro-groove.mp3` (48,0 s) aus 004.
 - **Produktion:** `content.md`, `script.md`, `spoken.md`, `work/plan.json`, `prompts.md`,
   `upload.md`, `work/post-release.json` (Kommentar mit Link zu 004) vorbereitet;
-  `episode:check -- 005` ok. **Status: G1 offen** — nichts generiert, kein Voice-Take.
+  `episode:check -- 005` ok. **Status: G4 offen (2026-12-23)** — G2 „alles super", G3 „ok"; Voice Rainer Dubois `eleven_v4`
+(Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits, raw 52,24 s →
+`vo.mp3` 46,98 s, `--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten
+(letzte 46,78 s); Timeline 48,0 s inkl. 0,8 s Loop-Back; `final.mp4` **48,000 s, 1080×1920,
+30 fps, 1440 Frames, 69,4 MB, QA ok, True Loop SSIM 0,9904 / PSNR 44,4 dB, −14,7 LUFS, TP
+−3,6 dBFS** (Bild-Track `--crf=14 --jpeg-quality=95`, Default-CRF ergab 0,9879). Wartet auf
+G4-Cut-Review + G5.
