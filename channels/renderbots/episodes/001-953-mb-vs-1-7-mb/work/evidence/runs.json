@@ -1,0 +1,139 @@
+{
+  "measuredAt": "2026-12-23",
+  "summary": {
+    "blender": {
+      "runs": 3,
+      "seconds": 70,
+      "outputTokens": 6986,
+      "costUsd": 0.35,
+      "codeKb": 7.5,
+      "checks": [
+        "44/44",
+        "44/44",
+        "44/44"
+      ]
+    },
+    "sculta": {
+      "runs": 3,
+      "seconds": 45,
+      "outputTokens": 4896,
+      "costUsd": 0.36,
+      "codeKb": 1.7,
+      "checks": [
+        "44/44",
+        "44/44",
+        "44/44"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "tool": "blender",
+      "rep": 1,
+      "wallMs": 69687,
+      "apiMs": 60988,
+      "turns": 6,
+      "outputTokens": 7433,
+      "costUsd": 0.3457762,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 6957
+    },
+    {
+      "tool": "blender",
+      "rep": 2,
+      "wallMs": 75798,
+      "apiMs": 55951,
+      "turns": 7,
+      "outputTokens": 6986,
+      "costUsd": 0.36030419999999996,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 7450
+    },
+    {
+      "tool": "blender",
+      "rep": 3,
+      "wallMs": 54712,
+      "apiMs": 48293,
+      "turns": 6,
+      "outputTokens": 6144,
+      "costUsd": 0.3023386,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 7532
+    },
+    {
+      "tool": "sculta",
+      "rep": 1,
+      "wallMs": 44412,
+      "apiMs": 38526,
+      "turns": 6,
+      "outputTokens": 4714,
+      "costUsd": 0.33700600000000003,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 1678
+    },
+    {
+      "tool": "sculta",
+      "rep": 2,
+      "wallMs": 58466,
+      "apiMs": 53800,
+      "turns": 10,
+      "outputTokens": 6453,
+      "costUsd": 0.459409,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 1890
+    },
+    {
+      "tool": "sculta",
+      "rep": 3,
+      "wallMs": 45047,
+      "apiMs": 41411,
+      "turns": 6,
+      "outputTokens": 4896,
+      "costUsd": 0.36179400000000006,
+      "models": [
+        "claude-opus-5-6"
+      ],
+      "isError": false,
+      "pass": 44,
+      "total": 44,
+      "failed": [],
+      "extra": [],
+      "codeBytes": 1626
+    }
+  ]
+}

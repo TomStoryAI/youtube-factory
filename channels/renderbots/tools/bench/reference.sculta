@@ -1,0 +1,8 @@
+# Our own reference build of task.md, used to test the checker.
+def ring(n, r) = [(3 + r * cos(2 * pi * i / n), 0, 4 + r * sin(2 * pi * i / n)) for i in range(n)]
+base = box(10.5, 2, 0.4, at=(1.05, 0, 0.2)) | mat("navy", color=(0.10, 0.13, 0.22))
+post_left = box(0.3, 0.3, 5.2, at=(-1.5, 0.65, 3.0)) | mat("navy", color=(0.10, 0.13, 0.22))
+post_right = box(0.3, 0.3, 6.65, at=(3, 0.65, 3.725)) | mat("navy", color=(0.10, 0.13, 0.22))
+wheel = cyl(2.5, 0.7, segs=128, axis=y, at=(3, 0, 4)) | cut(cyl(0.34, 1, segs=64, axis=y), at=ring(12, 2.5)) | cut(cyl(0.45, 1, segs=64, axis=y), at=ring(6, 1.4)) | cut(cyl(0.2, 1, segs=64, axis=y, at=(3, 0, 4))) | mat("cream", color=(0.96, 0.94, 0.88))
+axle = cyl(0.18, 1.2, segs=64, axis=y, at=(3, 0, 4)) | mat("yellow", color=(1.0, 0.72, 0.20))
+marble = sphere(0.3, segs=64, at=(3, 0, 6.5)) | mat("red", color=(1.0, 0.36, 0.30))

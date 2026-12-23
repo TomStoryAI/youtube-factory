@@ -1,0 +1,769 @@
+[
+  {
+    "text": "Sculta beat Blender.",
+    "startMs": 148,
+    "endMs": 1903,
+    "tokens": [
+      {
+        "text": "Sculta",
+        "startMs": 148,
+        "endMs": 593
+      },
+      {
+        "text": "beat",
+        "startMs": 816,
+        "endMs": 964
+      },
+      {
+        "text": "Blender.",
+        "startMs": 1043,
+        "endMs": 1723
+      }
+    ]
+  },
+  {
+    "text": "But...",
+    "startMs": 2003,
+    "endMs": 2883,
+    "tokens": [
+      {
+        "text": "But...",
+        "startMs": 2003,
+        "endMs": 2803
+      }
+    ]
+  },
+  {
+    "text": "there's a catch.",
+    "startMs": 2883,
+    "endMs": 4023,
+    "tokens": [
+      {
+        "text": "there's",
+        "startMs": 2883,
+        "endMs": 3043
+      },
+      {
+        "text": "a",
+        "startMs": 3123,
+        "endMs": 3203
+      },
+      {
+        "text": "catch.",
+        "startMs": 3483,
+        "endMs": 3843
+      }
+    ]
+  },
+  {
+    "text": "Blender is the giant",
+    "startMs": 4296,
+    "endMs": 5563,
+    "tokens": [
+      {
+        "text": "Blender",
+        "startMs": 4296,
+        "endMs": 4643
+      },
+      {
+        "text": "is",
+        "startMs": 4723,
+        "endMs": 4803
+      },
+      {
+        "text": "the",
+        "startMs": 4883,
+        "endMs": 5043
+      },
+      {
+        "text": "giant",
+        "startMs": 5123,
+        "endMs": 5523
+      }
+    ]
+  },
+  {
+    "text": "of 3D.",
+    "startMs": 5563,
+    "endMs": 6563,
+    "tokens": [
+      {
+        "text": "of",
+        "startMs": 5563,
+        "endMs": 5603
+      },
+      {
+        "text": "3D.",
+        "startMs": 5683,
+        "endMs": 6483
+      }
+    ]
+  },
+  {
+    "text": "940 megabytes.",
+    "startMs": 6563,
+    "endMs": 8723,
+    "tokens": [
+      {
+        "text": "940",
+        "startMs": 6563,
+        "endMs": 6723
+      },
+      {
+        "text": "megabytes.",
+        "startMs": 6803,
+        "endMs": 8643
+      }
+    ]
+  },
+  {
+    "text": "Sculta is a tiny",
+    "startMs": 8723,
+    "endMs": 10007,
+    "tokens": [
+      {
+        "text": "Sculta",
+        "startMs": 8723,
+        "endMs": 9205
+      },
+      {
+        "text": "is",
+        "startMs": 9285,
+        "endMs": 9365
+      },
+      {
+        "text": "a",
+        "startMs": 9445,
+        "endMs": 9525
+      },
+      {
+        "text": "tiny",
+        "startMs": 9606,
+        "endMs": 9926
+      }
+    ]
+  },
+  {
+    "text": "new tool,",
+    "startMs": 10007,
+    "endMs": 10763,
+    "tokens": [
+      {
+        "text": "new",
+        "startMs": 10007,
+        "endMs": 10167
+      },
+      {
+        "text": "tool,",
+        "startMs": 10247,
+        "endMs": 10645
+      }
+    ]
+  },
+  {
+    "text": "made for AI bots.",
+    "startMs": 10763,
+    "endMs": 12003,
+    "tokens": [
+      {
+        "text": "made",
+        "startMs": 10763,
+        "endMs": 10883
+      },
+      {
+        "text": "for",
+        "startMs": 10963,
+        "endMs": 11043
+      },
+      {
+        "text": "AI",
+        "startMs": 11083,
+        "endMs": 11283
+      },
+      {
+        "text": "bots.",
+        "startMs": 11363,
+        "endMs": 11923
+      }
+    ]
+  },
+  {
+    "text": "Just 1.7.",
+    "startMs": 12003,
+    "endMs": 13467,
+    "tokens": [
+      {
+        "text": "Just",
+        "startMs": 12003,
+        "endMs": 12163
+      },
+      {
+        "text": "1.7.",
+        "startMs": 12243,
+        "endMs": 13390
+      }
+    ]
+  },
+  {
+    "text": "We gave both the",
+    "startMs": 13467,
+    "endMs": 14384,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 13467,
+        "endMs": 13547
+      },
+      {
+        "text": "gave",
+        "startMs": 13587,
+        "endMs": 13786
+      },
+      {
+        "text": "both",
+        "startMs": 13906,
+        "endMs": 14025
+      },
+      {
+        "text": "the",
+        "startMs": 14145,
+        "endMs": 14265
+      }
+    ]
+  },
+  {
+    "text": "same job:",
+    "startMs": 14384,
+    "endMs": 15244,
+    "tokens": [
+      {
+        "text": "same",
+        "startMs": 14384,
+        "endMs": 14504
+      },
+      {
+        "text": "job:",
+        "startMs": 14584,
+        "endMs": 15171
+      }
+    ]
+  },
+  {
+    "text": "Claude had to build",
+    "startMs": 15244,
+    "endMs": 16243,
+    "tokens": [
+      {
+        "text": "Claude",
+        "startMs": 15244,
+        "endMs": 15564
+      },
+      {
+        "text": "had",
+        "startMs": 15644,
+        "endMs": 15724
+      },
+      {
+        "text": "to",
+        "startMs": 15804,
+        "endMs": 15884
+      },
+      {
+        "text": "build",
+        "startMs": 16004,
+        "endMs": 16123
+      }
+    ]
+  },
+  {
+    "text": "this marble machine.",
+    "startMs": 16243,
+    "endMs": 17743,
+    "tokens": [
+      {
+        "text": "this",
+        "startMs": 16243,
+        "endMs": 16363
+      },
+      {
+        "text": "marble",
+        "startMs": 16443,
+        "endMs": 16683
+      },
+      {
+        "text": "machine.",
+        "startMs": 16763,
+        "endMs": 17563
+      }
+    ]
+  },
+  {
+    "text": "Then we measured all",
+    "startMs": 17763,
+    "endMs": 18843,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 17763,
+        "endMs": 17963
+      },
+      {
+        "text": "we",
+        "startMs": 18043,
+        "endMs": 18123
+      },
+      {
+        "text": "measured",
+        "startMs": 18163,
+        "endMs": 18523
+      },
+      {
+        "text": "all",
+        "startMs": 18603,
+        "endMs": 18763
+      }
+    ]
+  },
+  {
+    "text": "eleven parts.",
+    "startMs": 18843,
+    "endMs": 20082,
+    "tokens": [
+      {
+        "text": "eleven",
+        "startMs": 18843,
+        "endMs": 19163
+      },
+      {
+        "text": "parts.",
+        "startMs": 19243,
+        "endMs": 20009
+      }
+    ]
+  },
+  {
+    "text": "Both were perfect.",
+    "startMs": 20082,
+    "endMs": 21601,
+    "tokens": [
+      {
+        "text": "Both",
+        "startMs": 20082,
+        "endMs": 20321
+      },
+      {
+        "text": "were",
+        "startMs": 20441,
+        "endMs": 20561
+      },
+      {
+        "text": "perfect.",
+        "startMs": 20881,
+        "endMs": 21520
+      }
+    ]
+  },
+  {
+    "text": "Three out of three.",
+    "startMs": 21601,
+    "endMs": 22765,
+    "tokens": [
+      {
+        "text": "Three",
+        "startMs": 21601,
+        "endMs": 21683
+      },
+      {
+        "text": "out",
+        "startMs": 21764,
+        "endMs": 21845
+      },
+      {
+        "text": "of",
+        "startMs": 21926,
+        "endMs": 22008
+      },
+      {
+        "text": "three.",
+        "startMs": 22170,
+        "endMs": 22692
+      }
+    ]
+  },
+  {
+    "text": "But Sculta was faster,",
+    "startMs": 22765,
+    "endMs": 24282,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 22765,
+        "endMs": 22845
+      },
+      {
+        "text": "Sculta",
+        "startMs": 22925,
+        "endMs": 23324
+      },
+      {
+        "text": "was",
+        "startMs": 23444,
+        "endMs": 23564
+      },
+      {
+        "text": "faster,",
+        "startMs": 23644,
+        "endMs": 24203
+      }
+    ]
+  },
+  {
+    "text": "with a quarter of",
+    "startMs": 24282,
+    "endMs": 25043,
+    "tokens": [
+      {
+        "text": "with",
+        "startMs": 24282,
+        "endMs": 24362
+      },
+      {
+        "text": "a",
+        "startMs": 24442,
+        "endMs": 24522
+      },
+      {
+        "text": "quarter",
+        "startMs": 24682,
+        "endMs": 24842
+      },
+      {
+        "text": "of",
+        "startMs": 24923,
+        "endMs": 25003
+      }
+    ]
+  },
+  {
+    "text": "the code.",
+    "startMs": 25043,
+    "endMs": 25963,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 25043,
+        "endMs": 25083
+      },
+      {
+        "text": "code.",
+        "startMs": 25163,
+        "endMs": 25883
+      }
+    ]
+  },
+  {
+    "text": "So,",
+    "startMs": 25963,
+    "endMs": 26606,
+    "tokens": [
+      {
+        "text": "So,",
+        "startMs": 25963,
+        "endMs": 26526
+      }
+    ]
+  },
+  {
+    "text": "Sculta wins?",
+    "startMs": 26606,
+    "endMs": 28003,
+    "tokens": [
+      {
+        "text": "Sculta",
+        "startMs": 26606,
+        "endMs": 26928
+      },
+      {
+        "text": "wins?",
+        "startMs": 27008,
+        "endMs": 27883
+      }
+    ]
+  },
+  {
+    "text": "Then we said:",
+    "startMs": 28003,
+    "endMs": 28923,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 28003,
+        "endMs": 28123
+      },
+      {
+        "text": "we",
+        "startMs": 28204,
+        "endMs": 28284
+      },
+      {
+        "text": "said:",
+        "startMs": 28404,
+        "endMs": 28843
+      }
+    ]
+  },
+  {
+    "text": "make it move.",
+    "startMs": 28923,
+    "endMs": 30109,
+    "tokens": [
+      {
+        "text": "make",
+        "startMs": 28923,
+        "endMs": 29004
+      },
+      {
+        "text": "it",
+        "startMs": 29085,
+        "endMs": 29246
+      },
+      {
+        "text": "move.",
+        "startMs": 29447,
+        "endMs": 30029
+      }
+    ]
+  },
+  {
+    "text": "And it can't.",
+    "startMs": 30109,
+    "endMs": 31543,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 30109,
+        "endMs": 30431
+      },
+      {
+        "text": "it",
+        "startMs": 30512,
+        "endMs": 30592
+      },
+      {
+        "text": "can't.",
+        "startMs": 30673,
+        "endMs": 31463
+      }
+    ]
+  },
+  {
+    "text": "Sculta only builds.",
+    "startMs": 31543,
+    "endMs": 33303,
+    "tokens": [
+      {
+        "text": "Sculta",
+        "startMs": 31543,
+        "endMs": 31943
+      },
+      {
+        "text": "only",
+        "startMs": 32023,
+        "endMs": 32343
+      },
+      {
+        "text": "builds.",
+        "startMs": 32543,
+        "endMs": 33223
+      }
+    ]
+  },
+  {
+    "text": "So Blender took Sculta's",
+    "startMs": 33303,
+    "endMs": 34684,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 33303,
+        "endMs": 33383
+      },
+      {
+        "text": "Blender",
+        "startMs": 33463,
+        "endMs": 33864
+      },
+      {
+        "text": "took",
+        "startMs": 33944,
+        "endMs": 34024
+      },
+      {
+        "text": "Sculta's",
+        "startMs": 34104,
+        "endMs": 34504
+      }
+    ]
+  },
+  {
+    "text": "machine,",
+    "startMs": 34744,
+    "endMs": 35264,
+    "tokens": [
+      {
+        "text": "machine,",
+        "startMs": 34744,
+        "endMs": 35144
+      }
+    ]
+  },
+  {
+    "text": "and brought it to",
+    "startMs": 35264,
+    "endMs": 36048,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 35264,
+        "endMs": 35385
+      },
+      {
+        "text": "brought",
+        "startMs": 35438,
+        "endMs": 35546
+      },
+      {
+        "text": "it",
+        "startMs": 35627,
+        "endMs": 35707
+      },
+      {
+        "text": "to",
+        "startMs": 35788,
+        "endMs": 35868
+      }
+    ]
+  },
+  {
+    "text": "life.",
+    "startMs": 36070,
+    "endMs": 36699,
+    "tokens": [
+      {
+        "text": "life.",
+        "startMs": 36070,
+        "endMs": 36622
+      }
+    ]
+  },
+  {
+    "text": "Build with the tiny",
+    "startMs": 36699,
+    "endMs": 37537,
+    "tokens": [
+      {
+        "text": "Build",
+        "startMs": 36699,
+        "endMs": 36779
+      },
+      {
+        "text": "with",
+        "startMs": 36858,
+        "endMs": 36938
+      },
+      {
+        "text": "the",
+        "startMs": 36978,
+        "endMs": 37018
+      },
+      {
+        "text": "tiny",
+        "startMs": 37098,
+        "endMs": 37417
+      }
+    ]
+  },
+  {
+    "text": "one.",
+    "startMs": 37537,
+    "endMs": 38156,
+    "tokens": [
+      {
+        "text": "one.",
+        "startMs": 37537,
+        "endMs": 37976
+      }
+    ]
+  },
+  {
+    "text": "Animate with the giant.",
+    "startMs": 38216,
+    "endMs": 39656,
+    "tokens": [
+      {
+        "text": "Animate",
+        "startMs": 38216,
+        "endMs": 38456
+      },
+      {
+        "text": "with",
+        "startMs": 38536,
+        "endMs": 38616
+      },
+      {
+        "text": "the",
+        "startMs": 38696,
+        "endMs": 38776
+      },
+      {
+        "text": "giant.",
+        "startMs": 38856,
+        "endMs": 39576
+      }
+    ]
+  },
+  {
+    "text": "And this is why",
+    "startMs": 39656,
+    "endMs": 40457,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 39656,
+        "endMs": 39816
+      },
+      {
+        "text": "this",
+        "startMs": 39896,
+        "endMs": 40056
+      },
+      {
+        "text": "is",
+        "startMs": 40136,
+        "endMs": 40217
+      },
+      {
+        "text": "why",
+        "startMs": 40297,
+        "endMs": 40377
+      }
+    ]
+  },
+  {
+    "text": "we say:",
+    "startMs": 40457,
+    "endMs": 41356,
+    "tokens": [
+      {
+        "text": "we",
+        "startMs": 40457,
+        "endMs": 40537
+      },
+      {
+        "text": "say:",
+        "startMs": 40617,
+        "endMs": 41176
+      }
+    ]
+  }
+]

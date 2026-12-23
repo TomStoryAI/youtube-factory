@@ -1,0 +1,25 @@
+{
+  "title": "This 1.7 MB File Just Beat Blender",
+  "description": "Same AI, same prompt, two tools: Blender (940 MB) and Sculta (1.7 MB engine). Claude Opus 5.6 had to build a marble machine with 11 parts. We measured every part in the finished files.\n\nMiddle of 3 runs each:\n• Blender: 70 s, 7.5 KB of code, 44 of 44 checks\n• Sculta: 45 s, 1.7 KB of code, 44 of 44 checks\nBoth cost about the same, around $0.35 per run.\n\nThe catch: Sculta builds models, it does not animate them. So the moving machine you see is Sculta's model, animated in Blender.\n\nOne task and three runs show a direction, not a law.\n\nSources:\n• Our own test in Claude Code, December 23, 2026\n• Blender 4.5.9 for Windows, unpacked: 939.6 MB. Sculta 0.4.7 engine file: 1.7 MB (whole package 2 MB, needs Node.js)\n• Sculta on when to use Blender instead: https://sculta3d.com/sculta-vs-blender/\n\nVoice, script and animation are made with AI tools.\nUnofficial. Not affiliated with Blender, Sculta or Anthropic.\n\n#Blender3D #AI #Shorts",
+  "tags": [
+    "Blender",
+    "Sculta",
+    "marble run",
+    "marble machine",
+    "AI 3D",
+    "3D animation",
+    "Claude",
+    "Claude Blender",
+    "AI agents",
+    "satisfying animation",
+    "Render Bots"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
+  "video": "final.mp4"
+}

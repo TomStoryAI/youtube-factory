@@ -1,0 +1,241 @@
+{
+  "id": "001",
+  "title": "Sculta beat Blender. But...",
+  "slug": "953-mb-vs-1-7-mb",
+  "sourceScript": "episodes/001-953-mb-vs-1-7-mb/script.md",
+  "script": "episodes/001-953-mb-vs-1-7-mb/spoken.md",
+  "targetDuration": 41.5,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Sculta beat Blender.",
+      "keywords": [
+        "Blender"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.6,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+2.0",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "The giant",
+      "scriptLine": "Blender is the giant of 3D.",
+      "keywords": [
+        "3D"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "The tiny one",
+      "scriptLine": "Sculta is a tiny new tool, made for AI bots.",
+      "keywords": [
+        "bots"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "marble-tiny",
+          "at": "+0.45",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Same job",
+      "scriptLine": "We gave both the same job:",
+      "keywords": [
+        "job"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "marble-clack",
+          "at": "+1.05",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Measured",
+      "scriptLine": "Then we measured all eleven parts.",
+      "keywords": [
+        "parts"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.5,
+      "sfx": [
+        {
+          "cue": "check-run",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "A tie",
+      "scriptLine": "Both were perfect.",
+      "keywords": [
+        "perfect"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "perfect-chord",
+          "at": "+0.15",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Faster",
+      "scriptLine": "But Sculta was faster, with a quarter of the code.",
+      "keywords": [
+        "code"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5,
+      "sfx": [
+        {
+          "cue": "marble-clack",
+          "at": "+0.9",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "Winner?",
+      "scriptLine": "So, Sculta wins?",
+      "keywords": [
+        "wins"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.6
+    },
+    {
+      "id": "09",
+      "beat": "No motion",
+      "scriptLine": "Then we said: make it move.",
+      "keywords": [
+        "move"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [
+        {
+          "cue": "dead-button",
+          "at": "+2.2",
+          "gainDb": -9
+        },
+        {
+          "cue": "dead-button",
+          "at": "+3.1",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Alive",
+      "scriptLine": "So Blender took Sculta's machine,",
+      "keywords": [
+        "machine"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5,
+      "sfx": [
+        {
+          "cue": "wake-up",
+          "at": "+0.4",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Rule one",
+      "scriptLine": "Build with the tiny one.",
+      "keywords": [
+        "one"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.8,
+      "sfx": [
+        {
+          "cue": "marble-clack",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "beat": "Rule two",
+      "scriptLine": "Animate with the giant.",
+      "keywords": [
+        "giant"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.8,
+      "sfx": [
+        {
+          "cue": "marble-clack",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "beat": "Loop",
+      "scriptLine": "And this is why we say:",
+      "keywords": [
+        "say"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.6
+    }
+  ],
+  "audio": {
+    "vo": "episodes/001-953-mb-vs-1-7-mb/work/audio/vo/raw.mp3",
+    "music": "episodes/001-953-mb-vs-1-7-mb/work/audio/music/marble-marimba.mp3",
+    "musicGainDb": -17,
+    "sfxDir": "episodes/001-953-mb-vs-1-7-mb/work/audio/sfx"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "renderbots",
+  "name": "Render Bots",
+  "handle": "@renderbots3d",
+  "bio": "We make AI bots build and animate 3D things, and show what really happened. Unofficial tests.",
+  "description": "Render Bots gives AI bots the same 3D job and shows what really happened. We measure the results, animate them in Blender and tell you which tool to use for what, in about 30 seconds. Unofficial: not affiliated with Blender, Sculta or Anthropic. AI-generated content is disclosed.",
+  "cdpPort": 9233,
+  "youtube": {
+    "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
+    "handle": "@renderbots3d",
+    "useSharedGoogleProfile": false,
+    "cdpPort": 9233,
+    "status": "ready"
+  },
+  "instagram": {
+    "account": "renderbots",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "renderbots",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/renderbots/assets/avatar.png",
+    "banner": "channels/renderbots/assets/banner.png"
+  },
+  "tagline": "We make AI bots build and animate."
+}

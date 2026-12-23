@@ -1,0 +1,33 @@
+{
+  "id": "dry-run",
+  "title": "Dry Run",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/dry-run/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/dry-run/work/audio/music/organ.mp3",
+    "gainDb": -18
+  },
+  "captionsFile": "episodes/dry-run/work/captions.json",
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2,
+      "image": "public/episodes/dry-run/work/shots/picked/01.png",
+      "motion": {
+        "type": "zoomIn"
+      }
+    },
+    {
+      "id": "02",
+      "start": 2,
+      "end": 4,
+      "image": "public/episodes/dry-run/work/shots/picked/02.png",
+      "motion": {
+        "type": "zoomOut"
+      }
+    }
+  ]
+}

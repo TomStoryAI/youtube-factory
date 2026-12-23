@@ -1,0 +1,26 @@
+[
+  {
+    "text": "This is your new channel",
+    "startMs": 200,
+    "endMs": 1800,
+    "tokens": [
+      { "text": "This", "startMs": 200, "endMs": 500 },
+      { "text": "is", "startMs": 500, "endMs": 750 },
+      { "text": "your", "startMs": 750, "endMs": 1150 },
+      { "text": "new", "startMs": 1150, "endMs": 1450 },
+      { "text": "channel", "startMs": 1450, "endMs": 1800 }
+    ]
+  },
+  {
+    "text": "Make the look your own",
+    "startMs": 2100,
+    "endMs": 3800,
+    "tokens": [
+      { "text": "Make", "startMs": 2100, "endMs": 2400 },
+      { "text": "the", "startMs": 2400, "endMs": 2650 },
+      { "text": "look", "startMs": 2650, "endMs": 3050 },
+      { "text": "your", "startMs": 3050, "endMs": 3400 },
+      { "text": "own", "startMs": 3400, "endMs": 3800 }
+    ]
+  }
+]
