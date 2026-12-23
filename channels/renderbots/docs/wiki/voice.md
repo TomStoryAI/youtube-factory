@@ -1,6 +1,6 @@
 ---
 type: Voice Bible
-title: "Render Bots: Stimme"
+title: "Clanker Studio: Stimme"
 description: Vorgeschlagene Stimme Hope und Untertitel aus den ElevenLabs-Wortzeiten.
 tags: [renderbots, voice, captions]
 sources:
@@ -12,7 +12,7 @@ generated:
 status: draft
 ---
 
-# Render Bots: Stimme
+# Clanker Studio: Stimme
 
 - Vorschlag: Hope, siehe `channels/renderbots/content/voice.md`. Der Mensch hat noch nicht entschieden.
 - **Untertitel:** Wortzeiten aus dem Status-Aufruf in `work/words.txt` ablegen, dann

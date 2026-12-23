@@ -1,10 +1,10 @@
 ---
 okf_version: "0.3"
-title: Render Bots — Wiki
-description: Kanalspezifisches Wissen für Render Bots (Look, Stimme, Vergleiche, Episoden).
+title: Clanker Studio — Wiki
+description: Kanalspezifisches Wissen für Clanker Studio (Look, Stimme, Vergleiche, Episoden).
 ---
 
-# Render Bots — Wiki
+# Clanker Studio — Wiki
 
 Festes Thema: KI-Bots bauen und animieren 3D-Dinge, und wir zeigen, was wirklich herauskam.
 Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).

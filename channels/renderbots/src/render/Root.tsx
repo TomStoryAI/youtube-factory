@@ -5,7 +5,7 @@ import { type EpisodeProps, EpisodeVideo } from './Episode';
 
 const sample: EpisodeProps = {
   id: '001',
-  title: 'Render Bots',
+  title: 'Clanker Studio',
   width: 1080,
   height: 1920,
   fps: 30,

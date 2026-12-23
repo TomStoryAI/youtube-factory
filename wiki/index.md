@@ -13,7 +13,7 @@ eigenes Wiki:
 * [Pumper Papst — Humor-Wiki](../channels/pumper-papst/docs/wiki/index.md)
 * [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md)
 * [Pysio](../channels/pysio/docs/wiki/index.md)
-* [Render Bots](../channels/renderbots/docs/wiki/index.md)
+* [Clanker Studio](../channels/renderbots/docs/wiki/index.md)
 
 **Sparsam lesen:** Erst diese Seite, dann gezielt nur die Seiten, die du wirklich
 brauchst — siehe [Context und Token sparen](context-und-token-sparen.md). Neues

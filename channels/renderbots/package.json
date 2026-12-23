@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Render Bots — YouTube Factory channel",
+  "description": "Clanker Studio — YouTube Factory channel",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

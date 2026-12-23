@@ -2,6 +2,10 @@
 
 ## 2026-12-23
 
+**Umbenennung** Render Bots heißt jetzt **Clanker Studio** (@clankerstudio, vom Menschen gewählt). Kanal-ID
+und Video-Link bleiben gleich, der Ordner heißt weiter `channels/renderbots`. YouTube erlaubt je zwei
+Änderungen von Name und Handle in 14 Tagen.
+
 **Release** Folge 001 ist öffentlich: https://www.youtube.com/shorts/E_IEaWflsHk (oEmbed 200, Kategorie
 „Wissenschaft & Technik“ in Studio nachgetragen). Freigabe des Menschen: „setup the channel and upload
 the video“. Kanal: Render Bots, Handle **@renderbots3d**, weil @renderbots vergeben war. Zahlen nach

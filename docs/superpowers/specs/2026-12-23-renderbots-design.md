@@ -11,6 +11,7 @@ channel never changes because of a trend.
 
 ## Decided by the human
 
+- **Renamed to Clanker Studio (@clankerstudio) on 2026-12-23, chosen by the human.** Original plan:
 - Name Render Bots, handle `@renderbots` if YouTube still has it, language English.
 - First video compares Blender and Sculta.
 - Two approvals for this episode instead of five: (1) script with moving preview and voice,

@@ -1,23 +1,23 @@
 {
   "slug": "renderbots",
-  "name": "Render Bots",
-  "handle": "@renderbots3d",
+  "name": "Clanker Studio",
+  "handle": "@clankerstudio",
   "bio": "We make AI bots build and animate 3D things, and show what really happened. Unofficial tests.",
-  "description": "Render Bots gives AI bots the same 3D job and shows what really happened. We measure the results, animate them in Blender and tell you which tool to use for what, in about 30 seconds. Unofficial: not affiliated with Blender, Sculta or Anthropic. AI-generated content is disclosed.",
+  "description": "Clanker Studio gives AI bots the same 3D job and shows what really happened. We measure the results, animate them in Blender and tell you which tool to use for what, in about 30 seconds. Unofficial: not affiliated with Blender, Sculta or Anthropic. AI-generated content is disclosed.",
   "cdpPort": 9233,
   "youtube": {
     "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
-    "handle": "@renderbots3d",
+    "handle": "@clankerstudio",
     "useSharedGoogleProfile": false,
     "cdpPort": 9233,
     "status": "ready"
   },
   "instagram": {
-    "account": "renderbots",
+    "account": "clankerstudio",
     "status": "todo"
   },
   "tiktok": {
-    "account": "renderbots",
+    "account": "clankerstudio",
     "status": "todo"
   },
   "assets": {

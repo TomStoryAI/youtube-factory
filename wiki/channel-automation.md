@@ -16,7 +16,8 @@ Stand: 2026-12-19 · Read-only-Recherche (keine Konten erstellt, nichts gepostet
 
 ## Regel: Der Name muss frei sein
 
-Vorgabe des Menschen vom 2026-12-23, nachdem Render Bots als @renderbots3d angelegt wurde:
+Vorgabe des Menschen vom 2026-12-23, nachdem Render Bots als @renderbots3d angelegt
+wurde (noch am selben Tag in Clanker Studio, @clankerstudio, umbenannt):
 
 - **Zuerst prüfen, dann vorschlagen.** Nur Namen nennen, deren Handle exakt so frei ist.
 - **Nichts anhängen.** Keine Zahlen, kein „3d“, kein „lab“, nur um einen vergebenen Namen zu retten.

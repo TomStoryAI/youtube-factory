@@ -1,4 +1,4 @@
-# Render Bots: voice
+# Clanker Studio: voice
 
 **Status:** suggested by the agent on 2026-12-23, waiting for the human's answer.
 

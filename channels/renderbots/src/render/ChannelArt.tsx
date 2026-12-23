@@ -4,7 +4,13 @@ import { DISPLAY, PALETTE } from './theme';
 
 /** The bot: a wheel for a head, two marbles for eyes. */
 const Bot: React.FC<{ size: number }> = ({ size }) => (
-  <svg width={size} height={size} viewBox="-100 -100 200 200" role="img" aria-label="Render Bots">
+  <svg
+    width={size}
+    height={size}
+    viewBox="-100 -100 200 200"
+    role="img"
+    aria-label="Clanker Studio"
+  >
     <circle r="74" fill={PALETTE.cream} />
     {Array.from({ length: 12 }, (_, i) => {
       const a = (i * Math.PI) / 6;
@@ -45,9 +51,9 @@ export const Banner: React.FC = () => (
       <Bot size={320} />
       <div style={{ fontFamily: DISPLAY, fontWeight: 900, color: PALETTE.cream }}>
         <div
-          style={{ fontSize: 124, whiteSpace: 'nowrap', lineHeight: 1, letterSpacing: '-0.03em' }}
+          style={{ fontSize: 102, whiteSpace: 'nowrap', lineHeight: 1, letterSpacing: '-0.03em' }}
         >
-          Render Bots
+          Clanker Studio
         </div>
         <div style={{ fontSize: 42, whiteSpace: 'nowrap', marginTop: 18, color: PALETTE.yellow }}>
           We make AI bots build and animate.

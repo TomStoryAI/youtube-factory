@@ -1,6 +1,6 @@
 ---
 type: Look Bible
-title: "Render Bots: Look"
+title: "Clanker Studio: Look"
 description: Spielzeugkiste; echte 3D-Ergebnisse der KI-Bots, immer in Bewegung, Zahlen maßstabsgetreu.
 tags: [renderbots, look, animation]
 sources:
@@ -14,7 +14,7 @@ generated:
 status: draft
 ---
 
-# Render Bots: Look
+# Clanker Studio: Look
 
 - Vollständige Fassung: `channels/renderbots/content/bible/look.md`.
 - **Grau heißt unverändertes Ergebnis**, Farbe heißt von uns in Blender animiert und beleuchtet.

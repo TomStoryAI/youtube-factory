@@ -1,7 +1,7 @@
 import { definePipelineConfig, type PipelineConfig } from '@youtube-factory/pipeline/config';
 import type { EpisodePlan } from '@youtube-factory/pipeline/episodes/plan';
 
-/** Brand and format configuration for Render Bots (`renderbots`). */
+/** Brand and format configuration for Clanker Studio (`renderbots`). */
 const config: PipelineConfig = definePipelineConfig({
   slug: 'renderbots',
   format: {
@@ -26,7 +26,7 @@ const config: PipelineConfig = definePipelineConfig({
     compositionId: 'Episode',
   },
   brand: {
-    name: 'Render Bots',
+    name: 'Clanker Studio',
     language: 'en',
     episodeLabel: 'Episode',
     scaffold: ({ id, title, styleSuffix }) => ({

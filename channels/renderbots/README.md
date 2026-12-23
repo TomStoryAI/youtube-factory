@@ -1,4 +1,6 @@
-# Render Bots
+# Clanker Studio
+
+Formerly Render Bots; the folder and scripts keep the slug `renderbots`.
 
 English YouTube Shorts: AI bots get the same 3D job, we measure the results and set them in motion.
 

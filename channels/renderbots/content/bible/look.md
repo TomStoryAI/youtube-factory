@@ -1,4 +1,4 @@
-# Render Bots: look bible
+# Clanker Studio: look bible
 
 **Toy box.** Real 3D models that AI bots built, in glossy toy colours on a sky-blue stage, always
 moving. Around them flat, loud number scenes in the same colours.
