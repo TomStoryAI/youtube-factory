@@ -435,9 +435,7 @@ async function stepPin() {
         const dlg = [...document.querySelectorAll('tp-yt-paper-dialog, ytcp-dialog')]
           .filter(vis)
           .find((d) => /Telefonnummer|phone number/i.test(d.textContent || ''));
-        return dlg
-          ? (dlg.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200)
-          : null;
+        return dlg ? (dlg.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 200) : null;
       });
       if (phoneBlock) {
         return {
