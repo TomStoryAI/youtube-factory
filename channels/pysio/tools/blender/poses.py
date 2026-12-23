@@ -17,12 +17,12 @@ import drawn_pysio as dp
 import inkdraw as d
 import paintkit as pk
 import props
-from inkdraw import BLUEINK, INK, Page, ellipse, patch, smooth, wash
+from inkdraw import BLUEINK, INK, Page, ellipse, inside, patch, smooth, wash
 from timing import ease
 
 SKIN = dict(color=BLUEINK, heavy=.30)
 NECK = (365, 478)
-SHOULDER = ((238, 570), (524, 560))         # on the left and right of the picture
+SHOULDER = ((213, 590), (545, 582))         # on the left and right of the picture
 
 
 def mats():
@@ -52,7 +52,8 @@ def between(table, key):
     return mix(a, b)
 
 
-def face(P, M, eyes="open", gaze=(0, 0), wide=1.0, brows="calm", mouth="smile"):
+def face(P, M, eyes="open", gaze=(0, 0), wide=1.0, brows="calm", mouth="smile", low=0.0):
+    """low 0 .. 1: he looks to the left, there the hat comes down over his right brow: it moves down a little, so that no piece of it sticks out."""
     P.rng.seed("face")
     for x, y, rx, ry, hx, hy in ((295, 380, 47, 36, 291, 367), (515, 363, 27, 28, 519, 357)):
         patch(P, x, y, rx, ry, M["cheek"], .1)
@@ -81,7 +82,7 @@ def face(P, M, eyes="open", gaze=(0, 0), wide=1.0, brows="calm", mouth="smile"):
          "up": ([(287, 266), (297, 248), (314, 235), (337, 233)], [(428, 218), (443, 209), (461, 215), (476, 231)]),
          "sleep": ([(294, 280), (304, 268), (320, 260), (338, 259)], [(430, 243), (444, 238), (459, 243), (471, 254)])}, brows)
     P.stroke(b[0], 8.6, ends=(.25, .55), rough=.16)
-    P.stroke(b[1], 8.0, ends=(.5, .25), rough=.16)
+    P.stroke([(x - 3 * low, y + (17 + 5 * i) * low) for i, (x, y) in enumerate(b[1])] if low else b[1], 8.0, ends=(.5, .25), rough=.16)
     smile_ = [(339, 415), (364, 431), (393, 438), (423, 436), (451, 426), (474, 409)]
     talk = mouth[1:] if mouth[0] == "talk" else None           # ("talk", half width, half height)
     if talk:
@@ -161,21 +162,38 @@ def hat(P, M, turn=0.0):
         dp.hat(P, M, 34 * level)
 
 
+HEAD_OUT = [(530, 255), (548, 298), (554, 335), (550, 368), (537, 406), (514, 438), (478, 466), (430, 486), (380, 493), (328, 492), (280, 482), (240, 462), (209, 430),
+            (191, 394), (186, 354), (190, 316), (214, 276), (262, 238), (320, 212), (400, 198), (475, 212)]
+
+
+def head_out(turn):
+    """Outline of his head. It fits under the hat only on the side for which it was drawn: with the hat it goes over into its mirror image."""
+    k = min(1.0, max(0.0, -turn / .62))
+    if k == 0:
+        return HEAD_OUT
+    c = smooth(HEAD_OUT, True) - (370, 345)
+    a, r = np.arctan2(c[:, 1], c[:, 0]), np.hypot(c[:, 0], c[:, 1])
+    o = np.argsort(a)
+    far = lambda x: np.interp(x, a[o], r[o], period=2 * math.pi)
+    x = np.linspace(-.55, -.55 + 2 * math.pi, 26, endpoint=False)
+    q = far(x) * (1 - k) + far(math.pi - x) * k
+    return [(370 + d_ * math.cos(b), 345 + d_ * math.sin(b)) for b, d_ in zip(x, q)]
+
+
 def head(P, M, rot=0.0, shift=(0, 0), turn=0.0, **ex):
     """turn: how far he looks to the right (minus: to the left) in radians; up to about 1.8, then take back_head()."""
     carrot = ex.pop("nose", None)               # None: no nose, else how much it wiggles
     P.rng.seed("head")
     with P.move(NECK, (NECK[0] + shift[0], NECK[1] + shift[1]), rot):
-        h = [(530, 255), (548, 298), (554, 335), (550, 368), (537, 406), (514, 438), (478, 466), (430, 486), (380, 493), (328, 492), (280, 482), (240, 462), (209, 430),
-             (191, 394), (186, 354), (190, 316), (214, 276), (262, 238), (320, 212), (400, 198), (475, 212)]
+        h = head_out(turn)
         P.fill(smooth(h, True), M["snow"], (-.88, .47))
         P.stroke(h[:16] if turn >= 0 else h, 7.4, ends=(.35, .4), closed=turn < 0, **SKIN)          # level or mirrored, the hat leaves more of the head free
-        for i in range(5):
+        for i in range(5 if turn >= -.12 else 0):          # looking to the left they would lie in his face
             x = 192 + i * 7
             P.stroke([(x + 3, 360 - i * 13), (x + 14, 336 - i * 11), (x + 28, 310 - i * 6)], 1.9, BLUEINK, (.3, .05), rough=.25)
         hat(P, M, turn)
         with P.round(*HEAD_BALL, turn):         # the face goes round the ball
-            face(P, M, **ex)
+            face(P, M, low=min(1.0, max(0.0, -turn / .62)), **ex)
         if carrot is not None:
             carrot_nose(P, M, carrot)
 
@@ -193,8 +211,8 @@ def puffs(P, n, size=4.2, key="arm"):
     return np.array([size * noise.noise(Vector((off + i / max(n - 1, 1) * 4.6, 1.7, .3))) for i in range(n)])
 
 
-def fluff(P, c, r, key):
-    """A few tiny snow strokes just inside the outline."""
+def fluff(P, c, r, key, fore=None, which=False):
+    """A few tiny snow strokes just inside the outline. fore: which circles are beyond the elbow; then only those (which) or only the others."""
     n = len(c)
     t = np.gradient(c, axis=0)
     t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
@@ -203,6 +221,9 @@ def fluff(P, c, r, key):
     for f in (.30, .46, .64, .80):
         i = min(n - 2, int((f + P.rng.uniform(-.03, .03)) * n))
         s = 1 if P.rng.random() < .5 else -1
+        if fore is not None and fore[i] != which:
+            P.rng.random()                  # the others stay where they are
+            continue
         q, d_, m = c[i] + nr[i] * r[i] * .60 * s, t[i], nr[i] * s
         P.stroke([q - d_ * 7, q + m * 4, q + d_ * 7], 2.2, "#8FAECB", (.15, .1), rough=.2)
 
@@ -226,40 +247,123 @@ def limb(P, M, a, b, ra, rb, round_a, round_b):
     P.stroke(line, 6.6, ends=(.2, .5) if round_b else (.5, .5), **SKIN)
 
 
-def arm(P, M, s, e, w, point, thumb=None, size=.96, kind=None, w0=47, w1=36, roll=None, name=None):
-    """Tube from shoulder s over elbow e to wrist w; the mitten looks along `point`. roll: see mitten(); None = as it is natural.
+CHEST = [(205, 515), (192, 575), (185, 640), (196, 692), (240, 722), (310, 736), (390, 739), (460, 731), (522, 712), (557, 684), (573, 640), (576, 590),
+         (566, 550), (540, 518), (450, 490), (300, 490)]
 
-    thumb and kind belong to older drawings and change nothing any more: switching them made the mitten flip over. name: which arm it is, for test_moves.py
+
+def _tube(s, e, w, w0, w1):
+    """The arm as a row of circles: middles, half widths, how far along (0 shoulder .. 1 wrist), and which one is the elbow."""
+    s, e, w = (np.array(q, float) for q in (s, e, w))
+    a, b = e + (s - e) * .42, e + (w - e) * .42              # the elbow is a soft bend, never a corner
+    u = np.linspace(0, 1, 15)[:, None]
+    c = np.vstack([np.linspace(s, a, max(3, int(np.linalg.norm(a - s) / 7)), endpoint=False), (1 - u) ** 2 * a + 2 * u * (1 - u) * e + u * u * b, np.linspace(b, w, max(3, int(np.linalg.norm(w - b) / 7)))[1:]])
+    k = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))])
+    k /= k[-1]
+    r = w0 + (w1 - w0) * k + 4 * np.sin(math.pi * k)
+    return c, r, k, int(np.argmin(np.linalg.norm(c - np.array(e, float), axis=1)))
+
+
+def _within(p, c, r):
+    """How deep points lie inside a row of circles (negative: outside)."""
+    return (r[None] - np.sqrt(((p[:, None] - c[None]) ** 2).sum(-1))).max(1)
+
+
+def _snow_arm(c, r, k, elbow, fore_only=False, grid=6.0):
+    """Shape of the arm for painting, and how far every point of it is from the shadow side. At the shoulder it goes on into the chest: no edge, no shadow.
+
+    fore_only: the same shape and shadow, but only what lies beyond the elbow; it fits without a seam on the whole arm."""
+    n, chest = len(c), smooth(CHEST, True)
+    d_ = np.array((-.35, .94))
+    V, F, far = [], [], []
+    for i in range(0, n - 1, 5):                    # short pieces that overlap, so that nothing folds over at the elbow
+        j = min(n - 1, i + 6)
+        t = np.gradient(c[i:j + 1], axis=0)
+        t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+        nr = np.stack([-t[:, 1], t[:, 0]], -1)
+        cap = lambda m, u, v, q: [c[m] + r[m] * (math.cos(a) * u + math.sin(a) * v) for a in [q * math.pi / 7 for q in range(1, 7)]]
+        poly = np.vstack([c[i:j + 1] + nr * r[i:j + 1, None], cap(j, nr[-1], t[-1], 1), (c[i:j + 1] - nr * r[i:j + 1, None])[::-1], cap(i, -nr[0], -t[0], 1)])
+        v, f, _ = Page._fill(poly, (-.35, .94), grid)
+        F += [tuple(q + sum(map(len, V)) for q in face_) for face_ in f]
+        V.append(v)
+    v = np.vstack(V)
+    at = k[np.argmin(((v[:, None] - c[None]) ** 2).sum(-1), 1)]
+    if fore_only:
+        F = [f for f in F if min(at[q] for q in f) > k[elbow]]
+    steps = np.arange(0, 84, 4.0)
+    p = (v[:, None] + steps[None, :, None] * d_).reshape(-1, 2)
+    fore = _within(p, c[elbow:], r[elbow:]).reshape(len(v), -1)
+    whole = np.maximum(_within(p, c, r), np.where(inside(chest, p), 9.0, -9.0)).reshape(len(v), -1)
+
+    def out(depth):                                 # the first place where one steps out of it
+        o = depth < 0
+        i = np.where(o.any(1), o.argmax(1), len(steps) - 1)
+        a = np.take_along_axis(depth, np.maximum(i - 1, 0)[:, None], 1)[:, 0]
+        b = np.take_along_axis(depth, i[:, None], 1)[:, 0]
+        return np.where(i > 0, steps[np.maximum(i - 1, 0)] + 4.0 * np.clip(a / np.maximum(a - b, 1e-6), 0, 1), 0.0)
+    m = np.clip((at - k[elbow] + .06) / .16, 0, 1)
+    return v, F, out(whole) * (1 - m) + out(fore) * m
+
+
+def arm(P, M, s, e, w, point, thumb=None, size=.96, kind=None, w0=44, w1=36, roll=None, name=None, grip=0.0, part="all"):
+    """Soft tube of snow from shoulder s over elbow e to wrist w; the mitten looks along `point`. roll: see mitten(); None = as it is natural.
+
+    It grows out of the chest: at the shoulder there is no line and no shadow. So it can always be painted before the body and never has to change its place.
+    thumb and kind belong to older drawings and change nothing any more: switching them made the mitten flip over. name: which arm it is, for test_moves.py. grip: see mitten()
+
+    part: the scarf hangs over his shoulder but behind his hand. So paint "upper" (the whole arm without mitten), then the scarf, then "fore"
+    (from the elbow to the mitten). "all" is for arms that have nothing to do with the scarf.
     """
-    P.rng.seed("arm")
-    tight = fold(s, e, w) < 70
     size *= 1.08
-    c = smooth([s, e, w], step=5)
-    t = np.gradient(c, axis=0)
-    t /= np.linalg.norm(t, axis=1)[:, None]
-    nr = np.stack([-t[:, 1], t[:, 0]], -1)
-    k = np.linspace(0, 1, len(c))
-    r = (w0 + (w1 - w0) * k + 6 * np.sin(math.pi * k)) * (.55 + .45 * np.sin(np.minimum(1, k / .20) * math.pi / 2))      # round shoulder
-    r = r[:, None]
-    A, B = c + nr * (r + puffs(P, len(c), key="outer")[:, None]), c - nr * (r + puffs(P, len(c), key="inner edge")[:, None])
-
-    def clean(e):
-        gap = np.sqrt(((e[:, None] - c[None]) ** 2).sum(-1)).min(1)
-        keep = e[gap > r[:, 0] * .90]
-        return smooth(keep[::3], step=5) if len(keep) > 12 else e       # folded very tightly: leave the edge as it is
-    A, B = (A, B) if tight else (clean(A), clean(B))
-    if tight:                               # upper arm first, the forearm lies on top of it
-        limb(P, M, s, e, (w0 - 2) * .74, w0 - 5, False, True)
-        limb(P, M, e, w, w0 - 5, w1, True, False)
-    else:
-        P.fill(np.vstack([A, B[::-1]]), M["limb"], (-.35, .94), 5)
-        i = max(1, int(len(c) * .10))
-        P.stroke(A[i::4], 6.6, ends=(.12, .7), **SKIN)
-        P.stroke(B[i::4], 6.6, ends=(.12, .7), **SKIN)
-        fluff(P, c, r, "fluff")
     side = "L" if s[0] < 381 else "R"
+    c, r, k, elbow = _tube(s, e, w, w0, w1)
+    if d.FINGER.h:
+        d.FINGER.add(P, "arm", c, M["limb"], tuple(np.round(r, 2)), elbow, *(() if part == "all" else (part,)))
+    else:
+        v, f, far = d.kept(("arm", c.tobytes(), r.tobytes(), elbow, part == "fore"), lambda: _snow_arm(c, r, k, elbow, part == "fore"))
+        P._mesh(v, f, M["limb"], {"reach": far})
+    # one line round all of it, from the wrist over the shoulder back to the wrist
+    n = len(c)
+    t = np.gradient(c, axis=0)
+    t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
+    nr = np.stack([-t[:, 1], t[:, 0]], -1)
+    ra, rb = r + puffs(P, n, 2.6, "outer"), r + puffs(P, n, 2.6, "inner edge")
+    top = [c[0] + r[0] * (math.cos(a) * nr[0] - math.sin(a) * t[0]) for a in [q * math.pi / 9 for q in range(1, 9)]]
+    line = np.vstack([(c + nr * ra[:, None])[::-1], top, c - nr * rb[:, None]])
+    way = np.concatenate([k[::-1], np.zeros(len(top)), k])
+    fore = way > k[elbow]
+    # inside the arm there is no line; only where the forearm lies before the upper arm its edge is seen
+    near = np.abs(way[:, None] - k[None]) * np.linalg.norm(np.diff(c, axis=0), axis=1).sum() < 1.5 * r[None]
+    dist = r[None] * .95 - np.sqrt(((line[:, None] - c[None]) ** 2).sum(-1))
+    hidden = np.where(fore, np.where(near, dist, -9).max(1) > 0, dist.max(1) > 0)
+    chest = smooth(CHEST, True)
+    deep = inside(chest, line) & (np.sqrt(((line[:, None] - chest[None, ::4]) ** 2).sum(-1)).min(1) > 7)
+    keep = ~hidden & ~(deep & (way < max(.42, k[elbow] - .06)))
+    i = 0
+    while i < len(line):
+        if not keep[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(line) and keep[j + 1] and (part == "all" or fore[j + 1] == fore[i]):
+            j += 1
+        if part != "all" and fore[i] != (part == "fore"):
+            i = j + 1
+            continue
+        if part != "all":                   # both pieces of the line meet at the elbow in full width
+            a, b = (max(0, i - 2) if i and keep[i - 1] else i), (min(len(line) - 1, j + 2) if j + 1 < len(line) and keep[j + 1] else j)
+            if b - a > 4:
+                P.rng.seed(f"arm line {way[i] > way[j]}")
+                P.stroke(line[a:b + 1:3] if b - a > 9 else line[a:b + 1], 6.6, ends=(1.0 if a < i else .7 if i == 0 else .12, 1.0 if b > j else .7 if j == len(line) - 1 else .12), **SKIN)
+        elif j - i > 4:
+            P.rng.seed(f"arm line {way[i] > way[j]}")
+            P.stroke(line[i:j + 1:3] if j - i > 9 else line[i:j + 1], 6.6, ends=(.7 if i == 0 else .12, .7 if j == len(line) - 1 else .12), **SKIN)
+        i = j + 1
+    if fold(s, e, w) > 70:
+        fluff(P, c, r, "fluff", None if part == "all" else k > k[elbow], part == "fore")
+    if part == "upper":
+        return
     roll, front = roll if isinstance(roll, tuple) else (natural(side, point) if roll is None else roll, True)
-    mitten(P, M, w, point, size, roll, front, side)
+    mitten(P, M, w, point, size, roll, front, side, grip=grip)
 
 
 def natural(side, point):
@@ -273,10 +377,11 @@ def natural(side, point):
     return math.sin(math.radians(np.interp(a, [0, 6, 92, 200, 238, 360], [-90, -90, 90, 90, -90, -90])))
 
 
-def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"):
+def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0):
     """The knitted mitten at the wrist w, fingers along `point`. roll: where the thumb is, 1 .. -1 over the front (or the back).
 
     front: the thumb passes on our side of the hand. parts: "palm" or "thumb" alone, for something that he holds between them.
+    roll 1 or -1 is the flat hand, as it lies on a thing. grip 0 .. 1: he closes it, the fingers bend round what he holds and the thumb goes across them.
     """
     t = max(-1.0, min(1.0, roll)) * (1 if side == "L" else -1)
     f = math.sqrt(1 - t * t)                # how much the thumb points to us (or away)
@@ -284,6 +389,8 @@ def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"
     def thumb():
         P.rng.seed("thumb")
         a, b = np.array((36, 17 * t)), np.array((86 - 4 * f, 63 * t))
+        side_ = -1 if t < 0 else 1
+        a, b = a + (np.array((34, 30 * side_)) - a) * grip, b + (np.array((80, -10 * side_)) - b) * grip
         u = (b - a) / np.linalg.norm(b - a)
         n = np.array([-u[1], u[0]])
         lobe = [a + n * 19, a + (b - a) * .55 + n * 17, b + n * 14 + u * 2, b + n * 8 + u * 13, b + u * 17, b - n * 8 + u * 13, b - n * 14 + u * 2, a + (b - a) * .55 - n * 17, a - n * 19]
@@ -297,9 +404,17 @@ def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"
             P.rng.seed("palm")
             m = -7 * t
             body = [(20, -45 + m), (60, -48 + m), (100, -47 + m), (132, -33 + m), (147, m), (135, 31 + m), (104, 46 + m), (62, 47 + m), (20, 45 + m), (12, m)]
+            if grip:
+                fist = [(20, -46), (54, -52), (86, -52), (108, -38), (116, 0), (108, 36), (86, 51), (54, 51), (20, 46), (12, 0)]
+                body = [(p + (u - p) * grip, q + (v - q) * grip) for (p, q), (u, v) in zip(body, fist)]
             P.fill(smooth(body, True), M["red"])
             P.stroke(body, 7.0, closed=True, heavy=.25)
-            P.stroke([(104, 30 * -t + m), (118, 22 * -t + m), (126, 6 * -t + m)], 2.4, ends=(.5, .05), rough=.2)
+            if grip > .6:                   # the bent fingers
+                s_ = -1 if t < 0 else 1
+                P.stroke([(60, -44 * s_), (72, -34 * s_), (76, -20 * s_)], 3.2, ends=(.3, .6), rough=.2)
+                P.stroke([(112, -14), (104, -4), (104, 10)], 2.4, ends=(.5, .05), rough=.2)
+            else:
+                P.stroke([(104, 30 * -t + m), (118, 22 * -t + m), (126, 6 * -t + m)], 2.4, ends=(.5, .05), rough=.2)
         if parts != "palm" and front:
             thumb()
         if parts != "thumb":

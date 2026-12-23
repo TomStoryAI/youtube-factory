@@ -12,7 +12,7 @@ sources:
     resource: chat:2026-12-22
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-23T09:12:37Z"
+  at: "2026-12-23T11:10:12Z"
 status: draft
 ---
 
@@ -82,20 +82,25 @@ pixel by pixel, the difference must be 0.
 | A hand is somewhere else from one drawing to the next | New pose starts without the old one | Let the new move start from the held pose (`Body.held`) |
 | Mitten is twisted or flips over (user, in every scene of 001) | Thumb side was switched by hand, and the direction went through zero on the way up | One mitten that rolls (`ps.natural`); directions turn on the outer side (`timing.mix`). Set nothing by hand |
 | One hand turns round by 180 degrees on the way to his face (user) | It made a detour on the outer side (`SIDE`) | One hand to the face goes past his belly: pass `BEFORE_R`, `where="front"` all the way. `SIDE` is only for both arms up or out |
-| Mittens appear on the blanket without arms, buttons lie on an arm (user: "worse than before") | Loose mittens were drawn on the blanket, arms ran before the belly but behind the chest | He sits up with both arms behind him (`where="back"`) and the mittens under the blanket; the blanket covers his belly until he sits |
+| Getting up looks wrong: loose mittens on the blanket, or arms stiff at his body (user, twice) | Hands had nothing to do with the movement | He pushes himself up: both hands stay where they lean (`Body.held` at a fixed picture point), the arms get straight, half-way a short rest; the blanket covers his belly until he sits |
 | His hat sits askew when he goes to the left (user) | The hat was drawn for a face that looks to the right | `ps.hat` mirrors it, on the way it is level |
 | He seems to pull his hand behind him on the stairs (user) | The mitten held the rail behind him | `climb` reaches forward first, then he comes up to his hand; the arm is painted before the body (`ahead`) |
 | Something flat looks strange (dinosaur under the engine, user) | A sitting drawing was only squashed | Draw a second pose with the same points and blend (`dino(..., low)`) |
-| He holds something heavy from above (user) | The mitten lay on top of it | Open palm under it: arm behind the thing (`zover`), only the thumb before it; he bends down first and stands far enough away that his belly does not hide the hand |
+| He moves things with the edge of his hand (user, in every scene) | The mitten was only laid on the thing from the side | Three hands: flat (`roll` 1 or -1, thumb on top) to push, `grip=1` (fist) to take an edge, and palm behind the thing with the thumb before it (`ps.mitten(..., "thumb")` on a higher page) to carry. Big things with both hands |
 | A foot suddenly appears when he leaves the bed (user) | The feet were partly behind the bed and had another shape | Both feet lie there before the blanket goes (third entry of `feet`, 0 to 1) |
 | He walks forwards and suddenly backwards (user) | Front and back were two drawings with nothing between | `waddle()` turns him along his way (`ac.turned`) |
 | A turn still looks like a cut | More than about 12 degrees from one picture to the next | `linger(t, begin, end, more)` around the time: he slows down while he turns |
 | Both mittens lie on his back while he turns | The arm on his far side was painted over the belly | `ac.turned` draws it before the body (`FAR`) |
 | A line of the mat runs over the duck, the rug over the game (user) | Every stroke lies a little higher; hundreds of strokes grow into the next drawing | Smaller `P.step` for drawings with many strokes; `test_moves.py` reports it |
 | A toy suddenly appears or is gone (user) | It was only drawn while it was needed | Draw it in every part of the scene, half hidden if need be |
-| Something hidden pops up in one picture (duck under the mat) | It starts more than half as big as it is | Let it grow from nearly flat while the cover is lifted, and back the same way |
+| A thing under a mat lies on top of it, or a line from behind runs over the colours (duck, user, twice) | Everything was painted in one go: first all colours, then all lines | Paint it strip by strip from far to near, every strip with its own lines, on two pages: what covers the thing after it, what it covers before it (`bath_mat(..., over)`). The thing keeps its size |
 | Things on the bed slip while the camera glides (user) | Two different outlines were blended | One middle point and one size (`Point.at`, `Point.size`), the shape stays |
 | A long quiet shot feels too long (user) | Nothing moves while the narrator speaks | Let the camera look at what he talks about |
+| He floats along the edge of the bed while the camera glides (user) | The seat was placed by hand in both views, on two different spots of the bed | A real place in metres: `glide.Spot(x, y, z)`; top of the mattress z = .40, edge y = .08. His belly lies on the mattress, the feet hang down before the bed, `ac.dent` under him |
+| The hop on the bed looks like flying (user) | He flew in a high bow to a place in the air | Back to the bed, hands on the mattress, a low hop, landing on his bottom, two small bobs, the feet swing after |
+| A pillow looks like a rag that sticks to the bed (user) | The picture was bent up at one side | It is cut out as a stiff thing that follows his two hands (`cushion_at` in scene 04): under it, up, before his belly, thrown aside |
+| Colours shine through a thing that lies before him | See-through paint (cheeks, stripes) is sorted by the place of the object, not of its points | Set `ob.location.z` |
+| A gap between hat and head | Only the hat was mirrored | The head goes over into its mirror image too (`ps.head_out`) |
 | A foot lies next to him | Step too long for a figure without legs | Short steps, `ahead` in `Way.feet()` |
 | Sharp elbow when the hand is close | Arm has a fixed length | `held(..., soft=True)` shortens it a little |
 | Arm runs through a thought bubble | Bubble lies on top | Let the bubble go before the arm goes up |
@@ -106,6 +111,12 @@ pixel by pixel, the difference must be 0.
 | Foot of the bed covers him although he walks in front of it | Foreground layer lies on top | `under=lambda t: True` in `Part` |
 | Window bar covers his face from outside | He stands in the middle of the window | Put him into one pane |
 | Pupils leave the eyes (user) | Gaze too far | `face()` keeps them inside; checked by `test_drawn.py` |
+| Shoulder turns over the body, hand lands behind the scarf (user) | The arm changed its place between behind and before the chest during the move | One soft tube without a line at the shoulder (`poses.arm`), always before chest and scarf |
+| Thumb goes through the carrot (user) | Only the thumb was drawn before the thing, the palm behind it | Close the fist (`grip=1`) before the thing; the thing lies between body and mitten |
+| A strange stroke at the top right of his face when he looks to the left (user) | A piece of his brow stuck out from under the mirrored hat | `face(low=...)` moves that brow down; crop the head and look at it large |
+| A thing suddenly lies before him (user) | It changed its layer while he took it | Let it move on one side of him all the time (the pillow flies behind him) |
+| Blanket slides while the camera zooms (user) | Its two places were set by hand | One real place in metres: `glide.Spot`, `.at(i)` and `.scale(i)` |
+| `test_moves.py` says "hand R" for both hands | Shoulder points are no longer the constants | Pass `name=side` to `ps.arm` |
 
 Rules: show stills before moving anything. Same line, same swing: every part resets its random numbers, otherwise lines
 flicker from drawing to drawing. Tightly bent arms are drawn as upper arm plus forearm. Lying is its own drawing;

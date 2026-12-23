@@ -7,6 +7,16 @@ ohne Arme auf der Decke), Hand zur Nase und zum Kinn (dreht sich), Decke und Fu�
 Dino, Feuerwehrauto von oben gehalten. Die Hände findet er sonst deutlich besser. Ursachen und Lösungen stehen bei den Fehlerbildern in
 [Pysio animieren in Blender](blender-animation.md). Lehre: Bewegungen von Händen und Decken mit mindestens sechs Bildern je Sekunde ansehen.
 
+**Dritte Durchsicht** Der Nutzer: Er bewegt Dinge mit der Handkante, Loch unter der Mütze, Sprung aufs Bett schlimm, Kissen wie ein
+Lappen, Arme beim Aufstehen starr, schwarze Kante über der Ente. Neu: Greifhand und flache Hand, Tragen mit beiden Händen, echter
+Sitzplatz auf dem Bett in Metern, Kissen als festes Ding, Matte Streifen für Streifen gezeichnet. Ursachen bei den Fehlerbildern in
+[Pysio animieren in Blender](blender-animation.md). Noch nicht vom Nutzer abgenommen.
+
+**Vierte Durchsicht** Vorbild ist das Seedance-Video (`work/prototypes/el-seedance25-beat03.mp4`): Der Arm ist ein weicher Schlauch, der ohne
+Linie aus der Schulter wächst, die Hand liegt immer vor Schal und Körper. Neu: `poses.arm` so gezeichnet, Arme immer vor Brust und Schal, Decke und
+Feuerwehrauto nur mit einer Hand, das Kissen fliegt hinter ihm vorbei, die Karotte liegt in der Faust. Sprung aufs Bett und Ente unter der
+Matte findet der Nutzer jetzt gut. Vorschau mit 10 Bildern pro Sekunde (Wunsch: schneller). Noch nicht vom Nutzer abgenommen.
+
 **30 statt 24 Bilder pro Sekunde** Entscheidung des Nutzers, weil ihm der Film etwas ruckelig vorkam. Die Zahl steht nur noch in
 `parts.py`; die Kamerafahrten sind in Sekunden angegeben, ihre Zimmerbilder wurden dafür neu gerendert.
 

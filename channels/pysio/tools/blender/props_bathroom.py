@@ -183,7 +183,7 @@ def duck(P, M, blink=False, beak=0.0, gaze=(0, 0), head=0.0):
 # ------------------------------------------------------------------ the striped mat
 MAT, MAT_L, MAT_W, TURN = (.44, .20), 1.30, .80, math.radians(24)
 ANCHOR = .74                                    # up to here (from the left edge) it can be lifted
-DUCK_AT = .34                                   # the duck sits under it here
+DUCK_AT = .18                                   # the duck sits under it here: far enough from the fold that the lifted end is higher than its head
 STRIPES = ("blue", "yellow", "red", "cream", "blue", "red", "yellow", "blue", "cream", "red", "yellow", "blue", "red")
 
 
@@ -197,14 +197,19 @@ def mat_point(u, v, h, bump=1.0):
         r = ANCHOR * MAT_L / ang
         th = (ANCHOR - u) / ANCHOR * ang
         along, z = (ANCHOR - .5) * MAT_L - r * math.sin(th), r * (1 - math.cos(th))
-    z += .215 * bump * max(0.0, 1 - 2.2 * h) * math.exp(-((u - DUCK_AT) / .13) ** 2 - ((v - .36) / .30) ** 2)
+    z += .215 * bump * min(1.0, max(0.0, (.62 - h) / .32)) * math.exp(-((u - DUCK_AT) / .13) ** 2 - ((v - .36) / .30) ** 2)
     p = np.array(MAT) + a * along + b * (v - .5) * MAT_W
     return p[0], p[1], z + .012
 
 
-def bath_mat(P, M, view, h=0.0, bump=1.0):
+def bath_mat(P, M, view, h=0.0, bump=1.0, over=None):
+    """over: a second page that lies on top of the duck. Where one looks on the upper side of the lifted end, the mat covers the duck;
+    where one sees its lower side, the duck is before it."""
     P.rng.seed("mat")
     P.step = .0004                              # many strokes: with the usual step its edge would lie over the duck
+    if over:
+        over.step = .0004
+        over.rng.seed("mat")
 
     def at(u, v):
         return pp.place(view, *mat_point(u, v, h, bump))[:2]
@@ -213,7 +218,16 @@ def bath_mat(P, M, view, h=0.0, bump=1.0):
     if h > .02:
         x, y, q = pp.place(view, MAT[0] - .22, MAT[1] - .10)
         patch(P, x, y, 330 * k * min(1, .5 + h), 44 * k, M["ground"])
-    for sg, u in ((1, 1.0), (-1, 0.0)):         # fringe
+
+    def seen(i):
+        """Outline of a stripe, and whether we look at its lower side."""
+        u0, u1 = i / n, (i + 1) / n
+        us = np.linspace(u0, u1, 4)
+        c = np.array([at(u0, v) for v in vs] + [at(u, 1) for u in us[1:]] + [at(u1, v) for v in vs[::-1][1:]] + [at(u, 0) for u in us[::-1][1:-1]])
+        return c, float(np.sum(c[:, 0] * np.roll(c[:, 1], -1) - np.roll(c[:, 0], -1) * c[:, 1])) < 0
+    vs = np.linspace(0, 1, 13)
+
+    def fringe(P, sg, u):
         for i in range(27):
             v = (i + .5) / 27
             a, b = at(u, v), at(u - .04 * sg, v)
@@ -221,19 +235,22 @@ def bath_mat(P, M, view, h=0.0, bump=1.0):
             d = d / max(1e-6, np.linalg.norm(d)) * 26 * k
             P.stroke([a, (a[0] + d[0] * .6, a[1] + d[1] * .6 + 2), (a[0] + d[0], a[1] + d[1] + 5 * k)], 6.4 * k, "#4B2A1C", (.9, .5), rough=.15)
             P.stroke([a, (a[0] + d[0] * .6, a[1] + d[1] * .6 + 2), (a[0] + d[0], a[1] + d[1] + 5 * k)], 3.4 * k, "#F3E6C4", (.9, .5), rough=.15)
-    vs = np.linspace(0, 1, 13)
+    _, foot, dk = pp.place(view, *mat_point(DUCK_AT, .26, 0, 0)[:2])
+    face_y = foot - 150 * .0017 * dk             # the middle of the duck's head: stripes that hang higher are behind it
+    fringe(P, 1, 1.0)
     for i in list(range(n))[::-1]:              # the lifted end is nearer to us: it comes last
+        c, under = seen(i)
         u0, u1 = i / n, (i + 1) / n
-        us = np.linspace(u0, u1, 4)
-        edge = [at(u0, v) for v in vs] + [at(u, 1) for u in us[1:]] + [at(u1, v) for v in vs[::-1][1:]] + [at(u, 0) for u in us[::-1][1:-1]]
-        c = np.array(edge)
-        area = float(np.sum(c[:, 0] * np.roll(c[:, 1], -1) - np.roll(c[:, 0], -1) * c[:, 1]))
-        under = area < 0                        # we look at its lower side
-        P.fill(c, M[("matlow_" if under else "mat_") + STRIPES[i]], (0, 1), 13)
-        P.stroke([at(u1, v) for v in vs], 2.6 * k, "#4B2A1C", raw=False, ends=(.8, .8), rough=.2)
-    front, back = [at(u, 0) for u in np.linspace(0, 1, 40)], [at(u, 1) for u in np.linspace(0, 1, 40)]
-    for line in (back, front, [at(0, v) for v in vs], [at(1, v) for v in vs]):
-        P.stroke(line, 6.4 * k, ends=(.8, .8), rough=.10)
+        Q = over if over and not under and u0 < ANCHOR and h > 0 and at((u0 + u1) / 2, 0)[1] > face_y else P
+        if i == 0:
+            fringe(Q, -1, 0.0)
+        Q.fill(c, M[("matlow_" if under else "mat_") + STRIPES[i]], (0, 1), 13)
+        Q.stroke([at(u1, v) for v in vs], 2.6 * k, "#4B2A1C", raw=False, ends=(.8, .8), rough=.2)
+        # its own piece of both edges, so that a stripe nearer to us covers the edge behind it
+        for v in (1, 0):
+            Q.stroke([at(u, v) for u in np.linspace(max(0, u0 - .004), min(1, u1 + .004), 5)], 6.4 * k, ends=(.95, .95), rough=.10)
+        if i in (0, n - 1):
+            Q.stroke([at(0 if i == 0 else 1, v) for v in vs], 6.4 * k, ends=(.8, .8), rough=.10)
 
 
 # ------------------------------------------------------------------ everything at its place

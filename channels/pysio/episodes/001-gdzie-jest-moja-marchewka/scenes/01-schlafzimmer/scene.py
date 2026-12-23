@@ -33,13 +33,14 @@ LAP_HEM = [(674, 804), (680, 742), (716, 700), (776, 676), (830, 688), (868, 706
 
 SEAT, LYING = (881.9, 772.4), (1082.0, 734.0)
 W = 6.0                                     # he sleeps until here
-WAKE_LEN = W + 8.2
-UP = (W + 2.15, W + 4.05)                   # he sits up; his arms stay at his sides, both mittens under the blanket
-RISE = [(W + 1.75, 0.0), (UP[0], -.03), (UP[1], 1.02), (UP[1] + .40, 1.0)]
-S0 = W + 4.95                               # the big stretch
+WAKE_LEN = W + 8.4
+STIR = W + .80                              # from here on he is drawn as the figure that gets up
+UP = (W + 2.35, W + 4.00)                   # he just sits up, in one go; his arms stay beside him
+RISE = [(UP[0] - .40, 0.0), (UP[0], -.05), (UP[1], 1.035), (UP[1] + .40, 1.0)]
+SLIP = (UP[0] + .45, UP[1] + .45)           # the blanket stays on his belly at first, then it slides down into his lap by itself
+BESIDE_L, BESIDE_R = (176, 690, 190, 780, .10, .99), (574, 690, 560, 780, -.10, .99)          # his arms while he lies
+S0 = W + 5.15                               # the big stretch
 YAWN = (S0 + .40, S0 + 1.85)
-TUCK_L, TUCK_R = (164, 716, 184, 876, -.04, 1.0), (598, 716, 582, 876, .04, 1.0)          # arms at his sides, the mittens under the blanket
-LIE_L, LIE_R = (222, 690, 280, 800, -.04, 1.0), (540, 690, 482, 800, .04, 1.0)          # as long as he lies: close to him, his belly hides them
 STRETCH = [(0, 0.0), (S0, 0.0), (S0 + .40, 1.0, "in"), (S0 + .95, 2.0, "out"), (S0 + 1.80, 2.0), (S0 + 2.25, 1.0, "in"), (S0 + 2.70, 0.0, "out")]
 
 def belly_under(body, thin, edge, much):
@@ -60,20 +61,21 @@ def wake(t, M):
     br = breath(t) * mix(1.0, .6, ease((t - W - 1.6) / .5))
     k = min(1.0, max(0.0, u))
     st = tr(t, STRETCH)
+    kb = tr(t, [(SLIP[0], 0.0), (SLIP[1], 1.0)])          # how far the blanket is down
     # blanket: breathes with him, then slides from his chest because he sits up
-    top = [mix(a, b, k) for a, b in zip(SLEEP_TOP, LAP_TOP)]
+    top = [mix(a, b, kb) for a, b in zip(SLEEP_TOP, LAP_TOP)]
     bulge = {4: 1.6, 5: 3.2, 6: 4.4, 7: 4.0, 8: 2.4}
     top = [(x, y - bulge.get(i, 0) * br * (1 - .8 * k)) for i, (x, y) in enumerate(top)]
-    hem = [mix(a, b, k) for a, b in zip(SLEEP_HEM, LAP_HEM)]
+    hem = [mix(a, b, kb) for a, b in zip(SLEEP_HEM, LAP_HEM)]
     hem = [(x, y - (2.6 * br * (1 - k) if 3 <= i <= 9 else 0)) for i, (x, y) in enumerate(hem)]
-    folds = [([(x, y - 1.6 * br * (1 - k)) for x, y in mix(a[0], b[0], k)], mix(a[1], b[1], k)) for a, b in zip(SLEEP_FOLDS, LAP_FOLDS)]
+    folds = [([(x, y - 1.6 * br * (1 - k)) for x, y in mix(a[0], b[0], kb)], mix(a[1], b[1], kb)) for a, b in zip(SLEEP_FOLDS, LAP_FOLDS)]
     # the way up is a bow, not a straight line: hips slide back first, then the back straightens
     base = mix(LYING, SEAT, ease(k * 1.15))
     lean = mix(-1.12, 0.0, u) + tr(t, [(S0, 0.0), (S0 + .35, .03), (S0 + .9, -.02), (S0 + 1.8, -.02), (S0 + 2.5, 0.0)])
-    sq = tr(t, [(UP[1] - .1, 0.0), (UP[1] + .2, .025), (UP[1] + .55, 0.0), (S0 - .05, 0.0), (S0 + .35, .035), (S0 + .85, -.035, "out"), (S0 + 1.8, -.03), (S0 + 2.25, .02), (S0 + 2.65, 0.0)]) - .004 * br * k
+    sq = tr(t, [(UP[0] - .40, 0.0), (UP[0], .03), (UP[0] + .70, -.02), (UP[1] - .1, 0.0), (UP[1] + .2, .025), (UP[1] + .55, 0.0), (S0 - .05, 0.0), (S0 + .35, .035), (S0 + .85, -.035, "out"), (S0 + 1.8, -.03), (S0 + 2.25, .02), (S0 + 2.65, 0.0)]) - .004 * br * k
     body, thin = Body(base, .64, lean, sq), ease(k * 1.7)
     # while he comes up it still lies over his belly, then it slips into his lap
-    much = tr(t, [(UP[0], 0.0), (UP[0] + .14, 1.0), (UP[0] + 1.15, 1.0), (UP[1] + .55, 0.0)])
+    much = tr(t, [(W + .30, 0.0), (STIR, 1.0), (UP[0] + .90, 1.0), (SLIP[1], 0.0)])
     if much > 0:
         new = belly_under(body, thin, top[:11], much)
         lift = lambda x: float(np.interp(x, [p[0] for p in top[:11]], [a[1] - b[1] for a, b in zip(new, top)]))
@@ -84,24 +86,25 @@ def wake(t, M):
     ac.blanket(M, top, folds, hem if k < .97 else None)
     # face
     asleep = t < W + .55
-    closed = asleep or shut(t, (W + .85, W + 1.45, W + 3.0, W + 4.6, S0 + 2.55), .16) or YAWN[0] - .1 < t < YAWN[1] + .15
+    closed = asleep or shut(t, (W + .85, W + 1.45, W + 2.45, W + 4.6, S0 + 2.55), .16) or YAWN[0] - .1 < t < YAWN[1] + .15
     wide = tr(t, [(W + .5, .80), (W + 1.5, .90), (W + 3.6, 1.0)])
     gaze = tr(t, [(0, (0, 5)), (W + 1.0, (0, 5)), (W + 1.5, (6, 5)), (W + 2.4, (6, 4)), (W + 4.0, (5, 0)), (W + 4.4, (0, -2)), (S0 + 2.3, (0, -2)), (S0 + 2.8, (3, -3))])
     brows = "sleep" if asleep else ("sleep", "calm", tr(t, [(W + .5, 0.0), (W + 1.6, 1.0)]))
     if t > YAWN[0] - .1:
         brows = ("calm", "up", tr(t, [(YAWN[0] - .1, 0.0), (YAWN[0] + .2, 1.0), (YAWN[1], 1.0), (YAWN[1] + .3, 0.0)]))
     face = dict(eyes="shut" if closed else "open", wide=wide, gaze=gaze, brows=brows, mouth="yawn" if YAWN[0] <= t < YAWN[1] else "sleep" if k < .5 else "smile")
-    head = tr(t, [(0, -.30), (W + 1.75, -.30), (UP[0] + .1, -.27), (UP[1] - .2, .05), (UP[1] + .4, .02), (S0 - .1, .03), (S0 + .9, -.10), (S0 + 1.8, -.10), (S0 + 2.6, .02)]) + .008 * br
+    head = tr(t, [(0, -.30), (UP[0] - .1, -.30), (UP[0] + .9, -.06), (UP[1], .06), (UP[1] + .4, .02), (S0 - .1, .03), (S0 + .9, -.10), (S0 + 1.8, -.10), (S0 + 2.6, .02)]) + .008 * br
     shift = tr(t, [(0, (0, 10)), (UP[0], (0, 10)), (UP[1], (0, 0)), (S0, (0, 4)), (S0 + .9, (-4, 4)), (S0 + 1.8, (-4, 4)), (S0 + 2.6, (0, 0))])
-    if t < UP[0]:
+    if t < STIR:
         ac.sleeper(M, head, -2.2 * br, face)          # the approved sleeping picture
     else:
         sh = .012 * math.sin(t * 40) * ease((st - 1.9) / .1)          # the stretch trembles a little
-        near = ease((k - .55) / .45)
-        l, r = (three(mix(LIE_L, TUCK_L, near), OUT_L, UP_L, st), three(mix(LIE_R, TUCK_R, near), OUT_R, UP_R, st)) if t < S0 + 1.3 else (three(REST_L, OUT_L, UP_L, st), three(REST_R, OUT_R, UP_R, st))
+        l, r = three(REST_L, OUT_L, UP_L, st), three(REST_R, OUT_R, UP_R, st)
         l, r = (*l[:4], l[4] + sh, l[5]), (*r[:4], r[4] - sh, r[5])
-        where = "back" if t < S0 + 1.3 and st < .55 else "mid0"          # first behind him, so that nothing crosses his belly
-        ac.front(M, body, [dict(side="L", a=l, where=where), dict(side="R", a=r, where=where)], head, shift, face, thin=thin, scarf=mix(1.0, .3, k), seed=4)
+        # his arms lie along his body under the blanket; it slides off them while he comes up
+        free = ease((u - .25) / .70)
+        l, r = mix(BESIDE_L, l, free), mix(BESIDE_R, r, free)
+        ac.front(M, body, [dict(side="L", a=l, where="mid0"), dict(side="R", a=r, where="mid0")], head, shift, face, thin=thin, scarf=mix(1.0, .3, k), seed=4)
 
 
 # ================================================================== bed view: cheeks, empty nose spot, the question, the idea
@@ -110,10 +113,10 @@ S_SHOCK, S_IDEA = 8.75, 28.75
 SIT_LEN = 35.0
 
 
-ARM_L = [(0, REST_L), (8.75, REST_L), (8.92, (128, 662, 140, 752, .30, .95)), (9.18, SIDE_L, "in"), (9.40, SHRUG_L, "out"), (13.0, SHRUG_L), (13.3, (84, 640, 30, 508, -.50, -.86)), (14.9, SHRUG_L), (16.85, SHRUG_L), (17.2, SIDE_L, "in"), (17.6, REST_L, "out"), (18.5, REST_L), (18.75, SIDE_L, "in"), (19.1, BEG_L, "out"), (23.6, BEG_L),
+ARM_L = [(0, REST_L), (8.75, REST_L), (8.92, (128, 662, 140, 752, .30, .95)), (9.21, SIDE_L, "in"), (9.45, SHRUG_L, "out"), (13.0, SHRUG_L), (13.3, (84, 640, 30, 508, -.50, -.86)), (14.9, SHRUG_L), (16.85, SHRUG_L), (17.2, SIDE_L, "in"), (17.6, REST_L, "out"), (18.5, REST_L), (18.75, SIDE_L, "in"), (19.1, BEG_L, "out"), (23.6, BEG_L),
        (24.1, SIDE_L, "in"), (24.6, REST_L, "out")]
 ARM_R = [(0, REST_R), (2.00, REST_R), (2.45, BEFORE_R, "in"), (3.00, NEAR_N, "out")] + pats([3.45], NOSE, NEAR_N, .20, .45) + pats([4.75], NOSE, NEAR_N, .16, .40) \
-    + pats([6.15, 6.70], NOSE, NEAR_N, .18, .16) + [(7.15, NEAR_N), (7.62, BEFORE_R, "in"), (8.15, REST_R, "out"), (8.75, REST_R), (8.92, (634, 662, 622, 752, -.30, .95)), (9.18, SIDE_R, "in"), (9.40, SHRUG_R, "out"), (13.0, SHRUG_R), (13.3, (690, 640, 742, 508, .52, -.86)), (14.9, SHRUG_R), (16.85, SHRUG_R), (17.2, SIDE_R, "in"), (17.6, REST_R, "out"), (18.5, REST_R), (18.75, SIDE_R, "in"), (19.1, BEG_R, "out"), (23.6, BEG_R),
+    + pats([6.15, 6.70], NOSE, NEAR_N, .18, .16) + [(7.15, NEAR_N), (7.62, BEFORE_R, "in"), (8.15, REST_R, "out"), (8.75, REST_R), (8.92, (634, 662, 622, 752, -.30, .95)), (9.21, SIDE_R, "in"), (9.45, SHRUG_R, "out"), (13.0, SHRUG_R), (13.3, (690, 640, 742, 508, .52, -.86)), (14.9, SHRUG_R), (16.85, SHRUG_R), (17.2, SIDE_R, "in"), (17.6, REST_R, "out"), (18.5, REST_R), (18.75, SIDE_R, "in"), (19.1, BEG_R, "out"), (23.6, BEG_R),
        (24.1, SIDE_R, "in"), (24.6, REST_R, "out"), (28.9, REST_R), (29.25, BEFORE_R, "in"), (29.65, CHIN, "out"), (32.95, CHIN), (33.15, (690, 640, 640, 560, -.10, -.99), "in"), (33.45, POINT_UP, "pop"), (36, POINT_UP)]
 S_HEAD = [(0, .02), (.55, .02), (.85, -.05, "out"), (1.5, .09), (2.3, .09), (2.9, .01), (3.45, .06), (4.2, .03), (4.75, .07), (5.6, .06), (5.8, .10), (6.1, .05), (7.1, .06), (7.6, .10), (8.6, .10), (8.75, .10), (9.0, .11), (9.22, -.05, "pop"), (9.9, -.05),
           (10.1, -.10), (10.5, -.10), (10.75, .06), (11.2, .06), (11.5, -.02), (12.8, .05), (13.9, -.05), (15.0, .02), (16.9, .02), (17.6, .08), (18.3, .08), (18.6, .05), (19.1, -.07), (20.4, -.08), (21.4, .08), (22.6, .06), (23.8, -.02), (24.8, .05), (28.7, .03), (29.3, .05), (30.4, .06), (31.6, .02), (32.9, .07), (33.45, -.12, "pop"), (36, -.12)]
@@ -197,7 +200,9 @@ PILE = [(828, 588), (858, 560), (910, 568), (954, 550), (996, 578), (1002, 630),
 LAP_ROOM_FOLDS = [([(818, 594), (838, 640), (834, 684)], 2.8), ([(900, 578), (924, 622), (926, 668)], 3.0), ([(706, 688), (738, 676), (774, 682)], 2.6), ([(880, 726), (918, 712), (950, 718)], 2.6),
                   ([(660, 636), (684, 610), (720, 600)], 3.0), ([(972, 590), (984, 632), (976, 668)], 2.6), ([(750, 738), (756, 712), (746, 690)], 2.6)]
 PILE_FOLDS = [([(866, 568), (876, 608), (866, 648)], 3.0), ([(922, 572), (932, 624), (920, 678)], 3.0), ([(966, 568), (974, 618), (966, 668)], 2.6)]
-IN_BED, ON_EDGE, LAND = (752, 652), (786, 716), (985, 902)
+IN_BED, LAND = (752, 652), (985, 902)
+SEAT_EDGE = glide.Spot(-1.62, .21, .40)     # he sits on the mattress, his feet hang down before the bed
+ON_EDGE = SEAT_EDGE.at(0)
 G_LAP, G_SEAT = Line(LAP_ROOM, LAP_TOP), Point(IN_BED, SEAT)
 G_LAP_FOLDS = [(Line(a[0], b[0]), a[1], b[1]) for a, b in zip(LAP_ROOM_FOLDS, LAP_FOLDS)]
 PULL, SWING, HOP = (1.18, 2.36), (2.75, 3.55), (4.4, 4.4 + 2 / 3)
@@ -209,7 +214,8 @@ WAY = Way("room", [props.floor_at("room", LAND[0], LAND[1] + 12), props.floor_at
 GLIDE_OUT = .25                         # the camera glides back while he lowers his arm
 BEGIN = 1.9                                  # then he turns to the blanket
 OFF_LEN = BEGIN + GO + WAY.seconds + .15
-JUMP = Hop(ON_EDGE, LAND, *HOP, .53, WAY.size(WAY.at(0)))
+S_EDGE = WAY.k * SEAT_EDGE.scale(0)         # as big as everywhere in this room
+JUMP = Hop(ON_EDGE, LAND, *HOP, S_EDGE, WAY.size(WAY.at(0)), 500)
 
 
 def look_out(t):
@@ -263,7 +269,7 @@ def leave_bed(t, M):
     if fly <= 0:
         base = mix(IN_BED, ON_EDGE, sw)
         base = (base[0], base[1] - 26 * math.sin(math.pi * sw))
-        s = mix(.50, .53, sw)
+        s = mix(.50, S_EDGE, sw)
         if i:
             base, s = G_SEAT.at(i), G_SEAT.size(i, .50, .64)
     else:
@@ -280,27 +286,33 @@ def leave_bed(t, M):
     elif t < a:
         # he raises the mitten over the edge, lays the open palm on the blanket and pushes it away from him to the foot of the bed
         raised = body.held("R", (base[0] + 264 * s, base[1] - 348 * s), (.62, .78), -1, True)
-        push = body.held("R", (edge[0] - 14, edge[1] - 26), mix((.42, .91), (.72, .69), pull), -1, True) if edge else raised
+        way = mix((.66, .75), (.86, .51), pull)
+        push = body.held("R", (edge[0] + 4, edge[1] - 10), way, -1, True) if edge else raised
         back = tr(t, [(a - .5, 0.0), (a - .12, 10.0)])
         beside_l = body.held("L", (base[0] - 142 * s / .53, base[1] - 72 + back), (-.25, .97), 1)
         beside_r = body.held("R", (base[0] + 150 * s / .53, base[1] - 66 + back), (.25, .97), -1)
-        left["a"] = mix(REST_L, beside_l, tr(t, [(LET_GO + .3, 0.0), (SWING[0] + .6, 1.0)]))
+        left["a"] = tr(t, [(LET_GO + .3, REST_L), (SWING[0] + .6, beside_l)])          # he leans on it
+        flat = tr(t, [(.60, 0.0), (1.10, 1.0), (LET_GO, 1.0), (LET_GO + .40, 0.0)])          # the back of the hand looks at us, the thumb is on top
+        right["roll"] = mix(ps.natural("R", right["a"][4:]), 1.0, flat)
         right["a"] = tr(t, [(.36, REST_R), (.86, raised), (1.14, push), (LET_GO, push), (SWING[0] + .45, beside_r)])
         if .82 <= t < SWING[0]:             # above the blanket; later all of him is before it
             right["where"] = "over"
     else:
         left, right = JUMP.arms(t)
     # feet
-    if fly > 0:
+    kick = 9 * math.sin((t - SWING[1]) * 6.5) * hump(t, SWING[1], a - .45)
+    if fly > 0:                                 # the hanging feet come under him
         feet = JUMP.feet(t)
+        feet = (*mix(((18, 34, .10), (-20, 42, .16)), feet[:2], ease(fly * 2.6)), feet[2])
     else:
-        kick = 9 * math.sin((t - SWING[1]) * 6.5) if SWING[1] < t < a - .5 else 0
-        feet = ((18, mix(-30, 22 + kick, sw), .10), (-20, mix(-24, 40 - kick, sw), .16), 1)          # both lie there already before the blanket goes
+        feet = ((18, mix(-30, 34 + kick, sw), .10), (-20, mix(-24, 42 - kick, sw), .16), 1)          # both lie there already before the blanket goes
     face = dict(eyes="shut" if shut(t, (-1.55, .10, 2.55, 3.95, b + .05, 5.65), .13) else "open",
                 gaze=tr(t, [(-1.9, (1, -3)), (-1.4, (1, -3)), (-1.2, (10, -4)), (-.3, (10, -4)), (.2, (8, 9)), (1.9, (11, 8)), (2.6, (2, 6)), (3.6, (4, 9)), (4.1, (4, 9)), (4.5, (9, 4)), (5.0, (4, 6)), (5.3, (0, -2)), (5.75, (0, -2)), (5.95, (9, -2))]),
                 brows=("calm", "up", tr(t, [(-1.3, 1.0), (-.6, 0.0), (4.0, 0.0), (4.5, 1.0), (5.1, 1.0), (5.6, .8)])), mouth="laugh" if a + .05 <= t < b + .45 or t < -1.3 else "smile", wide=tr(t, [(-1.6, 1.03), (-1.2, 1.0)]))
     head = tr(t, [(-1.7, -.12), (-1.0, .03), (0, .03), (.6, .08), (1.9, .13), (2.6, .0), (3.1, -.05), (3.6, .07), (4.2, .05), (4.4, -.04), (4.7, .08), (5.0, .05), (5.15, .09), (5.5, .03), (6.0, .05)]) + .006 * br
     dip = JUMP.dip(t) + tr(t, [(-1.7, -4.0), (-1.0, 0.0)])
+    if sw > 0:
+        ac.dent(M, *base, s, sw * max(0.0, 1 - 6 * fly))
     if fly > .15:
         gx, gy = mix((ON_EDGE[0] + 20, 800), (LAND[0], LAND[1] + 12), fly)
         ac.ground(M, gx, gy, s, 1 - .45 * math.sin(math.pi * fly))

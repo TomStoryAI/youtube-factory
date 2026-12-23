@@ -42,6 +42,7 @@ note("back_head", lambda rot=0, shift=(0, 0), *a, **k: [("back of head", (ps.NEC
 note("foot", lambda shape, shift=(0, 0), rot=0: [("foot L" if shape is ps.FOOT_L else "foot R", np.mean(shape, 0) + np.array(shift))])
 inkdraw.Page._mesh = lambda *a, **k: None               # nothing is painted, only the places are written down
 inkdraw.Page.fill = lambda *a, **k: None
+ps._snow_arm = lambda *a: ([], [], [])
 inkdraw.Page.stroke = lambda *a, **k: None
 
 M = collections.defaultdict(lambda: None)
@@ -52,6 +53,7 @@ for part, p in sd.PARTS.items():
         LOG.append({})
         p.draw(n / RATE, M)
     RUN[part] = LOG
+LOG = [{}]                              # what the tests below draw belongs to no part
 
 
 FACES = sd.WAY.facing(0.0, None)

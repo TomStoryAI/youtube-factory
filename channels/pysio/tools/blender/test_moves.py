@@ -50,7 +50,7 @@ def arm(P, M, s, *a, **k):
     return plain_arm(P, M, s, *a, **k)
 
 
-def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"):
+def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0):
     if WHO[0] and P.name != "bubble":
         t = max(-1, min(1, roll)) * (1 if side == "L" else -1)
         LOG[-1]["thumb " + WHO[0]] = np.arctan2(t, (1 - t * t) ** .5 * (1 if front else -1))
@@ -83,8 +83,11 @@ def higher(P, *a, **k):
 
 
 inkdraw.Page._mesh = inkdraw.Page.fill = inkdraw.Page.stroke = higher
+ps._snow_arm = lambda *a: ([], [], [])          # shape and shadow of the arm take long and are not needed here
 M = collections.defaultdict(lambda: None)
-LIMIT = {"head": 70, "back of head": 70, "hand L": 155, "hand R": 155, "foot L": 112, "foot R": 112, "belly": 60}          # units of his drawing per picture
+LIMIT = {"head": 70, "back of head": 70, "hand L": 155, "hand R": 155, "foot L": 112, "foot R": 112, "belly": 60}          # units of his drawing per picture, at 24 pictures per second
+SLOWER = 24 / RATE
+LIMIT = {k: v * SLOWER for k, v in LIMIT.items()}
 FINE = [{"shadow", "engineshadow"}, {"shine", "stars"}, {"flakes", "drop"}]          # may lie in each other
 MIXED = {}
 bad, RUN = [], {}
@@ -119,7 +122,7 @@ for name, p in scene.PARTS.items():
             for k in ("thumb L", "thumb R", "turn"):
                 if k in q and k in old:
                     d = abs((q[k] - old[k] + np.pi) % (2 * np.pi) - np.pi)
-                    if d > (.62 if k == "turn" else 1.45):
+                    if d > (.62 if k == "turn" else 1.45) * SLOWER:
                         bad.append(f"{name} {n / RATE:.2f} s: {k} jumps by {np.degrees(d):.0f} degrees")
 bad += MIXED.values()
 names = list(scene.PARTS)

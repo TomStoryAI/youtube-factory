@@ -37,7 +37,7 @@ WORKERS = guard.HEAVY.places            # how many run at once on this computer 
 HEAP = 90                               # pictures per Blender at most: it never grows big, and small jobs get their turn in between
 DRAWS = ("acting", "drawn_pysio", "glide", "glide_playroom", "inkdraw", "moves", "paintkit", "parts", "poses", "props", "rooms", "speech", "timing")          # what a picture depends on
 QUALITY = {"fine": dict(size=[2400, 1350], samples=32, target=[1920, 1080], every=1, crf=15),
-           "rough": dict(size=[960, 540], samples=6, target=[960, 540], every=2, crf=22)}
+           "rough": dict(size=[960, 540], samples=6, target=[960, 540], every=3, crf=22)}
 
 
 def mark(*files):

@@ -12,7 +12,7 @@ sources:
     resource: repo:channels/pysio/tools/blender/rooms.py
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-23T08:41:46Z"
+  at: "2026-12-23T11:10:12Z"
 status: draft
 ---
 
@@ -71,7 +71,7 @@ PARTS = {"stand": Part(4.0, stand, lambda t: "badezimmer", [(0, FULL), (4, (850,
 | `ac.bubble(M, kind, k, t)`, `ac.burst(M, c, r, k)` | Thought bubble, `kind` `"carrot"` or `"playroom"`, `k` 0 to 1; the bubble pops |
 | `ac.page(name, z, seed=1)` | New sheet to draw on. Higher `z` lies on top: shadow −.03, he 0 to 2.15, blanket 2.0, mitten over it 3.0, bubble 3.0 and more |
 
-- **Arm:** `dict(side, a, where, roll)`. `side="L"` is left in the picture. `a` is `(elbow x, y, wrist x, y, direction of
+- **Arm:** `dict(side, a, where, roll, grip)`. `grip=1`: the hand is closed round something. `side="L"` is left in the picture. `a` is `(elbow x, y, wrist x, y, direction of
   the mitten x, y)`. `where`: `"back"`, `"mid0"` (comes out from behind the chest, the usual one), `"mid"`, `"front"` (over the scarf),
   `"over"` (over the blanket). How the mitten is rolled follows from the direction of its fingers (`ps.natural`); give `roll`
   (−1 to 1, 0: thumb to us) only if he holds something. Never set the thumb by hand per moment: that made it flip over.
@@ -114,7 +114,8 @@ Sits on the floor: `seated(M, px, py, s, k, arms)` in `props_bubbles.py`. Hops o
 | `spielzimmer/000` to `spielzimmer/221` | Playroom; `glide_playroom.STOP`: wide 0, medium 72, low 120, under 156, think 180 | `pp.place("now", x, y, z)` |
 | `badezimmer` | Bathroom | `pp.place("now", x, y, z)` |
 
-- Things that glide along with the bedroom camera: `glide.Point(room, bed)` and `glide.Line(room, bed)`, both with `.at(i)`.
+- Things that glide along with the bedroom camera: best `glide.Spot(x, y, z)` in metres with `.at(i)` and `.scale(i)` (pixels per metre); for drawn
+  outlines `glide.Point(room, bed)` and `glide.Line(room, bed)`, both with `.at(i)`.
 - Playroom: `glide_playroom.along(a, b, k)` is the picture number between two stops. Before drawing, set `pp.CAMS["now"]` and
   `props.VIEWS["now"]` to `glide_playroom.CAMS[i]` (`look()` and `run()` in scene 02 of episode 001).
 - What he walks behind or moves is not in the room picture, the scene draws it: fire engine and green cube in the playroom;

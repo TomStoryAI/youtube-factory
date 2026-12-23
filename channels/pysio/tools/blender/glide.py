@@ -55,6 +55,22 @@ class Point:
         return float((room * self.da * (1 - k) + bed * self.db * k) / project(i, self.X)[1])
 
 
+class Spot:
+    """A real place in the bedroom, in metres (right, away from us, up): it stays where it is while the camera glides."""
+
+    def __init__(self, x, y, z):
+        self.X = np.array([x, y, z], float)
+
+    def at(self, i):
+        xy, _ = project(i, self.X)
+        return float(xy[0]), float(xy[1])
+
+    def scale(self, i):
+        """Pixels per metre there."""
+        return CAMS[i][2] / 36 * 1920 / float(project(i, self.X)[1])
+
+
+
 class Line:
     """A drawn line: list of points for the wide view and for the bed view."""
 

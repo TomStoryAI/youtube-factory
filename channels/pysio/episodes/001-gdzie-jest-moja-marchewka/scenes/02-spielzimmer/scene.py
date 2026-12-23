@@ -23,10 +23,10 @@ mats = pp.mats
 SIZE = .00166                               # his size: units of the drawing per pixel-per-metre, as in the bedroom
 ENGINE, UNIT = (.36, .12), .00252           # where the middle of the fire engine stands; metres per unit
 EVERY = (0, 1, 2, 3)
-P1, P2, SEAT = (-1.18, .30), (-1.03, .10), (-1.03, .02)          # where he calls, where he lifts, where he sits (metres)
+P1, P2, SEAT = (-1.18, .30), (-.94, .10), (-1.0, .02)          # where he calls, where he lifts, where he sits (metres)
 
 CLOSE_L, CLOSE_R = (126, 676, 134, 762, .10, .99), (644, 672, 636, 762, -.10, .99)          # close to the body; where="mid0"
-CALL_L, CALL_R = (84, 612, 236, 500, .62, -.78), (716, 606, 590, 484, -.52, -.85)            # mittens round his mouth
+CALL_L, CALL_R = (126, 632, 236, 500, .62, -.78), (650, 626, 590, 484, -.52, -.85)            # mittens round his mouth
 KNEE_L, KNEE_R = (112, 660, 128, 778, .30, .95), (656, 660, 640, 778, -.30, .95)            # sitting, mittens on his knees
 SLAP, RAISE_L = (716, 446, 652, 268, -.93, -.37), (96, 640, 52, 540, -.45, -.89)
 TELL_L, TELL_R = (96, 664, 30, 590, -.66, -.75), (686, 664, 752, 588, .66, -.75)
@@ -106,6 +106,7 @@ def come(t, M):
 # ================================================================== he calls, lifts the engine, meets the dinosaur
 STEP = (5.85, 6.95)                         # little steps to the engine
 GRIP, OFF = (6.70, 7.50), (16.34, 17.00)    # the open palm goes under the rear end and comes back
+CLOSER = .30                                # metres that he steps under it while he lifts
 LIFT = [(7.70, 0.0), (9.10, .40), (9.75, .40), (10.95, .52), (14.80, .52), (16.10, .0, "in"), (16.18, .025, "out"), (16.30, 0.0, "in")]
 DOWN = 14.75                                # the camera goes back up
 LOOK_LEN = 21.6
@@ -149,12 +150,18 @@ def two_steps(t):
 def search(t, M):
     look(look_view(t))
     lift = tr(t, LIFT)
-    engine(M, lift, z=.60)
+    engine(M, lift, z=2.35)                     # it stands before him, so his fingers are behind it
     cube(M)
     duck = tr(t, [(LIFT[0][0] + .55, 1.0), (LIFT[1][0] + .25, 0.0), (14.9, 0.0), (15.7, 1.0)])
     dino(M, shut(t, (2.1, 5.9, 11.55, 14.35, 19.3), .17), (3, -4 + 4 * duck), duck)
     br = breath(t)
     at, left_at, right_at, up_l, up_r, roll = two_steps(t)
+    if t > STEP[1]:                             # two small steps under the engine, later two back
+        gone = lambda *steps: CLOSER * .5 * sum(way_ * ease((t - a) / .30) for a, way_ in steps)
+        at = (at[0] + CLOSER * tr(t, [(7.85, 0.0), (9.10, 1.0), (14.90, 1.0), (16.15, 0.0)]), at[1])
+        r_steps, l_steps = ((8.12, 1), (8.66, 1), (14.98, -1), (15.50, -1)), ((8.40, 1), (8.92, 1), (15.24, -1), (15.76, -1))
+        right_at, left_at = (right_at[0] + gone(*r_steps), right_at[1]), (left_at[0] + gone(*l_steps), left_at[1])
+        up_r, up_l = [.7 * sum(hump(t, a, a + .30) for a, _ in st) for st in (r_steps, l_steps)]
     px, py, k = pp.place("now", *at)
     s = SIZE * k
     ac.ground(M, px, py, s)
@@ -177,11 +184,9 @@ def search(t, M):
         # the palm is under the rear end and looks up: the engine lies on it. First he bends down, in the end he carries it at his shoulder.
         x, y = on_engine((-300, -58), lift)
         up = min(1.0, lift / .40)
-        way = mix((.96, .28), (.97, .24), up)
-        there = body.held("R", (x - 64 * s * way[0], y + 40 * s - 64 * s * way[1]), way, mix(-.55, .95, ease(up)), True)
-        right.update(a=mix(CLOSE_R, there, hold))
-        if hold > .30:
-            right.update(where="over", roll=mix(ps.natural("R", right["a"][4:]), .35, ease((hold - .3) / .6)))
+        way = mix((.96, .28), (.94, -.34), up)          # the palm looks up
+        there = body.held("R", (x + mix(0, 40, up) * s - 64 * s * way[0], y + mix(40, 26, up) * s - 64 * s * way[1]), way, mix(-.55, .95, ease(up)), True)
+        right.update(a=mix(CLOSE_R, there, hold), roll=mix(ps.natural("R", mix(CLOSE_R, there, hold)[4:]), .35, ease(hold)))
     # face
     if t < 2.4:
         brows, still = ("calm", "up", tr(t, [(0, .9), (.8, .6), (1.3, .7)])), "smile" if t < 1.1 else "hmm"
@@ -203,11 +208,12 @@ def search(t, M):
     dy += 5 * beat - 1.5 * br
     face = dict(eyes="shut" if closed else "open", gaze=tr(t, GAZE), wide=tr(t, WIDE), brows=brows, mouth=mouth_at(t, TALK, still))
     lag = (tr(t - .12, HEAD) - tr(t, HEAD)) * .8
-    if hold > .9:                               # the thumb holds on to the edge, before the engine
-        T = ac.page("thumb", 1.13, 45)
-        with body.on(T), T.move((0, 0), (.4 * dx, .4 * dy)):
-            ps.mitten(T, M, right["a"][2:4], right["a"][4:], .96 * 1.08, right["roll"], True, "R", "thumb")
-    ac.front(M, body, [left, right], tr(t, HEAD) + .006 * br, (.6 * dx, .6 * dy), face, tuple(feet), EVERY, z=1.2, zover=.30, seed=55, swing=lag + .6 * body.lean, scarf=.45, chest=(.4 * dx, .4 * dy))
+    for side, arm, k in (("R", right, hold),):          # the thumb holds on to the edge, before the engine
+        if k > .9:
+            T = ac.page("thumb", 2.95 if side == "R" else 3.0, 45)
+            with body.on(T), T.move((0, 0), (.4 * dx, .4 * dy)):
+                ps.mitten(T, M, arm["a"][2:4], arm["a"][4:], .96 * 1.08, arm["roll"], True, side, "thumb")
+    ac.front(M, body, [left, right], tr(t, HEAD) + .006 * br, (.6 * dx, .6 * dy), face, tuple(feet), EVERY, z=1.2, seed=55, swing=lag + .6 * body.lean, scarf=.45, chest=(.4 * dx, .4 * dy))
 
 
 # ================================================================== he sits down and thinks

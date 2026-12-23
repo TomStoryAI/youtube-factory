@@ -16,19 +16,18 @@ from acting import Body
 from timing import ease, mix, tr
 
 # ================================================================== usual arm positions
-REST_L, REST_R = (118, 652, 104, 748, .10, .99), (652, 648, 668, 744, -.06, 1.0)            # sitting, mittens beside him; draw with where="mid0", so that
-                                                                                            # the arms come out from behind the chest
+REST_L, REST_R = (118, 652, 104, 748, .10, .99), (652, 648, 668, 744, -.06, 1.0)            # sitting, mittens beside him; the arms grow out of the chest
 SIDE_L, SIDE_R = (92, 664, 56, 640, -.30, -.95), (700, 664, 726, 640, .30, -.95)            # both arms on the way up or down
-BEFORE_L, BEFORE_R = (74, 676, 176, 652, .97, -.24), (688, 676, 586, 652, -.97, -.24)       # one hand on the way to his face and back
+BEFORE_L, BEFORE_R = (112, 672, 186, 650, .97, -.24), (650, 672, 576, 650, -.97, -.24)       # one hand on the way to his face and back
 UP_L, UP_R = (98, 470, 66, 330, -.25, -.97), (660, 440, 700, 300, .30, -.95)                # big stretch
 OUT_L, OUT_R = (92, 640, 8, 560, -.86, -.50), (690, 636, 776, 548, .88, -.46)
 OFF_LC, CHEEK_L = (80, 648, 142, 508, .30, -.95), (92, 640, 170, 484, .45, -.89)            # beside the cheek, on the cheek
 OFF_RC, CHEEK_R = (712, 628, 628, 488, -.22, -.97), (700, 620, 596, 462, -.38, -.92)
-NEAR_N, NOSE = (712, 616, 592, 462, -.80, -.60), (700, 610, 556, 446, -.86, -.50)           # before and on the empty nose spot (thumb=-1)
+NEAR_N, NOSE = (660, 622, 592, 462, -.80, -.60), (652, 614, 556, 446, -.86, -.50)           # before and on the empty nose spot (thumb=-1)
 OPEN_L, OPEN_R = (104, 694, 236, 652, .62, -.78), (676, 690, 540, 640, -.62, -.78)          # empty mittens in front of him
 SHRUG_L, SHRUG_R = (92, 640, 48, 520, -.45, -.89), (680, 640, 724, 520, .48, -.88)
 BEG_L, BEG_R = (100, 664, 10, 590, -.72, -.70), (690, 664, 770, 588, .74, -.68)             # asking us: arms wide
-CHIN, POINT_UP = (688, 662, 536, 520, -.84, -.54), (668, 470, 676, 332, .10, -1)
+CHIN, POINT_UP = (640, 656, 536, 520, -.84, -.54), (668, 470, 676, 332, .10, -1)
 STAND_L, STAND_R = ac.hanging("L", 0)[1], ac.hanging("R", 0)[1]                             # standing, as at the start of waddle()
 FLY_L, FLY_R = (88, 540, 0, 470, -.80, -.60), (676, 530, 768, 456, .82, -.57)
 

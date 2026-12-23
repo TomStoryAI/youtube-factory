@@ -60,8 +60,10 @@ class Body:
         return (*e, *w, point[0] * c - point[1] * s, point[0] * s + point[1] * c)
 
 
-def _arm(P, M, side, a, roll=None):
-    ps.arm(P, M, ps.L if side == "L" else ps.R, a[:2], a[2:4], a[4:], roll=roll)
+def _arm(P, M, side, a, roll=None, grip=0.0, thin=1.0, part="all"):
+    s = ps.L if side == "L" else ps.R
+    s = 378 + (s[0] - 378) * thin, 700 + (s[1] - 700) * thin          # the shoulder stays on the chest while that is thin
+    ps.arm(P, M, s, a[:2], a[2:4], a[4:], roll=roll, grip=grip, name=side, part=part)
 
 
 def _ball(P, M, draw, centre, k):
@@ -69,15 +71,29 @@ def _ball(P, M, draw, centre, k):
         draw(P, M)
 
 
-def _put(P, M, arms, where):
+def _put(P, M, arms, where, thin=1.0, part="all"):
     for a in arms:
         if a["where"] == where:
-            _arm(P, M, a["side"], a["a"], a.get("roll"))
+            _arm(P, M, a["side"], a["a"], a.get("roll"), a.get("grip", 0.0), thin, part)
+
+
+BEFORE = ("mid0", "mid", "front")         # arms that are before his chest; the same today
+
+
+def around_scarf(P, M, arms, scarf, thin=1.0):
+    """Shoulders, then the scarf over them, then forearms and mittens over the scarf. scarf: a function that paints it."""
+    for where in BEFORE:
+        _put(P, M, arms, where, thin, "upper")
+    scarf()
+    for where in BEFORE:
+        _put(P, M, arms, where, thin, "fore")
 
 
 def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(0, 1, 2), swing=0.0, z=0.0, seed=1, turn=0.0, thin=1.0, zover=3.0, scarf=.5, chest=(0, 0)):
     """arms: list of dicts (side, a, where, ...). where: back, mid0, mid (from behind the chest to in front of it),
-    front (over the scarf), over (over the blanket, own layer at zover).
+    front (over the scarf), over (over the blanket, own layer at zover). mid0, mid and front are the same today:
+    shoulder before the chest and under the scarf, forearm and mitten over the scarf.
+    under: before the chest, but the scarf hangs over it (only while he lies and leans on it).
 
     chest: upper ball with arms, scarf and head moves by this much, so that a nod goes through the whole body.
     head is the tilt in the picture, whatever the body does. turn: how far he turns to the right (minus: left), radians, up to
@@ -99,19 +115,20 @@ def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(
                 ps.foot(P, M, [mix(a, b, before) for a, b in zip(ps.FOOT_R, ps.FOOT_S)], feet[1][:2], feet[1][2])
             ps.foot(P, M, ps.FOOT_L, feet[0][:2], feet[0][2])
         with P.move((0, 0), chest), O.move((0, 0), chest):
-            _put(P, M, arms, "mid0")
             _ball(P, M, ps.chest, (378, 700), mix(.72, 1.0, thin))
+            _put(P, M, arms, "under", mix(.72, 1.0, thin))
             with P.round(*ps.BELLY_BALL, turn * .8):
                 ps.buttons(P, M, buttons)
-            _put(P, M, arms, "mid")
             r = head - body.lean
             c, s = math.cos(-body.lean), math.sin(-body.lean)
             sh = (shift[0] * c - shift[1] * s, shift[0] * s + shift[1] * c)
             ps.head(P, M, r, sh, turn=turn, **(face or {}))
-            with P.move(ps.NECK, (ps.NECK[0] + sh[0] * .4, ps.NECK[1] + sh[1] * .8), r * scarf):
-                dp.scarf(P, M, swing, turn * .8)
-            _put(P, M, arms, "front")
-            _put(O, M, arms, "over")
+
+            def neck():
+                with P.move(ps.NECK, (ps.NECK[0] + sh[0] * .4, ps.NECK[1] + sh[1] * .8), r * scarf):
+                    dp.scarf(P, M, swing, turn * .8)
+            around_scarf(P, M, arms, neck, mix(.72, 1.0, thin))
+            _put(O, M, arms, "over", mix(.72, 1.0, thin))
 
 
 def behind(M, body, arms, head=0.0, shift=(0, 0), feet=((0, 0, 0), (0, 0, 0)), z=0.0, seed=1, bob=0.0):
@@ -132,7 +149,7 @@ def behind(M, body, arms, head=0.0, shift=(0, 0), feet=((0, 0, 0), (0, 0, 0)), z
 
 
 CX = 380                                # middle of his body
-OUT = dict(shoulder=143, elbow=250, wrist=302)          # how far to the side
+OUT = dict(shoulder=164, elbow=250, wrist=302)          # how far to the side
 
 
 def around(x, z, phi):
@@ -146,7 +163,7 @@ def hanging(side, phi, swing=0.0, out=1.0):
     swing: how far the mitten is before (+) or behind (-) him, out: how far he spreads his arms (1: as he likes to walk).
     """
     sg = -1 if side == "L" else 1
-    joints = [(sg * OUT["shoulder"], 566, 0.0), (sg * mix(180, OUT["elbow"], out), 644, .45 * swing), (sg * mix(196, OUT["wrist"], out), 734, swing)]
+    joints = [(sg * OUT["shoulder"], 584, 0.0), (sg * mix(180, OUT["elbow"], out), 644, .45 * swing), (sg * mix(196, OUT["wrist"], out), 734, swing)]
     s, e, w = [(CX + around(x, z, phi)[0], y, around(x, z, phi)[1]) for x, y, z in joints]
     d = np.subtract(joints[2], joints[1]) + (sg * 12, 0, 0)
     d = d / np.linalg.norm(d)
@@ -207,14 +224,11 @@ def turned(M, body, phi, swing=(0, 0), out=(1, 1), head=0.0, shift=(0, 0), face=
         for near, shape, f in steps:
             if near > 0:
                 ps.foot(P, M, shape, f[:2], f[2])
-        for near, s, a, roll, side in arms:
-            if side not in ahead and near < 48 and (near >= FAR or hold and side in hold):
-                ps.arm(P, M, s[:2], a[:2], a[2:4], a[4:], roll=roll, name=side)
         ps.chest(P, M)
         with P.round(*ps.BELLY_BALL, phi):
             ps.buttons(P, M)
         for near, s, a, roll, side in arms:
-            if side not in ahead and near >= 48:
+            if side not in ahead and (near >= FAR or hold and side in hold):
                 ps.arm(P, M, s[:2], a[:2], a[2:4], a[4:], roll=roll, name=side)
         r = head - body.lean
         cl, sl = math.cos(-body.lean), math.sin(-body.lean)
@@ -235,6 +249,13 @@ def turned(M, body, phi, swing=(0, 0), out=(1, 1), head=0.0, shift=(0, 0), face=
 def ground(M, x, y, s, k=1.0):
     """His shadow on the floor; k smaller while he is in the air."""
     ps.shadow(page("shadow", -.03), M, x, y, 330 * s * k)
+
+
+def dent(M, x, y, s, k=1.0, z=2.12):
+    """He sits on something soft: a shadow and a hollow under him. x, y: as the base of his body."""
+    if k > .02:
+        P = page("dent", z)
+        ps.patch(P, x, y - 34 * s, 262 * s * (.8 + .2 * k), 34 * s * k, M["underneath"])
 
 
 def sleeper(M, head, dy, face, scale=.64, at=(548, 306)):

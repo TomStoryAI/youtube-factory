@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 import acting as ac
+import poses as ps
 import props
 import props_bathroom as pb
 import props_bubbles as dreams
@@ -23,7 +24,7 @@ SIZE = .00166
 EVERY = (0, 1, 2, 3)
 HERE = (-.66, .24)                          # where he stands, metres
 CLOSE_L, CLOSE_R = (126, 676, 134, 762, .10, .99), (644, 672, 636, 762, -.10, .99)
-CALL_L, CALL_R = (84, 612, 236, 500, .62, -.78), (716, 606, 590, 484, -.52, -.85)
+CALL_L, CALL_R = (126, 632, 236, 500, .62, -.78), (650, 626, 590, 484, -.52, -.85)
 SHRUG_L, SHRUG_R = (92, 660, 26, 584, -.62, -.78), (690, 660, 756, 582, .62, -.78)
 pp.CAMS["now"] = props.VIEWS["now"] = pp.CAMS["bath"]
 
@@ -60,7 +61,7 @@ GRIP, OFF = (5.55, 6.15), (12.05, 12.50)
 LIFT = [(6.35, 0.0), (7.45, 1.0, "out"), (11.00, 1.0), (11.90, 0.0, "in")]
 KWA = (7.85, 8.30)
 R_ARM = [(0, STAND_R), (.45, CLOSE_R), (.95, CLOSE_R), (1.40, CALL_R), (3.65, CALL_R), (3.90, SIDE_R, "in"), (4.20, CLOSE_R, "out"), (12.50, CLOSE_R), (12.82, BEFORE_R, "in"), (13.20, CHIN, "out"), (15.30, CHIN), (15.52, (690, 640, 640, 560, -.10, -.99), "in"), (15.80, POINT_UP, "pop"), (16.95, POINT_UP), (17.35, STAND_R)]
-L_ARM = [(0, STAND_L), (.45, CLOSE_L), (.90, CLOSE_L), (1.12, SIDE_L, "in"), (1.42, CALL_L, "out"), (3.65, CALL_L), (3.90, SIDE_L, "in"), (4.20, CLOSE_L, "out"), (9.58, CLOSE_L), (9.86, SIDE_L, "in"), (10.12, SHRUG_L, "out"), (10.60, SHRUG_L), (11.00, CLOSE_L), (16.9, CLOSE_L), (17.35, STAND_L)]
+L_ARM = [(0, STAND_L), (.45, CLOSE_L), (.84, CLOSE_L), (1.14, SIDE_L, "in"), (1.46, CALL_L, "out"), (3.65, CALL_L), (3.90, SIDE_L, "in"), (4.20, CLOSE_L, "out"), (9.58, CLOSE_L), (9.86, SIDE_L, "in"), (10.12, SHRUG_L, "out"), (10.60, SHRUG_L), (11.00, CLOSE_L), (16.9, CLOSE_L), (17.35, STAND_L)]
 LEAN = [(0, .03), (.4, 0.0), (1.05, -.04), (1.45, .09), (3.6, .09), (4.1, 0.0), (4.5, -.04), (5.2, .03), (6.1, .30), (7.4, .17), (9.6, .16), (10.05, .10), (10.7, .14), (11.9, .30), (12.6, 0.0), (17.35, 0.0)]
 SQ = [(0, 0.0), (4.35, 0.0), (4.5, -.03, "out"), (4.8, 0.0), (5.3, 0.0), (6.1, .13), (7.4, .05), (9.6, .05), (10.0, .0), (10.8, .05), (11.9, .13), (12.55, -.01), (12.8, 0.0), (15.3, 0.0), (15.5, .04), (15.75, -.035, "out"), (16.0, .01), (16.2, 0.0)]
 HEAD = [(0, .05), (.6, -.03), (1.05, -.05), (1.45, .03), (2.2, -.03), (2.9, .05), (3.6, .03), (4.2, .10), (4.5, -.02, "out"), (5.2, .12), (6.1, .34), (7.4, .30), (7.85, .33), (8.0, .24, "out"), (8.6, .30), (9.1, .22), (9.9, .20), (10.1, .06), (10.7, .14), (11.8, .32), (12.6, .02), (13.1, .07), (14.4, .03), (15.4, .08), (15.8, -.10, "pop"), (17.35, .02)]
@@ -85,16 +86,15 @@ def mat_and_duck(t, M):
     x = 0.0
     if WIGGLE[0] < t < WIGGLE[1]:
         x = math.sin((t - WIGGLE[0]) * 22) * hump(t, *WIGGLE)
-    pb.bath_mat(ac.page("mat", -.4), M, "now", h, 1 + .28 * x)
-    up = ease(min(1.0, max(0.0, (h - .14) / .40)))          # it comes up from under the mat, it does not pop up
-    if up > 0:
-        px, py, k = pp.place("now", *pb.mat_point(pb.DUCK_AT, .20, 0, 0)[:2])
+    pb.bath_mat(ac.page("mat", -.4), M, "now", h, 1 + .28 * x, ac.page("mat over", -.1))
+    if h > .03:                                 # it sits there all the time, the mat covers it
+        px, py, k = pp.place("now", *pb.mat_point(pb.DUCK_AT, .26, 0, 0)[:2])
         say = hump(t, *KWA)
         hop = 14 * abs(math.sin((t - KWA[0]) * 14)) * say
         P = ac.page("duck", -.2)
-        patch(P, px, py, 92 * .0017 * k * (.4 + .6 * up), 15 * .0017 * k * (.4 + .6 * up), M["ground"])
-        with P.move((0, 0), (px, py - hop), scale=(.0017 * k * (.70 + .30 * up), .0017 * k * (.10 + .90 * up))):
-            pb.duck(P, M, shut(t, (7.62, 8.95, 10.35), .13), say, (-2 if t > 7.5 else 0, -4), -.10 * up + .16 * say)
+        patch(P, px, py, 92 * .0017 * k, 15 * .0017 * k, M["ground"])
+        with P.move((0, 0), (px, py - hop), scale=.0017 * k):
+            pb.duck(P, M, shut(t, (7.62, 8.95, 10.35), .13), say, (-2 if t > 7.5 else 0, -4), -.10 + .16 * say)
 
 
 def search(t, M):
@@ -110,16 +110,19 @@ def search(t, M):
     feet = ((18 + 34 * lean, 28 * max(0, lean) / .20, -lean), (-6 + 10 * lean, -30 * max(0, lean) / .20, -lean))
     left = dict(side="L", a=tr(t, L_ARM), where="mid0")
     right = dict(side="R", a=tr(t, R_ARM), where="mid0")
-    if 1.12 <= t < 3.90:
+    if 1.14 <= t < 3.90:
         left.update(where="front", roll=1.0)          # thumb to his cheek
         right.update(where="front")
     if 12.52 <= t < 15.52:
         right.update(where="front")
     hold = tr(t, [(GRIP[0], 0.0), (GRIP[1], 1.0), (OFF[0], 1.0), (OFF[1], 0.0)])
     if hold:
-        x, y, _ = pp.place("now", *pb.mat_point(.0, .52, h, 0))
-        there = body.held("R", (x - mix(30, 44, h) * s, y - mix(46, 8, h) * s), mix((.52, .85), (.99, .10), h), -1, True)
-        right.update(a=mix(CLOSE_R, there, hold), where="front" if t > GRIP[0] + .2 and t < OFF[1] - .15 else "mid0")
+        # he takes the edge into his fist, the mat hangs out of it
+        x, y, _ = pp.place("now", *pb.mat_point(.03, .40, h, 0))
+        way_ = mix((.60, .80), (.42, .91), h)
+        there = body.held("R", (x - 66 * s * way_[0], y - 66 * s * way_[1]), way_, -1, True)
+        right.update(a=mix(CLOSE_R, there, hold), where="front" if t > GRIP[0] + .2 and t < OFF[1] - .15 else "mid0", grip=ease((hold - .72) / .28))
+        right["roll"] = mix(ps.natural("R", right["a"][4:]), -.55, ease(hold * 1.4))
     # face
     if t < 4.35:
         brows, still = "up", "smile" if t < 1.1 else "oh" if t < 3.6 else "hmm"

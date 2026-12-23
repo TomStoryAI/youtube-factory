@@ -46,14 +46,14 @@ def seated(M, px, py, s, k, arms, head=.05, shift=(2, 0), face=None, chest=(0, 0
                 with P.move((x, y + 40), scale=up):
                     sole(P, M, x, y, r)
         with P.move((0, 0), (chest[0], 62 * k + chest[1])):
-            ac._put(P, M, arms, "mid0")
             ps.chest(P, M)
             ps.buttons(P, M, (0, 1))
-            ac._put(P, M, arms, "mid")
             ps.head(P, M, head - lean, shift, **(face or {}))
-            with P.move(ps.NECK, (ps.NECK[0] + shift[0] * .4, ps.NECK[1] + shift[1] * .8), (head - lean) * .4):
-                ac.dp.scarf(P, M, swing)
-            ac._put(P, M, arms, "front")
+
+            def neck():
+                with P.move(ps.NECK, (ps.NECK[0] + shift[0] * .4, ps.NECK[1] + shift[1] * .8), (head - lean) * .4):
+                    ac.dp.scarf(P, M, swing)
+            ac.around_scarf(P, M, arms, neck)
 
 
 def small(P, M, at, s, arms, face, feet=None, buttons=EVERY, head=0.0, shift=(0, 0), late=(), between=None):
