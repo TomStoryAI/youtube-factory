@@ -1,0 +1,937 @@
+[
+  {
+    "text": "Regen riecht",
+    "startMs": 0,
+    "endMs": 910,
+    "tokens": [
+      {
+        "text": "Regen",
+        "startMs": 0,
+        "endMs": 490
+      },
+      {
+        "text": "riecht",
+        "startMs": 490,
+        "endMs": 910
+      }
+    ]
+  },
+  {
+    "text": "nicht.",
+    "startMs": 910,
+    "endMs": 1340,
+    "tokens": [
+      {
+        "text": "nicht.",
+        "startMs": 910,
+        "endMs": 1340
+      }
+    ]
+  },
+  {
+    "text": "Was du riechst, macht",
+    "startMs": 1590,
+    "endMs": 2660,
+    "tokens": [
+      {
+        "text": "Was",
+        "startMs": 1590,
+        "endMs": 1670
+      },
+      {
+        "text": "du",
+        "startMs": 1670,
+        "endMs": 1760
+      },
+      {
+        "text": "riechst,",
+        "startMs": 1830,
+        "endMs": 2330
+      },
+      {
+        "text": "macht",
+        "startMs": 2400,
+        "endMs": 2660
+      }
+    ]
+  },
+  {
+    "text": "der Boden:",
+    "startMs": 2710,
+    "endMs": 3260,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 2710,
+        "endMs": 2890
+      },
+      {
+        "text": "Boden:",
+        "startMs": 2890,
+        "endMs": 3260
+      }
+    ]
+  },
+  {
+    "text": "Geosmin aus",
+    "startMs": 3610,
+    "endMs": 4300,
+    "tokens": [
+      {
+        "text": "Geosmin",
+        "startMs": 3610,
+        "endMs": 4040
+      },
+      {
+        "text": "aus",
+        "startMs": 4040,
+        "endMs": 4300
+      }
+    ]
+  },
+  {
+    "text": "Bakterien.",
+    "startMs": 4300,
+    "endMs": 5480,
+    "tokens": [
+      {
+        "text": "Bakterien.",
+        "startMs": 4300,
+        "endMs": 5480
+      }
+    ]
+  },
+  {
+    "text": "Die Bakterien",
+    "startMs": 5480,
+    "endMs": 6300,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 5480,
+        "endMs": 5720
+      },
+      {
+        "text": "Bakterien",
+        "startMs": 5730,
+        "endMs": 6300
+      }
+    ]
+  },
+  {
+    "text": "heißen",
+    "startMs": 6300,
+    "endMs": 6690,
+    "tokens": [
+      {
+        "text": "heißen",
+        "startMs": 6300,
+        "endMs": 6690
+      }
+    ]
+  },
+  {
+    "text": "Streptomyces und",
+    "startMs": 6770,
+    "endMs": 7690,
+    "tokens": [
+      {
+        "text": "Streptomyces",
+        "startMs": 6770,
+        "endMs": 7520
+      },
+      {
+        "text": "und",
+        "startMs": 7520,
+        "endMs": 7690
+      }
+    ]
+  },
+  {
+    "text": "bilden Geosmin,",
+    "startMs": 7710,
+    "endMs": 8760,
+    "tokens": [
+      {
+        "text": "bilden",
+        "startMs": 7710,
+        "endMs": 8100
+      },
+      {
+        "text": "Geosmin,",
+        "startMs": 8100,
+        "endMs": 8760
+      }
+    ]
+  },
+  {
+    "text": "wenn sie Sporen",
+    "startMs": 8760,
+    "endMs": 9540,
+    "tokens": [
+      {
+        "text": "wenn",
+        "startMs": 8760,
+        "endMs": 9000
+      },
+      {
+        "text": "sie",
+        "startMs": 9000,
+        "endMs": 9180
+      },
+      {
+        "text": "Sporen",
+        "startMs": 9180,
+        "endMs": 9540
+      }
+    ]
+  },
+  {
+    "text": "treiben. Deine",
+    "startMs": 9540,
+    "endMs": 10600,
+    "tokens": [
+      {
+        "text": "treiben.",
+        "startMs": 9540,
+        "endMs": 10240
+      },
+      {
+        "text": "Deine",
+        "startMs": 10240,
+        "endMs": 10600
+      }
+    ]
+  },
+  {
+    "text": "Nase erkennt Geosmin",
+    "startMs": 10600,
+    "endMs": 11690,
+    "tokens": [
+      {
+        "text": "Nase",
+        "startMs": 10600,
+        "endMs": 10840
+      },
+      {
+        "text": "erkennt",
+        "startMs": 10840,
+        "endMs": 11270
+      },
+      {
+        "text": "Geosmin",
+        "startMs": 11270,
+        "endMs": 11690
+      }
+    ]
+  },
+  {
+    "text": "noch",
+    "startMs": 11690,
+    "endMs": 11930,
+    "tokens": [
+      {
+        "text": "noch",
+        "startMs": 11690,
+        "endMs": 11930
+      }
+    ]
+  },
+  {
+    "text": "bei vier Nanogramm pro",
+    "startMs": 12090,
+    "endMs": 13100,
+    "tokens": [
+      {
+        "text": "bei",
+        "startMs": 12090,
+        "endMs": 12110
+      },
+      {
+        "text": "vier",
+        "startMs": 12130,
+        "endMs": 12370
+      },
+      {
+        "text": "Nanogramm",
+        "startMs": 12370,
+        "endMs": 12890
+      },
+      {
+        "text": "pro",
+        "startMs": 12940,
+        "endMs": 13100
+      }
+    ]
+  },
+  {
+    "text": "Liter ein",
+    "startMs": 13100,
+    "endMs": 13990,
+    "tokens": [
+      {
+        "text": "Liter",
+        "startMs": 13100,
+        "endMs": 13760
+      },
+      {
+        "text": "ein",
+        "startMs": 13760,
+        "endMs": 13990
+      }
+    ]
+  },
+  {
+    "text": "Teelöffel in",
+    "startMs": 14020,
+    "endMs": 14720,
+    "tokens": [
+      {
+        "text": "Teelöffel",
+        "startMs": 14020,
+        "endMs": 14590
+      },
+      {
+        "text": "in",
+        "startMs": 14630,
+        "endMs": 14720
+      }
+    ]
+  },
+  {
+    "text": "200",
+    "startMs": 14720,
+    "endMs": 15260,
+    "tokens": [
+      {
+        "text": "200",
+        "startMs": 14720,
+        "endMs": 15260
+      }
+    ]
+  },
+  {
+    "text": "Olympia-Becken.",
+    "startMs": 15270,
+    "endMs": 16360,
+    "tokens": [
+      {
+        "text": "Olympia-Becken.",
+        "startMs": 15270,
+        "endMs": 16360
+      }
+    ]
+  },
+  {
+    "text": "Damit der Duft in",
+    "startMs": 16360,
+    "endMs": 17190,
+    "tokens": [
+      {
+        "text": "Damit",
+        "startMs": 16360,
+        "endMs": 16680
+      },
+      {
+        "text": "der",
+        "startMs": 16680,
+        "endMs": 16850
+      },
+      {
+        "text": "Duft",
+        "startMs": 16880,
+        "endMs": 17080
+      },
+      {
+        "text": "in",
+        "startMs": 17080,
+        "endMs": 17190
+      }
+    ]
+  },
+  {
+    "text": "die Luft steigt,",
+    "startMs": 17190,
+    "endMs": 18040,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 17190,
+        "endMs": 17300
+      },
+      {
+        "text": "Luft",
+        "startMs": 17370,
+        "endMs": 17590
+      },
+      {
+        "text": "steigt,",
+        "startMs": 17590,
+        "endMs": 18040
+      }
+    ]
+  },
+  {
+    "text": "braucht es Regentropfen",
+    "startMs": 18040,
+    "endMs": 19230,
+    "tokens": [
+      {
+        "text": "braucht",
+        "startMs": 18040,
+        "endMs": 18440
+      },
+      {
+        "text": "es",
+        "startMs": 18440,
+        "endMs": 18550
+      },
+      {
+        "text": "Regentropfen",
+        "startMs": 18550,
+        "endMs": 19230
+      }
+    ]
+  },
+  {
+    "text": "auf trockenem",
+    "startMs": 19230,
+    "endMs": 19910,
+    "tokens": [
+      {
+        "text": "auf",
+        "startMs": 19230,
+        "endMs": 19350
+      },
+      {
+        "text": "trockenem",
+        "startMs": 19400,
+        "endMs": 19910
+      }
+    ]
+  },
+  {
+    "text": "Boden. Die Tropfen",
+    "startMs": 19910,
+    "endMs": 21090,
+    "tokens": [
+      {
+        "text": "Boden.",
+        "startMs": 19910,
+        "endMs": 20560
+      },
+      {
+        "text": "Die",
+        "startMs": 20560,
+        "endMs": 20760
+      },
+      {
+        "text": "Tropfen",
+        "startMs": 20760,
+        "endMs": 21090
+      }
+    ]
+  },
+  {
+    "text": "schließen Luftbläschen",
+    "startMs": 21130,
+    "endMs": 22270,
+    "tokens": [
+      {
+        "text": "schließen",
+        "startMs": 21130,
+        "endMs": 21560
+      },
+      {
+        "text": "Luftbläschen",
+        "startMs": 21670,
+        "endMs": 22270
+      }
+    ]
+  },
+  {
+    "text": "ein, die platzen und",
+    "startMs": 22270,
+    "endMs": 23370,
+    "tokens": [
+      {
+        "text": "ein,",
+        "startMs": 22270,
+        "endMs": 22590
+      },
+      {
+        "text": "die",
+        "startMs": 22650,
+        "endMs": 22780
+      },
+      {
+        "text": "platzen",
+        "startMs": 22780,
+        "endMs": 23160
+      },
+      {
+        "text": "und",
+        "startMs": 23250,
+        "endMs": 23370
+      }
+    ]
+  },
+  {
+    "text": "den Duft als",
+    "startMs": 23370,
+    "endMs": 23960,
+    "tokens": [
+      {
+        "text": "den",
+        "startMs": 23370,
+        "endMs": 23520
+      },
+      {
+        "text": "Duft",
+        "startMs": 23560,
+        "endMs": 23750
+      },
+      {
+        "text": "als",
+        "startMs": 23790,
+        "endMs": 23960
+      }
+    ]
+  },
+  {
+    "text": "Sprühnebel hochschleudern.",
+    "startMs": 23960,
+    "endMs": 24830,
+    "tokens": [
+      {
+        "text": "Sprühnebel",
+        "startMs": 23960,
+        "endMs": 24590
+      },
+      {
+        "text": "hochschleudern.",
+        "startMs": 24590,
+        "endMs": 24830
+      }
+    ]
+  },
+  {
+    "text": "Dazu",
+    "startMs": 24830,
+    "endMs": 25720,
+    "tokens": [
+      {
+        "text": "Dazu",
+        "startMs": 24830,
+        "endMs": 25720
+      }
+    ]
+  },
+  {
+    "text": "kommen Öle, die",
+    "startMs": 25720,
+    "endMs": 26920,
+    "tokens": [
+      {
+        "text": "kommen",
+        "startMs": 25720,
+        "endMs": 26350
+      },
+      {
+        "text": "Öle,",
+        "startMs": 26410,
+        "endMs": 26740
+      },
+      {
+        "text": "die",
+        "startMs": 26740,
+        "endMs": 26920
+      }
+    ]
+  },
+  {
+    "text": "Pflanzen in der",
+    "startMs": 26920,
+    "endMs": 27690,
+    "tokens": [
+      {
+        "text": "Pflanzen",
+        "startMs": 26920,
+        "endMs": 27400
+      },
+      {
+        "text": "in",
+        "startMs": 27400,
+        "endMs": 27520
+      },
+      {
+        "text": "der",
+        "startMs": 27520,
+        "endMs": 27690
+      }
+    ]
+  },
+  {
+    "text": "Trockenheit absondern",
+    "startMs": 27690,
+    "endMs": 28850,
+    "tokens": [
+      {
+        "text": "Trockenheit",
+        "startMs": 27690,
+        "endMs": 28350
+      },
+      {
+        "text": "absondern",
+        "startMs": 28360,
+        "endMs": 28850
+      }
+    ]
+  },
+  {
+    "text": "und die der Boden",
+    "startMs": 28920,
+    "endMs": 29710,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 28920,
+        "endMs": 29030
+      },
+      {
+        "text": "die",
+        "startMs": 29100,
+        "endMs": 29240
+      },
+      {
+        "text": "der",
+        "startMs": 29260,
+        "endMs": 29370
+      },
+      {
+        "text": "Boden",
+        "startMs": 29440,
+        "endMs": 29710
+      }
+    ]
+  },
+  {
+    "text": "festhält.",
+    "startMs": 29810,
+    "endMs": 30640,
+    "tokens": [
+      {
+        "text": "festhält.",
+        "startMs": 29810,
+        "endMs": 30640
+      }
+    ]
+  },
+  {
+    "text": "1964",
+    "startMs": 30640,
+    "endMs": 31650,
+    "tokens": [
+      {
+        "text": "1964",
+        "startMs": 30640,
+        "endMs": 31650
+      }
+    ]
+  },
+  {
+    "text": "tauften zwei",
+    "startMs": 31650,
+    "endMs": 32490,
+    "tokens": [
+      {
+        "text": "tauften",
+        "startMs": 31650,
+        "endMs": 32200
+      },
+      {
+        "text": "zwei",
+        "startMs": 32200,
+        "endMs": 32490
+      }
+    ]
+  },
+  {
+    "text": "Forscher den",
+    "startMs": 32520,
+    "endMs": 33350,
+    "tokens": [
+      {
+        "text": "Forscher",
+        "startMs": 32520,
+        "endMs": 33130
+      },
+      {
+        "text": "den",
+        "startMs": 33130,
+        "endMs": 33350
+      }
+    ]
+  },
+  {
+    "text": "Geruch Petrichor",
+    "startMs": 33350,
+    "endMs": 34520,
+    "tokens": [
+      {
+        "text": "Geruch",
+        "startMs": 33350,
+        "endMs": 33820
+      },
+      {
+        "text": "Petrichor",
+        "startMs": 33820,
+        "endMs": 34520
+      }
+    ]
+  },
+  {
+    "text": "von Stein und",
+    "startMs": 34810,
+    "endMs": 35510,
+    "tokens": [
+      {
+        "text": "von",
+        "startMs": 34810,
+        "endMs": 34890
+      },
+      {
+        "text": "Stein",
+        "startMs": 34890,
+        "endMs": 35280
+      },
+      {
+        "text": "und",
+        "startMs": 35280,
+        "endMs": 35510
+      }
+    ]
+  },
+  {
+    "text": "Götterblut.",
+    "startMs": 35510,
+    "endMs": 36480,
+    "tokens": [
+      {
+        "text": "Götterblut.",
+        "startMs": 35510,
+        "endMs": 36480
+      }
+    ]
+  },
+  {
+    "text": "Ehrlich: Es sind",
+    "startMs": 36840,
+    "endMs": 37940,
+    "tokens": [
+      {
+        "text": "Ehrlich:",
+        "startMs": 36840,
+        "endMs": 37560
+      },
+      {
+        "text": "Es",
+        "startMs": 37670,
+        "endMs": 37690
+      },
+      {
+        "text": "sind",
+        "startMs": 37690,
+        "endMs": 37940
+      }
+    ]
+  },
+  {
+    "text": "über 50",
+    "startMs": 37980,
+    "endMs": 38710,
+    "tokens": [
+      {
+        "text": "über",
+        "startMs": 37980,
+        "endMs": 38190
+      },
+      {
+        "text": "50",
+        "startMs": 38310,
+        "endMs": 38710
+      }
+    ]
+  },
+  {
+    "text": "Duftstoffe,",
+    "startMs": 38710,
+    "endMs": 39490,
+    "tokens": [
+      {
+        "text": "Duftstoffe,",
+        "startMs": 38710,
+        "endMs": 39490
+      }
+    ]
+  },
+  {
+    "text": "nicht nur Geosmin",
+    "startMs": 39650,
+    "endMs": 40550,
+    "tokens": [
+      {
+        "text": "nicht",
+        "startMs": 39650,
+        "endMs": 39800
+      },
+      {
+        "text": "nur",
+        "startMs": 39850,
+        "endMs": 40030
+      },
+      {
+        "text": "Geosmin",
+        "startMs": 40040,
+        "endMs": 40550
+      }
+    ]
+  },
+  {
+    "text": "und die Mischung",
+    "startMs": 40860,
+    "endMs": 41760,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 40860,
+        "endMs": 41030
+      },
+      {
+        "text": "die",
+        "startMs": 41040,
+        "endMs": 41240
+      },
+      {
+        "text": "Mischung",
+        "startMs": 41240,
+        "endMs": 41760
+      }
+    ]
+  },
+  {
+    "text": "riecht je nach Boden",
+    "startMs": 41760,
+    "endMs": 42860,
+    "tokens": [
+      {
+        "text": "riecht",
+        "startMs": 41760,
+        "endMs": 42140
+      },
+      {
+        "text": "je",
+        "startMs": 42270,
+        "endMs": 42280
+      },
+      {
+        "text": "nach",
+        "startMs": 42280,
+        "endMs": 42540
+      },
+      {
+        "text": "Boden",
+        "startMs": 42540,
+        "endMs": 42860
+      }
+    ]
+  },
+  {
+    "text": "anders. Riech",
+    "startMs": 42860,
+    "endMs": 43920,
+    "tokens": [
+      {
+        "text": "anders.",
+        "startMs": 42860,
+        "endMs": 43600
+      },
+      {
+        "text": "Riech",
+        "startMs": 43600,
+        "endMs": 43920
+      }
+    ]
+  },
+  {
+    "text": "beim nächsten Regen noch",
+    "startMs": 43920,
+    "endMs": 45095,
+    "tokens": [
+      {
+        "text": "beim",
+        "startMs": 43920,
+        "endMs": 44140
+      },
+      {
+        "text": "nächsten",
+        "startMs": 44140,
+        "endMs": 44650
+      },
+      {
+        "text": "Regen",
+        "startMs": 44650,
+        "endMs": 44930
+      },
+      {
+        "text": "noch",
+        "startMs": 44930,
+        "endMs": 45095
+      }
+    ]
+  },
+  {
+    "text": "mal hin. Das war",
+    "startMs": 45095,
+    "endMs": 46100,
+    "tokens": [
+      {
+        "text": "mal",
+        "startMs": 45095,
+        "endMs": 45260
+      },
+      {
+        "text": "hin.",
+        "startMs": 45310,
+        "endMs": 45760
+      },
+      {
+        "text": "Das",
+        "startMs": 45780,
+        "endMs": 45940
+      },
+      {
+        "text": "war",
+        "startMs": 45990,
+        "endMs": 46100
+      }
+    ]
+  },
+  {
+    "text": "kein Regen.",
+    "startMs": 46100,
+    "endMs": 46750,
+    "tokens": [
+      {
+        "text": "kein",
+        "startMs": 46100,
+        "endMs": 46300
+      },
+      {
+        "text": "Regen.",
+        "startMs": 46300,
+        "endMs": 46750
+      }
+    ]
+  }
+]

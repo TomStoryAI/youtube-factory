@@ -9,6 +9,28 @@ import {
   DelayArcAct,
   VolumeKnobAct,
 } from './BrainActs';
+import {
+  BubbleBurstAct,
+  DryOilsAct,
+  GeosminSourceAct,
+  NoseSpoonAct,
+  PetrichorCardAct,
+  RainDropAct,
+  RainHookAct,
+  ScentMixAct,
+  StreptoSporesAct,
+} from './RainActs';
+import {
+  BrainBelievesAct,
+  CanalsAct,
+  EyeJerkAct,
+  FixPointAct,
+  FluidLagAct,
+  HairSignalAct,
+  SettleDialAct,
+  SpinHookAct,
+  StillSpinningAct,
+} from './SpinActs';
 import { StudyScanAct } from './StudyActs';
 import { type BackdropVariant, Headline, Note, PaperBackdrop, ramp, SourceTag } from './stage';
 import { GentleStrokeAct, TickleAct, TickleCompareAct } from './TicklingActs';
@@ -25,6 +47,24 @@ export const ACT_COMPONENTS: Record<WalterAct, React.FC<ActProps>> = {
   studyScans: StudyScanAct,
   cableLink: CableLinkAct,
   delayArc: DelayArcAct,
+  rainHook: RainHookAct,
+  geosminSource: GeosminSourceAct,
+  streptoSpores: StreptoSporesAct,
+  noseSpoon: NoseSpoonAct,
+  rainDrop: RainDropAct,
+  bubbleBurst: BubbleBurstAct,
+  dryOils: DryOilsAct,
+  petrichorCard: PetrichorCardAct,
+  scentMix: ScentMixAct,
+  spinHook: SpinHookAct,
+  canals: CanalsAct,
+  fluidLag: FluidLagAct,
+  hairSignal: HairSignalAct,
+  stillSpinning: StillSpinningAct,
+  brainBelieves: BrainBelievesAct,
+  eyeJerk: EyeJerkAct,
+  settleDial: SettleDialAct,
+  fixPoint: FixPointAct,
 };
 
 const BACKDROPS: Record<WalterAct, BackdropVariant> = {
@@ -37,6 +77,24 @@ const BACKDROPS: Record<WalterAct, BackdropVariant> = {
   volumeKnob: 'lab',
   delayArc: 'lab',
   studyScans: 'board',
+  rainHook: 'board',
+  geosminSource: 'brain',
+  streptoSpores: 'brain',
+  noseSpoon: 'board',
+  rainDrop: 'lab',
+  bubbleBurst: 'lab',
+  dryOils: 'board',
+  petrichorCard: 'board',
+  scentMix: 'brain',
+  spinHook: 'room',
+  canals: 'brain',
+  fluidLag: 'brain',
+  hairSignal: 'brain',
+  stillSpinning: 'lab',
+  brainBelieves: 'brain',
+  eyeJerk: 'lab',
+  settleDial: 'lab',
+  fixPoint: 'room',
 };
 
 /**

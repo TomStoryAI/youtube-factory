@@ -26,7 +26,9 @@ die nötigen Seiten lesen.
 * [Episode 002 — Ohrwurm](episode-002-ohrwurm.md) - „Last Christmas ist nicht in deinem Kopf. Du bist in seinem." (YouTube, 2026-12-21)
 * [Episode 003 — Capsaicin](episode-003-capsaicin.md) - „Chili brennt nicht. Dein Gehirn glaubt das nur." (YouTube + Instagram, 2026-12-22)
 * [Episode 004 — Geschmack](episode-004-geschmack.md) - „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." (YouTube + Instagram, 2026-12-23)
-* [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md) - „Kitzel dich selbst. Es kitzelt nicht." (Redo 2026-12-24: animierte Remotion-Szenen, G2 offen)
+* [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md) - „Kitzel dich selbst. Es kitzelt nicht." (veröffentlicht 2026-12-24, YouTube + Instagram)
+* [Episode 006 — Regen / Petrichor](episode-006-petrichor.md) - „Regen riecht nicht." (Mid-Century Motion, YouTube geplant 2026-12-25 18:00)
+* [Episode 007 — Drehschwindel](episode-007-drehschwindel.md) - „Dreh dich zehnmal. Die Welt dreht sich weiter." (Mid-Century Motion, YouTube geplant 2026-12-26 18:00)
 * [Episoden-Analyse 2026-12-22](episoden-analyse-2026-12-22.md) - Frühe Zahlen 001 vs. 002 (YouTube/Instagram) und Ableitung für Folge 003 (Chili/Capsaicin)
 
 ## Geteiltes Wissen

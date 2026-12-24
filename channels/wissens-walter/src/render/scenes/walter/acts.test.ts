@@ -37,6 +37,53 @@ it('gives every 005 shot a valid walter scene', () => {
   expect(raw.shots[9].scene.props.payoff).toBe(true);
 });
 
+it('gives every 006 and 007 shot a valid walter scene and loop payoff', () => {
+  const plans: Array<[string, string[]]> = [
+    [
+      'episodes/006-warum-regen-nach-erde-riecht/work/plan.json',
+      [
+        'rainHook',
+        'geosminSource',
+        'streptoSpores',
+        'noseSpoon',
+        'rainDrop',
+        'bubbleBurst',
+        'dryOils',
+        'petrichorCard',
+        'scentMix',
+        'rainHook',
+      ],
+    ],
+    [
+      'episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/plan.json',
+      [
+        'spinHook',
+        'canals',
+        'fluidLag',
+        'hairSignal',
+        'stillSpinning',
+        'brainBelieves',
+        'eyeJerk',
+        'settleDial',
+        'fixPoint',
+        'spinHook',
+      ],
+    ],
+  ];
+  for (const [planPath, acts] of plans) {
+    const raw = JSON.parse(readFileSync(planPath, 'utf8'));
+    expect(raw.shots).toHaveLength(10);
+    for (const shot of raw.shots) {
+      expect(shot.source).toBe('scene');
+      expect(parseScene(shot.scene).kind).toBe('walter');
+    }
+    expect(
+      raw.shots.map((shot: { scene: { props: { act: string } } }) => shot.scene.props.act),
+    ).toEqual(acts);
+    expect(raw.shots[9].scene.props.payoff).toBe(true);
+  }
+});
+
 it('keeps the approved caption-anchored timeline and freezes scene 01 on the loop-back', () => {
   const plan = loadPlan('005', '.', config);
   const captions = JSON.parse(readFileSync(captionsPath, 'utf8'));

@@ -161,7 +161,7 @@ export interface StorySceneProps {
   command?: string;
 }
 
-/** Animated acts of Wissens-Walter's `walter` scene; the channel draws them. */
+/** Animated acts of the `walter` scene kind; the owning channel draws them. */
 export const WALTER_ACTS = [
   'tickle',
   'tickleCompare',
@@ -172,6 +172,24 @@ export const WALTER_ACTS = [
   'studyScans',
   'cableLink',
   'delayArc',
+  'rainHook',
+  'geosminSource',
+  'streptoSpores',
+  'noseSpoon',
+  'rainDrop',
+  'bubbleBurst',
+  'dryOils',
+  'petrichorCard',
+  'scentMix',
+  'spinHook',
+  'canals',
+  'fluidLag',
+  'hairSignal',
+  'stillSpinning',
+  'brainBelieves',
+  'eyeJerk',
+  'settleDial',
+  'fixPoint',
 ] as const;
 export type WalterAct = (typeof WALTER_ACTS)[number];
 
@@ -212,6 +230,8 @@ export interface WalterSceneProps {
   touch?: string;
   /** `delayArc`: delay shown on the dial in milliseconds. */
   delayMs?: number;
+  /** Short labels for acts that need text in a fixed order (up to 8). */
+  labels?: string[];
 }
 
 export interface SceneSpecMap {
@@ -441,6 +461,7 @@ const walterProps = z
     strength: percent.optional(),
     touch: text.optional(),
     delayMs: z.number().int().min(50).max(2000).optional(),
+    labels: z.array(text).min(1).max(8).optional(),
   })
   .superRefine((value, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message });

@@ -225,6 +225,33 @@ describe('parseScene', () => {
     expect(walter({ act: 'cableLink', strength: 85, touch: 'Tastzentrum' }).kind).toBe('walter');
     expect(walter({ act: 'delayArc', delayMs: 200, items: pair }).kind).toBe('walter');
 
+    for (const act of [
+      'rainHook',
+      'geosminSource',
+      'streptoSpores',
+      'noseSpoon',
+      'rainDrop',
+      'bubbleBurst',
+      'dryOils',
+      'petrichorCard',
+      'scentMix',
+      'spinHook',
+      'canals',
+      'fluidLag',
+      'hairSignal',
+      'stillSpinning',
+      'brainBelieves',
+      'eyeJerk',
+      'settleDial',
+      'fixPoint',
+    ]) {
+      expect(walter({ act, labels: ['a', 'b'] }).kind).toBe('walter');
+    }
+    expect(() => walter({ act: 'rainHook', labels: [] })).toThrow(/invalid scene/);
+    expect(() =>
+      walter({ act: 'rainHook', labels: Array.from({ length: 9 }, (_, i) => `l${i}`) }),
+    ).toThrow(/invalid scene/);
+
     expect(() => walter({ act: 'nope' })).toThrow(/invalid scene/);
     expect(() => walter({ act: 'tickle', lines: [] })).toThrow(/invalid scene/);
     expect(() => walter({ act: 'tickle', lines: ['a', 'b', 'c', 'd', 'e'] })).toThrow(

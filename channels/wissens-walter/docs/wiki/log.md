@@ -2,6 +2,25 @@
 
 ## 2026-12-24
 
+**Folgen 006 & 007 autonom durch die volle Pipeline, YouTube für 25./26.12. geplant** User:
+„THEN ON YOUR OWN RUN THE FULL PIPELINE for the next two episodes schedule them for 25th and
+26th". Themen (kein `content/trends.json` im Kanal → kein Trend-Lauf nötig): **006 Regen/Petrichor**
+(Mythen-Check-Hook „Regen riecht nicht.", 9 neue Acts `rainHook`…`scentMix`, 14 Quellen inkl.
+Ghirardo et al. 2026 GCB und Ball et al. 2024) und **007 Drehschwindel** (Ergebnis-zuerst-Hook
+„Dreh dich zehnmal. Die Welt dreht sich weiter.", 9 neue Acts `spinHook`…`fixPoint`, Quellen
+Angelaki & Cullen 2008, Maruta 2024, Choi 2026, Corrado 2025, StatPearls). Gemeinsame
+Schema-Erweiterung: `WALTER_ACTS` um 18 Acts + `labels?: string[]` in
+`packages/pipeline/episodes/scenes.ts`. Beide: 10 Shots, 117 Wörter, 48,0 s inkl. 0,8 s Loop-Back,
+Voice Rainer Dubois `eleven_v4` 1 Take (006: Flow `dkEUeQqubakq5eYJCbwB`, 396,5 Credits, raw 49,92 s
+→ `vo.mp3` 46,94 s; 007: Flow `XlN1la1oyIDftPZnSN0R`, 406,5 Credits, raw 47,92 s → `vo.mp3`
+46,88 s), Captions Whisper (50/48 Seiten), je 8–9 neue CC0-SFX + 2 wiederverwendete, Musikbett
+`retro-groove.mp3` 48 s, `final.mp4` QA ok (006: Loop-SSIM 0,9933, −14,8 LUFS, 33,1 MB; 007:
+0,9923, −14,8 LUFS, 33,8 MB). Wiki: [Ep. 006](episode-006-petrichor.md),
+[Ep. 007](episode-007-drehschwindel.md); `content.md`/`upload.md`/`post-release.json` je Folge.
+**YouTube-Uploads geplant:** 006 → 2026-12-25 18:00 +01:00, 007 → 2026-12-26 18:00 +01:00
+(`work/upload.json`, Schedule-Tool des Haupt-Checkouts). Instagram/TikTok nicht planbar (manuell
+nach Start), Post-Release-Kommentar nach Start.
+
 **Episode 005 Redo VERÖFFENTLICHT (YouTube + Instagram)** User: „release walter once yuor done",
 G4+G5 damit freigegeben. YouTube public 07:58 UTC https://www.youtube.com/shorts/Gpo6fvpOOOk
 (videoId `Gpo6fvpOOOk`, API public/uploaded, `work/release.json`); Instagram Reel 08:02 UTC
