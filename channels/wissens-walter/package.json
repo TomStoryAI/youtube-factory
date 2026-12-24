@@ -10,6 +10,7 @@
     "test": "vitest run",
     "episodes": "tsx ../../packages/pipeline/cli/episodes-status.ts",
     "contact": "tsx ../../packages/pipeline/cli/contact-sheet.ts",
+    "episode:contact": "tsx src/cli/episode-contact.ts",
     "pick": "tsx ../../packages/pipeline/cli/pick.ts",
     "transcribe": "tsx ../../packages/pipeline/cli/transcribe.ts",
     "mix": "tsx ../../packages/pipeline/cli/mix.ts",
@@ -33,7 +34,6 @@
     "channel:check": "node ../../packages/platforms/tools/channel/cli.mjs check",
     "channel:setup": "node ../../packages/platforms/tools/channel/cli.mjs setup",
     "channel:assets": "node tools/assets.mjs",
-    "gemini:check": "node ../../packages/pipeline/tools/gemini-cdp/check.mjs",
     "dashboard": "tsx ../../apps/dashboard/cli.ts --channel wissens-walter"
   },
   "keywords": [],

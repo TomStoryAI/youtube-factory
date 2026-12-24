@@ -10,17 +10,17 @@ const config: PipelineConfig = definePipelineConfig({
     planShots: { min: 8, max: 26 },
     allowedMotions: ['zoomIn', 'zoomOut', 'panLeft', 'panRight', 'panUp', 'panDown', 'static'],
     loopBackSeconds: 0.8,
-    scenes: false,
-    promptBased: true,
+    scenes: true,
+    promptBased: false,
     defaultTargetDuration: 40,
     defaultImageOptions: 1,
     defaultMusicGainDb: -40,
     whisperLanguage: 'de',
     stripDotsInSlug: false,
-    loopSeamQa: false,
-    syncPromptsFromSheet: true,
-    promptsMode: 'sheet',
-    styleSuffixFromLook: true,
+    loopSeamQa: true,
+    syncPromptsFromSheet: false,
+    promptsMode: 'shot-sheet',
+    styleSuffixFromLook: false,
     renderEntry: 'src/render/index.ts',
     compositionId: 'Episode',
   },
@@ -28,7 +28,7 @@ const config: PipelineConfig = definePipelineConfig({
     name: 'Wissens-Walter',
     language: 'de',
     episodeLabel: 'Folge',
-    scaffold: ({ id, title, styleSuffix }) => ({
+    scaffold: ({ id, title }) => ({
       script: `# ${title}
 
 **Folge ${id}** · 9:16 · ~40 Sek. (max. 55 s) · Deutsch · Wissens-Walter · eingebrannte Untertitel
@@ -48,7 +48,7 @@ const config: PipelineConfig = definePipelineConfig({
 
 ## Notizen
 
-- Look: \`content/bible/look.md\` — ${styleSuffix}
+- Look: \`content/bible/look.md\` — Mid-Century Motion: animated Remotion/SVG scenes (\`kind: "walter"\`), Walter the walrus as main character, no generated images
 - Format: „Der wahre Grund" / Mythos-Check → Claim → Alltag → Studie → Metapher → Name + Trick → Payoff/Loop
 `,
       spokenScript: `# ${title} — Sprechtext
@@ -100,8 +100,9 @@ Quelle: <!-- Claude: study / source -->
 
 - [ ] Final render passes (1080×1920, 30 fps, ≤55 s, −14 LUFS, true peak ≤ −1 dBTP)
 - [ ] \`work/captions.json\` is non-empty and checked by eye against the audio
-- [ ] No text artifacts inside any image; all text comes from Remotion
-- [ ] Wissens-Walter consistent across shots; reference sheet respected
+- [ ] All scenes drawn in Remotion code (\`kind: "walter"\` acts); no generated images
+- [ ] Wissens-Walter rig consistent across shots; no text inside the figure
+- [ ] Frame 0 is caption-free and identical to the last frame (true loop); loop seam QA passed
 - [ ] First frame readable as a hook without sound
 - [ ] Facts verified against two sources; sources listed in description
 - [ ] AI disclosure enabled on YouTube, Instagram and TikTok

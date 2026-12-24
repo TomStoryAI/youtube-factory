@@ -43,7 +43,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 6.6
+      "durationHint": 6.6,
+      "source": "capture"
     },
     {
       "id": "02",
@@ -70,7 +71,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 3.8
+      "durationHint": 3.8,
+      "source": "capture"
     },
     {
       "id": "03",
@@ -94,7 +96,8 @@
           "gainDb": -12
         }
       ],
-      "durationHint": 3.6
+      "durationHint": 3.6,
+      "source": "capture"
     },
     {
       "id": "04",
@@ -117,7 +120,8 @@
           "gainDb": -12
         }
       ],
-      "durationHint": 2.5
+      "durationHint": 2.5,
+      "source": "capture"
     },
     {
       "id": "05",
@@ -141,7 +145,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 2.9
+      "durationHint": 2.9,
+      "source": "capture"
     },
     {
       "id": "06",
@@ -164,7 +169,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 3.1
+      "durationHint": 3.1,
+      "source": "capture"
     },
     {
       "id": "07",
@@ -187,7 +193,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 4.3
+      "durationHint": 4.3,
+      "source": "capture"
     },
     {
       "id": "08",
@@ -208,7 +215,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 3.9
+      "durationHint": 3.9,
+      "source": "capture"
     },
     {
       "id": "09",
@@ -229,7 +237,8 @@
           "gainDb": -10
         }
       ],
-      "durationHint": 1.9
+      "durationHint": 1.9,
+      "source": "capture"
     },
     {
       "id": "10",
@@ -258,7 +267,8 @@
           "gainDb": -14
         }
       ],
-      "durationHint": 4.4
+      "durationHint": 4.4,
+      "source": "capture"
     },
     {
       "id": "11",
@@ -285,7 +295,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 8
+      "durationHint": 8,
+      "source": "capture"
     }
   ],
   "audio": {
