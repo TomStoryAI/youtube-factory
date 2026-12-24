@@ -8,6 +8,7 @@ export const SCENE_KINDS = [
   'file-tree',
   'loop',
   'story',
+  'cartoon',
 ] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
@@ -117,6 +118,9 @@ export const STORY_ACTS = [
   'blueprint',
   'gates',
   'repo',
+  'cargo',
+  'reviews',
+  'terminals',
 ] as const;
 export type StoryAct = (typeof STORY_ACTS)[number];
 export const STORY_UNITS = ['answers', 'coins'] as const;
@@ -158,6 +162,16 @@ export interface StorySceneProps {
   repo?: string;
   /** `command`: the text that is typed. */
   command?: string;
+  /** `reviews`: how many problems each review of the same code found. */
+  counts?: number[];
+  /** First shot: text and picture stand from frame 0 (thumbnail and loop point). */
+  opening?: boolean;
+}
+
+/** Kit scene of a cartoon channel; the channel owns and checks the details. */
+export interface CartoonSceneProps {
+  set: string;
+  [key: string]: unknown;
 }
 
 export interface SceneSpecMap {
@@ -168,6 +182,7 @@ export interface SceneSpecMap {
   'file-tree': FileTreeSceneProps;
   loop: LoopSceneProps;
   story: StorySceneProps;
+  cartoon: CartoonSceneProps;
 }
 
 export interface SceneSpec<K extends SceneKind = SceneKind> {
@@ -326,6 +341,8 @@ const storyProps = z
       .regex(/^[\w.-]+\/[\w.-]+$/)
       .optional(),
     command: text.optional(),
+    counts: z.array(z.number().int().min(0).max(99)).min(1).max(10).optional(),
+    opening: z.boolean().optional(),
   })
   .superRefine((value, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
@@ -337,14 +354,15 @@ const storyProps = z
     if (value.checks && Math.max(value.checks.pass, value.checks.from ?? 0) > value.checks.total) {
       fail('checks cannot exceed checks.total');
     }
-    if ((value.act === 'race' || value.act === 'bars') && !value.items) {
+    if (['race', 'bars', 'cargo'].includes(value.act) && !value.items) {
       fail(`act ${value.act} needs items`);
     }
     if (value.act === 'command' && !value.command) fail('act command needs a command');
-    if (['balance', 'coins', 'gates'].includes(value.act) && value.items?.length !== 2) {
+    if (['balance', 'coins', 'gates', 'terminals'].includes(value.act) && value.items?.length !== 2) {
       fail(`act ${value.act} needs exactly two items`);
     }
     if (value.previous && value.previous.length !== 2) fail('previous needs exactly two items');
+    if (value.act === 'reviews' && !value.counts) fail('act reviews needs counts');
     if (value.act === 'logbook' && !value.days) fail('act logbook needs days');
     if (value.act === 'repo' && !(value.repo && value.command)) {
       fail('act repo needs a repo and a command');
@@ -359,6 +377,7 @@ const PROPS_SCHEMAS: Record<SceneKind, z.ZodType> = {
   'file-tree': fileTreeProps,
   loop: loopProps,
   story: storyProps,
+  cartoon: z.looseObject({ set: text }),
 };
 
 const sceneEnvelope = z.object({

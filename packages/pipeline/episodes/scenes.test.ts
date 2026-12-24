@@ -19,11 +19,18 @@ describe('parseScene', () => {
       'file-tree',
       'loop',
       'story',
+      'cartoon',
     ]);
     expect(() => parseScene({ kind: 'nope', props: {} })).toThrow(/invalid scene/);
     expect(() =>
       parseScene({ kind: 'hook', props: { eyebrow: 'x', tag: 'y', terminal: [], lines: [] } }),
     ).toThrow(/invalid scene/);
+  });
+
+  it('keeps cartoon props as they are; the channel checks them strictly', () => {
+    const props = { set: 'kitchen', things: [{ what: 'fridge', at: 'left' }] };
+    expect(parseScene({ kind: 'cartoon', props }).props).toEqual(props);
+    expect(() => parseScene({ kind: 'cartoon', props: {} })).toThrow(/invalid scene/);
   });
 
   it('accepts every scene kind with its typed props', () => {
@@ -198,4 +205,22 @@ describe('parseScene', () => {
     expect(() => story({ act: 'repo', repo: 'no-slash', command: 'x' })).toThrow(/invalid scene/);
     expect(story({ act: 'blueprint' }).kind).toBe('story');
   });
-});
+
+  it('validates the cargo, review and terminal acts of story scenes', () => {
+    const story = (props: Record<string, unknown>) =>
+      parseScene({ kind: 'story', props: { lines: ['One idea.'], ...props } });
+    const pair = [
+      { label: 'A', value: 'build this', amount: 50, highlight: true },
+      { label: 'B', value: 'done', amount: 50 },
+    ];
+
+    expect(story({ act: 'cargo', items: pair, opening: true }).kind).toBe('story');
+    expect(() => story({ act: 'cargo' })).toThrow(/items/);
+    expect(story({ act: 'reviews', counts: [0, 0, 2] }).kind).toBe('story');
+    expect(() => story({ act: 'reviews' })).toThrow(/counts/);
+    expect(() => story({ act: 'reviews', counts: [-1] })).toThrow(/invalid scene/);
+    expect(story({ act: 'terminals', items: pair }).kind).toBe('story');
+    expect(() => story({ act: 'terminals', items: pair.slice(1) })).toThrow(/two items/);
+  });
+
+
