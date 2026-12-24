@@ -1,0 +1,219 @@
+{
+  "id": "006",
+  "title": "Warum Regen nach Erde riecht",
+  "slug": "warum-regen-nach-erde-riecht",
+  "sourceScript": "episodes/006-warum-regen-nach-erde-riecht/script.md",
+  "script": "episodes/006-warum-regen-nach-erde-riecht/spoken.md",
+  "targetDuration": 48,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Regen riecht nicht",
+      "scriptLine": "Regen riecht nicht.",
+      "keywords": ["Regen", "riecht", "nicht"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "rainHook",
+          "lines": ["Regen riecht nicht."],
+          "highlightIndex": 0
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2,
+      "sfx": [
+        { "cue": "rain-tap", "at": "+0", "gainDb": -12 },
+        { "cue": "sniff", "at": "+0.5", "gainDb": -10 }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Geosmin aus Bakterien",
+      "scriptLine": "Was du riechst, macht der Boden: Geosmin aus Bakterien.",
+      "keywords": ["Boden", "Geosmin", "Bakterien"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "geosminSource",
+          "lines": ["Was du riechst:", "Geosmin aus Bakterien"],
+          "highlightIndex": 1,
+          "labels": ["Streptomyces", "Geosmin"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.4,
+      "sfx": [{ "cue": "water-drip", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "03",
+      "beat": "Streptomyces & Sporen",
+      "scriptLine": "Die Bakterien heißen Streptomyces und bilden Geosmin, wenn sie Sporen treiben.",
+      "keywords": ["Streptomyces", "Sporen"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "streptoSpores",
+          "lines": ["Streptomyces:", "Geosmin-Macher"],
+          "highlightIndex": 1,
+          "labels": ["Sporen", "Geosmin"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [{ "cue": "micro-pop", "at": "+0.6", "gainDb": -12 }]
+    },
+    {
+      "id": "04",
+      "beat": "Nase: 4 ng/L",
+      "scriptLine": "Deine Nase erkennt Geosmin noch bei vier Nanogramm pro Liter – ein Teelöffel in 200 Olympia-Becken.",
+      "keywords": ["Nanogramm", "Teelöffel", "Olympia-Becken"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "noseSpoon",
+          "lines": ["Deine Nase findet:", "4 Nanogramm pro Liter"],
+          "highlightIndex": 1,
+          "labels": ["4 ng/L", "1 Teelöffel", "200 Olympia-Becken"],
+          "source": "Ball et al., 2024"
+        }
+      },
+      "motion": "static",
+      "durationHint": 6,
+      "sfx": [
+        { "cue": "spoon-tink", "at": "+0.2", "gainDb": -12 },
+        { "cue": "ding", "at": "+1.6", "gainDb": -12 }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Regentropfen auf trockenem Boden",
+      "scriptLine": "Damit der Duft in die Luft steigt, braucht es Regentropfen auf trockenem Boden.",
+      "keywords": ["Regentropfen", "trockenem", "Boden"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "rainDrop",
+          "lines": ["Regentropfen", "auf trockenem Boden"],
+          "highlightIndex": 1,
+          "labels": ["trockener Boden"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.2,
+      "sfx": [{ "cue": "rain-pat", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "06",
+      "beat": "Bläschen platzen",
+      "scriptLine": "Die Tropfen schließen Luftbläschen ein, die platzen und den Duft als Sprühnebel hochschleudern.",
+      "keywords": ["Luftbläschen", "platzen", "Sprühnebel"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "bubbleBurst",
+          "lines": ["Luftbläschen platzen:", "Sprühnebel"],
+          "highlightIndex": 1,
+          "labels": ["Luftbläschen", "Sprühnebel"],
+          "source": "Joung & Buie, 2015"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.6,
+      "sfx": [{ "cue": "bubble-burst", "at": "+0.4", "gainDb": -12 }]
+    },
+    {
+      "id": "07",
+      "beat": "Pflanzenöle",
+      "scriptLine": "Dazu kommen Öle, die Pflanzen in der Trockenheit absondern und die der Boden festhält.",
+      "keywords": ["Öle", "Pflanzen", "Trockenheit"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "dryOils",
+          "lines": ["Pflanzenöle", "aus der Trockenzeit"],
+          "highlightIndex": 1,
+          "labels": ["Trockenzeit", "Pflanzenöle"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.2,
+      "sfx": [{ "cue": "leaf-rustle", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "08",
+      "beat": "1964 Petrichor",
+      "scriptLine": "1964 tauften zwei Forscher den Geruch Petrichor – von Stein und Götterblut.",
+      "keywords": ["tauften", "Forscher", "Petrichor", "Götterblut"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "petrichorCard",
+          "lines": ["1964 getauft:", "Petrichor"],
+          "highlightIndex": 1,
+          "year": "1964",
+          "labels": ["petra = Stein", "ichor = Götterblut", "PETRICHOR"],
+          "source": "Bear & Thomas, 1964"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [{ "cue": "pencil-tick", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "09",
+      "beat": "Ehrlich: 58 Duftstoffe",
+      "scriptLine": "Ehrlich: Es sind über 50 Duftstoffe, nicht nur Geosmin – und die Mischung riecht je nach Boden anders.",
+      "keywords": ["Ehrlich", "Duftstoffe", "Mischung"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "scentMix",
+          "lines": ["Ehrlich:", "über 50 Duftstoffe"],
+          "highlightIndex": 1,
+          "labels": ["Geosmin", "2-MIB", "Terpene", "Pflanzenöle", "58 Duftstoffe"],
+          "source": "Ghirardo et al., 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.6,
+      "sfx": [{ "cue": "soft-whoosh", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "10",
+      "beat": "Payoff & Loop",
+      "scriptLine": "Riech beim nächsten Regen noch mal hin. Das war kein Regen.",
+      "keywords": ["nächsten", "Regen", "kein"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "rainHook",
+          "payoff": true,
+          "lines": ["Riech noch mal hin:", "Das war kein Regen."],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        { "cue": "rain-tap", "at": "+0", "gainDb": -12 },
+        { "cue": "sniff", "at": "+0.5", "gainDb": -10 }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/006-warum-regen-nach-erde-riecht/work/audio/vo/raw.mp3",
+    "music": "episodes/006-warum-regen-nach-erde-riecht/work/audio/music/retro-groove.mp3",
+    "musicGainDb": -21,
+    "sfxDir": "episodes/006-warum-regen-nach-erde-riecht/work/audio/sfx"
+  }
+}

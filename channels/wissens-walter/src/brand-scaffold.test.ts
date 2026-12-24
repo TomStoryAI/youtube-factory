@@ -40,9 +40,13 @@ describe('scaffoldEpisode', () => {
         expect(existsSync(join(root, file))).toBe(true);
       }
       expect(created.length).toBeGreaterThan(0);
-      expect(readFileSync(join(root, paths.plan), 'utf8')).toContain('vertical 9:16, no text');
+      const plan = JSON.parse(readFileSync(join(root, paths.plan), 'utf8'));
+      expect(plan.shots).toEqual([]);
+      expect(plan.styleSuffix).toBeUndefined();
       expect(readFileSync(join(root, paths.script), 'utf8')).toContain('Neue Predigt');
       expect(readFileSync(join(root, paths.script), 'utf8')).toContain('content/bible/look.md');
+      expect(readFileSync(join(root, paths.script), 'utf8')).toContain('Mid-Century Motion');
+      expect(readFileSync(join(root, paths.script), 'utf8')).toContain('kind: "walter"');
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

@@ -2,6 +2,8 @@ import type { Shot as ShotData } from '@youtube-factory/pipeline/episodes/schema
 import { motionStyle } from '@youtube-factory/pipeline/render/motion';
 import type React from 'react';
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { SceneRenderer } from './SceneRenderer';
+import { PALETTE } from './theme';
 
 export interface ShotProps {
   shot: ShotData;
@@ -61,12 +63,24 @@ export const Shot: React.FC<ShotProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  // Scene shots draw their own paper frame; the loop-back copy is frozen on
+  // local frame 0 via `scene.frozenFrame === 0` in the SceneRenderer.
+  if (shot.scene) {
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: PALETTE.cream }}>
+        <SceneRenderer scene={shot.scene} durationInFrames={durationInFrames} />
+      </AbsoluteFill>
+    );
+  }
+
   const src = staticFile(shot.image!.replace(/^public\//, ''));
 
-  // Loop-back: dissolve from the payoff shot's last frame into the opening
-  // image, then hold the opening image at scale 1 until the final frame. The
-  // last frame therefore matches frame 0 of the episode; the soft dissolve
-  // hides the cut between the payoff image and the opening framing.
+  // Loop-back on a capture first shot: dissolve from the payoff shot's last
+  // frame into the opening image, then hold the opening image at scale 1 until
+  // the final frame. The last frame therefore matches frame 0 of the episode;
+  // the soft dissolve hides the cut between the payoff image and the opening
+  // framing.
   if (loopBack && previousShot) {
     const fadeFrames = Math.max(1, Math.min(12, Math.round(fps * LOOP_FADE_SECONDS)));
     const t = Math.min(1, frame / fadeFrames);

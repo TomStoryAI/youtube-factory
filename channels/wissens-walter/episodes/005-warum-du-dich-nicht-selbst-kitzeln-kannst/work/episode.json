@@ -15,9 +15,19 @@
       "start": 0,
       "end": 2.48,
       "motion": {
-        "type": "zoomIn"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/01.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "tickle",
+          "lines": [
+            "Kitzel dich selbst.",
+            "Es kitzelt nicht."
+          ],
+          "highlightIndex": 1
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/feather-swoosh.mp3",
@@ -36,9 +46,31 @@
       "start": 2.48,
       "end": 6.52,
       "motion": {
-        "type": "panRight"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/02.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "tickleCompare",
+          "lines": [
+            "Fremde Finger kitzeln sofort.",
+            "Eigene Hand: fast nichts."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Fremde Finger",
+              "value": "sofort",
+              "amount": 100
+            },
+            {
+              "label": "Eigene Hand",
+              "value": "fast nichts",
+              "amount": 12
+            }
+          ]
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/tickle-giggle.mp3",
@@ -57,9 +89,22 @@
       "start": 6.52,
       "end": 11.26,
       "motion": {
-        "type": "zoomIn"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/03.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "brainCopy",
+          "lines": [
+            "Der Grund:",
+            "Kopie ins Kleinhirn"
+          ],
+          "highlightIndex": 1,
+          "command": "Bewegung",
+          "copy": "Kopie",
+          "target": "Kleinhirn"
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/whoosh-paper.mp3",
@@ -73,9 +118,22 @@
       "start": 11.26,
       "end": 16.18,
       "motion": {
-        "type": "panUp"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/04.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "cerebellumDesk",
+          "lines": [
+            "Das Kleinhirn",
+            "rechnet voraus"
+          ],
+          "highlightIndex": 1,
+          "when": "wann?",
+          "where": "wo?",
+          "prediction": "Vorhersage"
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/clock-tick.mp3",
@@ -89,9 +147,22 @@
       "start": 16.18,
       "end": 21.04,
       "motion": {
-        "type": "zoomOut"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/05.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "volumeKnob",
+          "lines": [
+            "Signal gedämpft:",
+            "Das bin ich."
+          ],
+          "highlightIndex": 1,
+          "from": 85,
+          "to": 20,
+          "knowLabel": "Das bin ich"
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/balloon-deflate.mp3",
@@ -105,9 +176,33 @@
       "start": 21.04,
       "end": 26.81,
       "motion": {
-        "type": "panLeft"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/06.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "studyScans",
+          "lines": [
+            "Studie 1998:",
+            "Tastzentrum leiser"
+          ],
+          "highlightIndex": 1,
+          "source": "Blakemore, Wolpert & Frith, 1998",
+          "items": [
+            {
+              "label": "Fremde Feder",
+              "value": "laut",
+              "amount": 100
+            },
+            {
+              "label": "Eigene Hand",
+              "value": "leise",
+              "amount": 22
+            }
+          ],
+          "year": "1998"
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/pencil-tick.mp3",
@@ -121,9 +216,21 @@
       "start": 26.81,
       "end": 31.11,
       "motion": {
-        "type": "panDown"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/07.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "cableLink",
+          "lines": [
+            "Starke Verbindung,",
+            "weniger Kitzel"
+          ],
+          "highlightIndex": 1,
+          "strength": 85,
+          "touch": "Tastzentrum"
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/rubber-band-pluck.mp3",
@@ -137,9 +244,32 @@
       "start": 31.11,
       "end": 36.63,
       "motion": {
-        "type": "panRight"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/08.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "delayArc",
+          "lines": [
+            "Nur 200 ms:",
+            "schon kitzliger"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "sofort",
+              "value": "kaum Kitzel",
+              "amount": 15
+            },
+            {
+              "label": "200 ms später",
+              "value": "kitzliger",
+              "amount": 100
+            }
+          ],
+          "delayMs": 200
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/echo-boop.mp3",
@@ -153,9 +283,31 @@
       "start": 36.63,
       "end": 42.44,
       "motion": {
-        "type": "zoomIn"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/09.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "gentleStroke",
+          "lines": [
+            "Streicheln: ein bisschen.",
+            "Lach-Kitzeln: nein."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Streicheln",
+              "value": "ein bisschen",
+              "amount": 22
+            },
+            {
+              "label": "Lach-Kitzeln",
+              "value": "nein",
+              "amount": 0
+            }
+          ]
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/toy-squeak.mp3",
@@ -174,9 +326,20 @@
       "start": 42.44,
       "end": 47.2,
       "motion": {
-        "type": "zoomOut"
+        "type": "static"
       },
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/10.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "tickle",
+          "lines": [
+            "Dein Gehirn ist schneller.",
+            "Kitzel jemand anderen."
+          ],
+          "highlightIndex": 1,
+          "payoff": true
+        }
+      },
       "sfx": [
         {
           "file": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/audio/sfx/feather-swoosh.mp3",
@@ -195,7 +358,18 @@
       "start": 47.2,
       "end": 48,
       "loopBack": true,
-      "image": "public/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/shots/picked/01.png",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "tickle",
+          "lines": [
+            "Kitzel dich selbst.",
+            "Es kitzelt nicht."
+          ],
+          "highlightIndex": 1
+        },
+        "frozenFrame": 0
+      },
       "motion": {
         "type": "static"
       }

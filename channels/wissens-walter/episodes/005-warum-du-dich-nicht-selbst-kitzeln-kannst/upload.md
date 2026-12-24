@@ -1,6 +1,6 @@
-# Kitzeln: Warum du dich nicht selbst kitzeln kannst — Upload Sheet (v1, G1 offen)
+# Kitzeln: Warum du dich nicht selbst kitzeln kannst — Upload Sheet (v2, Mid-Century Motion, veröffentlicht)
 
-**Status:** **G4 OFFEN** — `final.mp4` gebaut (48,000 s, 1080×1920, 30 fps, 1440 Frames, 69,4 MB, **QA ok**, **True Loop SSIM 0,9904 / PSNR 44,4 dB**, **−14,7 LUFS**, TP −3,6 dBFS; Bild-Track mit `--crf=14 --jpeg-quality=95`; letzte 0,5 s mean −33,0 dB). Voice: Rainer Dubois (`1R5QO3JCMyxptmE5d2S1`, `eleven_v4`, 1 Take, Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits), raw 52,24 s → `vo.mp3` **46,98 s** (`--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten (letzte 46,78 s). Picks `picked/01–10.png`; 10 neue CC0-SFX + `ding`/`pencil-tick`; Musikbett `retro-groove.mp3` 48,0 s. `episode:check -- 005` ok.
+**Status:** **VERÖFFENTLICHT 2026-12-24** — Redo als animierte Remotion-Szenen (G1 ok, G2 „looks good gief video", G4/G5 „release walter"). `final.mp4`: 48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,4 MB, **QA ok**, **True Loop SSIM 0,9933**, **−14,7 LUFS**, TP −3,6 dBFS; Bild-Track aus zehn `walter`-Szenen, `10-loop` = S01 `frozenFrame: 0`; Captions-Platte unten auf Teal. **YouTube:** https://www.youtube.com/shorts/Gpo6fvpOOOk (public 2026-12-24 07:58 UTC, `work/release.json`). **Instagram:** https://www.instagram.com/wissenswalter/reel/DhUucAyoozH/ (2026-12-24 08:02 UTC, KI-Label an, FB-Crosspost aus, `content/instagram/history.jsonl`). **Post-Release-Kommentar** mit Link zu 004 gepostet (`UgzY48nHjPTHZWdAFcB4AaABAg`); Anpinnen braucht weiterhin Telefonnummer-Bestätigung im Kanal. Unverändert: Skript, Voice Rainer Dubois (`1R5QO3JCMyxptmE5d2S1`, `eleven_v4`, 1 Take, Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits), raw 52,24 s → `vo.mp3` **46,98 s** (`--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten (letzte 46,78 s); 10 neue CC0-SFX + `ding`/`pencil-tick`; Musikbett `retro-groove.mp3` 48,0 s. Keine generierten Bilder, kein Gemini. `episode:check -- 005` ok.
 
 ## Title (pick one, <=100 chars)
 
@@ -86,9 +86,9 @@ Wissens-Walter – der wahre Grund hinter deinem Alltag. Neue Folge jeden Tag.
 - [ ] Final render passes (1080×1920, 30 fps, ≤55 s, −14 LUFS, true peak ≤ −1 dBTP)
 - [ ] True Loop verifiziert: Frame 0 vs. letzter Frame SSIM > 0,99; letzte 0,5 s Musikbett nicht stumm; Loop-Seam-Audio ok
 - [ ] `work/captions.json` is non-empty and checked by eye against the audio
-- [ ] No text artifacts inside any image; all text comes from Remotion
-- [ ] Wissens-Walter consistent across shots; reference sheet respected
-- [ ] First frame readable as a hook without sound (S01-Pick, captionsfrei; erste Caption ab Frame 1)
+- [ ] All scenes drawn in Remotion code (`kind: "walter"` acts); no generated images, no text artifacts in shapes
+- [ ] Wissens-Walter rig consistent across shots (`Walter.tsx`, one rig)
+- [ ] First frame readable as a hook without sound (S01 scene at frame 0, captionsfrei; erste Caption ab Frame 1)
 - [ ] Facts verified against ≥ 3 sources and checked against 2025/2026; sources listed in description; caveats (Knismesis, 200-ms-Laborsetup, keine Diagnosen) transparent genannt
 - [ ] **Sounds:** mindestens die Hälfte der Cues neu (10 von 12 neu, CC0), ca. 1 Cue pro Shot, keine langen Pausen; **kein ElevenLabs-SFX**; Cues passen zur Handlung; `SOURCES.md` vollständig
 - [ ] AI disclosure enabled on YouTube (`alteredContent: true`), Instagram (`isAiGenerated: true`)

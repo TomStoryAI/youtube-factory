@@ -1,0 +1,340 @@
+{
+  "id": "007",
+  "title": "Warum sich nach dem Drehen die Welt weiterdreht",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/music/retro-groove.mp3",
+    "gainDb": -21
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.487,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "spinHook",
+          "lines": [
+            "Dreh dich zehnmal.",
+            "Die Welt dreht sich weiter."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/spin-whoosh.mp3",
+          "at": 0,
+          "gainDb": -12
+        },
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/stop-thump.mp3",
+          "at": 1.2,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.487,
+      "end": 8.205,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "canals",
+          "lines": [
+            "Drei Bogengänge,",
+            "voller Flüssigkeit"
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "Bogengänge",
+            "Flüssigkeit"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/water-slosh.mp3",
+          "at": 3.487,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 8.205,
+      "end": 13.128,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "fluidLag",
+          "lines": [
+            "Flüssigkeit bleibt",
+            "träge zurück"
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "Flüssigkeit",
+            "Härchen"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/bubble-drift.mp3",
+          "at": 8.505,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 13.128,
+      "end": 17.026,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "hairSignal",
+          "lines": [
+            "Härchen melden:",
+            "Drehung!"
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "Härchen",
+            "Signal"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/plink-signal.mp3",
+          "at": 13.328,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 17.026,
+      "end": 22.154,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "stillSpinning",
+          "lines": [
+            "Stopp! Die Flüssigkeit",
+            "dreht weiter"
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "Körper: steht",
+            "Flüssigkeit: dreht"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/spin-whoosh.mp3",
+          "at": 17.426,
+          "gainDb": -12
+        },
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/slosh-stop.mp3",
+          "at": 17.626,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 22.154,
+      "end": 27.692,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "brainBelieves",
+          "lines": [
+            "Ohr sagt: dreht sich.",
+            "Gehirn glaubt dem Ohr."
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "Ohr: dreht sich",
+            "Auge: steht"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/pop-question.mp3",
+          "at": 22.454,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 27.692,
+      "end": 32.615,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "eyeJerk",
+          "lines": [
+            "Augen zucken,",
+            "um die Welt zu halten"
+          ],
+          "highlightIndex": 1,
+          "labels": [
+            "langsam",
+            "schnell"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/eye-snap.mp3",
+          "at": 28.092,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 32.615,
+      "end": 39.179,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "settleDial",
+          "lines": [
+            "Flüssigkeit ruht.",
+            "Gehirn dreht weiter."
+          ],
+          "highlightIndex": 1,
+          "source": "Choi, 2026 · Maruta, 2024",
+          "labels": [
+            "4–6 s",
+            "10–20 s"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/clock-tick.mp3",
+          "at": 32.615,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 39.179,
+      "end": 44.923,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "fixPoint",
+          "lines": [
+            "Trick: Hinsetzen,",
+            "Punkt fixieren"
+          ],
+          "highlightIndex": 1,
+          "note": "Anhaltender Schwindel? Zum Arzt.",
+          "labels": [
+            "Punkt fixieren",
+            "hinsetzen"
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/ding.mp3",
+          "at": 39.179,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 44.923,
+      "end": 47.2,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "spinHook",
+          "lines": [
+            "Also:",
+            "Dreh dich zehnmal."
+          ],
+          "highlightIndex": 1,
+          "payoff": true
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx/spin-whoosh.mp3",
+          "at": 44.923,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "10-loop",
+      "start": 47.2,
+      "end": 48,
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "spinHook",
+          "lines": [
+            "Dreh dich zehnmal.",
+            "Die Welt dreht sich weiter."
+          ],
+          "highlightIndex": 1
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}

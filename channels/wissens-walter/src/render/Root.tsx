@@ -13,9 +13,16 @@ const fallbackProps: EpisodeProps = {
     {
       id: '00',
       start: 0,
-      end: 40,
-      image: 'public/shots/placeholder.png',
-      motion: { type: 'zoomIn' },
+      end: 4,
+      motion: { type: 'static' },
+      scene: {
+        kind: 'walter',
+        props: {
+          act: 'tickle',
+          lines: ['Kitzel dich selbst.', 'Es kitzelt nicht.'],
+          highlightIndex: 1,
+        },
+      },
     },
   ],
 };

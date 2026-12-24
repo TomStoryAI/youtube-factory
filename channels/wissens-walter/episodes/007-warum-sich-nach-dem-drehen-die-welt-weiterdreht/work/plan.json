@@ -1,0 +1,213 @@
+{
+  "id": "007",
+  "title": "Warum sich nach dem Drehen die Welt weiterdreht",
+  "slug": "warum-sich-nach-dem-drehen-die-welt-weiterdreht",
+  "sourceScript": "episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/script.md",
+  "script": "episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/spoken.md",
+  "targetDuration": 48,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Dreh dich zehnmal",
+      "scriptLine": "Dreh dich zehnmal. Die Welt dreht sich weiter.",
+      "keywords": ["Dreh", "zehnmal", "Welt"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "spinHook",
+          "lines": ["Dreh dich zehnmal.", "Die Welt dreht sich weiter."],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4,
+      "sfx": [
+        { "cue": "spin-whoosh", "at": "+0", "gainDb": -12 },
+        { "cue": "stop-thump", "at": "+1.2", "gainDb": -12 }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Drei Bogengänge",
+      "scriptLine": "In deinem Innenohr sitzen drei Bogengänge, gefüllt mit Flüssigkeit.",
+      "keywords": ["Innenohr", "Bogengänge", "Flüssigkeit"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "canals",
+          "lines": ["Drei Bogengänge,", "voller Flüssigkeit"],
+          "highlightIndex": 1,
+          "labels": ["Bogengänge", "Flüssigkeit"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.6,
+      "sfx": [{ "cue": "water-slosh", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "03",
+      "beat": "Flüssigkeit bleibt träge",
+      "scriptLine": "Drehst du dich, bleibt die Flüssigkeit träge zurück und biegt feine Härchen.",
+      "keywords": ["träge", "Härchen"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "fluidLag",
+          "lines": ["Flüssigkeit bleibt", "träge zurück"],
+          "highlightIndex": 1,
+          "labels": ["Flüssigkeit", "Härchen"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.8,
+      "sfx": [{ "cue": "bubble-drift", "at": "+0.3", "gainDb": -12 }]
+    },
+    {
+      "id": "04",
+      "beat": "Härchen melden Drehung",
+      "scriptLine": "Die Härchen melden deinem Gehirn: Du drehst dich.",
+      "keywords": ["melden", "Gehirn"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "hairSignal",
+          "lines": ["Härchen melden:", "Drehung!"],
+          "highlightIndex": 1,
+          "labels": ["Härchen", "Signal"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8,
+      "sfx": [{ "cue": "plink-signal", "at": "+0.2", "gainDb": -12 }]
+    },
+    {
+      "id": "05",
+      "beat": "Stopp: Flüssigkeit dreht weiter",
+      "scriptLine": "Stoppst du plötzlich, dreht sich die Flüssigkeit weiter – wie Kaffee in einer Tasse.",
+      "keywords": ["Stoppst", "Flüssigkeit", "Kaffee"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "stillSpinning",
+          "lines": ["Stopp! Die Flüssigkeit", "dreht weiter"],
+          "highlightIndex": 1,
+          "labels": ["Körper: steht", "Flüssigkeit: dreht"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [
+        { "cue": "spin-whoosh", "at": "+0.4", "gainDb": -12 },
+        { "cue": "slosh-stop", "at": "+0.6", "gainDb": -12 }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Gehirn glaubt dem Ohr",
+      "scriptLine": "Dein Ohr meldet weiter Drehung, obwohl dein Körper steht. Und dein Gehirn glaubt dem Ohr.",
+      "keywords": ["Ohr", "Körper", "glaubt"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "brainBelieves",
+          "lines": ["Ohr sagt: dreht sich.", "Gehirn glaubt dem Ohr."],
+          "highlightIndex": 1,
+          "labels": ["Ohr: dreht sich", "Auge: steht"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.4,
+      "sfx": [{ "cue": "pop-question", "at": "+0.3", "gainDb": -12 }]
+    },
+    {
+      "id": "07",
+      "beat": "Augen zucken",
+      "scriptLine": "Deine Augen zucken unbewusst hin und her, um die wackelnde Welt auszugleichen.",
+      "keywords": ["Augen", "zucken", "wackelnde"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "eyeJerk",
+          "lines": ["Augen zucken,", "um die Welt zu halten"],
+          "highlightIndex": 1,
+          "labels": ["langsam", "schnell"]
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.8,
+      "sfx": [{ "cue": "eye-snap", "at": "+0.4", "gainDb": -12 }]
+    },
+    {
+      "id": "08",
+      "beat": "Gedächtnis der Drehung",
+      "scriptLine": "Die Flüssigkeit kommt nach wenigen Sekunden zur Ruhe. Dein Gehirn hält die Drehung trotzdem noch zehn bis zwanzig Sekunden fest.",
+      "keywords": ["Sekunden", "Gehirn", "zwanzig"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "settleDial",
+          "lines": ["Flüssigkeit ruht.", "Gehirn dreht weiter."],
+          "highlightIndex": 1,
+          "labels": ["4–6 s", "10–20 s"],
+          "source": "Choi, 2026 · Maruta, 2024"
+        }
+      },
+      "motion": "static",
+      "durationHint": 6.4,
+      "sfx": [{ "cue": "clock-tick", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "09",
+      "beat": "Trick & Arzt",
+      "scriptLine": "Trick: Hinsetzen und einen Punkt fixieren – das beruhigt die Augen schneller. Anhaltender Schwindel gehört zum Arzt.",
+      "keywords": ["Trick", "Punkt", "Arzt"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "fixPoint",
+          "lines": ["Trick: Hinsetzen,", "Punkt fixieren"],
+          "highlightIndex": 1,
+          "labels": ["Punkt fixieren", "hinsetzen"],
+          "note": "Anhaltender Schwindel? Zum Arzt."
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.6,
+      "sfx": [{ "cue": "ding", "at": "+0", "gainDb": -12 }]
+    },
+    {
+      "id": "10",
+      "beat": "Loop: Also dreh dich zehnmal",
+      "scriptLine": "Also: Dreh dich zehnmal.",
+      "keywords": ["Also", "zehnmal"],
+      "source": "scene",
+      "scene": {
+        "kind": "walter",
+        "props": {
+          "act": "spinHook",
+          "payoff": true,
+          "lines": ["Also:", "Dreh dich zehnmal."],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [{ "cue": "spin-whoosh", "at": "+0", "gainDb": -12 }]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/vo/raw.mp3",
+    "music": "episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/music/retro-groove.mp3",
+    "musicGainDb": -21,
+    "sfxDir": "episodes/007-warum-sich-nach-dem-drehen-die-welt-weiterdreht/work/audio/sfx"
+  }
+}

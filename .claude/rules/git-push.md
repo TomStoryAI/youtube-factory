@@ -11,3 +11,8 @@ aktuellen `HEAD` gespeichert ist:
 
 Das Marker-File ist lokal (`<git-dir>/security-audit.json`) und wird nie committet.
 Details: `.claude/hooks/README.md`.
+
+**Fertige Folgen gehen nach `main`** (User-Regel 2026-12-24: „make sure that after we built
+episodes stuff gets pushed to main"): Sobald eine Folge gebaut ist (Code, Plan, Skript, Docs/Wiki
+committet), wird das Ergebnis nach dem Audit-Gate nach `main` gepusht — nicht auf einem
+Neben-Branch oder nur im Worktree liegen lassen.

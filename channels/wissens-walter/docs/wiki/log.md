@@ -1,5 +1,73 @@
 # Log
 
+## 2026-12-24
+
+**Folgen 006 & 007 auf YouTube geplant (25./26.12., 18:00)** Upload-Tool aus dem Haupt-Checkout
+(`upload.mjs 006/007` mit `visibility: "scheduled"`): 006 videoId `nOf6t-G-bKc`
+(https://www.youtube.com/shorts/nOf6t-G-bKc, publishAt 2026-12-25T18:00:00+01:00), 007 videoId
+`ivqdfdW5X-I` (https://www.youtube.com/shorts/ivqdfdW5X-I, publishAt 2026-12-26T18:00:00+01:00).
+Studio zeigte beim Schedule-Dialog jeweils exakt Datum/Uhrzeit/Zeitzone; die Liste bestätigte
+nach der Verarbeitung beide als **„Geplant" 25.12.2026 / 26.12.2026** (`work/release.json`).
+`post-release.json` für 007 verlinkt 006 (`nOf6t-G-bKc`). Nach Start: Post-Release-Kommentar per
+`episode:postrelease`; Instagram/TikTok manuell (nicht planbar). Chrome-Profil 9222 danach
+geschlossen.
+
+**Folgen 006 & 007 autonom durch die volle Pipeline, YouTube für 25./26.12. geplant** User:
+„THEN ON YOUR OWN RUN THE FULL PIPELINE for the next two episodes schedule them for 25th and
+26th". Themen (kein `content/trends.json` im Kanal → kein Trend-Lauf nötig): **006 Regen/Petrichor**
+(Mythen-Check-Hook „Regen riecht nicht.", 9 neue Acts `rainHook`…`scentMix`, 14 Quellen inkl.
+Ghirardo et al. 2026 GCB und Ball et al. 2024) und **007 Drehschwindel** (Ergebnis-zuerst-Hook
+„Dreh dich zehnmal. Die Welt dreht sich weiter.", 9 neue Acts `spinHook`…`fixPoint`, Quellen
+Angelaki & Cullen 2008, Maruta 2024, Choi 2026, Corrado 2025, StatPearls). Gemeinsame
+Schema-Erweiterung: `WALTER_ACTS` um 18 Acts + `labels?: string[]` in
+`packages/pipeline/episodes/scenes.ts`. Beide: 10 Shots, 117 Wörter, 48,0 s inkl. 0,8 s Loop-Back,
+Voice Rainer Dubois `eleven_v4` 1 Take (006: Flow `dkEUeQqubakq5eYJCbwB`, 396,5 Credits, raw 49,92 s
+→ `vo.mp3` 46,94 s; 007: Flow `XlN1la1oyIDftPZnSN0R`, 406,5 Credits, raw 47,92 s → `vo.mp3`
+46,88 s), Captions Whisper (50/48 Seiten), je 8–9 neue CC0-SFX + 2 wiederverwendete, Musikbett
+`retro-groove.mp3` 48 s, `final.mp4` QA ok (006: Loop-SSIM 0,9933, −14,8 LUFS, 33,1 MB; 007:
+0,9923, −14,8 LUFS, 33,8 MB). Wiki: [Ep. 006](episode-006-petrichor.md),
+[Ep. 007](episode-007-drehschwindel.md); `content.md`/`upload.md`/`post-release.json` je Folge.
+**YouTube-Uploads geplant:** 006 → 2026-12-25 18:00 +01:00, 007 → 2026-12-26 18:00 +01:00
+(`work/upload.json`, Schedule-Tool des Haupt-Checkouts). Instagram/TikTok nicht planbar (manuell
+nach Start), Post-Release-Kommentar nach Start.
+
+**Episode 005 Redo VERÖFFENTLICHT (YouTube + Instagram)** User: „release walter once yuor done",
+G4+G5 damit freigegeben. YouTube public 07:58 UTC https://www.youtube.com/shorts/Gpo6fvpOOOk
+(videoId `Gpo6fvpOOOk`, API public/uploaded, `work/release.json`); Instagram Reel 08:02 UTC
+https://www.instagram.com/wissenswalter/reel/DhUucAyoozH/ (KI-Label an, FB-Crosspost aus,
+`content/instagram/history.jsonl`). Post-Release-Kommentar mit Link zu 004 gepostet
+(`UgzY48nHjPTHZWdAFcB4AaABAg`); Anpinnen scheitert wie bei 004 an fehlender Telefonnummer-
+Bestätigung. Upload-/Post-Release-Tools liefen aus dem Haupt-Checkout (Secrets + neue
+Scheduling-Skripte des anderen Sessions); `work/upload.json` neu angelegt. Kein TikTok
+(kein Konto). Danach Auftrag: nächste zwei Folgen (006, 007) autonom durch die volle Pipeline
+und für 25./26.12. planen.
+
+**Episode 005 Redo: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User-G2: „looks good
+gief video". `episode:timeline -- 005 --force` (Caption-Timeline unverändert: 0 / 2,48 / 6,52 /
+11,26 / 16,18 / 21,04 / 26,81 / 31,11 / 36,63 / 42,44 / 47,20 + 0,80 s `10-loop` mit S01
+`frozenFrame: 0`), `episode:build -- 005 --force`, `qa -- 005` → **QA ok**, `final.mp4`
+**48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,4 MB, True Loop SSIM 0,9933, −14,7 LUFS,
+TP −3,6 dBFS** (Default-Remotion-CRF reichte diesmal für den Loop-Check). `upload.md` auf v2
+aktualisiert. **Status: G4 offen** — User-Review `final.mp4`; Upload (G5) noch nicht.
+
+**Episode 005 Redo: animierte Remotion-Vorschau, G2 offen** User: „redo the next episode of
+walter. check how deepestbuild lab is building its animations. NO MORE GEMINI. Instead use
+remotion and make a knowledge video that is fun to watch with the walrus as main character."
+Design „Mid-Century Motion" in
+`docs/superpowers/specs/2026-12-24-wissens-walter-remotion-animation-design.md`; G1 „i lgo ahead
+i want to see how it looks". Umgesetzt: gemeinsame Szene `kind: "walter"` (zod, 9 Acts) in
+`packages/pipeline/episodes/scenes.ts`; Walter-Renderer `src/render/scenes/walter/` mit
+Walross-Rig (`Walter.tsx`), Papierwelt (`stage.tsx`), Requisiten (`props.tsx`) und Acts
+(`TicklingActs.tsx`, `BrainActs.tsx`, `StudyActs.tsx`); Caption-Platte unten auf Teal;
+Animated Contact CLI `src/cli/episode-contact.ts` + `src/contact/`; Kanal-Config auf
+`scenes: true`, `promptBased: false`, `loopSeamQa: true`, `gemini:check` entfernt; alte Pläne
+001–004 auf `source: "capture"` migriert. Episode 005: Skript, Voice, Captions, Musik und 12 SFX
+unverändert; `work/plan.json` mit `walter`-Szenen; Kontaktvorschau
+`work/shots/contact.html` + `stills/preview.mp4` (48,0 s, 540×960, 1440 Frames, Captions an,
+Loop-SSIM Frame 0 vs. letzter Frame 0,9911). Look-Doku neu: [Look Bible](look.md),
+`content/bible/look.md`. **Status: G2 offen** — User schaut sich die Vorschau an; kein
+finaler Build, kein Upload.
+
 ## 2026-12-23
 
 **Episode 005: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User: „ok" (G3 ok).

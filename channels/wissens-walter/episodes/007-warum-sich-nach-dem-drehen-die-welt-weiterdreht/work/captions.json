@@ -1,0 +1,923 @@
+[
+  {
+    "text": "Dreh dich",
+    "startMs": 10,
+    "endMs": 800,
+    "tokens": [
+      {
+        "text": "Dreh",
+        "startMs": 10,
+        "endMs": 400
+      },
+      {
+        "text": "dich",
+        "startMs": 400,
+        "endMs": 800
+      }
+    ]
+  },
+  {
+    "text": "zehnmal. Die",
+    "startMs": 800,
+    "endMs": 1820,
+    "tokens": [
+      {
+        "text": "zehnmal.",
+        "startMs": 800,
+        "endMs": 1640
+      },
+      {
+        "text": "Die",
+        "startMs": 1680,
+        "endMs": 1820
+      }
+    ]
+  },
+  {
+    "text": "Welt dreht sich",
+    "startMs": 1820,
+    "endMs": 2590,
+    "tokens": [
+      {
+        "text": "Welt",
+        "startMs": 1820,
+        "endMs": 2060
+      },
+      {
+        "text": "dreht",
+        "startMs": 2060,
+        "endMs": 2360
+      },
+      {
+        "text": "sich",
+        "startMs": 2360,
+        "endMs": 2590
+      }
+    ]
+  },
+  {
+    "text": "weiter. In",
+    "startMs": 2590,
+    "endMs": 3650,
+    "tokens": [
+      {
+        "text": "weiter.",
+        "startMs": 2590,
+        "endMs": 3520
+      },
+      {
+        "text": "In",
+        "startMs": 3530,
+        "endMs": 3650
+      }
+    ]
+  },
+  {
+    "text": "deinem Innenohr",
+    "startMs": 3650,
+    "endMs": 4560,
+    "tokens": [
+      {
+        "text": "deinem",
+        "startMs": 3650,
+        "endMs": 4040
+      },
+      {
+        "text": "Innenohr",
+        "startMs": 4040,
+        "endMs": 4560
+      }
+    ]
+  },
+  {
+    "text": "sitzen drei",
+    "startMs": 4560,
+    "endMs": 5220,
+    "tokens": [
+      {
+        "text": "sitzen",
+        "startMs": 4560,
+        "endMs": 4960
+      },
+      {
+        "text": "drei",
+        "startMs": 4960,
+        "endMs": 5220
+      }
+    ]
+  },
+  {
+    "text": "Bogengänge,",
+    "startMs": 5220,
+    "endMs": 5950,
+    "tokens": [
+      {
+        "text": "Bogengänge,",
+        "startMs": 5220,
+        "endMs": 5950
+      }
+    ]
+  },
+  {
+    "text": "gefüllt mit",
+    "startMs": 6140,
+    "endMs": 6790,
+    "tokens": [
+      {
+        "text": "gefüllt",
+        "startMs": 6140,
+        "endMs": 6610
+      },
+      {
+        "text": "mit",
+        "startMs": 6610,
+        "endMs": 6790
+      }
+    ]
+  },
+  {
+    "text": "Flüssigkeit.",
+    "startMs": 6790,
+    "endMs": 7760,
+    "tokens": [
+      {
+        "text": "Flüssigkeit.",
+        "startMs": 6790,
+        "endMs": 7760
+      }
+    ]
+  },
+  {
+    "text": "Drehst du dich, bleibt",
+    "startMs": 7780,
+    "endMs": 8890,
+    "tokens": [
+      {
+        "text": "Drehst",
+        "startMs": 7780,
+        "endMs": 8050
+      },
+      {
+        "text": "du",
+        "startMs": 8110,
+        "endMs": 8210
+      },
+      {
+        "text": "dich,",
+        "startMs": 8210,
+        "endMs": 8500
+      },
+      {
+        "text": "bleibt",
+        "startMs": 8590,
+        "endMs": 8890
+      }
+    ]
+  },
+  {
+    "text": "die Flüssigkeit träge",
+    "startMs": 8890,
+    "endMs": 10070,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 8890,
+        "endMs": 9060
+      },
+      {
+        "text": "Flüssigkeit",
+        "startMs": 9060,
+        "endMs": 9730
+      },
+      {
+        "text": "träge",
+        "startMs": 9730,
+        "endMs": 10070
+      }
+    ]
+  },
+  {
+    "text": "zurück und biegt",
+    "startMs": 10070,
+    "endMs": 11090,
+    "tokens": [
+      {
+        "text": "zurück",
+        "startMs": 10070,
+        "endMs": 10510
+      },
+      {
+        "text": "und",
+        "startMs": 10520,
+        "endMs": 10640
+      },
+      {
+        "text": "biegt",
+        "startMs": 10740,
+        "endMs": 11090
+      }
+    ]
+  },
+  {
+    "text": "feine Härchen.",
+    "startMs": 11090,
+    "endMs": 12280,
+    "tokens": [
+      {
+        "text": "feine",
+        "startMs": 11090,
+        "endMs": 11440
+      },
+      {
+        "text": "Härchen.",
+        "startMs": 11440,
+        "endMs": 12280
+      }
+    ]
+  },
+  {
+    "text": "Die Härchen melden",
+    "startMs": 12280,
+    "endMs": 13420,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 12280,
+        "endMs": 12480
+      },
+      {
+        "text": "Härchen",
+        "startMs": 12480,
+        "endMs": 13020
+      },
+      {
+        "text": "melden",
+        "startMs": 13020,
+        "endMs": 13420
+      }
+    ]
+  },
+  {
+    "text": "deinem Gehirn: Du",
+    "startMs": 13420,
+    "endMs": 14470,
+    "tokens": [
+      {
+        "text": "deinem",
+        "startMs": 13420,
+        "endMs": 13820
+      },
+      {
+        "text": "Gehirn:",
+        "startMs": 13820,
+        "endMs": 14340
+      },
+      {
+        "text": "Du",
+        "startMs": 14340,
+        "endMs": 14470
+      }
+    ]
+  },
+  {
+    "text": "drehst dich.",
+    "startMs": 14470,
+    "endMs": 15440,
+    "tokens": [
+      {
+        "text": "drehst",
+        "startMs": 14470,
+        "endMs": 14860
+      },
+      {
+        "text": "dich.",
+        "startMs": 14860,
+        "endMs": 15440
+      }
+    ]
+  },
+  {
+    "text": "Stoppst du plötzlich,",
+    "startMs": 15450,
+    "endMs": 16540,
+    "tokens": [
+      {
+        "text": "Stoppst",
+        "startMs": 15450,
+        "endMs": 15770
+      },
+      {
+        "text": "du",
+        "startMs": 15770,
+        "endMs": 15880
+      },
+      {
+        "text": "plötzlich,",
+        "startMs": 15880,
+        "endMs": 16540
+      }
+    ]
+  },
+  {
+    "text": "dreht sich die",
+    "startMs": 16550,
+    "endMs": 17190,
+    "tokens": [
+      {
+        "text": "dreht",
+        "startMs": 16550,
+        "endMs": 16830
+      },
+      {
+        "text": "sich",
+        "startMs": 16830,
+        "endMs": 17040
+      },
+      {
+        "text": "die",
+        "startMs": 17060,
+        "endMs": 17190
+      }
+    ]
+  },
+  {
+    "text": "Flüssigkeit weiter",
+    "startMs": 17260,
+    "endMs": 18400,
+    "tokens": [
+      {
+        "text": "Flüssigkeit",
+        "startMs": 17260,
+        "endMs": 17890
+      },
+      {
+        "text": "weiter",
+        "startMs": 17890,
+        "endMs": 18400
+      }
+    ]
+  },
+  {
+    "text": "wie Kaffee in einer",
+    "startMs": 18400,
+    "endMs": 19510,
+    "tokens": [
+      {
+        "text": "wie",
+        "startMs": 18400,
+        "endMs": 18570
+      },
+      {
+        "text": "Kaffee",
+        "startMs": 18640,
+        "endMs": 19030
+      },
+      {
+        "text": "in",
+        "startMs": 19030,
+        "endMs": 19170
+      },
+      {
+        "text": "einer",
+        "startMs": 19170,
+        "endMs": 19510
+      }
+    ]
+  },
+  {
+    "text": "Tasse. Dein Ohr",
+    "startMs": 19510,
+    "endMs": 20570,
+    "tokens": [
+      {
+        "text": "Tasse.",
+        "startMs": 19510,
+        "endMs": 20120
+      },
+      {
+        "text": "Dein",
+        "startMs": 20120,
+        "endMs": 20380
+      },
+      {
+        "text": "Ohr",
+        "startMs": 20380,
+        "endMs": 20570
+      }
+    ]
+  },
+  {
+    "text": "meldet weiter",
+    "startMs": 20570,
+    "endMs": 21445,
+    "tokens": [
+      {
+        "text": "meldet",
+        "startMs": 20570,
+        "endMs": 20960
+      },
+      {
+        "text": "weiter",
+        "startMs": 20960,
+        "endMs": 21445
+      }
+    ]
+  },
+  {
+    "text": "Drehung, obwohl",
+    "startMs": 21445,
+    "endMs": 22380,
+    "tokens": [
+      {
+        "text": "Drehung,",
+        "startMs": 21445,
+        "endMs": 21930
+      },
+      {
+        "text": "obwohl",
+        "startMs": 22000,
+        "endMs": 22380
+      }
+    ]
+  },
+  {
+    "text": "dein Körper steht.",
+    "startMs": 22380,
+    "endMs": 23560,
+    "tokens": [
+      {
+        "text": "dein",
+        "startMs": 22380,
+        "endMs": 22650
+      },
+      {
+        "text": "Körper",
+        "startMs": 22650,
+        "endMs": 23110
+      },
+      {
+        "text": "steht.",
+        "startMs": 23110,
+        "endMs": 23560
+      }
+    ]
+  },
+  {
+    "text": "Und dein Gehirn",
+    "startMs": 23560,
+    "endMs": 24450,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 23560,
+        "endMs": 23770
+      },
+      {
+        "text": "dein",
+        "startMs": 23770,
+        "endMs": 24050
+      },
+      {
+        "text": "Gehirn",
+        "startMs": 24050,
+        "endMs": 24450
+      }
+    ]
+  },
+  {
+    "text": "glaubt dem Ohr.",
+    "startMs": 24450,
+    "endMs": 25520,
+    "tokens": [
+      {
+        "text": "glaubt",
+        "startMs": 24450,
+        "endMs": 24840
+      },
+      {
+        "text": "dem",
+        "startMs": 24860,
+        "endMs": 25050
+      },
+      {
+        "text": "Ohr.",
+        "startMs": 25060,
+        "endMs": 25520
+      }
+    ]
+  },
+  {
+    "text": "Deine Augen zucken",
+    "startMs": 25530,
+    "endMs": 26450,
+    "tokens": [
+      {
+        "text": "Deine",
+        "startMs": 25530,
+        "endMs": 25820
+      },
+      {
+        "text": "Augen",
+        "startMs": 25820,
+        "endMs": 26100
+      },
+      {
+        "text": "zucken",
+        "startMs": 26160,
+        "endMs": 26450
+      }
+    ]
+  },
+  {
+    "text": "unbewusst hin und her,",
+    "startMs": 26520,
+    "endMs": 27670,
+    "tokens": [
+      {
+        "text": "unbewusst",
+        "startMs": 26520,
+        "endMs": 27000
+      },
+      {
+        "text": "hin",
+        "startMs": 27070,
+        "endMs": 27200
+      },
+      {
+        "text": "und",
+        "startMs": 27200,
+        "endMs": 27380
+      },
+      {
+        "text": "her,",
+        "startMs": 27380,
+        "endMs": 27670
+      }
+    ]
+  },
+  {
+    "text": "um die wackelnde Welt",
+    "startMs": 27680,
+    "endMs": 28750,
+    "tokens": [
+      {
+        "text": "um",
+        "startMs": 27680,
+        "endMs": 27790
+      },
+      {
+        "text": "die",
+        "startMs": 27790,
+        "endMs": 27980
+      },
+      {
+        "text": "wackelnde",
+        "startMs": 27980,
+        "endMs": 28520
+      },
+      {
+        "text": "Welt",
+        "startMs": 28520,
+        "endMs": 28750
+      }
+    ]
+  },
+  {
+    "text": "auszugleichen.",
+    "startMs": 28760,
+    "endMs": 29840,
+    "tokens": [
+      {
+        "text": "auszugleichen.",
+        "startMs": 28760,
+        "endMs": 29840
+      }
+    ]
+  },
+  {
+    "text": "Die Flüssigkeit kommt",
+    "startMs": 29850,
+    "endMs": 31040,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 29850,
+        "endMs": 30010
+      },
+      {
+        "text": "Flüssigkeit",
+        "startMs": 30030,
+        "endMs": 30740
+      },
+      {
+        "text": "kommt",
+        "startMs": 30740,
+        "endMs": 31040
+      }
+    ]
+  },
+  {
+    "text": "nach wenigen Sekunden",
+    "startMs": 31040,
+    "endMs": 32180,
+    "tokens": [
+      {
+        "text": "nach",
+        "startMs": 31040,
+        "endMs": 31270
+      },
+      {
+        "text": "wenigen",
+        "startMs": 31280,
+        "endMs": 31700
+      },
+      {
+        "text": "Sekunden",
+        "startMs": 31700,
+        "endMs": 32180
+      }
+    ]
+  },
+  {
+    "text": "zur Ruhe. Dein",
+    "startMs": 32180,
+    "endMs": 33080,
+    "tokens": [
+      {
+        "text": "zur",
+        "startMs": 32180,
+        "endMs": 32350
+      },
+      {
+        "text": "Ruhe.",
+        "startMs": 32350,
+        "endMs": 32840
+      },
+      {
+        "text": "Dein",
+        "startMs": 32840,
+        "endMs": 33080
+      }
+    ]
+  },
+  {
+    "text": "Gehirn hält die",
+    "startMs": 33080,
+    "endMs": 33920,
+    "tokens": [
+      {
+        "text": "Gehirn",
+        "startMs": 33080,
+        "endMs": 33440
+      },
+      {
+        "text": "hält",
+        "startMs": 33440,
+        "endMs": 33730
+      },
+      {
+        "text": "die",
+        "startMs": 33740,
+        "endMs": 33920
+      }
+    ]
+  },
+  {
+    "text": "Drehung trotzdem noch",
+    "startMs": 33920,
+    "endMs": 35060,
+    "tokens": [
+      {
+        "text": "Drehung",
+        "startMs": 33920,
+        "endMs": 34290
+      },
+      {
+        "text": "trotzdem",
+        "startMs": 34340,
+        "endMs": 34750
+      },
+      {
+        "text": "noch",
+        "startMs": 34820,
+        "endMs": 35060
+      }
+    ]
+  },
+  {
+    "text": "zehn bis zwanzig",
+    "startMs": 35060,
+    "endMs": 35900,
+    "tokens": [
+      {
+        "text": "zehn",
+        "startMs": 35060,
+        "endMs": 35210
+      },
+      {
+        "text": "bis",
+        "startMs": 35290,
+        "endMs": 35480
+      },
+      {
+        "text": "zwanzig",
+        "startMs": 35480,
+        "endMs": 35900
+      }
+    ]
+  },
+  {
+    "text": "Sekunden fest.",
+    "startMs": 35900,
+    "endMs": 36840,
+    "tokens": [
+      {
+        "text": "Sekunden",
+        "startMs": 35900,
+        "endMs": 36380
+      },
+      {
+        "text": "fest.",
+        "startMs": 36380,
+        "endMs": 36840
+      }
+    ]
+  },
+  {
+    "text": "Trick: Hinsetzen",
+    "startMs": 36860,
+    "endMs": 37900,
+    "tokens": [
+      {
+        "text": "Trick:",
+        "startMs": 36860,
+        "endMs": 37230
+      },
+      {
+        "text": "Hinsetzen",
+        "startMs": 37360,
+        "endMs": 37900
+      }
+    ]
+  },
+  {
+    "text": "und einen Punkt",
+    "startMs": 37900,
+    "endMs": 38780,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 37900,
+        "endMs": 38100
+      },
+      {
+        "text": "einen",
+        "startMs": 38100,
+        "endMs": 38440
+      },
+      {
+        "text": "Punkt",
+        "startMs": 38440,
+        "endMs": 38780
+      }
+    ]
+  },
+  {
+    "text": "fixieren",
+    "startMs": 38780,
+    "endMs": 39380,
+    "tokens": [
+      {
+        "text": "fixieren",
+        "startMs": 38780,
+        "endMs": 39380
+      }
+    ]
+  },
+  {
+    "text": "das beruhigt die Augen",
+    "startMs": 39630,
+    "endMs": 40680,
+    "tokens": [
+      {
+        "text": "das",
+        "startMs": 39630,
+        "endMs": 39770
+      },
+      {
+        "text": "beruhigt",
+        "startMs": 39770,
+        "endMs": 40190
+      },
+      {
+        "text": "die",
+        "startMs": 40270,
+        "endMs": 40390
+      },
+      {
+        "text": "Augen",
+        "startMs": 40390,
+        "endMs": 40680
+      }
+    ]
+  },
+  {
+    "text": "schneller.",
+    "startMs": 40680,
+    "endMs": 41400,
+    "tokens": [
+      {
+        "text": "schneller.",
+        "startMs": 40680,
+        "endMs": 41400
+      }
+    ]
+  },
+  {
+    "text": "Anhaltender",
+    "startMs": 41420,
+    "endMs": 42090,
+    "tokens": [
+      {
+        "text": "Anhaltender",
+        "startMs": 41420,
+        "endMs": 42090
+      }
+    ]
+  },
+  {
+    "text": "Schwindel gehört",
+    "startMs": 42110,
+    "endMs": 43150,
+    "tokens": [
+      {
+        "text": "Schwindel",
+        "startMs": 42110,
+        "endMs": 42690
+      },
+      {
+        "text": "gehört",
+        "startMs": 42690,
+        "endMs": 43150
+      }
+    ]
+  },
+  {
+    "text": "zum Arzt.",
+    "startMs": 43150,
+    "endMs": 43840,
+    "tokens": [
+      {
+        "text": "zum",
+        "startMs": 43150,
+        "endMs": 43340
+      },
+      {
+        "text": "Arzt.",
+        "startMs": 43340,
+        "endMs": 43840
+      }
+    ]
+  },
+  {
+    "text": "Also:",
+    "startMs": 43850,
+    "endMs": 44440,
+    "tokens": [
+      {
+        "text": "Also:",
+        "startMs": 43850,
+        "endMs": 44440
+      }
+    ]
+  },
+  {
+    "text": "Dreh dich",
+    "startMs": 44690,
+    "endMs": 45500,
+    "tokens": [
+      {
+        "text": "Dreh",
+        "startMs": 44690,
+        "endMs": 45050
+      },
+      {
+        "text": "dich",
+        "startMs": 45050,
+        "endMs": 45500
+      }
+    ]
+  },
+  {
+    "text": "zehnmal.",
+    "startMs": 45530,
+    "endMs": 46650,
+    "tokens": [
+      {
+        "text": "zehnmal.",
+        "startMs": 45530,
+        "endMs": 46650
+      }
+    ]
+  }
+]

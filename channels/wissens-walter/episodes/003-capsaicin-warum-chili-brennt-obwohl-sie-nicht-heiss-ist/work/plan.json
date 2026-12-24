@@ -43,7 +43,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 6.7
+      "durationHint": 6.7,
+      "source": "capture"
     },
     {
       "id": "02",
@@ -67,7 +68,8 @@
           "gainDb": -14
         }
       ],
-      "durationHint": 3
+      "durationHint": 3,
+      "source": "capture"
     },
     {
       "id": "03",
@@ -83,7 +85,8 @@
         "walter"
       ],
       "motion": "zoomIn",
-      "durationHint": 1.5
+      "durationHint": 1.5,
+      "source": "capture"
     },
     {
       "id": "04",
@@ -106,7 +109,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 5.5
+      "durationHint": 5.5,
+      "source": "capture"
     },
     {
       "id": "05",
@@ -123,7 +127,8 @@
         "walter"
       ],
       "motion": "zoomOut",
-      "durationHint": 4.4
+      "durationHint": 4.4,
+      "source": "capture"
     },
     {
       "id": "06",
@@ -140,7 +145,8 @@
         "walter"
       ],
       "motion": "panRight",
-      "durationHint": 5.4
+      "durationHint": 5.4,
+      "source": "capture"
     },
     {
       "id": "07",
@@ -157,7 +163,8 @@
         "walter"
       ],
       "motion": "panDown",
-      "durationHint": 4
+      "durationHint": 4,
+      "source": "capture"
     },
     {
       "id": "08",
@@ -174,7 +181,8 @@
         "walter"
       ],
       "motion": "zoomIn",
-      "durationHint": 4
+      "durationHint": 4,
+      "source": "capture"
     },
     {
       "id": "09",
@@ -197,7 +205,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 4.4
+      "durationHint": 4.4,
+      "source": "capture"
     },
     {
       "id": "10",
@@ -220,7 +229,8 @@
           "at": "+0"
         }
       ],
-      "durationHint": 2.2
+      "durationHint": 2.2,
+      "source": "capture"
     },
     {
       "id": "11",
@@ -247,7 +257,8 @@
           "at": "+0.4"
         }
       ],
-      "durationHint": 8.9
+      "durationHint": 8.9,
+      "source": "capture"
     }
   ],
   "audio": {

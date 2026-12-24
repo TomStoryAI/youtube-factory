@@ -13,7 +13,7 @@ die nötigen Seiten lesen.
 
 ## Kanal
 
-* [Look Bible](look.md) - Mid-Century-Editorial-Gouache, Palette, Komposition, True Loop, kein Text im Bild
+* [Look Bible](look.md) - Mid-Century Motion: animierte Remotion/SVG-Szenen mit Walter-Rig, Palette, Layout, True Loop, kein Gemini
 * [Stimme](voice.md) - Voice-ID „Rainer Dubois", ElevenLabs `eleven_v4`, Stilprofil, Tempo
 * [Antworten auf Kommentare](comment-voice.md) - Trockener, warmer Kommentarton in 1–2 Sätzen
 * [Quellen und Faktenprüfung](quellen-und-fakten.md) - Mindestens drei Quellen pro Kernaussage, Gegenprüfung 2026
@@ -26,7 +26,9 @@ die nötigen Seiten lesen.
 * [Episode 002 — Ohrwurm](episode-002-ohrwurm.md) - „Last Christmas ist nicht in deinem Kopf. Du bist in seinem." (YouTube, 2026-12-21)
 * [Episode 003 — Capsaicin](episode-003-capsaicin.md) - „Chili brennt nicht. Dein Gehirn glaubt das nur." (YouTube + Instagram, 2026-12-22)
 * [Episode 004 — Geschmack](episode-004-geschmack.md) - „Deine Zunge schmeckt nur fünf Dinge. Den Rest riechst du." (YouTube + Instagram, 2026-12-23)
-* [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md) - „Kitzel dich selbst. Es kitzelt nicht." (in Vorbereitung, G1 offen)
+* [Episode 005 — Selbstkitzeln](episode-005-kitzeln.md) - „Kitzel dich selbst. Es kitzelt nicht." (veröffentlicht 2026-12-24, YouTube + Instagram)
+* [Episode 006 — Regen / Petrichor](episode-006-petrichor.md) - „Regen riecht nicht." (Mid-Century Motion, YouTube geplant 2026-12-25 18:00)
+* [Episode 007 — Drehschwindel](episode-007-drehschwindel.md) - „Dreh dich zehnmal. Die Welt dreht sich weiter." (Mid-Century Motion, YouTube geplant 2026-12-26 18:00)
 * [Episoden-Analyse 2026-12-22](episoden-analyse-2026-12-22.md) - Frühe Zahlen 001 vs. 002 (YouTube/Instagram) und Ableitung für Folge 003 (Chili/Capsaicin)
 
 ## Geteiltes Wissen

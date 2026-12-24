@@ -9,7 +9,7 @@ const hookProps = {
 };
 
 describe('parseScene', () => {
-  it('accepts all seven scene kinds and rejects unknown/missing props', () => {
+  it('accepts all eight scene kinds and rejects unknown/missing props', () => {
     expect(parseScene({ kind: 'hook', props: hookProps }).kind).toBe('hook');
     expect(SCENE_KINDS).toEqual([
       'hook',
@@ -20,6 +20,7 @@ describe('parseScene', () => {
       'loop',
       'story',
       'cartoon',
+      'walter',
     ]);
     expect(() => parseScene({ kind: 'nope', props: {} })).toThrow(/invalid scene/);
     expect(() =>
@@ -224,3 +225,70 @@ describe('parseScene', () => {
   });
 
 
+  it('validates walter scenes: all acts accepted, required props enforced', () => {
+    const walter = (props: Record<string, unknown>) =>
+      parseScene({ kind: 'walter', props: { lines: ['Kitzel dich selbst.'], ...props } });
+    const pair = [
+      { label: 'Fremde Finger', value: 'sofort', amount: 100 },
+      { label: 'Eigene Hand', value: 'fast nichts', amount: 12 },
+    ];
+
+    expect(walter({ act: 'tickle' }).kind).toBe('walter');
+    expect(walter({ act: 'tickle', payoff: true, highlightIndex: 0 }).kind).toBe('walter');
+    expect(walter({ act: 'tickleCompare', items: pair }).kind).toBe('walter');
+    expect(walter({ act: 'gentleStroke', items: pair }).kind).toBe('walter');
+    expect(
+      walter({ act: 'brainCopy', command: 'Bewegung', copy: 'Kopie', target: 'Kleinhirn' }).kind,
+    ).toBe('walter');
+    expect(
+      walter({ act: 'cerebellumDesk', when: 'wann?', where: 'wo?', prediction: 'Vorhersage' }).kind,
+    ).toBe('walter');
+    expect(walter({ act: 'volumeKnob', from: 85, to: 20, knowLabel: 'Das bin ich' }).kind).toBe(
+      'walter',
+    );
+    expect(walter({ act: 'studyScans', year: '1998', items: pair }).kind).toBe('walter');
+    expect(walter({ act: 'cableLink', strength: 85, touch: 'Tastzentrum' }).kind).toBe('walter');
+    expect(walter({ act: 'delayArc', delayMs: 200, items: pair }).kind).toBe('walter');
+
+    for (const act of [
+      'rainHook',
+      'geosminSource',
+      'streptoSpores',
+      'noseSpoon',
+      'rainDrop',
+      'bubbleBurst',
+      'dryOils',
+      'petrichorCard',
+      'scentMix',
+      'spinHook',
+      'canals',
+      'fluidLag',
+      'hairSignal',
+      'stillSpinning',
+      'brainBelieves',
+      'eyeJerk',
+      'settleDial',
+      'fixPoint',
+    ]) {
+      expect(walter({ act, labels: ['a', 'b'] }).kind).toBe('walter');
+    }
+    expect(() => walter({ act: 'rainHook', labels: [] })).toThrow(/invalid scene/);
+    expect(() =>
+      walter({ act: 'rainHook', labels: Array.from({ length: 9 }, (_, i) => `l${i}`) }),
+    ).toThrow(/invalid scene/);
+
+    expect(() => walter({ act: 'nope' })).toThrow(/invalid scene/);
+    expect(() => walter({ act: 'tickle', lines: [] })).toThrow(/invalid scene/);
+    expect(() => walter({ act: 'tickle', lines: ['a', 'b', 'c', 'd', 'e'] })).toThrow(
+      /invalid scene/,
+    );
+    expect(() => walter({ act: 'tickle', highlightIndex: 1 })).toThrow(/out of range/);
+    expect(() => walter({ act: 'tickleCompare', items: pair.slice(1) })).toThrow(/two items/);
+    expect(() => walter({ act: 'brainCopy', command: 'x', copy: 'y' })).toThrow(/target/);
+    expect(() => walter({ act: 'studyScans', items: pair })).toThrow(/year/);
+    expect(() => walter({ act: 'delayArc', delayMs: 20, items: pair })).toThrow(/invalid scene/);
+    expect(() => walter({ act: 'volumeKnob', from: 120, to: 20, knowLabel: 'x' })).toThrow(
+      /invalid scene/,
+    );
+  });
+});

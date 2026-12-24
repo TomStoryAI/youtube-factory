@@ -70,6 +70,9 @@ The wiki is the repo's memory. Before reading code or long docs:
   how much runs at once. Unlimited parallel renders crashed the whole computer on 2026-12-22.
 - Architecture decisions are recorded as ADRs in `docs/architecture/decisions/`.
 - Before `git push`: follow `.claude/rules/git-push.md` (security review + audit gate).
+- Finished episodes go to `main`: after an episode is built (code, plan, scripts, docs/wiki
+  committed), push the result to `main` — never leave finished episode work only on a side branch
+  or worktree.
 
 ## Commits
 
