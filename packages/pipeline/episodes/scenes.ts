@@ -8,6 +8,7 @@ export const SCENE_KINDS = [
   'file-tree',
   'loop',
   'story',
+  'walter',
 ] as const;
 export type SceneKind = (typeof SCENE_KINDS)[number];
 
@@ -160,6 +161,59 @@ export interface StorySceneProps {
   command?: string;
 }
 
+/** Animated acts of Wissens-Walter's `walter` scene; the channel draws them. */
+export const WALTER_ACTS = [
+  'tickle',
+  'tickleCompare',
+  'gentleStroke',
+  'brainCopy',
+  'cerebellumDesk',
+  'volumeKnob',
+  'studyScans',
+  'cableLink',
+  'delayArc',
+] as const;
+export type WalterAct = (typeof WALTER_ACTS)[number];
+
+export interface WalterItem {
+  label: string;
+  value: string;
+  /** Relative strength 0–100 (wave size, spot size, cable glow). */
+  amount: number;
+}
+
+export interface WalterSceneProps {
+  act: WalterAct;
+  /** Poster headline, 1–4 lines, short; one line may sit on mustard. */
+  lines: string[];
+  highlightIndex?: number;
+  note?: string;
+  source?: string;
+  /** `tickle`: knowing smile and inviting flipper (payoff shot). */
+  payoff?: boolean;
+  /** Two items for tickleCompare, gentleStroke, studyScans and delayArc. */
+  items?: WalterItem[];
+  /** `brainCopy` labels. */
+  command?: string;
+  copy?: string;
+  target?: string;
+  /** `cerebellumDesk` labels. */
+  when?: string;
+  where?: string;
+  prediction?: string;
+  /** `volumeKnob`: knob position 0–100 before and after, bubble text. */
+  from?: number;
+  to?: number;
+  knowLabel?: string;
+  /** `studyScans`: year on the board. */
+  year?: string;
+  /** `cableLink`: connection strength 0–100 and label of the touch area. */
+  strength?: number;
+  touch?: string;
+  /** `delayArc`: delay shown on the dial in milliseconds. */
+  delayMs?: number;
+}
+
 export interface SceneSpecMap {
   hook: HookSceneProps;
   statement: StatementSceneProps;
@@ -168,6 +222,7 @@ export interface SceneSpecMap {
   'file-tree': FileTreeSceneProps;
   loop: LoopSceneProps;
   story: StorySceneProps;
+  walter: WalterSceneProps;
 }
 
 export interface SceneSpec<K extends SceneKind = SceneKind> {
@@ -351,6 +406,71 @@ const storyProps = z
     }
   });
 
+const percent = z.number().min(0).max(100);
+
+const walterItems = z
+  .array(
+    z.object({
+      label: text,
+      value: text,
+      amount: percent,
+    }),
+  )
+  .min(1)
+  .max(4);
+
+const walterProps = z
+  .object({
+    act: z.enum(WALTER_ACTS),
+    lines: z.array(text).min(1).max(4),
+    highlightIndex: z.number().int().min(0).optional(),
+    note: text.optional(),
+    source: text.optional(),
+    payoff: z.boolean().optional(),
+    items: walterItems.optional(),
+    command: text.optional(),
+    copy: text.optional(),
+    target: text.optional(),
+    when: text.optional(),
+    where: text.optional(),
+    prediction: text.optional(),
+    from: percent.optional(),
+    to: percent.optional(),
+    knowLabel: text.optional(),
+    year: text.optional(),
+    strength: percent.optional(),
+    touch: text.optional(),
+    delayMs: z.number().int().min(50).max(2000).optional(),
+  })
+  .superRefine((value, ctx) => {
+    const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
+    if (value.highlightIndex !== undefined && value.highlightIndex >= value.lines.length) {
+      fail(`highlightIndex ${value.highlightIndex} is out of range for ${value.lines.length} lines`);
+    }
+    const pairActs = ['tickleCompare', 'gentleStroke', 'studyScans', 'delayArc'];
+    if (pairActs.includes(value.act) && value.items?.length !== 2) {
+      fail(`act ${value.act} needs exactly two items`);
+    }
+    if (value.act === 'brainCopy' && !(value.command && value.copy && value.target)) {
+      fail('act brainCopy needs command, copy and target');
+    }
+    if (value.act === 'cerebellumDesk' && !(value.when && value.where && value.prediction)) {
+      fail('act cerebellumDesk needs when, where and prediction');
+    }
+    if (value.act === 'volumeKnob' && !(value.from !== undefined && value.to !== undefined && value.knowLabel)) {
+      fail('act volumeKnob needs from, to and knowLabel');
+    }
+    if (value.act === 'studyScans' && !value.year) {
+      fail('act studyScans needs year');
+    }
+    if (value.act === 'cableLink' && !(value.strength !== undefined && value.touch)) {
+      fail('act cableLink needs strength and touch');
+    }
+    if (value.act === 'delayArc' && value.delayMs === undefined) {
+      fail('act delayArc needs delayMs');
+    }
+  });
+
 const PROPS_SCHEMAS: Record<SceneKind, z.ZodType> = {
   hook: hookProps,
   statement: statementProps,
@@ -359,6 +479,7 @@ const PROPS_SCHEMAS: Record<SceneKind, z.ZodType> = {
   'file-tree': fileTreeProps,
   loop: loopProps,
   story: storyProps,
+  walter: walterProps,
 };
 
 const sceneEnvelope = z.object({

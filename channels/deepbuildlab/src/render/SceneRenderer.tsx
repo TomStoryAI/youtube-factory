@@ -75,6 +75,8 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
         <LoopScene props={scene.props as LoopSceneProps} durationInFrames={durationInFrames} />
       );
       break;
+    default:
+      throw new Error(`unsupported scene kind: ${(scene as { kind: string }).kind}`);
   }
 
   if (scene.frozenFrame !== undefined) {
