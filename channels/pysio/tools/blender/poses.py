@@ -256,6 +256,12 @@ def _tube(s, e, w, w0, w1):
     s, e, w = (np.array(q, float) for q in (s, e, w))
     a, b = e + (s - e) * .42, e + (w - e) * .42              # the elbow is a soft bend, never a corner
     u = np.linspace(0, 1, 15)[:, None]
+    if fold(s, e, w) < 50:                                   # folded sharply it turns within a tiny piece: the circles go where it turns, or the elbow gets corners
+        f = np.linspace(0, 1, 801)[:, None]
+        way = 2 * (1 - f) * (e - a) + 2 * f * (b - e)
+        turned = np.concatenate([[0], np.cumsum(np.abs(np.diff(np.unwrap(np.arctan2(way[:, 1], way[:, 0])))))])
+        run = np.concatenate([[0], np.cumsum(np.linalg.norm(way[1:], axis=1))])
+        u = np.interp(np.linspace(0, 1, 15), .75 * turned / max(turned[-1], 1e-9) + .25 * run / max(run[-1], 1e-9), f[:, 0])[:, None]
     c = np.vstack([np.linspace(s, a, max(3, int(np.linalg.norm(a - s) / 7)), endpoint=False), (1 - u) ** 2 * a + 2 * u * (1 - u) * e + u * u * b, np.linspace(b, w, max(3, int(np.linalg.norm(w - b) / 7)))[1:]])
     k = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))])
     k /= k[-1]

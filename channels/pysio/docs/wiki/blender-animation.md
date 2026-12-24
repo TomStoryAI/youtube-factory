@@ -116,6 +116,9 @@ pixel by pixel, the difference must be 0.
 | A strange stroke at the top right of his face when he looks to the left (user) | A piece of his brow stuck out from under the mirrored hat | `face(low=...)` moves that brow down; crop the head and look at it large |
 | A thing suddenly lies before him (user) | It changed its layer while he took it | Let it move on one side of him all the time (the pillow flies behind him) |
 | Blanket slides while the camera zooms (user) | Its two places were set by hand | One real place in metres: `glide.Spot`, `.at(i)` and `.scale(i)` |
+| Shoulder cuts off the edge of the scarf (user) | The whole arm was painted after the scarf | `acting.around_scarf`: upper arm, scarf, then forearm and mitten |
+| Mat runs over the duck's head (user) | The lifted mat was lower there than the duck is tall | `DUCK_AT` further from the fold |
+| Getting up looks odd, he holds the blanket (user) | Too many small actions of the hand | Hands stay on his belly under the blanket, it slides down by itself (`SLIP`, `tuck`) |
 | `test_moves.py` says "hand R" for both hands | Shoulder points are no longer the constants | Pass `name=side` to `ps.arm` |
 
 Rules: show stills before moving anything. Same line, same swing: every part resets its random numbers, otherwise lines

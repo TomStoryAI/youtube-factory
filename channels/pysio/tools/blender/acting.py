@@ -89,7 +89,7 @@ def around_scarf(P, M, arms, scarf, thin=1.0):
         _put(P, M, arms, where, thin, "fore")
 
 
-def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(0, 1, 2), swing=0.0, z=0.0, seed=1, turn=0.0, thin=1.0, zover=3.0, scarf=.5, chest=(0, 0)):
+def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(0, 1, 2), swing=0.0, z=0.0, seed=1, turn=0.0, thin=1.0, zover=3.0, scarf=.5, chest=(0, 0), tuck=0.0):
     """arms: list of dicts (side, a, where, ...). where: back, mid0, mid (from behind the chest to in front of it),
     front (over the scarf), over (over the blanket, own layer at zover). mid0, mid and front are the same today:
     shoulder before the chest and under the scarf, forearm and mitten over the scarf.
@@ -99,6 +99,7 @@ def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(
     head is the tilt in the picture, whatever the body does. turn: how far he turns to the right (minus: left), radians, up to
     about .7 while he sits or stands; walking figures are drawn by turned(). feet: ((x, y, turn) left, right[, k]) or None; k 0 .. 1: he
     sits, both feet stretched out before him. An arm with where="back" is behind all of him, also while he is thin.
+    tuck 0 .. 1: he lies and draws his shoulders in, nothing of them looks out beside the scarf.
     """
     P, O = page("fig", z, seed), page("hand", zover, seed)
     with body.on(P), body.on(O):
@@ -127,7 +128,7 @@ def front(M, body, arms, head=0.0, shift=(0, 0), face=None, feet=None, buttons=(
             def neck():
                 with P.move(ps.NECK, (ps.NECK[0] + sh[0] * .4, ps.NECK[1] + sh[1] * .8), r * scarf):
                     dp.scarf(P, M, swing, turn * .8)
-            around_scarf(P, M, arms, neck, mix(.72, 1.0, thin))
+            around_scarf(P, M, arms, neck, mix(.72, 1.0, thin) * (1 - .32 * tuck))
             _put(O, M, arms, "over", mix(.72, 1.0, thin))
 
 
@@ -281,10 +282,12 @@ def blanket(M, outline, folds, hem=None, z=2.0, w=1.0):
 
 
 # ------------------------------------------------------------------ the carrot
-def carrot(P, M):
-    """The lovely carrot. Its crown is at (0, 0), the tip points to the right; 205 long, 92 thick, with a bushy green tuft."""
+def carrot(P, M, part="all"):
+    """The lovely carrot. Its crown is at (0, 0), the tip points to the right; 205 long, 92 thick, with a bushy green tuft. part: "root" or "tuft" alone."""
     P.rng.seed("lovely")
     for a, ln, mat in ((-54, 62, "leafdark"), (50, 60, "leafdark"), (-28, 82, "leaf"), (26, 80, "leaf"), (-1, 94, "leaflight")):
+        if part == "root":
+            break
         a = math.radians(180 + a)
         d, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
         bend = P.rng.uniform(-9, 9)
@@ -306,6 +309,8 @@ def carrot(P, M):
         leaf = [o, (o + tip) / 2 - side, tip, (o + tip) / 2 + side]
         P.fill(smooth(leaf, True, 2), M[mat], (-.4, .9), 3)
         P.stroke(leaf, 3.4, closed=True, rough=.12)
+    if part == "tuft":
+        return
     b = [(-7, 0), (0, -27), (18, -43), (52, -46), (98, -37), (144, -22), (184, -6), (205, 7), (188, 15), (146, 25), (100, 37), (54, 46), (18, 42), (-1, 26)]
     P.fill(smooth(b, True), M["carrot"], (-.25, .97))
     P.stroke([(20, -31), (54, -34), (92, -27)], 9, "#FDB968", (.1, .1), rough=.15)

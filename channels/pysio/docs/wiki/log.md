@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-24
+
+**Fünfte Durchsicht** Der Nutzer: Aufstehen noch komisch (er hält kurz die Decke fest), seine rechte Schulter überdeckt den Schal, schwarze
+Linie über dem Entenkopf. Neu: Er setzt sich in einem Zug auf und die Decke rutscht von allein; der Schal liegt über den Schultern, aber hinter
+Unterarm und Hand; die Ente sitzt weiter weg vom Knick der Matte. Mit „rechte Hand“ meint der Nutzer die von Pysio aus gesehen rechte
+(links im Bild); das Heben mit der anderen findet er „ok“, es bleibt. Noch nicht vom Nutzer abgenommen.
+
 ## 2026-12-23
 
 **Zweite Durchsicht des Films** Der Nutzer findet die Fassung vom 22.12. an einigen Stellen schlechter als die davor: Aufstehen (Handschuhe

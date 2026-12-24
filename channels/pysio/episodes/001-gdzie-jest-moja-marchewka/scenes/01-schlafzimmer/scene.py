@@ -38,7 +38,7 @@ STIR = W + .80                              # from here on he is drawn as the fi
 UP = (W + 2.35, W + 4.00)                   # he just sits up, in one go; his arms stay beside him
 RISE = [(UP[0] - .40, 0.0), (UP[0], -.05), (UP[1], 1.035), (UP[1] + .40, 1.0)]
 SLIP = (UP[0] + .45, UP[1] + .45)           # the blanket stays on his belly at first, then it slides down into his lap by itself
-BESIDE_L, BESIDE_R = (176, 690, 190, 780, .10, .99), (574, 690, 560, 780, -.10, .99)          # his arms while he lies
+TUCKED_L, TUCKED_R = (206, 700, 290, 790, .70, .71), (462, 716, 426, 800, -.50, .87)          # while he lies both mittens rest on his belly, all of it under the blanket
 S0 = W + 5.15                               # the big stretch
 YAWN = (S0 + .40, S0 + 1.85)
 STRETCH = [(0, 0.0), (S0, 0.0), (S0 + .40, 1.0, "in"), (S0 + .95, 2.0, "out"), (S0 + 1.80, 2.0), (S0 + 2.25, 1.0, "in"), (S0 + 2.70, 0.0, "out")]
@@ -101,10 +101,10 @@ def wake(t, M):
         sh = .012 * math.sin(t * 40) * ease((st - 1.9) / .1)          # the stretch trembles a little
         l, r = three(REST_L, OUT_L, UP_L, st), three(REST_R, OUT_R, UP_R, st)
         l, r = (*l[:4], l[4] + sh, l[5]), (*r[:4], r[4] - sh, r[5])
-        # his arms lie along his body under the blanket; it slides off them while he comes up
+        # his mittens lie on his belly under the blanket; it slides off them while he comes up
         free = ease((u - .25) / .70)
-        l, r = mix(BESIDE_L, l, free), mix(BESIDE_R, r, free)
-        ac.front(M, body, [dict(side="L", a=l, where="mid0"), dict(side="R", a=r, where="mid0")], head, shift, face, thin=thin, scarf=mix(1.0, .3, k), seed=4)
+        l, r = mix(TUCKED_L, l, free), mix(TUCKED_R, r, free)
+        ac.front(M, body, [dict(side="L", a=l, where="mid0"), dict(side="R", a=r, where="mid0")], head, shift, face, thin=thin, scarf=mix(1.0, .3, k), seed=4, tuck=1 - ease(u / .45))
 
 
 # ================================================================== bed view: cheeks, empty nose spot, the question, the idea

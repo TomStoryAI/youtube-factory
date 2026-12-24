@@ -129,6 +129,7 @@ TAKE, LET, SEEN = (5.80, 6.45), 6.78, 7.75          # the palm goes under the ed
 LANDS = LET + .78                           # it flies behind him to the foot of the bed
 GRAB, HOLD, HUG, PUT, SHOW, BOOP = 11.10, 11.95, 12.50, 14.35, 14.95, 15.75
 CARROT_AT, CARROT_S = (552, 683), .71
+PLOP, TUFT_DOWN, TUFT_AT = PUT + .04, PUT + .80, (610, 690)          # he pops the green off, it lands on the bed: only the bare carrot goes into his face
 BIG = .84                                   # nearer to us in his mittens
 
 # The pillow is the painted one of the room picture, cut out: a real pillow that he takes with both hands and carries about.
@@ -264,13 +265,20 @@ def find(t, M):
         shine(M, 632, 676, tr(t, [(SEEN - .15, 0.0), (SEEN + .25, 1.0, "pop"), (GRAB - .1, 1.0), (GRAB + .5, 0.0)]), t)
     left, right = dict(side="L", a=tr(t, L_ARM), where="mid0"), dict(side="R", a=tr(t, R_ARM), where="mid0")
 
-    def hold(side, wrist, way, k, roll=None, bend=None, grip=0.0):
-        """The mitten goes to a point of the picture; k: how far it is there."""
+    def hold(side, wrist, way, k, roll=None, bend=None, grip=0.0, before=None):
+        """The mitten goes to a point of the picture; k: how far it is there.
+
+        before: layer of a second drawing of the mitten alone. So the thing lies before his arm, and only the mitten closes round it."""
         a = body.held(side, wrist, way, bend or (1 if side == "L" else -1), True)
         arm = left if side == "L" else right
-        arm.update(a=mix(arm["a"], a, k), where="over" if k > .30 else "mid0", grip=grip)
+        arm.update(a=mix(arm["a"], a, k), where="over" if k > .30 and before is None else "mid0", grip=grip)
         if roll is not None:
             arm["roll"] = mix(ps.natural(side, arm["a"][4:]), roll, ease((k - .3) / .5))
+        if before is not None and k > .30:
+            H = ac.page("mitten" + side, before, 45)
+            dx, dy = tr(t, SHIFT)
+            with body.on(H), H.move((0, 0), (.45 * dx, .45 * (dy + 5 * nod(t, TALK) - 1.5 * br))):
+                ps.mitten(H, M, arm["a"][2:4], arm["a"][4:], .96 * 1.08, arm["roll"], True, side, grip=grip)
 
     # one palm goes under the near edge of the pillow and knocks it up
     knocks = tr(t, [(TAKE[0], 0.0), (TAKE[1], 1.0), (LET, 1.0), (LET + .34, 0.0)])
@@ -282,7 +290,7 @@ def find(t, M):
     if TAKE[0] <= t < BOOP:
         P = ac.page("x", 0)
         with body.on(P):
-            before, hug, show, nose = [tuple((P.T @ (x, y, 1.0))[:2]) for x, y in ((262, 676), (262, 584), (452, 520), (390, 402))]          # its crown: before his chest, at his cheek, held out, in his face
+            before, hug, show, nose = [tuple((P.T @ (x, y, 1.0))[:2]) for x, y in ((296, 676), (296, 590), (452, 520), (390, 402))]          # its crown: before his chest, at his cheek, held out, in his face
         lie = CARROT_AT
         at = tr(t, [(GRAB, lie), (GRAB + .22, (lie[0] + 26, lie[1] - 46)), (HOLD, before), (HOLD + .1, before), (HUG, hug), (PUT, hug), (SHOW, show), (SHOW + .28, show), (BOOP, nose, "in")])
         rot = tr(t, [(GRAB, -.09), (GRAB + .3, -.30), (HOLD, -.12), (HUG, -.34), (PUT, -.34), (SHOW, -.24), (BOOP, -.24)])
@@ -295,7 +303,7 @@ def find(t, M):
         if not in_hand:
             patch(C, lie[0] + 78, lie[1] + 30, 92, 12, M["underneath"])
         with C.move((0, 0), at, rot, size):
-            ac.carrot(C, M)
+            ac.carrot(C, M, "all" if t < PLOP else "root")
 
         def grip(along, way):
             """Wrist of a mitten that holds the carrot, `along` units from its crown."""
@@ -305,12 +313,14 @@ def find(t, M):
             # from above he takes it, before his chest the fingers look up: they turn on the outer side
             v = mix((0, 0, 0, 0, -.34, .94), (0, 0, 0, 0, .42, -.91), ease((t - GRAB - .10) / (HOLD - GRAB - .10)))
             way = v[4:]
-            hold("L", grip(tr(t, [(GRAB, 86), (HOLD, 48)]), way), way, tr(t, [(10.60, 0.0), (GRAB - .06, 1.0), (PUT, 1.0), (PUT + .45, 0.0)]), 0.0,
-                 grip=tr(t, [(GRAB - .14, 0.0), (GRAB + .02, 1.0), (PUT, 1.0), (PUT + .16, 0.0)]))
+            hold("L", grip(tr(t, [(GRAB, 86), (HOLD, 74), (PUT - .45, 74), (PUT - .08, 16)]), way), way, tr(t, [(10.60, 0.0), (GRAB - .06, 1.0), (PUT, 1.0), (PUT + .45, 0.0)]), 0.0,
+                 grip=tr(t, [(GRAB - .14, 0.0), (GRAB + .02, 1.0), (PUT, 1.0), (PUT + .16, 0.0)]), before=3.20)
         if 11.40 < t:
-            way = tr(t, [(HOLD, (-.42, -.91)), (PUT, (-.42, -.91)), (SHOW, (-.86, -.51))])
-            hold("R", grip(tr(t, [(HOLD, 140), (PUT, 140), (SHOW, 132)]), way), way, tr(t, [(11.40, 0.0), (HOLD + .05, 1.0)]), 0.0,
-                 grip=tr(t, [(HOLD - .10, 0.0), (HOLD + .05, 1.0)]))
+            way = tr(t, [(HOLD, (-.80, -.60)), (PUT, (-.80, -.60)), (SHOW, (-.86, -.51))])
+            hold("R", grip(tr(t, [(HOLD, 168), (PUT, 168), (SHOW, 140)]), way), way, tr(t, [(11.40, 0.0), (HOLD + .05, 1.0)]), 0.0,
+                 grip=tr(t, [(HOLD - .10, 0.0), (HOLD + .05, 1.0)]), before=3.30)
+            out = tr(t, [(11.40, 0.0), (HOLD, 1.0), (PUT, 1.0), (SHOW, .6), (BOOP, .6)])          # so near to his shoulder the elbow points outwards, the arm never folds up
+            right["a"] = (*mix(right["a"][:2], (650, 672), out), *right["a"][2:])
     elif BOOP <= t < 16.75:                 # one more push, then the mitten goes back and one sees the nose
         P = ac.page("x", 0)
         with body.on(P):
@@ -324,6 +334,18 @@ def find(t, M):
         a = right["a"]
         c, sn = math.cos(1.5 * w), math.sin(1.5 * w)
         right["a"] = (a[0], a[1], a[2] + 130 * w, a[3] + 14 * abs(w), a[4] * c - a[5] * sn, a[4] * sn + a[5] * c)
+    if t >= PLOP:                               # the green: up out of his mitten, over his arm, down on the bed; there it stays
+        P = ac.page("x", 0)
+        with Body(EDGE, s).on(P):
+            start = (P.T @ (296, 590, 1.0))[:2]
+        k = min(1.0, (t - PLOP) / (TUFT_DOWN - PLOP))
+        x, y = mix(tuple(start), TUFT_AT, k)
+        G = ac.page("tuft", 3.10 if k < 1 else -.60, 46)
+        G.step = .0008
+        if k == 1:
+            patch(G, x - 30, y + 14, 40, 8, M["underneath"])
+        with G.move((0, 0), (x, y - 620 * k * (1 - k)), mix(-.34, -.09 - 2 * math.pi, k), mix(BIG, CARROT_S, k)):
+            ac.carrot(G, M, "tuft")
     nose_on = t >= BOOP
     # face
     if t < 1.45:
@@ -352,7 +374,7 @@ def find(t, M):
     dy += 5 * beat - 1.5 * br
     lag = (tr(t - .12, HEAD) - tr(t, HEAD)) * .7 + .10 * bounce
     ac.front(M, body, [left, right], tr(t, HEAD) + .006 * br, (.55 * dx, .55 * dy), face, sit_feet(t + UP_LEN, body.lean), EVERY, z=2.15, seed=76, swing=lag, zover=3.22, scarf=.4, chest=(.45 * dx, .45 * dy), turn=tr(t, TURN))
-    # boop: little stars, and the green leaves fly off
+    # boop: little stars
     if nose_on and t < BOOP + .55:
         P = ac.page("x", 0)
         with body.on(P):
@@ -363,12 +385,6 @@ def find(t, M):
             a = i * math.pi / 4 + .2
             r = 64 + 92 * (1 - (1 - k) ** 2)
             sparkle(B, M, c[0] + r * math.cos(a), c[1] + r * math.sin(a), 24 * (1 - k))
-        for i, (vx, vy) in enumerate(((-120, -200), (-60, -250), (-170, -130))):
-            x, y = c[0] - 20 + vx * k, c[1] - 20 + vy * k + 260 * k * k
-            with B.move((0, 0), (x, y), 3 * k + i, 1 - .4 * k):
-                leaf = [(0, -20), (9, -4), (0, 16), (-9, -4)]
-                B.fill(d.smooth(leaf, True, 2), M["leaf"], (-.4, .9), 3)
-                B.stroke(leaf, 3.4, closed=True, rough=.12)
 
 
 # ================================================================== the parts
