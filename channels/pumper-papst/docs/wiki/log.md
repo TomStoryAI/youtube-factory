@@ -27,18 +27,26 @@ salat is lame. ich will eine noch karikaturiertere story richtig lustig
 gemacht wie die letzten") → V2 „Nimrod. Weihnachtsbaum." → Turm als erster
 Weihnachtsbaum, Gott: „Ego-Lifting.", Sprachverwirrung Push/Pull/Legs/Cardio
 → Push-Pull-Legs. G1-Freigabe mit Änderung „Halb fertig." raus, „Merke: Nie
-Ego-Lifting." bleibt („ansonsten super los gehts episode bauen und für den 26.
-planen"). Gebaut: 26 Shots (Plan-Limit 26), 8 Nimrod-Referenzen
-(`content/bible/nimrod/`), 24 neue CC0-Cues, Voice Elderbark 2 Takes
-(Take 1, 76,45 s), 128 Wörter, 77 Caption-Seiten, `final.mp4` 80,0 s, `qa -- 012`
-ok. **YouTube geplant für 26.12.2026 13:00** https://www.youtube.com/shorts/sCsRnU05z5g
-(Studio „Geplant · 26.12.2026", API `publishAt` 2026-12-26T12:00:00Z,
-`processed`/`succeeded`). Instagram/TikTok: nicht planbar, am 26.12. zu posten.
-Hinweis: Gemini lief auf eigenem Port 9224 mit dem Release-Profil (9222 war
-von Wissens-Walter belegt); `gemini.mjs gen`-Limit-Regex liest die Sidebar
-(Fehlalarm „Limit erreicht") → `shotgen.mjs`/eigener Helfer nutzten die
-Sidebar-sichere Erkennung. Trend-Check per CLI scheiterte an fehlender
-`content/trends.json`; Ersatz war Web-Recherche.
+Ego-Lifting." bleibt. V2 gebaut (26 Shots, 80,0 s, geplant als
+https://www.youtube.com/shorts/sCsRnU05z5g) — **danach Hook-Feedback des
+Menschen:** „i dont get what nimrod has to do with the rest of the story. a
+stronger hook would be the first christmas tree or something like that." →
+**V3-Rebuild:** Einstieg „Der erste Weihnachtsbaum der Welt war
+neunhundertneunundneunzig Meter hoch. Und einundzwanzig Zentimeter.", Nimrod
+und Bär komplett raus (kein Nimrod in Text/Plan/Bildern; `content/bible/nimrod/`
+entfernt), 2 Shots neu (Hook-Baum-Turm, „Nie Ego-Lifting"-Szene), 25 Shots
+wiederverwendet, 24 CC0-Cues neu gemappt, Voice Elderbark 2 Takes (Take 1
+`TRdeftbgeHydkiORdNtv`, 68,00 s), 113 Wörter, 72 Caption-Seiten, `final.mp4`
+72,0 s, `qa -- 012` ok. **YouTube geplant für 26.12.2026 13:00**
+https://www.youtube.com/shorts/L-ZynMTdwJE (Studio „Geplant · 26.12.2026",
+API `publishAt` 2026-12-26T12:00:00Z, `processed`/`succeeded`); alte
+V2-Planung `sCsRnU05z5g` per Data API `videos.delete` entfernt. Instagram/
+TikTok: nicht planbar, am 26.12. zu posten. Hinweis: Gemini lief auf eigenem
+Port 9224 mit dem Release-Profil (9222 war von Wissens-Walter belegt);
+`gemini.mjs gen`-Limit-Regex liest die Sidebar (Fehlalarm „Limit erreicht") →
+`shotgen.mjs`/eigener Helfer nutzten die Sidebar-sichere Erkennung.
+Trend-Check per CLI scheiterte an fehlender `content/trends.json`; Ersatz war
+Web-Recherche.
 
 ## 2026-12-23
 

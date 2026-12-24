@@ -13,7 +13,7 @@
     {
       "id": "01",
       "start": 0,
-      "end": 5.2,
+      "end": 5.6,
       "motion": {
         "type": "zoomIn"
       },
@@ -21,24 +21,24 @@
     },
     {
       "id": "02",
-      "start": 5.2,
-      "end": 10.96,
+      "start": 5.6,
+      "end": 8.24,
       "motion": {
-        "type": "zoomOut"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/02.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/bear-grunt.mp3",
-          "at": 5.35,
-          "gainDb": -10
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/tape-swish.mp3",
+          "at": 5.7,
+          "gainDb": -12
         }
       ]
     },
     {
       "id": "03",
-      "start": 10.96,
-      "end": 13.36,
+      "start": 8.24,
+      "end": 10.88,
       "motion": {
         "type": "panUp"
       },
@@ -46,15 +46,15 @@
       "sfx": [
         {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-awed.mp3",
-          "at": 11.06,
+          "at": 8.34,
           "gainDb": -14
         }
       ]
     },
     {
       "id": "04",
-      "start": 13.36,
-      "end": 16.88,
+      "start": 10.88,
+      "end": 14.32,
       "motion": {
         "type": "panUp"
       },
@@ -62,359 +62,343 @@
       "sfx": [
         {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/stone-hammer.mp3",
-          "at": 13.46,
+          "at": 10.98,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "05",
-      "start": 16.88,
-      "end": 23.04,
+      "start": 14.32,
+      "end": 16.64,
       "motion": {
-        "type": "zoomOut"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/05.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/tape-swish.mp3",
-          "at": 16.98,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/star-chime.mp3",
+          "at": 14.42,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "06",
-      "start": 23.04,
-      "end": 25.36,
+      "start": 16.64,
+      "end": 18.56,
       "motion": {
         "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/06.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/star-chime.mp3",
-          "at": 23.14,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/gift-rustle.mp3",
+          "at": 16.74,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "07",
-      "start": 25.36,
-      "end": 27.36,
+      "start": 18.56,
+      "end": 22,
       "motion": {
-        "type": "zoomIn"
+        "type": "panRight"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/07.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/gift-rustle.mp3",
-          "at": 25.46,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/bauble-clink.mp3",
+          "at": 18.66,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "08",
-      "start": 27.36,
-      "end": 30.64,
+      "start": 22,
+      "end": 25.28,
       "motion": {
-        "type": "panRight"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/08.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/bauble-clink.mp3",
-          "at": 27.46,
-          "gainDb": -12
-        }
-      ]
-    },
-    {
-      "id": "09",
-      "start": 30.64,
-      "end": 33.76,
-      "motion": {
-        "type": "zoomIn"
-      },
-      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/09.png",
-      "sfx": [
-        {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/iron-heave.mp3",
-          "at": 30.74,
+          "at": 22.1,
           "gainDb": -10
         }
       ]
     },
     {
-      "id": "10",
-      "start": 33.76,
-      "end": 37.84,
+      "id": "09",
+      "start": 25.28,
+      "end": 29.6,
       "motion": {
         "type": "zoomOut"
+      },
+      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/lights-twinkle.mp3",
+          "at": 25.38,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 29.6,
+      "end": 31.84,
+      "motion": {
+        "type": "panRight"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/10.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/lights-twinkle.mp3",
-          "at": 33.86,
-          "gainDb": -12
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-arrive.mp3",
+          "at": 29.7,
+          "gainDb": -14
         }
       ]
     },
     {
       "id": "11",
-      "start": 37.84,
-      "end": 40.08,
+      "start": 31.84,
+      "end": 35.12,
       "motion": {
-        "type": "panRight"
+        "type": "panLeft"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/11.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-arrive.mp3",
-          "at": 37.94,
-          "gainDb": -14
-        }
-      ]
-    },
-    {
-      "id": "12",
-      "start": 40.08,
-      "end": 43.28,
-      "motion": {
-        "type": "panLeft"
-      },
-      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/12.png",
-      "sfx": [
-        {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/brick-strain.mp3",
-          "at": 40.18,
+          "at": 31.94,
           "gainDb": -12
         }
       ]
     },
     {
-      "id": "13",
-      "start": 43.28,
-      "end": 45.6,
+      "id": "12",
+      "start": 35.12,
+      "end": 37.44,
       "motion": {
         "type": "zoomIn"
       },
-      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/13.png",
+      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/12.png",
       "sfx": [
         {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-chant.mp3",
-          "at": 43.38,
+          "at": 35.22,
           "gainDb": -14
         }
       ]
     },
     {
-      "id": "14",
-      "start": 45.6,
-      "end": 48.88,
+      "id": "13",
+      "start": 37.44,
+      "end": 40.48,
       "motion": {
         "type": "zoomOut"
+      },
+      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/13.png",
+      "sfx": [
+        {
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-roar.mp3",
+          "at": 37.54,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 40.48,
+      "end": 44.56,
+      "motion": {
+        "type": "panDown"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/14.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/crowd-roar.mp3",
-          "at": 45.7,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/god-rumble.mp3",
+          "at": 40.58,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "15",
-      "start": 48.88,
-      "end": 52.96,
+      "start": 44.56,
+      "end": 46.64,
       "motion": {
-        "type": "panDown"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/15.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/god-rumble.mp3",
-          "at": 48.98,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/confusion-whoosh.mp3",
+          "at": 44.66,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "16",
-      "start": 52.96,
-      "end": 54.96,
+      "start": 46.64,
+      "end": 48.64,
       "motion": {
-        "type": "zoomIn"
+        "type": "panRight"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/16.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/confusion-whoosh.mp3",
-          "at": 53.06,
-          "gainDb": -12
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/shout-push.mp3",
+          "at": 46.74,
+          "gainDb": -10
         }
       ]
     },
     {
       "id": "17",
-      "start": 54.96,
-      "end": 57.04,
+      "start": 48.64,
+      "end": 50.4,
       "motion": {
-        "type": "panRight"
+        "type": "panLeft"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/17.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/shout-push.mp3",
-          "at": 55.06,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/shout-pull.mp3",
+          "at": 48.74,
           "gainDb": -10
         }
       ]
     },
     {
       "id": "18",
-      "start": 57.04,
-      "end": 58.72,
+      "start": 50.4,
+      "end": 52.24,
       "motion": {
-        "type": "panLeft"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/18.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/shout-pull.mp3",
-          "at": 57.14,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/squat-strain.mp3",
+          "at": 50.5,
           "gainDb": -10
         }
       ]
     },
     {
       "id": "19",
-      "start": 58.72,
-      "end": 60.48,
+      "start": 52.24,
+      "end": 54.32,
       "motion": {
         "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/19.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/squat-strain.mp3",
-          "at": 58.82,
-          "gainDb": -10
-        }
-      ]
-    },
-    {
-      "id": "20",
-      "start": 60.48,
-      "end": 62.56,
-      "motion": {
-        "type": "zoomIn"
-      },
-      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/20.png",
-      "sfx": [
-        {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/shock-sting.mp3",
-          "at": 60.58,
+          "at": 52.34,
           "gainDb": -12
         }
       ]
     },
     {
-      "id": "21",
-      "start": 62.56,
-      "end": 64.72,
+      "id": "20",
+      "start": 54.32,
+      "end": 56.48,
       "motion": {
         "type": "zoomOut"
+      },
+      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/20.png",
+      "sfx": [
+        {
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/babble-chaos.mp3",
+          "at": 54.42,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "start": 56.48,
+      "end": 59.12,
+      "motion": {
+        "type": "panLeft"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/21.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/babble-chaos.mp3",
-          "at": 62.66,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/depart-steps.mp3",
+          "at": 56.58,
           "gainDb": -14
         }
       ]
     },
     {
       "id": "22",
-      "start": 64.72,
-      "end": 67.36,
+      "start": 59.12,
+      "end": 61.84,
       "motion": {
-        "type": "panLeft"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/22.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/depart-steps.mp3",
-          "at": 64.82,
-          "gainDb": -14
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/ppl-fanfare.mp3",
+          "at": 59.22,
+          "gainDb": -12
         }
       ]
     },
     {
       "id": "23",
-      "start": 67.36,
-      "end": 70.08,
+      "start": 61.84,
+      "end": 64.48,
       "motion": {
-        "type": "zoomIn"
+        "type": "zoomOut"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/23.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/ppl-fanfare.mp3",
-          "at": 67.46,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/reveal-boom.mp3",
+          "at": 61.94,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "24",
-      "start": 70.08,
-      "end": 72.72,
+      "start": 64.48,
+      "end": 67.36,
       "motion": {
-        "type": "zoomOut"
+        "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/24.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/reveal-boom.mp3",
-          "at": 70.18,
+          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/wise-chime.mp3",
+          "at": 64.58,
           "gainDb": -12
         }
       ]
     },
     {
       "id": "25",
-      "start": 72.72,
-      "end": 75.68,
+      "start": 67.36,
+      "end": 72,
       "motion": {
         "type": "zoomIn"
       },
       "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/25.png",
       "sfx": [
         {
-          "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/wise-chime.mp3",
-          "at": 72.82,
-          "gainDb": -12
-        }
-      ]
-    },
-    {
-      "id": "26",
-      "start": 75.68,
-      "end": 80,
-      "motion": {
-        "type": "zoomIn"
-      },
-      "image": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/shots/picked/26.png",
-      "sfx": [
-        {
           "file": "public/episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx/bass-drop.mp3",
-          "at": 76.43,
+          "at": 68.11,
           "gainDb": -6
         }
       ]

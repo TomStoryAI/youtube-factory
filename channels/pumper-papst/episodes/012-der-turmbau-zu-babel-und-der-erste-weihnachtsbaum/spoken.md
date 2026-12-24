@@ -2,15 +2,11 @@
 
 <!-- One line per spoken sentence. No stage directions, no speaker labels. This is what goes into ElevenLabs and what the captions align to. -->
 
-Gott sprach zu Nimrod: „Nimrod. Weihnachtsbaum."
-Nimrod war der erste Jäger der Welt.
-Er stemmte Bären.
-Mit links.
+Der erste Weihnachtsbaum der Welt war neunhundertneunundneunzig Meter hoch.
+Und einundzwanzig Zentimeter.
 Die Menschen wollten hoch hinaus.
 Sie bauten einen Turm.
 Bis in den Himmel.
-Der Turm war neunhundertneunundneunzig Meter hoch.
-Und einundzwanzig Zentimeter.
 Ganz oben: ein Stern.
 Unten: die Geschenke.
 Rundherum: sechshunderttausend Kugeln.
