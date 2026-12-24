@@ -1,0 +1,313 @@
+{
+  "id": "004",
+  "title": "Claude Said My Code Was Clean",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/004-claude-said-my-code-was-clean/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/004-claude-said-my-code-was-clean/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "\"Your code",
+            "is clean.\"",
+            "Asked again: 2"
+          ],
+          "highlightIndex": 2,
+          "note": "problems found per review",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "opening": true
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "02",
+      "start": 3.4,
+      "end": 6.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Same code,",
+            "fresh chat"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "command": "Review this code."
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "03",
+      "start": 6.4,
+      "end": 9.8,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "10 reviews,",
+            "7 times \"clean\""
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "problems found per review",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.8,
+      "end": 13.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "A real tool:",
+            "never clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "counts": [
+            9,
+            8,
+            5,
+            9,
+            7,
+            9,
+            7,
+            7,
+            8,
+            9
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 13.2,
+      "end": 18.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "Fix. Ask again.",
+            "Still not clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "one run, fixed after every round",
+          "counts": [
+            6,
+            3,
+            3,
+            4,
+            2
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 18.2,
+      "end": 21.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "route",
+          "lines": [
+            "You draw the",
+            "finish line"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "07",
+      "start": 21.6,
+      "end": 25,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "1. Let it",
+            "say \"none\""
+          ],
+          "highlightIndex": 1,
+          "command": "Only real bugs. None is fine."
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 25,
+      "end": 29,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "8 findings",
+            "became 2"
+          ],
+          "highlightIndex": 1,
+          "source": "Median of 10 reviews each",
+          "items": [
+            {
+              "label": "\"list the problems\"",
+              "value": "8",
+              "amount": 100
+            },
+            {
+              "label": "\"only real bugs\"",
+              "value": "2",
+              "amount": 25,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "09",
+      "start": 29,
+      "end": 32.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "2. A human",
+            "decides"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "AI",
+              "value": "finds, explains, fixes",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "You",
+              "value": "decide, skip, ship",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10",
+      "start": 32.2,
+      "end": 34.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "When do",
+            "you stop?"
+          ],
+          "highlightIndex": 1,
+          "counts": [
+            0,
+            0,
+            2
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 34.4,
+      "end": 35.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "\"Your code",
+            "is clean.\"",
+            "Asked again: 2"
+          ],
+          "highlightIndex": 2,
+          "note": "problems found per review",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}

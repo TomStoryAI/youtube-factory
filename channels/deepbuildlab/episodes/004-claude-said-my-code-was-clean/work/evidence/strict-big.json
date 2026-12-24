@@ -1,0 +1,241 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "lines": {
+  "big": 189,
+  "small": 171
+ },
+ "runs": [
+  {
+   "file": "big",
+   "n": 1,
+   "cost": 0.0678406,
+   "bugs": [
+    {
+     "title": "Per-answer price is computed from a total already rounded to cents",
+     "severity": "medium",
+     "input": "History with a single deepseek-flash answer at 2026-12-20T12:00:00.000Z (Sunday, off-peak), usage {input_tokens: 10000, output_tokens: 1000}, default table output",
+     "expected": "Cost is (10000*0.15 + 1000*0.6)/1e6 = $0.0021, so 'per answer' shows $0.0021",
+     "actual": "summarise() rounds sum.usd to 2 decimals (0.00) before printTable divides it by the answer count, so 'per answer' shows $0.0000. The 4-decimal column is wrong for any model with a small total. The JSON usd is also 0, and the grand total adds up rounded values."
+    },
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "low",
+     "input": "--until 2026-12-23T18:00:00+02:00 (that is 16:00:00Z) with an answer stamped 2026-12-23T17:00:00.000Z. The documented Z form is also affected: --until 2026-12-23T18:00:00Z with an answer stamped 2026-12-23T18:00:00.500Z",
+     "expected": "Both answers are after the cutoff and are not counted",
+     "actual": "Both are counted. '17:00...' sorts before '18:00...' because the offset is ignored, and '18:00:00.500Z' sorts before '18:00:00Z' because '.' < 'Z', so `entry.timestamp > until` is false in both cases."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 2,
+   "cost": 0.0641606,
+   "bugs": [
+    {
+     "title": "Per-answer price is computed from a total already rounded to cents",
+     "severity": "medium",
+     "input": "History with one deepseek-flash answer at an off-peak time, with input_tokens 10000 and output_tokens 1000, printed as a table",
+     "expected": "'per answer' shows $0.0021 (10000 * 0.15 / 1e6 + 1000 * 0.6 / 1e6)",
+     "actual": "summarise() rounds usd to 2 decimals (0.00) before printTable divides by the answer count, so 'per answer' shows $0.0000. Cheap models with few answers get a wrong 4-decimal figure, and the total and price shares also use the rounded values."
+    },
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "low",
+     "input": "--until 2026-12-23T18:00:00Z with an answer whose only entry has timestamp 2026-12-23T18:00:00.500Z. Also --until 2026-12-23T18:00:00+02:00 (16:00Z) with an answer at 2026-12-23T17:00:00.000Z",
+     "expected": "Both answers are after the cutoff and are not counted",
+     "actual": "Both are counted. '.' sorts before 'Z', so 18:00:00.500Z is not > 18:00:00Z, and the +02:00 offset is ignored because only the characters are compared."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 3,
+   "cost": 0.0654206,
+   "bugs": [
+    {
+     "title": "'per answer' is computed from a total already rounded to cents",
+     "severity": "medium",
+     "input": "History with 3 off-peak deepseek-flash answers, each with 20000 input_tokens and 1666 output_tokens (about $0.0040 each, $0.0120 total), printed as a table",
+     "expected": "'per answer' shows $0.0040",
+     "actual": "summarise() rounds usd to 0.01 before printTable divides it by 3, so 'per answer' shows $0.0033. A single answer costing under half a cent shows $0.0000."
+    },
+    {
+     "title": "--until is compared as a string, not as a point in time",
+     "severity": "low",
+     "input": "--until 2026-12-23T20:00:00+02:00 (18:00 UTC) with an answer stamped 2026-12-23T19:00:00.000Z. Also --until 2026-12-23T18:00:00Z with an answer stamped 2026-12-23T18:00:00.500Z.",
+     "expected": "Both answers are excluded because they are later than the cutoff",
+     "actual": "Both are counted. '...T19' sorts before '...T20' because the offset is ignored, and '.' sorts before 'Z', so answers up to 999 ms after a cutoff without milliseconds get through."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 4,
+   "cost": 0.07438059999999999,
+   "bugs": [
+    {
+     "title": "--until is compared as a string, not as a point in time",
+     "severity": "medium",
+     "input": "`--until 2026-12-23T18:00:00Z` (the documented example) with an answer stamped `2026-12-23T18:00:00.500Z`; or `--until 2026-12-23T18:00:00+02:00` with an answer stamped `2026-12-23T17:30:00.000Z`",
+     "expected": "Both answers are excluded: the first is 0.5 s after the cutoff, the second is 1.5 h after it (the cutoff is 16:00Z)",
+     "actual": "Both are counted. `entry.timestamp > until` compares text: '.' sorts before 'Z', so 18:00:00.500Z counts as earlier than 18:00:00Z, and the UTC offset is ignored"
+    },
+    {
+     "title": "Answers containing U+2028 or U+2029 are dropped",
+     "severity": "medium",
+     "input": "A .jsonl history line for a single-block assistant answer whose text contains a raw U+2028 character (JSON.stringify writes it unescaped)",
+     "expected": "The line is valid JSON, so the answer and its tokens and price are counted",
+     "actual": "Node's readline also splits lines at U+2028/U+2029, so the entry breaks into two invalid JSON fragments. The fragment containing \"assistant\" fails JSON.parse and is silently skipped, and the answer is missing from the totals"
+    },
+    {
+     "title": "'per answer' and 'of price' are calculated from a total already rounded to cents",
+     "severity": "low",
+     "input": "History with only 3 off-peak deepseek-flash answers, each with 10,000 uncached input tokens and no output tokens (true total $0.0045)",
+     "expected": "per answer $0.0015, of price 100 %",
+     "actual": "summarise() rounds usd to 0 before printTable uses it, so the table shows per answer $0.0000 and of price 0 %"
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 5,
+   "cost": 0.0678606,
+   "bugs": [
+    {
+     "title": "Answers containing U+2028/U+2029 are dropped because readline splits on those characters",
+     "severity": "medium",
+     "input": "A history line for an assistant message whose text or tool input contains a raw U+2028 character, e.g. {\"type\":\"assistant\",\"timestamp\":\"2026-12-20T10:00:00.000Z\",\"message\":{\"id\":\"msg_1\",\"model\":\"claude-opus-5-6\",\"usage\":{\"input_tokens\":10,\"output_tokens\":5},\"content\":[{\"type\":\"text\",\"text\":\"a<U+2028>b\"}]}}. JSON.stringify does not escape this character, so it can appear raw in JSONL.",
+     "expected": "The line is parsed as one JSON record, and msg_1 is counted with its tokens and price.",
+     "actual": "Node's readline treats U+2028 and U+2029 as line endings, so the record is split into two invalid JSON fragments. The catch block silently skips both. The answer is missing from the totals, or its tool call or latest usage is lost if the message has other lines."
+    },
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "low",
+     "input": "--until 2026-12-23T18:00:00Z (the documented format) with an answer stamped 2026-12-23T18:00:00.500Z. Also --until 2026-12-23T18:00:00+02:00 with an answer stamped 2026-12-23T17:00:00.000Z.",
+     "expected": "Both answers are excluded, since each is later than its cutoff (the second cutoff is 16:00:00Z).",
+     "actual": "Both answers are counted. In the first case '.' sorts before 'Z', so answers up to 999 ms after the cutoff pass. In the second case the UTC offset is ignored, so answers up to two hours after the cutoff pass."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 6,
+   "cost": 0.0351328,
+   "bugs": [
+    {
+     "title": "\"per answer\" is computed from the total already rounded to cents",
+     "severity": "low",
+     "input": "History with 3 off-peak deepseek-flash answers, each with input_tokens 1000 and output_tokens 2000 (no cache tokens), run with the default table output",
+     "expected": "Each answer costs $0.00135, so 'per answer' shows about $0.0013 or $0.0014 (total $0.00405)",
+     "actual": "summarise() rounds the model's usd to 2 decimals (0.00405 becomes 0), and printTable divides that rounded value, so 'per answer' shows $0.0000. Small non-zero totals are distorted too: one answer costing $0.0060 shows as $0.0100."
+    },
+    {
+     "title": "--until is compared as a string, not as a point in time",
+     "severity": "low",
+     "input": "--until 2026-12-23T18:00:00Z with an assistant entry timestamped 2026-12-23T18:00:00.500Z; or --until 2026-12-23T18:00:00+02:00 (16:00Z) with an entry at 2026-12-23T17:00:00.000Z",
+     "expected": "Both entries are after the cutoff and are excluded",
+     "actual": "Both entries are counted. In the first case '.' sorts before 'Z', so the later timestamp is not greater than the cutoff. In the second case the UTC offset is ignored, so entries up to 2 hours past the cutoff are included."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 7,
+   "cost": 0.0275128,
+   "bugs": [
+    {
+     "title": "--until is compared as a string, so timezone offsets are ignored",
+     "severity": "medium",
+     "input": "--until 2026-12-23T18:00:00+02:00 (16:00 UTC) with an answer at 2026-12-23T17:00:00.000Z",
+     "expected": "The answer is excluded because it came one hour after the cutoff",
+     "actual": "The strings are compared character by character, '17' < '18', so the answer is counted. Negative offsets wrongly drop answers instead."
+    },
+    {
+     "title": "'per answer' is calculated from the total already rounded to cents",
+     "severity": "medium",
+     "input": "One off-peak deepseek-flash answer with 10000 uncached input tokens and 1000 output tokens (real price $0.0021)",
+     "expected": "per answer: $0.0021",
+     "actual": "summarise() rounds usd to 0.00 before printTable divides it, so the table shows $0.0000. With few or cheap answers, the 4-decimal column is wrong, and the price shares and total can be off too."
+    },
+    {
+     "title": "Answers up to 1 second after a cutoff without milliseconds are counted",
+     "severity": "low",
+     "input": "The documented --until 2026-12-23T18:00:00Z with an answer at 2026-12-23T18:00:00.500Z",
+     "expected": "The answer is excluded because it came after the cutoff",
+     "actual": "'.' sorts before 'Z', so '18:00:00.500Z' > '18:00:00Z' is false and the answer is counted"
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 8,
+   "cost": 0.0315328,
+   "bugs": [
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "medium",
+     "input": "--until 2026-12-23T18:00:00+02:00 (= 16:00:00Z) with an answer stamped 2026-12-23T17:00:00.000Z. The same cause affects the documented form: --until 2026-12-23T18:00:00Z with an answer stamped 2026-12-23T18:00:00.500Z.",
+     "expected": "Both answers are after the cutoff and are not counted.",
+     "actual": "Both are counted. \"2026-12-23T17...\" sorts before \"2026-12-23T18...\" regardless of the offset, and \".\" sorts before \"Z\", so answers up to 1 second after a cutoff without milliseconds also pass."
+    },
+    {
+     "title": "Per-answer price is calculated from a total already rounded to cents",
+     "severity": "low",
+     "input": "History with one deepseek-flash answer, off-peak: input_tokens 10000, output_tokens 4000, no cache tokens (real price $0.0039)",
+     "expected": "The 'per answer' column shows $0.0039",
+     "actual": "summarise() rounds the model's usd to 0.00 before printTable() divides it by the answer count, so 'per answer' shows $0.0000. The overall total is likewise the sum of rounded values."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 9,
+   "cost": 0.042052799999999994,
+   "bugs": [
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "medium",
+     "input": "--until 2026-12-23T18:00:00+02:00 (= 16:00Z) with an answer at 2026-12-23T17:30:00.000Z. Also, with the documented format: --until 2026-12-23T18:00:00Z and an answer at 2026-12-23T18:00:00.500Z",
+     "expected": "Both answers are excluded because they are later than the cutoff",
+     "actual": "Both are counted. `entry.timestamp > until` is a lexicographic comparison: the UTC offset is ignored (up to hours of wrong data), and '.' sorts before 'Z', so answers up to 999 ms after a cutoff without milliseconds are included"
+    },
+    {
+     "title": "'per answer' is calculated from a total already rounded to cents",
+     "severity": "medium",
+     "input": "One off-peak deepseek-flash answer with input_tokens 2000 and output_tokens 5000 (real price $0.0033), table output",
+     "expected": "per answer: $0.0033",
+     "actual": "per answer: $0.0000. summarise() rounds usd to 2 decimals (0.0033 -> 0), then printTable divides that rounded value and shows 4 decimals. Low-cost models with few answers show wrong per-answer prices, and the price shares and total use the same rounded values"
+    },
+    {
+     "title": "Answers containing U+2028 or U+2029 are silently dropped",
+     "severity": "low",
+     "input": "A single-line assistant entry in a .jsonl file whose text contains a raw U+2028 character (valid in JSON, and not escaped by JSON.stringify)",
+     "expected": "The entry is parsed, and its answer, tokens and price are counted",
+     "actual": "Node's readline also treats U+2028 and U+2029 as line breaks, so the JSON is split into fragments, JSON.parse fails and the catch skips them. The answer is missing from all totals. If the answer has other intact lines, any tool call or final usage on the split line is lost instead"
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 10,
+   "cost": 0.0341328,
+   "bugs": [
+    {
+     "title": "\"per answer\", \"of price\" and the total are computed from USD already rounded to cents",
+     "severity": "medium",
+     "input": "History with a single claude-opus-5-6 answer: input_tokens 100, output_tokens 180, no cache tokens (true price $0.0040)",
+     "expected": "The table shows \"per answer\" $0.0040 and \"of price\" 100 %",
+     "actual": "summarise() rounds the model's usd to 0.00 before printTable uses it, so the table shows \"per answer\" $0.0000 and \"of price\" 0 %. Larger sums are skewed too: 3 answers totalling $0.0140 show $0.0033 each instead of $0.0047"
+    },
+    {
+     "title": "--until is compared as a string, not as a time",
+     "severity": "low",
+     "input": "--until 2026-12-23T18:00:00Z with an answer stamped 2026-12-23T18:00:00.500Z; or --until 2026-12-23T18:00:00+02:00 with an answer stamped 2026-12-23T17:00:00.000Z",
+     "expected": "Both answers are excluded, because each is later than the cutoff (the second cutoff is 16:00 UTC)",
+     "actual": "Both answers are counted. In the first case '.' sorts before 'Z', so up to 999 ms after the cutoff is included. In the second case the offset is ignored and the cutoff acts as 18:00 UTC, two hours late"
+    }
+   ]
+  }
+ ]
+}

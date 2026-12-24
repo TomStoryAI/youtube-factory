@@ -1,0 +1,463 @@
+{
+  "id": "003",
+  "title": "Claude Code Reads 34,000 Tokens Before You Type",
+  "slug": "claude-code-reads-34-000-tokens-before-you-type",
+  "sourceScript": "episodes/003-claude-code-reads-34-000-tokens-before-you-type/script.md",
+  "script": "episodes/003-claude-code-reads-34-000-tokens-before-you-type/spoken.md",
+  "targetDuration": 35.85,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Claude Code reads thirty-four thousand tokens before you type.",
+      "keywords": [
+        "thirty-four"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "opening": true,
+          "lines": [
+            "34,000 tokens",
+            "before you type"
+          ],
+          "highlightIndex": 0
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.3
+    },
+    {
+      "id": "02",
+      "beat": "The test",
+      "scriptLine": "I sent it three words: reply with OK.",
+      "keywords": [
+        "three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "Reply with OK",
+          "lines": [
+            "My prompt:",
+            "3 words"
+          ],
+          "highlightIndex": 1,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.7
+    },
+    {
+      "id": "03",
+      "beat": "The base",
+      "scriptLine": "Nineteen thousand of that is Claude Code itself.",
+      "keywords": [
+        "nineteen"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            }
+          ],
+          "lines": [
+            "19,000 is",
+            "Claude Code"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8
+    },
+    {
+      "id": "04",
+      "beat": "My part",
+      "scriptLine": "The other fifteen thousand came with my setup.",
+      "keywords": [
+        "fifteen"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "lines": [
+            "15,000 came",
+            "with my setup"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "crates-land",
+          "at": "+0.5",
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Plugins",
+      "scriptLine": "The biggest part: five plugins, almost eight thousand tokens.",
+      "keywords": [
+        "plugins"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 100
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 48
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 44
+            }
+          ],
+          "lines": [
+            "5 plugins:",
+            "almost 8,000"
+          ],
+          "highlightIndex": 1,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "06",
+      "beat": "Unused",
+      "scriptLine": "They bring eighty-seven skills. My three words needed none.",
+      "keywords": [
+        "eighty-seven",
+        "none"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "items": [
+            {
+              "label": "on board",
+              "value": "87 skills",
+              "amount": 100
+            },
+            {
+              "label": "needed",
+              "value": "0",
+              "amount": 0
+            }
+          ],
+          "previous": [
+            {
+              "label": "on board",
+              "value": "-",
+              "amount": 50
+            },
+            {
+              "label": "needed",
+              "value": "-",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "87 skills",
+            "on board. Used: 0"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "07",
+      "beat": "Fair",
+      "scriptLine": "Your context isn't full. But every new chat starts with that load.",
+      "keywords": [
+        "every"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "lines": [
+            "Not full.",
+            "But every chat"
+          ],
+          "highlightIndex": 1,
+          "note": "about 9% of my context window"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "08",
+      "beat": "Look",
+      "scriptLine": "So type slash context, and see what's on board.",
+      "keywords": [
+        "context"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "/context",
+          "lines": [
+            "1. See what",
+            "is on board"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "key-taps",
+          "at": "+0.13",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "Cut",
+      "scriptLine": "Then switch off the plugins this project doesn't need.",
+      "keywords": [
+        "off"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23,
+              "highlight": true
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "lines": [
+            "2. Drop what you",
+            "don't need"
+          ],
+          "highlightIndex": 1,
+          "note": "type /plugin"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "crate-floats",
+          "at": "+1.079",
+          "gainDb": -21
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Result",
+      "scriptLine": "Without them, mine starts twenty-three percent lighter.",
+      "keywords": [
+        "twenty-three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "with 5 plugins",
+              "value": "34,481",
+              "amount": 100
+            },
+            {
+              "label": "without",
+              "value": "26,657",
+              "amount": 77,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "23% lighter",
+            "from the start"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "11",
+      "beat": "Loop",
+      "scriptLine": "What's your number? Post it. And remember:",
+      "keywords": [
+        "number"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "lines": [
+            "Post your",
+            "number"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.7
+    }
+  ],
+  "audio": {
+    "vo": "episodes/003-claude-code-reads-34-000-tokens-before-you-type/work/audio/vo/raw.mp3",
+    "music": "episodes/003-claude-code-reads-34-000-tokens-before-you-type/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/003-claude-code-reads-34-000-tokens-before-you-type/work/audio/sfx"
+  }
+}

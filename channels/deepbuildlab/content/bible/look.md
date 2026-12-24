@@ -55,6 +55,11 @@ keine lila KI-Verläufe.
 | `blueprint` | Linienzeichnung wird zur fertigen Figur | – |
 | `gates` | Pakete fallen in die markierte Röhre, `value` = Liste mit Kommas; ohne `highlight` = offene Frage, beide = Übersicht zum Screenshot | zwei `items` |
 | `repo` | Karte mit GitHub-Repo, Befehl und Ausgabe | `repo`, `command`, `items?` |
+| `cargo` | Kisten so hoch wie ihr Messwert, der Taucher zieht sie; `highlight` = Kiste löst sich | `items` |
+| `reviews` | eine Kachel pro Review mit Zahl der Funde, grün bei 0 | `counts` (höchstens 10) |
+| `terminals` | zwei Terminals, der Taucher bringt die Nachricht hinüber; `highlight` = Absender | zwei `items` |
+
+`opening: true` markiert die erste Szene: Text und Bild stehen ab Frame 0.
 
 Die älteren Szenenarten (`hook`, `statement`, `terminal`, `bars`, `file-tree`, `loop`) sind noch
 im Code, gehören aber zum alten Look und kommen nicht in neue Folgen.

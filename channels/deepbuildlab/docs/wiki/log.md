@@ -1,5 +1,19 @@
 # Log
 
+## 2026-12-24
+
+**Release** Folgen 003, 004 und 005 vom Menschen freigegeben, hochgeladen und in Studio als „Geplant“
+bestätigt, je 19:00: [003](https://www.youtube.com/shorts/9sYzksnJKh8) am 25., [004](https://www.youtube.com/shorts/_gVQOf3C4Zs)
+am 26., [005](https://www.youtube.com/shorts/bpZ8owCvGUk) am 27. Dezember. Offen: Kommentare anpinnen.
+
+**Produktion** Folgen 003 bis 005 (geplant für 25. bis 27. Dezember, je 19:00): Themen, Skripte und
+Look vom Menschen freigegeben, Stimme Marcus aufgenommen. Neue Szenen `cargo`, `reviews`, `terminals`.
+Gelerntes in [Messungen der Folgen 003 bis 005](messungen-folgen-003-005.md).
+
+**Release** Folge 002 „DeepSeek Did 93% of My Work“ hochgeladen und für heute 13:00 geplant (Mensch gab
+Uhrzeit vor): https://www.youtube.com/shorts/llgy2hyydpw. Offen: angepinnter Kommentar mit Repo-Link
+nach dem Start. Anleitung: `wiki/youtube-planen.md`.
+
 ## 2026-12-23
 
 **Produktion** Folge 002: Mensch gab Fassung 3 frei („very nice yeah record it“). Stimme, Sounds und

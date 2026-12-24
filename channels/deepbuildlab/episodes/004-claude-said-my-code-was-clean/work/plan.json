@@ -1,0 +1,343 @@
+{
+  "id": "004",
+  "title": "Claude Said My Code Was Clean",
+  "slug": "claude-said-my-code-was-clean",
+  "sourceScript": "episodes/004-claude-said-my-code-was-clean/script.md",
+  "script": "episodes/004-claude-said-my-code-was-clean/spoken.md",
+  "targetDuration": 38.54,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Claude said my code was clean. Then I asked again.",
+      "keywords": [
+        "clean",
+        "again"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "opening": true,
+          "lines": [
+            "\"Your code",
+            "is clean.\"",
+            "Asked again: 2"
+          ],
+          "highlightIndex": 2,
+          "note": "problems found per review"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "02",
+      "beat": "Same request",
+      "scriptLine": "Same code, same request, a fresh chat every time.",
+      "keywords": [
+        "same",
+        "fresh"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "Review this code.",
+          "lines": [
+            "Same code,",
+            "fresh chat"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "key-taps",
+          "at": "+0.13",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Small file",
+      "scriptLine": "Ten reviews. Seven found nothing. Three did.",
+      "keywords": [
+        "seven",
+        "three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ],
+          "lines": [
+            "10 reviews,",
+            "7 times \"clean\""
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "problems found per review"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4,
+      "sfx": [
+        {
+          "cue": "ten-tiles",
+          "at": "+0.25",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Real file",
+      "scriptLine": "Then I gave it a real tool of mine. It was never clean.",
+      "keywords": [
+        "never"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "counts": [
+            9,
+            8,
+            5,
+            9,
+            7,
+            9,
+            7,
+            7,
+            8,
+            9
+          ],
+          "lines": [
+            "A real tool:",
+            "never clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "05",
+      "beat": "Fix loop",
+      "scriptLine": "So I let it fix everything and asked again. Fourteen of fifteen rounds still found something.",
+      "keywords": [
+        "fourteen"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "counts": [
+            6,
+            3,
+            3,
+            4,
+            2
+          ],
+          "lines": [
+            "Fix. Ask again.",
+            "Still not clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "one run, fixed after every round"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5
+    },
+    {
+      "id": "06",
+      "beat": "The point",
+      "scriptLine": "The AI won't tell you when to stop. You draw the finish line.",
+      "keywords": [
+        "stop",
+        "you"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "route",
+          "lines": [
+            "You draw the",
+            "finish line"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4,
+      "sfx": [
+        {
+          "cue": "line-drawn",
+          "at": "+0.1",
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Rule one",
+      "scriptLine": "First, ask for real bugs only, and allow it to say none.",
+      "keywords": [
+        "real",
+        "none"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "Only real bugs. None is fine.",
+          "lines": [
+            "1. Let it",
+            "say \"none\""
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "08",
+      "beat": "Effect",
+      "scriptLine": "On my tool, that cut eight findings to two. Mostly the same two.",
+      "keywords": [
+        "eight",
+        "two"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "\"list the problems\"",
+              "value": "8",
+              "amount": 100
+            },
+            {
+              "label": "\"only real bugs\"",
+              "value": "2",
+              "amount": 25,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "8 findings",
+            "became 2"
+          ],
+          "highlightIndex": 1,
+          "source": "Median of 10 reviews each"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "09",
+      "beat": "Rule two",
+      "scriptLine": "Second, let the AI find, and let a human decide.",
+      "keywords": [
+        "human"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "AI",
+              "value": "finds, explains, fixes",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "You",
+              "value": "decide, skip, ship",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "2. A human",
+            "decides"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "10",
+      "beat": "Loop",
+      "scriptLine": "So when do you stop? Tell me. Because last time,",
+      "keywords": [
+        "stop"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "lines": [
+            "When do",
+            "you stop?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    }
+  ],
+  "audio": {
+    "vo": "episodes/004-claude-said-my-code-was-clean/work/audio/vo/raw.mp3",
+    "music": "episodes/004-claude-said-my-code-was-clean/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/004-claude-said-my-code-was-clean/work/audio/sfx"
+  }
+}

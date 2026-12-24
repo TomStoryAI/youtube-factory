@@ -1,0 +1,57 @@
+{
+ "measuredAt": "2026-12-24",
+ "cli": "Claude Code 2.1.358",
+ "runsPerSide": 1,
+ "opusAlone": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "checks": "51/51",
+  "costUsd": 0.806,
+  "seconds": 168,
+  "jobs": [
+   {
+    "job": "checkout",
+    "sec": 64,
+    "costUsd": 0.2958658,
+    "turns": 6,
+    "isError": false,
+    "outputTokens": 8582
+   },
+   {
+    "job": "csv",
+    "sec": 29,
+    "costUsd": 0.1514124,
+    "turns": 6,
+    "isError": false,
+    "outputTokens": 3486
+   },
+   {
+    "job": "cron",
+    "sec": 75,
+    "costUsd": 0.3584804,
+    "turns": 7,
+    "isError": false,
+    "outputTokens": 10152
+   }
+  ]
+ },
+ "team": {
+  "builder": {
+   "model": "deepseek-flash",
+   "effort": "max",
+   "checks": "51/51",
+   "costUsd": 0.11,
+   "seconds": 355,
+   "answers": 18,
+   "note": "peak hours, double price"
+  },
+  "reviewer": {
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "costUsd": 0.239,
+   "seconds": 41,
+   "realBugs": "none in use; one failure at the last date JavaScript knows"
+  }
+ },
+ "notCounted": "the main Opus session that relayed the messages; the briefs were identical for both sides"
+}

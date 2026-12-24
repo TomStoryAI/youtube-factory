@@ -20,7 +20,8 @@
   "madeForKids": false,
   "paidPromotion": false,
   "alteredContent": true,
-  "visibility": "public",
+  "visibility": "scheduled",
+  "publishAt": "2026-12-24T13:00:00+01:00",
   "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
   "video": "final.mp4"
 }

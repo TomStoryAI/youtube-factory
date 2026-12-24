@@ -1,0 +1,390 @@
+{
+  "id": "005",
+  "title": "I Made Opus DeepSeek's Boss",
+  "slug": "i-made-opus-deepseek-s-boss",
+  "sourceScript": "episodes/005-i-made-opus-deepseek-s-boss/script.md",
+  "script": "episodes/005-i-made-opus-deepseek-s-boss/spoken.md",
+  "targetDuration": 35.61,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "I made Opus DeepSeek's boss.",
+      "keywords": [
+        "boss"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "opening": true,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "I made Opus",
+            "DeepSeek's boss"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.4
+    },
+    {
+      "id": "02",
+      "beat": "The order",
+      "scriptLine": "Two terminals. Opus sends the job straight into the other one.",
+      "keywords": [
+        "two",
+        "straight"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "Reading BRIEF.md",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Opus sends",
+            "the job"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.5,
+      "sfx": [
+        {
+          "cue": "message-swims",
+          "at": "+1.478",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "The report",
+      "scriptLine": "DeepSeek builds, tests, and writes back what it wasn't sure about.",
+      "keywords": [
+        "back"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Reviewing...",
+              "amount": 50
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built. Unsure about: fractional cents",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "DeepSeek",
+            "reports back"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.7,
+      "sfx": [
+        {
+          "cue": "message-returns",
+          "at": "+1.534",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Quality",
+      "scriptLine": "I hid fifty-one checks. Opus alone passed them all. So did DeepSeek.",
+      "keywords": [
+        "fifty-one",
+        "deepseek"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "51 / 51",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek",
+              "value": "51 / 51",
+              "amount": 100,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "51 hidden checks",
+            "Both: all passed"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.2
+    },
+    {
+      "id": "05",
+      "beat": "Price",
+      "scriptLine": "But Opus cost eighty-one cents. DeepSeek, eleven.",
+      "keywords": [
+        "eighty-one",
+        "eleven"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.11",
+              "amount": 1
+            },
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 7
+            }
+          ],
+          "lines": [
+            "Same score,",
+            "7 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "06",
+      "beat": "The team",
+      "scriptLine": "Add an Opus review, and the team costs thirty-five. Still less than half.",
+      "keywords": [
+        "thirty-five",
+        "half"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek + review",
+              "value": "$0.35",
+              "amount": 43,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "With a boss:",
+            "less than half"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.2
+    },
+    {
+      "id": "07",
+      "beat": "The catch",
+      "scriptLine": "The catch? The team took more than twice as long.",
+      "keywords": [
+        "twice"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "race",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "2:48",
+              "amount": 42,
+              "highlight": true
+            },
+            {
+              "label": "the team",
+              "value": "6:36",
+              "amount": 100
+            }
+          ],
+          "lines": [
+            "The catch:",
+            "twice as slow"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "08",
+      "beat": "The rule",
+      "scriptLine": "So: DeepSeek builds, Opus checks, and you make the last call.",
+      "keywords": [
+        "builds",
+        "checks",
+        "you"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "builds, tests, asks",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Opus",
+              "value": "plans, briefs, reviews",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Cheap hands,",
+            "expensive eyes"
+          ],
+          "highlightIndex": 1,
+          "note": "You make the last call"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8
+    },
+    {
+      "id": "09",
+      "beat": "Take it",
+      "scriptLine": "My launcher for the second terminal is free on GitHub.",
+      "keywords": [
+        "free"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "repo": "TomStoryAI/agent-tools",
+          "command": "deepseek",
+          "lines": [
+            "Get the",
+            "launcher"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "key-taps",
+          "at": "+0.53",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Loop",
+      "scriptLine": "Who does the building for you? Tell me. As for me,",
+      "keywords": [
+        "who"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Who builds",
+            "for you?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    }
+  ],
+  "audio": {
+    "vo": "episodes/005-i-made-opus-deepseek-s-boss/work/audio/vo/raw.mp3",
+    "music": "episodes/005-i-made-opus-deepseek-s-boss/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/005-i-made-opus-deepseek-s-boss/work/audio/sfx"
+  }
+}

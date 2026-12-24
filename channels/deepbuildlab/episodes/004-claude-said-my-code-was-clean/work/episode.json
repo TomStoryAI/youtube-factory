@@ -1,0 +1,335 @@
+{
+  "id": "004",
+  "title": "Claude Said My Code Was Clean",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/004-claude-said-my-code-was-clean/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/004-claude-said-my-code-was-clean/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.374,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "\"Your code",
+            "is clean.\"",
+            "Asked again: 2"
+          ],
+          "highlightIndex": 2,
+          "note": "problems found per review",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "opening": true
+        }
+      }
+    },
+    {
+      "id": "02",
+      "start": 3.374,
+      "end": 6.835,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Same code,",
+            "fresh chat"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "command": "Review this code."
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-claude-said-my-code-was-clean/work/audio/sfx/key-taps.mp3",
+          "at": 3.504,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.835,
+      "end": 10.335,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "10 reviews,",
+            "7 times \"clean\""
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "problems found per review",
+          "counts": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-claude-said-my-code-was-clean/work/audio/sfx/ten-tiles.mp3",
+          "at": 7.085,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 10.335,
+      "end": 14.105,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "A real tool:",
+            "never clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "counts": [
+            9,
+            8,
+            5,
+            9,
+            7,
+            9,
+            7,
+            7,
+            8,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 14.105,
+      "end": 19.951,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "Fix. Ask again.",
+            "Still not clean"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, Opus 5.6, Dec 24, 2026",
+          "note": "one run, fixed after every round",
+          "counts": [
+            6,
+            3,
+            3,
+            4,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 19.951,
+      "end": 23.566,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "route",
+          "lines": [
+            "You draw the",
+            "finish line"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/004-claude-said-my-code-was-clean/work/audio/sfx/line-drawn.mp3",
+          "at": 20.051,
+          "gainDb": -22
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 23.566,
+      "end": 27.335,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "1. Let it",
+            "say \"none\""
+          ],
+          "highlightIndex": 1,
+          "command": "Only real bugs. None is fine."
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 27.335,
+      "end": 31.758,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "8 findings",
+            "became 2"
+          ],
+          "highlightIndex": 1,
+          "source": "Median of 10 reviews each",
+          "items": [
+            {
+              "label": "\"list the problems\"",
+              "value": "8",
+              "amount": 100
+            },
+            {
+              "label": "\"only real bugs\"",
+              "value": "2",
+              "amount": 25,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 31.758,
+      "end": 35.22,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "2. A human",
+            "decides"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "AI",
+              "value": "finds, explains, fixes",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "You",
+              "value": "decide, skip, ship",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "start": 35.22,
+      "end": 37.74,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "When do",
+            "you stop?"
+          ],
+          "highlightIndex": 1,
+          "counts": [
+            0,
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 37.74,
+      "end": 38.54,
+      "loopBack": true,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "reviews",
+          "lines": [
+            "\"Your code",
+            "is clean.\"",
+            "Asked again: 2"
+          ],
+          "highlightIndex": 2,
+          "note": "problems found per review",
+          "counts": [
+            0,
+            0,
+            2
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/004-claude-said-my-code-was-clean/work/captions.json"
+}

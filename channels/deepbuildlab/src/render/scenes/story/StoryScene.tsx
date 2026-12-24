@@ -9,6 +9,7 @@ import { BalanceAct, CoinsAct } from './CompareActs';
 import { Diver } from './Diver';
 import { LogbookAct, RepoAct } from './HistoryActs';
 import { H, Headline, Note, Ocean, ramp, SourceTag, Stage, useSpring } from './ocean';
+import { CargoAct, ReviewsAct, TerminalsAct } from './WorkActs';
 
 type ActProps = SceneProps<StorySceneProps>;
 
@@ -26,6 +27,9 @@ const DEPTH: Record<StorySceneProps['act'], number> = {
   blueprint: 0.3,
   gates: 0.5,
   repo: 0.4,
+  cargo: 0.65,
+  reviews: 0.5,
+  terminals: 0.35,
 };
 
 /**
@@ -36,6 +40,7 @@ const DEPTH: Record<StorySceneProps['act'], number> = {
 export const StoryScene: React.FC<ActProps> = ({ props, durationInFrames }) => {
   const frame = useCurrentFrame();
   const opening =
+    props.opening === true ||
     (props.act === 'dial' && props.fromLevel === undefined) ||
     (props.act === 'balance' && !props.previous);
   const Act = ACTS[props.act];
@@ -607,6 +612,9 @@ const ACTS: Record<StorySceneProps['act'], React.FC<ActProps>> = {
   blueprint: BlueprintAct,
   gates: GatesAct,
   repo: RepoAct,
+  cargo: CargoAct,
+  reviews: ReviewsAct,
+  terminals: TerminalsAct,
 };
 
 export type { StoryItem };

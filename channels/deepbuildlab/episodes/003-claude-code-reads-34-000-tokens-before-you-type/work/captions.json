@@ -1,0 +1,687 @@
+[
+  {
+    "text": "Claude Code reads",
+    "startMs": 111,
+    "endMs": 931,
+    "tokens": [
+      {
+        "text": "Claude",
+        "startMs": 111,
+        "endMs": 291
+      },
+      {
+        "text": "Code",
+        "startMs": 411,
+        "endMs": 531
+      },
+      {
+        "text": "reads",
+        "startMs": 611,
+        "endMs": 851
+      }
+    ]
+  },
+  {
+    "text": "thirty-four thousand tokens",
+    "startMs": 931,
+    "endMs": 2731,
+    "tokens": [
+      {
+        "text": "thirty-four",
+        "startMs": 931,
+        "endMs": 1571
+      },
+      {
+        "text": "thousand",
+        "startMs": 1651,
+        "endMs": 2051
+      },
+      {
+        "text": "tokens",
+        "startMs": 2131,
+        "endMs": 2531
+      }
+    ]
+  },
+  {
+    "text": "before you type.",
+    "startMs": 2731,
+    "endMs": 4024,
+    "tokens": [
+      {
+        "text": "before",
+        "startMs": 2731,
+        "endMs": 2931
+      },
+      {
+        "text": "you",
+        "startMs": 3011,
+        "endMs": 3091
+      },
+      {
+        "text": "type.",
+        "startMs": 3251,
+        "endMs": 3651
+      }
+    ]
+  },
+  {
+    "text": "I sent it",
+    "startMs": 4024,
+    "endMs": 4451,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 4024,
+        "endMs": 4051
+      },
+      {
+        "text": "sent",
+        "startMs": 4131,
+        "endMs": 4211
+      },
+      {
+        "text": "it",
+        "startMs": 4291,
+        "endMs": 4371
+      }
+    ]
+  },
+  {
+    "text": "three words:",
+    "startMs": 4451,
+    "endMs": 5571,
+    "tokens": [
+      {
+        "text": "three",
+        "startMs": 4451,
+        "endMs": 4691
+      },
+      {
+        "text": "words:",
+        "startMs": 4851,
+        "endMs": 5331
+      }
+    ]
+  },
+  {
+    "text": "reply with OK.",
+    "startMs": 5571,
+    "endMs": 7051,
+    "tokens": [
+      {
+        "text": "reply",
+        "startMs": 5571,
+        "endMs": 5811
+      },
+      {
+        "text": "with",
+        "startMs": 5931,
+        "endMs": 6051
+      },
+      {
+        "text": "OK.",
+        "startMs": 6131,
+        "endMs": 7011
+      }
+    ]
+  },
+  {
+    "text": "Nineteen thousand of that",
+    "startMs": 7051,
+    "endMs": 8371,
+    "tokens": [
+      {
+        "text": "Nineteen",
+        "startMs": 7051,
+        "endMs": 7571
+      },
+      {
+        "text": "thousand",
+        "startMs": 7651,
+        "endMs": 7971
+      },
+      {
+        "text": "of",
+        "startMs": 8011,
+        "endMs": 8051
+      },
+      {
+        "text": "that",
+        "startMs": 8131,
+        "endMs": 8291
+      }
+    ]
+  },
+  {
+    "text": "is Claude Code itself.",
+    "startMs": 8371,
+    "endMs": 9931,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 8371,
+        "endMs": 8451
+      },
+      {
+        "text": "Claude",
+        "startMs": 8531,
+        "endMs": 8771
+      },
+      {
+        "text": "Code",
+        "startMs": 8851,
+        "endMs": 8931
+      },
+      {
+        "text": "itself.",
+        "startMs": 9011,
+        "endMs": 9891
+      }
+    ]
+  },
+  {
+    "text": "The other fifteen thousand",
+    "startMs": 9931,
+    "endMs": 11011,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 9931,
+        "endMs": 9971
+      },
+      {
+        "text": "other",
+        "startMs": 10091,
+        "endMs": 10211
+      },
+      {
+        "text": "fifteen",
+        "startMs": 10264,
+        "endMs": 10451
+      },
+      {
+        "text": "thousand",
+        "startMs": 10611,
+        "endMs": 10931
+      }
+    ]
+  },
+  {
+    "text": "came with my setup.",
+    "startMs": 11011,
+    "endMs": 12251,
+    "tokens": [
+      {
+        "text": "came",
+        "startMs": 11011,
+        "endMs": 11091
+      },
+      {
+        "text": "with",
+        "startMs": 11171,
+        "endMs": 11251
+      },
+      {
+        "text": "my",
+        "startMs": 11331,
+        "endMs": 11411
+      },
+      {
+        "text": "setup.",
+        "startMs": 11611,
+        "endMs": 12211
+      }
+    ]
+  },
+  {
+    "text": "The biggest part:",
+    "startMs": 12251,
+    "endMs": 13331,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 12251,
+        "endMs": 12291
+      },
+      {
+        "text": "biggest",
+        "startMs": 12371,
+        "endMs": 12611
+      },
+      {
+        "text": "part:",
+        "startMs": 12731,
+        "endMs": 13251
+      }
+    ]
+  },
+  {
+    "text": "five plugins, almost",
+    "startMs": 13331,
+    "endMs": 14771,
+    "tokens": [
+      {
+        "text": "five",
+        "startMs": 13331,
+        "endMs": 13571
+      },
+      {
+        "text": "plugins,",
+        "startMs": 13651,
+        "endMs": 14291
+      },
+      {
+        "text": "almost",
+        "startMs": 14491,
+        "endMs": 14691
+      }
+    ]
+  },
+  {
+    "text": "eight thousand tokens.",
+    "startMs": 14771,
+    "endMs": 16451,
+    "tokens": [
+      {
+        "text": "eight",
+        "startMs": 14771,
+        "endMs": 14931
+      },
+      {
+        "text": "thousand",
+        "startMs": 15091,
+        "endMs": 15491
+      },
+      {
+        "text": "tokens.",
+        "startMs": 15731,
+        "endMs": 16371
+      }
+    ]
+  },
+  {
+    "text": "They bring eighty-seven skills.",
+    "startMs": 16451,
+    "endMs": 18611,
+    "tokens": [
+      {
+        "text": "They",
+        "startMs": 16451,
+        "endMs": 16611
+      },
+      {
+        "text": "bring",
+        "startMs": 16771,
+        "endMs": 16931
+      },
+      {
+        "text": "eighty-seven",
+        "startMs": 17011,
+        "endMs": 17571
+      },
+      {
+        "text": "skills.",
+        "startMs": 18011,
+        "endMs": 18531
+      }
+    ]
+  },
+  {
+    "text": "My three words",
+    "startMs": 18611,
+    "endMs": 19411,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 18611,
+        "endMs": 18691
+      },
+      {
+        "text": "three",
+        "startMs": 18771,
+        "endMs": 18851
+      },
+      {
+        "text": "words",
+        "startMs": 18931,
+        "endMs": 19331
+      }
+    ]
+  },
+  {
+    "text": "needed none.",
+    "startMs": 19411,
+    "endMs": 20531,
+    "tokens": [
+      {
+        "text": "needed",
+        "startMs": 19411,
+        "endMs": 19651
+      },
+      {
+        "text": "none.",
+        "startMs": 19731,
+        "endMs": 20451
+      }
+    ]
+  },
+  {
+    "text": "Your context isn't full.",
+    "startMs": 20531,
+    "endMs": 22251,
+    "tokens": [
+      {
+        "text": "Your",
+        "startMs": 20531,
+        "endMs": 20611
+      },
+      {
+        "text": "context",
+        "startMs": 20691,
+        "endMs": 21171
+      },
+      {
+        "text": "isn't",
+        "startMs": 21251,
+        "endMs": 21491
+      },
+      {
+        "text": "full.",
+        "startMs": 21571,
+        "endMs": 22131
+      }
+    ]
+  },
+  {
+    "text": "But every new chat",
+    "startMs": 22251,
+    "endMs": 23331,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 22251,
+        "endMs": 22371
+      },
+      {
+        "text": "every",
+        "startMs": 22451,
+        "endMs": 22691
+      },
+      {
+        "text": "new",
+        "startMs": 22771,
+        "endMs": 22931
+      },
+      {
+        "text": "chat",
+        "startMs": 23091,
+        "endMs": 23251
+      }
+    ]
+  },
+  {
+    "text": "starts with that load.",
+    "startMs": 23331,
+    "endMs": 24611,
+    "tokens": [
+      {
+        "text": "starts",
+        "startMs": 23331,
+        "endMs": 23571
+      },
+      {
+        "text": "with",
+        "startMs": 23651,
+        "endMs": 23731
+      },
+      {
+        "text": "that",
+        "startMs": 23811,
+        "endMs": 23891
+      },
+      {
+        "text": "load.",
+        "startMs": 23971,
+        "endMs": 24531
+      }
+    ]
+  },
+  {
+    "text": "So type slash",
+    "startMs": 24611,
+    "endMs": 25491,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 24611,
+        "endMs": 24691
+      },
+      {
+        "text": "type",
+        "startMs": 24811,
+        "endMs": 24931
+      },
+      {
+        "text": "slash",
+        "startMs": 25091,
+        "endMs": 25411
+      }
+    ]
+  },
+  {
+    "text": "context, and see",
+    "startMs": 25491,
+    "endMs": 26451,
+    "tokens": [
+      {
+        "text": "context,",
+        "startMs": 25491,
+        "endMs": 26131
+      },
+      {
+        "text": "and",
+        "startMs": 26211,
+        "endMs": 26291
+      },
+      {
+        "text": "see",
+        "startMs": 26331,
+        "endMs": 26371
+      }
+    ]
+  },
+  {
+    "text": "what's on board.",
+    "startMs": 26451,
+    "endMs": 27531,
+    "tokens": [
+      {
+        "text": "what's",
+        "startMs": 26451,
+        "endMs": 26611
+      },
+      {
+        "text": "on",
+        "startMs": 26691,
+        "endMs": 26771
+      },
+      {
+        "text": "board.",
+        "startMs": 26891,
+        "endMs": 27411
+      }
+    ]
+  },
+  {
+    "text": "Then switch off",
+    "startMs": 27531,
+    "endMs": 28211,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 27531,
+        "endMs": 27651
+      },
+      {
+        "text": "switch",
+        "startMs": 27731,
+        "endMs": 27971
+      },
+      {
+        "text": "off",
+        "startMs": 28051,
+        "endMs": 28131
+      }
+    ]
+  },
+  {
+    "text": "the plugins this",
+    "startMs": 28211,
+    "endMs": 29051,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 28211,
+        "endMs": 28291
+      },
+      {
+        "text": "plugins",
+        "startMs": 28451,
+        "endMs": 28611
+      },
+      {
+        "text": "this",
+        "startMs": 28691,
+        "endMs": 28851
+      }
+    ]
+  },
+  {
+    "text": "project doesn't need.",
+    "startMs": 29051,
+    "endMs": 30371,
+    "tokens": [
+      {
+        "text": "project",
+        "startMs": 29051,
+        "endMs": 29251
+      },
+      {
+        "text": "doesn't",
+        "startMs": 29331,
+        "endMs": 29571
+      },
+      {
+        "text": "need.",
+        "startMs": 29691,
+        "endMs": 30211
+      }
+    ]
+  },
+  {
+    "text": "Without them, mine starts",
+    "startMs": 30371,
+    "endMs": 31491,
+    "tokens": [
+      {
+        "text": "Without",
+        "startMs": 30371,
+        "endMs": 30531
+      },
+      {
+        "text": "them,",
+        "startMs": 30611,
+        "endMs": 30851
+      },
+      {
+        "text": "mine",
+        "startMs": 30931,
+        "endMs": 31091
+      },
+      {
+        "text": "starts",
+        "startMs": 31251,
+        "endMs": 31411
+      }
+    ]
+  },
+  {
+    "text": "twenty-three percent lighter.",
+    "startMs": 31491,
+    "endMs": 33171,
+    "tokens": [
+      {
+        "text": "twenty-three",
+        "startMs": 31491,
+        "endMs": 31891
+      },
+      {
+        "text": "percent",
+        "startMs": 32051,
+        "endMs": 32291
+      },
+      {
+        "text": "lighter.",
+        "startMs": 32371,
+        "endMs": 33091
+      }
+    ]
+  },
+  {
+    "text": "What's your number?",
+    "startMs": 33171,
+    "endMs": 34171,
+    "tokens": [
+      {
+        "text": "What's",
+        "startMs": 33171,
+        "endMs": 33291
+      },
+      {
+        "text": "your",
+        "startMs": 33331,
+        "endMs": 33411
+      },
+      {
+        "text": "number?",
+        "startMs": 33491,
+        "endMs": 34051
+      }
+    ]
+  },
+  {
+    "text": "Post it.",
+    "startMs": 34171,
+    "endMs": 34811,
+    "tokens": [
+      {
+        "text": "Post",
+        "startMs": 34171,
+        "endMs": 34291
+      },
+      {
+        "text": "it.",
+        "startMs": 34371,
+        "endMs": 34771
+      }
+    ]
+  },
+  {
+    "text": "And remember:",
+    "startMs": 34811,
+    "endMs": 35651,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 34811,
+        "endMs": 34851
+      },
+      {
+        "text": "remember:",
+        "startMs": 35091,
+        "endMs": 35651
+      }
+    ]
+  }
+]

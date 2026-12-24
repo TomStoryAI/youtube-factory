@@ -1,0 +1,745 @@
+[
+  {
+    "text": "I made Opus",
+    "startMs": 47,
+    "endMs": 927,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 47,
+        "endMs": 207
+      },
+      {
+        "text": "made",
+        "startMs": 327,
+        "endMs": 447
+      },
+      {
+        "text": "Opus",
+        "startMs": 527,
+        "endMs": 847
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek's boss.",
+    "startMs": 927,
+    "endMs": 2447,
+    "tokens": [
+      {
+        "text": "DeepSeek's",
+        "startMs": 927,
+        "endMs": 1487
+      },
+      {
+        "text": "boss.",
+        "startMs": 1727,
+        "endMs": 2167
+      }
+    ]
+  },
+  {
+    "text": "Two terminals.",
+    "startMs": 2447,
+    "endMs": 3487,
+    "tokens": [
+      {
+        "text": "Two",
+        "startMs": 2447,
+        "endMs": 2527
+      },
+      {
+        "text": "terminals.",
+        "startMs": 2607,
+        "endMs": 3327
+      }
+    ]
+  },
+  {
+    "text": "Opus sends the",
+    "startMs": 3487,
+    "endMs": 4287,
+    "tokens": [
+      {
+        "text": "Opus",
+        "startMs": 3487,
+        "endMs": 3727
+      },
+      {
+        "text": "sends",
+        "startMs": 3807,
+        "endMs": 3967
+      },
+      {
+        "text": "the",
+        "startMs": 4047,
+        "endMs": 4127
+      }
+    ]
+  },
+  {
+    "text": "job straight into",
+    "startMs": 4287,
+    "endMs": 5127,
+    "tokens": [
+      {
+        "text": "job",
+        "startMs": 4287,
+        "endMs": 4447
+      },
+      {
+        "text": "straight",
+        "startMs": 4527,
+        "endMs": 4847
+      },
+      {
+        "text": "into",
+        "startMs": 4927,
+        "endMs": 5087
+      }
+    ]
+  },
+  {
+    "text": "the other one.",
+    "startMs": 5127,
+    "endMs": 5967,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 5127,
+        "endMs": 5167
+      },
+      {
+        "text": "other",
+        "startMs": 5247,
+        "endMs": 5407
+      },
+      {
+        "text": "one.",
+        "startMs": 5487,
+        "endMs": 5887
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek builds, tests, and",
+    "startMs": 5967,
+    "endMs": 7847,
+    "tokens": [
+      {
+        "text": "DeepSeek",
+        "startMs": 5967,
+        "endMs": 6367
+      },
+      {
+        "text": "builds,",
+        "startMs": 6447,
+        "endMs": 7047
+      },
+      {
+        "text": "tests,",
+        "startMs": 7087,
+        "endMs": 7527
+      },
+      {
+        "text": "and",
+        "startMs": 7567,
+        "endMs": 7727
+      }
+    ]
+  },
+  {
+    "text": "writes back what",
+    "startMs": 7847,
+    "endMs": 8367,
+    "tokens": [
+      {
+        "text": "writes",
+        "startMs": 7847,
+        "endMs": 7967
+      },
+      {
+        "text": "back",
+        "startMs": 8047,
+        "endMs": 8207
+      },
+      {
+        "text": "what",
+        "startMs": 8247,
+        "endMs": 8287
+      }
+    ]
+  },
+  {
+    "text": "it wasn't sure about.",
+    "startMs": 8367,
+    "endMs": 9620,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 8367,
+        "endMs": 8447
+      },
+      {
+        "text": "wasn't",
+        "startMs": 8487,
+        "endMs": 8687
+      },
+      {
+        "text": "sure",
+        "startMs": 8767,
+        "endMs": 8847
+      },
+      {
+        "text": "about.",
+        "startMs": 8927,
+        "endMs": 9594
+      }
+    ]
+  },
+  {
+    "text": "I hid fifty-one checks.",
+    "startMs": 9620,
+    "endMs": 11434,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 9620,
+        "endMs": 9647
+      },
+      {
+        "text": "hid",
+        "startMs": 9727,
+        "endMs": 9967
+      },
+      {
+        "text": "fifty-one",
+        "startMs": 10047,
+        "endMs": 10607
+      },
+      {
+        "text": "checks.",
+        "startMs": 10967,
+        "endMs": 11380
+      }
+    ]
+  },
+  {
+    "text": "Opus alone passed",
+    "startMs": 11434,
+    "endMs": 12447,
+    "tokens": [
+      {
+        "text": "Opus",
+        "startMs": 11434,
+        "endMs": 11647
+      },
+      {
+        "text": "alone",
+        "startMs": 11887,
+        "endMs": 12127
+      },
+      {
+        "text": "passed",
+        "startMs": 12247,
+        "endMs": 12367
+      }
+    ]
+  },
+  {
+    "text": "them all.",
+    "startMs": 12447,
+    "endMs": 13220,
+    "tokens": [
+      {
+        "text": "them",
+        "startMs": 12447,
+        "endMs": 12527
+      },
+      {
+        "text": "all.",
+        "startMs": 12607,
+        "endMs": 13194
+      }
+    ]
+  },
+  {
+    "text": "So did DeepSeek.",
+    "startMs": 13220,
+    "endMs": 14561,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 13220,
+        "endMs": 13247
+      },
+      {
+        "text": "did",
+        "startMs": 13327,
+        "endMs": 13407
+      },
+      {
+        "text": "DeepSeek.",
+        "startMs": 13487,
+        "endMs": 14287
+      }
+    ]
+  },
+  {
+    "text": "But Opus cost",
+    "startMs": 14561,
+    "endMs": 15407,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 14561,
+        "endMs": 14607
+      },
+      {
+        "text": "Opus",
+        "startMs": 14687,
+        "endMs": 15007
+      },
+      {
+        "text": "cost",
+        "startMs": 15167,
+        "endMs": 15327
+      }
+    ]
+  },
+  {
+    "text": "eighty-one cents.",
+    "startMs": 15407,
+    "endMs": 16527,
+    "tokens": [
+      {
+        "text": "eighty-one",
+        "startMs": 15407,
+        "endMs": 15807
+      },
+      {
+        "text": "cents.",
+        "startMs": 16127,
+        "endMs": 16487
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek, eleven.",
+    "startMs": 16527,
+    "endMs": 18264,
+    "tokens": [
+      {
+        "text": "DeepSeek,",
+        "startMs": 16527,
+        "endMs": 17247
+      },
+      {
+        "text": "eleven.",
+        "startMs": 17367,
+        "endMs": 18127
+      }
+    ]
+  },
+  {
+    "text": "Add an Opus",
+    "startMs": 18264,
+    "endMs": 18767,
+    "tokens": [
+      {
+        "text": "Add",
+        "startMs": 18264,
+        "endMs": 18287
+      },
+      {
+        "text": "an",
+        "startMs": 18367,
+        "endMs": 18447
+      },
+      {
+        "text": "Opus",
+        "startMs": 18527,
+        "endMs": 18687
+      }
+    ]
+  },
+  {
+    "text": "review, and the",
+    "startMs": 18767,
+    "endMs": 19567,
+    "tokens": [
+      {
+        "text": "review,",
+        "startMs": 18767,
+        "endMs": 19287
+      },
+      {
+        "text": "and",
+        "startMs": 19327,
+        "endMs": 19407
+      },
+      {
+        "text": "the",
+        "startMs": 19447,
+        "endMs": 19487
+      }
+    ]
+  },
+  {
+    "text": "team costs thirty-five.",
+    "startMs": 19567,
+    "endMs": 21247,
+    "tokens": [
+      {
+        "text": "team",
+        "startMs": 19567,
+        "endMs": 19807
+      },
+      {
+        "text": "costs",
+        "startMs": 19967,
+        "endMs": 20207
+      },
+      {
+        "text": "thirty-five.",
+        "startMs": 20287,
+        "endMs": 21207
+      }
+    ]
+  },
+  {
+    "text": "Still less than half.",
+    "startMs": 21247,
+    "endMs": 22527,
+    "tokens": [
+      {
+        "text": "Still",
+        "startMs": 21247,
+        "endMs": 21407
+      },
+      {
+        "text": "less",
+        "startMs": 21487,
+        "endMs": 21647
+      },
+      {
+        "text": "than",
+        "startMs": 21727,
+        "endMs": 21807
+      },
+      {
+        "text": "half.",
+        "startMs": 21967,
+        "endMs": 22447
+      }
+    ]
+  },
+  {
+    "text": "The catch?",
+    "startMs": 22527,
+    "endMs": 23367,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 22527,
+        "endMs": 22607
+      },
+      {
+        "text": "catch?",
+        "startMs": 22807,
+        "endMs": 23327
+      }
+    ]
+  },
+  {
+    "text": "The team took more",
+    "startMs": 23367,
+    "endMs": 24167,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 23367,
+        "endMs": 23407
+      },
+      {
+        "text": "team",
+        "startMs": 23487,
+        "endMs": 23727
+      },
+      {
+        "text": "took",
+        "startMs": 23807,
+        "endMs": 23887
+      },
+      {
+        "text": "more",
+        "startMs": 23967,
+        "endMs": 24047
+      }
+    ]
+  },
+  {
+    "text": "than twice as long.",
+    "startMs": 24167,
+    "endMs": 25567,
+    "tokens": [
+      {
+        "text": "than",
+        "startMs": 24167,
+        "endMs": 24287
+      },
+      {
+        "text": "twice",
+        "startMs": 24367,
+        "endMs": 24607
+      },
+      {
+        "text": "as",
+        "startMs": 24687,
+        "endMs": 24767
+      },
+      {
+        "text": "long.",
+        "startMs": 24847,
+        "endMs": 25487
+      }
+    ]
+  },
+  {
+    "text": "So:",
+    "startMs": 25567,
+    "endMs": 26167,
+    "tokens": [
+      {
+        "text": "So:",
+        "startMs": 25567,
+        "endMs": 26047
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek builds, Opus",
+    "startMs": 26167,
+    "endMs": 27687,
+    "tokens": [
+      {
+        "text": "DeepSeek",
+        "startMs": 26167,
+        "endMs": 26447
+      },
+      {
+        "text": "builds,",
+        "startMs": 26527,
+        "endMs": 27087
+      },
+      {
+        "text": "Opus",
+        "startMs": 27167,
+        "endMs": 27487
+      }
+    ]
+  },
+  {
+    "text": "checks, and you make",
+    "startMs": 27687,
+    "endMs": 28807,
+    "tokens": [
+      {
+        "text": "checks,",
+        "startMs": 27687,
+        "endMs": 28047
+      },
+      {
+        "text": "and",
+        "startMs": 28167,
+        "endMs": 28287
+      },
+      {
+        "text": "you",
+        "startMs": 28367,
+        "endMs": 28607
+      },
+      {
+        "text": "make",
+        "startMs": 28687,
+        "endMs": 28767
+      }
+    ]
+  },
+  {
+    "text": "the last call.",
+    "startMs": 28807,
+    "endMs": 29887,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 28807,
+        "endMs": 28847
+      },
+      {
+        "text": "last",
+        "startMs": 28927,
+        "endMs": 29167
+      },
+      {
+        "text": "call.",
+        "startMs": 29287,
+        "endMs": 29807
+      }
+    ]
+  },
+  {
+    "text": "My launcher for",
+    "startMs": 29887,
+    "endMs": 30407,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 29887,
+        "endMs": 29967
+      },
+      {
+        "text": "launcher",
+        "startMs": 30127,
+        "endMs": 30287
+      },
+      {
+        "text": "for",
+        "startMs": 30327,
+        "endMs": 30367
+      }
+    ]
+  },
+  {
+    "text": "the second terminal is",
+    "startMs": 30407,
+    "endMs": 31407,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 30407,
+        "endMs": 30447
+      },
+      {
+        "text": "second",
+        "startMs": 30527,
+        "endMs": 30767
+      },
+      {
+        "text": "terminal",
+        "startMs": 30967,
+        "endMs": 31167
+      },
+      {
+        "text": "is",
+        "startMs": 31247,
+        "endMs": 31327
+      }
+    ]
+  },
+  {
+    "text": "free on GitHub.",
+    "startMs": 31407,
+    "endMs": 32554,
+    "tokens": [
+      {
+        "text": "free",
+        "startMs": 31407,
+        "endMs": 31567
+      },
+      {
+        "text": "on",
+        "startMs": 31647,
+        "endMs": 31807
+      },
+      {
+        "text": "GitHub.",
+        "startMs": 32127,
+        "endMs": 32500
+      }
+    ]
+  },
+  {
+    "text": "Who does the",
+    "startMs": 32554,
+    "endMs": 33007,
+    "tokens": [
+      {
+        "text": "Who",
+        "startMs": 32554,
+        "endMs": 32607
+      },
+      {
+        "text": "does",
+        "startMs": 32687,
+        "endMs": 32767
+      },
+      {
+        "text": "the",
+        "startMs": 32807,
+        "endMs": 32847
+      }
+    ]
+  },
+  {
+    "text": "building for you?",
+    "startMs": 33007,
+    "endMs": 33914,
+    "tokens": [
+      {
+        "text": "building",
+        "startMs": 33007,
+        "endMs": 33167
+      },
+      {
+        "text": "for",
+        "startMs": 33247,
+        "endMs": 33327
+      },
+      {
+        "text": "you?",
+        "startMs": 33407,
+        "endMs": 33860
+      }
+    ]
+  },
+  {
+    "text": "Tell me.",
+    "startMs": 33914,
+    "endMs": 34527,
+    "tokens": [
+      {
+        "text": "Tell",
+        "startMs": 33914,
+        "endMs": 33967
+      },
+      {
+        "text": "me.",
+        "startMs": 34207,
+        "endMs": 34487
+      }
+    ]
+  },
+  {
+    "text": "As for me,",
+    "startMs": 34527,
+    "endMs": 35407,
+    "tokens": [
+      {
+        "text": "As",
+        "startMs": 34527,
+        "endMs": 34607
+      },
+      {
+        "text": "for",
+        "startMs": 34687,
+        "endMs": 34767
+      },
+      {
+        "text": "me,",
+        "startMs": 34847,
+        "endMs": 35407
+      }
+    ]
+  }
+]

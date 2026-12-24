@@ -35,7 +35,9 @@ const SLOTS = [7, 6, 5, 4, 3, 2, 1].flatMap((size, row) =>
 );
 const PIECES = 30;
 const piecesFor = (item: StoryItem) =>
-  Math.max(1, Math.min(SLOTS.length, Math.round((item.amount / 100) * PIECES)));
+  item.amount === 0
+    ? 0
+    : Math.max(1, Math.min(SLOTS.length, Math.round((item.amount / 100) * PIECES)));
 
 const BEAM = { cx: 515, cy: 1010, half: 300, hang: 250 };
 const beamAngle = ([left, right]: StoryItem[]) => ((right.amount - left.amount) / 100) * 15;

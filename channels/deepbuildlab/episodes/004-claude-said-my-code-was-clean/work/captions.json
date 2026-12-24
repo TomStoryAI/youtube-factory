@@ -1,0 +1,819 @@
+[
+  {
+    "text": "Claude said my",
+    "startMs": 85,
+    "endMs": 643,
+    "tokens": [
+      {
+        "text": "Claude",
+        "startMs": 85,
+        "endMs": 258
+      },
+      {
+        "text": "said",
+        "startMs": 335,
+        "endMs": 412
+      },
+      {
+        "text": "my",
+        "startMs": 489,
+        "endMs": 566
+      }
+    ]
+  },
+  {
+    "text": "code was clean.",
+    "startMs": 643,
+    "endMs": 1951,
+    "tokens": [
+      {
+        "text": "code",
+        "startMs": 643,
+        "endMs": 797
+      },
+      {
+        "text": "was",
+        "startMs": 874,
+        "endMs": 951
+      },
+      {
+        "text": "clean.",
+        "startMs": 1028,
+        "endMs": 1681
+      }
+    ]
+  },
+  {
+    "text": "Then I asked again.",
+    "startMs": 1951,
+    "endMs": 3374,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 1951,
+        "endMs": 2105
+      },
+      {
+        "text": "I",
+        "startMs": 2181,
+        "endMs": 2220
+      },
+      {
+        "text": "asked",
+        "startMs": 2258,
+        "endMs": 2412
+      },
+      {
+        "text": "again.",
+        "startMs": 2605,
+        "endMs": 2989
+      }
+    ]
+  },
+  {
+    "text": "Same code, same",
+    "startMs": 3374,
+    "endMs": 4258,
+    "tokens": [
+      {
+        "text": "Same",
+        "startMs": 3374,
+        "endMs": 3412
+      },
+      {
+        "text": "code,",
+        "startMs": 3489,
+        "endMs": 3951
+      },
+      {
+        "text": "same",
+        "startMs": 4028,
+        "endMs": 4181
+      }
+    ]
+  },
+  {
+    "text": "request, a fresh",
+    "startMs": 4258,
+    "endMs": 5412,
+    "tokens": [
+      {
+        "text": "request,",
+        "startMs": 4258,
+        "endMs": 4874
+      },
+      {
+        "text": "a",
+        "startMs": 4951,
+        "endMs": 5028
+      },
+      {
+        "text": "fresh",
+        "startMs": 5181,
+        "endMs": 5335
+      }
+    ]
+  },
+  {
+    "text": "chat every time.",
+    "startMs": 5412,
+    "endMs": 6835,
+    "tokens": [
+      {
+        "text": "chat",
+        "startMs": 5412,
+        "endMs": 5720
+      },
+      {
+        "text": "every",
+        "startMs": 5797,
+        "endMs": 6028
+      },
+      {
+        "text": "time.",
+        "startMs": 6181,
+        "endMs": 6720
+      }
+    ]
+  },
+  {
+    "text": "Ten reviews.",
+    "startMs": 6835,
+    "endMs": 7951,
+    "tokens": [
+      {
+        "text": "Ten",
+        "startMs": 6835,
+        "endMs": 6951
+      },
+      {
+        "text": "reviews.",
+        "startMs": 7220,
+        "endMs": 7797
+      }
+    ]
+  },
+  {
+    "text": "Seven found nothing.",
+    "startMs": 7951,
+    "endMs": 9374,
+    "tokens": [
+      {
+        "text": "Seven",
+        "startMs": 7951,
+        "endMs": 8105
+      },
+      {
+        "text": "found",
+        "startMs": 8181,
+        "endMs": 8412
+      },
+      {
+        "text": "nothing.",
+        "startMs": 8489,
+        "endMs": 9258
+      }
+    ]
+  },
+  {
+    "text": "Three did.",
+    "startMs": 9374,
+    "endMs": 10335,
+    "tokens": [
+      {
+        "text": "Three",
+        "startMs": 9374,
+        "endMs": 9489
+      },
+      {
+        "text": "did.",
+        "startMs": 9566,
+        "endMs": 10258
+      }
+    ]
+  },
+  {
+    "text": "Then I gave",
+    "startMs": 10335,
+    "endMs": 10989,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 10335,
+        "endMs": 10643
+      },
+      {
+        "text": "I",
+        "startMs": 10720,
+        "endMs": 10797
+      },
+      {
+        "text": "gave",
+        "startMs": 10848,
+        "endMs": 10951
+      }
+    ]
+  },
+  {
+    "text": "it a real",
+    "startMs": 10989,
+    "endMs": 11566,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 10989,
+        "endMs": 11028
+      },
+      {
+        "text": "a",
+        "startMs": 11105,
+        "endMs": 11181
+      },
+      {
+        "text": "real",
+        "startMs": 11258,
+        "endMs": 11489
+      }
+    ]
+  },
+  {
+    "text": "tool of mine.",
+    "startMs": 11566,
+    "endMs": 12566,
+    "tokens": [
+      {
+        "text": "tool",
+        "startMs": 11566,
+        "endMs": 11643
+      },
+      {
+        "text": "of",
+        "startMs": 11720,
+        "endMs": 11797
+      },
+      {
+        "text": "mine.",
+        "startMs": 11951,
+        "endMs": 12489
+      }
+    ]
+  },
+  {
+    "text": "It was never clean.",
+    "startMs": 12566,
+    "endMs": 14105,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 12566,
+        "endMs": 12720
+      },
+      {
+        "text": "was",
+        "startMs": 12835,
+        "endMs": 12951
+      },
+      {
+        "text": "never",
+        "startMs": 13066,
+        "endMs": 13181
+      },
+      {
+        "text": "clean.",
+        "startMs": 13258,
+        "endMs": 14028
+      }
+    ]
+  },
+  {
+    "text": "So I let",
+    "startMs": 14105,
+    "endMs": 14643,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 14105,
+        "endMs": 14335
+      },
+      {
+        "text": "I",
+        "startMs": 14489,
+        "endMs": 14515
+      },
+      {
+        "text": "let",
+        "startMs": 14540,
+        "endMs": 14566
+      }
+    ]
+  },
+  {
+    "text": "it fix everything",
+    "startMs": 14643,
+    "endMs": 15643,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 14643,
+        "endMs": 14720
+      },
+      {
+        "text": "fix",
+        "startMs": 14797,
+        "endMs": 15028
+      },
+      {
+        "text": "everything",
+        "startMs": 15105,
+        "endMs": 15566
+      }
+    ]
+  },
+  {
+    "text": "and asked again.",
+    "startMs": 15643,
+    "endMs": 16874,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 15643,
+        "endMs": 15720
+      },
+      {
+        "text": "asked",
+        "startMs": 15797,
+        "endMs": 15951
+      },
+      {
+        "text": "again.",
+        "startMs": 16143,
+        "endMs": 16797
+      }
+    ]
+  },
+  {
+    "text": "Fourteen of fifteen rounds",
+    "startMs": 16874,
+    "endMs": 18643,
+    "tokens": [
+      {
+        "text": "Fourteen",
+        "startMs": 16874,
+        "endMs": 17258
+      },
+      {
+        "text": "of",
+        "startMs": 17335,
+        "endMs": 17489
+      },
+      {
+        "text": "fifteen",
+        "startMs": 17528,
+        "endMs": 17874
+      },
+      {
+        "text": "rounds",
+        "startMs": 17951,
+        "endMs": 18489
+      }
+    ]
+  },
+  {
+    "text": "still found something.",
+    "startMs": 18643,
+    "endMs": 19951,
+    "tokens": [
+      {
+        "text": "still",
+        "startMs": 18643,
+        "endMs": 18797
+      },
+      {
+        "text": "found",
+        "startMs": 18874,
+        "endMs": 19105
+      },
+      {
+        "text": "something.",
+        "startMs": 19297,
+        "endMs": 19874
+      }
+    ]
+  },
+  {
+    "text": "The AI won't tell",
+    "startMs": 19951,
+    "endMs": 20989,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 19951,
+        "endMs": 20028
+      },
+      {
+        "text": "AI",
+        "startMs": 20105,
+        "endMs": 20489
+      },
+      {
+        "text": "won't",
+        "startMs": 20528,
+        "endMs": 20720
+      },
+      {
+        "text": "tell",
+        "startMs": 20797,
+        "endMs": 20951
+      }
+    ]
+  },
+  {
+    "text": "you when to stop.",
+    "startMs": 20989,
+    "endMs": 22105,
+    "tokens": [
+      {
+        "text": "you",
+        "startMs": 20989,
+        "endMs": 21028
+      },
+      {
+        "text": "when",
+        "startMs": 21105,
+        "endMs": 21181
+      },
+      {
+        "text": "to",
+        "startMs": 21220,
+        "endMs": 21258
+      },
+      {
+        "text": "stop.",
+        "startMs": 21335,
+        "endMs": 22028
+      }
+    ]
+  },
+  {
+    "text": "You draw the",
+    "startMs": 22105,
+    "endMs": 22566,
+    "tokens": [
+      {
+        "text": "You",
+        "startMs": 22105,
+        "endMs": 22181
+      },
+      {
+        "text": "draw",
+        "startMs": 22258,
+        "endMs": 22412
+      },
+      {
+        "text": "the",
+        "startMs": 22451,
+        "endMs": 22489
+      }
+    ]
+  },
+  {
+    "text": "finish line.",
+    "startMs": 22566,
+    "endMs": 23566,
+    "tokens": [
+      {
+        "text": "finish",
+        "startMs": 22566,
+        "endMs": 22797
+      },
+      {
+        "text": "line.",
+        "startMs": 22951,
+        "endMs": 23489
+      }
+    ]
+  },
+  {
+    "text": "First, ask for real",
+    "startMs": 23566,
+    "endMs": 24874,
+    "tokens": [
+      {
+        "text": "First,",
+        "startMs": 23566,
+        "endMs": 24105
+      },
+      {
+        "text": "ask",
+        "startMs": 24220,
+        "endMs": 24335
+      },
+      {
+        "text": "for",
+        "startMs": 24412,
+        "endMs": 24489
+      },
+      {
+        "text": "real",
+        "startMs": 24643,
+        "endMs": 24797
+      }
+    ]
+  },
+  {
+    "text": "bugs only, and allow",
+    "startMs": 24874,
+    "endMs": 26028,
+    "tokens": [
+      {
+        "text": "bugs",
+        "startMs": 24874,
+        "endMs": 25105
+      },
+      {
+        "text": "only,",
+        "startMs": 25181,
+        "endMs": 25643
+      },
+      {
+        "text": "and",
+        "startMs": 25681,
+        "endMs": 25720
+      },
+      {
+        "text": "allow",
+        "startMs": 25835,
+        "endMs": 25951
+      }
+    ]
+  },
+  {
+    "text": "it to say none.",
+    "startMs": 26028,
+    "endMs": 27335,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 26028,
+        "endMs": 26105
+      },
+      {
+        "text": "to",
+        "startMs": 26181,
+        "endMs": 26258
+      },
+      {
+        "text": "say",
+        "startMs": 26335,
+        "endMs": 26412
+      },
+      {
+        "text": "none.",
+        "startMs": 26566,
+        "endMs": 27258
+      }
+    ]
+  },
+  {
+    "text": "On my tool,",
+    "startMs": 27335,
+    "endMs": 28105,
+    "tokens": [
+      {
+        "text": "On",
+        "startMs": 27335,
+        "endMs": 27412
+      },
+      {
+        "text": "my",
+        "startMs": 27489,
+        "endMs": 27566
+      },
+      {
+        "text": "tool,",
+        "startMs": 27643,
+        "endMs": 28028
+      }
+    ]
+  },
+  {
+    "text": "that cut eight",
+    "startMs": 28105,
+    "endMs": 28720,
+    "tokens": [
+      {
+        "text": "that",
+        "startMs": 28105,
+        "endMs": 28181
+      },
+      {
+        "text": "cut",
+        "startMs": 28258,
+        "endMs": 28489
+      },
+      {
+        "text": "eight",
+        "startMs": 28566,
+        "endMs": 28643
+      }
+    ]
+  },
+  {
+    "text": "findings to two.",
+    "startMs": 28720,
+    "endMs": 30143,
+    "tokens": [
+      {
+        "text": "findings",
+        "startMs": 28720,
+        "endMs": 29181
+      },
+      {
+        "text": "to",
+        "startMs": 29220,
+        "endMs": 29258
+      },
+      {
+        "text": "two.",
+        "startMs": 29412,
+        "endMs": 30028
+      }
+    ]
+  },
+  {
+    "text": "Mostly the same two.",
+    "startMs": 30143,
+    "endMs": 31758,
+    "tokens": [
+      {
+        "text": "Mostly",
+        "startMs": 30143,
+        "endMs": 30335
+      },
+      {
+        "text": "the",
+        "startMs": 30412,
+        "endMs": 30489
+      },
+      {
+        "text": "same",
+        "startMs": 30566,
+        "endMs": 30797
+      },
+      {
+        "text": "two.",
+        "startMs": 30912,
+        "endMs": 31566
+      }
+    ]
+  },
+  {
+    "text": "Second, let the",
+    "startMs": 31758,
+    "endMs": 32566,
+    "tokens": [
+      {
+        "text": "Second,",
+        "startMs": 31758,
+        "endMs": 32181
+      },
+      {
+        "text": "let",
+        "startMs": 32258,
+        "endMs": 32335
+      },
+      {
+        "text": "the",
+        "startMs": 32412,
+        "endMs": 32489
+      }
+    ]
+  },
+  {
+    "text": "AI find, and let",
+    "startMs": 32566,
+    "endMs": 33797,
+    "tokens": [
+      {
+        "text": "AI",
+        "startMs": 32566,
+        "endMs": 32874
+      },
+      {
+        "text": "find,",
+        "startMs": 32951,
+        "endMs": 33489
+      },
+      {
+        "text": "and",
+        "startMs": 33528,
+        "endMs": 33566
+      },
+      {
+        "text": "let",
+        "startMs": 33643,
+        "endMs": 33720
+      }
+    ]
+  },
+  {
+    "text": "a human decide.",
+    "startMs": 33797,
+    "endMs": 35220,
+    "tokens": [
+      {
+        "text": "a",
+        "startMs": 33797,
+        "endMs": 33874
+      },
+      {
+        "text": "human",
+        "startMs": 34028,
+        "endMs": 34181
+      },
+      {
+        "text": "decide.",
+        "startMs": 34297,
+        "endMs": 35105
+      }
+    ]
+  },
+  {
+    "text": "So when do",
+    "startMs": 35220,
+    "endMs": 35758,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 35220,
+        "endMs": 35335
+      },
+      {
+        "text": "when",
+        "startMs": 35566,
+        "endMs": 35643
+      },
+      {
+        "text": "do",
+        "startMs": 35681,
+        "endMs": 35720
+      }
+    ]
+  },
+  {
+    "text": "you stop?",
+    "startMs": 35758,
+    "endMs": 36643,
+    "tokens": [
+      {
+        "text": "you",
+        "startMs": 35758,
+        "endMs": 35797
+      },
+      {
+        "text": "stop?",
+        "startMs": 35874,
+        "endMs": 36566
+      }
+    ]
+  },
+  {
+    "text": "Tell me.",
+    "startMs": 36643,
+    "endMs": 37374,
+    "tokens": [
+      {
+        "text": "Tell",
+        "startMs": 36643,
+        "endMs": 36720
+      },
+      {
+        "text": "me.",
+        "startMs": 36797,
+        "endMs": 37258
+      }
+    ]
+  },
+  {
+    "text": "Because last time,",
+    "startMs": 37374,
+    "endMs": 38335,
+    "tokens": [
+      {
+        "text": "Because",
+        "startMs": 37374,
+        "endMs": 37489
+      },
+      {
+        "text": "last",
+        "startMs": 37605,
+        "endMs": 37720
+      },
+      {
+        "text": "time,",
+        "startMs": 37874,
+        "endMs": 38335
+      }
+    ]
+  }
+]

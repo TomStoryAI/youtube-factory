@@ -1,0 +1,388 @@
+{
+  "id": "005",
+  "title": "I Made Opus DeepSeek's Boss",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.447,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "I made Opus",
+            "DeepSeek's boss"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      }
+    },
+    {
+      "id": "02",
+      "start": 2.447,
+      "end": 5.967,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Opus sends",
+            "the job"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "Reading BRIEF.md",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/sfx/message-swims.mp3",
+          "at": 3.925,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.967,
+      "end": 9.62,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "DeepSeek",
+            "reports back"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Reviewing...",
+              "amount": 50
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built. Unsure about: fractional cents",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/sfx/message-returns.mp3",
+          "at": 7.501,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 9.62,
+      "end": 14.561,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "51 hidden checks",
+            "Both: all passed"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "51 / 51",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek",
+              "value": "51 / 51",
+              "amount": 100,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 14.561,
+      "end": 18.264,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "lines": [
+            "Same score,",
+            "7 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.11",
+              "amount": 1
+            },
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 18.264,
+      "end": 22.527,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "With a boss:",
+            "less than half"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek + review",
+              "value": "$0.35",
+              "amount": 43,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "start": 22.527,
+      "end": 25.567,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "race",
+          "lines": [
+            "The catch:",
+            "twice as slow"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "2:48",
+              "amount": 42,
+              "highlight": true
+            },
+            {
+              "label": "the team",
+              "value": "6:36",
+              "amount": 100
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 25.567,
+      "end": 29.887,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Cheap hands,",
+            "expensive eyes"
+          ],
+          "highlightIndex": 1,
+          "note": "You make the last call",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "builds, tests, asks",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Opus",
+              "value": "plans, briefs, reviews",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 29.887,
+      "end": 32.554,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "lines": [
+            "Get the",
+            "launcher"
+          ],
+          "highlightIndex": 1,
+          "repo": "TomStoryAI/agent-tools",
+          "command": "deepseek"
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/sfx/key-taps.mp3",
+          "at": 30.417,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 32.554,
+      "end": 34.81,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Who builds",
+            "for you?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 34.81,
+      "end": 35.61,
+      "loopBack": true,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "I made Opus",
+            "DeepSeek's boss"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/005-i-made-opus-deepseek-s-boss/work/captions.json"
+}

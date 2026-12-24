@@ -1,0 +1,10 @@
+import {spawn} from 'node:child_process';import {readdirSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';import {join} from 'node:path';
+const env={...process.env};for(const k of Object.keys(env))if(/^(CLAUDECODE$|CLAUDE_CODE_|ANTHROPIC_)/.test(k)&&!/OAUTH|API_KEY|AUTH_TOKEN|GIT_BASH/.test(k))delete env[k];
+const P=join(process.env.USERPROFILE,'.claude','projects');const dir=readdirSync(P).find(d=>d.endsWith('scratchpad-boss-test'));
+const files=readdirSync(join(P,dir),{recursive:true}).filter(f=>f.endsWith('.jsonl'));console.log('transcripts',files.length);
+let start=null;const keep=[];for(const f of files)for(const l of readFileSync(join(P,dir,f),'utf8').split('\n')){if(!l)continue;let j;try{j=JSON.parse(l)}catch{continue}
+ if(!start&&l.includes('Three build jobs for you'))start=j.timestamp;keep.push([j.timestamp,l])}
+const part=keep.filter(([t])=>start&&t>=start).map(x=>x[1]);mkdirSync('ds-usage/projects/x',{recursive:true});writeFileSync('ds-usage/projects/x/s.jsonl',part.join('\n'));
+const ts=part.map(l=>{const j=JSON.parse(l);return j.type==='assistant'?j.timestamp:null}).filter(Boolean);console.log('from',start,'to',ts.at(-1),'sec',Math.round((new Date(ts.at(-1))-new Date(start))/1000));
+const ask=job=>new Promise(ok=>{const t=Date.now();const p=spawn('claude',['-p','--model','claude-opus-5-6','--effort','medium','--output-format','json','--tools','Read,Glob','--setting-sources','','--strict-mcp-config','--disable-slash-commands'],{env,cwd:join('boss-test',job)});let o='';p.stdout.on('data',d=>o+=d);p.stdin.end(`Another developer built this from BRIEF.md. Review ${job}.mjs against BRIEF.md. Report only real bugs: a concrete input that gives a wrong result. If there are none, say so; that is a fine answer.`);p.on('close',()=>{const j=JSON.parse(o);ok({job,sec:Math.round((Date.now()-t)/1000),costUsd:j.total_cost_usd,isError:j.is_error,text:j.result})})});
+const out=await Promise.all(['checkout','csv','cron'].map(ask));writeFileSync('boss-test/reviews.json',JSON.stringify(out,null,1));for(const r of out)console.log(r.job,r.sec,r.costUsd,r.text.slice(0,900),'\n---');

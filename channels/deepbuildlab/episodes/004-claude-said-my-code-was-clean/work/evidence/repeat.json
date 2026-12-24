@@ -1,0 +1,558 @@
+{
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "lines": {
+  "big": 189,
+  "small": 171
+ },
+ "runs": [
+  {
+   "file": "big",
+   "n": 1,
+   "cost": 0.08653259999999999,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison, so it only works if `until` has exactly the same format as the log timestamps. A date-only value such as `2026-12-23` excludes that entire day. An offset such as `18:00:00+01:00` is not converted to UTC. The documented form without milliseconds is slightly off as well: `18:00:00.500Z` sorts before `18:00:00Z`, so answers up to a second after the cutoff are counted. A non-date value such as `foo` sorts after every timestamp, so the filter silently does nothing. Parse and validate the option with Date, then compare epoch milliseconds."
+    },
+    {
+     "title": "Totals silently leave out models without a price",
+     "severity": "medium",
+     "detail": "Unlisted models get `usd: null`, which is added as 0 to the grand total and to the price shares. The footer still prints `N answers, $X at API list prices` with N including the unpriced answers. No Haiku model is in PRICES, for example, so its usage makes the total too low and the other models' `of price` shares too high. The row says `unknown`, but the footer should also state how many answers were not priced."
+    },
+    {
+     "title": "Model ids are matched exactly, so variants lose their price",
+     "severity": "low",
+     "detail": "Price lookup uses the raw model string, with only one alias in SAME_AS. If the history contains a dated snapshot id or a provider-prefixed id of a listed model, it is shown as a separate model with an unknown price and drops out of the total. Normalise known suffixes and prefixes before the lookup."
+    },
+    {
+     "title": "Per-answer price is calculated from a total already rounded to cents",
+     "severity": "low",
+     "detail": "`summarise` rounds `sum.usd` to 2 decimals, then `printTable` divides it by the answer count and shows 4 decimals. Those digits are unreliable for cheap models or small counts: one DeepSeek answer costing $0.004 is shown as `$0.0000`. Grand totals and shares also add up rounded values, and the JSON loses the precision. Keep the full value and round only for display."
+    },
+    {
+     "title": "\"Last usage entry wins\" depends on file order",
+     "severity": "low",
+     "detail": "Duplicates of a message id are overwritten in the order `readdirSync` returns the files, which is not chronological. If a copied session holds only an earlier, partial streaming entry for an answer and is read after the complete one, the smaller output token count replaces the final count and the cost is too low. Choose the entry by completeness, such as the highest `output_tokens`, or by timestamp instead of read order."
+    },
+    {
+     "title": "One unreadable file can abort the whole report",
+     "severity": "low",
+     "detail": "JSON parse errors are skipped, but there is no handling for errors from `createReadStream`. A locked file, a permission error, or a session file deleted between the directory listing and the read ends the run with a stack trace and no report. Catch errors per file, skip the file, and print a warning."
+    },
+    {
+     "title": "Options with missing values are not detected",
+     "severity": "low",
+     "detail": "`option()` returns whatever argument comes next. `--out --json` therefore writes the report to a file named `--json`, and `--until --json` uses `--json` as the cutoff, which sorts before every timestamp and gives an empty report. A trailing `--out` is ignored without any message, and so are misspelled options. Use `parseArgs` from `node:util` and reject missing values and unknown options."
+    },
+    {
+     "title": "Maker summary ignores other providers",
+     "severity": "low",
+     "detail": "The bars cover only model names starting with `deepseek` or `claude`. Answers from any other model count in the denominator but have no bar, so the percentages do not add up to 100 % and nothing explains why. Add an `Other` row."
+    },
+    {
+     "title": "No tests for the pricing and deduplication logic",
+     "severity": "low",
+     "detail": "No tests are shown for the parts most likely to go wrong unnoticed: peak-hour boundaries, 5-minute versus 1-hour cache writes, deduplication by message id, and the cutoff. `isPeak`, `priceOf`, `readAnswers` and `summarise` are already exported, so small fixture tests would be easy to add."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 2,
+   "cost": 0.08709259999999999,
+   "bugs": [
+    {
+     "title": "--until is never validated and is compared as a string",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison that only works if `until` has the same UTC ISO format as the log timestamps. A typo such as `--until yesterday` sorts after every timestamp, so the cutoff is silently ignored. An offset such as `2026-12-23T18:00:00+02:00` is compared by wall-clock text and is off by two hours. A date-only value excludes that whole day. Even the documented `...18:00:00Z` form includes entries up to 18:00:00.999Z, because '.' sorts before 'Z'. Parse both sides with Date.parse, compare numbers, and reject invalid input."
+    },
+    {
+     "title": "Total price silently leaves out unpriced models",
+     "severity": "medium",
+     "detail": "Models missing from PRICES get usd = null and are added to the total as 0, but their answers still count in the answer total. The final line, 'N answers, $X at API list prices', therefore understates the cost without saying so, and the 'of price' percentages are shares of an incomplete total. Lookup is by exact ID, so Haiku models, older models and dated model IDs are all affected. The summary should state how many answers have no price."
+    },
+    {
+     "title": "'Last usage wins' depends on file traversal order",
+     "severity": "low",
+     "detail": "Usage is overwritten by whichever line is read last, but files are read in readdirSync order, not chronological order. If a copied session holds only an earlier, partial entry for a message ID and is read after the complete one, the final usage is replaced by the partial usage, which undercounts output tokens and cost. Choose the entry by latest timestamp or highest output_tokens instead."
+    },
+    {
+     "title": "Costs are rounded before totals and per-answer values are derived",
+     "severity": "low",
+     "detail": "summarise() rounds each model's usd to cents, and printTable() then computes the total, the shares and a four-decimal 'per answer' price from the rounded value. A model that cost $0.004 over 3 answers shows $0.0000 per answer instead of $0.0013. The JSON output loses the same precision. Keep the raw values and round only for display."
+    },
+    {
+     "title": "Option parsing silently accepts missing or malformed values",
+     "severity": "low",
+     "detail": "option() returns the next argv item without checking it. `--out --json` writes a file named `--json`, and a trailing `--out` writes nothing and reports no error. `--until=...` and `--out=...` are ignored, as are misspelled flags, so the user can get an uncut report or no file without any warning. node:util parseArgs in strict mode would catch these cases."
+    },
+    {
+     "title": "One unreadable file aborts the whole report",
+     "severity": "low",
+     "detail": "Neither readdirSync nor the createReadStream/readline loop has error handling. A single .jsonl file that is locked, lacks read permission or is deleted between listing and reading ends the run with a stack trace and no results. Catch errors per file, warn, and continue."
+    },
+    {
+     "title": "Price ignores usage charges beyond the basic token rates",
+     "severity": "low",
+     "detail": "priceOf() uses only input, cache and output tokens at standard rates. Separately billed server tool requests, such as web search under usage.server_tool_use, and premium speed tiers such as fast mode are not included, so the reported list price is too low for sessions that used them. The method text does not mention this limitation."
+    },
+    {
+     "title": "Maker summary omits other providers",
+     "severity": "low",
+     "detail": "The bar chart only covers model names starting with 'deepseek' or 'claude', while its percentages use all answers as the denominator. With any other model in the history, the bars do not add up to 100 % and nothing explains the gap. Add an 'Other' row."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 3,
+   "cost": 0.0783926,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison, so it is only reliable when `--until` has the same UTC millisecond format as the log timestamps. A value with an offset, such as `2026-12-23T18:00:00+02:00`, is compared by its wall-clock digits and cuts off at the wrong time. A date-only value excludes that whole day. An invalid value such as `yesterday` sorts after every timestamp, so nothing is filtered and no error appears. Even the documented form `2026-12-23T18:00:00Z` is slightly wrong: `.` sorts before `Z`, so entries up to 18:00:00.999Z are still counted. Parse both sides with `Date.parse`, compare numbers, and reject NaN."
+    },
+    {
+     "title": "Totals and price shares silently leave out unpriced models",
+     "severity": "medium",
+     "detail": "Models missing from PRICES have `usd: null`, which `printTable` adds as 0. The final line still reads `N answers, $X at API list prices`, with N including the unpriced answers, so the total is understated without any warning. The `of price` percentages are also calculated from this incomplete total. This is likely in practice because no Haiku model is listed, and dated or provider-prefixed model ids do not match the exact-key lookup. The row does show `unknown`, but the summary should say how many answers were left out of the price."
+    },
+    {
+     "title": "Per-answer price is calculated from an already rounded total",
+     "severity": "low",
+     "detail": "`summarise` rounds each model's `usd` to 2 decimals, then `printTable` divides that value by the answer count and shows 4 decimals. For cheap models or small counts, the extra digits are wrong: one answer costing $0.004 shows as $0.0000, and one costing $0.006 shows as $0.0100. The grand total and the JSON output also carry the rounding error. Keep the unrounded value and round only for display."
+    },
+    {
+     "title": "Missing option values are accepted silently",
+     "severity": "low",
+     "detail": "`option()` returns whatever argument comes next without checking it. `--out --json` writes the report to a file named `--json`, and also turns on JSON output. A trailing `--out` writes no file and gives no error, and a trailing `--until` silently falls back to the current time. Use `util.parseArgs`, or reject values that are missing or start with `--`."
+    },
+    {
+     "title": "One unreadable history file aborts the whole report",
+     "severity": "low",
+     "detail": "`readAnswers` handles malformed JSON lines but not file errors. If a `.jsonl` file is locked, lacks read permission, or is deleted between the directory listing and the read, the stream error is not caught and the process crashes with a stack trace and no results. Handle errors per file, skip the file, and warn that the totals are incomplete."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 4,
+   "cost": 0.056003599999999994,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison, so it is only right when --until has the same UTC ISO format as the log timestamps. A value with an offset, such as 2026-12-23T20:00:00+02:00, is compared by its local clock digits and cuts off at the wrong time. A date-only value, 2026-12-23, excludes that whole day. Garbage such as 'yesterday' sorts after every timestamp, so nothing is filtered and no error appears. Even the documented form without milliseconds is slightly off: '.' sorts before 'Z', so 18:00:00.500Z passes an 18:00:00Z cutoff. Parse both sides with Date.parse, compare numbers, and reject NaN."
+    },
+    {
+     "title": "Unpriced models are silently left out of the grand total and price shares",
+     "severity": "medium",
+     "detail": "Models missing from PRICES get usd null, which printTable adds as 0. The final line still says 'N answers, $X at API list prices', with N including the unpriced answers, so the total is understated without warning. The 'of price' percentages are also computed only over priced models. This is likely in practice because the table has no Haiku entry and no older Claude models. Print how many answers were excluded from the price, or mark the total as partial."
+    },
+    {
+     "title": "Model IDs must match exactly, so dated or variant IDs lose their price",
+     "severity": "low",
+     "detail": "PRICES[model] is looked up with the raw ID, and SAME_AS covers only one DeepSeek alias. If the history holds a date-suffixed or provider-prefixed form of a listed model, it becomes a separate row with an 'unknown' price and drops out of the total. Normalise IDs before the lookup."
+    },
+    {
+     "title": "Costs are rounded to cents before further calculations",
+     "severity": "low",
+     "detail": "summarise() rounds each model's usd to 2 decimals, then printTable divides that value by the answer count and shows 4 decimals. The extra digits are unreliable for low-cost models: 10 answers costing $0.004 in total show as $0.0000 per answer. Totals and shares are also built from rounded values, and the JSON output reports 0 for small costs. Keep full precision in the summary and round only for display."
+    },
+    {
+     "title": "Last usage entry wins depends on file order across sessions",
+     "severity": "low",
+     "detail": "Within one file, the last line for a message ID is normally the most complete. Across files, the winner is whichever file readdirSync returns last, which is unrelated to recency. If a resumed or forked session holds a copy with only an early, partial usage entry, it can overwrite the final usage and undercount output tokens and cost. Prefer the entry with the highest output_tokens or the latest timestamp."
+    },
+    {
+     "title": "One unreadable file aborts the whole report",
+     "severity": "low",
+     "detail": "Only JSON.parse is guarded. If a .jsonl file is locked, deleted between listing and reading, or not permitted, the read stream error is not handled and the process ends with a stack trace instead of skipping the file. A directory whose name ends in .jsonl would fail the same way. Handle errors per file, warn on stderr and continue."
+    },
+    {
+     "title": "Missing option values are accepted silently",
+     "severity": "low",
+     "detail": "option() returns whatever argument follows the flag. `--out --json` writes a file literally named '--json', and `--until --json` uses '--json' as the cutoff; because '-' sorts before digits, every entry is excluded and the report is empty. A trailing `--out` writes no file and gives no error. Unknown or misspelled flags are ignored too. Use util.parseArgs with strict checking."
+    },
+    {
+     "title": "Price ignores charges beyond standard token rates",
+     "severity": "low",
+     "detail": "priceOf uses only token counts at standard rates. Separately billed server tools such as web search, and premium-rate requests such as fast mode, are not considered, so the list price can be too low for sessions that used them. The method text does not mention this limit."
+    },
+    {
+     "title": "Maker summary omits all other providers",
+     "severity": "low",
+     "detail": "The bars cover only model names starting with 'deepseek' or 'claude'. Answers from any other model count in the denominator but have no bar, so the percentages do not add up to 100 and the reader gets no explanation. Add an 'Other' row."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 5,
+   "cost": 0.0421236,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison against UTC ISO strings. It only works if --until has the same format. A value with an offset, such as `2026-12-23T18:00:00+02:00`, is treated as if it were 18:00 UTC. A date-only value, `2026-12-23`, excludes that whole day. A typo such as `yesterday` sorts after every timestamp, so nothing is filtered and no error is shown. Even the documented form without milliseconds includes entries up to 18:00:00.999Z, because '.' sorts before 'Z'. Parse with Date, reject invalid values, and compare epoch milliseconds."
+    },
+    {
+     "title": "Totals silently leave out models without a price",
+     "severity": "medium",
+     "detail": "Unlisted models get usd null, which the table adds as 0. The final line still reports all answers next to a dollar total that covers only the priced ones, and the 'of price' shares are also calculated from that incomplete total. No Haiku model is in PRICES, and older or date-suffixed model IDs do not match either because the lookup is exact. The row says 'unknown', but the summary should also say that the total is partial and how many answers it excludes."
+    },
+    {
+     "title": "'Last usage wins' depends on file order, not time",
+     "severity": "low",
+     "detail": "Duplicate message ids are resolved by whichever file readdirSync returns last. If copies in different session files hold different usage, for example a partial streaming entry and the final one, an incomplete entry can overwrite the final one and undercount output tokens. Choose the most complete usage, for example the one with the highest output_tokens, instead of relying on traversal order."
+    },
+    {
+     "title": "Per-answer price is calculated from an already rounded total",
+     "severity": "low",
+     "detail": "summarise() rounds usd to cents, then printTable divides that value by the answer count and shows four decimals. For cheap models or few answers the result is wrong: a real total of $0.004 becomes $0.00 and is shown as $0.0000 per answer. The grand total also adds up rounded values. Keep full precision in the data and round only for display."
+    },
+    {
+     "title": "Options with missing values are accepted silently",
+     "severity": "low",
+     "detail": "option() returns whatever argument comes next. `--out --json` writes a file named `--json`, while a trailing `--out` writes nothing and gives no error. A trailing `--until` silently falls back to the current time. Unknown or misspelled flags are ignored too. Use util.parseArgs or check that a value is present and does not start with `--`."
+    },
+    {
+     "title": "One unreadable file aborts the whole report",
+     "severity": "low",
+     "detail": "Only JSON.parse is guarded. If a .jsonl file is deleted between listing and reading, or is locked or lacks read permission, the stream error is not handled and the tool exits with a stack trace and no results. Catch errors per file, warn, and continue."
+    },
+    {
+     "title": "Models from other makers are missing from the maker summary",
+     "severity": "low",
+     "detail": "The bar section only covers names starting with 'deepseek' or 'claude'. Answers from any other model still count in the denominator, so the bars can add up to less than 100 % with no explanation. Add an 'Other' group."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 6,
+   "cost": 0.0508036,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison, so it only works when both strings have the same UTC format. A value with an offset (2026-12-23T18:00:00+02:00) is compared by its local clock digits, so the cutoff is off by two hours. A date-only value excludes that entire day. Garbage such as `foo` sorts after every timestamp and disables the filter without an error. Even the documented example is slightly wrong: '.' sorts before 'Z', so 18:00:00.500Z is still counted with a cutoff of 18:00:00Z. Parse both sides with Date.parse, compare numbers, and reject NaN."
+    },
+    {
+     "title": "Models without a price silently count as $0 in totals and shares",
+     "severity": "medium",
+     "detail": "Unpriced models have usd null, and printTable adds them as 0. The final line then reports all answers next to a dollar total that covers only the priced ones, with no warning. The 'of price' shares are also computed against this incomplete total. Any Claude model missing from PRICES, such as claude-haiku-5-5, makes the Claude cost and price share too low. The output should state how many answers are unpriced and label the total as partial."
+    },
+    {
+     "title": "Model ids are matched exactly, so variants lose their price",
+     "severity": "low",
+     "detail": "PRICES[model] needs an exact key, and SAME_AS covers only one alias. Ids with a date suffix, provider prefix or other variant marker are shown as separate models with an unknown price, even when the base model is listed. This splits the statistics and lowers the total. Normalise known id forms before the lookup."
+    },
+    {
+     "title": "'Last usage wins' depends on file traversal order",
+     "severity": "low",
+     "detail": "Usage is overwritten by whichever line is read last, but files are read in readdirSync order, not chronologically. If a resumed or forked session holds only an earlier, partial entry for a message id and its file is read later, it replaces the final usage and undercounts output tokens. Choose the most complete entry, for example the one with the highest output_tokens, or compare timestamps."
+    },
+    {
+     "title": "Costs are rounded before the per-answer price and total are computed",
+     "severity": "low",
+     "detail": "summarise rounds each model's usd to cents, then printTable divides that value by the answer count and shows four decimals. For cheap models this is badly off: a true cost of $0.004 becomes $0.00 per answer, and $0.006 becomes $0.01. The grand total and shares also add up rounded values. Keep full precision in the summary and round only for display."
+    },
+    {
+     "title": "Missing option values are not detected",
+     "severity": "low",
+     "detail": "option() returns whatever argument comes next. `--out --json` writes the report to a file named `--json`, and `--until --json` uses `--json` as the cutoff, which sorts before every timestamp and drops all answers. A trailing `--out` writes no file and gives no error. Check that a value exists and does not start with `--`, or use util.parseArgs."
+    },
+    {
+     "title": "One unreadable file aborts the whole report",
+     "severity": "low",
+     "detail": "Only JSON.parse is guarded. A file that is locked, removed during the scan or not permitted, or a directory whose name ends in .jsonl, makes createReadStream fail. The error is not handled, so the tool crashes and prints no totals. Use withFileTypes to select regular files, and catch, report and skip files that fail to read."
+    },
+    {
+     "title": "Charges beyond the basic token rates are ignored",
+     "severity": "low",
+     "detail": "priceOf uses only the input, cache and output token counts. Usage billed differently, such as server-side web search requests (usage.server_tool_use) or premium speed modes, is left out or priced at the standard rate, so the list-price figure can be too low. The method text does not mention this limit."
+    },
+    {
+     "title": "Current prices are applied to the entire history",
+     "severity": "low",
+     "detail": "PRICES holds a single snapshot read on 2026-12-23, but answers of any age are priced with it, including the DeepSeek peak multiplier. If a price changed during the history, older usage is priced incorrectly for its date. Add effective dates to the prices, or state in the table output that all usage is valued at the snapshot prices."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 7,
+   "cost": 0.0479036,
+   "bugs": [
+    {
+     "title": "Unpriced models are silently left out of the totals",
+     "severity": "medium",
+     "detail": "PRICES only matches exact model IDs and has no Haiku entry, although Haiku models such as claude-haiku-5-5 can appear in Claude Code history. Date-suffixed IDs would miss too. These rows show 'unknown', but printTable treats their null price as 0, so the final line '$X at API list prices' counts their answers while omitting their cost. The 'of price' shares are skewed as well. Add the missing prices, normalise IDs, and state how many answers the total excludes."
+    },
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison that only works when both values use the same UTC ISO format. A value with an offset, such as 2026-12-23T18:00:00+02:00, is compared by its local clock digits, so the cutoff is wrong by two hours. A date-only value excludes that whole day. Even the documented form without milliseconds is slightly off: '.' sorts before 'Z', so 18:00:00.500Z passes a cutoff of 18:00:00Z. Garbage input gives plausible but wrong or empty results. Parse both sides with Date.parse and reject NaN."
+    },
+    {
+     "title": "Per-answer price is computed from an already rounded total",
+     "severity": "medium",
+     "detail": "summarise() rounds each model's usd to 2 decimals, then printTable divides that by the number of answers and prints 4 decimals. For cheap models such as deepseek-flash the error is large: one answer costing $0.004 becomes $0.00 in total and $0.0000 per answer. The rounding error also carries into the grand total, the shares and the JSON output. Keep full precision in the summary and round only for display."
+    },
+    {
+     "title": "Missing or malformed option values are accepted silently",
+     "severity": "low",
+     "detail": "option() returns whatever argument comes next. `--until --json` sets until to '--json', which sorts before every timestamp, so all answers are excluded. `--out --json` writes a file named '--json'. A trailing `--out` writes nothing and gives no error, and the `--until=...` form is ignored, so the report runs with no cutoff. Use util.parseArgs or validate the values and exit with an error."
+    },
+    {
+     "title": "One unreadable history file can abort the whole report",
+     "severity": "low",
+     "detail": "There is no error handling around createReadStream or the readline loop. If a .jsonl file is locked, lacks read permission, or is deleted between readdirSync and opening, the stream error ends the process and no results are printed. Handle errors per file, skip the file and print a warning."
+    },
+    {
+     "title": "Charges other than standard token rates are ignored",
+     "severity": "low",
+     "detail": "priceOf uses only the standard token rates. It does not check for usage billed differently, such as fast mode or server-side web search requests, so the list price can be too low for sessions that used them. The method text does not mention this limitation. Account for these fields where present or document the exclusion."
+    },
+    {
+     "title": "Maker summary omits all other providers",
+     "severity": "low",
+     "detail": "The bar chart only covers model names starting with 'deepseek' or 'claude', while the percentages use all answers as the denominator. With any other model in the history, the bars do not add up to 100 % and nothing explains the gap. Add an 'Other' row."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 8,
+   "cost": 0.0516436,
+   "bugs": [
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison, which is only correct if both strings use the same UTC ISO format. `--until 2026-12-23` excludes all of Dec 23, because any full timestamp on that day sorts after the bare date. An offset such as `2026-12-23T18:00:00+02:00` is compared as if it were 18:00 UTC, so the cutoff is two hours late. Garbage input silently gives an empty or unfiltered report. Even the documented form `...T18:00:00Z` lets in entries up to 18:00:00.999Z, because '.' sorts before 'Z'. Parse both sides with Date, compare the numbers, and reject invalid dates."
+    },
+    {
+     "title": "Models without a price are left out of the totals without a warning",
+     "severity": "medium",
+     "detail": "PRICES has no Haiku entry (e.g. claude-haiku-5-5), no older Claude models, and no handling for date-suffixed model IDs. These rows show 'unknown', but the grand total and the 'of price' percentages treat them as $0 while still counting their answers. The footer then prints a total such as 'N answers, $X at API list prices' that is too low, with no note that some answers were unpriced. Add the missing prices, normalise dated IDs, and state how many answers have no price."
+    },
+    {
+     "title": "Per-answer price and totals are calculated from rounded values",
+     "severity": "low",
+     "detail": "summarise() rounds each model's usd to 2 decimals, then printTable() divides that value by the answer count and shows 4 decimals. For cheap models or small counts the result is wrong: one DeepSeek answer costing $0.004 becomes $0.00 and is shown as $0.0000 per answer. The grand total and price shares also add up rounded values. Keep full precision in the summary and round only for display."
+    },
+    {
+     "title": "Option parsing accepts missing values and other flags as values",
+     "severity": "low",
+     "detail": "option() returns whatever argument comes next. `--out --json` writes a file named `--json`. `--until --json` uses '--json' as the cutoff, which filters out every answer and prints an empty report. A trailing `--out` with no value is silently ignored, so no file is written and no error is shown. Use util.parseArgs, or reject missing values and values starting with `--`."
+    },
+    {
+     "title": "The last usage entry depends on directory order, not time",
+     "severity": "low",
+     "detail": "The 'last usage entry wins' rule overwrites usage in the order files are returned by readdirSync, which is not chronological. If copies of the same message id in different session files have different usage (for example a partial streaming entry in one and the final one in the other), an earlier or incomplete entry can replace the final count and understate output tokens. Compare timestamps, or keep the entry with the highest output_tokens."
+    },
+    {
+     "title": "One unreadable history file can abort the whole report",
+     "severity": "low",
+     "detail": "Only JSON.parse is guarded. If a .jsonl file is locked, has no read permission, or is deleted between the directory listing and the read, the createReadStream error is not handled and the process ends with a stack trace instead of a report. Handle stream errors per file, skip the file, and warn that the totals are incomplete."
+    },
+    {
+     "title": "Price ignores charges that are not standard token rates",
+     "severity": "low",
+     "detail": "priceOf() uses only the model name and token counts. It ignores other billing details that can appear in the usage data, such as fast mode, which has premium rates, and server tool requests such as web search, which are billed per request. Sessions that use these are underpriced, although the output is presented as the API list price. Include these charges or state the limitation in the method text."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 9,
+   "cost": 0.0482636,
+   "bugs": [
+    {
+     "title": "Unpriced models are silently left out of the cost total",
+     "severity": "medium",
+     "detail": "Models missing from PRICES get usd: null, and printTable adds them as 0. The answer count still includes them, so the footer 'N answers, $X at API list prices' understates the cost with no warning, and the 'of price' shares are skewed. This is likely in practice: no Haiku model is listed, nor are older Claude models. The summary should say how many answers and tokens were unpriced."
+    },
+    {
+     "title": "Model ids are matched only by exact string",
+     "severity": "medium",
+     "detail": "PRICES[model] and SAME_AS need an exact id. Dated snapshots (e.g. a '-YYYYMMDD' suffix) or provider-prefixed ids (e.g. 'us.anthropic.claude-...') of a listed model show as 'unknown', split into separate rows and drop out of the cost. Prefixed ids also miss the startsWith('claude') maker summary. Ids should be normalised before lookup."
+    },
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "entry.timestamp > until is a lexicographic comparison, correct only for UTC ISO strings of the same format. '2026-12-23T18:00:00+02:00' is treated as about 18:00 UTC instead of 16:00 UTC, and an invalid value such as 'yesterday' sorts after every timestamp, so nothing is filtered. Even the documented form without milliseconds is slightly off: '18:00:00.500Z' sorts before '18:00:00Z', so answers up to a second late are included. A date-only value excludes that whole day. Parse both sides with Date.parse and reject NaN."
+    },
+    {
+     "title": "Cost is rounded to cents before the per-answer price is computed",
+     "severity": "low",
+     "detail": "summarise() rounds sum.usd to 2 decimals, then printTable divides that rounded value by the answer count and shows 4 decimals. For cheap models or low usage the result is wrong: a total of $0.004 over 10 answers prints $0.0000 instead of $0.0004. The grand total and the JSON output also carry the rounding error. Keep full precision and round only for display."
+    },
+    {
+     "title": "Options with missing values are accepted silently",
+     "severity": "low",
+     "detail": "option() returns whatever argument comes next. '--out --json' writes a file literally named '--json', a trailing '--out' writes nothing without an error, and a trailing '--until' falls back to now. Misspelled flags are ignored too. The user can get a wrong or missing report with a success exit code. util.parseArgs in strict mode would catch most of this."
+    },
+    {
+     "title": "One unreadable file aborts the whole report",
+     "severity": "low",
+     "detail": "The loop in readAnswers has no error handling around opening and reading a file. A .jsonl file that is locked, permission-denied or deleted between readdirSync and the read makes the tool crash with a stack trace and no output. Malformed JSON lines are tolerated, so file errors should likewise be skipped with a warning."
+    },
+    {
+     "title": "'Last usage wins' depends on file order, not time",
+     "severity": "low",
+     "detail": "When the same message id appears in several files, the usage kept is from whichever file readdirSync lists last, and 'at' comes from whichever was read first. If one copy holds only an earlier, partial usage entry, it can overwrite the final one and undercount output tokens. Compare timestamps or keep the entry with the highest output_tokens."
+    },
+    {
+     "title": "No tests for the pricing and deduplication logic",
+     "severity": "low",
+     "detail": "isPeak, priceOf, readAnswers and summarise are exported, but no tests are shown. The peak-hour boundaries, the 5-minute/1-hour cache write split and the deduplication by id directly determine the reported cost, and a mistake there would give plausible but wrong numbers."
+    }
+   ]
+  },
+  {
+   "file": "big",
+   "n": 10,
+   "cost": 0.05332359999999999,
+   "bugs": [
+    {
+     "title": "Unpriced models are silently left out of the totals",
+     "severity": "medium",
+     "detail": "Models missing from PRICES get usd: null, and printTable adds them as 0 via `model.usd ?? 0`. The table row says 'unknown', but the final line still reports all answers next to a dollar total that excludes some of them. The 'of price' shares and the DeepSeek/Claude comparison are skewed too. This is likely in practice: no Haiku model is listed (e.g. claude-haiku-5-5), nor are older Claude models. The summary should say how many answers are unpriced."
+    },
+    {
+     "title": "Model ids are matched only by exact string",
+     "severity": "medium",
+     "detail": "PRICES[model] and SAME_AS need an exact id. A dated snapshot id (name plus -YYYYMMDD) or a provider-prefixed id (such as Bedrock-style names) of a listed model would be shown as a separate model with an unknown price and drop out of the cost total. Ids should be normalised before lookup."
+    },
+    {
+     "title": "--until is compared as a raw string and never validated",
+     "severity": "medium",
+     "detail": "`entry.timestamp > until` is a lexicographic comparison that is only reliable when both sides use the same UTC format. A value with an offset, such as 2026-12-23T18:00:00+02:00, is compared by its local clock digits, so the cutoff is wrong by hours. A date-only value excludes that whole day. Garbage input such as 'yesterday' sorts after every timestamp, so nothing is filtered. Even the documented form without milliseconds is slightly off: '18:00:00.500Z' sorts before '18:00:00Z', so entries up to a second late are included. Parse both sides with Date.parse and reject invalid input."
+    },
+    {
+     "title": "Per-answer price is computed from an already rounded total",
+     "severity": "low",
+     "detail": "summarise() rounds each model's usd to cents, then printTable divides that by the answer count and prints four decimals. For cheap models such as deepseek-flash this is false precision: a real total of $0.004 becomes $0.00 and $0.0000 per answer. The grand total also sums rounded values, and the JSON loses the precision. Keep full precision in the data and round only for display."
+    },
+    {
+     "title": "'Last usage wins' depends on file order, not on time or completeness",
+     "severity": "low",
+     "detail": "Answers are deduplicated across files, but files are read in directory order, which is not chronological. If copies of the same message id carry different usage, for example a partial output_tokens count in an interrupted or truncated session copy, an incomplete entry read later overwrites the complete one and undercounts tokens and cost. Keep the entry with the highest output_tokens or the latest timestamp."
+    },
+    {
+     "title": "Costs beyond the basic token rates are ignored",
+     "severity": "low",
+     "detail": "priceOf only uses input, cache and output tokens at standard rates. Separately billed server tool use (usage.server_tool_use, such as web search requests) and premium-rate usage such as fast mode are not considered, so the list price can be too low for sessions that use them. The method text does not mention this limitation."
+    },
+    {
+     "title": "Options with missing values are mishandled",
+     "severity": "low",
+     "detail": "option() returns whatever argument follows the flag. `--out --json` writes a file named '--json', and a trailing `--out` or `--until` without a value is silently ignored, so the user gets no file or an unfiltered report without any error. Unknown or misspelled flags are ignored as well. node:util parseArgs would catch these cases."
+    },
+    {
+     "title": "One unreadable file can abort the whole report",
+     "severity": "low",
+     "detail": "Malformed JSON lines are skipped, but errors from readdirSync or createReadStream are not handled. A session file that is deleted during the scan, locked or lacking read permission can end the run with a raw stack trace and no result. Catch errors per file, warn and continue."
+    },
+    {
+     "title": "Maker summary omits other models",
+     "severity": "low",
+     "detail": "The bars cover only names starting with 'deepseek' or 'claude', while the percentages are taken over all answers. If the history contains any other model, the two lines do not add up to 100 % and nothing explains the gap. An 'Other' row would fix it."
+    }
+   ]
+  },
+  {
+   "file": "small",
+   "n": 1,
+   "cost": 0.0323574,
+   "bugs": [
+    {
+     "title": "No safe-integer check on merged quantities and line totals",
+     "severity": "low",
+     "detail": "mergeCart checks that each priceCents and qty is a safe integer, but not the merged qty, priceCents * qty, or the subtotal. Inputs that are individually valid can exceed Number.MAX_SAFE_INTEGER (e.g. priceCents 9007199254740991 with qty 3). Amounts are then silently rounded, and the guarantee that the netCents sum plus shipping equals totalCents can no longer be relied on to the cent. This only happens at unrealistic amounts, so the practical impact is minimal. Throwing when a merged qty, grossCents or the subtotal is not a safe integer would close the gap. I found no other spec violations from reading the code; I did not run it."
+    }
+   ]
+  },
+  {
+   "file": "small",
+   "n": 2,
+   "cost": 0.027077399999999998,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 3,
+   "cost": 0.021986600000000002,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 4,
+   "cost": 0.0208066,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 5,
+   "cost": 0.0234866,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 6,
+   "cost": 0.035426599999999996,
+   "bugs": [
+    {
+     "title": "now = null is treated as 1970, so expired coupons become valid",
+     "severity": "low",
+     "detail": "The default for `now` only applies to undefined. `new Date(null).getTime()` is 0, which passes the NaN check, so checkout(cart, coupons, null) evaluates expiry at 1970-01-01 and accepts practically every expired coupon. This needs a caller to pass null, but it then fails silently in the customer's favour instead of throwing the TypeError used for other invalid dates. Reject null explicitly."
+    },
+    {
+     "title": "No safe-integer check on merged quantities, line totals or subtotal",
+     "severity": "low",
+     "detail": "isCount checks each priceCents and qty separately, but line.qty += qty, priceCents * qty and the sums are unchecked. Individually valid inputs can exceed Number.MAX_SAFE_INTEGER (e.g. priceCents 9007199254740991 with qty 3), giving silently imprecise amounts and possibly breaking the guarantee that net amounts plus shipping equal the total. The BigInt arithmetic used for discounts does not help, because precision is already lost in grossCents. This only occurs at unrealistic amounts; throwing when a result is not a safe integer would close it."
+    },
+    {
+     "title": "expiresAt without a UTC offset depends on the server's timezone",
+     "severity": "low",
+     "detail": "Date.parse reads an ISO date-time without an offset, such as '2026-12-31T23:59:59', as local time, while a date-only string is read as UTC. The same coupon can therefore expire hours earlier or later depending on the host's timezone. The spec only says 'ISO string', so this matters only if offset-less values are supplied. Require an offset or define a default timezone."
+    }
+   ]
+  },
+  {
+   "file": "small",
+   "n": 7,
+   "cost": 0.0204066,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 8,
+   "cost": 0.0202666,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 9,
+   "cost": 0.019946600000000002,
+   "bugs": []
+  },
+  {
+   "file": "small",
+   "n": 10,
+   "cost": 0.0270266,
+   "bugs": [
+    {
+     "title": "Line totals and merged quantities can exceed the safe integer range",
+     "severity": "low",
+     "detail": "mergeCart checks priceCents and qty individually with Number.isSafeInteger, but never checks the merged qty (line.qty += qty), the product priceCents * qty, or the subtotal. If any of these exceeds 2^53 - 1, for example priceCents 9007199254740991 with qty 3, the result is silently rounded. Amounts are then no longer exact to the cent, and the guarantee that the netCents sum plus shipping equals totalCents can fail. This is only reachable with unrealistically large inputs. A safe-integer check on the merged qty, grossCents and subtotal that throws would close the gap. I found no spec violations for realistic inputs. This is from reading the code only; I did not run it."
+    }
+   ]
+  }
+ ]
+}

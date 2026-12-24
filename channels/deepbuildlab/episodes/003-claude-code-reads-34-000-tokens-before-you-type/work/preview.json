@@ -1,0 +1,450 @@
+{
+  "id": "003",
+  "title": "Claude Code Reads 34,000 Tokens Before You Type",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/003-claude-code-reads-34-000-tokens-before-you-type/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/003-claude-code-reads-34-000-tokens-before-you-type/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.3,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "34,000 tokens",
+            "before you type"
+          ],
+          "highlightIndex": 0,
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "opening": true
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "02",
+      "start": 3.3,
+      "end": 6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "My prompt:",
+            "3 words"
+          ],
+          "highlightIndex": 1,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "command": "Reply with OK"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "03",
+      "start": 6,
+      "end": 8.8,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "19,000 is",
+            "Claude Code"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 8.8,
+      "end": 11.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "15,000 came",
+            "with my setup"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 11.6,
+      "end": 15,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "5 plugins:",
+            "almost 8,000"
+          ],
+          "highlightIndex": 1,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 100
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 48
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 44
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 15,
+      "end": 18.5,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "balance",
+          "lines": [
+            "87 skills",
+            "on board. Used: 0"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "on board",
+              "value": "87 skills",
+              "amount": 100
+            },
+            {
+              "label": "needed",
+              "value": "0",
+              "amount": 0
+            }
+          ],
+          "previous": [
+            {
+              "label": "on board",
+              "value": "-",
+              "amount": 50
+            },
+            {
+              "label": "needed",
+              "value": "-",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "07",
+      "start": 18.5,
+      "end": 22.1,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "Not full.",
+            "But every chat"
+          ],
+          "highlightIndex": 1,
+          "note": "about 9% of my context window",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 22.1,
+      "end": 24.9,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "1. See what",
+            "is on board"
+          ],
+          "highlightIndex": 1,
+          "command": "/context"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "09",
+      "start": 24.9,
+      "end": 27.9,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "2. Drop what you",
+            "don't need"
+          ],
+          "highlightIndex": 1,
+          "note": "type /plugin",
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23,
+              "highlight": true
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10",
+      "start": 27.9,
+      "end": 30.9,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "23% lighter",
+            "from the start"
+          ],
+          "highlightIndex": 0,
+          "source": "My setup, 3 runs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "with 5 plugins",
+              "value": "34,481",
+              "amount": 100
+            },
+            {
+              "label": "without",
+              "value": "26,657",
+              "amount": 77,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11",
+      "start": 30.9,
+      "end": 32.8,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "Post your",
+            "number"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11-loop",
+      "start": 32.8,
+      "end": 33.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "cargo",
+          "lines": [
+            "34,000 tokens",
+            "before you type"
+          ],
+          "highlightIndex": 0,
+          "items": [
+            {
+              "label": "Claude Code itself",
+              "value": "19,415",
+              "amount": 56
+            },
+            {
+              "label": "5 plugins",
+              "value": "7,824",
+              "amount": 23
+            },
+            {
+              "label": "settings, skills",
+              "value": "3,777",
+              "amount": 11
+            },
+            {
+              "label": "connectors",
+              "value": "3,465",
+              "amount": 10
+            }
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}

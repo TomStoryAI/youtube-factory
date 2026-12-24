@@ -1,0 +1,27 @@
+{
+  "title": "Claude Code Reads 34,000 Tokens Before You Type",
+  "description": "I sent Claude Code three words: \"Reply with OK\". It read 34,481 tokens first.\n\n• Claude Code itself: 19,415\n• 5 plugins: 7,824\n• other settings and my own skills: 3,777\n• connectors and built-in skills: 3,465\n\nCheck yours:\n1. Type /context to see what is on board.\n2. Type /plugin and switch off what this project doesn't need.\n\nWithout the five plugins, mine starts 23% lighter. Then post your number in the comments.\n\nMy own setup, Claude Code 2.1.358 with Opus 5.6, December 24, 2026. Yours will differ. 34,481 is the low number: in some runs the server of one plugin connected before the first message and added another 10,330, so 44,811 in total. It was about 9% of my context window, so not full, but every new chat starts with it.\n\nThe animation is code (Remotion), written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with DeepSeek or Anthropic.\n\n#ClaudeCode #AgenticCoding #Shorts",
+  "tags": [
+    "context window",
+    "Claude Code plugins",
+    "Claude skills",
+    "tokens",
+    "Claude Code",
+    "Claude Opus 5.6",
+    "agentic coding",
+    "AI coding",
+    "AI agents",
+    "coding agent",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2026-12-25T19:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

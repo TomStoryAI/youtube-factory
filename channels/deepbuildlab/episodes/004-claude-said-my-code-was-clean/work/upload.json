@@ -1,0 +1,27 @@
+{
+  "title": "Claude Said My Code Was Clean. Then I Asked Again.",
+  "description": "Same code, same request, a fresh chat every time. Problems Claude Opus 5.6 reported:\n\n• Small file, 10 reviews: 1, 0, 0, 0, 0, 3, 0, 0, 0, 1\n• A real tool of mine, 10 reviews: 9, 8, 5, 9, 7, 9, 7, 7, 8, 9\n• Fix everything, ask again: 14 of 15 rounds still found something\n\nWhat helped:\n1. Ask for real bugs only, and allow \"none\": \"Report only real bugs: a concrete input that gives a wrong result. If there are none, say so.\" On my tool the median went from 8 findings to 2.\n2. Let the AI find. Let a human decide what to fix, what to skip and when to stop.\n\nOne model, two files, December 24, 2026. These are the problems Claude reported, not confirmed bugs; it rated most of them as minor.\n\nThe animation is code (Remotion), written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with DeepSeek or Anthropic.\n\n#ClaudeCode #AgenticCoding #Shorts",
+  "tags": [
+    "AI code review",
+    "human in the loop",
+    "code review",
+    "prompting",
+    "Claude Code",
+    "Claude Opus 5.6",
+    "agentic coding",
+    "AI coding",
+    "AI agents",
+    "coding agent",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2026-12-26T19:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

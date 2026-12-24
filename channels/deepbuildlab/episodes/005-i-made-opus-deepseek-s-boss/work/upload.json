@@ -1,0 +1,27 @@
+{
+  "title": "I Made Opus DeepSeek's Boss",
+  "description": "Two terminals on one computer. Claude Opus 5.6 sends the job, DeepSeek builds it and writes back.\n\nThree small jobs, the same brief for both sides, 51 checks neither side saw:\n• Opus alone: 51 of 51, $0.81, 2 min 48 s\n• DeepSeek builds, Opus reviews: 51 of 51, $0.35, 6 min 36 s\n\nHow to do it:\n1. Open a second Claude Code window that runs on DeepSeek. My launcher is free: https://github.com/TomStoryAI/agent-tools\n2. In the Opus window, ask Claude to send the job to your other session and to have it report back.\n3. Let Opus review the result. You make the last call.\n\nOne run per side on small, clearly written jobs, December 24, 2026, at API list prices. The Opus session that passed the messages on is not in the price.\n\nThe animation is code (Remotion), written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with DeepSeek or Anthropic.\n\n#ClaudeCode #AgenticCoding #Shorts",
+  "tags": [
+    "DeepSeek",
+    "DeepSeek vs Claude",
+    "multi agent",
+    "AI cost",
+    "Claude Code",
+    "Claude Opus 5.6",
+    "agentic coding",
+    "AI coding",
+    "AI agents",
+    "coding agent",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2026-12-27T19:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

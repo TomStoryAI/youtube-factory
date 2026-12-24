@@ -16,5 +16,6 @@ die nötigen Seiten lesen.
 * [Look Bible — Deep Dive](look-deep-dive.md) - Taucher-Figur, animierte Szenen, Kontaktbogen mit Clips, Belegregeln
 * [Opus 5.6: Effort messen](effort-messung.md) - low, medium und max im Vergleich, Messmethode und Fallen
 * [DeepSeek gegen Claude: Anteile messen](modell-anteile-messen.md) - Antworten und Listenpreis aus der eigenen History, Zählfallen, Grenzen
+* [Messungen der Folgen 003 bis 005](messungen-folgen-003-005.md) - Startkontext, KI-Reviews, Opus als Chef von DeepSeek
 * [Schnitt und Ton](schnitt-und-ton.md) - Untertitel aus ElevenLabs-Wortzeiten, Länge für die Schleife, Sounds ohne ElevenLabs
 * [Log](log.md) - Chronik des Kanal-Wikis (neueste Einträge oben)

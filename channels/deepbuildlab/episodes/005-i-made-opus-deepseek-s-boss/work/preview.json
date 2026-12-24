@@ -1,0 +1,366 @@
+{
+  "id": "005",
+  "title": "I Made Opus DeepSeek's Boss",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/005-i-made-opus-deepseek-s-boss/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "I made Opus",
+            "DeepSeek's boss"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "02",
+      "start": 2.4,
+      "end": 5.9,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Opus sends",
+            "the job"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "Reading BRIEF.md",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "03",
+      "start": 5.9,
+      "end": 9.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "DeepSeek",
+            "reports back"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Reviewing...",
+              "amount": 50
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built. Unsure about: fractional cents",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.6,
+      "end": 13.8,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "51 hidden checks",
+            "Both: all passed"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "51 / 51",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek",
+              "value": "51 / 51",
+              "amount": 100,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 13.8,
+      "end": 17.2,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "coins",
+          "lines": [
+            "Same score,",
+            "7 times the price"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "$0.11",
+              "amount": 1
+            },
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 7
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 17.2,
+      "end": 21.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "With a boss:",
+            "less than half"
+          ],
+          "highlightIndex": 1,
+          "source": "At API list prices",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "$0.81",
+              "amount": 100
+            },
+            {
+              "label": "DeepSeek + review",
+              "value": "$0.35",
+              "amount": 43,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "07",
+      "start": 21.4,
+      "end": 24.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "race",
+          "lines": [
+            "The catch:",
+            "twice as slow"
+          ],
+          "highlightIndex": 1,
+          "source": "My test, 3 jobs, Dec 24, 2026",
+          "items": [
+            {
+              "label": "Opus alone",
+              "value": "2:48",
+              "amount": 42,
+              "highlight": true
+            },
+            {
+              "label": "the team",
+              "value": "6:36",
+              "amount": 100
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 24.6,
+      "end": 28.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Cheap hands,",
+            "expensive eyes"
+          ],
+          "highlightIndex": 1,
+          "note": "You make the last call",
+          "items": [
+            {
+              "label": "DeepSeek",
+              "value": "builds, tests, asks",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Opus",
+              "value": "plans, briefs, reviews",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "09",
+      "start": 28.4,
+      "end": 31.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "repo",
+          "lines": [
+            "Get the",
+            "launcher"
+          ],
+          "highlightIndex": 1,
+          "repo": "TomStoryAI/agent-tools",
+          "command": "switch.ps1 deepseek -NewWindow"
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10",
+      "start": 31.4,
+      "end": 33.6,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Who builds",
+            "for you?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10-loop",
+      "start": 33.6,
+      "end": 34.4,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "I made Opus",
+            "DeepSeek's boss"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Opus 5.6",
+              "value": "Three build jobs for you.",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "DeepSeek",
+              "value": "All three jobs are built.",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ]
+}
