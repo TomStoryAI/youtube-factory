@@ -4,7 +4,7 @@
   "slug": "none-of-these-towers-survived",
   "sourceScript": "episodes/003-none-of-these-towers-survived/script.md",
   "script": "episodes/003-none-of-these-towers-survived/spoken.md",
-  "targetDuration": 28,
+  "targetDuration": 29,
   "shots": [
     {
       "id": "01",

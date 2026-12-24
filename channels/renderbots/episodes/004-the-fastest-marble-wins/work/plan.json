@@ -4,7 +4,7 @@
   "slug": "the-fastest-marble-wins",
   "sourceScript": "episodes/004-the-fastest-marble-wins/script.md",
   "script": "episodes/004-the-fastest-marble-wins/spoken.md",
-  "targetDuration": 29,
+  "targetDuration": 29.5,
   "shots": [
     {
       "id": "01",

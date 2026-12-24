@@ -1,0 +1,124 @@
+{
+  "id": "003",
+  "title": "None of These Towers Survived",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/003-none-of-these-towers-survived/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/003-none-of-these-towers-survived/work/audio/music/marble-marimba.mp3",
+    "gainDb": -17
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.853,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 3.853,
+      "end": 7.054,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-none-of-these-towers-survived/work/audio/sfx/block-thud.mp3",
+          "at": 3.853,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7.054,
+      "end": 10.173,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 10.173,
+      "end": 13.394,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/04.png"
+    },
+    {
+      "id": "05",
+      "start": 13.394,
+      "end": 17.109,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-none-of-these-towers-survived/work/audio/sfx/block-thud.mp3",
+          "at": 13.994,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 17.109,
+      "end": 20.143,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 20.143,
+      "end": 23.878,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-none-of-these-towers-survived/work/audio/sfx/block-thud.mp3",
+          "at": 23.243,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 23.878,
+      "end": 26.605,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-none-of-these-towers-survived/work/audio/sfx/perfect-chord.mp3",
+          "at": 25.278,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 26.605,
+      "end": 29,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-none-of-these-towers-survived/work/shots/picked/09.png"
+    }
+  ],
+  "captionsFile": "episodes/003-none-of-these-towers-survived/work/captions.json"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "004",
+  "title": "The Fastest Marble Wins",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/004-the-fastest-marble-wins/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/004-the-fastest-marble-wins/work/audio/music/marble-marimba.mp3",
+    "gainDb": -17
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 1.944,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 1.944,
+      "end": 7.046,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-the-fastest-marble-wins/work/audio/sfx/block-thud.mp3",
+          "at": 1.944,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7.046,
+      "end": 10.501,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 10.501,
+      "end": 13.298,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-the-fastest-marble-wins/work/audio/sfx/wake-up.mp3",
+          "at": 11.901,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 13.298,
+      "end": 17.006,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 17.006,
+      "end": 20.692,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 20.692,
+      "end": 23.81,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/07.png"
+    },
+    {
+      "id": "08",
+      "start": 23.81,
+      "end": 26.62,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/004-the-fastest-marble-wins/work/audio/sfx/perfect-chord.mp3",
+          "at": 24.11,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 26.62,
+      "end": 29.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-the-fastest-marble-wins/work/shots/picked/09.png"
+    }
+  ],
+  "captionsFile": "episodes/004-the-fastest-marble-wins/work/captions.json"
+}
