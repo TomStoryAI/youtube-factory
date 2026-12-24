@@ -1,0 +1,513 @@
+[
+  {
+    "text": "Two AIs built a",
+    "startMs": 79,
+    "endMs": 1208,
+    "tokens": [
+      {
+        "text": "Two",
+        "startMs": 79,
+        "endMs": 237
+      },
+      {
+        "text": "AIs",
+        "startMs": 316,
+        "endMs": 712
+      },
+      {
+        "text": "built",
+        "startMs": 830,
+        "endMs": 949
+      },
+      {
+        "text": "a",
+        "startMs": 988,
+        "endMs": 1028
+      }
+    ]
+  },
+  {
+    "text": "bridge.",
+    "startMs": 1344,
+    "endMs": 1739,
+    "tokens": [
+      {
+        "text": "bridge.",
+        "startMs": 1344,
+        "endMs": 1700
+      }
+    ]
+  },
+  {
+    "text": "One breaks first.",
+    "startMs": 1739,
+    "endMs": 2945,
+    "tokens": [
+      {
+        "text": "One",
+        "startMs": 1739,
+        "endMs": 1898
+      },
+      {
+        "text": "breaks",
+        "startMs": 1977,
+        "endMs": 2214
+      },
+      {
+        "text": "first.",
+        "startMs": 2293,
+        "endMs": 2765
+      }
+    ]
+  },
+  {
+    "text": "But...",
+    "startMs": 2998,
+    "endMs": 3798,
+    "tokens": [
+      {
+        "text": "But...",
+        "startMs": 2998,
+        "endMs": 3718
+      }
+    ]
+  },
+  {
+    "text": "it is closer than",
+    "startMs": 3798,
+    "endMs": 4678,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 3798,
+        "endMs": 3878
+      },
+      {
+        "text": "is",
+        "startMs": 3998,
+        "endMs": 4118
+      },
+      {
+        "text": "closer",
+        "startMs": 4198,
+        "endMs": 4438
+      },
+      {
+        "text": "than",
+        "startMs": 4518,
+        "endMs": 4598
+      }
+    ]
+  },
+  {
+    "text": "you think.",
+    "startMs": 4678,
+    "endMs": 5598,
+    "tokens": [
+      {
+        "text": "you",
+        "startMs": 4678,
+        "endMs": 4758
+      },
+      {
+        "text": "think.",
+        "startMs": 4838,
+        "endMs": 5478
+      }
+    ]
+  },
+  {
+    "text": "Pick one.",
+    "startMs": 5598,
+    "endMs": 6438,
+    "tokens": [
+      {
+        "text": "Pick",
+        "startMs": 5598,
+        "endMs": 5720
+      },
+      {
+        "text": "one.",
+        "startMs": 5801,
+        "endMs": 6278
+      }
+    ]
+  },
+  {
+    "text": "Now!",
+    "startMs": 6438,
+    "endMs": 6997,
+    "tokens": [
+      {
+        "text": "Now!",
+        "startMs": 6438,
+        "endMs": 6918
+      }
+    ]
+  },
+  {
+    "text": "Claude builds below the",
+    "startMs": 6997,
+    "endMs": 8038,
+    "tokens": [
+      {
+        "text": "Claude",
+        "startMs": 6997,
+        "endMs": 7238
+      },
+      {
+        "text": "builds",
+        "startMs": 7318,
+        "endMs": 7558
+      },
+      {
+        "text": "below",
+        "startMs": 7718,
+        "endMs": 7878
+      },
+      {
+        "text": "the",
+        "startMs": 7918,
+        "endMs": 7958
+      }
+    ]
+  },
+  {
+    "text": "road.",
+    "startMs": 8038,
+    "endMs": 8635,
+    "tokens": [
+      {
+        "text": "road.",
+        "startMs": 8038,
+        "endMs": 8515
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek builds above it.",
+    "startMs": 8635,
+    "endMs": 10151,
+    "tokens": [
+      {
+        "text": "DeepSeek",
+        "startMs": 8635,
+        "endMs": 8996
+      },
+      {
+        "text": "builds",
+        "startMs": 9076,
+        "endMs": 9277
+      },
+      {
+        "text": "above",
+        "startMs": 9317,
+        "endMs": 9557
+      },
+      {
+        "text": "it.",
+        "startMs": 9637,
+        "endMs": 10030
+      }
+    ]
+  },
+  {
+    "text": "Same steel,",
+    "startMs": 10151,
+    "endMs": 10994,
+    "tokens": [
+      {
+        "text": "Same",
+        "startMs": 10151,
+        "endMs": 10271
+      },
+      {
+        "text": "steel,",
+        "startMs": 10351,
+        "endMs": 10914
+      }
+    ]
+  },
+  {
+    "text": "no testing.",
+    "startMs": 10994,
+    "endMs": 12038,
+    "tokens": [
+      {
+        "text": "no",
+        "startMs": 10994,
+        "endMs": 11075
+      },
+      {
+        "text": "testing.",
+        "startMs": 11155,
+        "endMs": 11957
+      }
+    ]
+  },
+  {
+    "text": "Ten tonnes.",
+    "startMs": 12038,
+    "endMs": 12998,
+    "tokens": [
+      {
+        "text": "Ten",
+        "startMs": 12038,
+        "endMs": 12118
+      },
+      {
+        "text": "tonnes.",
+        "startMs": 12198,
+        "endMs": 12917
+      }
+    ]
+  },
+  {
+    "text": "Easy.",
+    "startMs": 12998,
+    "endMs": 13920,
+    "tokens": [
+      {
+        "text": "Easy.",
+        "startMs": 12998,
+        "endMs": 13798
+      }
+    ]
+  },
+  {
+    "text": "Twenty tonnes.",
+    "startMs": 13920,
+    "endMs": 14997,
+    "tokens": [
+      {
+        "text": "Twenty",
+        "startMs": 13920,
+        "endMs": 14043
+      },
+      {
+        "text": "tonnes.",
+        "startMs": 14125,
+        "endMs": 14837
+      }
+    ]
+  },
+  {
+    "text": "Still standing.",
+    "startMs": 14997,
+    "endMs": 16457,
+    "tokens": [
+      {
+        "text": "Still",
+        "startMs": 14997,
+        "endMs": 15237
+      },
+      {
+        "text": "standing.",
+        "startMs": 15317,
+        "endMs": 16277
+      }
+    ]
+  },
+  {
+    "text": "Twenty-two point three...",
+    "startMs": 16557,
+    "endMs": 18217,
+    "tokens": [
+      {
+        "text": "Twenty-two",
+        "startMs": 16557,
+        "endMs": 16757
+      },
+      {
+        "text": "point",
+        "startMs": 16917,
+        "endMs": 17157
+      },
+      {
+        "text": "three...",
+        "startMs": 17397,
+        "endMs": 18037
+      }
+    ]
+  },
+  {
+    "text": "DeepSeek snaps!",
+    "startMs": 18243,
+    "endMs": 19317,
+    "tokens": [
+      {
+        "text": "DeepSeek",
+        "startMs": 18243,
+        "endMs": 18437
+      },
+      {
+        "text": "snaps!",
+        "startMs": 18517,
+        "endMs": 19237
+      }
+    ]
+  },
+  {
+    "text": "And Claude...",
+    "startMs": 19317,
+    "endMs": 20286,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 19317,
+        "endMs": 19397
+      },
+      {
+        "text": "Claude...",
+        "startMs": 19477,
+        "endMs": 20106
+      }
+    ]
+  },
+  {
+    "text": "holds.",
+    "startMs": 20392,
+    "endMs": 21134,
+    "tokens": [
+      {
+        "text": "holds.",
+        "startMs": 20392,
+        "endMs": 20997
+      }
+    ]
+  },
+  {
+    "text": "The difference?",
+    "startMs": 21134,
+    "endMs": 22077,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 21134,
+        "endMs": 21157
+      },
+      {
+        "text": "difference?",
+        "startMs": 21437,
+        "endMs": 21957
+      }
+    ]
+  },
+  {
+    "text": "One hundred and fifty",
+    "startMs": 22077,
+    "endMs": 23237,
+    "tokens": [
+      {
+        "text": "One",
+        "startMs": 22077,
+        "endMs": 22197
+      },
+      {
+        "text": "hundred",
+        "startMs": 22277,
+        "endMs": 22517
+      },
+      {
+        "text": "and",
+        "startMs": 22597,
+        "endMs": 22837
+      },
+      {
+        "text": "fifty",
+        "startMs": 22877,
+        "endMs": 23157
+      }
+    ]
+  },
+  {
+    "text": "kilos.",
+    "startMs": 23237,
+    "endMs": 24117,
+    "tokens": [
+      {
+        "text": "kilos.",
+        "startMs": 23237,
+        "endMs": 24037
+      }
+    ]
+  },
+  {
+    "text": "Rebuild both.",
+    "startMs": 24117,
+    "endMs": 25276,
+    "tokens": [
+      {
+        "text": "Rebuild",
+        "startMs": 24117,
+        "endMs": 24518
+      },
+      {
+        "text": "both.",
+        "startMs": 24718,
+        "endMs": 25156
+      }
+    ]
+  },
+  {
+    "text": "Twenty-five tonnes.",
+    "startMs": 25276,
+    "endMs": 26554,
+    "tokens": [
+      {
+        "text": "Twenty-five",
+        "startMs": 25276,
+        "endMs": 25717
+      },
+      {
+        "text": "tonnes.",
+        "startMs": 25797,
+        "endMs": 26434
+      }
+    ]
+  },
+  {
+    "text": "And that is why",
+    "startMs": 26554,
+    "endMs": 27398,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 26554,
+        "endMs": 26674
+      },
+      {
+        "text": "that",
+        "startMs": 26835,
+        "endMs": 26996
+      },
+      {
+        "text": "is",
+        "startMs": 27077,
+        "endMs": 27157
+      },
+      {
+        "text": "why",
+        "startMs": 27238,
+        "endMs": 27318
+      }
+    ]
+  },
+  {
+    "text": "we say:",
+    "startMs": 27398,
+    "endMs": 28377,
+    "tokens": [
+      {
+        "text": "we",
+        "startMs": 27398,
+        "endMs": 27559
+      },
+      {
+        "text": "say:",
+        "startMs": 27640,
+        "endMs": 28197
+      }
+    ]
+  }
+]

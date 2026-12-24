@@ -2,6 +2,24 @@
 
 ## 2026-12-24
 
+**Release** Folgen 003, 004 und 005 hochgeladen und geplant (Freigabe des Menschen: „yes schedule fo 15:00“),
+jeweils 15:00 Uhr deutscher Zeit; Studio zeigt bei allen „Geplant“:
+
+- 003 am 25.12.: https://www.youtube.com/shorts/PQ0YHDbg5uw, Zahlen nach 48 Stunden am 27.12.
+- 004 am 26.12.: https://www.youtube.com/shorts/nVrAPw1wxU4, Zahlen nach 48 Stunden am 28.12.
+- 005 am 27.12.: https://www.youtube.com/shorts/4CQQORTCU_0, Zahlen nach 48 Stunden am 29.12.
+
+Nach jedem Start oEmbed prüfen und den Kommentar anpinnen. Folge 002 ist seit 24.12., 14:00 Uhr öffentlich
+(oEmbed 200). Das Upload-Limit von YouTube hat den ersten Versuch gestoppt:
+[YouTube-Videos planen](../../../../wiki/youtube-planen.md).
+
+**Creation** Neue Reihenfolge nach Wunsch des Menschen: 003 Weihnachtsturm (25.12.), 004 schnellste Murmel
+(26.12.), 005 Brücke Claude gegen DeepSeek (27.12.), je 15:00 Uhr. Die alten Ideen 004 und 005 heißen jetzt
+006 und 007 und sind zurückgestellt. Upload erst nach Freigabe der fertigen Videos.
+
+**Messung** Brücke, beste von drei Versuchen: Claude Opus 22,39 t, DeepSeek 22,24 t. Regeln zu gleichem
+Denkaufwand und zum Einsturz ergänzt in [Arena](arena.md).
+
 **Release** Start von Folge 002 auf Wunsch des Menschen von 13:00 auf 14:00 Uhr verschoben, in Studio
 nach Neuladen bestätigt.
 

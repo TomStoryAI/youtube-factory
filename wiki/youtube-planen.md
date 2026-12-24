@@ -38,6 +38,10 @@ Deep Build Lab 002 (24.12.2026, 13:00).
   läuft; das Tool übernimmt sonst dessen Studio-Tab und bricht den Upload ab. Meldet Studio nach dem
   Kanalwechsel weiter „nicht berechtigt“, merkt sich der alte Tab den vorigen Kanal: neuen Tab über
   `studio.youtube.com` öffnen und den alten schließen.
+- **Tägliches Upload-Limit:** Bricht das Tool beim Feld für die Tags ab, unten im Studio-Dialog nachsehen.
+  Steht dort „Tägliches Upload-Limit erreicht“, hilft nur Warten (24 Stunden) oder die einmalige Bestätigung
+  der Identität („Überprüfung starten“). Die macht nur der Mensch. Beobachtet bei Clanker Studio 003
+  (24.12.2026); nach der Bestätigung lief der Upload. Folgen deshalb nicht erst am Tag des Starts hochladen.
 - **Fehler nach dem Klick:** Zuerst in Studio nachsehen. Der Klick kann trotzdem gewirkt haben, ein
   zweiter Upload wäre ein Duplikat.
 - **Erst nach dem Start:** Kommentar schreiben und anpinnen. `post-release.mjs` bricht vorher ab.

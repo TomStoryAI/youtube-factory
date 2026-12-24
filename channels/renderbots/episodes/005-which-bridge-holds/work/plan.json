@@ -1,14 +1,141 @@
 {
   "id": "005",
-  "title": "Which Bridge Holds",
+  "title": "Which Bridge Holds?",
   "slug": "which-bridge-holds",
   "sourceScript": "episodes/005-which-bridge-holds/script.md",
   "script": "episodes/005-which-bridge-holds/spoken.md",
-  "targetDuration": 30,
-  "shots": [],
+  "targetDuration": 28.5,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Two AIs built a bridge. One breaks first.",
+      "keywords": [
+        "first"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+0.35",
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... it is closer than you think. Pick one. Now!",
+      "keywords": [
+        "Now"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "03",
+      "beat": "Rule",
+      "scriptLine": "Claude builds below the road. DeepSeek builds above it. Same steel, no testing.",
+      "keywords": [
+        "testing"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5
+    },
+    {
+      "id": "04",
+      "beat": "Ten",
+      "scriptLine": "Ten tonnes. Easy.",
+      "keywords": [
+        "Easy"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.9,
+      "sfx": [
+        {
+          "cue": "wake-up",
+          "at": "+1.0",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Twenty",
+      "scriptLine": "Twenty tonnes. Still standing.",
+      "keywords": [
+        "standing"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.6
+    },
+    {
+      "id": "06",
+      "beat": "Edge",
+      "scriptLine": "Twenty-two point three...",
+      "keywords": [
+        "three"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.7
+    },
+    {
+      "id": "07",
+      "beat": "Snap",
+      "scriptLine": "DeepSeek snaps! And Claude... holds.",
+      "keywords": [
+        "holds"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.9,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+0.1",
+          "gainDb": -5
+        },
+        {
+          "cue": "perfect-chord",
+          "at": "+2.1",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "Margin",
+      "scriptLine": "The difference? One hundred and fifty kilos.",
+      "keywords": [
+        "kilos"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "09",
+      "beat": "Loop",
+      "scriptLine": "Rebuild both. Twenty-five tonnes. And that is why we say:",
+      "keywords": [
+        "say"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.1
+    }
+  ],
   "audio": {
     "vo": "episodes/005-which-bridge-holds/work/audio/vo/raw.mp3",
-    "musicGainDb": -18,
-    "sfxDir": "episodes/005-which-bridge-holds/work/audio/sfx"
+    "musicGainDb": -17,
+    "sfxDir": "episodes/005-which-bridge-holds/work/audio/sfx",
+    "music": "episodes/005-which-bridge-holds/work/audio/music/marble-marimba.mp3"
   }
 }

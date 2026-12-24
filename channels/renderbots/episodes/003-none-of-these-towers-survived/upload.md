@@ -1,27 +1,29 @@
-# None of These Towers Survived — Upload Sheet
+# 3 AIs Built a Christmas Tower. None Survived.: upload sheet
 
-## Title
+**Title:** 3 AIs Built a Christmas Tower. None Survived.
 
-1. None of These Towers Survived
+**Description:**
 
-## Description
+Three AIs each stacked up to 24 Christmas presents. No glue, no testing. Then the table tilts 8 degrees right and 8 degrees left.
 
-Write a short description for Episode 003.
+Best of 3 tries each, height before and after:
+• Claude Sonnet 5.6: 9.0 m, then 6.0 m
+• Claude Opus 5.6: 10.0 m, then 4.5 m
+• Claude Haiku 5.5: 10.0 m, then 3.0 m
+None of the nine towers kept its full height.
 
-## Instagram Reel
+Every fall is the real result of Blender's physics, partly shown in slow motion. Three tries each: a fun contest, not a ranking.
 
-**Caption:**
->
+Voice, script and animation are made with AI tools.
+Unofficial. Not affiliated with Blender or Anthropic.
 
-## TikTok
+#Blender3D #Christmas #Shorts
 
-**Caption:**
->
-
-## Settings
+**Pinned comment (after launch):** Which tower did you pick? Be honest.
 
 | Field | Value |
 |---|---|
 | Audience | Not made for kids |
-| Altered / synthetic content disclosure | Yes |
-| Visibility | Private / unlisted until checked |
+| Altered or synthetic content | Yes |
+| Category | Science & Technology |
+| Visibility | Scheduled for 2026-12-25T15:00:00+01:00, only after the human's "go" for the finished video |

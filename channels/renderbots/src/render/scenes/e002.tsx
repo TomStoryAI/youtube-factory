@@ -78,7 +78,7 @@ const Clock: React.FC<{ shot: ShotId; note: string; stop?: number; colour?: stri
   );
 };
 
-const Stamp: React.FC<{
+export const Stamp: React.FC<{
   text: string;
   at: number;
   top: number;

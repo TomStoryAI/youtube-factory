@@ -13,6 +13,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { ramp } from './kit';
+import { arenaScene } from './scenes/arena';
 import {
   Checks,
   Closing,
@@ -39,6 +40,8 @@ const Opening: React.FC<{ butAt: number }> = ({ butAt }) => (
 function visual(shot: Shot, episode: Episode, butAt: number): React.ReactNode {
   const { fps } = episode;
   if (episode.id === '002') return e002(shot.id, frames(shot, fps));
+  const arena = arenaScene(episode.id, shot.id, frames(shot, fps));
+  if (arena) return arena;
   const before = episode.shots[episode.shots.findIndex((s) => s.id === shot.id) - 1];
   switch (shot.id) {
     case '01':

@@ -166,9 +166,9 @@ def bridge(i, lane):
     broken = material("broken" + lane, (0.10, 0.10, 0.13), rough=0.5)
     earth, grass = material("earth" + lane, (0.80, 0.62, 0.42), rough=0.8, coat=0), material("grass" + lane, (0.35, 0.72, 0.42), rough=0.8, coat=0)
     for side in (-3.2, 15.2):
-        box(side, 0, up - 2.6, 6.2, 3.0, 4.6, earth, bevel=0.08)
+        box(side, 0, up - 3.25, 6.2, 3.0, 5.9, earth, bevel=0.08)
         box(side, 0, up - 0.22, 6.3, 3.1, 0.3, grass, bevel=0.06)
-    box(6, 0.6, up - 4.75, 12.4, 4.4, 0.5, material("water" + lane, (0.20, 0.55, 0.85), rough=0.05, coat=1), bevel=0)
+    box(6, 0, up - 5.35, 12.4, 2.96, 1.7, material("water" + lane, (0.20, 0.55, 0.85), rough=0.05, coat=1), bevel=0)
     count = max(run["count"] for run in data["runs"])
     # Trusses in front and behind; the road lies between them.
     bars = [[box(0, y, 0, 1, 0.16, 0.16, steel, bevel=0.02) for y in (-0.95, 0.95)] for _ in range(count)]

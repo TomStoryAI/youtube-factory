@@ -2,6 +2,9 @@
 
 ## 2026-12-24
 
+**Update** [YouTube-Videos planen](/youtube-planen.md): Tägliches Upload-Limit erkennen; die Bestätigung der
+Identität hebt es an und ist Sache des Menschen (Clanker Studio 003).
+
 **Update** [Trend-Check](/trend-check.md): Stand Zeichentrick und „Was wäre wenn“; Recherche gilt für alle Kanäle vor jeder Folge.
 
 **Update** [YouTube-Videos planen](/youtube-planen.md): Clanker Studio und Stupid What If teilen sich ein

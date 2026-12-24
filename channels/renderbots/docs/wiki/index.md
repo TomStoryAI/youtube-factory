@@ -13,5 +13,5 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Einstieg und Schleife](hook-und-loop.md) - Klarer Satz mit BUT, dann vorstellen, Schluss führt in den Anfang
 * [Stimme](voice.md) - Vorschlag Hope, Untertitel aus Wortzeiten
 * [Bots vergleichen: Methode und Fallen](bot-vergleich.md) - Blender gegen Sculta, wie gemessen wird
-* [Arena](arena.md) - Drei Bots, eine Physik-Aufgabe: Aufgaben prüfen, Fallen, Folgen 002 bis 005
+* [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

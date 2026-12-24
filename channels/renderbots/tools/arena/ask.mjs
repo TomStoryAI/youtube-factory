@@ -2,8 +2,8 @@
 // Asks AI models for a design: one JSON answer, no tools, no testing.
 // Usage: node tools/arena/ask.mjs <task.md> <out dir> [--rounds 3] [--parallel 5]
 //        [--effort medium] [--models haiku,sonnet,opus]   also: deepseek, through ~/.claude/deepseek.ps1
-//        (the launcher fixes its model and effort max; use --effort max to compare fairly)
-import { spawn } from 'node:child_process';
+//        [--minutes 20] a bot that needs longer counts as failed; effort max can need more than 20
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -16,6 +16,7 @@ const { values, positionals } = parseArgs({
     parallel: { type: 'string', default: '5' },
     effort: { type: 'string', default: 'medium' },
     models: { type: 'string', default: 'haiku,sonnet,opus' },
+    minutes: { type: 'string', default: '20' },
   },
 });
 const MODELS = {
@@ -31,6 +32,9 @@ mkdirSync(out, { recursive: true });
 // An empty folder, so no project notes reach the bots.
 const cwd = join(tmpdir(), 'clanker-arena');
 mkdirSync(cwd, { recursive: true });
+// The DeepSeek launcher sets effort max in the environment; these settings give both sides the same effort.
+const same = join(cwd, `effort-${values.effort}.json`);
+writeFileSync(same, JSON.stringify({ env: { CLAUDE_CODE_EFFORT_LEVEL: values.effort } }));
 const env = Object.fromEntries(
   Object.entries(process.env).filter(([k]) => !/^(CLAUDE|ANTHROPIC_(DEFAULT|MODEL|SMALL))/.test(k)),
 );
@@ -38,7 +42,8 @@ const env = Object.fromEntries(
 function ask(model) {
   const other = model.startsWith('deepseek');
   const args = ['-p', '--output-format', 'json'];
-  if (!other) args.push('--model', model, '--effort', values.effort);
+  args.push('--settings', same, '--effort', values.effort);
+  if (!other) args.push('--model', model);
   // "--tools=" in one piece: PowerShell drops an empty argument, and the bots must have no tools.
   args.push('--setting-sources', 'project', '--strict-mcp-config', '--tools=');
   return new Promise((done, fail) => {
@@ -48,7 +53,9 @@ function ask(model) {
       : spawn('claude', args, { cwd, env, windowsHide: true });
     let stdout = '';
     let stderr = '';
-    const timer = setTimeout(() => child.kill(), 20 * 60_000);
+    // The launcher starts a second program, so the whole family is stopped.
+    const stop = () => spawnSync('taskkill', ['/T', '/F', '/PID', String(child.pid)]);
+    const timer = setTimeout(stop, Number(values.minutes) * 60_000);
     child.stdout.on('data', (d) => (stdout += d));
     child.stderr.on('data', (d) => (stderr += d));
     child.on('error', fail);
@@ -93,6 +100,8 @@ async function worker() {
         used: Object.keys(result.modelUsage ?? {}),
         costUsd: result.total_cost_usd,
         apiMs: result.duration_api_ms,
+        effort: values.effort,
+        outputTokens: result.usage?.output_tokens,
         design,
         text,
       };

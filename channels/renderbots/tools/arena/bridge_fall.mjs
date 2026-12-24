@@ -42,7 +42,8 @@ export function crossing(own, tonnes, tail = 3) {
     pieces = pieces.filter((p) => p.beam !== fail.beam);
     pieces.push({ a, b: mid(), road, beam: fail.beam }, { a: mid(), b, road, beam: fail.beam });
   }
-  for (const p of pieces) p.l = Math.hypot(nodes[p.a].x - nodes[p.b].x, nodes[p.a].z - nodes[p.b].z);
+  for (const p of pieces)
+    p.l = Math.hypot(nodes[p.a].x - nodes[p.b].x, nodes[p.a].z - nodes[p.b].z);
   const wheel = (x) => ({ x, z: 0, px: x - SPEED * DT, pz: 0, w: 1 / (tonnes * 500) });
   const pictures = [];
   let truck = null;
@@ -50,7 +51,9 @@ export function crossing(own, tonnes, tail = 3) {
   const total = fail ? breakTime + tail : (12 + 2 + 5 - FROM) / SPEED;
   const picture = (front, rear) =>
     pictures.push({
-      pieces: pieces.map((p) => [nodes[p.a].x, nodes[p.a].z, nodes[p.b].x, nodes[p.b].z].map(round)),
+      pieces: pieces.map((p) =>
+        [nodes[p.a].x, nodes[p.a].z, nodes[p.b].x, nodes[p.b].z].map(round),
+      ),
       truck: [rear.x, rear.z, front.x, front.z].map(round),
     });
   for (let f = 0; f <= Math.round(total * FPS); f++) {
@@ -65,11 +68,11 @@ export function crossing(own, tonnes, tail = 3) {
       const all = [...nodes, ...truck];
       for (const n of all) {
         if (n.w === 0) continue;
-        const drag = n.z < -6.2 ? 0.985 : 0.9998;
+        const drag = n.z < -4.4 ? 0.997 : 0.9998;
         const [vx, vz] = [(n.x - n.px) * drag, (n.z - n.pz) * drag];
         [n.px, n.pz] = [n.x, n.z];
         n.x += vx;
-        n.z += vz - (n.z < -6.2 ? 2 : 9.81) * DT * DT;
+        n.z += vz - (n.z < -4.4 ? 2 : 9.81) * DT * DT;
       }
       for (let k = 0; k < 25; k++) {
         const hold = (a, b, l) => {
@@ -102,7 +105,7 @@ export function crossing(own, tonnes, tail = 3) {
           }
         }
         for (const n of [...nodes, ...truck]) {
-          if (n.z < -8) n.z = -8;
+          if (n.z < -5.6) n.z = -5.6;
           // Cliffs left and right of the gap.
           if (n.z < -0.3 && n.w > 0) n.x = Math.min(12, Math.max(0, n.x));
         }
@@ -122,8 +125,11 @@ function main() {
     for (const tonnes of film.trucks) {
       const run = crossing(results[lane].beams, tonnes);
       runs.push({ tonnes, ...run });
-      console.log(lane, tonnes, run.fail ? `breaks at ${run.breakTime.toFixed(2)} s, beam ${run.fail.beam}` : 'crosses');
-      if (run.fail) break;
+      console.log(
+        lane,
+        tonnes,
+        run.fail ? `breaks at ${run.breakTime.toFixed(2)} s, beam ${run.fail.beam}` : 'crosses',
+      );
     }
     film.lanes[lane] = { capacity: results[lane].tonnes, runs };
   }

@@ -1,0 +1,122 @@
+{
+  "id": "005",
+  "title": "Which Bridge Holds?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/005-which-bridge-holds/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/005-which-bridge-holds/work/audio/music/marble-marimba.mp3",
+    "gainDb": -17
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.998,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-which-bridge-holds/work/audio/sfx/block-thud.mp3",
+          "at": 0.35,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.998,
+      "end": 6.997,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 6.997,
+      "end": 12.038,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 12.038,
+      "end": 13.92,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-which-bridge-holds/work/audio/sfx/wake-up.mp3",
+          "at": 13.038,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 13.92,
+      "end": 16.557,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 16.557,
+      "end": 18.243,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 18.243,
+      "end": 21.134,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/005-which-bridge-holds/work/audio/sfx/block-thud.mp3",
+          "at": 18.343,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/005-which-bridge-holds/work/audio/sfx/perfect-chord.mp3",
+          "at": 20.343,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 21.134,
+      "end": 24.117,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/08.png"
+    },
+    {
+      "id": "09",
+      "start": 24.117,
+      "end": 28.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-which-bridge-holds/work/shots/picked/09.png"
+    }
+  ],
+  "captionsFile": "episodes/005-which-bridge-holds/work/captions.json"
+}

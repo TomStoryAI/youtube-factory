@@ -1,0 +1,27 @@
+{
+  "title": "Pick a Marble. 0.01 Seconds Decide It.",
+  "description": "Three AIs each designed a marble track. The first marble through the gate wins. Nobody was allowed to test.\n\nBest of 3 tries each:\n• Claude Opus 5.6: 2.48 s\n• Claude Sonnet 5.6: 2.49 s\n• Claude Haiku 5.5: 2.90 s\nA steep dive first beats the gentle way, because the marble gets fast early.\n\nAll tries: Opus 2.48, 2.48, 2.48 s. Sonnet 2.49, 2.52, 2.63 s. Haiku 2.90, 2.93, 3.10 s.\nEvery track ran in Blender's physics; the order stayed the same with finer physics steps. The race is shown in slow motion, the clock shows the real race time.\nOne hundredth of a second and three tries each: a fun race, not a ranking.\n\nVoice, script and animation are made with AI tools.\nUnofficial. Not affiliated with Blender or Anthropic.\n\n#MarbleRun #Blender3D #Shorts",
+  "tags": [
+    "marble race",
+    "marble run",
+    "pick a marble",
+    "physics simulation",
+    "Blender",
+    "Blender physics",
+    "satisfying animation",
+    "AI 3D",
+    "3D animation",
+    "Claude",
+    "AI challenge",
+    "Clanker Studio"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
+  "video": "final.mp4",
+  "publishAt": "2026-12-26T15:00:00+01:00"
+}
