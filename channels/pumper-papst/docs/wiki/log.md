@@ -1,5 +1,45 @@
 # Log
 
+## 2026-12-24
+
+**Release** Predigt 011 „Adam und der erste Cheat Day" auf allen drei Plattformen
+veröffentlicht: YouTube geplant für 24.12.2026 13:00 (Europe/Berlin)
+https://www.youtube.com/shorts/qusTCLvlFK8 (Studio-Zeile „Geplant", API
+`publishAt` 2026-12-24T12:00:00Z, bis zum Start privat) — Instagram
+https://www.instagram.com/pumperpapst/reel/DhUtIOnIjV3/ und TikTok
+https://www.tiktok.com/@pumperpapst/video/7722775852701781270 (oEmbed 200,
+KI-Label an) sofort öffentlich. `comments:list` danach: 0 offene Threads.
+Post-Release nach 13:00 erledigt: `episode:postrelease -- 011` 4/4 ok
+(Playlist „Die Fibel", angepinnter Kommentar zu Predigt 010, Cover aus Shot 09);
+danach oEmbed 200 („Adam und Eva: Der erste Cheat Day der Welt | Predigt 011"),
+API `public`/`processed`/`succeeded`, `release.json` aktualisiert,
+`comments:list`: 0 offene Threads. Handoff:
+`episodes/011-adam-und-der-erste-cheat-day/work/handoff.md`.
+**Lesson** YouTube-Planung: Studio zeigte nach „Veröffentlichungszeitpunkt
+festlegen" den Hinweis „Die Vorabprüfung deiner Inhalte läuft noch" (OK); das
+Tool wartete 60 s und brach ab, die Planung griff erst nach OK. Tool-Fix
+`dismissPrecheckNotice` in `studio-schedule.mjs`.
+
+**Produktion + Release** Predigt 012 „Der Turmbau zu Babel und der erste
+Weihnachtsbaum" (Weihnachtsfolge): V1 („Der verlorene Sohn und das erste
+Weihnachtsessen") vom Menschen abgelehnt („is nich so witzig. und das mit dem
+salat is lame. ich will eine noch karikaturiertere story richtig lustig
+gemacht wie die letzten") → V2 „Nimrod. Weihnachtsbaum." → Turm als erster
+Weihnachtsbaum, Gott: „Ego-Lifting.", Sprachverwirrung Push/Pull/Legs/Cardio
+→ Push-Pull-Legs. G1-Freigabe mit Änderung „Halb fertig." raus, „Merke: Nie
+Ego-Lifting." bleibt („ansonsten super los gehts episode bauen und für den 26.
+planen"). Gebaut: 26 Shots (Plan-Limit 26), 8 Nimrod-Referenzen
+(`content/bible/nimrod/`), 24 neue CC0-Cues, Voice Elderbark 2 Takes
+(Take 1, 76,45 s), 128 Wörter, 77 Caption-Seiten, `final.mp4` 80,0 s, `qa -- 012`
+ok. **YouTube geplant für 26.12.2026 13:00** https://www.youtube.com/shorts/sCsRnU05z5g
+(Studio „Geplant · 26.12.2026", API `publishAt` 2026-12-26T12:00:00Z,
+`processed`/`succeeded`). Instagram/TikTok: nicht planbar, am 26.12. zu posten.
+Hinweis: Gemini lief auf eigenem Port 9224 mit dem Release-Profil (9222 war
+von Wissens-Walter belegt); `gemini.mjs gen`-Limit-Regex liest die Sidebar
+(Fehlalarm „Limit erreicht") → `shotgen.mjs`/eigener Helfer nutzten die
+Sidebar-sichere Erkennung. Trend-Check per CLI scheiterte an fehlender
+`content/trends.json`; Ersatz war Web-Recherche.
+
 ## 2026-12-23
 
 **Release** Predigt 010 „Simson und der Friseur" auf allen drei Plattformen

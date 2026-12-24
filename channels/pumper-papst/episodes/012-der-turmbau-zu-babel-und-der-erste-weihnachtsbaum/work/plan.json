@@ -1,0 +1,599 @@
+{
+  "id": "012",
+  "title": "Der Turmbau zu Babel und der erste Weihnachtsbaum",
+  "slug": "der-turmbau-zu-babel-und-der-erste-weihnachtsbaum",
+  "sourceScript": "episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/script.md",
+  "script": "episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/spoken.md",
+  "targetDuration": 80,
+  "imageOptions": 1,
+  "styleSuffix": "vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+  "refs": {
+    "nimrod": [
+      "content/bible/nimrod/01-front.png"
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook: Gott sprach zu Nimrod — Weihnachtsbaum",
+      "scriptLine": "Gott sprach zu Nimrod: „Nimrod. Weihnachtsbaum.\"",
+      "keywords": [
+        "Gott sprach zu Nimrod",
+        "Weihnachtsbaum",
+        "Nimrod",
+        "Ziegelturm",
+        "Stern",
+        "Geschenke"
+      ],
+      "prompt": "Monumentale, total übertriebene Sakralszene in der Ebene von Sinear: Ein breiter, gleißender goldener Lichtstrahl bricht aus dramatischen hellen Wolken und fällt auf Nimrod — derselbe gewaltige, extrem muskulöse König und Jäger wie auf dem Referenzbild mit sonnengebräunter dunkelbronzener Haut, wildem, schulterlangem schwarzem Haar, kurzem schwarzem Bart, buschigen schwarzen Augenbrauen, wachen dunklen Augen, schmalem bronzenem Stirnreif, breiten geölten Schultern, gewaltigen Armen, ockerbrauner Tunika, breitem Ledergürtel mit bronzener Schnalle, einem Umhang aus dunklem Bärenfell über der linken Schulter, bronzenem Armreif und bronze-besetzten Lederstiefeln — der mit ernstem, stolzem Blick nach oben schaut. Direkt hinter ihm erhebt sich ein gigantischer, stufenförmiger Turm aus Ziegelsteinen bis in die Wolken, geschmückt wie ein Weihnachtsbaum: mit Tannengrün, riesigen eisernen Kugeln, einer Lichterkette und ganz oben einem goldenen Stern; zu Füßen des Turms ein Berg bunter Geschenkpakete und viele muskulöse Menschen in schlichten Tuniken. Warmes Ocker, tiefes Umbra, Staub und goldene Lichtpartikel, sakral gemalt, ernst, absurd. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "nimrod"
+      ],
+      "motion": "zoomIn",
+      "sfx": [],
+      "durationHint": 4.5
+    },
+    {
+      "id": "02",
+      "beat": "Nimrod stemmt Bären — mit links",
+      "scriptLine": "Nimrod war der erste Jäger der Welt. Er stemmte Bären. Mit links.",
+      "keywords": [
+        "Nimrod",
+        "erster Jäger",
+        "Bär",
+        "stemmen",
+        "mit links"
+      ],
+      "prompt": "Heroische, total übertriebene Sakralszene: Nimrod — derselbe riesige, muskulöse Jäger wie auf dem Referenzbild mit dunkelbronzener Haut, wildem, schulterlangem schwarzem Haar, kurzem schwarzem Bart, buschigen schwarzen Augenbrauen, schmalem bronzenem Stirnreif, ockerbrauner Tunika, breitem Ledergürtel mit bronzener Schnalle, bronzenem Armreif und Umhang aus dunklem Bärenfell über der linken Schulter — steht breitbeinig auf einem Felsen und drückt mit einem Arm einen großen, verdutzten braunen Bären wie eine gewaltige Langhantel über den Kopf; der Bär hat große, erschrockene Augen, ist unverletzt und baumelt waagerecht mit ausgestreckten Pranken, während Nimrods geölter Arm maximal angespannt ist; staunende muskulöse Menschen in schlichten Tuniken stehen unten und schauen hinauf. Warmes Ocker, blauer Himmel, Staub, sakral gemalt, ernst, absurd, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "nimrod"
+      ],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "bear-grunt",
+          "at": "+0.15",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 4
+    },
+    {
+      "id": "03",
+      "beat": "Die Menschen wollten hoch hinaus",
+      "scriptLine": "Die Menschen wollten hoch hinaus.",
+      "keywords": [
+        "Menschen",
+        "hoch hinaus",
+        "Turm",
+        "Ebene Sinear"
+      ],
+      "prompt": "Weite Sakralszene auf der Ebene von Sinear: Tausende muskulöse Menschen in schlichten Tuniken stehen dicht gedrängt und blicken ehrfürchtig hinauf zu einem gewaltigen, stufenförmigen Turm aus Ziegelsteinen, der bereits hunderte Meter in den Himmel ragt; vorne deutet ein bärtiger Anführer mit ausgestrecktem Arm nach oben, im Vordergrund schleppen kleine Figuren Ziegelsteine. Dramatische Wolken, warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "crowd-awed",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "04",
+      "beat": "Turm bis in den Himmel",
+      "scriptLine": "Sie bauten einen Turm. Bis in den Himmel.",
+      "keywords": [
+        "Turm",
+        "Himmel",
+        "Baustelle",
+        "Ziegelsteine"
+      ],
+      "prompt": "Gewaltige Baustelle: Der Turm — ein riesiger, stufenförmiger Koloss aus Ziegelsteinen — steigt senkrecht bis in die Wolken, seine Spitze verschwindet im Himmel; unzählige winzige, muskulöse Arbeiter klettern an Holzgerüsten, Seilzügen und Leitern, tragen Ziegelsteine und Balken, überall Staub und Funken, dramatische Untersicht. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panUp",
+      "sfx": [
+        {
+          "cue": "stone-hammer",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "05",
+      "beat": "999 Meter und 21 Zentimeter",
+      "scriptLine": "Der Turm war neunhundertneunundneunzig Meter hoch. Und einundzwanzig Zentimeter.",
+      "keywords": [
+        "999 Meter",
+        "einundzwanzig Zentimeter",
+        "Vermesser",
+        "Maßband"
+      ],
+      "prompt": "Monumentale Vermessungsszene: Der gigantische Turm ragt hoch in den Himmel, daneben winzige Menschen mit Messlatten und Schnüren; hoch oben am Turm hängt ein muskulöser Vermesser in Tunika an einem Seil und hält ein Maßband, das bis zum Boden reicht; ganz oben wölbt sich der blaue Himmel. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text, keine Zahlen. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "tape-swish",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 4
+    },
+    {
+      "id": "06",
+      "beat": "Ganz oben: ein Stern",
+      "scriptLine": "Ganz oben: ein Stern.",
+      "keywords": [
+        "Stern",
+        "Turmspitze",
+        "Weihnachtsstern"
+      ],
+      "prompt": "Dramatische Nahaufnahme der Turmspitze vor tiefblauem Himmel: Auf der höchsten Plattform des Turms thront ein riesiger, funkelnder goldener Stern, der wie ein Weihnachtsstern strahlt und breite goldene Lichtstrahlen aussendet; staunende Vögel kreisen darum. Sakral gemalt, feierlich, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "star-chime",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "07",
+      "beat": "Unten: die Geschenke",
+      "scriptLine": "Unten: die Geschenke.",
+      "keywords": [
+        "Geschenke",
+        "Geschenkpakete",
+        "Turmfuß"
+      ],
+      "prompt": "Sakrale Weihnachtsszene am Fuße des Turms: Ein riesiger Berg liebevoll gepackter Geschenkpakete und -kisten in burnt-rot, Ocker, Wollweiß und Blau, mit Schleifen und Bändern (keine Schrift), türmt sich unten am Fundament; muskulöse Menschen in Tuniken legen weitere Pakete dazu und bestaunen sie. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "gift-rustle",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "08",
+      "beat": "600.000 Kugeln",
+      "scriptLine": "Rundherum: sechshunderttausend Kugeln.",
+      "keywords": [
+        "sechshunderttausend Kugeln",
+        "Christbaumschmuck",
+        "Kugeln"
+      ],
+      "prompt": "Total übertriebene Sakralszene: Der gesamte Turm ist rundherum mit hunderttausenden riesiger, glänzender Kugeln geschmückt, die wie Christbaumschmuck in der Sonne funkeln; Arbeiter hängen sich an Seilen ab und befestigen weitere Kugeln an den Ziegelwänden, die Kugeln spiegeln das warme Licht. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text, keine Zahlen. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "bauble-clink",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "09",
+      "beat": "Kugeln aus Eisen — 8 kg pro Kugel",
+      "scriptLine": "Aus Eisen. Acht Kilo pro Kugel.",
+      "keywords": [
+        "Eisen",
+        "acht Kilo",
+        "Kugel",
+        "stemmen"
+      ],
+      "prompt": "Trocken-komische Nahaufnahme: Ein gewaltiger Haufen schwerer, mattgrauer eiserner Kugeln — jede mit einem kleinen Aufhängehaken wie eine gigantische Kugelhantel — liegt am Turm; ein muskulöser Arbeiter in Tunika stemmt eine dieser schweren Eisenkugeln mit verzerrtem Gesicht und zitternden Armen über den Kopf, Schweiß auf der Stirn; im Hintergrund die riesigen Kugeln am Turm. Warmes Ocker, sakral gemalt, ernst, absurd, trockene Komik, kein Text, keine Zahlen. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "iron-heave",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "10",
+      "beat": "Lichterkette — 2 Millionen Lichter",
+      "scriptLine": "Und eine Lichterkette. Zwei Millionen Lichter.",
+      "keywords": [
+        "Lichterkette",
+        "zwei Millionen Lichter",
+        "Nacht",
+        "Turm"
+      ],
+      "prompt": "Nächtliche, total übertriebene Sakralszene: Der gesamte gigantische Turm leuchtet in einem Meer aus zwei Millionen winziger Lichter, die sich wie eine endlose Lichterkette in leuchtenden Girlanden um den Turm ranken und die Ebene taghell erleuchten; die muskulösen Menschen stehen klein davor und bestaunen es, goldene Lichter spiegeln sich in ihren Gesichtern, der goldene Stern oben strahlt. Tiefes Blau, warmes Ocker, sakral gemalt, feierlich, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "lights-twinkle",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 3
+    },
+    {
+      "id": "11",
+      "beat": "Jeden Tag mehr Leute",
+      "scriptLine": "Jeden Tag kamen mehr Leute.",
+      "keywords": [
+        "jeden Tag",
+        "mehr Leute",
+        "Ochsenkarren",
+        "Baustelle"
+      ],
+      "prompt": "Morgenlicht auf der Ebene: Eine lange Schlange neuer, muskulöser Menschen mit Bündeln und Werkzeug zieht mit Ochsenkarren auf die Baustelle zu; vorne tragen zwei Männer stolz einen riesigen Ziegelstein, alle wirken gewaltig und gut gelaunt; im Hintergrund der gigantische Turm. Warmes Ocker, blauer Himmel, Staub, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "crowd-arrive",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "12",
+      "beat": "40-kg-Ziegelsteine",
+      "scriptLine": "Und jeder Ziegelstein wog vierzig Kilo.",
+      "keywords": [
+        "Ziegelstein",
+        "vierzig Kilo",
+        "Arbeiter",
+        "Rampen"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Eine Kolonne muskulöser Arbeiter in Tuniken schleppt die riesigen Ziegelsteine — jeder so groß wie ein Koffer — die langen Holzrampen hinauf, mit dicken geölten Armen und angespannten Muskeln; einer wuchtet sich einen Stein auf die Schulter, Schweiß perlt, die Steine glänzen rötlich im warmen Licht. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text, keine Zahlen. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "brick-strain",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "13",
+      "beat": "Alle sprachen dieselbe Sprache",
+      "scriptLine": "Alle sprachen dieselbe Sprache.",
+      "keywords": [
+        "alle",
+        "dieselbe Sprache",
+        "Menge",
+        "Versammlung"
+      ],
+      "prompt": "Sakrale Versammlung auf dem Platz vor dem Turm: Hunderte muskulöse Menschen in schlichten Tuniken stehen dicht gedrängt, alle mit demselben offenen Mund und ausgestrecktem Arm, alle rufen in dieselbe Richtung; ihre Gesichter und Gesten sind auffällig gleichförmig, wie eine einzige Phalanx. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "crowd-chant",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "14",
+      "beat": "Alle riefen: Noch eine Wiederholung!",
+      "scriptLine": "Alle riefen: „Noch eine Wiederholung!\"",
+      "keywords": [
+        "Noch eine Wiederholung",
+        "Menge",
+        "Chor",
+        "Gerüst"
+      ],
+      "prompt": "Total übertriebene Sakralszene: Die Menge der muskulösen Bauleute wirft die Arme hoch und brüllt im Chor, während über ihnen ein Arbeiter auf dem Gerüst eine gewaltige Steinlast quer über der Brust stemmt, Zähne gefletscht; alle Gesichter sind fanatisch begeistert, Staub fliegt, Fäuste und Arme in der Luft. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "crowd-roar",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "15",
+      "beat": "Gott schaute herab — Ego-Lifting",
+      "scriptLine": "Gott schaute herab. Und sprach: „Ego-Lifting.\"",
+      "keywords": [
+        "Gott schaute herab",
+        "Ego-Lifting",
+        "Lichtstrahl",
+        "Wolken",
+        "Turm"
+      ],
+      "prompt": "Gewaltige Sakralszene von unten: Zwischen dramatischen, goldgeränderten Wolken öffnet sich der Himmel, und ein breiter, gleißender goldener Lichtstrahl fällt wie ein Fingerzeig hinab auf den gigantischen, weihnachtlich geschmückten Turm mit Stern, Kugeln und Lichterkette; die winzigen muskulösen Menschen am Fuß des Turms schauen erschrocken nach oben, die Arme ausgebreitet, die Gesichter entsetzt; ein tiefer Schatten liegt über dem Turm. Tiefes Umbra, goldene Strahlen, Staub und Funken, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panDown",
+      "sfx": [
+        {
+          "cue": "god-rumble",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "16",
+      "beat": "Gott verwirrt ihre Sprache",
+      "scriptLine": "Und verwirrte ihre Sprache.",
+      "keywords": [
+        "Sprache verwirrt",
+        "Wirbel",
+        "Chaos",
+        "Baustelle"
+      ],
+      "prompt": "Chaotische, total übertriebene Sakralszene: Ein Wirbel goldener Funken und Wolken fegt über die Baustelle, die muskulösen Menschen wirbeln durcheinander und halten sich die Köpfe; aus ihren offenen Mündern quellen wirre, kringelnde Rauchwölkchen und kleine Sternchen (keine Buchstaben); Ziegelsteine purzeln, der Turm steht unbewegt im Hintergrund. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, kein Text, keine Buchstaben. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "confusion-whoosh",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "17",
+      "beat": "Der eine: Push",
+      "scriptLine": "Der eine sagte: „Push.\"",
+      "keywords": [
+        "Push",
+        "Arbeiter",
+        "Steinhantel",
+        "unverständig"
+      ],
+      "prompt": "Trocken-komische Sakralszene auf der Baustelle: Ein muskulöser Arbeiter in schlichter Tunika deutet auf eine schwere Steinhantel und ruft mit ernstem, erhitztem Gesicht ein Wort; direkt neben ihm starrt ihn ein anderer Arbeiter mit völligem Unverständnis an und legt den Kopf schräg. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panRight",
+      "sfx": [
+        {
+          "cue": "shout-push",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "18",
+      "beat": "Der andere: Pull",
+      "scriptLine": "Der andere: „Pull.\"",
+      "keywords": [
+        "Pull",
+        "Seilzug",
+        "Gerüst",
+        "Arbeiter"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Ein zweiter muskulöser Arbeiter hängt an einem Seilzug am Holzgerüst, zieht sich hoch und ruft einem Dritten zu; der Dritte schaut ihn ratlos an, beide gestikulieren wild aneinander vorbei. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "shout-pull",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "19",
+      "beat": "Der dritte: Legs",
+      "scriptLine": "Der dritte: „Legs.\"",
+      "keywords": [
+        "Legs",
+        "Kniebeuge",
+        "Ziegelstein",
+        "Arbeiter"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Ein dritter muskulöser Arbeiter steht in einer tiefen Kniebeuge mit einem Ziegelstein auf der Schulter und deutet auf seine Oberschenkel, den Mund zum Ruf geöffnet; die anderen um ihn herum werfen die Hände über den Kopf und verstehen gar nichts mehr. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "squat-strain",
+          "at": "+0.1",
+          "gainDb": -10
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "20",
+      "beat": "Der vierte: Cardio",
+      "scriptLine": "Der vierte: „Cardio.\"",
+      "keywords": [
+        "Cardio",
+        "Laufband",
+        "Arbeiter",
+        "entsetzt"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Ein vierter, etwas dünnerer Mann in Tunika steht schweißgebadet auf einem primitiven hölzernen Laufband vor dem Turm und ruft etwas; ringsherum schütteln die muskulösen Bauleute entsetzt die Köpfe und weichen zurück, einer hält sich die Hände vor die Ohren. Warmes Ocker, Staub, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "shock-sting",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2
+    },
+    {
+      "id": "21",
+      "beat": "Keiner versteht den anderen",
+      "scriptLine": "Keiner verstand den anderen mehr.",
+      "keywords": [
+        "Keiner verstand",
+        "Wirrwarr",
+        "Gestik",
+        "Turm"
+      ],
+      "prompt": "Total übertriebene Sakralszene: Auf der Baustelle herrscht babylonisches Wirrwarr: Gruppen muskulöser Arbeiter stehen sich gegenüber und gestikulieren wild, die Köpfe schüttelnd, die Schultern zuckend, einige laufen in verschiedene Richtungen, Ziegelsteine liegen herum; der riesige Turm mit Stern und Kugeln ragt unbewegt im Hintergrund auf. Warmes Ocker, tiefes Umbra, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "babble-chaos",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "22",
+      "beat": "Sie stritten und gingen auseinander",
+      "scriptLine": "Sie stritten und gingen auseinander.",
+      "keywords": [
+        "stritten",
+        "auseinander",
+        "Himmelsrichtungen",
+        "Turm"
+      ],
+      "prompt": "Weite Sakralszene: Mehrere Gruppen muskulöser Menschen ziehen mit Bündeln und Karren in verschiedene Himmelsrichtungen davon, die Köpfe abgewandt, einige mit hoch erhobenen Armen fuchtelnd; im Hintergrund bleibt der halbfertige, riesige Turm mit Stern, Kugeln und Lichterkette allein zurück. Warmes spätes Licht, Staub, sakral gemalt, ernst, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "panLeft",
+      "sfx": [
+        {
+          "cue": "depart-steps",
+          "at": "+0.1",
+          "gainDb": -14
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "23",
+      "beat": "Seither gibt es Push-Pull-Legs",
+      "scriptLine": "Seither gibt es Push-Pull-Legs.",
+      "keywords": [
+        "Push-Pull-Legs",
+        "drei Gruppen",
+        "Bankdrücken",
+        "Klimmzüge",
+        "Kniebeugen"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Drei getrennte Grüppchen muskulöser Pumper an drei verschiedenen Orten der Ebene — eine Gruppe stemmt Bankdrücken am Boden, eine andere macht Klimmzüge an einem Holzgerüst, die dritte kauert in Kniebeugen — und alle schauen einander misstrauisch an; im Hintergrund der Turm. Warmes Ocker, sakral gemalt, ernst, absurd, trockene Komik, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "ppl-fanfare",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "24",
+      "beat": "Der erste Weihnachtsbaum der Welt",
+      "scriptLine": "Der erste Weihnachtsbaum der Welt.",
+      "keywords": [
+        "erster Weihnachtsbaum der Welt",
+        "Stufenturm",
+        "Abend",
+        "Lichterkette",
+        "Stern"
+      ],
+      "prompt": "Weite, sakrale Abendkomposition: Der gewaltige, halbfertige Stufenturm steht verlassen in der Ebene — geschmückt mit Tannengrün, riesigen eisernen Kugeln, funkelnder Lichterkette und dem goldenen Stern ganz oben, zu Füßen noch der Berg Geschenke; ein einzelner breiter goldener Lichtstrahl aus den Wolken fällt darauf; tiefe Ruhe. Warmes Ocker, tiefes Umbra, sakral gemalt, feierlich, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomOut",
+      "sfx": [
+        {
+          "cue": "reveal-boom",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "25",
+      "beat": "Merke: Nie Ego-Lifting",
+      "scriptLine": "Merke: Nie Ego-Lifting.",
+      "keywords": [
+        "Merke",
+        "Nie Ego-Lifting",
+        "Nimrod",
+        "Turm"
+      ],
+      "prompt": "Trocken-komische Sakralszene: Nimrod — derselbe riesige Jäger wie auf dem Referenzbild mit dunkelbronzener Haut, wildem, schulterlangem schwarzem Haar, kurzem schwarzem Bart, buschigen schwarzen Augenbrauen, schmalem bronzenem Stirnreif, ockerbrauner Tunika, breitem Ledergürtel und Umhang aus dunklem Bärenfell über der linken Schulter — steht allein im Vordergrund vor dem halbfertigen Weihnachtsbaum-Turm, die gewaltigen Arme verschränkt, den Blick ernst und belehrend direkt zum Betrachter gerichtet; hinter ihm zerstreuen sich ein paar ratlose Menschen in verschiedene Richtungen. Warmes Ockerlicht, tiefes Umbra, sakral gemalt, trockene Komik. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [
+        "nimrod"
+      ],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "wise-chime",
+          "at": "+0.1",
+          "gainDb": -12
+        }
+      ],
+      "durationHint": 2.5
+    },
+    {
+      "id": "26",
+      "beat": "Wheymen",
+      "scriptLine": "Wheymen.",
+      "keywords": [
+        "Wheymen",
+        "goldener Stern",
+        "Steinaltar",
+        "Eisenkugel",
+        "Geschenk"
+      ],
+      "prompt": "Feierliches Schlussbild: Der goldene Stern von der Turmspitze liegt wie eine heilige Reliquie auf einem antiken Steinaltar, umstrahlt von einem breiten goldenen Lichtkranz; daneben liegen eine schwere eiserne Kugel und ein kleines Geschenkpaket mit Schleife; im verschwommenen Hintergrund der halbfertige Turm mit Lichterkette unter dem Nachthimmel. Sakral gemalt, feierlich, warm, absurd, kein Text. Die Hauptmotive füllen 60 bis 80 Prozent des Bildes, Kopfraum oben und klarer Freiraum im unteren Viertel für Untertitel, die rechten 12 Prozent optisch ruhig halten. Keine Schrift, keine Beschriftung, keine Buchstaben, keine Zahlen, kein Wasserzeichen. vertical 9:16, classical biblical oil painting, 19th-century Bible illustration, visible brushwork, aged varnish, warm ochre and muted blue, dramatic soft chiaroscuro, no text, no watermark",
+      "refs": [],
+      "motion": "zoomIn",
+      "sfx": [
+        {
+          "cue": "bass-drop",
+          "at": "+0.75",
+          "gainDb": -6
+        }
+      ],
+      "durationHint": 3.5
+    }
+  ],
+  "audio": {
+    "vo": "episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/vo/raw.mp3",
+    "music": "episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/music/organ.mp3",
+    "musicGainDb": -40,
+    "sfxDir": "episodes/012-der-turmbau-zu-babel-und-der-erste-weihnachtsbaum/work/audio/sfx"
+  }
+}

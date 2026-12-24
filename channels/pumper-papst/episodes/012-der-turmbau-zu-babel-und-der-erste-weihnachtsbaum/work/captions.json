@@ -1,0 +1,1181 @@
+[
+  {
+    "text": "Gott sprach zu",
+    "startMs": 0,
+    "endMs": 880,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 0,
+        "endMs": 320
+      },
+      {
+        "text": "sprach",
+        "startMs": 440,
+        "endMs": 720
+      },
+      {
+        "text": "zu",
+        "startMs": 800,
+        "endMs": 880
+      }
+    ]
+  },
+  {
+    "text": "Nimrod:",
+    "startMs": 960,
+    "endMs": 1600,
+    "tokens": [
+      {
+        "text": "Nimrod:",
+        "startMs": 960,
+        "endMs": 1600
+      }
+    ]
+  },
+  {
+    "text": "Nimrod.",
+    "startMs": 2080,
+    "endMs": 2800,
+    "tokens": [
+      {
+        "text": "Nimrod.",
+        "startMs": 2080,
+        "endMs": 2800
+      }
+    ]
+  },
+  {
+    "text": "Weihnachtsbaum.",
+    "startMs": 3280,
+    "endMs": 4320,
+    "tokens": [
+      {
+        "text": "Weihnachtsbaum.",
+        "startMs": 3280,
+        "endMs": 4320
+      }
+    ]
+  },
+  {
+    "text": "Nimrod war der",
+    "startMs": 5200,
+    "endMs": 6160,
+    "tokens": [
+      {
+        "text": "Nimrod",
+        "startMs": 5200,
+        "endMs": 5680
+      },
+      {
+        "text": "war",
+        "startMs": 5760,
+        "endMs": 5840
+      },
+      {
+        "text": "der",
+        "startMs": 5920,
+        "endMs": 6160
+      }
+    ]
+  },
+  {
+    "text": "erste Jäger der",
+    "startMs": 6240,
+    "endMs": 7120,
+    "tokens": [
+      {
+        "text": "erste",
+        "startMs": 6240,
+        "endMs": 6560
+      },
+      {
+        "text": "Jäger",
+        "startMs": 6640,
+        "endMs": 6960
+      },
+      {
+        "text": "der",
+        "startMs": 7040,
+        "endMs": 7120
+      }
+    ]
+  },
+  {
+    "text": "Welt.",
+    "startMs": 7200,
+    "endMs": 7840,
+    "tokens": [
+      {
+        "text": "Welt.",
+        "startMs": 7200,
+        "endMs": 7840
+      }
+    ]
+  },
+  {
+    "text": "Er stemmte Bären.",
+    "startMs": 8080,
+    "endMs": 9280,
+    "tokens": [
+      {
+        "text": "Er",
+        "startMs": 8080,
+        "endMs": 8160
+      },
+      {
+        "text": "stemmte",
+        "startMs": 8240,
+        "endMs": 8640
+      },
+      {
+        "text": "Bären.",
+        "startMs": 8720,
+        "endMs": 9280
+      }
+    ]
+  },
+  {
+    "text": "Mit links.",
+    "startMs": 9680,
+    "endMs": 10640,
+    "tokens": [
+      {
+        "text": "Mit",
+        "startMs": 9680,
+        "endMs": 9840
+      },
+      {
+        "text": "links.",
+        "startMs": 9920,
+        "endMs": 10640
+      }
+    ]
+  },
+  {
+    "text": "Die Menschen wollten",
+    "startMs": 10960,
+    "endMs": 11920,
+    "tokens": [
+      {
+        "text": "Die",
+        "startMs": 10960,
+        "endMs": 11040
+      },
+      {
+        "text": "Menschen",
+        "startMs": 11120,
+        "endMs": 11520
+      },
+      {
+        "text": "wollten",
+        "startMs": 11600,
+        "endMs": 11920
+      }
+    ]
+  },
+  {
+    "text": "hoch hinaus.",
+    "startMs": 12080,
+    "endMs": 13160,
+    "tokens": [
+      {
+        "text": "hoch",
+        "startMs": 12080,
+        "endMs": 12320
+      },
+      {
+        "text": "hinaus.",
+        "startMs": 12400,
+        "endMs": 13160
+      }
+    ]
+  },
+  {
+    "text": "Sie bauten einen",
+    "startMs": 13360,
+    "endMs": 14240,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 13360,
+        "endMs": 13520
+      },
+      {
+        "text": "bauten",
+        "startMs": 13600,
+        "endMs": 13920
+      },
+      {
+        "text": "einen",
+        "startMs": 14000,
+        "endMs": 14240
+      }
+    ]
+  },
+  {
+    "text": "Turm.",
+    "startMs": 14320,
+    "endMs": 14960,
+    "tokens": [
+      {
+        "text": "Turm.",
+        "startMs": 14320,
+        "endMs": 14960
+      }
+    ]
+  },
+  {
+    "text": "Bis",
+    "startMs": 15200,
+    "endMs": 15440,
+    "tokens": [
+      {
+        "text": "Bis",
+        "startMs": 15200,
+        "endMs": 15440
+      }
+    ]
+  },
+  {
+    "text": "in den Himmel.",
+    "startMs": 15600,
+    "endMs": 16400,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 15600,
+        "endMs": 15680
+      },
+      {
+        "text": "den",
+        "startMs": 15760,
+        "endMs": 15920
+      },
+      {
+        "text": "Himmel.",
+        "startMs": 16000,
+        "endMs": 16400
+      }
+    ]
+  },
+  {
+    "text": "Der Turm war",
+    "startMs": 16880,
+    "endMs": 17680,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 16880,
+        "endMs": 16960
+      },
+      {
+        "text": "Turm",
+        "startMs": 17040,
+        "endMs": 17360
+      },
+      {
+        "text": "war",
+        "startMs": 17440,
+        "endMs": 17680
+      }
+    ]
+  },
+  {
+    "text": "neunhundertneunundneunzig",
+    "startMs": 17760,
+    "endMs": 19360,
+    "tokens": [
+      {
+        "text": "neunhundertneunundneunzig",
+        "startMs": 17760,
+        "endMs": 19360
+      }
+    ]
+  },
+  {
+    "text": "Meter hoch.",
+    "startMs": 19520,
+    "endMs": 20400,
+    "tokens": [
+      {
+        "text": "Meter",
+        "startMs": 19520,
+        "endMs": 19840
+      },
+      {
+        "text": "hoch.",
+        "startMs": 19920,
+        "endMs": 20400
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 20560,
+    "endMs": 20800,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 20560,
+        "endMs": 20800
+      }
+    ]
+  },
+  {
+    "text": "einundzwanzig",
+    "startMs": 20960,
+    "endMs": 21680,
+    "tokens": [
+      {
+        "text": "einundzwanzig",
+        "startMs": 20960,
+        "endMs": 21680
+      }
+    ]
+  },
+  {
+    "text": "Zentimeter.",
+    "startMs": 21760,
+    "endMs": 22760,
+    "tokens": [
+      {
+        "text": "Zentimeter.",
+        "startMs": 21760,
+        "endMs": 22760
+      }
+    ]
+  },
+  {
+    "text": "Ganz oben:",
+    "startMs": 23040,
+    "endMs": 24000,
+    "tokens": [
+      {
+        "text": "Ganz",
+        "startMs": 23040,
+        "endMs": 23360
+      },
+      {
+        "text": "oben:",
+        "startMs": 23440,
+        "endMs": 24000
+      }
+    ]
+  },
+  {
+    "text": "ein Stern.",
+    "startMs": 24160,
+    "endMs": 25120,
+    "tokens": [
+      {
+        "text": "ein",
+        "startMs": 24160,
+        "endMs": 24320
+      },
+      {
+        "text": "Stern.",
+        "startMs": 24400,
+        "endMs": 25120
+      }
+    ]
+  },
+  {
+    "text": "Unten:",
+    "startMs": 25360,
+    "endMs": 25840,
+    "tokens": [
+      {
+        "text": "Unten:",
+        "startMs": 25360,
+        "endMs": 25840
+      }
+    ]
+  },
+  {
+    "text": "die Geschenke.",
+    "startMs": 26160,
+    "endMs": 27120,
+    "tokens": [
+      {
+        "text": "die",
+        "startMs": 26160,
+        "endMs": 26240
+      },
+      {
+        "text": "Geschenke.",
+        "startMs": 26280,
+        "endMs": 27120
+      }
+    ]
+  },
+  {
+    "text": "Rundherum:",
+    "startMs": 27360,
+    "endMs": 28160,
+    "tokens": [
+      {
+        "text": "Rundherum:",
+        "startMs": 27360,
+        "endMs": 28160
+      }
+    ]
+  },
+  {
+    "text": "sechshunderttausend",
+    "startMs": 28560,
+    "endMs": 29680,
+    "tokens": [
+      {
+        "text": "sechshunderttausend",
+        "startMs": 28560,
+        "endMs": 29680
+      }
+    ]
+  },
+  {
+    "text": "Kugeln.",
+    "startMs": 29840,
+    "endMs": 30480,
+    "tokens": [
+      {
+        "text": "Kugeln.",
+        "startMs": 29840,
+        "endMs": 30480
+      }
+    ]
+  },
+  {
+    "text": "Aus",
+    "startMs": 30640,
+    "endMs": 30800,
+    "tokens": [
+      {
+        "text": "Aus",
+        "startMs": 30640,
+        "endMs": 30800
+      }
+    ]
+  },
+  {
+    "text": "Eisen.",
+    "startMs": 30960,
+    "endMs": 31440,
+    "tokens": [
+      {
+        "text": "Eisen.",
+        "startMs": 30960,
+        "endMs": 31440
+      }
+    ]
+  },
+  {
+    "text": "Acht",
+    "startMs": 31840,
+    "endMs": 32080,
+    "tokens": [
+      {
+        "text": "Acht",
+        "startMs": 31840,
+        "endMs": 32080
+      }
+    ]
+  },
+  {
+    "text": "Kilo pro",
+    "startMs": 32240,
+    "endMs": 32800,
+    "tokens": [
+      {
+        "text": "Kilo",
+        "startMs": 32240,
+        "endMs": 32560
+      },
+      {
+        "text": "pro",
+        "startMs": 32640,
+        "endMs": 32800
+      }
+    ]
+  },
+  {
+    "text": "Kugel.",
+    "startMs": 32880,
+    "endMs": 33520,
+    "tokens": [
+      {
+        "text": "Kugel.",
+        "startMs": 32880,
+        "endMs": 33520
+      }
+    ]
+  },
+  {
+    "text": "Und",
+    "startMs": 33760,
+    "endMs": 34000,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 33760,
+        "endMs": 34000
+      }
+    ]
+  },
+  {
+    "text": "eine Lichterkette.",
+    "startMs": 34160,
+    "endMs": 35120,
+    "tokens": [
+      {
+        "text": "eine",
+        "startMs": 34160,
+        "endMs": 34320
+      },
+      {
+        "text": "Lichterkette.",
+        "startMs": 34400,
+        "endMs": 35120
+      }
+    ]
+  },
+  {
+    "text": "Zwei",
+    "startMs": 35520,
+    "endMs": 35840,
+    "tokens": [
+      {
+        "text": "Zwei",
+        "startMs": 35520,
+        "endMs": 35840
+      }
+    ]
+  },
+  {
+    "text": "Millionen",
+    "startMs": 36000,
+    "endMs": 36720,
+    "tokens": [
+      {
+        "text": "Millionen",
+        "startMs": 36000,
+        "endMs": 36720
+      }
+    ]
+  },
+  {
+    "text": "Lichter.",
+    "startMs": 36800,
+    "endMs": 37520,
+    "tokens": [
+      {
+        "text": "Lichter.",
+        "startMs": 36800,
+        "endMs": 37520
+      }
+    ]
+  },
+  {
+    "text": "Jeden Tag kamen",
+    "startMs": 37840,
+    "endMs": 38880,
+    "tokens": [
+      {
+        "text": "Jeden",
+        "startMs": 37840,
+        "endMs": 38160
+      },
+      {
+        "text": "Tag",
+        "startMs": 38240,
+        "endMs": 38560
+      },
+      {
+        "text": "kamen",
+        "startMs": 38600,
+        "endMs": 38880
+      }
+    ]
+  },
+  {
+    "text": "mehr Leute.",
+    "startMs": 38960,
+    "endMs": 39680,
+    "tokens": [
+      {
+        "text": "mehr",
+        "startMs": 38960,
+        "endMs": 39200
+      },
+      {
+        "text": "Leute.",
+        "startMs": 39280,
+        "endMs": 39680
+      }
+    ]
+  },
+  {
+    "text": "Und jeder",
+    "startMs": 40080,
+    "endMs": 40560,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 40080,
+        "endMs": 40240
+      },
+      {
+        "text": "jeder",
+        "startMs": 40320,
+        "endMs": 40560
+      }
+    ]
+  },
+  {
+    "text": "Ziegelstein wog",
+    "startMs": 40720,
+    "endMs": 41760,
+    "tokens": [
+      {
+        "text": "Ziegelstein",
+        "startMs": 40720,
+        "endMs": 41440
+      },
+      {
+        "text": "wog",
+        "startMs": 41520,
+        "endMs": 41760
+      }
+    ]
+  },
+  {
+    "text": "vierzig",
+    "startMs": 41920,
+    "endMs": 42240,
+    "tokens": [
+      {
+        "text": "vierzig",
+        "startMs": 41920,
+        "endMs": 42240
+      }
+    ]
+  },
+  {
+    "text": "Kilo.",
+    "startMs": 42400,
+    "endMs": 43040,
+    "tokens": [
+      {
+        "text": "Kilo.",
+        "startMs": 42400,
+        "endMs": 43040
+      }
+    ]
+  },
+  {
+    "text": "Alle sprachen",
+    "startMs": 43280,
+    "endMs": 44080,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 43280,
+        "endMs": 43520
+      },
+      {
+        "text": "sprachen",
+        "startMs": 43600,
+        "endMs": 44080
+      }
+    ]
+  },
+  {
+    "text": "dieselbe Sprache.",
+    "startMs": 44213,
+    "endMs": 45400,
+    "tokens": [
+      {
+        "text": "dieselbe",
+        "startMs": 44213,
+        "endMs": 44560
+      },
+      {
+        "text": "Sprache.",
+        "startMs": 44640,
+        "endMs": 45400
+      }
+    ]
+  },
+  {
+    "text": "Alle riefen:",
+    "startMs": 45600,
+    "endMs": 46400,
+    "tokens": [
+      {
+        "text": "Alle",
+        "startMs": 45600,
+        "endMs": 45840
+      },
+      {
+        "text": "riefen:",
+        "startMs": 45920,
+        "endMs": 46400
+      }
+    ]
+  },
+  {
+    "text": "Noch eine",
+    "startMs": 46720,
+    "endMs": 47200,
+    "tokens": [
+      {
+        "text": "Noch",
+        "startMs": 46720,
+        "endMs": 46960
+      },
+      {
+        "text": "eine",
+        "startMs": 47040,
+        "endMs": 47200
+      }
+    ]
+  },
+  {
+    "text": "Wiederholung!",
+    "startMs": 47280,
+    "endMs": 48240,
+    "tokens": [
+      {
+        "text": "Wiederholung!",
+        "startMs": 47280,
+        "endMs": 48240
+      }
+    ]
+  },
+  {
+    "text": "Gott schaute",
+    "startMs": 48880,
+    "endMs": 49520,
+    "tokens": [
+      {
+        "text": "Gott",
+        "startMs": 48880,
+        "endMs": 49120
+      },
+      {
+        "text": "schaute",
+        "startMs": 49200,
+        "endMs": 49520
+      }
+    ]
+  },
+  {
+    "text": "herab.",
+    "startMs": 49600,
+    "endMs": 50240,
+    "tokens": [
+      {
+        "text": "herab.",
+        "startMs": 49600,
+        "endMs": 50240
+      }
+    ]
+  },
+  {
+    "text": "Und sprach:",
+    "startMs": 50400,
+    "endMs": 51120,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 50400,
+        "endMs": 50560
+      },
+      {
+        "text": "sprach:",
+        "startMs": 50680,
+        "endMs": 51120
+      }
+    ]
+  },
+  {
+    "text": "Ego-Lifting.",
+    "startMs": 51520,
+    "endMs": 52560,
+    "tokens": [
+      {
+        "text": "Ego-Lifting.",
+        "startMs": 51520,
+        "endMs": 52560
+      }
+    ]
+  },
+  {
+    "text": "Und verwirrte ihre",
+    "startMs": 52960,
+    "endMs": 53920,
+    "tokens": [
+      {
+        "text": "Und",
+        "startMs": 52960,
+        "endMs": 53040
+      },
+      {
+        "text": "verwirrte",
+        "startMs": 53120,
+        "endMs": 53680
+      },
+      {
+        "text": "ihre",
+        "startMs": 53760,
+        "endMs": 53920
+      }
+    ]
+  },
+  {
+    "text": "Sprache.",
+    "startMs": 54000,
+    "endMs": 54560,
+    "tokens": [
+      {
+        "text": "Sprache.",
+        "startMs": 54000,
+        "endMs": 54560
+      }
+    ]
+  },
+  {
+    "text": "Der eine sagte:",
+    "startMs": 54960,
+    "endMs": 56080,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 54960,
+        "endMs": 55120
+      },
+      {
+        "text": "eine",
+        "startMs": 55200,
+        "endMs": 55440
+      },
+      {
+        "text": "sagte:",
+        "startMs": 55520,
+        "endMs": 56080
+      }
+    ]
+  },
+  {
+    "text": "Push.",
+    "startMs": 56240,
+    "endMs": 56720,
+    "tokens": [
+      {
+        "text": "Push.",
+        "startMs": 56240,
+        "endMs": 56720
+      }
+    ]
+  },
+  {
+    "text": "Der andere:",
+    "startMs": 57040,
+    "endMs": 57680,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 57040,
+        "endMs": 57120
+      },
+      {
+        "text": "andere:",
+        "startMs": 57200,
+        "endMs": 57680
+      }
+    ]
+  },
+  {
+    "text": "Pull.",
+    "startMs": 57920,
+    "endMs": 58480,
+    "tokens": [
+      {
+        "text": "Pull.",
+        "startMs": 57920,
+        "endMs": 58480
+      }
+    ]
+  },
+  {
+    "text": "Der dritte:",
+    "startMs": 58720,
+    "endMs": 59360,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 58720,
+        "endMs": 58880
+      },
+      {
+        "text": "dritte:",
+        "startMs": 58920,
+        "endMs": 59360
+      }
+    ]
+  },
+  {
+    "text": "Legs. Der",
+    "startMs": 59680,
+    "endMs": 60560,
+    "tokens": [
+      {
+        "text": "Legs.",
+        "startMs": 59680,
+        "endMs": 60360
+      },
+      {
+        "text": "Der",
+        "startMs": 60480,
+        "endMs": 60560
+      }
+    ]
+  },
+  {
+    "text": "vierte:",
+    "startMs": 60720,
+    "endMs": 61120,
+    "tokens": [
+      {
+        "text": "vierte:",
+        "startMs": 60720,
+        "endMs": 61120
+      }
+    ]
+  },
+  {
+    "text": "Cardio.",
+    "startMs": 61360,
+    "endMs": 62160,
+    "tokens": [
+      {
+        "text": "Cardio.",
+        "startMs": 61360,
+        "endMs": 62160
+      }
+    ]
+  },
+  {
+    "text": "Keiner verstand den",
+    "startMs": 62560,
+    "endMs": 63600,
+    "tokens": [
+      {
+        "text": "Keiner",
+        "startMs": 62560,
+        "endMs": 62960
+      },
+      {
+        "text": "verstand",
+        "startMs": 63040,
+        "endMs": 63440
+      },
+      {
+        "text": "den",
+        "startMs": 63520,
+        "endMs": 63600
+      }
+    ]
+  },
+  {
+    "text": "anderen mehr.",
+    "startMs": 63680,
+    "endMs": 64520,
+    "tokens": [
+      {
+        "text": "anderen",
+        "startMs": 63680,
+        "endMs": 64000
+      },
+      {
+        "text": "mehr.",
+        "startMs": 64080,
+        "endMs": 64520
+      }
+    ]
+  },
+  {
+    "text": "Sie stritten",
+    "startMs": 64720,
+    "endMs": 65440,
+    "tokens": [
+      {
+        "text": "Sie",
+        "startMs": 64720,
+        "endMs": 64880
+      },
+      {
+        "text": "stritten",
+        "startMs": 64960,
+        "endMs": 65440
+      }
+    ]
+  },
+  {
+    "text": "und gingen",
+    "startMs": 65680,
+    "endMs": 66080,
+    "tokens": [
+      {
+        "text": "und",
+        "startMs": 65680,
+        "endMs": 65760
+      },
+      {
+        "text": "gingen",
+        "startMs": 65840,
+        "endMs": 66080
+      }
+    ]
+  },
+  {
+    "text": "auseinander.",
+    "startMs": 66160,
+    "endMs": 67080,
+    "tokens": [
+      {
+        "text": "auseinander.",
+        "startMs": 66160,
+        "endMs": 67080
+      }
+    ]
+  },
+  {
+    "text": "Seither gibt es",
+    "startMs": 67360,
+    "endMs": 68320,
+    "tokens": [
+      {
+        "text": "Seither",
+        "startMs": 67360,
+        "endMs": 67840
+      },
+      {
+        "text": "gibt",
+        "startMs": 67920,
+        "endMs": 68160
+      },
+      {
+        "text": "es",
+        "startMs": 68240,
+        "endMs": 68320
+      }
+    ]
+  },
+  {
+    "text": "Push-Pull-Legs.",
+    "startMs": 68480,
+    "endMs": 69840,
+    "tokens": [
+      {
+        "text": "Push-Pull-Legs.",
+        "startMs": 68480,
+        "endMs": 69840
+      }
+    ]
+  },
+  {
+    "text": "Der",
+    "startMs": 70080,
+    "endMs": 70240,
+    "tokens": [
+      {
+        "text": "Der",
+        "startMs": 70080,
+        "endMs": 70240
+      }
+    ]
+  },
+  {
+    "text": "erste Weihnachtsbaum",
+    "startMs": 70400,
+    "endMs": 71600,
+    "tokens": [
+      {
+        "text": "erste",
+        "startMs": 70400,
+        "endMs": 70800
+      },
+      {
+        "text": "Weihnachtsbaum",
+        "startMs": 70880,
+        "endMs": 71600
+      }
+    ]
+  },
+  {
+    "text": "der Welt.",
+    "startMs": 71680,
+    "endMs": 72240,
+    "tokens": [
+      {
+        "text": "der",
+        "startMs": 71680,
+        "endMs": 71760
+      },
+      {
+        "text": "Welt.",
+        "startMs": 71840,
+        "endMs": 72240
+      }
+    ]
+  },
+  {
+    "text": "Merke:",
+    "startMs": 72720,
+    "endMs": 73200,
+    "tokens": [
+      {
+        "text": "Merke:",
+        "startMs": 72720,
+        "endMs": 73200
+      }
+    ]
+  },
+  {
+    "text": "Nie",
+    "startMs": 73680,
+    "endMs": 74000,
+    "tokens": [
+      {
+        "text": "Nie",
+        "startMs": 73680,
+        "endMs": 74000
+      }
+    ]
+  },
+  {
+    "text": "Ego-Lifting.",
+    "startMs": 74240,
+    "endMs": 75400,
+    "tokens": [
+      {
+        "text": "Ego-Lifting.",
+        "startMs": 74240,
+        "endMs": 75400
+      }
+    ]
+  },
+  {
+    "text": "Wheymen.",
+    "startMs": 75680,
+    "endMs": 76560,
+    "tokens": [
+      {
+        "text": "Wheymen.",
+        "startMs": 75680,
+        "endMs": 76560
+      }
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+[
+  { "cue": "stone-hammer", "url": "https://freesound.org/people/Artiom_Constantinov/sounds/841053/", "min": 0.3, "max": 4, "out": 1.2 },
+  { "cue": "shout-pull", "url": "https://freesound.org/people/EvilOldScratch/sounds/667697/", "min": 0.2, "max": 3, "out": 0.7 },
+  { "cue": "ppl-fanfare", "url": "https://freesound.org/people/qubodup/sounds/855458/", "min": 0.5, "max": 4, "out": 1.4 }
+]
