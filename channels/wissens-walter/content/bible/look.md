@@ -1,78 +1,107 @@
-# Wissens-Walter — Look Bible
+# Wissens-Walter — Look Bible (Mid-Century Motion)
 
-Mid-century editorial gouache: a 1970s encyclopedia / retro educational poster brought to life.
-Bold ink outlines, flat gouache colour blocks, limited palette, dry wit. Nothing photoreal,
-nothing glossy, nothing generic AI-fantasy.
+V2 „Mid-Century Motion" (2026-12-24, user decision: „redo the next episode of walter … NO MORE
+GEMINI. Instead use remotion and make a knowledge video that is fun to watch with the walrus
+as main character"). Every Walter episode is animated Remotion / React / SVG code. **No Gemini,
+no generated images, no image model anywhere in the channel pipeline.**
 
-## Style
+Spec: `docs/superpowers/specs/2026-12-24-wissens-walter-remotion-animation-design.md`.
 
-Mid-century modern editorial gouache illustration, 1970s encyclopedia and retro educational
-poster style. Bold dark ink outlines, flat gouache colour blocks with subtle paper grain,
-clean warm cream background, subject in the upper two-thirds. Dry, knowing, slightly
-deadpan tone — the picture winks at the viewer, it never shouts.
+## Style DNA
 
-## Palette
+Mid-century editorial gouache: a 1970s encyclopedia / retro educational poster brought to
+life. Bold dark ink outlines, flat colour blocks, limited palette, warm cream paper with a
+subtle deterministic grain, dry wit. Nothing photoreal, nothing glossy, nothing generic
+AI-fantasy. Now drawn as vector animation: everything that explains also moves.
+
+## Palette (`src/render/theme.ts`)
 
 | Role | Hex | Use |
 |---|---|---|
-| Mustard yellow | `#E0A526` | kitchens, sunbursts, Walter's tweed jacket, accents |
-| Deep teal | `#1F5C63` | backgrounds, shadows, bow tie, cabinets, cool contrast |
-| Warm cream | `#F4E9D2` | paper/background base, captions area, highlights |
-| Tomato red | `#D6452F` | punchlines, X marks, stamps, plaques, key objects |
-| Ink black | `#1E1B18` | outlines, text-free silhouettes, deep shadow |
+| Mustard | `#E0A526` | Walter's tweed jacket, highlighted headline block, glow, feathers |
+| Deep teal | `#1F5C63` | armchair, caption plate, backgrounds, bow tie |
+| Teal dark | `#17474D` | shadows, desk body, bow tie |
+| Warm cream | `#F4E9D2` | paper/background base, caption text |
+| Tomato red | `#D6452F` | punchlines, X marks, spots, sparks, warning waves |
+| Ink | `#1E1B18` | outlines, text, silhouettes |
+| Walrus | `#8B7F76` / `#6F655E` | Walter's skin and dark tones |
+| Moustache / tusk | `#EFE4C8` / `#F8F1DD` | moustache, brows, tusks |
+| Enamel blue | `#2F6FB3` | the small lapel pin |
 
-No neon, no saturated cyan/magenta, no pure black, no pure white, no glossy 3D.
+No neon, no pure black or white, no gradients beyond flat tonal steps, no glossy 3D.
 
-## Light
+## Typography
 
-Flat, even poster light with one warm key from the upper left and flat teal shadow blocks.
-No realistic rendering, no lens flare, no bokeh. Depth comes from overlapping flat colour
-shapes and clean tonal steps, not from gradients.
+- **Headline and captions:** `Anton`, uppercase, ink on cream (headline) / cream on teal (caption
+  plate); one headline line sits on a flat mustard block (`highlightIndex`).
+- **Labels, numbers, source tags:** `JetBrains Mono` 500/700.
 
-## Composition (all images 9:16)
+## Layout (1080×1920, 30 fps)
 
-- Subject in the upper two-thirds; face in the upper third when it matters.
-- Clear space in the bottom quarter for captions.
-- Keep the right 12% visually quiet (UI safe zone). No critical detail there.
-- One idea per image: Walter plus one clear visual metaphor (door, brain, stack of cards, stamp).
-- **TRUE LOOP IS MANDATORY (hard channel rule, user requirement):** every Wissens-Walter short
-  must loop seamlessly, visually and audibly.
-  - **Picture:** S01 must open at scale 1.0 (motion `zoomIn`). `episode:timeline` automatically
-    appends a 0.8 s loop-back segment (`<lastId>-loop`, motion `static` at `scale(1)`, image =
-    the first shot's picked image, e.g. `picked/01.png`), so the last frame is pixel-identical to
-    frame 0. Frame 0 stays free of captions (the first caption appears one frame / 33 ms later).
-    Overlays must not extend into the last 0.8 s. The payoff shot may show its own image (e.g.
-    milk bottle on the table) and then cut to the S01 pick for the loop-back.
-  - **Audio:** the last spoken line must hand off straight into the opening line — no dead air,
-    no click, no abrupt cut. The music bed is built as a seamless crossfade loop over the full
-    episode length (end = start; never a fade-out at the end). The hook SFX on 0.0 s (door-click,
-    ding) carries the seam. The episode's opening line should set the loop up verbally
-    (ep. 001: „Na dann gehe ich mal wieder durch die Tür und …" ⇄ „… Es war die Tür.").
-  - **QA:** render lossless stills of frame 0 and the last frame (must be byte-identical; in the
-    H.264 file SSIM > 0.99), and check the audio seam (last 100 ms not silent, sample jump at the
-    seam no larger than ordinary sample steps). Implemented in `src/episodes/timeline.ts`
-    (`LOOP_BACK_SECONDS`, `addLoopBack`) and `src/render/CaptionOverlay.tsx`.
-- Never stretch: images are generated 9:16 and cropped with object-fit cover later.
+- **Top (y ≈ 116):** short poster headline, 1–4 lines, auto-fitted to the safe width. Frame 0 of
+  shot 01 shows the complete hook headline (thumbnail, loop start and loop end). `source` tag
+  above the headline (y ≈ 54) where a claim cites a study.
+- **Middle (y ≈ 500–1460):** animated stage with Walter and the explanation props. Right 12 %
+  stays visually quiet. Optional `note` pill at y ≈ 1462.
+- **Bottom (`bottom: 128`):** caption plate — deep teal rounded plate, cream Anton ~60 px,
+  spoken word in mustard. From `work/captions.json`; hidden on frame 0.
+- Slow push-in on every shot (`scale 1 → 1.035`), drifting paper shapes and grain behind.
 
-## Text rule
+## The character: Wissens-Walter (one code rig)
 
-**No text of any kind in any generated image.** No captions, no lettering, no signage, no
-numbers, no watermarks, no signatures. All text is added in Remotion.
+Recurring host: a kindly anthropomorphic **walrus professor** in his late 50s — stocky grey-brown
+walrus, big bushy cream-white moustache, two short ivory tusks, thick grey eyebrows, round brass
+wire-rimmed glasses, small friendly dark eyes, whisker dots, mustard-yellow tweed professor
+jacket, cream shirt, dark teal bow tie, small blue enamel pin, yellow pencil behind the ear.
 
-## The character: Wissens-Walter (identity-locked)
+- One source of truth: `src/render/scenes/walter/Walter.tsx` (extended from the channel emblem
+  in `tools/assets.mjs`). Never redraw the walrus per episode; pose it through props only:
+  position, scale, tilt, flip, `armL`/`armR` angles, `look`, `talk`, and moods `dry`, `knowing`,
+  `bored`, `surprised`, `delighted`, `strained`, `focused`.
+- Breathing bob, blinking and subtle talking run on the frame clock. Held props (feather, pencil,
+  clipboard, palm) attach through `walterHands()` from `motion.ts`.
+- No text on the figure.
 
-Recurring host: a kindly anthropomorphic **walrus professor**, the same walrus in every episode. Never a human, never a realistic animal — a flat-gouache storybook walrus in a tweed jacket. Reference images live in `content/bible/walter/`.
+## Scenes (`kind: "walter"`)
 
-**Core identity (verbatim in every prompt with the character):**
+`plan.json` shots use `source: "scene"` and `scene: { kind: "walter", props }`; zod validates
+every act in `packages/pipeline/episodes/scenes.ts`. Renderer: `src/render/scenes/walter/`
+(`WalterScene.tsx` maps every act to a component). Acts of episode 005:
 
-```
-Wissens-Walter, the same recurring character: a kindly anthropomorphic walrus professor in his late 50s — a stocky, round grey-brown walrus with a big bushy cream-white walrus moustache, two short ivory tusks peeking out beneath it, thick grey eyebrows, round brass wire-rimmed glasses, small friendly dark eyes and whisker dots on his cheeks, wearing a mustard-yellow tweed professor jacket with brown elbow patches over a cream shirt, a dark teal knitted bow tie and a small plain round blue enamel pin on his lapel, with a yellow pencil tucked behind his ear. Dry, knowing half-smile, one eyebrow slightly raised, never winking.
-```
+| `act` | Shows | Needs |
+|---|---|---|
+| `tickle` | Walter in the teal armchair, feather over his own open palm; thought bubble with feather + laughing face + red X. `payoff: true` = knowing smile, inviting tilt, bubble with laugh, second walrus and feather (S10). | – |
+| `tickleCompare` | Split stage: foreign feather → big laugh + rings; own hand → bored, tiny ripple, one chirping cricket. | two `items` |
+| `gentleStroke` | Armchair, gentle feather; left bubble tingle swirl, right bubble laughing face with tomato X. | two `items` |
+| `brainCopy` | Brain profile, copy token zips along dashed path into the mustard cerebellum; Walter points with pencil. | `command`, `copy`, `target` |
+| `cerebellumDesk` | Control desk: retro time dial + palm map with converging crosshair + prediction arrow. | `when`, `where`, `prediction` |
+| `volumeKnob` | Walter turns a big retro knob down; shrinking signal rings to the touch card; thought bubble walrus silhouette. | `from`, `to`, `knowLabel` |
+| `studyScans` | Researcher Walter (clipboard + pencil) before the 1998 board with two scan cards and scanner rings. | `year`, two `items` |
+| `cableLink` | Glowing mustard cable from the touch strip to the cerebellum, sparks along it; palm with tiny swirl below. | `strength`, `touch` |
+| `delayArc` | Lab table, feather over palm, dashed arc + time dial counting the delay, late double ripple, surprised eyes. | `delayMs`, two `items` |
 
-## The exact style suffix
+Every act also takes `lines` (1–4), optional `highlightIndex`, `note`, `source`.
 
-Every image prompt in this project ends with this line, verbatim:
+## Motion rules
 
-```
-vertical 9:16, mid-century modern editorial gouache illustration, 1970s encyclopedia and retro educational poster style, bold dark ink outlines, flat gouache colour blocks with subtle paper grain, limited palette of mustard yellow #E0A526, deep teal #1F5C63, warm cream #F4E9D2, tomato red #D6452F and ink black #1E1B18, clean warm cream background, subject in the upper two-thirds, clear space in the bottom quarter for captions, keep the right 12% visually quiet, no text, no letters, no numbers, no watermark, no signature
-```
+- Every shot moves for its whole length: Walter breathes/blinks/talks, props animate, backdrop
+  drifts, camera pushes in. No static cards.
+- Land the beat named in the script: a copy zips into the cerebellum, the knob goes down, the
+  delayed wave arrives and Walter's eyes widen, the payoff smiles knowingly.
+- SFX cues from `plan.json` stay tied to the action; frame 0 is the exact loop frame, so the
+  opening scene must read complete at frame 0.
+
+## True loop (hard channel rule)
+
+- Shot 10's last 0.8 s is `10-loop`: the pipeline appends a `scene.frozenFrame = 0` copy of shot
+  01, rendered through Remotion `<Freeze frame={0}>`; last frame = frame 0 pixel for pixel.
+- Caption plate returns `null` on frame 0; the loop-back segment carries no overlay or SFX.
+- Audio seam unchanged: last spoken line runs into the first, music bed is a seamless loop;
+  `loopSeamQa: true` checks SSIM ≥ 0.99 and a non-silent last 100 ms.
+
+## Forbidden
+
+- Generated images, Gemini, any image/video model for Walter.
+- Text baked into shapes (all text comes from Remotion), pure black/white, neon, purple AI
+  gradients, glossy 3D, logos or real people.
+- Changing the walrus design per episode or drawing a second walrus style.

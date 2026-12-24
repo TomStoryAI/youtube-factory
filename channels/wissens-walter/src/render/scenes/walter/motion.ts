@@ -38,7 +38,7 @@ export interface WalterPose {
 function toWorld(lx: number, ly: number, pose: WalterPose): { x: number; y: number } {
   const scale = pose.scale ?? 1;
   let x = lx * scale;
-  let y = ly * scale;
+  const y = ly * scale;
   if (pose.flip) x = -x;
   const rad = ((pose.tilt ?? 0) * Math.PI) / 180;
   return {

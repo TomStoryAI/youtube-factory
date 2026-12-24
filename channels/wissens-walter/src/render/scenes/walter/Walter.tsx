@@ -1,16 +1,10 @@
 import type React from 'react';
 import { useCurrentFrame } from 'remotion';
 import { PALETTE } from '../../theme';
-import { SHOULDER_LEFT, SHOULDER_RIGHT, armVector } from './motion';
+import { armVector, SHOULDER_LEFT, SHOULDER_RIGHT } from './motion';
 
 export type WalterMood =
-  | 'dry'
-  | 'knowing'
-  | 'bored'
-  | 'surprised'
-  | 'delighted'
-  | 'strained'
-  | 'focused';
+  'dry' | 'knowing' | 'bored' | 'surprised' | 'delighted' | 'strained' | 'focused';
 
 export interface WalterProps {
   /** Scene position of the head centre. */

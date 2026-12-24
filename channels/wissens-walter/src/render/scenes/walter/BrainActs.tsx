@@ -9,6 +9,7 @@ import {
   BRAIN_STRIP,
   Brain,
   BubbleFrame,
+  brainPoint,
   Card,
   Dial,
   Feather,
@@ -19,7 +20,6 @@ import {
   Ripple,
   Spark,
   WalrusSilhouette,
-  brainPoint,
 } from './props';
 import { ramp, Stage } from './stage';
 import type { ActProps } from './types';
@@ -194,15 +194,40 @@ export const CerebellumDeskAct: React.FC<ActProps> = ({ props, durationInFrames 
   return (
     <Stage>
       {/* control desk */}
-      <rect x={330} y={1130} width={610} height={74} rx={24} fill={PALETTE.teal} stroke={PALETTE.ink} strokeWidth={18} />
-      <rect x={372} y={1204} width={526} height={150} rx={26} fill={PALETTE.tealDark} stroke={PALETTE.ink} strokeWidth={18} />
+      <rect
+        x={330}
+        y={1130}
+        width={610}
+        height={74}
+        rx={24}
+        fill={PALETTE.teal}
+        stroke={PALETTE.ink}
+        strokeWidth={18}
+      />
+      <rect
+        x={372}
+        y={1204}
+        width={526}
+        height={150}
+        rx={26}
+        fill={PALETTE.tealDark}
+        stroke={PALETTE.ink}
+        strokeWidth={18}
+      />
       <circle cx={430} cy={1280} r={12} fill={PALETTE.mustard} />
       <circle cx={470} cy={1280} r={12} fill={PALETTE.tomato} />
       <circle cx={510} cy={1280} r={12} fill={PALETTE.cream} />
 
       {/* retro time dial */}
       <Dial x={480} y={990} r={105} angle={sweep} />
-      <LabelPill x={480} y={842} text={props.when ?? 'wann?'} fill={PALETTE.mustard} color={PALETTE.ink} size={30} />
+      <LabelPill
+        x={480}
+        y={842}
+        text={props.when ?? 'wann?'}
+        fill={PALETTE.mustard}
+        color={PALETTE.ink}
+        size={30}
+      />
 
       {/* palm map card */}
       <Card x={635} y={820} w={280} h={310} />
@@ -219,12 +244,46 @@ export const CerebellumDeskAct: React.FC<ActProps> = ({ props, durationInFrames 
       </text>
       <Palm x={775} y={990} scale={0.72} rotate={-8} tint={PALETTE.teal} />
       {/* dashed map axes and converging crosshair */}
-      <line x1={662} y1={990} x2={888} y2={990} stroke={PALETTE.ink} strokeWidth={5} strokeDasharray="10 12" opacity={0.4} />
-      <line x1={775} y1={880} x2={775} y2={1105} stroke={PALETTE.ink} strokeWidth={5} strokeDasharray="10 12" opacity={0.4} />
+      <line
+        x1={662}
+        y1={990}
+        x2={888}
+        y2={990}
+        stroke={PALETTE.ink}
+        strokeWidth={5}
+        strokeDasharray="10 12"
+        opacity={0.4}
+      />
+      <line
+        x1={775}
+        y1={880}
+        x2={775}
+        y2={1105}
+        stroke={PALETTE.ink}
+        strokeWidth={5}
+        strokeDasharray="10 12"
+        opacity={0.4}
+      />
       <g transform={`translate(${crossX} ${crossY})`}>
         <Ripple x={0} y={0} r={34} color={PALETTE.tomato} width={9} />
-        <line x1={-52} y1={0} x2={52} y2={0} stroke={PALETTE.tomato} strokeWidth={8} strokeLinecap="round" />
-        <line x1={0} y1={-52} x2={0} y2={52} stroke={PALETTE.tomato} strokeWidth={8} strokeLinecap="round" />
+        <line
+          x1={-52}
+          y1={0}
+          x2={52}
+          y2={0}
+          stroke={PALETTE.tomato}
+          strokeWidth={8}
+          strokeLinecap="round"
+        />
+        <line
+          x1={0}
+          y1={-52}
+          x2={0}
+          y2={52}
+          stroke={PALETTE.tomato}
+          strokeWidth={8}
+          strokeLinecap="round"
+        />
         <circle r={7} fill={PALETTE.tomato} />
       </g>
 
@@ -243,9 +302,22 @@ export const CerebellumDeskAct: React.FC<ActProps> = ({ props, durationInFrames 
           strokeDasharray="14 12"
           strokeLinecap="round"
         />
-        <path d="M 660 948 L 686 968 L 656 982" fill="none" stroke={PALETTE.tomato} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M 660 948 L 686 968 L 656 982"
+          fill="none"
+          stroke={PALETTE.tomato}
+          strokeWidth={12}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </g>
-      <LabelPill x={650} y={720} text={props.prediction ?? 'Vorhersage'} fill={PALETTE.teal} size={30} />
+      <LabelPill
+        x={650}
+        y={720}
+        text={props.prediction ?? 'Vorhersage'}
+        fill={PALETTE.teal}
+        size={30}
+      />
 
       <Walter
         x={walterPose.x}
@@ -371,9 +443,28 @@ export const CableLinkAct: React.FC<ActProps> = ({ props }) => {
   return (
     <Stage>
       {/* cable behind the brain, glowing outer + solid core */}
-      <path d={pathD} fill="none" stroke={PALETTE.mustard} strokeWidth={cable + 30} strokeLinecap="round" opacity={0.3} />
-      <path d={pathD} fill="none" stroke={PALETTE.ink} strokeWidth={cable + 22} strokeLinecap="round" />
-      <path d={pathD} fill="none" stroke={PALETTE.mustard} strokeWidth={cable} strokeLinecap="round" />
+      <path
+        d={pathD}
+        fill="none"
+        stroke={PALETTE.mustard}
+        strokeWidth={cable + 30}
+        strokeLinecap="round"
+        opacity={0.3}
+      />
+      <path
+        d={pathD}
+        fill="none"
+        stroke={PALETTE.ink}
+        strokeWidth={cable + 22}
+        strokeLinecap="round"
+      />
+      <path
+        d={pathD}
+        fill="none"
+        stroke={PALETTE.mustard}
+        strokeWidth={cable}
+        strokeLinecap="round"
+      />
       <path
         d={pathD}
         fill="none"
@@ -410,7 +501,13 @@ export const CableLinkAct: React.FC<ActProps> = ({ props }) => {
         );
       })}
 
-      <LabelPill x={565} y={632} text={props.touch ?? 'Tastzentrum'} fill={PALETTE.tomato} size={30} />
+      <LabelPill
+        x={565}
+        y={632}
+        text={props.touch ?? 'Tastzentrum'}
+        fill={PALETTE.tomato}
+        size={30}
+      />
 
       {/* palm with a tiny swirl */}
       <Palm x={540} y={1300} scale={1} rotate={-4} />
@@ -464,19 +561,20 @@ export const DelayArcAct: React.FC<ActProps> = ({ props, durationInFrames }) => 
   const hands = walterHands(pose);
   const palm = hands.left;
 
-  const lift = ramp(frame, durationInFrames * 0.12, durationInFrames * 0.3, 0, -72);
+  const lift = ramp(frame, durationInFrames * 0.12, durationInFrames * 0.3);
   const swishSpeed = arrived ? 0.9 : 0.35;
   const swish = Math.sin(frame * swishSpeed) * (arrived ? 32 : 13);
   const angle = -16 + swish * 0.7;
   const rad = (angle * Math.PI) / 180;
   const feather = {
-    x: palm.x + 50 * Math.sin(rad) + swish,
-    y: palm.y - 50 * Math.cos(rad) + lift,
+    x: palm.x + 50 * Math.sin(rad) + swish + lift * 78,
+    y: palm.y - 50 * Math.cos(rad) - lift * 16,
     angle,
   };
 
   const needle = -120 + 240 * easeInOut(ramp(frame, durationInFrames * 0.12, arrival));
-  const early = ramp(frame, 2, 8) * (1 - ramp(frame, durationInFrames * 0.22, durationInFrames * 0.32));
+  const early =
+    ramp(frame, 2, 8) * (1 - ramp(frame, durationInFrames * 0.22, durationInFrames * 0.32));
   const tA = ramp(frame, arrival, arrival + 26);
   const late = ramp(frame, arrival, arrival + 6);
 
@@ -496,7 +594,15 @@ export const DelayArcAct: React.FC<ActProps> = ({ props, durationInFrames }) => 
 
       {/* time dial counting the delay */}
       <Dial x={820} y={810} r={76} angle={needle} />
-      <text x={820} y={956} textAnchor="middle" fontFamily={MONO_FONT} fontWeight={700} fontSize={30} fill={PALETTE.ink}>
+      <text
+        x={820}
+        y={956}
+        textAnchor="middle"
+        fontFamily={MONO_FONT}
+        fontWeight={700}
+        fontSize={30}
+        fill={PALETTE.ink}
+      >
         {delayMs} ms
       </text>
 
@@ -512,8 +618,26 @@ export const DelayArcAct: React.FC<ActProps> = ({ props, durationInFrames }) => 
       />
 
       {/* retro lab table in front */}
-      <rect x={50} y={1120} width={890} height={130} rx={30} fill={PALETTE.teal} stroke={PALETTE.ink} strokeWidth={20} />
-      <rect x={80} y={1250} width={830} height={56} rx={20} fill={PALETTE.tealDark} stroke={PALETTE.ink} strokeWidth={16} />
+      <rect
+        x={50}
+        y={1120}
+        width={890}
+        height={130}
+        rx={30}
+        fill={PALETTE.teal}
+        stroke={PALETTE.ink}
+        strokeWidth={20}
+      />
+      <rect
+        x={80}
+        y={1250}
+        width={830}
+        height={56}
+        rx={20}
+        fill={PALETTE.tealDark}
+        stroke={PALETTE.ink}
+        strokeWidth={16}
+      />
 
       <Palm x={palm.x} y={palm.y} scale={0.72} rotate={-8} />
       <Feather x={feather.x} y={feather.y} angle={feather.angle} scale={0.5} />
@@ -533,7 +657,14 @@ export const DelayArcAct: React.FC<ActProps> = ({ props, durationInFrames }) => 
       {/* delayed touch: double ripple wave */}
       {arrived ? (
         <>
-          <Ripple x={palm.x} y={palm.y} r={26 + 160 * tA} color={PALETTE.tomato} width={14} opacity={1 - tA} />
+          <Ripple
+            x={palm.x}
+            y={palm.y}
+            r={26 + 160 * tA}
+            color={PALETTE.tomato}
+            width={14}
+            opacity={1 - tA}
+          />
           {tA > 0.2 ? (
             <Ripple
               x={palm.x}
@@ -544,8 +675,18 @@ export const DelayArcAct: React.FC<ActProps> = ({ props, durationInFrames }) => 
               opacity={0.95 * (1 - tA)}
             />
           ) : null}
-          <Spark x={palm.x - 96} y={palm.y - 60} size={24} opacity={1 - ramp(frame, arrival + 12, arrival + 30)} />
-          <Spark x={palm.x + 92} y={palm.y - 78} size={18} opacity={1 - ramp(frame, arrival + 12, arrival + 30)} />
+          <Spark
+            x={palm.x - 96}
+            y={palm.y - 60}
+            size={24}
+            opacity={1 - ramp(frame, arrival + 12, arrival + 30)}
+          />
+          <Spark
+            x={palm.x + 92}
+            y={palm.y - 78}
+            size={18}
+            opacity={1 - ramp(frame, arrival + 12, arrival + 30)}
+          />
         </>
       ) : null}
 

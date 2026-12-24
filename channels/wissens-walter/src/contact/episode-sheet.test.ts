@@ -2,8 +2,8 @@ import { episodePaths } from '@youtube-factory/pipeline/episodes/paths';
 import type { EpisodePlan } from '@youtube-factory/pipeline/episodes/plan';
 import { describe, expect, it } from 'vitest';
 import config from '../../pipeline.config';
-import { previewManifestFor } from './preview';
 import { escapeHtml, renderEpisodeContactHtml } from './episode-sheet';
+import { previewManifestFor } from './preview';
 
 const plan = {
   id: '005',
@@ -59,7 +59,9 @@ const plan = {
 
 describe('episode contact sheet', () => {
   it('escapes html', () => {
-    expect(escapeHtml('<b>"x" & \'y\'</b>')).toBe('&lt;b&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/b&gt;');
+    expect(escapeHtml('<b>"x" & \'y\'</b>')).toBe(
+      '&lt;b&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/b&gt;',
+    );
   });
 
   it('renders one card per shot and loops clips only when a preview exists', () => {

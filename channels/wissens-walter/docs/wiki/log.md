@@ -1,5 +1,25 @@
 # Log
 
+## 2026-12-24
+
+**Episode 005 Redo: animierte Remotion-Vorschau, G2 offen** User: „redo the next episode of
+walter. check how deepestbuild lab is building its animations. NO MORE GEMINI. Instead use
+remotion and make a knowledge video that is fun to watch with the walrus as main character."
+Design „Mid-Century Motion" in
+`docs/superpowers/specs/2026-12-24-wissens-walter-remotion-animation-design.md`; G1 „i lgo ahead
+i want to see how it looks". Umgesetzt: gemeinsame Szene `kind: "walter"` (zod, 9 Acts) in
+`packages/pipeline/episodes/scenes.ts`; Walter-Renderer `src/render/scenes/walter/` mit
+Walross-Rig (`Walter.tsx`), Papierwelt (`stage.tsx`), Requisiten (`props.tsx`) und Acts
+(`TicklingActs.tsx`, `BrainActs.tsx`, `StudyActs.tsx`); Caption-Platte unten auf Teal;
+Animated Contact CLI `src/cli/episode-contact.ts` + `src/contact/`; Kanal-Config auf
+`scenes: true`, `promptBased: false`, `loopSeamQa: true`, `gemini:check` entfernt; alte Pläne
+001–004 auf `source: "capture"` migriert. Episode 005: Skript, Voice, Captions, Musik und 12 SFX
+unverändert; `work/plan.json` mit `walter`-Szenen; Kontaktvorschau
+`work/shots/contact.html` + `stills/preview.mp4` (48,0 s, 540×960, 1440 Frames, Captions an,
+Loop-SSIM Frame 0 vs. letzter Frame 0,9911). Look-Doku neu: [Look Bible](look.md),
+`content/bible/look.md`. **Status: G2 offen** — User schaut sich die Vorschau an; kein
+finaler Build, kein Upload.
+
 ## 2026-12-23
 
 **Episode 005: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User: „ok" (G3 ok).

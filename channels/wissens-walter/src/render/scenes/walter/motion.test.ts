@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { H, W, armVector, ramp, walterHands } from './motion';
+import { armVector, H, ramp, W, walterHands } from './motion';
 
 it('ramps and clamps between frames', () => {
   expect(ramp(0, 5, 15)).toBe(0);

@@ -8,9 +8,13 @@ sources:
     resource: repo:channels/wissens-walter/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/content.md
   - id: ep005-upload
     resource: repo:channels/wissens-walter/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/upload.md
+  - id: ep005-plan
+    resource: repo:channels/wissens-walter/episodes/005-warum-du-dich-nicht-selbst-kitzeln-kannst/work/plan.json
+  - id: ep005-look
+    resource: repo:channels/wissens-walter/content/bible/look.md
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-23T09:40:00Z"
+  at: "2026-12-24T07:45:00Z"
 status: draft
 ---
 
@@ -47,10 +51,17 @@ status: draft
   `retro-groove.mp3` (48,0 s) aus 004.
 - **Produktion:** `content.md`, `script.md`, `spoken.md`, `work/plan.json`, `prompts.md`,
   `upload.md`, `work/post-release.json` (Kommentar mit Link zu 004) vorbereitet;
-  `episode:check -- 005` ok. **Status: G4 offen (2026-12-23)** — G2 „alles super", G3 „ok"; Voice Rainer Dubois `eleven_v4`
-(Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits, raw 52,24 s →
-`vo.mp3` 46,98 s, `--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten
-(letzte 46,78 s); Timeline 48,0 s inkl. 0,8 s Loop-Back; `final.mp4` **48,000 s, 1080×1920,
-30 fps, 1440 Frames, 69,4 MB, QA ok, True Loop SSIM 0,9904 / PSNR 44,4 dB, −14,7 LUFS, TP
-−3,6 dBFS** (Bild-Track `--crf=14 --jpeg-quality=95`, Default-CRF ergab 0,9879). Wartet auf
-G4-Cut-Review + G5.
+  `episode:check -- 005` ok. Voice Rainer Dubois `eleven_v4`
+  (Flow `nkNdXWJ5wCLhJtVWQ9dL`, Generation `1hWwtRwsTgYDGcvYOIZM`, 483 Credits, raw 52,24 s →
+  `vo.mp3` 46,98 s, `--max-pause 0.35 --atempo 1.11`); Captions Whisper 127 Wörter / 50 Seiten
+  (letzte 46,78 s); Timeline 48,0 s inkl. 0,8 s Loop-Back. Erster Gemini-Bild-Build existierte
+  (G4 offen), wird aber nicht veröffentlicht.
+- **Redo 2026-12-24 (Mid-Century Motion, User-G1 „i go ahead i want to see how it looks"):**
+  Skript, Voice-Take, Captions, Musik und 12 SFX bleiben; die zehn Gemini-Stills werden durch
+  neun animierte Remotion-Acts ersetzt (`tickle`, `tickleCompare`, `brainCopy`,
+  `cerebellumDesk`, `volumeKnob`, `studyScans`, `cableLink`, `delayArc`, `gentleStroke`,
+  `tickle` mit `payoff: true`), Walter der Walross als Hauptfigur. `work/plan.json` auf
+  `source: "scene"` / `kind: "walter"` umgestellt, `prompts.md` ist jetzt das Shot-Sheet.
+  Animierte Kontaktvorschau `npm run episode:contact -- 005` (48 s, 0,5-Scale, Captions an,
+  Loop-SSIM der Vorschau 0,9911). **Status: G2 offen** — wartet auf das Urteil zur
+  animierten Vorschau; danach Timeline/Build/QA (G4) und Upload (G5).

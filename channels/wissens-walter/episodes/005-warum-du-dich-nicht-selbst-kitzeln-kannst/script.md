@@ -2,7 +2,8 @@
 
 **Folge 005** · 9:16 · **48,0 Sek.** (Ziel 48 s inkl. 0,8 s Loop-Back, max. 55 s) · Deutsch · Wissens-Walter · eingebrannte Untertitel
 **Format:** „Der wahre Grund" / Alltagsphänomen — Kommando-Hook (ab Frame 0) → Alltag → Kleinhirn-Kopie → Vorhersage → Dämpfung → Studie 1998 → Verbindung → 200 ms → Caveat → Payoff/Loop
-**Volle Produktionsseite:** `content.md` (Recherche, Quellen, Prompts, Voice, Packaging)
+**Bilder (Redo 2026-12-24, Mid-Century Motion):** animierte Remotion-Szenen mit Walter dem Walross statt generierter Bilder — Szenenplan und Headlines in `work/plan.json` (`kind: "walter"`), Look in `content/bible/look.md`; die Bild-Beschreibungen unten bleiben als Motiv-Notiz. VO, Text und Schnittzeiten unverändert.
+**Volle Produktionsseite:** `content.md` (Recherche, Quellen, Prompts, Voice, Packaging — Prompt-Teil historisch)
 
 ## Titel
 

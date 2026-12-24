@@ -8,43 +8,44 @@ Derived from the `pumper-papst` factory; same episode pipeline, own look, voice,
 
 ```text
 channels/<slug>/        channel.json, assets/ (avatar + banner), setup-brief.html
-content/bible/          look.md (style suffix), walter/ (6 character refs + prompts/)
+content/bible/          look.md (Mid-Century Motion: animated Remotion scenes, no generated images), walter/ (historical character refs)
 content/library/audio/  music + sfx copied from the library
 docs/wiki/index.md      Kanal-Wiki (OKF-v0.3-Einstieg) + Look-, Stimmen-, Kommentar-, Quellen- und Episoden-Konzepte + log.md
-episodes/<id>-<slug>/   content.md (creative source) + script.md, spoken.md, prompts.md, upload.md, work/
-src/                    factory code (episodes, images, audio, captions, render, qa, upload)
+episodes/<id>-<slug>/   content.md (creative source) + script.md, spoken.md, prompts.md (shot sheet), upload.md, work/
+src/                    channel code: render/ (walter rig + scenes + captions), contact/ + cli/ (animated G2 preview)
 tools*                  shared: ../../packages/platforms/tools (channel, *-upload) and
-                        ../../packages/pipeline/tools (gemini-cdp, fetch-sfx)
+                        ../../packages/pipeline/tools (fetch-sfx)
 ```
 
-## Episode pipeline
+## Episode pipeline (Mid-Century Motion — no Gemini)
+
+Every shot is an animated Remotion/SVG scene `kind: "walter"` drawn by Walter the walrus
+(`src/render/scenes/walter/`). No generated images.
 
 ```bash
 npm run episodes                                   # status of all episodes
-npm run episode:check -- 001                       # validate plan + files
-npm run episode:prompts -- 001                     # prompts.md from plan
-SHOT_REFS_MAX=2 node ../../packages/pipeline/tools/gemini-cdp/shotgen.mjs 001 01 a   # one raw image (Gemini CDP, port 9222)
-npm run episode:images -- 001 --manual             # list missing raw images
-npm run contact -- 001                             # work/shots/contact.html
-node tools/ww-contact-preview.mjs 001              # contact-preview.png (fast visual QA)
-npm run pick -- 001 01a 02a …                      # human G2 picks -> picked/
-npm run episode:voice -- 001                       # after raw VO exists (ElevenLabs, new voice ID)
-npm run episode:timeline -- 001                    # work/episode.json
-npm run episode:build -- 001                       # render + mix + qa -> final.mp4
+npm run episode:check -- 005                       # validate plan + scene props
+npm run episode:prompts -- 005                     # prompts.md = shot sheet for the scenes
+npm run episode:contact -- 005                     # animated G2 preview -> work/shots/contact.html
+npm run episode:voice -- 005                       # after raw VO exists (ElevenLabs)
+npm run episode:timeline -- 005                    # work/episode.json (caption-anchored cut)
+npm run episode:build -- 005                       # render + mix + qa -> final.mp4
 ```
 
-`node tools/ww-plan-from-content.mjs 001` rebuilds `work/plan.json` + `spoken.md` from
-`episodes/<id>-<slug>/content.md`; `node tools/ww-ref-prompts.mjs` extracts the character
-reference prompts into `content/bible/walter/prompts/`.
+`npm run episode:contact -- <id>` renders one 0.5-scale preview video (3 workers, muted) and
+cuts a still per shot; the HTML contact sheet loops each card over its own seconds. With an
+existing `work/captions.json` the preview follows the real caption-anchored cut and shows the
+caption plate; otherwise it falls back to the caption-free durationHint preview.
 
-Limits enforced by `src/episodes/plan.ts` and `schema.ts`: `targetDuration` **25–55 s**,
-8–26 shots, final episode ≤ **55 s** (QA spec matches).
+Limits enforced by `packages/pipeline/episodes/plan.ts` and `schema.ts`: `targetDuration`
+**25–55 s**, 8–26 shots, final episode ≤ **55 s** (QA spec matches).
 
 **True-Loop-Regel (hart, User-Vorgabe):** Jede Wissens-Walter-Folge muss nahtlos loopen — Bild und Ton.
-`episode:timeline` hängt an den letzten Shot automatisch 0,8 s Loop-Back auf das S01-Pick (`static`,
-Scale 1,0) an, S01 muss mit `zoomIn` bei Scale 1,0 öffnen, Frame 0 bleibt captionsfrei → letzter Frame =
-erster Frame. Audio: letzte Zeile läuft direkt in die erste Zeile zurück, Musikbett als nahtloser
-Crossfade-Loop in Episodenlänge (kein Fade-out, kein Dead Air, kein Klick). Details:
+`episode:timeline` hängt an den letzten Shot automatisch 0,8 s Loop-Back auf S01 an
+(`scene.frozenFrame = 0` → Remotion `<Freeze frame={0}>`), Frame 0 bleibt captionsfrei → letzter Frame =
+erster Frame; `loopSeamQa: true` prüft SSIM ≥ 0,99. Audio: letzte Zeile läuft direkt in die erste
+Zeile zurück, Musikbett als nahtloser Crossfade-Loop in Episodenlänge (kein Fade-out, kein Dead
+Air, kein Klick). Details:
 `content/bible/look.md`; Format-Strategie im Kanal-Wiki (`docs/wiki/format-strategy.md`),
 Kanal-Automatisierung im geteilten Wiki (`../../wiki/channel-automation.md`), Einstieg:
 `../../wiki/index.md` (erst dort lesen, dann nur die nötigen Seiten — Context sparen).

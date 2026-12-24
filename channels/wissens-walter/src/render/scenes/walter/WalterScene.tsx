@@ -9,8 +9,8 @@ import {
   DelayArcAct,
   VolumeKnobAct,
 } from './BrainActs';
-import { ramp, Headline, Note, PaperBackdrop, SourceTag, type BackdropVariant } from './stage';
 import { StudyScanAct } from './StudyActs';
+import { type BackdropVariant, Headline, Note, PaperBackdrop, ramp, SourceTag } from './stage';
 import { GentleStrokeAct, TickleAct, TickleCompareAct } from './TicklingActs';
 import type { ActProps } from './types';
 

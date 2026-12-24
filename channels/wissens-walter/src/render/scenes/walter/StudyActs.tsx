@@ -6,12 +6,12 @@ import { walterHands } from './motion';
 import {
   BRAIN_STRIP,
   Brain,
+  brainPoint,
   Card,
   Clipboard,
   LabelPill,
   Pencil,
   Ripple,
-  brainPoint,
 } from './props';
 import { Stage } from './stage';
 import type { ActProps } from './types';
@@ -30,36 +30,40 @@ export const StudyScanAct: React.FC<ActProps> = ({ props }) => {
     { label: 'Eigene Hand', value: 'leise', amount: 22 },
   ];
 
-  const walterPose = { x: 90, y: 1120, scale: 0.46, armL: 60, armR: 140 } as const;
+  const walterPose = { x: 126, y: 1120, scale: 0.44, armL: 60, armR: 150 } as const;
   const hands = walterHands(walterPose);
 
   const cards = [
-    { x: 278, center: 428, item: items[0], big: true, color: PALETTE.tomato },
-    { x: 602, center: 752, item: items[1], big: false, color: PALETTE.teal },
+    { x: 292, center: 438, item: items[0], big: true, color: PALETTE.tomato },
+    { x: 604, center: 750, item: items[1], big: false, color: PALETTE.teal },
   ];
   const scanT = (frame % 44) / 44;
 
   return (
     <Stage>
       {/* experiment board */}
-      <Card x={250} y={560} w={690} h={880} fill={PALETTE.tusk} />
-      <text
-        x={286}
-        y={676}
-        fontFamily={CAPTION_FONT}
-        fontSize={70}
-        fill={PALETTE.tomato}
-      >
+      <Card x={270} y={560} w={670} h={880} fill={PALETTE.tusk} />
+      <text x={306} y={676} fontFamily={CAPTION_FONT} fontSize={70} fill={PALETTE.tomato}>
         {props.year ?? '1998'}
       </text>
-      <line x1={470} y1={652} x2={900} y2={652} stroke={PALETTE.ink} strokeWidth={8} strokeDasharray="18 14" opacity={0.45} strokeLinecap="round" />
+      <line
+        x1={490}
+        y1={652}
+        x2={900}
+        y2={652}
+        stroke={PALETTE.ink}
+        strokeWidth={8}
+        strokeDasharray="18 14"
+        opacity={0.45}
+        strokeLinecap="round"
+      />
 
       {cards.map(({ x, center, item, big, color }) => {
         const brainPose = { x: center, y: 930, scale: 0.4 };
         const strip = brainPoint(brainPose, BRAIN_STRIP);
         return (
           <g key={item.label}>
-            <Card x={x} y={740} w={300} h={560} />
+            <Card x={x} y={740} w={292} h={560} />
             <Brain
               x={brainPose.x}
               y={brainPose.y}
@@ -123,8 +127,8 @@ export const StudyScanAct: React.FC<ActProps> = ({ props }) => {
         look={0.6}
         talk={0.4}
       />
-      <Clipboard x={hands.left.x} y={hands.left.y - 10} angle={-8} scale={0.75} />
-      <Pencil x={hands.right.x} y={hands.right.y} angle={-72} scale={0.8} />
+      <Clipboard x={hands.left.x} y={hands.left.y - 10} angle={-8} scale={0.72} />
+      <Pencil x={hands.right.x} y={hands.right.y} angle={-75} scale={0.7} />
     </Stage>
   );
 };

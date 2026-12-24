@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { WALTER_ACTS, parseScene } from '@youtube-factory/pipeline/episodes/scenes';
 import { loadPlan } from '@youtube-factory/pipeline/episodes/plan';
+import { parseScene, WALTER_ACTS } from '@youtube-factory/pipeline/episodes/scenes';
 import { buildTimeline } from '@youtube-factory/pipeline/episodes/timeline';
 import { expect, it } from 'vitest';
 import config from '../../../../pipeline.config';
@@ -20,7 +20,9 @@ it('gives every 005 shot a valid walter scene', () => {
     expect(shot.source).toBe('scene');
     expect(parseScene(shot.scene).kind).toBe('walter');
   }
-  expect(raw.shots.map((shot: { scene: { props: { act: string } } }) => shot.scene.props.act)).toEqual([
+  expect(
+    raw.shots.map((shot: { scene: { props: { act: string } } }) => shot.scene.props.act),
+  ).toEqual([
     'tickle',
     'tickleCompare',
     'brainCopy',

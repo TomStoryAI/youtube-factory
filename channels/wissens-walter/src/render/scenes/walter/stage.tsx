@@ -1,16 +1,10 @@
 import type React from 'react';
-import {
-  AbsoluteFill,
-  interpolateColors,
-  spring,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+import { AbsoluteFill, interpolateColors, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CAPTION_FONT, MONO_FONT } from '../../fonts';
 import { PALETTE } from '../../theme';
-import { H, W, ramp } from './motion';
+import { H, ramp, W } from './motion';
 
-export { H, W, ramp };
+export { H, ramp, W };
 
 /** Spring that starts at `delay` frames; settles at 1. */
 export function useSpring(delay = 0, damping = 13, stiffness = 130): number {

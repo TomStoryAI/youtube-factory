@@ -18,14 +18,13 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene, durationInF
   switch (scene.kind) {
     case 'walter':
       content = (
-        <WalterScene
-          props={scene.props as WalterSceneProps}
-          durationInFrames={durationInFrames}
-        />
+        <WalterScene props={scene.props as WalterSceneProps} durationInFrames={durationInFrames} />
       );
       break;
     default:
-      throw new Error(`Wissens-Walter cannot render scene kind ${(scene as { kind: string }).kind}`);
+      throw new Error(
+        `Wissens-Walter cannot render scene kind ${(scene as { kind: string }).kind}`,
+      );
   }
 
   if (scene.frozenFrame !== undefined) {

@@ -183,13 +183,7 @@ export const Brain: React.FC<{
       strokeWidth={20}
       strokeLinejoin="round"
     />
-    <g
-      fill="none"
-      stroke={PALETTE.walrusDark}
-      strokeWidth={12}
-      strokeLinecap="round"
-      opacity={0.8}
-    >
+    <g fill="none" stroke={PALETTE.walrusDark} strokeWidth={12} strokeLinecap="round" opacity={0.8}>
       <path d="M -206 -58 Q -150 -110 -84 -64 Q -48 -38 -78 4" />
       <path d="M -140 -152 Q -80 -120 -24 -148" />
       <path d="M -130 -18 Q -84 22 -34 -8 Q 16 -38 66 -4" />
@@ -250,9 +244,24 @@ export const BubbleFrame: React.FC<{
   return (
     <g transform={`translate(${x} ${y})`}>
       {tails.map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill={PALETTE.cream} stroke={PALETTE.ink} strokeWidth={12} />
+        <circle
+          key={i}
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill={PALETTE.cream}
+          stroke={PALETTE.ink}
+          strokeWidth={12}
+        />
       ))}
-      <rect width={w} height={h} rx={radius} fill={PALETTE.cream} stroke={PALETTE.ink} strokeWidth={16} />
+      <rect
+        width={w}
+        height={h}
+        rx={radius}
+        fill={PALETTE.cream}
+        stroke={PALETTE.ink}
+        strokeWidth={16}
+      />
     </g>
   );
 };
@@ -268,7 +277,16 @@ export const Card: React.FC<{
 }> = ({ x, y, w, h, fill = PALETTE.cream, rotate = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
     <rect x={10} y={12} width={w} height={h} rx={30} fill={PALETTE.tealDark} opacity={0.22} />
-    <rect x={0} y={0} width={w} height={h} rx={30} fill={fill} stroke={PALETTE.ink} strokeWidth={16} />
+    <rect
+      x={0}
+      y={0}
+      width={w}
+      height={h}
+      rx={30}
+      fill={fill}
+      stroke={PALETTE.ink}
+      strokeWidth={16}
+    />
   </g>
 );
 
@@ -559,12 +577,12 @@ export const Clipboard: React.FC<{ x: number; y: number; angle?: number; scale?:
 );
 
 /** Small walrus silhouette in profile for thought bubbles (facing left). */
-export const WalrusSilhouette: React.FC<{ x: number; y: number; scale?: number; fill?: string }> = ({
-  x,
-  y,
-  scale = 1,
-  fill = PALETTE.teal,
-}) => (
+export const WalrusSilhouette: React.FC<{
+  x: number;
+  y: number;
+  scale?: number;
+  fill?: string;
+}> = ({ x, y, scale = 1, fill = PALETTE.teal }) => (
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <path
       d="M 118 62 C 156 40 154 -12 112 -32 C 80 -74 8 -84 -44 -54 C -96 -34 -126 2 -136 42 C -146 72 -124 92 -92 92 L 92 92 C 114 92 126 78 118 62 Z"

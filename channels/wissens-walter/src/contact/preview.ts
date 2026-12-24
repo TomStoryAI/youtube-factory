@@ -3,7 +3,7 @@ import type { PipelineConfig } from '@youtube-factory/pipeline/config';
 import type { EpisodePaths } from '@youtube-factory/pipeline/episodes/paths';
 import type { EpisodePlan } from '@youtube-factory/pipeline/episodes/plan';
 import { buildPreviewManifest } from '@youtube-factory/pipeline/episodes/preview';
-import { parseEpisode, type Episode } from '@youtube-factory/pipeline/episodes/schema';
+import { type Episode, parseEpisode } from '@youtube-factory/pipeline/episodes/schema';
 import { buildManifest } from '@youtube-factory/pipeline/episodes/timeline';
 
 export interface PreviewChoice {
