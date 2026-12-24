@@ -2,6 +2,14 @@
 
 ## 2026-12-24
 
+**Episode 005 Redo: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User-G2: „looks good
+gief video". `episode:timeline -- 005 --force` (Caption-Timeline unverändert: 0 / 2,48 / 6,52 /
+11,26 / 16,18 / 21,04 / 26,81 / 31,11 / 36,63 / 42,44 / 47,20 + 0,80 s `10-loop` mit S01
+`frozenFrame: 0`), `episode:build -- 005 --force`, `qa -- 005` → **QA ok**, `final.mp4`
+**48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,4 MB, True Loop SSIM 0,9933, −14,7 LUFS,
+TP −3,6 dBFS** (Default-Remotion-CRF reichte diesmal für den Loop-Check). `upload.md` auf v2
+aktualisiert. **Status: G4 offen** — User-Review `final.mp4`; Upload (G5) noch nicht.
+
 **Episode 005 Redo: animierte Remotion-Vorschau, G2 offen** User: „redo the next episode of
 walter. check how deepestbuild lab is building its animations. NO MORE GEMINI. Instead use
 remotion and make a knowledge video that is fun to watch with the walrus as main character."

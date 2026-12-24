@@ -63,5 +63,8 @@ status: draft
   `tickle` mit `payoff: true`), Walter der Walross als Hauptfigur. `work/plan.json` auf
   `source: "scene"` / `kind: "walter"` umgestellt, `prompts.md` ist jetzt das Shot-Sheet.
   Animierte Kontaktvorschau `npm run episode:contact -- 005` (48 s, 0,5-Scale, Captions an,
-  Loop-SSIM der Vorschau 0,9911). **Status: G2 offen** — wartet auf das Urteil zur
-  animierten Vorschau; danach Timeline/Build/QA (G4) und Upload (G5).
+  Loop-SSIM der Vorschau 0,9911); User-G2: „looks good gief video". Final neu gebaut:
+  `episode:timeline -- 005 --force`, `episode:build -- 005 --force`, `qa -- 005` → `final.mp4`
+  **48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,4 MB, QA ok, True Loop SSIM 0,9933,
+  −14,7 LUFS, TP −3,6 dBFS**. **Status: G4 offen** — User schaut sich `final.mp4` an;
+  Upload (G5) noch nicht freigegeben.
