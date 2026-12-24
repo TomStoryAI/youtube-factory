@@ -5,6 +5,7 @@
 # local-only heavy / derived
 node_modules/
 build/
+.claude/worktrees/
 .cache/
 .superpowers/
 *.log
