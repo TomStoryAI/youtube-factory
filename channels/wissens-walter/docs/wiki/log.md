@@ -2,6 +2,16 @@
 
 ## 2026-12-24
 
+**Folgen 006 & 007 auf YouTube geplant (25./26.12., 18:00)** Upload-Tool aus dem Haupt-Checkout
+(`upload.mjs 006/007` mit `visibility: "scheduled"`): 006 videoId `nOf6t-G-bKc`
+(https://www.youtube.com/shorts/nOf6t-G-bKc, publishAt 2026-12-25T18:00:00+01:00), 007 videoId
+`ivqdfdW5X-I` (https://www.youtube.com/shorts/ivqdfdW5X-I, publishAt 2026-12-26T18:00:00+01:00).
+Studio zeigte beim Schedule-Dialog jeweils exakt Datum/Uhrzeit/Zeitzone; die Liste bestätigte
+nach der Verarbeitung beide als **„Geplant" 25.12.2026 / 26.12.2026** (`work/release.json`).
+`post-release.json` für 007 verlinkt 006 (`nOf6t-G-bKc`). Nach Start: Post-Release-Kommentar per
+`episode:postrelease`; Instagram/TikTok manuell (nicht planbar). Chrome-Profil 9222 danach
+geschlossen.
+
 **Folgen 006 & 007 autonom durch die volle Pipeline, YouTube für 25./26.12. geplant** User:
 „THEN ON YOUR OWN RUN THE FULL PIPELINE for the next two episodes schedule them for 25th and
 26th". Themen (kein `content/trends.json` im Kanal → kein Trend-Lauf nötig): **006 Regen/Petrichor**

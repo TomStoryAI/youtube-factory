@@ -1,6 +1,6 @@
 # Regen: Warum es nach Erde riecht — Upload Sheet (Mid-Century Motion, geplant 25.12.2026)
 
-**Status:** **GEPLANT** — YouTube-Upload mit `visibility: "scheduled"`, `publishAt: 2026-12-25T18:00:00+01:00` (siehe `work/upload.json`). `final.mp4`: 48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,1 MB, QA ok, True Loop SSIM 0,9933, −14,8 LUFS, TP −3,7 dBFS. Animierte `walter`-Szenen, kein Gemini. **Instagram:** nicht planbar — Reel nach Start manuell posten (Caption unten).
+**Status:** **GEPLANT für 2026-12-25 18:00 (Europe/Berlin)** — YouTube-Upload `visibility: "scheduled"`, `publishAt: 2026-12-25T18:00:00+01:00`, videoId **`nOf6t-G-bKc`** → https://www.youtube.com/shorts/nOf6t-G-bKc; Studio-Liste: **„Geplant" 25.12.2026** (`work/release.json`). `final.mp4`: 48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,1 MB, QA ok, True Loop SSIM 0,9933, −14,8 LUFS, TP −3,7 dBFS. Animierte `walter`-Szenen, kein Gemini. **Nach Start (18:00):** Post-Release-Kommentar `npm run episode:postrelease -- 006` (Link zu 005); **Instagram/TikTok** manuell posten (Caption unten), Factory kann Reels nicht planen.
 
 ## Title (pick one, <=100 chars)
 

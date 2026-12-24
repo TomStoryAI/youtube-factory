@@ -1,6 +1,6 @@
 # Schwindel: Warum sich nach dem Drehen alles weiterdreht — Upload Sheet (Mid-Century Motion, geplant 26.12.2026)
 
-**Status:** **GEPLANT** — YouTube-Upload mit `visibility: "scheduled"`, `publishAt: 2026-12-26T18:00:00+01:00` (siehe `work/upload.json`). `final.mp4`: 48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,8 MB, QA ok, True Loop SSIM 0,9923, −14,8 LUFS, TP −3,6 dBFS. Animierte `walter`-Szenen, kein Gemini. **Instagram:** nicht planbar — Reel nach Start manuell posten (Caption unten).
+**Status:** **GEPLANT für 2026-12-26 18:00 (Europe/Berlin)** — YouTube-Upload `visibility: "scheduled"`, `publishAt: 2026-12-26T18:00:00+01:00`, videoId **`ivqdfdW5X-I`** → https://www.youtube.com/shorts/ivqdfdW5X-I; Studio-Liste: **„Geplant" 26.12.2026** (`work/release.json`). `final.mp4`: 48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,8 MB, QA ok, True Loop SSIM 0,9923, −14,8 LUFS, TP −3,6 dBFS. Animierte `walter`-Szenen, kein Gemini. **Nach Start (18:00):** Post-Release-Kommentar `npm run episode:postrelease -- 007` (Link zu 006); **Instagram/TikTok** manuell posten (Caption unten), Factory kann Reels nicht planen.
 
 ## Title (pick one, <=100 chars)
 

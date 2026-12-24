@@ -33,6 +33,7 @@ status: draft
   `vo.mp3` 46,94 s, `--max-pause 0.35 --atempo 1.06`); Captions Whisper 117 Wörter / 50 Seiten;
   9 neue CC0-SFX + `ding`/`pencil-tick`; Musikbett `retro-groove.mp3` 48 s; `final.mp4`
   **48,000 s, 1080×1920, 30 fps, 33,1 MB, QA ok, Loop-SSIM 0,9933, −14,8 LUFS, TP −3,7 dBFS**.
-- **Status:** **YouTube geplant für 2026-12-25 18:00 (Europe/Berlin, +01:00)**; Instagram/TikTok
-  manuell nach Start (Reels nicht planbar). Post-Release-Kommentar (`work/post-release.json`,
-  Link zu 005) nach Start.
+- **Status:** **YouTube geplant für 2026-12-25 18:00 (Europe/Berlin, +01:00)** — videoId
+  `nOf6t-G-bKc` (https://www.youtube.com/shorts/nOf6t-G-bKc), Studio-Liste „Geplant 25.12.2026"
+  (`work/release.json`). Instagram/TikTok manuell nach Start (Reels nicht planbar).
+  Post-Release-Kommentar (`work/post-release.json`, Link zu 005) nach Start.
