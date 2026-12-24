@@ -9,6 +9,7 @@ episodes/*/final-*.mp4
 episodes/*/work/audio/vo/*.mp3
 episodes/*/work/shots/raw/
 episodes/*/work/shots/raw-v1/
+episodes/*/work/shots/stills/
 episodes/*/work/shots/picked/
 episodes/*/work/shots/contact-picked.png
 episodes/dry-run/work/audio/

@@ -11,10 +11,10 @@ import {
   staticFile,
   useVideoConfig,
 } from 'remotion';
-import { AmbientLayer } from './AmbientLayer';
 import { CaptionOverlay } from './CaptionOverlay';
 import { Overlays } from './Overlays';
 import { Shot } from './Shot';
+import { PALETTE } from './theme';
 
 export type EpisodeProps = Episode & { captions?: CaptionPage[] };
 
@@ -49,10 +49,10 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
   const allOverlays = episode.shots.flatMap((shot) => shot.overlays ?? []);
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#1c1917' }}>
+    <AbsoluteFill style={{ backgroundColor: PALETTE.cream }}>
       {episode.shots.map((shot, index) => {
         const previous = index > 0 ? episode.shots[index - 1] : undefined;
-        const isLoopBack = shot.id.endsWith('-loop');
+        const isLoopBack = shot.loopBack === true || shot.id.endsWith('-loop');
         return (
           <Sequence
             key={shot.id}
@@ -73,7 +73,6 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
           </Sequence>
         );
       })}
-      <AmbientLayer />
       <Overlays overlays={allOverlays} />
       <CaptionOverlay pages={captions} />
     </AbsoluteFill>
