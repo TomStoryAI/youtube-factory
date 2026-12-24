@@ -31,20 +31,20 @@
 <div class="row"><div class="label">Kanalbeschreibung (YouTube)</div><div class="value"><code>Clanker Studio gives AI bots the same 3D job and shows what really happened. We measure the results, animate them in Blender and tell you which tool to use for what, in about 30 seconds. Unofficial: not affiliated with Blender, Sculta or Anthropic. AI-generated content is disclosed.</code><button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Kopieren</button></div></div>
 </section>
 
-<section><h2>2 · YouTube <span class="todo">offen</span></h2>
+<section><h2>2 · YouTube <span class="ok">erledigt</span></h2>
 <ol>
 <li>Im bestehenden Chrome (Profil <code>E:\Programmieren\youtube\.chrome-profiles\renderbots</code>, Port 9233) als Google-Konto eingeloggt sein.</li>
 <li><code>https://www.youtube.com/channel_switcher</code> öffnen → <b>Kanal erstellen</b> → Name + Handle eingeben.</li>
 <li>Falls Captcha/Telefon-Verifizierung (SMS-Code): <b>selbst abschließen</b>. (Eine Nummer verifiziert max. 2 Channels pro Jahr.)</li>
 <li>Danach in diesem Terminal: <code>npm run channel:setup -- renderbots --platform youtube</code> — das Skript erkennt die Channel-ID automatisch und speichert sie.</li>
 </ol>
-<p class="note">Channel-ID: <code>— noch nicht erkannt —</code></p>
+<p class="note">Channel-ID: <code>UCVMo2gqfmk0GSqnB_TKU8YA</code></p>
 </section>
 
 <section><h2>3 · Instagram <span class="todo">offen</span></h2>
 <ol>
 <li>Terminal: <code>npm run channel:launch -- renderbots --site instagram</code> — startet das Channel-Chrome (Profil <code>E:\Programmieren\youtube\.chrome-profiles\renderbots</code>, Port 9233).</li>
-<li>Im Fenster <b>Konto manuell anlegen</b> (frische E-Mail, Bestätigungscode, Passwort, Username <code>renderbots</code>). Captcha/SMS selbst lösen.</li>
+<li>Im Fenster <b>Konto manuell anlegen</b> (frische E-Mail, Bestätigungscode, Passwort, Username <code>clankerstudio</code>). Captcha/SMS selbst lösen.</li>
 <li>Eingeloggt lassen. Terminal: <code>npm run channel:setup -- renderbots --platform instagram</code> — prüft Login, setzt Avatar/Bio/Name, speichert den Status.</li>
 </ol>
 <p class="note">Kein Passwort in Dateien speichern — Passwort-Manager nutzen. Ein Profil = ein Account (kein Account-Switching).</p>
@@ -53,7 +53,7 @@
 <section><h2>4 · TikTok <span class="todo">offen</span></h2>
 <ol>
 <li>Terminal: <code>npm run channel:launch -- renderbots --site tiktok</code> — Channel-Chrome (Profil <code>E:\Programmieren\youtube\.chrome-profiles\renderbots</code>, Port 9233).</li>
-<li>Im Fenster <b>Konto manuell anlegen</b>: <code>https://www.tiktok.com/signup</code> → E-Mail + Geburtsdatum + Passwort → Code aus E-Mail → Username <code>renderbots</code>. (1 E-Mail = 1 Konto.)</li>
+<li>Im Fenster <b>Konto manuell anlegen</b>: <code>https://www.tiktok.com/signup</code> → E-Mail + Geburtsdatum + Passwort → Code aus E-Mail → Username <code>clankerstudio</code>. (1 E-Mail = 1 Konto.)</li>
 <li>Eingeloggt lassen. Terminal: <code>npm run channel:setup -- renderbots --platform tiktok</code> — prüft Login, setzt Avatar/Bio/Name, speichert den Status.</li>
 </ol>
 </section>

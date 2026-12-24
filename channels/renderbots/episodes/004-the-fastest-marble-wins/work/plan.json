@@ -1,0 +1,14 @@
+{
+  "id": "004",
+  "title": "The Fastest Marble Wins",
+  "slug": "the-fastest-marble-wins",
+  "sourceScript": "episodes/004-the-fastest-marble-wins/script.md",
+  "script": "episodes/004-the-fastest-marble-wins/spoken.md",
+  "targetDuration": 30,
+  "shots": [],
+  "audio": {
+    "vo": "episodes/004-the-fastest-marble-wins/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/004-the-fastest-marble-wins/work/audio/sfx"
+  }
+}

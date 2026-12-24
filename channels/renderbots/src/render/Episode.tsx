@@ -24,6 +24,7 @@ import {
   Sizes,
   Speed,
 } from './scenes/e001';
+import { e002 } from './scenes/e002';
 import { DISPLAY, PALETTE } from './theme';
 
 export type EpisodeProps = Episode & { captions?: CaptionPage[] };
@@ -37,6 +38,7 @@ const Opening: React.FC<{ butAt: number }> = ({ butAt }) => (
 
 function visual(shot: Shot, episode: Episode, butAt: number): React.ReactNode {
   const { fps } = episode;
+  if (episode.id === '002') return e002(shot.id, frames(shot, fps));
   const before = episode.shots[episode.shots.findIndex((s) => s.id === shot.id) - 1];
   switch (shot.id) {
     case '01':
@@ -96,7 +98,8 @@ const Captions: React.FC<{ pages: CaptionPage[] }> = ({ pages }) => {
           padding: '12px 30px 16px',
           fontFamily: DISPLAY,
           fontWeight: 900,
-          fontSize: 62,
+          // Long pages shrink, otherwise they leave the picture on the right.
+          fontSize: page.text.length > 26 ? 48 : 62,
           lineHeight: 1.12,
           color: PALETTE.cream,
           transform: `scale(${0.88 + 0.12 * pop})`,

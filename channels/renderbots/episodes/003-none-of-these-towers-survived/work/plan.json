@@ -1,0 +1,125 @@
+{
+  "id": "003",
+  "title": "None of These Towers Survived",
+  "slug": "none-of-these-towers-survived",
+  "sourceScript": "episodes/003-none-of-these-towers-survived/script.md",
+  "script": "episodes/003-none-of-these-towers-survived/spoken.md",
+  "targetDuration": 32.5,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Three AIs built a Christmas tower. None of them survived.",
+      "keywords": [
+        "survived"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... one fell a lot better than the others.",
+      "keywords": [
+        "others"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "03",
+      "beat": "Rule",
+      "scriptLine": "Twenty-four presents. No glue. Build as high as you can.",
+      "keywords": [
+        "can"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "04",
+      "beat": "Storm",
+      "scriptLine": "Then the table tilts. Eight degrees right, eight degrees left.",
+      "keywords": [
+        "left"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "05",
+      "beat": "Go",
+      "scriptLine": "Haiku, Opus, Sonnet. Hold on!",
+      "keywords": [
+        "on"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.0
+    },
+    {
+      "id": "06",
+      "beat": "Haiku",
+      "scriptLine": "Haiku built ten metres. Three are left.",
+      "keywords": [
+        "left"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "07",
+      "beat": "Opus",
+      "scriptLine": "Opus, also ten. Now it is four and a half.",
+      "keywords": [
+        "half"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "08",
+      "beat": "Sonnet",
+      "scriptLine": "Sonnet stopped at nine. And kept six.",
+      "keywords": [
+        "six"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "09",
+      "beat": "Lesson",
+      "scriptLine": "The lowest of the three won.",
+      "keywords": [
+        "won"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.5
+    },
+    {
+      "id": "10",
+      "beat": "Loop",
+      "scriptLine": "And this is what happened:",
+      "keywords": [
+        "happened"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.0
+    }
+  ],
+  "audio": {
+    "vo": "episodes/003-none-of-these-towers-survived/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/003-none-of-these-towers-survived/work/audio/sfx"
+  }
+}

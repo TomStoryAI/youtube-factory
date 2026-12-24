@@ -1,0 +1,14 @@
+{
+  "id": "005",
+  "title": "Which Bridge Holds",
+  "slug": "which-bridge-holds",
+  "sourceScript": "episodes/005-which-bridge-holds/script.md",
+  "script": "episodes/005-which-bridge-holds/spoken.md",
+  "targetDuration": 30,
+  "shots": [],
+  "audio": {
+    "vo": "episodes/005-which-bridge-holds/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/005-which-bridge-holds/work/audio/sfx"
+  }
+}

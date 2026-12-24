@@ -1,0 +1,179 @@
+{
+  "id": "002",
+  "title": "The Slowest Marble Wins",
+  "slug": "the-slowest-marble-wins",
+  "sourceScript": "episodes/002-the-slowest-marble-wins/script.md",
+  "script": "episodes/002-the-slowest-marble-wins/spoken.md",
+  "targetDuration": 36,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "The biggest AI just lost this race.",
+      "keywords": [
+        "race"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... not because it was slow. It was too fast.",
+      "keywords": [
+        "fast"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+0.0",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Who",
+      "scriptLine": "Haiku, Opus, Sonnet. Small, big, and in between.",
+      "keywords": [
+        "between"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "04",
+      "beat": "Rule",
+      "scriptLine": "Each one designed a marble run. And the slowest marble wins.",
+      "keywords": [
+        "wins"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.5,
+      "sfx": [
+        {
+          "cue": "marble-clack",
+          "at": "+0.5",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Catch",
+      "scriptLine": "But it has to reach the cup. And nobody could test.",
+      "keywords": [
+        "test"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.5
+    },
+    {
+      "id": "06",
+      "beat": "Go",
+      "scriptLine": "Go!",
+      "keywords": [
+        "Go"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1,
+      "sfx": [
+        {
+          "cue": "wake-up",
+          "at": "+0.0",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Haiku out",
+      "scriptLine": "Haiku is stuck. It left no gap for the marble.",
+      "keywords": [
+        "marble"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0,
+      "sfx": [
+        {
+          "cue": "dead-button",
+          "at": "+0.6",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "Duel",
+      "scriptLine": "Opus and Sonnet had almost the same idea.",
+      "keywords": [
+        "idea"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "09",
+      "beat": "Opus in",
+      "scriptLine": "Opus is in. Twenty-nine point one seconds.",
+      "keywords": [
+        "seconds"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0,
+      "sfx": [
+        {
+          "cue": "marble-tiny",
+          "at": "+0.6",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Sonnet",
+      "scriptLine": "And Sonnet... is still rolling. Thirty!",
+      "keywords": [
+        "Thirty"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.5,
+      "sfx": [
+        {
+          "cue": "perfect-chord",
+          "at": "+2.55",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Loop",
+      "scriptLine": "Less than one second. And this is why we say:",
+      "keywords": [
+        "say"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    }
+  ],
+  "audio": {
+    "vo": "episodes/002-the-slowest-marble-wins/work/audio/vo/raw.mp3",
+    "musicGainDb": -17,
+    "sfxDir": "episodes/002-the-slowest-marble-wins/work/audio/sfx",
+    "music": "episodes/002-the-slowest-marble-wins/work/audio/music/marble-marimba.mp3"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "id": "007",
+  "title": "100 Dominoes, One Push",
+  "slug": "100-dominoes-one-push",
+  "sourceScript": "episodes/007-100-dominoes-one-push/script.md",
+  "script": "episodes/007-100-dominoes-one-push/spoken.md",
+  "targetDuration": 26.5,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "One hundred dominoes. One push.",
+      "keywords": [
+        "push"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.0
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... an AI placed every single one. Blind.",
+      "keywords": [
+        "Blind"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "03",
+      "beat": "Rule",
+      "scriptLine": "One point for each that falls. Minus one for each that stands.",
+      "keywords": [
+        "stands"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.0
+    },
+    {
+      "id": "04",
+      "beat": "Haiku",
+      "scriptLine": "Haiku played it safe. Twenty-five dominoes, twenty-five points.",
+      "keywords": [
+        "points"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "05",
+      "beat": "Sonnet",
+      "scriptLine": "Sonnet went for a hundred. And stopped at fifty-three.",
+      "keywords": [
+        "fifty-three"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "06",
+      "beat": "Again",
+      "scriptLine": "Its other two tries? All of them.",
+      "keywords": [
+        "them"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "07",
+      "beat": "Opus",
+      "scriptLine": "And Opus? Three layouts. Three hundred dominoes.",
+      "keywords": [
+        "dominoes"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "08",
+      "beat": "Opus result",
+      "scriptLine": "Not one left standing.",
+      "keywords": [
+        "standing"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.5
+    },
+    {
+      "id": "09",
+      "beat": "Loop",
+      "scriptLine": "Again?",
+      "keywords": [
+        "Again"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1
+    }
+  ],
+  "audio": {
+    "vo": "episodes/007-100-dominoes-one-push/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/007-100-dominoes-one-push/work/audio/sfx"
+  }
+}

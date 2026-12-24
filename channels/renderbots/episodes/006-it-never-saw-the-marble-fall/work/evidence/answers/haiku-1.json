@@ -1,0 +1,18 @@
+{
+ "name": "haiku",
+ "model": "claude-haiku-5-5",
+ "rep": 1,
+ "used": [
+  "claude-haiku-5-5"
+ ],
+ "costUsd": 0.00535421,
+ "apiMs": 46602,
+ "design": {
+  "x": [
+   5.6,
+   3,
+   4
+  ]
+ },
+ "text": "{\"x\": [5.6, 3.0, 4.0]}"
+}

@@ -1,5 +1,24 @@
 # Log
 
+## 2026-12-24
+
+**Release** Start von Folge 002 auf Wunsch des Menschen von 13:00 auf 14:00 Uhr verschoben, in Studio
+nach Neuladen bestätigt.
+
+**Messung** Folge 001 nach 15 Stunden: 357 Aufrufe, 53,6 % weggewischt. Der Mensch zweifelt an 004 und
+005. Regel ergänzt in [Einstieg und Schleife](hook-und-loop.md); Suchwörter in `content/trends.json` erweitert.
+
+**Release** Folge 002 ist hochgeladen und für 24.12.2026, 13:00 Uhr geplant (Freigabe des Menschen: „schedule
+release on youtube for 1PM german time today“): https://www.youtube.com/shorts/NTzgjuF7ffk. Studio zeigt
+„Geplant“. Nach dem Start einmal oEmbed prüfen. Zahlen nach 48 Stunden am 2026-12-26 mit
+`work/success.md` vergleichen.
+
+**Update** Folge 002 ist fertig gebaut (36 s, QA ok) und wartet auf die Freigabe des Menschen für den
+Upload. Skript 002 vom Menschen freigegeben („perfection script 2 is great“); 003 bis 005 warten auf G1.
+
+**Creation** Folgen 002 bis 005 (24. bis 27. Dezember): Tests gemessen, Skripte und Bildpläne geschrieben,
+bewegte Vorschau für 002. Alle warten auf G1. Methode: [Arena](arena.md).
+
 ## 2026-12-23
 
 **Umbenennung** Render Bots heißt jetzt **Clanker Studio** (@clankerstudio, vom Menschen gewählt). Kanal-ID

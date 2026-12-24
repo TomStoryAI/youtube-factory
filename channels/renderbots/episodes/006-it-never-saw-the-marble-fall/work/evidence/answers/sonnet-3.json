@@ -1,0 +1,18 @@
+{
+ "name": "sonnet",
+ "model": "claude-sonnet-5-6",
+ "rep": 3,
+ "used": [
+  "claude-sonnet-5-6"
+ ],
+ "costUsd": 0.04941249999999999,
+ "apiMs": 31953,
+ "design": {
+  "x": [
+   5.77,
+   2.61,
+   4.3
+  ]
+ },
+ "text": "{\"x\": [5.77, 2.61, 4.3]}"
+}

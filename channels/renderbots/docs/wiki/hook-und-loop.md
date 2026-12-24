@@ -25,3 +25,8 @@ Sekunden, um hineinzukommen.
 - **Letzter Satz:** „And this is why we say:“ führt in den ersten Satz zurück. Bild, Überschrift und
   Musiktakt müssen an der Naht passen; die Länge ist ein Vielfaches von 0,5 Sekunden.
 - Überschriften an der Naht hart wechseln. Eine Überblendung macht beide kurz unlesbar.
+- **Messwert Folge 001 (24.12.2026, 15 Stunden):** 46,4 % angesehen, 53,6 % weggewischt, 357 Aufrufe,
+  im Schnitt 23 von 42 Sekunden gesehen. Kleine Stichprobe. Vermutung daraus: im ersten Bild muss schon etwas
+  fallen, rollen oder brechen; ein stehendes Bild mit Erklärung reicht nicht.
+- **Trend-Check je Folgenthema**, nicht nur für den Kanal: Für 004 (Vorhersage) und 005 (Domino) hatte der
+  Scan vom 23.12. keine passenden Treffer, weil die Suchwörter fehlten.

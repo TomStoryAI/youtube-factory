@@ -1,0 +1,156 @@
+{
+  "id": "002",
+  "title": "The Slowest Marble Wins",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-the-slowest-marble-wins/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-the-slowest-marble-wins/work/audio/music/marble-marimba.mp3",
+    "gainDb": -17
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.48,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 3.48,
+      "end": 6.936,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/block-thud.mp3",
+          "at": 3.48,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.936,
+      "end": 11.827,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 11.827,
+      "end": 15.824,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/marble-clack.mp3",
+          "at": 12.327,
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 15.824,
+      "end": 19.163,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 19.163,
+      "end": 19.955,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/wake-up.mp3",
+          "at": 19.163,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 19.955,
+      "end": 23.127,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/dead-button.mp3",
+          "at": 20.555,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 23.127,
+      "end": 25.959,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/08.png"
+    },
+    {
+      "id": "09",
+      "start": 25.959,
+      "end": 29.128,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/marble-tiny.mp3",
+          "at": 26.559,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 29.128,
+      "end": 32.568,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-the-slowest-marble-wins/work/audio/sfx/perfect-chord.mp3",
+          "at": 31.678,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 32.568,
+      "end": 36,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-the-slowest-marble-wins/work/shots/picked/11.png"
+    }
+  ],
+  "captionsFile": "episodes/002-the-slowest-marble-wins/work/captions.json"
+}

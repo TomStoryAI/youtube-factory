@@ -1,0 +1,27 @@
+{
+  "title": "The Slowest Marble Wins. The Biggest AI Lost.",
+  "description": "Three AIs each designed a marble run. The slowest marble wins, but it has to reach the cup. Nobody was allowed to test.\n\nBest of 3 tries each:\n• Claude Sonnet 5.6: 30.0 s\n• Claude Opus 5.6: 29.1 s\n• Claude Haiku 5.5: stuck, all three times\nEvery design ran once in Blender's physics. The order stayed the same with finer and coarser physics steps.\n\nAll tries: Sonnet 25.9, 25.5, 30.0 s. Opus 26.6, 29.0, 29.1 s.\nThree tries and less than a second: a fun race, not a ranking.\n\nThe race is shown at different speeds; the clock always shows the real race time.\n\nVoice, script and animation are made with AI tools.\nUnofficial. Not affiliated with Blender or Anthropic.\n\n#Blender3D #MarbleRun #Shorts",
+  "tags": [
+    "marble run",
+    "marble race",
+    "Blender",
+    "Blender physics",
+    "AI 3D",
+    "3D animation",
+    "Claude",
+    "Claude Opus",
+    "Claude Sonnet",
+    "AI challenge",
+    "satisfying animation",
+    "Clanker Studio"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
+  "video": "final.mp4",
+  "publishAt": "2026-12-24T14:00:00+01:00"
+}

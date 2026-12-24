@@ -1,0 +1,678 @@
+[
+  {
+    "text": "The biggest AI just",
+    "startMs": 0,
+    "endMs": 1735,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 0,
+        "endMs": 85
+      },
+      {
+        "text": "biggest",
+        "startMs": 214,
+        "endMs": 695
+      },
+      {
+        "text": "AI",
+        "startMs": 1095,
+        "endMs": 1415
+      },
+      {
+        "text": "just",
+        "startMs": 1535,
+        "endMs": 1655
+      }
+    ]
+  },
+  {
+    "text": "lost this race.",
+    "startMs": 1735,
+    "endMs": 2953,
+    "tokens": [
+      {
+        "text": "lost",
+        "startMs": 1735,
+        "endMs": 2056
+      },
+      {
+        "text": "this",
+        "startMs": 2176,
+        "endMs": 2296
+      },
+      {
+        "text": "race.",
+        "startMs": 2496,
+        "endMs": 2773
+      }
+    ]
+  },
+  {
+    "text": "But...",
+    "startMs": 3480,
+    "endMs": 3946,
+    "tokens": [
+      {
+        "text": "But...",
+        "startMs": 3480,
+        "endMs": 3869
+      }
+    ]
+  },
+  {
+    "text": "not because it was",
+    "startMs": 3946,
+    "endMs": 4766,
+    "tokens": [
+      {
+        "text": "not",
+        "startMs": 3946,
+        "endMs": 4026
+      },
+      {
+        "text": "because",
+        "startMs": 4106,
+        "endMs": 4266
+      },
+      {
+        "text": "it",
+        "startMs": 4346,
+        "endMs": 4386
+      },
+      {
+        "text": "was",
+        "startMs": 4426,
+        "endMs": 4586
+      }
+    ]
+  },
+  {
+    "text": "slow.",
+    "startMs": 4787,
+    "endMs": 5245,
+    "tokens": [
+      {
+        "text": "slow.",
+        "startMs": 4787,
+        "endMs": 5065
+      }
+    ]
+  },
+  {
+    "text": "It was too fast.",
+    "startMs": 5402,
+    "endMs": 6875,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 5402,
+        "endMs": 5470
+      },
+      {
+        "text": "was",
+        "startMs": 5549,
+        "endMs": 5629
+      },
+      {
+        "text": "too",
+        "startMs": 5709,
+        "endMs": 5949
+      },
+      {
+        "text": "fast.",
+        "startMs": 6229,
+        "endMs": 6695
+      }
+    ]
+  },
+  {
+    "text": "Haiku,",
+    "startMs": 6936,
+    "endMs": 7852,
+    "tokens": [
+      {
+        "text": "Haiku,",
+        "startMs": 6936,
+        "endMs": 7732
+      }
+    ]
+  },
+  {
+    "text": "Opus,",
+    "startMs": 7852,
+    "endMs": 8530,
+    "tokens": [
+      {
+        "text": "Opus,",
+        "startMs": 7852,
+        "endMs": 8451
+      }
+    ]
+  },
+  {
+    "text": "Sonnet.",
+    "startMs": 8530,
+    "endMs": 9272,
+    "tokens": [
+      {
+        "text": "Sonnet.",
+        "startMs": 8530,
+        "endMs": 9092
+      }
+    ]
+  },
+  {
+    "text": "Small,",
+    "startMs": 9487,
+    "endMs": 10274,
+    "tokens": [
+      {
+        "text": "Small,",
+        "startMs": 9487,
+        "endMs": 10114
+      }
+    ]
+  },
+  {
+    "text": "big,",
+    "startMs": 10274,
+    "endMs": 10634,
+    "tokens": [
+      {
+        "text": "big,",
+        "startMs": 10274,
+        "endMs": 10594
+      }
+    ]
+  },
+  {
+    "text": "and in between.",
+    "startMs": 10634,
+    "endMs": 11827,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 10634,
+        "endMs": 10675
+      },
+      {
+        "text": "in",
+        "startMs": 10756,
+        "endMs": 10837
+      },
+      {
+        "text": "between.",
+        "startMs": 11080,
+        "endMs": 11708
+      }
+    ]
+  },
+  {
+    "text": "Each one designed a",
+    "startMs": 11827,
+    "endMs": 12750,
+    "tokens": [
+      {
+        "text": "Each",
+        "startMs": 11827,
+        "endMs": 11948
+      },
+      {
+        "text": "one",
+        "startMs": 12028,
+        "endMs": 12188
+      },
+      {
+        "text": "designed",
+        "startMs": 12269,
+        "endMs": 12590
+      },
+      {
+        "text": "a",
+        "startMs": 12670,
+        "endMs": 12710
+      }
+    ]
+  },
+  {
+    "text": "marble run.",
+    "startMs": 12750,
+    "endMs": 13784,
+    "tokens": [
+      {
+        "text": "marble",
+        "startMs": 12750,
+        "endMs": 12991
+      },
+      {
+        "text": "run.",
+        "startMs": 13071,
+        "endMs": 13705
+      }
+    ]
+  },
+  {
+    "text": "And the slowest marble",
+    "startMs": 13784,
+    "endMs": 14984,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 13784,
+        "endMs": 13864
+      },
+      {
+        "text": "the",
+        "startMs": 13904,
+        "endMs": 13944
+      },
+      {
+        "text": "slowest",
+        "startMs": 14104,
+        "endMs": 14504
+      },
+      {
+        "text": "marble",
+        "startMs": 14584,
+        "endMs": 14904
+      }
+    ]
+  },
+  {
+    "text": "wins.",
+    "startMs": 14984,
+    "endMs": 15824,
+    "tokens": [
+      {
+        "text": "wins.",
+        "startMs": 14984,
+        "endMs": 15784
+      }
+    ]
+  },
+  {
+    "text": "But it has to",
+    "startMs": 15824,
+    "endMs": 16626,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 15824,
+        "endMs": 15864
+      },
+      {
+        "text": "it",
+        "startMs": 15945,
+        "endMs": 16105
+      },
+      {
+        "text": "has",
+        "startMs": 16185,
+        "endMs": 16346
+      },
+      {
+        "text": "to",
+        "startMs": 16426,
+        "endMs": 16506
+      }
+    ]
+  },
+  {
+    "text": "reach the cup.",
+    "startMs": 16626,
+    "endMs": 17606,
+    "tokens": [
+      {
+        "text": "reach",
+        "startMs": 16626,
+        "endMs": 16747
+      },
+      {
+        "text": "the",
+        "startMs": 16827,
+        "endMs": 16907
+      },
+      {
+        "text": "cup.",
+        "startMs": 17067,
+        "endMs": 17496
+      }
+    ]
+  },
+  {
+    "text": "And nobody could test.",
+    "startMs": 17606,
+    "endMs": 19103,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 17606,
+        "endMs": 17726
+      },
+      {
+        "text": "nobody",
+        "startMs": 17765,
+        "endMs": 18125
+      },
+      {
+        "text": "could",
+        "startMs": 18205,
+        "endMs": 18284
+      },
+      {
+        "text": "test.",
+        "startMs": 18364,
+        "endMs": 18923
+      }
+    ]
+  },
+  {
+    "text": "Go!",
+    "startMs": 19163,
+    "endMs": 19743,
+    "tokens": [
+      {
+        "text": "Go!",
+        "startMs": 19163,
+        "endMs": 19563
+      }
+    ]
+  },
+  {
+    "text": "Haiku is stuck.",
+    "startMs": 19955,
+    "endMs": 21245,
+    "tokens": [
+      {
+        "text": "Haiku",
+        "startMs": 19955,
+        "endMs": 20272
+      },
+      {
+        "text": "is",
+        "startMs": 20351,
+        "endMs": 20430
+      },
+      {
+        "text": "stuck.",
+        "startMs": 20510,
+        "endMs": 21207
+      }
+    ]
+  },
+  {
+    "text": "It left no gap",
+    "startMs": 21245,
+    "endMs": 22097,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 21245,
+        "endMs": 21286
+      },
+      {
+        "text": "left",
+        "startMs": 21367,
+        "endMs": 21529
+      },
+      {
+        "text": "no",
+        "startMs": 21651,
+        "endMs": 21772
+      },
+      {
+        "text": "gap",
+        "startMs": 21894,
+        "endMs": 22016
+      }
+    ]
+  },
+  {
+    "text": "for the marble.",
+    "startMs": 22097,
+    "endMs": 23127,
+    "tokens": [
+      {
+        "text": "for",
+        "startMs": 22097,
+        "endMs": 22178
+      },
+      {
+        "text": "the",
+        "startMs": 22219,
+        "endMs": 22259
+      },
+      {
+        "text": "marble.",
+        "startMs": 22340,
+        "endMs": 23050
+      }
+    ]
+  },
+  {
+    "text": "Opus and Sonnet had",
+    "startMs": 23127,
+    "endMs": 24326,
+    "tokens": [
+      {
+        "text": "Opus",
+        "startMs": 23127,
+        "endMs": 23446
+      },
+      {
+        "text": "and",
+        "startMs": 23526,
+        "endMs": 23606
+      },
+      {
+        "text": "Sonnet",
+        "startMs": 23726,
+        "endMs": 24006
+      },
+      {
+        "text": "had",
+        "startMs": 24126,
+        "endMs": 24246
+      }
+    ]
+  },
+  {
+    "text": "almost the same idea.",
+    "startMs": 24326,
+    "endMs": 25959,
+    "tokens": [
+      {
+        "text": "almost",
+        "startMs": 24326,
+        "endMs": 24646
+      },
+      {
+        "text": "the",
+        "startMs": 24726,
+        "endMs": 24806
+      },
+      {
+        "text": "same",
+        "startMs": 24926,
+        "endMs": 25046
+      },
+      {
+        "text": "idea.",
+        "startMs": 25126,
+        "endMs": 25883
+      }
+    ]
+  },
+  {
+    "text": "Opus is in.",
+    "startMs": 25959,
+    "endMs": 27038,
+    "tokens": [
+      {
+        "text": "Opus",
+        "startMs": 25959,
+        "endMs": 26199
+      },
+      {
+        "text": "is",
+        "startMs": 26279,
+        "endMs": 26359
+      },
+      {
+        "text": "in.",
+        "startMs": 26439,
+        "endMs": 26918
+      }
+    ]
+  },
+  {
+    "text": "Twenty-nine point one seconds.",
+    "startMs": 27038,
+    "endMs": 29098,
+    "tokens": [
+      {
+        "text": "Twenty-nine",
+        "startMs": 27038,
+        "endMs": 27398
+      },
+      {
+        "text": "point",
+        "startMs": 27558,
+        "endMs": 27718
+      },
+      {
+        "text": "one",
+        "startMs": 27798,
+        "endMs": 27878
+      },
+      {
+        "text": "seconds.",
+        "startMs": 28038,
+        "endMs": 28918
+      }
+    ]
+  },
+  {
+    "text": "And Sonnet...",
+    "startMs": 29128,
+    "endMs": 30157,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 29128,
+        "endMs": 29158
+      },
+      {
+        "text": "Sonnet...",
+        "startMs": 29238,
+        "endMs": 30037
+      }
+    ]
+  },
+  {
+    "text": "is still rolling.",
+    "startMs": 30157,
+    "endMs": 31715,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 30157,
+        "endMs": 30277
+      },
+      {
+        "text": "still",
+        "startMs": 30477,
+        "endMs": 30677
+      },
+      {
+        "text": "rolling.",
+        "startMs": 30757,
+        "endMs": 31637
+      }
+    ]
+  },
+  {
+    "text": "Thirty!",
+    "startMs": 31715,
+    "endMs": 32568,
+    "tokens": [
+      {
+        "text": "Thirty!",
+        "startMs": 31715,
+        "endMs": 32488
+      }
+    ]
+  },
+  {
+    "text": "Less than one second.",
+    "startMs": 32568,
+    "endMs": 34403,
+    "tokens": [
+      {
+        "text": "Less",
+        "startMs": 32568,
+        "endMs": 32808
+      },
+      {
+        "text": "than",
+        "startMs": 32888,
+        "endMs": 33128
+      },
+      {
+        "text": "one",
+        "startMs": 33208,
+        "endMs": 33369
+      },
+      {
+        "text": "second.",
+        "startMs": 33449,
+        "endMs": 34289
+      }
+    ]
+  },
+  {
+    "text": "And this is why",
+    "startMs": 34403,
+    "endMs": 35085,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 34403,
+        "endMs": 34523
+      },
+      {
+        "text": "this",
+        "startMs": 34603,
+        "endMs": 34684
+      },
+      {
+        "text": "is",
+        "startMs": 34764,
+        "endMs": 34844
+      },
+      {
+        "text": "why",
+        "startMs": 34924,
+        "endMs": 35005
+      }
+    ]
+  },
+  {
+    "text": "we say:",
+    "startMs": 35085,
+    "endMs": 36062,
+    "tokens": [
+      {
+        "text": "we",
+        "startMs": 35085,
+        "endMs": 35245
+      },
+      {
+        "text": "say:",
+        "startMs": 35365,
+        "endMs": 35882
+      }
+    ]
+  }
+]

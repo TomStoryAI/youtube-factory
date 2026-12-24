@@ -1,0 +1,114 @@
+{
+  "id": "006",
+  "title": "It Never Saw the Marble Fall",
+  "slug": "it-never-saw-the-marble-fall",
+  "sourceScript": "episodes/006-it-never-saw-the-marble-fall/script.md",
+  "script": "episodes/006-it-never-saw-the-marble-fall/spoken.md",
+  "targetDuration": 27.0,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "This AI knows where the marble lands.",
+      "keywords": [
+        "lands"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... it has never seen it fall.",
+      "keywords": [
+        "fall"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "03",
+      "beat": "Rule",
+      "scriptLine": "Three AIs got the numbers. No picture, no test. Just maths.",
+      "keywords": [
+        "maths"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.5
+    },
+    {
+      "id": "04",
+      "beat": "One",
+      "scriptLine": "Board one. Where would you put your flag?",
+      "keywords": [
+        "flag"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "05",
+      "beat": "One result",
+      "scriptLine": "Opus and Sonnet: under two centimetres off. Haiku: nineteen.",
+      "keywords": [
+        "nineteen"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.0
+    },
+    {
+      "id": "06",
+      "beat": "Two",
+      "scriptLine": "Two ramps. Same picture.",
+      "keywords": [
+        "picture"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.5
+    },
+    {
+      "id": "07",
+      "beat": "Three",
+      "scriptLine": "Three ramps. This has to go wrong.",
+      "keywords": [
+        "wrong"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.0
+    },
+    {
+      "id": "08",
+      "beat": "Three result",
+      "scriptLine": "Opus: less than one centimetre.",
+      "keywords": [
+        "centimetre"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.0
+    },
+    {
+      "id": "09",
+      "beat": "Loop",
+      "scriptLine": "No test. No second try. Because:",
+      "keywords": [
+        "Because"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.5
+    }
+  ],
+  "audio": {
+    "vo": "episodes/006-it-never-saw-the-marble-fall/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/006-it-never-saw-the-marble-fall/work/audio/sfx"
+  }
+}
