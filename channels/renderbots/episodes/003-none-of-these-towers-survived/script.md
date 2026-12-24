@@ -4,15 +4,14 @@
 
 | Shot | Voice | Picture |
 |---|---|---|
-| 01 Hook | Three AIs built a Christmas tower. None of them survived. | Three gift towers sway; one starts to fall |
-| 02 But | But... one fell a lot better than the others. | BUT... on the word; presents tumble |
-| 03 Rule | Twenty-four presents. No glue. Build as high as you can. | Presents stack up; counter to 24 |
-| 04 Storm | Then the table tilts. Eight degrees right, eight degrees left. | Empty table tilts with an angle gauge |
-| 05 Go | Haiku, Opus, Sonnet. Hold on! | Three towers side by side with their heights: 10.0, 10.0, 9.0 m |
-| 06 Haiku | Haiku built ten metres. Three are left. | Haiku tower falls; ruler drops to 3.0 |
-| 07 Opus | Opus, also ten. Now it is four and a half. | Opus tower falls; ruler drops to 4.5 |
-| 08 Sonnet | Sonnet stopped at nine. And kept six. | Sonnet loses its top; ruler stops at 6.0 |
-| 09 Lesson | The lowest of the three won. | Ranking with before and after |
-| 10 Loop | And this is what happened: | Opening picture |
+| 01 Hook | Three AIs built a Christmas tower. None of them survived. | Real falls from the first frame: Haiku and Sonnet break, Opus sways |
+| 02 But | But... one fell a lot better than the others. | BUT... on the word; close on Sonnet losing its top |
+| 03 Rule | Twenty-four presents, no glue. Then the table tilts. | Presents drop into place; heights appear |
+| 04 Pick | Highest tower left standing wins. Pick one. Now! | Three swaying towers with names; PICK ONE |
+| 05 Haiku | Haiku... gone. Ten metres down to three. | Haiku tower breaks, height counter falls to 3.0 |
+| 06 Sonnet | Sonnet loses its top. Six metres left. | Top flies off, counter stops at 6.0 |
+| 07 Opus | And Opus holds... and holds... no. | Opus sways to the other side and snaps on the word |
+| 08 Result | Four and a half. So the lowest tower won. | All three ruins with their heights |
+| 09 Loop | And that is why we say: | The towers lean again and run into the first frame |
 
-Evidence: `work/sources.md`. Every fall is the real simulation, filmed in Blender.
+Evidence: `work/sources.md`. The movement comes from the measured runs.

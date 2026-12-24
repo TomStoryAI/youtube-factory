@@ -1,0 +1,541 @@
+[
+  {
+    "text": "Three AIs built a",
+    "startMs": 79,
+    "endMs": 1360,
+    "tokens": [
+      {
+        "text": "Three",
+        "startMs": 79,
+        "endMs": 315
+      },
+      {
+        "text": "AIs",
+        "startMs": 393,
+        "endMs": 786
+      },
+      {
+        "text": "built",
+        "startMs": 865,
+        "endMs": 1022
+      },
+      {
+        "text": "a",
+        "startMs": 1101,
+        "endMs": 1180
+      }
+    ]
+  },
+  {
+    "text": "Christmas tower.",
+    "startMs": 1376,
+    "endMs": 2438,
+    "tokens": [
+      {
+        "text": "Christmas",
+        "startMs": 1376,
+        "endMs": 1573
+      },
+      {
+        "text": "tower.",
+        "startMs": 1651,
+        "endMs": 2359
+      }
+    ]
+  },
+  {
+    "text": "None of them survived.",
+    "startMs": 2438,
+    "endMs": 3758,
+    "tokens": [
+      {
+        "text": "None",
+        "startMs": 2438,
+        "endMs": 2516
+      },
+      {
+        "text": "of",
+        "startMs": 2595,
+        "endMs": 2674
+      },
+      {
+        "text": "them",
+        "startMs": 2752,
+        "endMs": 2831
+      },
+      {
+        "text": "survived.",
+        "startMs": 2909,
+        "endMs": 3578
+      }
+    ]
+  },
+  {
+    "text": "But...",
+    "startMs": 3853,
+    "endMs": 4653,
+    "tokens": [
+      {
+        "text": "But...",
+        "startMs": 3853,
+        "endMs": 4573
+      }
+    ]
+  },
+  {
+    "text": "one fell a lot",
+    "startMs": 4653,
+    "endMs": 5814,
+    "tokens": [
+      {
+        "text": "one",
+        "startMs": 4653,
+        "endMs": 4893
+      },
+      {
+        "text": "fell",
+        "startMs": 5013,
+        "endMs": 5133
+      },
+      {
+        "text": "a",
+        "startMs": 5213,
+        "endMs": 5373
+      },
+      {
+        "text": "lot",
+        "startMs": 5534,
+        "endMs": 5694
+      }
+    ]
+  },
+  {
+    "text": "better than the others.",
+    "startMs": 5814,
+    "endMs": 7054,
+    "tokens": [
+      {
+        "text": "better",
+        "startMs": 5814,
+        "endMs": 5934
+      },
+      {
+        "text": "than",
+        "startMs": 6014,
+        "endMs": 6094
+      },
+      {
+        "text": "the",
+        "startMs": 6134,
+        "endMs": 6174
+      },
+      {
+        "text": "others.",
+        "startMs": 6254,
+        "endMs": 6974
+      }
+    ]
+  },
+  {
+    "text": "Twenty-four presents,",
+    "startMs": 7054,
+    "endMs": 8095,
+    "tokens": [
+      {
+        "text": "Twenty-four",
+        "startMs": 7054,
+        "endMs": 7374
+      },
+      {
+        "text": "presents,",
+        "startMs": 7454,
+        "endMs": 8015
+      }
+    ]
+  },
+  {
+    "text": "no glue.",
+    "startMs": 8095,
+    "endMs": 8893,
+    "tokens": [
+      {
+        "text": "no",
+        "startMs": 8095,
+        "endMs": 8175
+      },
+      {
+        "text": "glue.",
+        "startMs": 8255,
+        "endMs": 8814
+      }
+    ]
+  },
+  {
+    "text": "Then the table tilts.",
+    "startMs": 8893,
+    "endMs": 10173,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 8893,
+        "endMs": 8973
+      },
+      {
+        "text": "the",
+        "startMs": 9053,
+        "endMs": 9093
+      },
+      {
+        "text": "table",
+        "startMs": 9133,
+        "endMs": 9373
+      },
+      {
+        "text": "tilts.",
+        "startMs": 9453,
+        "endMs": 10013
+      }
+    ]
+  },
+  {
+    "text": "Highest tower left standing",
+    "startMs": 10173,
+    "endMs": 11294,
+    "tokens": [
+      {
+        "text": "Highest",
+        "startMs": 10173,
+        "endMs": 10333
+      },
+      {
+        "text": "tower",
+        "startMs": 10453,
+        "endMs": 10574
+      },
+      {
+        "text": "left",
+        "startMs": 10654,
+        "endMs": 10814
+      },
+      {
+        "text": "standing",
+        "startMs": 11014,
+        "endMs": 11214
+      }
+    ]
+  },
+  {
+    "text": "wins.",
+    "startMs": 11294,
+    "endMs": 12015,
+    "tokens": [
+      {
+        "text": "wins.",
+        "startMs": 11294,
+        "endMs": 11933
+      }
+    ]
+  },
+  {
+    "text": "Pick one.",
+    "startMs": 12015,
+    "endMs": 12733,
+    "tokens": [
+      {
+        "text": "Pick",
+        "startMs": 12015,
+        "endMs": 12096
+      },
+      {
+        "text": "one.",
+        "startMs": 12177,
+        "endMs": 12573
+      }
+    ]
+  },
+  {
+    "text": "Now!",
+    "startMs": 12733,
+    "endMs": 13263,
+    "tokens": [
+      {
+        "text": "Now!",
+        "startMs": 12733,
+        "endMs": 13083
+      }
+    ]
+  },
+  {
+    "text": "Haiku...",
+    "startMs": 13394,
+    "endMs": 14527,
+    "tokens": [
+      {
+        "text": "Haiku...",
+        "startMs": 13394,
+        "endMs": 14347
+      }
+    ]
+  },
+  {
+    "text": "gone.",
+    "startMs": 14552,
+    "endMs": 15153,
+    "tokens": [
+      {
+        "text": "gone.",
+        "startMs": 14552,
+        "endMs": 15092
+      }
+    ]
+  },
+  {
+    "text": "Ten metres down to",
+    "startMs": 15153,
+    "endMs": 16270,
+    "tokens": [
+      {
+        "text": "Ten",
+        "startMs": 15153,
+        "endMs": 15313
+      },
+      {
+        "text": "metres",
+        "startMs": 15392,
+        "endMs": 15632
+      },
+      {
+        "text": "down",
+        "startMs": 15712,
+        "endMs": 16031
+      },
+      {
+        "text": "to",
+        "startMs": 16071,
+        "endMs": 16111
+      }
+    ]
+  },
+  {
+    "text": "three.",
+    "startMs": 16270,
+    "endMs": 17109,
+    "tokens": [
+      {
+        "text": "three.",
+        "startMs": 16270,
+        "endMs": 16989
+      }
+    ]
+  },
+  {
+    "text": "Sonnet loses its top.",
+    "startMs": 17109,
+    "endMs": 18787,
+    "tokens": [
+      {
+        "text": "Sonnet",
+        "startMs": 17109,
+        "endMs": 17389
+      },
+      {
+        "text": "loses",
+        "startMs": 17469,
+        "endMs": 17709
+      },
+      {
+        "text": "its",
+        "startMs": 17789,
+        "endMs": 17949
+      },
+      {
+        "text": "top.",
+        "startMs": 18109,
+        "endMs": 18668
+      }
+    ]
+  },
+  {
+    "text": "Six metres left.",
+    "startMs": 18787,
+    "endMs": 20114,
+    "tokens": [
+      {
+        "text": "Six",
+        "startMs": 18787,
+        "endMs": 18906
+      },
+      {
+        "text": "metres",
+        "startMs": 18985,
+        "endMs": 19222
+      },
+      {
+        "text": "left.",
+        "startMs": 19301,
+        "endMs": 19934
+      }
+    ]
+  },
+  {
+    "text": "And Opus holds...",
+    "startMs": 20143,
+    "endMs": 21723,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 20143,
+        "endMs": 20173
+      },
+      {
+        "text": "Opus",
+        "startMs": 20253,
+        "endMs": 20573
+      },
+      {
+        "text": "holds...",
+        "startMs": 20653,
+        "endMs": 21605
+      }
+    ]
+  },
+  {
+    "text": "and holds...",
+    "startMs": 21723,
+    "endMs": 23214,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 21723,
+        "endMs": 21842
+      },
+      {
+        "text": "holds...",
+        "startMs": 21921,
+        "endMs": 23034
+      }
+    ]
+  },
+  {
+    "text": "no.",
+    "startMs": 23308,
+    "endMs": 23734,
+    "tokens": [
+      {
+        "text": "no.",
+        "startMs": 23308,
+        "endMs": 23554
+      }
+    ]
+  },
+  {
+    "text": "Four and a half.",
+    "startMs": 23878,
+    "endMs": 24877,
+    "tokens": [
+      {
+        "text": "Four",
+        "startMs": 23878,
+        "endMs": 23909
+      },
+      {
+        "text": "and",
+        "startMs": 23948,
+        "endMs": 23986
+      },
+      {
+        "text": "a",
+        "startMs": 24064,
+        "endMs": 24102
+      },
+      {
+        "text": "half.",
+        "startMs": 24141,
+        "endMs": 24761
+      }
+    ]
+  },
+  {
+    "text": "So the lowest tower",
+    "startMs": 24877,
+    "endMs": 25845,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 24877,
+        "endMs": 24993
+      },
+      {
+        "text": "the",
+        "startMs": 25071,
+        "endMs": 25148
+      },
+      {
+        "text": "lowest",
+        "startMs": 25225,
+        "endMs": 25458
+      },
+      {
+        "text": "tower",
+        "startMs": 25613,
+        "endMs": 25768
+      }
+    ]
+  },
+  {
+    "text": "won.",
+    "startMs": 25845,
+    "endMs": 26575,
+    "tokens": [
+      {
+        "text": "won.",
+        "startMs": 25845,
+        "endMs": 26395
+      }
+    ]
+  },
+  {
+    "text": "And that is why",
+    "startMs": 26605,
+    "endMs": 27354,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 26605,
+        "endMs": 26635
+      },
+      {
+        "text": "that",
+        "startMs": 26715,
+        "endMs": 26875
+      },
+      {
+        "text": "is",
+        "startMs": 26955,
+        "endMs": 27115
+      },
+      {
+        "text": "why",
+        "startMs": 27194,
+        "endMs": 27274
+      }
+    ]
+  },
+  {
+    "text": "we say:",
+    "startMs": 27354,
+    "endMs": 28234,
+    "tokens": [
+      {
+        "text": "we",
+        "startMs": 27354,
+        "endMs": 27514
+      },
+      {
+        "text": "say:",
+        "startMs": 27674,
+        "endMs": 28054
+      }
+    ]
+  }
+]

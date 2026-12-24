@@ -4,11 +4,10 @@
 
 Three AIs built a Christmas tower. None of them survived.
 But... one fell a lot better than the others.
-Twenty-four presents. No glue. Build as high as you can.
-Then the table tilts. Eight degrees right, eight degrees left.
-Haiku, Opus, Sonnet. Hold on!
-Haiku built ten metres. Three are left.
-Opus, also ten. Now it is four and a half.
-Sonnet stopped at nine. And kept six.
-The lowest of the three won.
-And this is what happened:
+Twenty-four presents, no glue. Then the table tilts.
+Highest tower left standing wins. Pick one. Now!
+Haiku... gone. Ten metres down to three.
+Sonnet loses its top. Six metres left.
+And Opus holds... and holds... no.
+Four and a half. So the lowest tower won.
+And that is why we say:

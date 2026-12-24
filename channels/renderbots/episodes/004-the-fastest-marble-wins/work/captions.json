@@ -1,0 +1,537 @@
+[
+  {
+    "text": "Pick a marble.",
+    "startMs": 73,
+    "endMs": 824,
+    "tokens": [
+      {
+        "text": "Pick",
+        "startMs": 73,
+        "endMs": 147
+      },
+      {
+        "text": "a",
+        "startMs": 183,
+        "endMs": 220
+      },
+      {
+        "text": "marble.",
+        "startMs": 330,
+        "endMs": 704
+      }
+    ]
+  },
+  {
+    "text": "Quick!",
+    "startMs": 824,
+    "endMs": 1524,
+    "tokens": [
+      {
+        "text": "Quick!",
+        "startMs": 824,
+        "endMs": 1344
+      }
+    ]
+  },
+  {
+    "text": "But...",
+    "startMs": 1944,
+    "endMs": 2384,
+    "tokens": [
+      {
+        "text": "But...",
+        "startMs": 1944,
+        "endMs": 2264
+      }
+    ]
+  },
+  {
+    "text": "be careful.",
+    "startMs": 2384,
+    "endMs": 3324,
+    "tokens": [
+      {
+        "text": "be",
+        "startMs": 2384,
+        "endMs": 2504
+      },
+      {
+        "text": "careful.",
+        "startMs": 2664,
+        "endMs": 3144
+      }
+    ]
+  },
+  {
+    "text": "Three AIs built these",
+    "startMs": 3560,
+    "endMs": 4827,
+    "tokens": [
+      {
+        "text": "Three",
+        "startMs": 3560,
+        "endMs": 3718
+      },
+      {
+        "text": "AIs",
+        "startMs": 3876,
+        "endMs": 4273
+      },
+      {
+        "text": "built",
+        "startMs": 4352,
+        "endMs": 4510
+      },
+      {
+        "text": "these",
+        "startMs": 4589,
+        "endMs": 4748
+      }
+    ]
+  },
+  {
+    "text": "tracks,",
+    "startMs": 4827,
+    "endMs": 5422,
+    "tokens": [
+      {
+        "text": "tracks,",
+        "startMs": 4827,
+        "endMs": 5302
+      }
+    ]
+  },
+  {
+    "text": "and nobody could test.",
+    "startMs": 5422,
+    "endMs": 7002,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 5422,
+        "endMs": 5542
+      },
+      {
+        "text": "nobody",
+        "startMs": 5622,
+        "endMs": 6022
+      },
+      {
+        "text": "could",
+        "startMs": 6102,
+        "endMs": 6182
+      },
+      {
+        "text": "test.",
+        "startMs": 6262,
+        "endMs": 6822
+      }
+    ]
+  },
+  {
+    "text": "Haiku,",
+    "startMs": 7046,
+    "endMs": 7622,
+    "tokens": [
+      {
+        "text": "Haiku,",
+        "startMs": 7046,
+        "endMs": 7542
+      }
+    ]
+  },
+  {
+    "text": "Opus,",
+    "startMs": 7622,
+    "endMs": 8102,
+    "tokens": [
+      {
+        "text": "Opus,",
+        "startMs": 7622,
+        "endMs": 8022
+      }
+    ]
+  },
+  {
+    "text": "Sonnet.",
+    "startMs": 8102,
+    "endMs": 8937,
+    "tokens": [
+      {
+        "text": "Sonnet.",
+        "startMs": 8102,
+        "endMs": 8817
+      }
+    ]
+  },
+  {
+    "text": "First one through the",
+    "startMs": 8937,
+    "endMs": 9579,
+    "tokens": [
+      {
+        "text": "First",
+        "startMs": 8937,
+        "endMs": 9057
+      },
+      {
+        "text": "one",
+        "startMs": 9137,
+        "endMs": 9218
+      },
+      {
+        "text": "through",
+        "startMs": 9298,
+        "endMs": 9379
+      },
+      {
+        "text": "the",
+        "startMs": 9419,
+        "endMs": 9459
+      }
+    ]
+  },
+  {
+    "text": "gate wins.",
+    "startMs": 9579,
+    "endMs": 10501,
+    "tokens": [
+      {
+        "text": "gate",
+        "startMs": 9579,
+        "endMs": 9700
+      },
+      {
+        "text": "wins.",
+        "startMs": 9941,
+        "endMs": 10342
+      }
+    ]
+  },
+  {
+    "text": "Three,",
+    "startMs": 10501,
+    "endMs": 11222,
+    "tokens": [
+      {
+        "text": "Three,",
+        "startMs": 10501,
+        "endMs": 11142
+      }
+    ]
+  },
+  {
+    "text": "two,",
+    "startMs": 11222,
+    "endMs": 12022,
+    "tokens": [
+      {
+        "text": "two,",
+        "startMs": 11222,
+        "endMs": 11861
+      }
+    ]
+  },
+  {
+    "text": "one...",
+    "startMs": 12022,
+    "endMs": 12621,
+    "tokens": [
+      {
+        "text": "one...",
+        "startMs": 12022,
+        "endMs": 12501
+      }
+    ]
+  },
+  {
+    "text": "go!",
+    "startMs": 12621,
+    "endMs": 13001,
+    "tokens": [
+      {
+        "text": "go!",
+        "startMs": 12621,
+        "endMs": 12821
+      }
+    ]
+  },
+  {
+    "text": "Haiku takes the gentle",
+    "startMs": 13298,
+    "endMs": 14506,
+    "tokens": [
+      {
+        "text": "Haiku",
+        "startMs": 13298,
+        "endMs": 13632
+      },
+      {
+        "text": "takes",
+        "startMs": 13711,
+        "endMs": 13950
+      },
+      {
+        "text": "the",
+        "startMs": 13989,
+        "endMs": 14029
+      },
+      {
+        "text": "gentle",
+        "startMs": 14109,
+        "endMs": 14426
+      }
+    ]
+  },
+  {
+    "text": "way.",
+    "startMs": 14506,
+    "endMs": 15299,
+    "tokens": [
+      {
+        "text": "way.",
+        "startMs": 14506,
+        "endMs": 15139
+      }
+    ]
+  },
+  {
+    "text": "And falls behind.",
+    "startMs": 15299,
+    "endMs": 16794,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 15299,
+        "endMs": 15459
+      },
+      {
+        "text": "falls",
+        "startMs": 15619,
+        "endMs": 15859
+      },
+      {
+        "text": "behind.",
+        "startMs": 15939,
+        "endMs": 16614
+      }
+    ]
+  },
+  {
+    "text": "Opus and Sonnet dive",
+    "startMs": 17006,
+    "endMs": 18245,
+    "tokens": [
+      {
+        "text": "Opus",
+        "startMs": 17006,
+        "endMs": 17126
+      },
+      {
+        "text": "and",
+        "startMs": 17206,
+        "endMs": 17286
+      },
+      {
+        "text": "Sonnet",
+        "startMs": 17366,
+        "endMs": 17766
+      },
+      {
+        "text": "dive",
+        "startMs": 17806,
+        "endMs": 18086
+      }
+    ]
+  },
+  {
+    "text": "deep.",
+    "startMs": 18245,
+    "endMs": 18885,
+    "tokens": [
+      {
+        "text": "deep.",
+        "startMs": 18245,
+        "endMs": 18725
+      }
+    ]
+  },
+  {
+    "text": "That is faster!",
+    "startMs": 18885,
+    "endMs": 20267,
+    "tokens": [
+      {
+        "text": "That",
+        "startMs": 18885,
+        "endMs": 19126
+      },
+      {
+        "text": "is",
+        "startMs": 19246,
+        "endMs": 19366
+      },
+      {
+        "text": "faster!",
+        "startMs": 19446,
+        "endMs": 20087
+      }
+    ]
+  },
+  {
+    "text": "Side by side...",
+    "startMs": 20692,
+    "endMs": 22080,
+    "tokens": [
+      {
+        "text": "Side",
+        "startMs": 20692,
+        "endMs": 20726
+      },
+      {
+        "text": "by",
+        "startMs": 20806,
+        "endMs": 20887
+      },
+      {
+        "text": "side...",
+        "startMs": 21047,
+        "endMs": 21999
+      }
+    ]
+  },
+  {
+    "text": "side by side...",
+    "startMs": 22080,
+    "endMs": 23783,
+    "tokens": [
+      {
+        "text": "side",
+        "startMs": 22080,
+        "endMs": 22322
+      },
+      {
+        "text": "by",
+        "startMs": 22403,
+        "endMs": 22645
+      },
+      {
+        "text": "side...",
+        "startMs": 22887,
+        "endMs": 23603
+      }
+    ]
+  },
+  {
+    "text": "Opus!",
+    "startMs": 23810,
+    "endMs": 24440,
+    "tokens": [
+      {
+        "text": "Opus!",
+        "startMs": 23810,
+        "endMs": 24401
+      }
+    ]
+  },
+  {
+    "text": "By one hundredth of",
+    "startMs": 24440,
+    "endMs": 25523,
+    "tokens": [
+      {
+        "text": "By",
+        "startMs": 24440,
+        "endMs": 24480
+      },
+      {
+        "text": "one",
+        "startMs": 24721,
+        "endMs": 24881
+      },
+      {
+        "text": "hundredth",
+        "startMs": 25042,
+        "endMs": 25363
+      },
+      {
+        "text": "of",
+        "startMs": 25403,
+        "endMs": 25443
+      }
+    ]
+  },
+  {
+    "text": "a second.",
+    "startMs": 25523,
+    "endMs": 26345,
+    "tokens": [
+      {
+        "text": "a",
+        "startMs": 25523,
+        "endMs": 25604
+      },
+      {
+        "text": "second.",
+        "startMs": 25684,
+        "endMs": 26165
+      }
+    ]
+  },
+  {
+    "text": "Did you get it",
+    "startMs": 26620,
+    "endMs": 27042,
+    "tokens": [
+      {
+        "text": "Did",
+        "startMs": 26620,
+        "endMs": 26643
+      },
+      {
+        "text": "you",
+        "startMs": 26683,
+        "endMs": 26723
+      },
+      {
+        "text": "get",
+        "startMs": 26802,
+        "endMs": 26882
+      },
+      {
+        "text": "it",
+        "startMs": 26922,
+        "endMs": 26962
+      }
+    ]
+  },
+  {
+    "text": "right?",
+    "startMs": 27042,
+    "endMs": 27793,
+    "tokens": [
+      {
+        "text": "right?",
+        "startMs": 27042,
+        "endMs": 27673
+      }
+    ]
+  },
+  {
+    "text": "If not...",
+    "startMs": 27793,
+    "endMs": 28953,
+    "tokens": [
+      {
+        "text": "If",
+        "startMs": 27793,
+        "endMs": 27913
+      },
+      {
+        "text": "not...",
+        "startMs": 27993,
+        "endMs": 28773
+      }
+    ]
+  }
+]

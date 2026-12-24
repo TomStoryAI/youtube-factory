@@ -4,11 +4,133 @@
   "slug": "the-fastest-marble-wins",
   "sourceScript": "episodes/004-the-fastest-marble-wins/script.md",
   "script": "episodes/004-the-fastest-marble-wins/spoken.md",
-  "targetDuration": 30,
-  "shots": [],
+  "targetDuration": 29,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Pick a marble. Quick!",
+      "keywords": [
+        "Quick"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.9
+    },
+    {
+      "id": "02",
+      "beat": "But",
+      "scriptLine": "But... be careful. Three AIs built these tracks, and nobody could test.",
+      "keywords": [
+        "test"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.2,
+      "sfx": [
+        {
+          "cue": "block-thud",
+          "at": "+0.0",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Rule",
+      "scriptLine": "Haiku, Opus, Sonnet. First one through the gate wins.",
+      "keywords": [
+        "wins"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5
+    },
+    {
+      "id": "04",
+      "beat": "Start",
+      "scriptLine": "Three, two, one... go!",
+      "keywords": [
+        "go"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.9,
+      "sfx": [
+        {
+          "cue": "wake-up",
+          "at": "+1.4",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Haiku",
+      "scriptLine": "Haiku takes the gentle way. And falls behind.",
+      "keywords": [
+        "behind"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.7
+    },
+    {
+      "id": "06",
+      "beat": "Dive",
+      "scriptLine": "Opus and Sonnet dive deep. That is faster!",
+      "keywords": [
+        "faster"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.7
+    },
+    {
+      "id": "07",
+      "beat": "Duel",
+      "scriptLine": "Side by side... side by side...",
+      "keywords": [
+        "side"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.1
+    },
+    {
+      "id": "08",
+      "beat": "Finish",
+      "scriptLine": "Opus! By one hundredth of a second.",
+      "keywords": [
+        "second"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "perfect-chord",
+          "at": "+0.3",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "Loop",
+      "scriptLine": "Did you get it right? If not...",
+      "keywords": [
+        "not"
+      ],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2
+    }
+  ],
   "audio": {
     "vo": "episodes/004-the-fastest-marble-wins/work/audio/vo/raw.mp3",
-    "musicGainDb": -18,
-    "sfxDir": "episodes/004-the-fastest-marble-wins/work/audio/sfx"
+    "musicGainDb": -17,
+    "sfxDir": "episodes/004-the-fastest-marble-wins/work/audio/sfx",
+    "music": "episodes/004-the-fastest-marble-wins/work/audio/music/marble-marimba.mp3"
   }
 }
