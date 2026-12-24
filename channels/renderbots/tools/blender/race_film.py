@@ -24,9 +24,12 @@ def halves(frames):
 
 
 def film(ident, episode, shots, still):
+    # Episode 002 has its own script; later ones name their kind (tower, fast, bridge).
+    new = "kind" in json.loads((CHANNEL / f"src/data/e{ident}.json").read_text(encoding="utf8"))
+    script, runs = ("arena_film.py", "way.json") if new else ("race.py", "marble.json")
     done = subprocess.run(
-        [sys.executable, str(GUARD), "blender", "-b", "--factory-startup", "--python", str(HERE / "race.py"), "--",
-         "--runs", str(episode / "work/evidence/marble.json"), "--film", str(CHANNEL / f"src/data/e{ident}.json"),
+        [sys.executable, str(GUARD), "blender", "-b", "--factory-startup", "--python", str(HERE / script), "--",
+         "--runs", str(episode / "work/evidence" / runs), "--film", str(CHANNEL / f"src/data/e{ident}.json"),
          "--episode", str(episode / "work/episode.json"), "--shots", ",".join(shots),
          "--out", str(CHANNEL / "build/public/clips" / ident), "--still", str(int(still))],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
