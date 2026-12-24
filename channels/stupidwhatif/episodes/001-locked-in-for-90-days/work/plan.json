@@ -1,0 +1,687 @@
+{
+  "id": "001",
+  "title": "Locked In for 90 Days",
+  "slug": "locked-in-for-90-days",
+  "sourceScript": "episodes/001-locked-in-for-90-days/script.md",
+  "script": "episodes/001-locked-in-for-90-days/spoken.md",
+  "targetDuration": 49,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Question",
+      "scriptLine": "What if you were locked in your apartment for ninety days?",
+      "keywords": [
+        "What if"
+      ],
+      "source": "scene",
+      "durationHint": 3.8,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "title": [
+            "LOCKED IN YOUR",
+            "APARTMENT FOR",
+            "90 DAYS?"
+          ],
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "worried",
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "door-rattle",
+          "at": "+0.9",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Rules",
+      "scriptLine": "No food. No electricity. Just Dave.",
+      "keywords": [
+        "No food"
+      ],
+      "source": "scene",
+      "durationHint": 3.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "light": "candle",
+          "fig": "Fig. 1: Dave",
+          "dave": {
+            "at": "center",
+            "pose": "hold",
+            "face": "blank",
+            "change": {
+              "at": 0.65,
+              "face": "worried"
+            },
+            "holds": "candle"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left-back",
+              "face": "dead"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "power-down",
+          "at": "+1.1",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Day 1",
+      "scriptLine": "Day one. Dave eats the emergency food. It is nine forty a.m.",
+      "keywords": [
+        "Day one"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 1",
+          "fig": "Fig. 2: Rationing",
+          "dave": {
+            "at": "center",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "spoon",
+            "change": {
+              "at": 0.68,
+              "pose": "hold",
+              "face": "smug"
+            }
+          },
+          "things": [
+            {
+              "what": "can",
+              "at": "left",
+              "label": "BEANS",
+              "count": 6,
+              "enter": "drop"
+            },
+            {
+              "what": "clock",
+              "at": "right-air",
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "move": "shake"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "slurp",
+          "at": "+1.6",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Day 12",
+      "scriptLine": "Day twelve. Dave eats the welcome mat. He no longer feels welcome.",
+      "keywords": [
+        "Day twelve"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 12",
+          "fig": "Fig. 3: Fibre",
+          "dave": {
+            "at": "left",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "doormat",
+            "beard": 1,
+            "change": {
+              "at": 0.62,
+              "pose": "stand",
+              "face": "sad",
+              "holds": null
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WELCOME",
+              "when": [
+                0,
+                0.22
+              ]
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WEL",
+              "size": 0.6,
+              "enter": "pop",
+              "when": [
+                0.22,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "crunch",
+          "at": "+1.4",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Day 20",
+      "scriptLine": "Day twenty. Dave is dating the lamp. She is not very bright.",
+      "keywords": [
+        "Day twenty"
+      ],
+      "source": "scene",
+      "durationHint": 4.4,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "candle",
+          "effect": "hearts",
+          "card": "DAY 20",
+          "fig": "Fig. 4: Romance",
+          "dave": {
+            "at": "left",
+            "pose": "hug",
+            "face": "love",
+            "wears": [
+              "tie"
+            ],
+            "beard": 1,
+            "goTo": "center",
+            "goWhen": [
+              0.1,
+              0.45
+            ]
+          },
+          "things": [
+            {
+              "what": "lamp",
+              "at": "right",
+              "size": 1.25,
+              "face": "blank",
+              "says": "...",
+              "saysWhen": [
+                0.6,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "light-switch",
+          "at": "+3.8",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Day 31",
+      "scriptLine": "Day thirty-one. The dust bunnies hold an election. Dave comes third.",
+      "keywords": [
+        "Day thirty-one"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bedroom",
+          "effect": "confetti",
+          "card": "DAY 31",
+          "fig": "Fig. 5: Democracy",
+          "dave": {
+            "at": "right",
+            "nudge": [
+              -10,
+              -90
+            ],
+            "pose": "stand",
+            "face": "happy",
+            "beard": 2,
+            "size": 0.8,
+            "change": {
+              "at": 0.7,
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "podium",
+              "at": "center"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -80
+              ],
+              "face": "smug",
+              "move": "hop"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "left",
+              "nudge": [
+                10,
+                -140
+              ],
+              "face": "happy",
+              "move": "sway"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "far-left",
+              "nudge": [
+                90,
+                90
+              ],
+              "face": "crazy",
+              "size": 0.7,
+              "count": 5,
+              "move": "hop",
+              "enter": "rise",
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "tiny-crowd",
+          "at": "+2.7",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Day 45",
+      "scriptLine": "Day forty-five. The fridge declares independence. Its main export is nothing.",
+      "keywords": [
+        "Day forty-five"
+      ],
+      "source": "scene",
+      "durationHint": 4.8,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 45",
+          "fig": "Fig. 6: Foreign trade",
+          "dave": {
+            "at": "far-left",
+            "pose": "hold",
+            "face": "worried",
+            "holds": "passport",
+            "beard": 2,
+            "nudge": [
+              28,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "flag",
+              "at": "center-back",
+              "label": "FRIDGIA",
+              "enter": "rise",
+              "when": [
+                0.12,
+                1
+              ],
+              "nudge": [
+                10,
+                0
+              ],
+              "size": 0.72
+            },
+            {
+              "what": "fridge",
+              "at": "right",
+              "face": "smug",
+              "label": "BORDER",
+              "says": "PAPERS, PLEASE",
+              "saysWhen": [
+                0.35,
+                1
+              ],
+              "nudge": [
+                70,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "fridge-hum",
+          "at": "+0.4",
+          "gainDb": -14
+        },
+        {
+          "cue": "stamp",
+          "at": "+2.5",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "Day 60",
+      "scriptLine": "Day sixty. The fridge invades the sofa. The sofa folds.",
+      "keywords": [
+        "Day sixty"
+      ],
+      "source": "scene",
+      "durationHint": 4,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "alarm",
+          "camera": "shake",
+          "card": "DAY 60",
+          "fig": "Fig. 7: War",
+          "dave": {
+            "at": "right-back",
+            "pose": "cheer",
+            "face": "scared",
+            "wears": [
+              "pot"
+            ],
+            "beard": 2,
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left",
+              "nudge": [
+                -60,
+                0
+              ],
+              "face": "angry",
+              "move": "march",
+              "goTo": "left",
+              "goWhen": [
+                0.05,
+                0.6
+              ]
+            },
+            {
+              "what": "sofa",
+              "at": "right",
+              "face": "scared",
+              "front": true,
+              "size": 0.95,
+              "says": "I FOLD",
+              "saysWhen": [
+                0.7,
+                1
+              ],
+              "change": {
+                "at": 0.7,
+                "face": "dead"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "march",
+          "at": "+1.1",
+          "gainDb": -21
+        },
+        {
+          "cue": "sofa-squeak",
+          "at": "+4.05",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "Day 77",
+      "scriptLine": "Day seventy-seven. Dave is king of the bathroom. Population: one duck.",
+      "keywords": [
+        "Day seventy-seven"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bathroom",
+          "card": "DAY 77",
+          "fig": "Fig. 8: The kingdom",
+          "dave": {
+            "at": "left",
+            "pose": "cheer",
+            "face": "crazy",
+            "wears": [
+              "crown",
+              "cape"
+            ],
+            "beard": 3
+          },
+          "things": [
+            {
+              "what": "toilet",
+              "at": "right-back",
+              "size": 1.2
+            },
+            {
+              "what": "duck",
+              "at": "right",
+              "face": "blank",
+              "flip": true,
+              "enter": "drop",
+              "when": [
+                0.72,
+                1
+              ],
+              "says": "MY LIEGE",
+              "saysWhen": [
+                0.8,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "fanfare",
+          "at": "+1",
+          "gainDb": -20
+        },
+        {
+          "cue": "quack",
+          "at": "+4.55",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Day 90",
+      "scriptLine": "Day ninety. Rescuers open the door. It was never locked. It says pull.",
+      "keywords": [
+        "Day ninety"
+      ],
+      "source": "scene",
+      "durationHint": 5,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 90",
+          "fig": "Fig. 9: The instructions",
+          "dave": {
+            "at": "left",
+            "pose": "stand",
+            "face": "happy",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "change": {
+              "at": 0.72,
+              "pose": "shrug",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "center-back",
+              "label": "PULL",
+              "nudge": [
+                30,
+                0
+              ]
+            },
+            {
+              "what": "rescuer",
+              "at": "right",
+              "nudge": [
+                90,
+                0
+              ],
+              "face": "blank",
+              "enter": "from-right",
+              "when": [
+                0.14,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "door-creak",
+          "at": "+1.4",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Loop",
+      "scriptLine": "They step inside. The door closes. Nobody reads the sign. So...",
+      "keywords": [
+        "They step"
+      ],
+      "source": "scene",
+      "durationHint": 4.8,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "light": "night",
+          "fig": "Fig. 10: See Fig. 1",
+          "dave": {
+            "at": "far-left",
+            "pose": "stand",
+            "face": "smug",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "nudge": [
+              60,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "rescuer",
+              "at": "center",
+              "nudge": [
+                10,
+                0
+              ],
+              "face": "happy",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "door-slam",
+          "at": "+1.9",
+          "gainDb": -8
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/001-locked-in-for-90-days/work/audio/vo/raw.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/001-locked-in-for-90-days/work/audio/sfx",
+    "music": "episodes/001-locked-in-for-90-days/work/audio/music/serious-waltz.mp3"
+  }
+}

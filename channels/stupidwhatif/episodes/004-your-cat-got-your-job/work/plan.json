@@ -1,0 +1,700 @@
+{
+  "id": "004",
+  "title": "Your Cat Got Your Job",
+  "slug": "your-cat-got-your-job",
+  "sourceScript": "episodes/004-your-cat-got-your-job/script.md",
+  "script": "episodes/004-your-cat-got-your-job/spoken.md",
+  "targetDuration": 29.8,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Question",
+      "scriptLine": "What if your cat got your job?",
+      "keywords": [
+        "What if"
+      ],
+      "source": "scene",
+      "durationHint": 2.5,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "title": [
+            "WHAT IF YOUR CAT",
+            "GOT YOUR JOB?"
+          ],
+          "dave": {
+            "at": "far-left",
+            "pose": "hold",
+            "face": "sad",
+            "nudge": [
+              20,
+              0
+            ],
+            "holds": "box",
+            "size": 0.95
+          },
+          "things": [
+            {
+              "what": "office-cat",
+              "at": "right-back",
+              "nudge": [
+                -55,
+                -90
+              ],
+              "size": 1.45,
+              "face": "smug"
+            },
+            {
+              "what": "desk",
+              "at": "right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "label": "CAT",
+              "front": true,
+              "size": 0.88
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "meow",
+          "at": "+1.85",
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "DAY 1",
+      "scriptLine": "She sleeps through every meeting. She is promoted.",
+      "keywords": [
+        "She sleeps"
+      ],
+      "source": "scene",
+      "durationHint": 2.9,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "card": "DAY 1",
+          "fig": "Fig. 1: Leadership",
+          "things": [
+            {
+              "what": "official",
+              "at": "far-left-back",
+              "nudge": [
+                20,
+                0
+              ],
+              "face": "worried",
+              "change": {
+                "at": 0.6,
+                "face": "happy"
+              }
+            },
+            {
+              "what": "official",
+              "at": "far-right-back",
+              "nudge": [
+                -20,
+                0
+              ],
+              "face": "blank",
+              "says": "PROMOTED",
+              "saysWhen": [
+                0.6,
+                1
+              ],
+              "change": {
+                "at": 0.6,
+                "face": "happy"
+              }
+            },
+            {
+              "what": "office-cat",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -90
+              ],
+              "size": 1.4,
+              "face": "smug",
+              "says": "ZZZ",
+              "saysWhen": [
+                0.05,
+                0.55
+              ]
+            },
+            {
+              "what": "desk",
+              "at": "center",
+              "label": "CAT",
+              "front": true,
+              "size": 0.9
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "purr",
+          "at": "+0.2",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "DAY 2",
+      "scriptLine": "She pushes the printer off the desk. Everyone claps.",
+      "keywords": [
+        "She pushes"
+      ],
+      "source": "scene",
+      "durationHint": 3.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "card": "DAY 2",
+          "fig": "Fig. 2: IT support",
+          "effect": "confetti",
+          "things": [
+            {
+              "what": "official",
+              "at": "far-left-back",
+              "nudge": [
+                55,
+                0
+              ],
+              "face": "worried",
+              "move": "sway",
+              "change": {
+                "at": 0.6,
+                "face": "love"
+              }
+            },
+            {
+              "what": "office-cat",
+              "at": "center-high",
+              "nudge": [
+                -10,
+                170
+              ],
+              "size": 1.2,
+              "face": "blank",
+              "change": {
+                "at": 0.6,
+                "face": "smug"
+              }
+            },
+            {
+              "what": "desk",
+              "at": "center",
+              "size": 1,
+              "nudge": [
+                0,
+                20
+              ]
+            },
+            {
+              "what": "printer",
+              "at": "right-high",
+              "nudge": [
+                -15,
+                170
+              ],
+              "face": "worried",
+              "goTo": "far-right",
+              "goWhen": [
+                0.38,
+                0.52
+              ],
+              "change": {
+                "at": 0.52,
+                "face": "dead"
+              },
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "door-slam",
+          "at": "+1.85",
+          "gainDb": -9
+        },
+        {
+          "cue": "tiny-crowd",
+          "at": "+2.6",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "2 AM",
+      "scriptLine": "She walks across the keyboard. It is the best email of the year.",
+      "keywords": [
+        "She walks"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "light": "night",
+          "card": "2 AM",
+          "fig": "Fig. 3: \"jjjjjjjjkkp\"",
+          "things": [
+            {
+              "what": "official",
+              "at": "far-right-back",
+              "nudge": [
+                -10,
+                0
+              ],
+              "face": "worried",
+              "says": "GENIUS",
+              "saysWhen": [
+                0.62,
+                1
+              ],
+              "change": {
+                "at": 0.6,
+                "face": "love"
+              }
+            },
+            {
+              "what": "office-cat",
+              "at": "far-left-high",
+              "nudge": [
+                60,
+                170
+              ],
+              "size": 1.15,
+              "face": "blank",
+              "goTo": "center-high",
+              "goWhen": [
+                0.05,
+                0.5
+              ],
+              "move": "march"
+            },
+            {
+              "what": "desk",
+              "at": "center",
+              "nudge": [
+                -40,
+                20
+              ],
+              "front": true
+            },
+            {
+              "what": "laptop",
+              "at": "left-high",
+              "nudge": [
+                60,
+                172
+              ],
+              "label": "JJJJJ",
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "typing",
+          "at": "+0.5",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "DAY 9",
+      "scriptLine": "Now she is the boss. Every chair is a box.",
+      "keywords": [
+        "Now she"
+      ],
+      "source": "scene",
+      "durationHint": 3.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 9",
+          "fig": "Fig. 4: If I fits",
+          "things": [
+            {
+              "what": "official",
+              "at": "far-left-back",
+              "nudge": [
+                40,
+                60
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "far-right-back",
+              "nudge": [
+                -40,
+                60
+              ],
+              "face": "worried"
+            },
+            {
+              "what": "office-cat",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -60
+              ],
+              "size": 1.45,
+              "face": "smug"
+            },
+            {
+              "what": "box",
+              "at": "center",
+              "size": 1.3,
+              "label": "BOSS",
+              "front": true
+            },
+            {
+              "what": "box",
+              "at": "far-left",
+              "nudge": [
+                40,
+                40
+              ],
+              "front": true,
+              "size": 0.85,
+              "enter": "drop",
+              "when": [
+                0.5,
+                1
+              ]
+            },
+            {
+              "what": "box",
+              "at": "far-right",
+              "nudge": [
+                -40,
+                40
+              ],
+              "front": true,
+              "size": 0.85,
+              "enter": "drop",
+              "when": [
+                0.58,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+2.1",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "9 BILLION",
+      "scriptLine": "The company is worth nine billion. It sells one empty box.",
+      "keywords": [
+        "The company"
+      ],
+      "source": "scene",
+      "durationHint": 3.9,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "burst",
+          "card": "9 BILLION",
+          "fig": "Fig. 5: The product",
+          "effect": "sparks",
+          "things": [
+            {
+              "what": "money",
+              "at": "left-back",
+              "nudge": [
+                -60,
+                -20
+              ],
+              "count": 5,
+              "size": 1.1,
+              "enter": "rise",
+              "when": [
+                0.05,
+                1
+              ]
+            },
+            {
+              "what": "office-cat",
+              "at": "right",
+              "nudge": [
+                60,
+                0
+              ],
+              "size": 1.5,
+              "face": "love"
+            },
+            {
+              "what": "box",
+              "at": "left",
+              "nudge": [
+                40,
+                40
+              ],
+              "size": 1.25,
+              "label": "EMPTY",
+              "enter": "drop",
+              "when": [
+                0.55,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "fanfare",
+          "at": "+0.9",
+          "gainDb": -21
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "DAY 30",
+      "scriptLine": "Dave stays at home now. He waits at the window.",
+      "keywords": [
+        "Dave stays"
+      ],
+      "source": "scene",
+      "durationHint": 3.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "card": "DAY 30",
+          "fig": "Fig. 6: Home office",
+          "dave": {
+            "at": "left",
+            "pose": "sit",
+            "face": "sad",
+            "nudge": [
+              -40,
+              0
+            ],
+            "says": "...",
+            "saysWhen": [
+              0.6,
+              1
+            ]
+          },
+          "things": [
+            {
+              "what": "bowl",
+              "at": "right",
+              "nudge": [
+                -40,
+                0
+              ],
+              "label": "DAVE",
+              "size": 1.25
+            },
+            {
+              "what": "clock",
+              "at": "right-air",
+              "nudge": [
+                -60,
+                130
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "beat": "6 PM",
+      "scriptLine": "At six, she comes home. She pats him. Twice.",
+      "keywords": [
+        "At six"
+      ],
+      "source": "scene",
+      "durationHint": 3.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "6 PM",
+          "fig": "Fig. 7: Affection",
+          "effect": "hearts",
+          "dave": {
+            "at": "left",
+            "pose": "sit",
+            "face": "worried",
+            "nudge": [
+              -60,
+              0
+            ],
+            "change": {
+              "at": 0.45,
+              "face": "love"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "far-right-back",
+              "nudge": [
+                -60,
+                0
+              ]
+            },
+            {
+              "what": "office-cat",
+              "at": "far-right",
+              "nudge": [
+                100,
+                0
+              ],
+              "size": 1.2,
+              "face": "blank",
+              "goTo": "center",
+              "goWhen": [
+                0.08,
+                0.42
+              ],
+              "says": "GOOD DAVE",
+              "saysWhen": [
+                0.55,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "door-creak",
+          "at": "+0.1",
+          "gainDb": -18
+        },
+        {
+          "cue": "purr",
+          "at": "+2",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "3 AM",
+      "scriptLine": "At night, Dave walks across her keyboard. Now Dave has a job. So...",
+      "keywords": [
+        "At night"
+      ],
+      "source": "scene",
+      "durationHint": 4.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "light": "night",
+          "card": "3 AM",
+          "fig": "Fig. 8: See Fig. 1",
+          "dave": {
+            "at": "far-left-high",
+            "pose": "walk",
+            "face": "blank",
+            "nudge": [
+              50,
+              175
+            ],
+            "size": 0.72,
+            "goTo": "center-high",
+            "goWhen": [
+              0.05,
+              0.5
+            ],
+            "change": {
+              "at": 0.6,
+              "pose": "stand",
+              "face": "smug"
+            }
+          },
+          "things": [
+            {
+              "what": "office-cat",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "size": 1.05,
+              "face": "angry",
+              "says": "HIRED",
+              "saysWhen": [
+                0.62,
+                1
+              ],
+              "change": {
+                "at": 0.6,
+                "face": "blank"
+              }
+            },
+            {
+              "what": "desk",
+              "at": "center",
+              "nudge": [
+                -80,
+                20
+              ],
+              "front": true
+            },
+            {
+              "what": "laptop",
+              "at": "left-high",
+              "nudge": [
+                60,
+                172
+              ],
+              "label": "JJJJJ",
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "typing",
+          "at": "+0.6",
+          "gainDb": -12
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/004-your-cat-got-your-job/work/audio/vo/raw.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/004-your-cat-got-your-job/work/audio/sfx",
+    "music": "episodes/004-your-cat-got-your-job/work/audio/music/serious-waltz.mp3"
+  }
+}

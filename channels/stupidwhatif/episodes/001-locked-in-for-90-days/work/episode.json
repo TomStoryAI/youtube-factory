@@ -1,0 +1,698 @@
+{
+  "id": "001",
+  "title": "Locked In for 90 Days",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/001-locked-in-for-90-days/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/001-locked-in-for-90-days/work/audio/music/serious-waltz.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.98,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "title": [
+            "LOCKED IN YOUR",
+            "APARTMENT FOR",
+            "90 DAYS?"
+          ],
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "worried",
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/door-rattle.mp3",
+          "at": 0.9,
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.98,
+      "end": 6.34,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "light": "candle",
+          "fig": "Fig. 1: Dave",
+          "dave": {
+            "at": "center",
+            "pose": "hold",
+            "face": "blank",
+            "change": {
+              "at": 0.65,
+              "face": "worried"
+            },
+            "holds": "candle"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left-back",
+              "face": "dead"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/power-down.mp3",
+          "at": 4.08,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.34,
+      "end": 10.94,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 1",
+          "fig": "Fig. 2: Rationing",
+          "dave": {
+            "at": "center",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "spoon",
+            "change": {
+              "at": 0.68,
+              "pose": "hold",
+              "face": "smug"
+            }
+          },
+          "things": [
+            {
+              "what": "can",
+              "at": "left",
+              "label": "BEANS",
+              "count": 6,
+              "enter": "drop"
+            },
+            {
+              "what": "clock",
+              "at": "right-air",
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "move": "shake"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/slurp.mp3",
+          "at": 7.94,
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 10.94,
+      "end": 15.38,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 12",
+          "fig": "Fig. 3: Fibre",
+          "dave": {
+            "at": "left",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "doormat",
+            "beard": 1,
+            "change": {
+              "at": 0.62,
+              "pose": "stand",
+              "face": "sad",
+              "holds": null
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WELCOME",
+              "when": [
+                0,
+                0.22
+              ]
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WEL",
+              "size": 0.6,
+              "enter": "pop",
+              "when": [
+                0.22,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/crunch.mp3",
+          "at": 12.34,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 15.38,
+      "end": 19.7,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "candle",
+          "effect": "hearts",
+          "card": "DAY 20",
+          "fig": "Fig. 4: Romance",
+          "dave": {
+            "at": "left",
+            "pose": "hug",
+            "face": "love",
+            "wears": [
+              "tie"
+            ],
+            "beard": 1,
+            "goTo": "center",
+            "goWhen": [
+              0.1,
+              0.45
+            ]
+          },
+          "things": [
+            {
+              "what": "lamp",
+              "at": "right",
+              "size": 1.25,
+              "face": "blank",
+              "says": "...",
+              "saysWhen": [
+                0.6,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/light-switch.mp3",
+          "at": 19.18,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 19.7,
+      "end": 24.18,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bedroom",
+          "effect": "confetti",
+          "card": "DAY 31",
+          "fig": "Fig. 5: Democracy",
+          "dave": {
+            "at": "right",
+            "nudge": [
+              -10,
+              -90
+            ],
+            "pose": "stand",
+            "face": "happy",
+            "beard": 2,
+            "size": 0.8,
+            "change": {
+              "at": 0.7,
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "podium",
+              "at": "center"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -80
+              ],
+              "face": "smug",
+              "move": "hop"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "left",
+              "nudge": [
+                10,
+                -140
+              ],
+              "face": "happy",
+              "move": "sway"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "far-left",
+              "nudge": [
+                90,
+                90
+              ],
+              "face": "crazy",
+              "size": 0.7,
+              "count": 5,
+              "move": "hop",
+              "enter": "rise",
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/tiny-crowd.mp3",
+          "at": 22.4,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 24.18,
+      "end": 29.5,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 45",
+          "fig": "Fig. 6: Foreign trade",
+          "dave": {
+            "at": "far-left",
+            "pose": "hold",
+            "face": "worried",
+            "holds": "passport",
+            "beard": 2,
+            "nudge": [
+              28,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "flag",
+              "at": "center-back",
+              "label": "FRIDGIA",
+              "enter": "rise",
+              "when": [
+                0.12,
+                1
+              ],
+              "nudge": [
+                10,
+                0
+              ],
+              "size": 0.72
+            },
+            {
+              "what": "fridge",
+              "at": "right",
+              "face": "smug",
+              "label": "BORDER",
+              "says": "PAPERS, PLEASE",
+              "saysWhen": [
+                0.35,
+                1
+              ],
+              "nudge": [
+                70,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/fridge-hum.mp3",
+          "at": 24.58,
+          "gainDb": -14
+        },
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/stamp.mp3",
+          "at": 26.68,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 29.5,
+      "end": 33.82,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "alarm",
+          "camera": "shake",
+          "card": "DAY 60",
+          "fig": "Fig. 7: War",
+          "dave": {
+            "at": "right-back",
+            "pose": "cheer",
+            "face": "scared",
+            "wears": [
+              "pot"
+            ],
+            "beard": 2,
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left",
+              "nudge": [
+                -60,
+                0
+              ],
+              "face": "angry",
+              "move": "march",
+              "goTo": "left",
+              "goWhen": [
+                0.05,
+                0.6
+              ]
+            },
+            {
+              "what": "sofa",
+              "at": "right",
+              "face": "scared",
+              "front": true,
+              "size": 0.95,
+              "says": "I FOLD",
+              "saysWhen": [
+                0.7,
+                1
+              ],
+              "change": {
+                "at": 0.7,
+                "face": "dead"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/march.mp3",
+          "at": 30.6,
+          "gainDb": -21
+        },
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/sofa-squeak.mp3",
+          "at": 33.55,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 33.82,
+      "end": 38.84,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bathroom",
+          "card": "DAY 77",
+          "fig": "Fig. 8: The kingdom",
+          "dave": {
+            "at": "left",
+            "pose": "cheer",
+            "face": "crazy",
+            "wears": [
+              "crown",
+              "cape"
+            ],
+            "beard": 3
+          },
+          "things": [
+            {
+              "what": "toilet",
+              "at": "right-back",
+              "size": 1.2
+            },
+            {
+              "what": "duck",
+              "at": "right",
+              "face": "blank",
+              "flip": true,
+              "enter": "drop",
+              "when": [
+                0.72,
+                1
+              ],
+              "says": "MY LIEGE",
+              "saysWhen": [
+                0.8,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/fanfare.mp3",
+          "at": 34.82,
+          "gainDb": -20
+        },
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/quack.mp3",
+          "at": 38.37,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 38.84,
+      "end": 43.62,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 90",
+          "fig": "Fig. 9: The instructions",
+          "dave": {
+            "at": "left",
+            "pose": "stand",
+            "face": "happy",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "change": {
+              "at": 0.72,
+              "pose": "shrug",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "center-back",
+              "label": "PULL",
+              "nudge": [
+                30,
+                0
+              ]
+            },
+            {
+              "what": "rescuer",
+              "at": "right",
+              "nudge": [
+                90,
+                0
+              ],
+              "face": "blank",
+              "enter": "from-right",
+              "when": [
+                0.14,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/door-creak.mp3",
+          "at": 40.24,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 43.62,
+      "end": 48.2,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "light": "night",
+          "fig": "Fig. 10: See Fig. 1",
+          "dave": {
+            "at": "far-left",
+            "pose": "stand",
+            "face": "smug",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "nudge": [
+              60,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "rescuer",
+              "at": "center",
+              "nudge": [
+                10,
+                0
+              ],
+              "face": "happy",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/001-locked-in-for-90-days/work/audio/sfx/door-slam.mp3",
+          "at": 45.52,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "11-loop",
+      "start": 48.2,
+      "end": 49,
+      "loopBack": true,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "title": [
+            "LOCKED IN YOUR",
+            "APARTMENT FOR",
+            "90 DAYS?"
+          ],
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "worried",
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/001-locked-in-for-90-days/work/captions.json"
+}

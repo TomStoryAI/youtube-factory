@@ -1,0 +1,61 @@
+{
+  "name": "stupidwhatif",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "trends": "node ../../packages/platforms/trends/scan.mjs stupidwhatif",
+    "episodes": "tsx ../../packages/pipeline/cli/episodes-status.ts",
+    "transcribe": "tsx ../../packages/pipeline/cli/transcribe.ts",
+    "mix": "tsx ../../packages/pipeline/cli/mix.ts",
+    "qa": "tsx ../../packages/pipeline/cli/qa.ts",
+    "episode:new": "tsx ../../packages/pipeline/cli/episode-new.ts",
+    "episode:check": "tsx ../../packages/pipeline/cli/episode-check.ts",
+    "episode:prompts": "tsx ../../packages/pipeline/cli/episode-prompts.ts",
+    "cartoon:check": "tsx src/cli/cartoon-check.ts",
+    "catalog": "tsx src/cli/catalog.ts",
+    "episode:contact": "tsx src/cli/episode-contact.ts",
+    "episode:voice": "tsx ../../packages/pipeline/cli/episode-voice.ts",
+    "episode:captions": "tsx ../../packages/pipeline/cli/episode-captions.ts",
+    "episode:timeline": "tsx ../../packages/pipeline/cli/episode-timeline.ts",
+    "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
+    "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
+    "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
+    "episode:instagram:web": "node ../../packages/platforms/tools/instagram-upload/upload.mjs",
+    "episode:tiktok": "node ../../packages/platforms/tools/tiktok-upload/upload.mjs",
+    "dashboard": "tsx ../../apps/dashboard/cli.ts --channel stupidwhatif"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Stupid What If: English drawn comedy Shorts",
+  "dependencies": {
+    "@remotion/captions": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/install-whisper-cpp": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7",
+    "@youtube-factory/pipeline": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

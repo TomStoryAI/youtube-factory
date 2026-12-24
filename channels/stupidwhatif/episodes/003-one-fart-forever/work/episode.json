@@ -1,0 +1,713 @@
+{
+  "id": "003",
+  "title": "One Fart Forever",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/003-one-fart-forever/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/003-one-fart-forever/work/audio/music/serious-waltz.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.6,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "title": [
+            "WHAT IF YOU HELD",
+            "IN ONE FART",
+            "FOREVER?"
+          ],
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "move": "shake",
+            "size": 1.05
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/stretch.mp3",
+          "at": 1.75,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.6,
+      "end": 5.69,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "fig": "Fig. 1: Discipline",
+          "camera": "push",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "move": "shake",
+            "size": 1.05,
+            "change": {
+              "at": 0.6,
+              "pose": "salute",
+              "face": "strain",
+              "belly": 1
+            }
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank",
+              "change": {
+                "at": 0.72,
+                "face": "worried"
+              }
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank",
+              "says": "LONG RIDE",
+              "saysWhen": [
+                0.1,
+                0.62
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/fart-tiny.mp3",
+          "at": 5.2,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.69,
+      "end": 8.28,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "card": "1 HOUR",
+          "fig": "Fig. 2: Slightly",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "nudge": [
+              -60,
+              0
+            ],
+            "belly": 1,
+            "size": 0.95,
+            "change": {
+              "at": 0.55,
+              "belly": 2,
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "cat",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "face": "worried",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/stretch.mp3",
+          "at": 6.99,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 8.28,
+      "end": 11.01,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "1 DAY",
+          "fig": "Fig. 3: Logistics",
+          "dave": {
+            "at": "left",
+            "pose": "walk",
+            "face": "worried",
+            "belly": 3,
+            "size": 0.8,
+            "goTo": "center",
+            "goWhen": [
+              0.05,
+              0.5
+            ],
+            "change": {
+              "at": 0.62,
+              "pose": "shrug",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "far-right-back",
+              "nudge": [
+                -20,
+                0
+              ],
+              "label": "EXIT",
+              "says": "NO.",
+              "saysWhen": [
+                0.62,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/sofa-squeak.mp3",
+          "at": 9.98,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 11.01,
+      "end": 14.83,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "sky",
+          "card": "DAY 4",
+          "fig": "Fig. 4: Lift",
+          "dave": {
+            "at": "center",
+            "pose": "hug",
+            "face": "worried",
+            "belly": 4,
+            "size": 0.62,
+            "goTo": "center-high",
+            "goWhen": [
+              0,
+              0.55
+            ],
+            "nudge": [
+              0,
+              225
+            ],
+            "move": "sway",
+            "change": {
+              "at": 0.75,
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "pigeon",
+              "at": "far-left-high",
+              "nudge": [
+                20,
+                60
+              ],
+              "flip": false,
+              "face": "blank",
+              "enter": "from-left",
+              "when": [
+                0.45,
+                1
+              ],
+              "says": "SIR?",
+              "saysWhen": [
+                0.62,
+                1
+              ],
+              "move": "float"
+            },
+            {
+              "what": "pigeon",
+              "at": "far-right-high",
+              "nudge": [
+                -10,
+                190
+              ],
+              "flip": true,
+              "face": "worried",
+              "enter": "from-right",
+              "when": [
+                0.55,
+                1
+              ],
+              "move": "float"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/whoosh.mp3",
+          "at": 11.41,
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 14.83,
+      "end": 16.69,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "street",
+          "card": "DAY 9",
+          "fig": "Fig. 5: Boarding",
+          "dave": {
+            "at": "left-high",
+            "pose": "salute",
+            "face": "blank",
+            "nudge": [
+              -50,
+              260
+            ],
+            "belly": 4,
+            "size": 0.5,
+            "move": "float"
+          },
+          "things": [
+            {
+              "what": "sign",
+              "at": "right-back",
+              "nudge": [
+                -140,
+                0
+              ],
+              "label": "GATE 4",
+              "size": 0.9
+            },
+            {
+              "what": "official",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "face": "blank",
+              "says": "GAS OR LIQUIDS?",
+              "saysWhen": [
+                0.5,
+                1
+              ]
+            },
+            {
+              "what": "plane",
+              "at": "right-air",
+              "nudge": [
+                0,
+                0
+              ],
+              "size": 0.6,
+              "enter": "from-right",
+              "when": [
+                0.05,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/ding.mp3",
+          "at": 15.03,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 16.69,
+      "end": 20.13,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "space",
+          "card": "JUNE",
+          "fig": "Fig. 6: Moon, new",
+          "dave": {
+            "at": "right-high",
+            "pose": "hug",
+            "face": "strain",
+            "nudge": [
+              15,
+              80
+            ],
+            "belly": 4,
+            "size": 0.5,
+            "move": "float"
+          },
+          "things": [
+            {
+              "what": "earth",
+              "at": "center",
+              "size": 1.15,
+              "nudge": [
+                -40,
+                40
+              ],
+              "face": "worried"
+            },
+            {
+              "what": "moon",
+              "at": "left-high",
+              "nudge": [
+                -110,
+                20
+              ],
+              "size": 0.75,
+              "face": "smug",
+              "move": "float",
+              "says": "NEW HERE?",
+              "saysWhen": [
+                0.45,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 20.13,
+      "end": 23.38,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "burst",
+          "camera": "shake",
+          "dave": {
+            "at": "center",
+            "pose": "cheer",
+            "face": "worried",
+            "nudge": [
+              0,
+              60
+            ],
+            "belly": 4,
+            "size": 0.85,
+            "move": "shake",
+            "change": {
+              "at": 0.6,
+              "face": "love",
+              "belly": 0
+            }
+          },
+          "things": [
+            {
+              "what": "gas",
+              "at": "center",
+              "nudge": [
+                0,
+                110
+              ],
+              "size": 1.5,
+              "count": 5,
+              "enter": "pop",
+              "when": [
+                0.61,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/sneeze.mp3",
+          "at": 21.38,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/fart.mp3",
+          "at": 22.08,
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 23.38,
+      "end": 26.77,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "space",
+          "fig": "Fig. 7: New address",
+          "camera": "shake",
+          "dave": {
+            "at": "left-air",
+            "pose": "cheer",
+            "face": "happy",
+            "nudge": [
+              -40,
+              140
+            ],
+            "size": 0.5,
+            "move": "spin"
+          },
+          "things": [
+            {
+              "what": "gas",
+              "at": "left",
+              "nudge": [
+                -40,
+                -60
+              ],
+              "size": 1.25,
+              "count": 4,
+              "enter": "pop",
+              "when": [
+                0.02,
+                1
+              ],
+              "face": "happy"
+            },
+            {
+              "what": "earth",
+              "at": "left-high",
+              "nudge": [
+                60,
+                200
+              ],
+              "goTo": "right-high",
+              "goWhen": [
+                0.02,
+                0.4
+              ],
+              "size": 1.1,
+              "face": "scared",
+              "front": true
+            },
+            {
+              "what": "moon",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                20
+              ],
+              "size": 0.5,
+              "face": "angry",
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "says": "EXCUSE ME",
+              "saysWhen": [
+                0.7,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/whoosh.mp3",
+          "at": 23.48,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 26.77,
+      "end": 30.6,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "fig": "Fig. 8: See Fig. 1",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "blank",
+            "size": 1.05,
+            "change": {
+              "at": 0.72,
+              "face": "strain"
+            }
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank",
+              "says": "GOING UP",
+              "saysWhen": [
+                0.5,
+                0.95
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/003-one-fart-forever/work/audio/sfx/ding.mp3",
+          "at": 27.27,
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "10-loop",
+      "start": 30.6,
+      "end": 31.4,
+      "loopBack": true,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "title": [
+            "WHAT IF YOU HELD",
+            "IN ONE FART",
+            "FOREVER?"
+          ],
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "move": "shake",
+            "size": 1.05
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank"
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/003-one-fart-forever/work/captions.json"
+}

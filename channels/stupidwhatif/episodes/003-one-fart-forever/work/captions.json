@@ -1,0 +1,665 @@
+[
+  {
+    "text": "What if you held",
+    "startMs": 0,
+    "endMs": 1000,
+    "tokens": [
+      {
+        "text": "What",
+        "startMs": 0,
+        "endMs": 310
+      },
+      {
+        "text": "if",
+        "startMs": 310,
+        "endMs": 460
+      },
+      {
+        "text": "you",
+        "startMs": 460,
+        "endMs": 690
+      },
+      {
+        "text": "held",
+        "startMs": 690,
+        "endMs": 1000
+      }
+    ]
+  },
+  {
+    "text": "in one fart",
+    "startMs": 1000,
+    "endMs": 1770,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 1000,
+        "endMs": 1150
+      },
+      {
+        "text": "one",
+        "startMs": 1150,
+        "endMs": 1380
+      },
+      {
+        "text": "fart",
+        "startMs": 1380,
+        "endMs": 1770
+      }
+    ]
+  },
+  {
+    "text": "forever? The",
+    "startMs": 1770,
+    "endMs": 2840,
+    "tokens": [
+      {
+        "text": "forever?",
+        "startMs": 1770,
+        "endMs": 2600
+      },
+      {
+        "text": "The",
+        "startMs": 2600,
+        "endMs": 2840
+      }
+    ]
+  },
+  {
+    "text": "elevator is",
+    "startMs": 2840,
+    "endMs": 3530,
+    "tokens": [
+      {
+        "text": "elevator",
+        "startMs": 2840,
+        "endMs": 3490
+      },
+      {
+        "text": "is",
+        "startMs": 3490,
+        "endMs": 3530
+      }
+    ]
+  },
+  {
+    "text": "full. Dave",
+    "startMs": 3530,
+    "endMs": 4560,
+    "tokens": [
+      {
+        "text": "full.",
+        "startMs": 3530,
+        "endMs": 4240
+      },
+      {
+        "text": "Dave",
+        "startMs": 4250,
+        "endMs": 4560
+      }
+    ]
+  },
+  {
+    "text": "stays strong.",
+    "startMs": 4560,
+    "endMs": 5680,
+    "tokens": [
+      {
+        "text": "stays",
+        "startMs": 4560,
+        "endMs": 4960
+      },
+      {
+        "text": "strong.",
+        "startMs": 4960,
+        "endMs": 5680
+      }
+    ]
+  },
+  {
+    "text": "After one hour,",
+    "startMs": 5690,
+    "endMs": 6640,
+    "tokens": [
+      {
+        "text": "After",
+        "startMs": 5690,
+        "endMs": 6030
+      },
+      {
+        "text": "one",
+        "startMs": 6030,
+        "endMs": 6240
+      },
+      {
+        "text": "hour,",
+        "startMs": 6240,
+        "endMs": 6640
+      }
+    ]
+  },
+  {
+    "text": "Dave is slightly",
+    "startMs": 6720,
+    "endMs": 7690,
+    "tokens": [
+      {
+        "text": "Dave",
+        "startMs": 6720,
+        "endMs": 6970
+      },
+      {
+        "text": "is",
+        "startMs": 6970,
+        "endMs": 7110
+      },
+      {
+        "text": "slightly",
+        "startMs": 7110,
+        "endMs": 7690
+      }
+    ]
+  },
+  {
+    "text": "round. After one",
+    "startMs": 7690,
+    "endMs": 8860,
+    "tokens": [
+      {
+        "text": "round.",
+        "startMs": 7690,
+        "endMs": 8280
+      },
+      {
+        "text": "After",
+        "startMs": 8280,
+        "endMs": 8640
+      },
+      {
+        "text": "one",
+        "startMs": 8640,
+        "endMs": 8860
+      }
+    ]
+  },
+  {
+    "text": "day,",
+    "startMs": 8860,
+    "endMs": 9110,
+    "tokens": [
+      {
+        "text": "day,",
+        "startMs": 8860,
+        "endMs": 9110
+      }
+    ]
+  },
+  {
+    "text": "he no longer fits",
+    "startMs": 9270,
+    "endMs": 10020,
+    "tokens": [
+      {
+        "text": "he",
+        "startMs": 9270,
+        "endMs": 9350
+      },
+      {
+        "text": "no",
+        "startMs": 9350,
+        "endMs": 9460
+      },
+      {
+        "text": "longer",
+        "startMs": 9460,
+        "endMs": 9740
+      },
+      {
+        "text": "fits",
+        "startMs": 9790,
+        "endMs": 10020
+      }
+    ]
+  },
+  {
+    "text": "through the door. On",
+    "startMs": 10020,
+    "endMs": 11140,
+    "tokens": [
+      {
+        "text": "through",
+        "startMs": 10020,
+        "endMs": 10410
+      },
+      {
+        "text": "the",
+        "startMs": 10410,
+        "endMs": 10560
+      },
+      {
+        "text": "door.",
+        "startMs": 10570,
+        "endMs": 11000
+      },
+      {
+        "text": "On",
+        "startMs": 11010,
+        "endMs": 11140
+      }
+    ]
+  },
+  {
+    "text": "day four, he leaves",
+    "startMs": 11140,
+    "endMs": 12330,
+    "tokens": [
+      {
+        "text": "day",
+        "startMs": 11140,
+        "endMs": 11350
+      },
+      {
+        "text": "four,",
+        "startMs": 11350,
+        "endMs": 11750
+      },
+      {
+        "text": "he",
+        "startMs": 11750,
+        "endMs": 11920
+      },
+      {
+        "text": "leaves",
+        "startMs": 11920,
+        "endMs": 12330
+      }
+    ]
+  },
+  {
+    "text": "the ground. The",
+    "startMs": 12330,
+    "endMs": 13380,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 12330,
+        "endMs": 12540
+      },
+      {
+        "text": "ground.",
+        "startMs": 12540,
+        "endMs": 13200
+      },
+      {
+        "text": "The",
+        "startMs": 13200,
+        "endMs": 13380
+      }
+    ]
+  },
+  {
+    "text": "pigeons have",
+    "startMs": 13380,
+    "endMs": 14050,
+    "tokens": [
+      {
+        "text": "pigeons",
+        "startMs": 13380,
+        "endMs": 13810
+      },
+      {
+        "text": "have",
+        "startMs": 13810,
+        "endMs": 14050
+      }
+    ]
+  },
+  {
+    "text": "questions. The",
+    "startMs": 14050,
+    "endMs": 14990,
+    "tokens": [
+      {
+        "text": "questions.",
+        "startMs": 14050,
+        "endMs": 14820
+      },
+      {
+        "text": "The",
+        "startMs": 14830,
+        "endMs": 14990
+      }
+    ]
+  },
+  {
+    "text": "airport gives him a",
+    "startMs": 14990,
+    "endMs": 15900,
+    "tokens": [
+      {
+        "text": "airport",
+        "startMs": 14990,
+        "endMs": 15360
+      },
+      {
+        "text": "gives",
+        "startMs": 15410,
+        "endMs": 15680
+      },
+      {
+        "text": "him",
+        "startMs": 15680,
+        "endMs": 15850
+      },
+      {
+        "text": "a",
+        "startMs": 15850,
+        "endMs": 15900
+      }
+    ]
+  },
+  {
+    "text": "gate number. By",
+    "startMs": 15900,
+    "endMs": 16840,
+    "tokens": [
+      {
+        "text": "gate",
+        "startMs": 15900,
+        "endMs": 16130
+      },
+      {
+        "text": "number.",
+        "startMs": 16130,
+        "endMs": 16680
+      },
+      {
+        "text": "By",
+        "startMs": 16690,
+        "endMs": 16840
+      }
+    ]
+  },
+  {
+    "text": "June, Earth has",
+    "startMs": 16840,
+    "endMs": 17940,
+    "tokens": [
+      {
+        "text": "June,",
+        "startMs": 16840,
+        "endMs": 17280
+      },
+      {
+        "text": "Earth",
+        "startMs": 17370,
+        "endMs": 17700
+      },
+      {
+        "text": "has",
+        "startMs": 17700,
+        "endMs": 17940
+      }
+    ]
+  },
+  {
+    "text": "two moons.",
+    "startMs": 17940,
+    "endMs": 18590,
+    "tokens": [
+      {
+        "text": "two",
+        "startMs": 17940,
+        "endMs": 18180
+      },
+      {
+        "text": "moons.",
+        "startMs": 18180,
+        "endMs": 18590
+      }
+    ]
+  },
+  {
+    "text": "One of them is",
+    "startMs": 18850,
+    "endMs": 19460,
+    "tokens": [
+      {
+        "text": "One",
+        "startMs": 18850,
+        "endMs": 19010
+      },
+      {
+        "text": "of",
+        "startMs": 19010,
+        "endMs": 19110
+      },
+      {
+        "text": "them",
+        "startMs": 19120,
+        "endMs": 19350
+      },
+      {
+        "text": "is",
+        "startMs": 19350,
+        "endMs": 19460
+      }
+    ]
+  },
+  {
+    "text": "sweating. Then",
+    "startMs": 19460,
+    "endMs": 20430,
+    "tokens": [
+      {
+        "text": "sweating.",
+        "startMs": 19460,
+        "endMs": 20120
+      },
+      {
+        "text": "Then",
+        "startMs": 20130,
+        "endMs": 20430
+      }
+    ]
+  },
+  {
+    "text": "Dave sneezes.",
+    "startMs": 20510,
+    "endMs": 21360,
+    "tokens": [
+      {
+        "text": "Dave",
+        "startMs": 20510,
+        "endMs": 20760
+      },
+      {
+        "text": "sneezes.",
+        "startMs": 20760,
+        "endMs": 21360
+      }
+    ]
+  },
+  {
+    "text": "Earth is",
+    "startMs": 23380,
+    "endMs": 23870,
+    "tokens": [
+      {
+        "text": "Earth",
+        "startMs": 23380,
+        "endMs": 23640
+      },
+      {
+        "text": "is",
+        "startMs": 23650,
+        "endMs": 23870
+      }
+    ]
+  },
+  {
+    "text": "now the",
+    "startMs": 23880,
+    "endMs": 24210,
+    "tokens": [
+      {
+        "text": "now",
+        "startMs": 23880,
+        "endMs": 24070
+      },
+      {
+        "text": "the",
+        "startMs": 24080,
+        "endMs": 24210
+      }
+    ]
+  },
+  {
+    "text": "ninth",
+    "startMs": 24220,
+    "endMs": 24500,
+    "tokens": [
+      {
+        "text": "ninth",
+        "startMs": 24220,
+        "endMs": 24500
+      }
+    ]
+  },
+  {
+    "text": "planet.",
+    "startMs": 24510,
+    "endMs": 25190,
+    "tokens": [
+      {
+        "text": "planet.",
+        "startMs": 24510,
+        "endMs": 25190
+      }
+    ]
+  },
+  {
+    "text": "Pluto is",
+    "startMs": 25200,
+    "endMs": 25800,
+    "tokens": [
+      {
+        "text": "Pluto",
+        "startMs": 25200,
+        "endMs": 25630
+      },
+      {
+        "text": "is",
+        "startMs": 25650,
+        "endMs": 25800
+      }
+    ]
+  },
+  {
+    "text": "furious.",
+    "startMs": 25880,
+    "endMs": 26740,
+    "tokens": [
+      {
+        "text": "furious.",
+        "startMs": 25880,
+        "endMs": 26740
+      }
+    ]
+  },
+  {
+    "text": "Ding. It has",
+    "startMs": 26770,
+    "endMs": 27880,
+    "tokens": [
+      {
+        "text": "Ding.",
+        "startMs": 26770,
+        "endMs": 27580
+      },
+      {
+        "text": "It",
+        "startMs": 27580,
+        "endMs": 27660
+      },
+      {
+        "text": "has",
+        "startMs": 27720,
+        "endMs": 27880
+      }
+    ]
+  },
+  {
+    "text": "been eleven",
+    "startMs": 27880,
+    "endMs": 28470,
+    "tokens": [
+      {
+        "text": "been",
+        "startMs": 27880,
+        "endMs": 28120
+      },
+      {
+        "text": "eleven",
+        "startMs": 28120,
+        "endMs": 28470
+      }
+    ]
+  },
+  {
+    "text": "seconds. This is",
+    "startMs": 28470,
+    "endMs": 29570,
+    "tokens": [
+      {
+        "text": "seconds.",
+        "startMs": 28470,
+        "endMs": 29120
+      },
+      {
+        "text": "This",
+        "startMs": 29130,
+        "endMs": 29430
+      },
+      {
+        "text": "is",
+        "startMs": 29430,
+        "endMs": 29570
+      }
+    ]
+  },
+  {
+    "text": "not his floor.",
+    "startMs": 29580,
+    "endMs": 30500,
+    "tokens": [
+      {
+        "text": "not",
+        "startMs": 29580,
+        "endMs": 29810
+      },
+      {
+        "text": "his",
+        "startMs": 29810,
+        "endMs": 30040
+      },
+      {
+        "text": "floor.",
+        "startMs": 30040,
+        "endMs": 30500
+      }
+    ]
+  },
+  {
+    "text": "So...",
+    "startMs": 30500,
+    "endMs": 30810,
+    "tokens": [
+      {
+        "text": "So...",
+        "startMs": 30500,
+        "endMs": 30810
+      }
+    ]
+  }
+]

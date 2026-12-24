@@ -1,0 +1,938 @@
+[
+  {
+    "text": "What if you were",
+    "startMs": 0,
+    "endMs": 580,
+    "tokens": [
+      {
+        "text": "What",
+        "startMs": 0,
+        "endMs": 180
+      },
+      {
+        "text": "if",
+        "startMs": 180,
+        "endMs": 210
+      },
+      {
+        "text": "you",
+        "startMs": 330,
+        "endMs": 400
+      },
+      {
+        "text": "were",
+        "startMs": 400,
+        "endMs": 580
+      }
+    ]
+  },
+  {
+    "text": "locked in your apartment",
+    "startMs": 580,
+    "endMs": 1490,
+    "tokens": [
+      {
+        "text": "locked",
+        "startMs": 580,
+        "endMs": 850
+      },
+      {
+        "text": "in",
+        "startMs": 850,
+        "endMs": 940
+      },
+      {
+        "text": "your",
+        "startMs": 940,
+        "endMs": 1060
+      },
+      {
+        "text": "apartment",
+        "startMs": 1120,
+        "endMs": 1490
+      }
+    ]
+  },
+  {
+    "text": "for ninety",
+    "startMs": 1610,
+    "endMs": 2250,
+    "tokens": [
+      {
+        "text": "for",
+        "startMs": 1610,
+        "endMs": 1820
+      },
+      {
+        "text": "ninety",
+        "startMs": 1820,
+        "endMs": 2250
+      }
+    ]
+  },
+  {
+    "text": "days? No",
+    "startMs": 2310,
+    "endMs": 3120,
+    "tokens": [
+      {
+        "text": "days?",
+        "startMs": 2310,
+        "endMs": 2980
+      },
+      {
+        "text": "No",
+        "startMs": 2980,
+        "endMs": 3120
+      }
+    ]
+  },
+  {
+    "text": "food. No",
+    "startMs": 3120,
+    "endMs": 4030,
+    "tokens": [
+      {
+        "text": "food.",
+        "startMs": 3120,
+        "endMs": 3840
+      },
+      {
+        "text": "No",
+        "startMs": 3840,
+        "endMs": 4030
+      }
+    ]
+  },
+  {
+    "text": "electricity.",
+    "startMs": 4030,
+    "endMs": 5270,
+    "tokens": [
+      {
+        "text": "electricity.",
+        "startMs": 4030,
+        "endMs": 5270
+      }
+    ]
+  },
+  {
+    "text": "Just Dave.",
+    "startMs": 5270,
+    "endMs": 6340,
+    "tokens": [
+      {
+        "text": "Just",
+        "startMs": 5270,
+        "endMs": 5620
+      },
+      {
+        "text": "Dave.",
+        "startMs": 5620,
+        "endMs": 6340
+      }
+    ]
+  },
+  {
+    "text": "Day one.",
+    "startMs": 6340,
+    "endMs": 6860,
+    "tokens": [
+      {
+        "text": "Day",
+        "startMs": 6340,
+        "endMs": 6580
+      },
+      {
+        "text": "one.",
+        "startMs": 6580,
+        "endMs": 6860
+      }
+    ]
+  },
+  {
+    "text": "Dave eats the emergency",
+    "startMs": 7260,
+    "endMs": 8460,
+    "tokens": [
+      {
+        "text": "Dave",
+        "startMs": 7260,
+        "endMs": 7290
+      },
+      {
+        "text": "eats",
+        "startMs": 7290,
+        "endMs": 7560
+      },
+      {
+        "text": "the",
+        "startMs": 7620,
+        "endMs": 7850
+      },
+      {
+        "text": "emergency",
+        "startMs": 7850,
+        "endMs": 8460
+      }
+    ]
+  },
+  {
+    "text": "food. It is",
+    "startMs": 8460,
+    "endMs": 9540,
+    "tokens": [
+      {
+        "text": "food.",
+        "startMs": 8460,
+        "endMs": 9140
+      },
+      {
+        "text": "It",
+        "startMs": 9140,
+        "endMs": 9340
+      },
+      {
+        "text": "is",
+        "startMs": 9350,
+        "endMs": 9540
+      }
+    ]
+  },
+  {
+    "text": "nine forty",
+    "startMs": 9540,
+    "endMs": 10420,
+    "tokens": [
+      {
+        "text": "nine",
+        "startMs": 9540,
+        "endMs": 9980
+      },
+      {
+        "text": "forty",
+        "startMs": 9980,
+        "endMs": 10420
+      }
+    ]
+  },
+  {
+    "text": "a.m. Day",
+    "startMs": 10420,
+    "endMs": 11180,
+    "tokens": [
+      {
+        "text": "a.m.",
+        "startMs": 10420,
+        "endMs": 10940
+      },
+      {
+        "text": "Day",
+        "startMs": 10940,
+        "endMs": 11180
+      }
+    ]
+  },
+  {
+    "text": "twelve. Dave",
+    "startMs": 11180,
+    "endMs": 12180,
+    "tokens": [
+      {
+        "text": "twelve.",
+        "startMs": 11180,
+        "endMs": 11850
+      },
+      {
+        "text": "Dave",
+        "startMs": 11940,
+        "endMs": 12180
+      }
+    ]
+  },
+  {
+    "text": "eats the welcome",
+    "startMs": 12190,
+    "endMs": 13240,
+    "tokens": [
+      {
+        "text": "eats",
+        "startMs": 12190,
+        "endMs": 12500
+      },
+      {
+        "text": "the",
+        "startMs": 12540,
+        "endMs": 12780
+      },
+      {
+        "text": "welcome",
+        "startMs": 12780,
+        "endMs": 13240
+      }
+    ]
+  },
+  {
+    "text": "mat. He no longer",
+    "startMs": 13620,
+    "endMs": 14330,
+    "tokens": [
+      {
+        "text": "mat.",
+        "startMs": 13620,
+        "endMs": 13660
+      },
+      {
+        "text": "He",
+        "startMs": 13660,
+        "endMs": 13790
+      },
+      {
+        "text": "no",
+        "startMs": 13790,
+        "endMs": 13920
+      },
+      {
+        "text": "longer",
+        "startMs": 13920,
+        "endMs": 14330
+      }
+    ]
+  },
+  {
+    "text": "feels welcome.",
+    "startMs": 14330,
+    "endMs": 15380,
+    "tokens": [
+      {
+        "text": "feels",
+        "startMs": 14330,
+        "endMs": 14660
+      },
+      {
+        "text": "welcome.",
+        "startMs": 14660,
+        "endMs": 15380
+      }
+    ]
+  },
+  {
+    "text": "Day twenty.",
+    "startMs": 15380,
+    "endMs": 16270,
+    "tokens": [
+      {
+        "text": "Day",
+        "startMs": 15380,
+        "endMs": 15620
+      },
+      {
+        "text": "twenty.",
+        "startMs": 15620,
+        "endMs": 16270
+      }
+    ]
+  },
+  {
+    "text": "Dave is dating the",
+    "startMs": 16360,
+    "endMs": 17480,
+    "tokens": [
+      {
+        "text": "Dave",
+        "startMs": 16360,
+        "endMs": 16590
+      },
+      {
+        "text": "is",
+        "startMs": 16590,
+        "endMs": 16740
+      },
+      {
+        "text": "dating",
+        "startMs": 16740,
+        "endMs": 17230
+      },
+      {
+        "text": "the",
+        "startMs": 17240,
+        "endMs": 17480
+      }
+    ]
+  },
+  {
+    "text": "lamp. She is",
+    "startMs": 17480,
+    "endMs": 18470,
+    "tokens": [
+      {
+        "text": "lamp.",
+        "startMs": 17480,
+        "endMs": 18100
+      },
+      {
+        "text": "She",
+        "startMs": 18100,
+        "endMs": 18320
+      },
+      {
+        "text": "is",
+        "startMs": 18320,
+        "endMs": 18470
+      }
+    ]
+  },
+  {
+    "text": "not very",
+    "startMs": 18470,
+    "endMs": 18990,
+    "tokens": [
+      {
+        "text": "not",
+        "startMs": 18470,
+        "endMs": 18690
+      },
+      {
+        "text": "very",
+        "startMs": 18690,
+        "endMs": 18990
+      }
+    ]
+  },
+  {
+    "text": "bright. Day",
+    "startMs": 18990,
+    "endMs": 19870,
+    "tokens": [
+      {
+        "text": "bright.",
+        "startMs": 18990,
+        "endMs": 19700
+      },
+      {
+        "text": "Day",
+        "startMs": 19700,
+        "endMs": 19870
+      }
+    ]
+  },
+  {
+    "text": "thirty-one. The",
+    "startMs": 19970,
+    "endMs": 20550,
+    "tokens": [
+      {
+        "text": "thirty-one.",
+        "startMs": 19970,
+        "endMs": 20480
+      },
+      {
+        "text": "The",
+        "startMs": 20480,
+        "endMs": 20550
+      }
+    ]
+  },
+  {
+    "text": "dust bunnies hold an",
+    "startMs": 20860,
+    "endMs": 21940,
+    "tokens": [
+      {
+        "text": "dust",
+        "startMs": 20860,
+        "endMs": 20960
+      },
+      {
+        "text": "bunnies",
+        "startMs": 21000,
+        "endMs": 21510
+      },
+      {
+        "text": "hold",
+        "startMs": 21510,
+        "endMs": 21790
+      },
+      {
+        "text": "an",
+        "startMs": 21810,
+        "endMs": 21940
+      }
+    ]
+  },
+  {
+    "text": "election. Dave",
+    "startMs": 21940,
+    "endMs": 23100,
+    "tokens": [
+      {
+        "text": "election.",
+        "startMs": 21940,
+        "endMs": 22780
+      },
+      {
+        "text": "Dave",
+        "startMs": 22780,
+        "endMs": 23100
+      }
+    ]
+  },
+  {
+    "text": "comes third.",
+    "startMs": 23100,
+    "endMs": 24180,
+    "tokens": [
+      {
+        "text": "comes",
+        "startMs": 23100,
+        "endMs": 23510
+      },
+      {
+        "text": "third.",
+        "startMs": 23510,
+        "endMs": 24180
+      }
+    ]
+  },
+  {
+    "text": "Day forty-five. The",
+    "startMs": 24180,
+    "endMs": 25180,
+    "tokens": [
+      {
+        "text": "Day",
+        "startMs": 24180,
+        "endMs": 24360
+      },
+      {
+        "text": "forty-five.",
+        "startMs": 24470,
+        "endMs": 24990
+      },
+      {
+        "text": "The",
+        "startMs": 24990,
+        "endMs": 25180
+      }
+    ]
+  },
+  {
+    "text": "fridge declares",
+    "startMs": 25490,
+    "endMs": 26260,
+    "tokens": [
+      {
+        "text": "fridge",
+        "startMs": 25490,
+        "endMs": 25660
+      },
+      {
+        "text": "declares",
+        "startMs": 25700,
+        "endMs": 26260
+      }
+    ]
+  },
+  {
+    "text": "independence.",
+    "startMs": 26260,
+    "endMs": 27420,
+    "tokens": [
+      {
+        "text": "independence.",
+        "startMs": 26260,
+        "endMs": 27420
+      }
+    ]
+  },
+  {
+    "text": "Its main export",
+    "startMs": 27420,
+    "endMs": 28300,
+    "tokens": [
+      {
+        "text": "Its",
+        "startMs": 27420,
+        "endMs": 27660
+      },
+      {
+        "text": "main",
+        "startMs": 27660,
+        "endMs": 27970
+      },
+      {
+        "text": "export",
+        "startMs": 28040,
+        "endMs": 28300
+      }
+    ]
+  },
+  {
+    "text": "is nothing.",
+    "startMs": 28480,
+    "endMs": 29500,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 28480,
+        "endMs": 28640
+      },
+      {
+        "text": "nothing.",
+        "startMs": 28640,
+        "endMs": 29500
+      }
+    ]
+  },
+  {
+    "text": "Day sixty.",
+    "startMs": 29500,
+    "endMs": 30190,
+    "tokens": [
+      {
+        "text": "Day",
+        "startMs": 29500,
+        "endMs": 29720
+      },
+      {
+        "text": "sixty.",
+        "startMs": 29720,
+        "endMs": 30190
+      }
+    ]
+  },
+  {
+    "text": "The fridge invades the",
+    "startMs": 30500,
+    "endMs": 31690,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 30500,
+        "endMs": 30520
+      },
+      {
+        "text": "fridge",
+        "startMs": 30520,
+        "endMs": 30960
+      },
+      {
+        "text": "invades",
+        "startMs": 30960,
+        "endMs": 31430
+      },
+      {
+        "text": "the",
+        "startMs": 31470,
+        "endMs": 31690
+      }
+    ]
+  },
+  {
+    "text": "sofa. The",
+    "startMs": 31690,
+    "endMs": 32570,
+    "tokens": [
+      {
+        "text": "sofa.",
+        "startMs": 31690,
+        "endMs": 32260
+      },
+      {
+        "text": "The",
+        "startMs": 32290,
+        "endMs": 32570
+      }
+    ]
+  },
+  {
+    "text": "sofa",
+    "startMs": 32570,
+    "endMs": 32980,
+    "tokens": [
+      {
+        "text": "sofa",
+        "startMs": 32570,
+        "endMs": 32980
+      }
+    ]
+  },
+  {
+    "text": "folds. Day",
+    "startMs": 32980,
+    "endMs": 34070,
+    "tokens": [
+      {
+        "text": "folds.",
+        "startMs": 32980,
+        "endMs": 33820
+      },
+      {
+        "text": "Day",
+        "startMs": 33820,
+        "endMs": 34070
+      }
+    ]
+  },
+  {
+    "text": "seventy-seven. Dave",
+    "startMs": 34070,
+    "endMs": 34780,
+    "tokens": [
+      {
+        "text": "seventy-seven.",
+        "startMs": 34070,
+        "endMs": 34730
+      },
+      {
+        "text": "Dave",
+        "startMs": 34730,
+        "endMs": 34780
+      }
+    ]
+  },
+  {
+    "text": "is king of the",
+    "startMs": 35160,
+    "endMs": 35960,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 35160,
+        "endMs": 35220
+      },
+      {
+        "text": "king",
+        "startMs": 35220,
+        "endMs": 35510
+      },
+      {
+        "text": "of",
+        "startMs": 35560,
+        "endMs": 35710
+      },
+      {
+        "text": "the",
+        "startMs": 35770,
+        "endMs": 35960
+      }
+    ]
+  },
+  {
+    "text": "bathroom.",
+    "startMs": 35960,
+    "endMs": 36940,
+    "tokens": [
+      {
+        "text": "bathroom.",
+        "startMs": 35960,
+        "endMs": 36940
+      }
+    ]
+  },
+  {
+    "text": "Population:",
+    "startMs": 36940,
+    "endMs": 37950,
+    "tokens": [
+      {
+        "text": "Population:",
+        "startMs": 36940,
+        "endMs": 37950
+      }
+    ]
+  },
+  {
+    "text": "one duck. Day",
+    "startMs": 37950,
+    "endMs": 39060,
+    "tokens": [
+      {
+        "text": "one",
+        "startMs": 37950,
+        "endMs": 38180
+      },
+      {
+        "text": "duck.",
+        "startMs": 38180,
+        "endMs": 38820
+      },
+      {
+        "text": "Day",
+        "startMs": 38840,
+        "endMs": 39060
+      }
+    ]
+  },
+  {
+    "text": "ninety.",
+    "startMs": 39060,
+    "endMs": 39570,
+    "tokens": [
+      {
+        "text": "ninety.",
+        "startMs": 39060,
+        "endMs": 39570
+      }
+    ]
+  },
+  {
+    "text": "Rescuers open the",
+    "startMs": 39890,
+    "endMs": 40860,
+    "tokens": [
+      {
+        "text": "Rescuers",
+        "startMs": 39890,
+        "endMs": 40290
+      },
+      {
+        "text": "open",
+        "startMs": 40290,
+        "endMs": 40620
+      },
+      {
+        "text": "the",
+        "startMs": 40620,
+        "endMs": 40860
+      }
+    ]
+  },
+  {
+    "text": "door. It was never",
+    "startMs": 40860,
+    "endMs": 42030,
+    "tokens": [
+      {
+        "text": "door.",
+        "startMs": 40860,
+        "endMs": 41460
+      },
+      {
+        "text": "It",
+        "startMs": 41460,
+        "endMs": 41570
+      },
+      {
+        "text": "was",
+        "startMs": 41570,
+        "endMs": 41740
+      },
+      {
+        "text": "never",
+        "startMs": 41740,
+        "endMs": 42030
+      }
+    ]
+  },
+  {
+    "text": "locked. It says",
+    "startMs": 42030,
+    "endMs": 43040,
+    "tokens": [
+      {
+        "text": "locked.",
+        "startMs": 42030,
+        "endMs": 42580
+      },
+      {
+        "text": "It",
+        "startMs": 42580,
+        "endMs": 42740
+      },
+      {
+        "text": "says",
+        "startMs": 42740,
+        "endMs": 43040
+      }
+    ]
+  },
+  {
+    "text": "pull. They step",
+    "startMs": 43080,
+    "endMs": 44200,
+    "tokens": [
+      {
+        "text": "pull.",
+        "startMs": 43080,
+        "endMs": 43620
+      },
+      {
+        "text": "They",
+        "startMs": 43620,
+        "endMs": 43910
+      },
+      {
+        "text": "step",
+        "startMs": 43910,
+        "endMs": 44200
+      }
+    ]
+  },
+  {
+    "text": "inside. The door",
+    "startMs": 44200,
+    "endMs": 45270,
+    "tokens": [
+      {
+        "text": "inside.",
+        "startMs": 44200,
+        "endMs": 44770
+      },
+      {
+        "text": "The",
+        "startMs": 44790,
+        "endMs": 44980
+      },
+      {
+        "text": "door",
+        "startMs": 44980,
+        "endMs": 45270
+      }
+    ]
+  },
+  {
+    "text": "closes. Nobody",
+    "startMs": 45270,
+    "endMs": 46320,
+    "tokens": [
+      {
+        "text": "closes.",
+        "startMs": 45270,
+        "endMs": 45940
+      },
+      {
+        "text": "Nobody",
+        "startMs": 45940,
+        "endMs": 46320
+      }
+    ]
+  },
+  {
+    "text": "reads the sign. So...",
+    "startMs": 46330,
+    "endMs": 47341,
+    "tokens": [
+      {
+        "text": "reads",
+        "startMs": 46330,
+        "endMs": 46660
+      },
+      {
+        "text": "the",
+        "startMs": 46660,
+        "endMs": 46860
+      },
+      {
+        "text": "sign.",
+        "startMs": 46860,
+        "endMs": 47340
+      },
+      {
+        "text": "So...",
+        "startMs": 47340,
+        "endMs": 47341
+      }
+    ]
+  }
+]

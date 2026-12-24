@@ -1,0 +1,662 @@
+[
+  {
+    "text": "What if your cat",
+    "startMs": 0,
+    "endMs": 1020,
+    "tokens": [
+      {
+        "text": "What",
+        "startMs": 0,
+        "endMs": 310
+      },
+      {
+        "text": "if",
+        "startMs": 310,
+        "endMs": 400
+      },
+      {
+        "text": "your",
+        "startMs": 500,
+        "endMs": 760
+      },
+      {
+        "text": "cat",
+        "startMs": 830,
+        "endMs": 1020
+      }
+    ]
+  },
+  {
+    "text": "got your job?",
+    "startMs": 1020,
+    "endMs": 2080,
+    "tokens": [
+      {
+        "text": "got",
+        "startMs": 1020,
+        "endMs": 1230
+      },
+      {
+        "text": "your",
+        "startMs": 1260,
+        "endMs": 1570
+      },
+      {
+        "text": "job?",
+        "startMs": 1570,
+        "endMs": 2080
+      }
+    ]
+  },
+  {
+    "text": "She sleeps through",
+    "startMs": 2080,
+    "endMs": 3010,
+    "tokens": [
+      {
+        "text": "She",
+        "startMs": 2080,
+        "endMs": 2250
+      },
+      {
+        "text": "sleeps",
+        "startMs": 2250,
+        "endMs": 2600
+      },
+      {
+        "text": "through",
+        "startMs": 2600,
+        "endMs": 3010
+      }
+    ]
+  },
+  {
+    "text": "every meeting. She",
+    "startMs": 3010,
+    "endMs": 4090,
+    "tokens": [
+      {
+        "text": "every",
+        "startMs": 3010,
+        "endMs": 3300
+      },
+      {
+        "text": "meeting.",
+        "startMs": 3300,
+        "endMs": 3920
+      },
+      {
+        "text": "She",
+        "startMs": 3920,
+        "endMs": 4090
+      }
+    ]
+  },
+  {
+    "text": "is promoted. She",
+    "startMs": 4150,
+    "endMs": 5250,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 4150,
+        "endMs": 4270
+      },
+      {
+        "text": "promoted.",
+        "startMs": 4270,
+        "endMs": 5040
+      },
+      {
+        "text": "She",
+        "startMs": 5040,
+        "endMs": 5250
+      }
+    ]
+  },
+  {
+    "text": "pushes the printer",
+    "startMs": 5250,
+    "endMs": 6370,
+    "tokens": [
+      {
+        "text": "pushes",
+        "startMs": 5250,
+        "endMs": 5670
+      },
+      {
+        "text": "the",
+        "startMs": 5670,
+        "endMs": 5880
+      },
+      {
+        "text": "printer",
+        "startMs": 5880,
+        "endMs": 6370
+      }
+    ]
+  },
+  {
+    "text": "off the",
+    "startMs": 6370,
+    "endMs": 6600,
+    "tokens": [
+      {
+        "text": "off",
+        "startMs": 6370,
+        "endMs": 6580
+      },
+      {
+        "text": "the",
+        "startMs": 6580,
+        "endMs": 6600
+      }
+    ]
+  },
+  {
+    "text": "desk. Everyone",
+    "startMs": 6910,
+    "endMs": 7820,
+    "tokens": [
+      {
+        "text": "desk.",
+        "startMs": 6910,
+        "endMs": 7320
+      },
+      {
+        "text": "Everyone",
+        "startMs": 7320,
+        "endMs": 7820
+      }
+    ]
+  },
+  {
+    "text": "claps. She walks",
+    "startMs": 7820,
+    "endMs": 8770,
+    "tokens": [
+      {
+        "text": "claps.",
+        "startMs": 7820,
+        "endMs": 8320
+      },
+      {
+        "text": "She",
+        "startMs": 8320,
+        "endMs": 8490
+      },
+      {
+        "text": "walks",
+        "startMs": 8490,
+        "endMs": 8770
+      }
+    ]
+  },
+  {
+    "text": "across the keyboard.",
+    "startMs": 8770,
+    "endMs": 9920,
+    "tokens": [
+      {
+        "text": "across",
+        "startMs": 8770,
+        "endMs": 9100
+      },
+      {
+        "text": "the",
+        "startMs": 9100,
+        "endMs": 9270
+      },
+      {
+        "text": "keyboard.",
+        "startMs": 9270,
+        "endMs": 9920
+      }
+    ]
+  },
+  {
+    "text": "It is the best",
+    "startMs": 9920,
+    "endMs": 10730,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 9920,
+        "endMs": 10070
+      },
+      {
+        "text": "is",
+        "startMs": 10070,
+        "endMs": 10220
+      },
+      {
+        "text": "the",
+        "startMs": 10220,
+        "endMs": 10440
+      },
+      {
+        "text": "best",
+        "startMs": 10440,
+        "endMs": 10730
+      }
+    ]
+  },
+  {
+    "text": "email of the",
+    "startMs": 10730,
+    "endMs": 11450,
+    "tokens": [
+      {
+        "text": "email",
+        "startMs": 10730,
+        "endMs": 11100
+      },
+      {
+        "text": "of",
+        "startMs": 11100,
+        "endMs": 11250
+      },
+      {
+        "text": "the",
+        "startMs": 11250,
+        "endMs": 11450
+      }
+    ]
+  },
+  {
+    "text": "year. Now she",
+    "startMs": 11450,
+    "endMs": 12600,
+    "tokens": [
+      {
+        "text": "year.",
+        "startMs": 11450,
+        "endMs": 12020
+      },
+      {
+        "text": "Now",
+        "startMs": 12020,
+        "endMs": 12310
+      },
+      {
+        "text": "she",
+        "startMs": 12310,
+        "endMs": 12600
+      }
+    ]
+  },
+  {
+    "text": "is the boss.",
+    "startMs": 12600,
+    "endMs": 13800,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 12600,
+        "endMs": 12790
+      },
+      {
+        "text": "the",
+        "startMs": 12790,
+        "endMs": 13080
+      },
+      {
+        "text": "boss.",
+        "startMs": 13080,
+        "endMs": 13800
+      }
+    ]
+  },
+  {
+    "text": "Every chair is a",
+    "startMs": 13800,
+    "endMs": 14820,
+    "tokens": [
+      {
+        "text": "Every",
+        "startMs": 13800,
+        "endMs": 14190
+      },
+      {
+        "text": "chair",
+        "startMs": 14190,
+        "endMs": 14580
+      },
+      {
+        "text": "is",
+        "startMs": 14580,
+        "endMs": 14670
+      },
+      {
+        "text": "a",
+        "startMs": 14780,
+        "endMs": 14820
+      }
+    ]
+  },
+  {
+    "text": "box. The company",
+    "startMs": 14820,
+    "endMs": 15960,
+    "tokens": [
+      {
+        "text": "box.",
+        "startMs": 14820,
+        "endMs": 15320
+      },
+      {
+        "text": "The",
+        "startMs": 15320,
+        "endMs": 15510
+      },
+      {
+        "text": "company",
+        "startMs": 15510,
+        "endMs": 15960
+      }
+    ]
+  },
+  {
+    "text": "is worth nine",
+    "startMs": 15960,
+    "endMs": 16650,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 15960,
+        "endMs": 16080
+      },
+      {
+        "text": "worth",
+        "startMs": 16080,
+        "endMs": 16400
+      },
+      {
+        "text": "nine",
+        "startMs": 16400,
+        "endMs": 16650
+      }
+    ]
+  },
+  {
+    "text": "billion. It",
+    "startMs": 16650,
+    "endMs": 17490,
+    "tokens": [
+      {
+        "text": "billion.",
+        "startMs": 16650,
+        "endMs": 17320
+      },
+      {
+        "text": "It",
+        "startMs": 17320,
+        "endMs": 17490
+      }
+    ]
+  },
+  {
+    "text": "sells one empty",
+    "startMs": 17490,
+    "endMs": 18560,
+    "tokens": [
+      {
+        "text": "sells",
+        "startMs": 17490,
+        "endMs": 17920
+      },
+      {
+        "text": "one",
+        "startMs": 17920,
+        "endMs": 18180
+      },
+      {
+        "text": "empty",
+        "startMs": 18180,
+        "endMs": 18560
+      }
+    ]
+  },
+  {
+    "text": "box. Dave stays at",
+    "startMs": 18680,
+    "endMs": 19880,
+    "tokens": [
+      {
+        "text": "box.",
+        "startMs": 18680,
+        "endMs": 19160
+      },
+      {
+        "text": "Dave",
+        "startMs": 19160,
+        "endMs": 19420
+      },
+      {
+        "text": "stays",
+        "startMs": 19420,
+        "endMs": 19750
+      },
+      {
+        "text": "at",
+        "startMs": 19750,
+        "endMs": 19880
+      }
+    ]
+  },
+  {
+    "text": "home now. He waits",
+    "startMs": 19880,
+    "endMs": 20920,
+    "tokens": [
+      {
+        "text": "home",
+        "startMs": 19880,
+        "endMs": 20140
+      },
+      {
+        "text": "now.",
+        "startMs": 20140,
+        "endMs": 20460
+      },
+      {
+        "text": "He",
+        "startMs": 20560,
+        "endMs": 20590
+      },
+      {
+        "text": "waits",
+        "startMs": 20590,
+        "endMs": 20920
+      }
+    ]
+  },
+  {
+    "text": "at the window. At",
+    "startMs": 20920,
+    "endMs": 22020,
+    "tokens": [
+      {
+        "text": "at",
+        "startMs": 20920,
+        "endMs": 21050
+      },
+      {
+        "text": "the",
+        "startMs": 21050,
+        "endMs": 21240
+      },
+      {
+        "text": "window.",
+        "startMs": 21240,
+        "endMs": 21870
+      },
+      {
+        "text": "At",
+        "startMs": 21900,
+        "endMs": 22020
+      }
+    ]
+  },
+  {
+    "text": "six, she comes",
+    "startMs": 22020,
+    "endMs": 22970,
+    "tokens": [
+      {
+        "text": "six,",
+        "startMs": 22020,
+        "endMs": 22350
+      },
+      {
+        "text": "she",
+        "startMs": 22440,
+        "endMs": 22600
+      },
+      {
+        "text": "comes",
+        "startMs": 22600,
+        "endMs": 22970
+      }
+    ]
+  },
+  {
+    "text": "home. She pats",
+    "startMs": 22970,
+    "endMs": 24020,
+    "tokens": [
+      {
+        "text": "home.",
+        "startMs": 22970,
+        "endMs": 23520
+      },
+      {
+        "text": "She",
+        "startMs": 23520,
+        "endMs": 23730
+      },
+      {
+        "text": "pats",
+        "startMs": 23790,
+        "endMs": 24020
+      }
+    ]
+  },
+  {
+    "text": "him. Twice. At",
+    "startMs": 24320,
+    "endMs": 25290,
+    "tokens": [
+      {
+        "text": "him.",
+        "startMs": 24320,
+        "endMs": 24480
+      },
+      {
+        "text": "Twice.",
+        "startMs": 24480,
+        "endMs": 25160
+      },
+      {
+        "text": "At",
+        "startMs": 25160,
+        "endMs": 25290
+      }
+    ]
+  },
+  {
+    "text": "night, Dave walks",
+    "startMs": 25290,
+    "endMs": 26320,
+    "tokens": [
+      {
+        "text": "night,",
+        "startMs": 25290,
+        "endMs": 25740
+      },
+      {
+        "text": "Dave",
+        "startMs": 25770,
+        "endMs": 26000
+      },
+      {
+        "text": "walks",
+        "startMs": 26000,
+        "endMs": 26320
+      }
+    ]
+  },
+  {
+    "text": "across her",
+    "startMs": 26320,
+    "endMs": 26900,
+    "tokens": [
+      {
+        "text": "across",
+        "startMs": 26320,
+        "endMs": 26680
+      },
+      {
+        "text": "her",
+        "startMs": 26740,
+        "endMs": 26900
+      }
+    ]
+  },
+  {
+    "text": "keyboard. Now",
+    "startMs": 26900,
+    "endMs": 27850,
+    "tokens": [
+      {
+        "text": "keyboard.",
+        "startMs": 26900,
+        "endMs": 27640
+      },
+      {
+        "text": "Now",
+        "startMs": 27640,
+        "endMs": 27850
+      }
+    ]
+  },
+  {
+    "text": "Dave has a job.",
+    "startMs": 27850,
+    "endMs": 28750,
+    "tokens": [
+      {
+        "text": "Dave",
+        "startMs": 27850,
+        "endMs": 28130
+      },
+      {
+        "text": "has",
+        "startMs": 28130,
+        "endMs": 28340
+      },
+      {
+        "text": "a",
+        "startMs": 28340,
+        "endMs": 28410
+      },
+      {
+        "text": "job.",
+        "startMs": 28410,
+        "endMs": 28750
+      }
+    ]
+  },
+  {
+    "text": "So...",
+    "startMs": 28750,
+    "endMs": 29340,
+    "tokens": [
+      {
+        "text": "So...",
+        "startMs": 28750,
+        "endMs": 29340
+      }
+    ]
+  }
+]

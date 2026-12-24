@@ -1,0 +1,683 @@
+{
+  "id": "002",
+  "title": "Santa Never Left",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/002-santa-never-left/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/002-santa-never-left/work/audio/music/serious-waltz.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.31,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "title": [
+            "WHAT IF SANTA",
+            "NEVER LEFT",
+            "YOUR HOUSE?"
+          ],
+          "dave": {
+            "at": "far-right-back",
+            "pose": "stand",
+            "face": "worried",
+            "nudge": [
+              -40,
+              20
+            ],
+            "size": 0.85
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "left-back",
+              "nudge": [
+                60,
+                -20
+              ],
+              "face": "smug"
+            },
+            {
+              "what": "sofa",
+              "at": "center",
+              "size": 1.35,
+              "front": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/bells.mp3",
+          "at": 0.1,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.31,
+      "end": 4.62,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DEC 25",
+          "fig": "Fig. 1: Fibre",
+          "dave": {
+            "at": "far-left",
+            "pose": "stand",
+            "face": "blank",
+            "size": 0.85,
+            "nudge": [
+              30,
+              0
+            ],
+            "change": {
+              "at": 0.72,
+              "face": "scared"
+            }
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "right",
+              "nudge": [
+                -20,
+                0
+              ],
+              "face": "eating",
+              "change": {
+                "at": 0.85,
+                "face": "smug"
+              }
+            },
+            {
+              "what": "cookies",
+              "at": "center-high",
+              "nudge": [
+                10,
+                130
+              ],
+              "front": true,
+              "when": [
+                0,
+                0.66
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/crunch.mp3",
+          "at": 3.46,
+          "gainDb": -17
+        },
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/crunch.mp3",
+          "at": 4.61,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 4.62,
+      "end": 7.578,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bedroom",
+          "light": "night",
+          "card": "DEC 27",
+          "fig": "Fig. 2: Guest rights",
+          "dave": {
+            "at": "center",
+            "pose": "lie",
+            "face": "blank",
+            "nudge": [
+              0,
+              90
+            ],
+            "change": {
+              "at": 0.75,
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "reindeer",
+              "at": "left-back",
+              "nudge": [
+                30,
+                -90
+              ],
+              "face": "happy",
+              "size": 0.85
+            },
+            {
+              "what": "reindeer",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -100
+              ],
+              "face": "smug",
+              "size": 0.9,
+              "says": "GOOD NIGHT",
+              "saysWhen": [
+                0.55,
+                1
+              ]
+            },
+            {
+              "what": "reindeer",
+              "at": "right-back",
+              "nudge": [
+                -30,
+                -90
+              ],
+              "face": "happy",
+              "size": 0.85
+            },
+            {
+              "what": "bed",
+              "at": "center-back",
+              "size": 1.25,
+              "nudge": [
+                0,
+                10
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 7.578,
+      "end": 10.904,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bedroom",
+          "light": "candle",
+          "card": "JAN 14",
+          "fig": "Fig. 3: Night shift",
+          "dave": {
+            "at": "center-back",
+            "pose": "lie",
+            "face": "blank",
+            "nudge": [
+              40,
+              -130
+            ],
+            "change": {
+              "at": 0.6,
+              "face": "scared"
+            }
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "left-back",
+              "nudge": [
+                -30,
+                -90
+              ],
+              "face": "blank",
+              "size": 1,
+              "change": {
+                "at": 0.68,
+                "face": "happy"
+              }
+            },
+            {
+              "what": "bed",
+              "at": "center-back",
+              "size": 1.2,
+              "nudge": [
+                40,
+                20
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 10.904,
+      "end": 14.878,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "FEB 2",
+          "fig": "Fig. 4: The list",
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "angry",
+            "nudge": [
+              -60,
+              0
+            ],
+            "change": {
+              "at": 0.6,
+              "pose": "stand",
+              "face": "worried"
+            }
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "right",
+              "nudge": [
+                45,
+                0
+              ],
+              "face": "blank",
+              "change": {
+                "at": 0.5,
+                "face": "smug"
+              }
+            },
+            {
+              "what": "sign",
+              "at": "center",
+              "nudge": [
+                -30,
+                60
+              ],
+              "label": "1. DAVE",
+              "enter": "drop",
+              "when": [
+                0.55,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/stamp.mp3",
+          "at": 13.304,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 14.878,
+      "end": 18.482,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "office",
+          "card": "MARCH",
+          "fig": "Fig. 5: Payday",
+          "dave": {
+            "at": "center",
+            "pose": "salute",
+            "face": "blank",
+            "nudge": [
+              -50,
+              0
+            ],
+            "wears": [
+              "elf-hat"
+            ],
+            "change": {
+              "at": 0.65,
+              "pose": "stand",
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "right-back",
+              "nudge": [
+                45,
+                0
+              ],
+              "face": "happy"
+            },
+            {
+              "what": "box",
+              "at": "far-left",
+              "nudge": [
+                50,
+                0
+              ],
+              "label": "TOYS",
+              "count": 1
+            },
+            {
+              "what": "box",
+              "at": "far-left",
+              "nudge": [
+                60,
+                -225
+              ],
+              "label": "TOYS",
+              "size": 0.8
+            },
+            {
+              "what": "cookies",
+              "at": "center",
+              "nudge": [
+                -50,
+                90
+              ],
+              "enter": "drop",
+              "when": [
+                0.68,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/bells.mp3",
+          "at": 15.278,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 18.482,
+      "end": 21.439,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "alarm",
+          "card": "JUNE",
+          "fig": "Fig. 6: Justice",
+          "dave": {
+            "at": "far-left",
+            "pose": "point",
+            "face": "angry",
+            "nudge": [
+              25,
+              0
+            ],
+            "wears": [
+              "elf-hat"
+            ],
+            "size": 0.9,
+            "change": {
+              "at": 0.75,
+              "pose": "shrug",
+              "face": "worried"
+            }
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "center",
+              "nudge": [
+                -40,
+                -40
+              ],
+              "face": "angry",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            },
+            {
+              "what": "santa",
+              "at": "right",
+              "nudge": [
+                50,
+                0
+              ],
+              "face": "smug",
+              "says": "I SAW 1994",
+              "saysWhen": [
+                0.52,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 21.439,
+      "end": 24.396,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "street",
+          "light": "night",
+          "card": "DEC 24",
+          "fig": "Fig. 7: Goodbye",
+          "dave": {
+            "at": "far-left",
+            "pose": "cheer",
+            "face": "happy",
+            "wears": [
+              "elf-hat"
+            ],
+            "size": 0.85,
+            "change": {
+              "at": 0.68,
+              "pose": "stand",
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "center",
+              "size": 0.85,
+              "face": "happy",
+              "goTo": "right",
+              "goWhen": [
+                0.1,
+                0.95
+              ]
+            },
+            {
+              "what": "sofa",
+              "at": "center-air",
+              "nudge": [
+                0,
+                170
+              ],
+              "size": 0.8,
+              "face": "scared",
+              "goTo": "right-air",
+              "goWhen": [
+                0.1,
+                0.95
+              ],
+              "says": "HELP",
+              "saysWhen": [
+                0.65,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/bells.mp3",
+          "at": 22.039,
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 24.396,
+      "end": 27.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "card": "1 MIN LATER",
+          "fig": "Fig. 8: See Fig. 1",
+          "dave": {
+            "at": "far-left",
+            "pose": "cheer",
+            "face": "happy",
+            "nudge": [
+              10,
+              0
+            ],
+            "size": 0.9,
+            "wears": [
+              "santa-hat"
+            ],
+            "change": {
+              "at": 0.3,
+              "pose": "stand",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "fireplace",
+              "at": "center-back",
+              "nudge": [
+                60,
+                -30
+              ]
+            },
+            {
+              "what": "santa",
+              "at": "center",
+              "nudge": [
+                90,
+                0
+              ],
+              "face": "smug",
+              "enter": "rise",
+              "when": [
+                0.22,
+                1
+              ]
+            },
+            {
+              "what": "remote",
+              "at": "right-high",
+              "nudge": [
+                30,
+                260
+              ],
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/002-santa-never-left/work/audio/sfx/door-slam.mp3",
+          "at": 25.146,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "09-loop",
+      "start": 27.2,
+      "end": 28,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "title": [
+            "WHAT IF SANTA",
+            "NEVER LEFT",
+            "YOUR HOUSE?"
+          ],
+          "dave": {
+            "at": "far-right-back",
+            "pose": "stand",
+            "face": "worried",
+            "nudge": [
+              -40,
+              20
+            ],
+            "size": 0.85
+          },
+          "things": [
+            {
+              "what": "santa",
+              "at": "left-back",
+              "nudge": [
+                60,
+                -20
+              ],
+              "face": "smug"
+            },
+            {
+              "what": "sofa",
+              "at": "center",
+              "size": 1.35,
+              "front": true
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "step": 2
+}

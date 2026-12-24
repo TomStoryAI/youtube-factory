@@ -1,0 +1,16 @@
+[
+  { "cue": "door-rattle", "query": "door locked rattle", "min": 0.5, "max": 12, "out": 1.6, "prefer": "locked" },
+  { "cue": "power-down", "query": "power down", "min": 0.4, "max": 8, "out": 1.4, "prefer": "power down" },
+  { "cue": "slurp", "query": "slurp", "min": 0.3, "max": 6, "out": 1.2, "prefer": "slurp" },
+  { "cue": "crunch", "query": "crunchy eating bite", "min": 0.3, "max": 10, "out": 1.3, "prefer": "crunch" },
+  { "cue": "light-switch", "query": "lamp switch click", "min": 0.1, "max": 5, "out": 0.6, "prefer": "lamp" },
+  { "cue": "tiny-crowd", "query": "small crowd cheer applause", "min": 1, "max": 20, "out": 2.4, "prefer": "small crowd" },
+  { "cue": "stamp", "query": "rubber stamp", "min": 0.1, "max": 6, "out": 0.7, "prefer": "stamp" },
+  { "cue": "fridge-hum", "query": "refrigerator door open", "min": 0.3, "max": 12, "out": 1.4, "prefer": "fridge" },
+  { "cue": "march", "query": "marching snare drum", "min": 1, "max": 30, "out": 2.2, "prefer": "march" },
+  { "cue": "sofa-squeak", "query": "sofa spring squeak", "min": 0.2, "max": 10, "out": 1.0, "prefer": "squeak" },
+  { "cue": "fanfare", "query": "kazoo fanfare", "min": 0.8, "max": 15, "out": 2.2, "prefer": "kazoo" },
+  { "cue": "quack", "query": "rubber duck squeak", "min": 0.1, "max": 5, "out": 0.8, "prefer": "duck" },
+  { "cue": "door-creak", "query": "door creak open", "min": 0.8, "max": 10, "out": 1.8, "prefer": "creak" },
+  { "cue": "door-slam", "query": "door slam", "min": 0.3, "max": 6, "out": 1.3, "prefer": "slam" }
+]

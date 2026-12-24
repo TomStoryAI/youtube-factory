@@ -1,0 +1,602 @@
+{
+  "id": "001",
+  "title": "Locked In for 90 Days",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "vo": "public/episodes/001-locked-in-for-90-days/work/audio/vo/vo.mp3",
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.612,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "title": [
+            "LOCKED IN YOUR",
+            "APARTMENT FOR",
+            "90 DAYS?"
+          ],
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "worried",
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "02",
+      "start": 3.612,
+      "end": 6.653,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "light": "candle",
+          "fig": "Fig. 1: Dave",
+          "dave": {
+            "at": "center",
+            "pose": "hold",
+            "face": "blank",
+            "change": {
+              "at": 0.65,
+              "face": "worried"
+            },
+            "holds": "candle"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left-back",
+              "face": "dead"
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "03",
+      "start": 6.653,
+      "end": 11.025,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 1",
+          "fig": "Fig. 2: Rationing",
+          "dave": {
+            "at": "center",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "spoon",
+            "change": {
+              "at": 0.68,
+              "pose": "hold",
+              "face": "smug"
+            }
+          },
+          "things": [
+            {
+              "what": "can",
+              "at": "left",
+              "label": "BEANS",
+              "count": 6,
+              "enter": "drop"
+            },
+            {
+              "what": "clock",
+              "at": "right-air",
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "move": "shake"
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "04",
+      "start": 11.025,
+      "end": 15.397,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 12",
+          "fig": "Fig. 3: Fibre",
+          "dave": {
+            "at": "left",
+            "pose": "eat",
+            "face": "eating",
+            "holds": "doormat",
+            "beard": 1,
+            "change": {
+              "at": 0.62,
+              "pose": "stand",
+              "face": "sad",
+              "holds": null
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WELCOME",
+              "when": [
+                0,
+                0.22
+              ]
+            },
+            {
+              "what": "doormat",
+              "at": "right",
+              "label": "WEL",
+              "size": 0.6,
+              "enter": "pop",
+              "when": [
+                0.22,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "05",
+      "start": 15.397,
+      "end": 19.579,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "candle",
+          "effect": "hearts",
+          "card": "DAY 20",
+          "fig": "Fig. 4: Romance",
+          "dave": {
+            "at": "left",
+            "pose": "hug",
+            "face": "love",
+            "wears": [
+              "tie"
+            ],
+            "beard": 1,
+            "goTo": "center",
+            "goWhen": [
+              0.1,
+              0.45
+            ]
+          },
+          "things": [
+            {
+              "what": "lamp",
+              "at": "right",
+              "size": 1.25,
+              "face": "blank",
+              "says": "...",
+              "saysWhen": [
+                0.6,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "06",
+      "start": 19.579,
+      "end": 23.95,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bedroom",
+          "effect": "confetti",
+          "card": "DAY 31",
+          "fig": "Fig. 5: Democracy",
+          "dave": {
+            "at": "right",
+            "nudge": [
+              -10,
+              -90
+            ],
+            "pose": "stand",
+            "face": "happy",
+            "beard": 2,
+            "size": 0.8,
+            "change": {
+              "at": 0.7,
+              "face": "sad"
+            }
+          },
+          "things": [
+            {
+              "what": "podium",
+              "at": "center"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "center-back",
+              "nudge": [
+                0,
+                -80
+              ],
+              "face": "smug",
+              "move": "hop"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "left",
+              "nudge": [
+                10,
+                -140
+              ],
+              "face": "happy",
+              "move": "sway"
+            },
+            {
+              "what": "dust-bunny",
+              "at": "far-left",
+              "nudge": [
+                90,
+                90
+              ],
+              "face": "crazy",
+              "size": 0.7,
+              "count": 5,
+              "move": "hop",
+              "enter": "rise",
+              "front": true
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "07",
+      "start": 23.95,
+      "end": 28.512,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "kitchen",
+          "card": "DAY 45",
+          "fig": "Fig. 6: Foreign trade",
+          "dave": {
+            "at": "far-left",
+            "pose": "hold",
+            "face": "worried",
+            "holds": "passport",
+            "beard": 2,
+            "nudge": [
+              28,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "flag",
+              "at": "center-back",
+              "label": "FRIDGIA",
+              "enter": "rise",
+              "when": [
+                0.12,
+                1
+              ],
+              "nudge": [
+                10,
+                0
+              ],
+              "size": 0.72
+            },
+            {
+              "what": "fridge",
+              "at": "right",
+              "face": "smug",
+              "label": "BORDER",
+              "says": "PAPERS, PLEASE",
+              "saysWhen": [
+                0.35,
+                1
+              ],
+              "nudge": [
+                70,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "08",
+      "start": 28.512,
+      "end": 32.314,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "light": "alarm",
+          "camera": "shake",
+          "card": "DAY 60",
+          "fig": "Fig. 7: War",
+          "dave": {
+            "at": "right-back",
+            "pose": "cheer",
+            "face": "scared",
+            "wears": [
+              "pot"
+            ],
+            "beard": 2,
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "fridge",
+              "at": "far-left",
+              "nudge": [
+                -60,
+                0
+              ],
+              "face": "angry",
+              "move": "march",
+              "goTo": "left",
+              "goWhen": [
+                0.05,
+                0.6
+              ]
+            },
+            {
+              "what": "sofa",
+              "at": "right",
+              "face": "scared",
+              "front": true,
+              "size": 0.95,
+              "says": "I FOLD",
+              "saysWhen": [
+                0.7,
+                1
+              ],
+              "change": {
+                "at": 0.7,
+                "face": "dead"
+              }
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "09",
+      "start": 32.314,
+      "end": 36.686,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "bathroom",
+          "card": "DAY 77",
+          "fig": "Fig. 8: The kingdom",
+          "dave": {
+            "at": "left",
+            "pose": "cheer",
+            "face": "crazy",
+            "wears": [
+              "crown",
+              "cape"
+            ],
+            "beard": 3
+          },
+          "things": [
+            {
+              "what": "toilet",
+              "at": "right-back",
+              "size": 1.2
+            },
+            {
+              "what": "duck",
+              "at": "right",
+              "face": "blank",
+              "flip": true,
+              "enter": "drop",
+              "when": [
+                0.55,
+                1
+              ],
+              "says": "MY LIEGE",
+              "saysWhen": [
+                0.72,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "10",
+      "start": 36.686,
+      "end": 41.438,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "DAY 90",
+          "fig": "Fig. 9: The instructions",
+          "dave": {
+            "at": "left",
+            "pose": "stand",
+            "face": "happy",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "change": {
+              "at": 0.72,
+              "pose": "shrug",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "center-back",
+              "label": "PULL",
+              "nudge": [
+                30,
+                0
+              ]
+            },
+            {
+              "what": "rescuer",
+              "at": "right",
+              "nudge": [
+                90,
+                0
+              ],
+              "face": "blank",
+              "enter": "from-right",
+              "when": [
+                0.14,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11",
+      "start": 41.438,
+      "end": 45.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "light": "night",
+          "fig": "Fig. 10: See Fig. 1",
+          "dave": {
+            "at": "far-left",
+            "pose": "stand",
+            "face": "smug",
+            "wears": [
+              "crown"
+            ],
+            "beard": 3,
+            "nudge": [
+              60,
+              0
+            ]
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            },
+            {
+              "what": "rescuer",
+              "at": "center",
+              "nudge": [
+                10,
+                0
+              ],
+              "face": "happy",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            }
+          ]
+        }
+      },
+      "motion": {
+        "type": "static"
+      }
+    },
+    {
+      "id": "11-loop",
+      "start": 45.2,
+      "end": 46,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "title": [
+            "LOCKED IN YOUR",
+            "APARTMENT FOR",
+            "90 DAYS?"
+          ],
+          "dave": {
+            "at": "left",
+            "pose": "point",
+            "face": "worried",
+            "move": "shake"
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "right-back",
+              "label": "PULL"
+            }
+          ]
+        },
+        "frozenFrame": 0
+      },
+      "loopBack": true,
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "step": 2
+}

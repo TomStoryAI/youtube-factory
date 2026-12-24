@@ -1,0 +1,686 @@
+{
+  "id": "003",
+  "title": "One Fart Forever",
+  "slug": "one-fart-forever",
+  "sourceScript": "episodes/003-one-fart-forever/script.md",
+  "script": "episodes/003-one-fart-forever/spoken.md",
+  "targetDuration": 31.4,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Question",
+      "scriptLine": "What if you held in one fart forever?",
+      "keywords": [
+        "What if"
+      ],
+      "source": "scene",
+      "durationHint": 2.9,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "title": [
+            "WHAT IF YOU HELD",
+            "IN ONE FART",
+            "FOREVER?"
+          ],
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "move": "shake",
+            "size": 1.05
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "stretch",
+          "at": "+1.75",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Step 2",
+      "scriptLine": "The elevator is full. Dave stays strong.",
+      "keywords": [
+        "The elevator"
+      ],
+      "source": "scene",
+      "durationHint": 2.5,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "fig": "Fig. 1: Discipline",
+          "camera": "push",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "move": "shake",
+            "size": 1.05,
+            "change": {
+              "at": 0.6,
+              "pose": "salute",
+              "face": "strain",
+              "belly": 1
+            }
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank",
+              "change": {
+                "at": 0.72,
+                "face": "worried"
+              }
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank",
+              "says": "LONG RIDE",
+              "saysWhen": [
+                0.1,
+                0.62
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "fart-tiny",
+          "at": "+2.6",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "1 HOUR",
+      "scriptLine": "After one hour, Dave is slightly round.",
+      "keywords": [
+        "After one"
+      ],
+      "source": "scene",
+      "durationHint": 2.5,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "living-room",
+          "card": "1 HOUR",
+          "fig": "Fig. 2: Slightly",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "strain",
+            "nudge": [
+              -60,
+              0
+            ],
+            "belly": 1,
+            "size": 0.95,
+            "change": {
+              "at": 0.55,
+              "belly": 2,
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "cat",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "face": "worried",
+              "change": {
+                "at": 0.6,
+                "face": "scared"
+              }
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "stretch",
+          "at": "+1.3",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "1 DAY",
+      "scriptLine": "After one day, he no longer fits through the door.",
+      "keywords": [
+        "After one"
+      ],
+      "source": "scene",
+      "durationHint": 3.6,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "hallway",
+          "card": "1 DAY",
+          "fig": "Fig. 3: Logistics",
+          "dave": {
+            "at": "left",
+            "pose": "walk",
+            "face": "worried",
+            "belly": 3,
+            "size": 0.8,
+            "goTo": "center",
+            "goWhen": [
+              0.05,
+              0.5
+            ],
+            "change": {
+              "at": 0.62,
+              "pose": "shrug",
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "door",
+              "at": "far-right-back",
+              "nudge": [
+                -20,
+                0
+              ],
+              "label": "EXIT",
+              "says": "NO.",
+              "saysWhen": [
+                0.62,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "sofa-squeak",
+          "at": "+1.7",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "DAY 4",
+      "scriptLine": "On day four, he leaves the ground. The pigeons have questions.",
+      "keywords": [
+        "On day"
+      ],
+      "source": "scene",
+      "durationHint": 3.9,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "sky",
+          "card": "DAY 4",
+          "fig": "Fig. 4: Lift",
+          "dave": {
+            "at": "center",
+            "pose": "hug",
+            "face": "worried",
+            "belly": 4,
+            "size": 0.62,
+            "goTo": "center-high",
+            "goWhen": [
+              0,
+              0.55
+            ],
+            "nudge": [
+              0,
+              225
+            ],
+            "move": "sway",
+            "change": {
+              "at": 0.75,
+              "face": "blank"
+            }
+          },
+          "things": [
+            {
+              "what": "pigeon",
+              "at": "far-left-high",
+              "nudge": [
+                20,
+                60
+              ],
+              "flip": false,
+              "face": "blank",
+              "enter": "from-left",
+              "when": [
+                0.45,
+                1
+              ],
+              "says": "SIR?",
+              "saysWhen": [
+                0.62,
+                1
+              ],
+              "move": "float"
+            },
+            {
+              "what": "pigeon",
+              "at": "far-right-high",
+              "nudge": [
+                -10,
+                190
+              ],
+              "flip": true,
+              "face": "worried",
+              "enter": "from-right",
+              "when": [
+                0.55,
+                1
+              ],
+              "move": "float"
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "whoosh",
+          "at": "+0.4",
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "DAY 9",
+      "scriptLine": "The airport gives him a gate number.",
+      "keywords": [
+        "The airport"
+      ],
+      "source": "scene",
+      "durationHint": 2.5,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "street",
+          "card": "DAY 9",
+          "fig": "Fig. 5: Boarding",
+          "dave": {
+            "at": "left-high",
+            "pose": "salute",
+            "face": "blank",
+            "nudge": [
+              -50,
+              260
+            ],
+            "belly": 4,
+            "size": 0.5,
+            "move": "float"
+          },
+          "things": [
+            {
+              "what": "sign",
+              "at": "right-back",
+              "nudge": [
+                -140,
+                0
+              ],
+              "label": "GATE 4",
+              "size": 0.9
+            },
+            {
+              "what": "official",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                0
+              ],
+              "face": "blank",
+              "says": "GAS OR LIQUIDS?",
+              "saysWhen": [
+                0.5,
+                1
+              ]
+            },
+            {
+              "what": "plane",
+              "at": "right-air",
+              "nudge": [
+                0,
+                0
+              ],
+              "size": 0.6,
+              "enter": "from-right",
+              "when": [
+                0.05,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "ding",
+          "at": "+0.2",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "JUNE",
+      "scriptLine": "By June, Earth has two moons. One of them is sweating.",
+      "keywords": [
+        "By June"
+      ],
+      "source": "scene",
+      "durationHint": 3.9,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "space",
+          "card": "JUNE",
+          "fig": "Fig. 6: Moon, new",
+          "dave": {
+            "at": "right-high",
+            "pose": "hug",
+            "face": "strain",
+            "nudge": [
+              15,
+              80
+            ],
+            "belly": 4,
+            "size": 0.5,
+            "move": "float"
+          },
+          "things": [
+            {
+              "what": "earth",
+              "at": "center",
+              "size": 1.15,
+              "nudge": [
+                -40,
+                40
+              ],
+              "face": "worried"
+            },
+            {
+              "what": "moon",
+              "at": "left-high",
+              "nudge": [
+                -110,
+                20
+              ],
+              "size": 0.75,
+              "face": "smug",
+              "move": "float",
+              "says": "NEW HERE?",
+              "saysWhen": [
+                0.45,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "beat": "Step 8",
+      "scriptLine": "Then Dave sneezes.",
+      "keywords": [
+        "Then Dave"
+      ],
+      "source": "scene",
+      "durationHint": 1.4,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "burst",
+          "camera": "shake",
+          "dave": {
+            "at": "center",
+            "pose": "cheer",
+            "face": "worried",
+            "nudge": [
+              0,
+              60
+            ],
+            "belly": 4,
+            "size": 0.85,
+            "move": "shake",
+            "change": {
+              "at": 0.6,
+              "face": "love",
+              "belly": 0
+            }
+          },
+          "things": [
+            {
+              "what": "gas",
+              "at": "center",
+              "nudge": [
+                0,
+                110
+              ],
+              "size": 1.5,
+              "count": 5,
+              "enter": "pop",
+              "when": [
+                0.61,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "sneeze",
+          "at": "+1.25",
+          "gainDb": -11
+        },
+        {
+          "cue": "fart",
+          "at": "+1.95",
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "Step 9",
+      "scriptLine": "Earth is now the ninth planet. Pluto is furious.",
+      "keywords": [
+        "Earth is"
+      ],
+      "source": "scene",
+      "durationHint": 3.2,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "space",
+          "fig": "Fig. 7: New address",
+          "camera": "shake",
+          "dave": {
+            "at": "left-air",
+            "pose": "cheer",
+            "face": "happy",
+            "nudge": [
+              -40,
+              140
+            ],
+            "size": 0.5,
+            "move": "spin"
+          },
+          "things": [
+            {
+              "what": "gas",
+              "at": "left",
+              "nudge": [
+                -40,
+                -60
+              ],
+              "size": 1.25,
+              "count": 4,
+              "enter": "pop",
+              "when": [
+                0.02,
+                1
+              ],
+              "face": "happy"
+            },
+            {
+              "what": "earth",
+              "at": "left-high",
+              "nudge": [
+                60,
+                200
+              ],
+              "goTo": "right-high",
+              "goWhen": [
+                0.02,
+                0.4
+              ],
+              "size": 1.1,
+              "face": "scared",
+              "front": true
+            },
+            {
+              "what": "moon",
+              "at": "far-right",
+              "nudge": [
+                -30,
+                20
+              ],
+              "size": 0.5,
+              "face": "angry",
+              "enter": "pop",
+              "when": [
+                0.6,
+                1
+              ],
+              "says": "EXCUSE ME",
+              "saysWhen": [
+                0.7,
+                1
+              ],
+              "front": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "whoosh",
+          "at": "+0.1",
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Step 10",
+      "scriptLine": "Ding. It has been eleven seconds. This is not his floor. So...",
+      "keywords": [
+        "Ding It"
+      ],
+      "source": "scene",
+      "durationHint": 4.3,
+      "scene": {
+        "kind": "cartoon",
+        "props": {
+          "set": "elevator",
+          "fig": "Fig. 8: See Fig. 1",
+          "dave": {
+            "at": "center",
+            "pose": "stand",
+            "face": "blank",
+            "size": 1.05,
+            "change": {
+              "at": 0.72,
+              "face": "strain"
+            }
+          },
+          "things": [
+            {
+              "what": "official",
+              "at": "left-back",
+              "nudge": [
+                -90,
+                40
+              ],
+              "face": "blank"
+            },
+            {
+              "what": "rescuer",
+              "at": "right-back",
+              "nudge": [
+                90,
+                40
+              ],
+              "face": "blank",
+              "says": "GOING UP",
+              "saysWhen": [
+                0.5,
+                0.95
+              ]
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "cue": "ding",
+          "at": "+0.5",
+          "gainDb": -13
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/003-one-fart-forever/work/audio/vo/raw.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/003-one-fart-forever/work/audio/sfx",
+    "music": "episodes/003-one-fart-forever/work/audio/music/serious-waltz.mp3"
+  }
+}
