@@ -4,11 +4,14 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import { commentsPaths } from './paths';
 import {
+  buildSuggestCliInvocation,
   buildSystemPrompt,
   type ClaudeRunOutput,
   commentKey,
+  defaultSuggestCliPath,
   parseSuggestions,
   type RunClaude,
+  resolveSuggestCliPath,
   type SuggestionComment,
   suggestComments,
 } from './suggest';
@@ -368,4 +371,110 @@ it('writes a corrupt cache file away safely on read', async () => {
     runClaude: stubRun(() => output([{ key: 'youtube:c1', text: 'Frisch' }])).runClaude,
   });
   expect(result.suggestions['youtube:c1']).toBe('Frisch');
+});
+
+it('defaults suggestions to the DeepSeek model', async () => {
+  const root = tempRoot();
+  const previous = process.env.COMMENTS_SUGGEST_MODEL;
+  delete process.env.COMMENTS_SUGGEST_MODEL;
+  try {
+    const { calls, runClaude } = stubRun(() => output([{ key: 'youtube:c1', text: 'Eins' }]));
+    await suggestComments({
+      channelName: 'Pumper Papst',
+      root,
+      comments: [comments[0]],
+      runClaude,
+    });
+    expect(calls[0].model).toBe('deepseek-flash');
+  } finally {
+    if (previous !== undefined) process.env.COMMENTS_SUGGEST_MODEL = previous;
+  }
+});
+
+it('resolves the suggestion CLI to the DeepSeek wrapper', () => {
+  const home = tempRoot();
+  expect(defaultSuggestCliPath('win32', home)).toBe('deepseek');
+  expect(defaultSuggestCliPath('linux', home)).toBe('deepseek');
+
+  mkdirSync(join(home, '.claude'), { recursive: true });
+  writeFileSync(join(home, '.claude', 'deepseek.ps1'), '# deepseek wrapper\n');
+  const ps1 = join(home, '.claude', 'deepseek.ps1');
+  expect(defaultSuggestCliPath('win32', home)).toBe(ps1);
+  expect(defaultSuggestCliPath('linux', home)).toBe('deepseek');
+
+  expect(
+    resolveSuggestCliPath({
+      cliPath: 'custom',
+      env: { DEEPSEEK_CLI_PATH: 'ds', CLAUDE_CLI_PATH: 'c' },
+      platform: 'linux',
+      home,
+    }),
+  ).toBe('custom');
+  expect(
+    resolveSuggestCliPath({
+      env: { DEEPSEEK_CLI_PATH: 'ds', CLAUDE_CLI_PATH: 'c' },
+      platform: 'linux',
+      home,
+    }),
+  ).toBe('ds');
+  expect(resolveSuggestCliPath({ env: { CLAUDE_CLI_PATH: 'c' }, platform: 'linux', home })).toBe(
+    'c',
+  );
+  expect(resolveSuggestCliPath({ env: {}, platform: 'linux', home })).toBe('deepseek');
+  expect(resolveSuggestCliPath({ env: {}, platform: 'win32', home })).toBe(ps1);
+});
+
+it('builds a deepseek -p invocation with a system prompt file and JSON schema', () => {
+  const posix = buildSuggestCliInvocation({
+    cliPath: '/usr/local/bin/deepseek',
+    model: 'deepseek-flash',
+    systemPromptFile: '/tmp/prompt.txt',
+    platform: 'linux',
+  });
+  expect(posix.command).toBe('/usr/local/bin/deepseek');
+  expect(posix.args).toEqual([
+    '-p',
+    '--output-format',
+    'json',
+    '--model',
+    'deepseek-flash',
+    '--tools=',
+    '--strict-mcp-config',
+    '--no-session-persistence',
+    '--system-prompt-file',
+    '/tmp/prompt.txt',
+    '--json-schema',
+    expect.any(String),
+  ]);
+  const schemaArg = posix.args[posix.args.indexOf('--json-schema') + 1];
+  const schema = JSON.parse(schemaArg) as { required: string[] };
+  expect(schema.required).toEqual(['replies']);
+
+  const exe = buildSuggestCliInvocation({
+    cliPath: 'C:\\tools\\deepseek.exe',
+    model: 'deepseek-flash',
+    systemPromptFile: 'C:\\Temp\\prompt.txt',
+    platform: 'win32',
+  });
+  expect(exe.command).toBe('C:\\tools\\deepseek.exe');
+  expect(exe.args[0]).toBe('-p');
+
+  const ps1 = 'C:\\Users\\fan\\.claude\\deepseek.ps1';
+  const windows = buildSuggestCliInvocation({
+    cliPath: ps1,
+    model: 'deepseek-flash',
+    systemPromptFile: 'C:\\Temp\\prompt.txt',
+    platform: 'win32',
+  });
+  expect(windows.command).toBe('powershell.exe');
+  expect(windows.args.slice(0, 5)).toEqual(['-NoProfile', '-File', ps1, '-p', '--output-format']);
+  expect(windows.args[windows.args.indexOf('--model') + 1]).toBe('deepseek-flash');
+  expect(windows.args[windows.args.indexOf('--system-prompt-file') + 1]).toBe(
+    'C:\\Temp\\prompt.txt',
+  );
+  // PowerShell 5.1 forwards double quotes unescaped to native executables, so the
+  // schema must carry backslash-escaped quotes to survive the wrapper.
+  const escaped = windows.args[windows.args.indexOf('--json-schema') + 1];
+  expect(escaped.replace(/\\"/g, '')).not.toContain('"');
+  expect(escaped.replace(/\\"/g, '"')).toBe(schemaArg);
 });

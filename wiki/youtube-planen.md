@@ -1,0 +1,49 @@
+---
+type: Workflow Rule
+title: YouTube-Videos planen
+description: Ein Video hochladen und zu fester Uhrzeit automatisch veröffentlichen lassen; Einstellung, Prüfung, Fallen.
+tags: [factory, release, youtube, schedule]
+sources:
+  - id: feedback
+    resource: chat:2026-12-24
+  - id: tool
+    resource: repo:packages/platforms/tools/youtube-upload/studio-schedule.mjs
+generated:
+  by: claude-code/deepseek-flash
+  at: "2026-12-24T08:15:00Z"
+status: draft
+---
+
+# YouTube-Videos planen
+
+Wunsch des Menschen: Folgen vorab hochladen und zu fester Uhrzeit starten lassen. Zuerst genutzt bei
+Deep Build Lab 002 (24.12.2026, 13:00).
+
+- **Einstellen:** in `work/upload.json` `"visibility": "scheduled"` und
+  `"publishAt": "2026-12-25T19:00:00+01:00"`. Der Zeitversatz ist Pflicht: `+01:00` im Winter,
+  `+02:00` im Sommer. Danach wie immer `npm run episode:release -- <id>`.
+- **Vorlauf:** mindestens 30 Minuten, sonst bricht das Tool vor dem Upload ab.
+- **Freigabe:** G5 gilt auch hier. Das „go“ muss Folge, Tag und Uhrzeit umfassen.
+- **Schutz:** Das Tool liest Datum, Uhrzeit und Zeitzone aus Studio zurück und klickt nur, wenn alles
+  stimmt. Sonst bleibt das Video als privater Entwurf in Studio.
+- **Prüfen:** In der Studio-Liste steht „Geplant“ mit Datum. oEmbed kann nicht 200 liefern, weil das
+  Video bis zum Start privat ist. Nach dem Start einmal oEmbed prüfen.
+- **„NOT CONFIRMED“ mit „Ausstehend“:** Studio verarbeitet das Video noch. Nicht neu hochladen, sondern
+  nach einer Minute die Studio-Liste erneut lesen; dann steht dort „Geplant“.
+- **Hinweis der Vorabprüfung:** Nach dem Klick auf „Veröffentlichungszeitpunkt festlegen“ kann Studio
+  „Die Vorabprüfung deiner Inhalte läuft noch“ mit „OK“ zeigen; erst nach OK erscheint die Bestätigung
+  („Veröffentlichungszeitpunkt festgelegt …“). Das Tool klickt solche Hinweise („OK“, „Trotzdem
+  veröffentlichen“) jetzt selbst weg (`dismissPrecheckNotice`); beobachtet bei Predigt 011 (24.12.2026).
+- **Geteiltes Chrome (Clanker Studio, Stupid What If):** Vor dem Start prüfen, ob ein anderer `upload.mjs`
+  läuft; das Tool übernimmt sonst dessen Studio-Tab und bricht den Upload ab. Meldet Studio nach dem
+  Kanalwechsel weiter „nicht berechtigt“, merkt sich der alte Tab den vorigen Kanal: neuen Tab über
+  `studio.youtube.com` öffnen und den alten schließen.
+- **Fehler nach dem Klick:** Zuerst in Studio nachsehen. Der Klick kann trotzdem gewirkt haben, ein
+  zweiter Upload wäre ein Duplikat.
+- **Erst nach dem Start:** Kommentar schreiben und anpinnen. `post-release.mjs` bricht vorher ab.
+- **Der Computer darf aus sein:** Den Start übernimmt YouTube.
+- **Zeit ändern:** in Studio beim Video unter „Sichtbarkeit“. Kein zweiter Upload.
+
+Instagram und TikTok kann die Factory noch nicht planen.
+
+Siehe auch [Ein Go für alle Plattformen](/multi-platform-release.md).

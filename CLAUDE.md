@@ -7,6 +7,7 @@
 - Rules live in `.claude/rules/` (`channels.md`, `factory.md`, `git-push.md`, `secrets.md`,
   `wiki.md`); they are loaded by path scope.
 - Project skills: `episode-factory` (channel-neutral episode production with gates G1–G5),
+  `stupid-what-if-episode` (drawn comedy episodes written as data, no animation code),
   `pumper-papst-factory` (Pumper Papst episode rules from script to QA-passing MP4) and
   `pumper-papst-promo` (channel-voice comment promotion). All defer to `wiki/` for learnings.
 - A `PreToolUse` hook (`.claude/hooks/security-audit-gate.mjs`) blocks `git push` until a passed

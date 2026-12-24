@@ -14,6 +14,7 @@ eigenes Wiki:
 * [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md)
 * [Pysio](../channels/pysio/docs/wiki/index.md)
 * [Clanker Studio](../channels/renderbots/docs/wiki/index.md)
+* [Stupid What If](../channels/stupidwhatif/docs/wiki/index.md)
 
 **Sparsam lesen:** Erst diese Seite, dann gezielt nur die Seiten, die du wirklich
 brauchst — siehe [Context und Token sparen](context-und-token-sparen.md). Neues
@@ -39,6 +40,7 @@ Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 ## Release & Plattformen
 
 * [Ein Go für alle Plattformen](multi-platform-release.md) - Ein „go“ gibt YouTube, Instagram und TikTok frei; Links für alle drei berichten
+* [YouTube-Videos planen](youtube-planen.md) - Vorab hochladen, YouTube startet zur festen Uhrzeit; Einstellung, Prüfung, Fallen
 * [TikTok-Release](tiktok-release.md) - QR-Login, Caption nach Upload-Ende, KI-Label, Veröffentlichen und Prüfstatus
 * [Kanal-Automatisierung: YouTube, Instagram & TikTok](channel-automation.md) - Was sich bei Kanal-/Konto-Anlage automatisieren lässt und was nicht (Human-in-the-loop)
 

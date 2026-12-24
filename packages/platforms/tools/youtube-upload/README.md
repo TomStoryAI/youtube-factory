@@ -41,9 +41,26 @@ Create `episodes/<id>-<slug>/work/upload.json` from the filled `upload.md`:
 }
 ```
 
-Supported visibility: `public`, `unlisted`, `private`. Category is verified against the
+Supported visibility: `public`, `unlisted`, `private`, `scheduled`. Category is verified against the
 Studio default (channel default: Comedy); `language` is selected in the Videosprache
 dropdown; `alteredContent: true` sets the AI disclosure to "Ja".
+
+### Schedule a launch
+
+```json
+"visibility": "scheduled",
+"publishAt": "2026-12-25T19:00:00+01:00"
+```
+
+`publishAt` needs an offset and must be at least 30 minutes away. On the "Sichtbarkeit" step the tool
+opens "Veröffentlichungszeitpunkt festlegen", types date and time, reads date, time and time zone back
+and clicks only if all three match; otherwise the upload stays a private draft in Studio. Studio uses
+the computer's time zone and shows its offset in the hint next to "Zeitzone". If Studio shows a
+different offset than the launch day has (around a clock change), the tool stops; set the time in Studio.
+
+A scheduled video is private until launch, so the tool checks the Studio list ("Geplant") instead of
+oEmbed and exits with code 1 if it cannot confirm it. `release.json` gets `visibility: "scheduled"`,
+`publishAt` and `studioRow`. `post-release.mjs` refuses to write before `publishAt`.
 
 ## Run
 

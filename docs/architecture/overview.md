@@ -100,11 +100,11 @@ sequenceDiagram
   participant B as Browser
   participant S as Dashboard server
   participant F as packages/platforms
-  participant C as claude CLI
+  participant C as DeepSeek CLI
   participant P as Platform API
   B->>S: POST /api/comments/suggest { channel, regenerate }
   S->>F: suggestComments(...) — serialized per channel
-  F->>C: claude -p (tool-less, JSON schema, timeout 120 s)
+  F->>C: deepseek -p (deepseek-flash, tool-less, JSON schema, timeout 120 s)
   F-->>S: suggestions + cost (appended to cost.jsonl, cached in suggestions.json)
   B->>S: POST /api/comments/reply { channel, platform, id, text, suggestion }
   S->>F: postCommentReply(...)
@@ -114,6 +114,8 @@ sequenceDiagram
 
 - Suggestions use the channel voice (`content/comments/voice.md`), the channel wiki voice/rules
   and examples from the channel's `docs/wiki/factory/own-comments.md`.
+- The suggestion call runs the DeepSeek CLI (`deepseek -p`, default model `deepseek-flash`;
+  override via `COMMENTS_SUGGEST_MODEL` / `DEEPSEEK_CLI_PATH`).
 - Reply posting requires the channel's own token (YouTube) or account token (Instagram) or a
   logged-in Chrome profile on the channel CDP port (TikTok).
 - Rejected suggestions are appended to the history ledger for feedback.

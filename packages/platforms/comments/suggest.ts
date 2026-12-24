@@ -1,5 +1,7 @@
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { type ChildProcess, spawn } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { commentsVoiceFile } from '../paths';
 import type { CommentPlatform } from '../stats/types';
@@ -39,7 +41,9 @@ export interface SuggestOptions {
   comments: SuggestionComment[];
   regenerateKeys?: string[];
   wikiDir?: string;
+  /** Default: COMMENTS_SUGGEST_MODEL or deepseek-flash. */
   model?: string;
+  /** Override the suggestion CLI; default is the deepseek wrapper (see resolveSuggestCliPath). */
   claudePath?: string;
   runClaude?: RunClaude;
   now?: () => Date;
@@ -61,6 +65,8 @@ export interface ParsedSuggestions {
 
 const MAX_SUGGESTION_CHARS = 220;
 const DEFAULT_TIMEOUT_MS = 120_000;
+const DEFAULT_SUGGEST_MODEL = 'deepseek-flash';
+const WINDOWS_POWERSHELL = 'powershell.exe';
 
 const REPLY_SCHEMA = {
   type: 'object',
@@ -81,6 +87,78 @@ const REPLY_SCHEMA = {
   required: ['replies'],
   additionalProperties: false,
 };
+
+export function defaultSuggestCliPath(
+  platform: NodeJS.Platform = process.platform,
+  home: string = homedir(),
+): string {
+  if (platform === 'win32') {
+    const ps1 = join(home, '.claude', 'deepseek.ps1');
+    if (existsSync(ps1)) return ps1;
+  }
+  return 'deepseek';
+}
+
+export function resolveSuggestCliPath(
+  options: {
+    cliPath?: string;
+    env?: NodeJS.ProcessEnv;
+    platform?: NodeJS.Platform;
+    home?: string;
+  } = {},
+): string {
+  const env = options.env ?? process.env;
+  return (
+    options.cliPath ??
+    env.DEEPSEEK_CLI_PATH ??
+    env.CLAUDE_CLI_PATH ??
+    defaultSuggestCliPath(options.platform, options.home)
+  );
+}
+
+export interface SuggestCliInvocation {
+  command: string;
+  args: string[];
+}
+
+// Windows PowerShell 5.1 wraps arguments containing spaces in quotes but does not escape
+// embedded double quotes when forwarding to a native executable. Backslash-escaped quotes
+// survive the wrapper and are decoded back to plain quotes by the executable.
+function escapePowerShellNativeArg(value: string): string {
+  return value.replace(/"/g, '\\"');
+}
+
+export function buildSuggestCliInvocation(input: {
+  cliPath: string;
+  model: string;
+  systemPromptFile: string;
+  platform?: NodeJS.Platform;
+}): SuggestCliInvocation {
+  const platform = input.platform ?? process.platform;
+  const viaPowerShell = platform === 'win32' && /\.ps1$/i.test(input.cliPath);
+  const schema = JSON.stringify(REPLY_SCHEMA);
+  const args = [
+    '-p',
+    '--output-format',
+    'json',
+    '--model',
+    input.model,
+    '--tools=',
+    '--strict-mcp-config',
+    '--no-session-persistence',
+    '--system-prompt-file',
+    input.systemPromptFile,
+    '--json-schema',
+    viaPowerShell ? escapePowerShellNativeArg(schema) : schema,
+  ];
+  if (viaPowerShell) {
+    return {
+      command: WINDOWS_POWERSHELL,
+      args: ['-NoProfile', '-File', input.cliPath, ...args],
+    };
+  }
+  return { command: input.cliPath, args };
+}
 
 function baseInstructions(channelName: string): string {
   return `Du bist die Stimme des Kanals ${channelName} und antwortest auf Kommentare von Zuschauern unter unseren eigenen Videos.
@@ -249,25 +327,32 @@ function runClaudeCli(args: {
     const env = { ...process.env };
     delete env.CLAUDECODE;
     delete env.CLAUDE_CODE_ENTRYPOINT;
-    const child = spawn(
-      args.claudePath,
-      [
-        '-p',
-        '--output-format',
-        'json',
-        '--model',
-        args.model,
-        '--tools',
-        '',
-        '--strict-mcp-config',
-        '--no-session-persistence',
-        '--system-prompt',
-        args.systemPrompt,
-        '--json-schema',
-        JSON.stringify(REPLY_SCHEMA),
-      ],
-      { env, windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] },
-    );
+    const systemPromptFile = join(tmpdir(), `comments-suggest-${randomUUID()}.txt`);
+    writeFileSync(systemPromptFile, args.systemPrompt, { encoding: 'utf8', mode: 0o600 });
+    const removePromptFile = () => {
+      try {
+        unlinkSync(systemPromptFile);
+      } catch {
+        // best effort cleanup
+      }
+    };
+    const { command, args: cliArgs } = buildSuggestCliInvocation({
+      cliPath: args.claudePath,
+      model: args.model,
+      systemPromptFile,
+    });
+    let child: ChildProcess;
+    try {
+      child = spawn(command, cliArgs, {
+        env,
+        windowsHide: true,
+        stdio: ['pipe', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      removePromptFile();
+      reject(error);
+      return;
+    }
     let stdout = '';
     let stderr = '';
     let settled = false;
@@ -275,28 +360,30 @@ function runClaudeCli(args: {
       if (settled) return;
       settled = true;
       child.kill();
-      reject(new Error('claude CLI timed out'));
+      removePromptFile();
+      reject(new Error('deepseek CLI timed out'));
     }, args.timeoutMs);
     const finish = (fn: () => void) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      removePromptFile();
       fn();
     };
-    child.stdout.on('data', (chunk) => {
+    child.stdout?.on('data', (chunk) => {
       stdout += String(chunk);
     });
-    child.stderr.on('data', (chunk) => {
+    child.stderr?.on('data', (chunk) => {
       stderr += String(chunk);
     });
     child.on('error', (error) => {
-      finish(() => reject(new Error(`claude CLI failed: ${error.message}`)));
+      finish(() => reject(new Error(`deepseek CLI failed: ${error.message}`)));
     });
     child.on('close', (code) => {
       finish(() => {
         if (code !== 0) {
           const detail = (stderr || stdout).trim().slice(0, 500);
-          reject(new Error(`claude CLI failed (${code}): ${detail}`));
+          reject(new Error(`deepseek CLI failed (${code}): ${detail}`));
           return;
         }
         try {
@@ -313,19 +400,19 @@ function runClaudeCli(args: {
             model: typeof outer.model === 'string' && outer.model ? outer.model : args.model,
           });
         } catch {
-          reject(new Error('claude CLI returned invalid JSON'));
+          reject(new Error('deepseek CLI returned invalid JSON'));
         }
       });
     });
-    child.stdin.on('error', () => {});
-    child.stdin.end(args.userInput);
+    child.stdin?.on('error', () => {});
+    child.stdin?.end(args.userInput);
   });
 }
 
 export async function suggestComments(options: SuggestOptions): Promise<SuggestResult> {
   const paths = commentsPaths(options.root ?? '');
   const now = options.now ?? (() => new Date());
-  const model = options.model ?? process.env.COMMENTS_SUGGEST_MODEL ?? 'haiku';
+  const model = options.model ?? process.env.COMMENTS_SUGGEST_MODEL ?? DEFAULT_SUGGEST_MODEL;
   const comments = options.comments;
 
   const cache = readCache(paths.suggestions);
@@ -354,7 +441,7 @@ export async function suggestComments(options: SuggestOptions): Promise<SuggestR
   }
 
   const requestedKeys = toGenerate.map((c) => commentKey(c.platform, c.id));
-  const claudePath = options.claudePath ?? process.env.CLAUDE_CLI_PATH ?? 'claude';
+  const claudePath = resolveSuggestCliPath({ cliPath: options.claudePath });
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const run =
     options.runClaude ??

@@ -5,7 +5,8 @@
  * Usage: node tools/youtube-upload/upload.mjs <episodeId> [--force]
  *
  * Reads:
- *   episodes/<id>-<slug>/work/upload.json   metadata (title, description, tags, ...)
+ *   episodes/<id>-<slug>/work/upload.json   metadata (title, description, tags, ...);
+ *                                           visibility "scheduled" + publishAt = launch later
  *   episodes/<id>-<slug>/final.mp4          video file
  *   content/promo/config.json               ownChannelId
  *   .secrets/youtube-oauth.json             optional; used for API verification
@@ -24,6 +25,8 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
 import { assertYoutubeChannelId, resolveUploadChannel } from '../channel/upload-guard.mjs';
+import { checkMetaVisibility } from './schedule.mjs';
+import { dismissPrecheckNotice, readStudioRow, setSchedule } from './studio-schedule.mjs';
 
 const ROOT = process.cwd();
 let CHANNEL_SLUG;
@@ -136,8 +139,11 @@ for (const key of required) {
   if (meta[key] === undefined || meta[key] === null || meta[key] === '')
     fail(`upload.json missing "${key}"`);
 }
-if (!['public', 'unlisted', 'private'].includes(meta.visibility)) {
-  fail(`unsupported visibility "${meta.visibility}" (supported: public, unlisted, private)`);
+let schedule;
+try {
+  schedule = checkMetaVisibility(meta);
+} catch (error) {
+  fail(error.message);
 }
 if (meta.title.length > 100) fail(`title is ${meta.title.length} chars (max 100)`);
 const description =
@@ -347,13 +353,23 @@ try {
   }
   if (!reachedReview) fail('could not reach Sichtbarkeit step');
 
-  const visibilityName = meta.visibility.toUpperCase();
-  await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`));
-  await page.waitForTimeout(800);
-  const checked = await dlg
-    .locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`)
-    .getAttribute('aria-checked');
-  if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
+  if (schedule) {
+    let seen;
+    try {
+      seen = await setSchedule(page, schedule);
+    } catch (error) {
+      fail(error.message);
+    }
+    console.log(`[schedule] Studio shows ${seen.date} ${seen.time} | ${seen.zone.trim()}`);
+  } else {
+    const visibilityName = meta.visibility.toUpperCase();
+    await clickForce(dlg.locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`));
+    await page.waitForTimeout(800);
+    const checked = await dlg
+      .locator(`tp-yt-paper-radio-button[name="${visibilityName}"]`)
+      .getAttribute('aria-checked');
+    if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
+  }
 
   const linkBefore = await page.evaluate(() => {
     const t = document.querySelector('ytcp-uploads-dialog')?.textContent || '';
@@ -361,7 +377,10 @@ try {
   });
 
   // Publish / save
-  const publishBtn = dlg.locator('button', { hasText: /^(Veröffentlichen|Speichern)$/ }).last();
+  const publishLabel = schedule
+    ? /^\s*Veröffentlichungszeitpunkt festlegen\s*$/
+    : /^(Veröffentlichen|Speichern)$/;
+  const publishBtn = dlg.locator('button', { hasText: publishLabel }).last();
   await clickForce(publishBtn);
   console.log('[publish] clicked, waiting for confirmation...');
 
@@ -371,16 +390,18 @@ try {
   while (Date.now() < pubDeadline) {
     await page.waitForTimeout(1000);
     const body = await page.evaluate(() => document.body.textContent);
-    if (
-      /Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/.test(
-        body,
-      )
-    ) {
+    const done = schedule
+      ? // The second text appears while Studio is still processing the video.
+        /Veröffentlichungszeitpunkt festgelegt|Dein Video wird am .{5,60} auf .öffentlich. gestellt/
+      : /Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/;
+    if (done.test(body)) {
       confirmed = true;
       const m = body.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/);
       if (m) link = m[0];
       break;
     }
+    const notice = await dismissPrecheckNotice(page);
+    if (notice) console.log(`[publish] notice dismissed (${notice.clicked}): ${notice.text}`);
   }
   if (!confirmed) fail('publish confirmation did not appear');
   if (!link) fail('could not determine video link');
@@ -389,17 +410,28 @@ try {
   const cleanUrl = `https://www.youtube.com/shorts/${videoId}`;
   console.log(`[publish] confirmed: ${cleanUrl}`);
 
-  // Verify publicly via oEmbed.
-  const oembedRes = await fetch(
-    `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
-  );
+  // Verify publicly via oEmbed. Scheduled videos are private until launch: read Studio instead.
   let oembedTitle = null;
-  if (oembedRes.ok) {
-    const oembed = await oembedRes.json();
-    oembedTitle = oembed.title;
-    console.log(`[verify] oEmbed 200: "${oembedTitle}" by ${oembed.author_name}`);
+  let studioRow = null;
+  if (schedule) {
+    studioRow = await readStudioRow(page, channelId, videoId);
+    if (studioRow?.visibility === 'Geplant' && studioRow.date.startsWith(schedule.date)) {
+      console.log(`[verify] Studio list: ${JSON.stringify(studioRow)}`);
+    } else {
+      console.error(`[verify] NOT CONFIRMED, check Studio: ${JSON.stringify(studioRow)}`);
+      process.exitCode = 1;
+    }
   } else {
-    console.log(`[verify] oEmbed status ${oembedRes.status} (normal for private videos)`);
+    const oembedRes = await fetch(
+      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
+    );
+    if (oembedRes.ok) {
+      const oembed = await oembedRes.json();
+      oembedTitle = oembed.title;
+      console.log(`[verify] oEmbed 200: "${oembedTitle}" by ${oembed.author_name}`);
+    } else {
+      console.log(`[verify] oEmbed status ${oembedRes.status} (normal for private videos)`);
+    }
   }
 
   // Extra verification via YouTube Data API if the promo OAuth token is present.
@@ -448,6 +480,7 @@ try {
     url: cleanUrl,
     title: meta.title,
     visibility: meta.visibility,
+    ...(schedule ? { publishAt: meta.publishAt, studioRow } : {}),
     channelId,
     releasedAt: new Date().toISOString(),
     oembedTitle,

@@ -44,6 +44,7 @@ settings.
 |---|---|---|
 | `wissens-walter` YouTube | shared Google profile `%TEMP%\gemini-cdp-profile` | 9222 |
 | `wissens-walter` Instagram + TikTok | `<repo>/.chrome-profiles/wissens-walter` | 9230 |
+| `stupidwhatif` YouTube | borrowed from `renderbots` through `youtube.profileOf` (no login of its own) | 9233 |
 | next test channel | `…\.chrome-profiles\<slug>` | 9231+ |
 
 9222–9229 is the Gemini CDP scan range — new channels start at 9230.

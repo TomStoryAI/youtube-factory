@@ -1,5 +1,27 @@
 # Log
 
+## 2026-12-24
+
+**Update** [Trend-Check](/trend-check.md): Stand Zeichentrick und „Was wäre wenn“; Recherche gilt für alle Kanäle vor jeder Folge.
+
+**Update** [YouTube-Videos planen](/youtube-planen.md): Clanker Studio und Stupid What If teilen sich ein
+Chrome. Vor dem Upload auf laufende Uploads prüfen; nach dem Kanalwechsel einen neuen Studio-Tab nehmen.
+
+**Update** [YouTube-Videos planen](/youtube-planen.md): Studio kann nach dem Klick den Hinweis „Die
+Vorabprüfung deiner Inhalte läuft noch“ (OK) zeigen; erst nach OK erscheint die Bestätigung. Das
+Upload-Tool klickt den Hinweis jetzt selbst weg (`dismissPrecheckNotice`, beobachtet bei Predigt 011).
+
+**Update** [YouTube-Videos planen](/youtube-planen.md): „Ausstehend“ heißt noch in Verarbeitung; nach
+einem Fehler erst in Studio nachsehen. Das Upload-Tool erkennt jetzt auch die Meldung „Video wird verarbeitet“.
+
+**Kanal-Anlage** Stupid What If (@stupidwhatif) angelegt, ohne neuen Login: `youtube.profileOf` in
+`channel.json` leiht sich Chrome-Profil und Port eines anderen Kanals
+([Login](../channels/stupidwhatif/docs/wiki/login.md)). Folgen sind dort reine Daten; ein Zeichenbaukasten
+in Remotion macht die Bilder ([Baukasten](../channels/stupidwhatif/docs/wiki/kit.md)).
+
+**Creation** [YouTube-Videos planen](youtube-planen.md): Das Upload-Tool kann jetzt eine feste Startzeit
+setzen (`visibility: "scheduled"` und `publishAt`). Zuerst genutzt bei Deep Build Lab 002.
+
 ## 2026-12-23
 
 **Umbenennung** Render Bots heißt jetzt **Clanker Studio** (@clankerstudio, vom Menschen gewählt). Kanal-ID

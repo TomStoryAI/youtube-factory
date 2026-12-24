@@ -6,6 +6,7 @@ import {
   channelFile,
   expandProfileDir,
   listChannelSlugs,
+  loadChannel,
   newChannelTemplate,
   platformSession,
   REPO_ROOT,
@@ -65,6 +66,18 @@ describe('channel config', () => {
     const tt = platformSession(channel, 'tiktok', {});
     expect(tt.port).toBe(9230);
     expect(tt.account).toBe('wissenswalter');
+  });
+
+  it('reuses the Chrome login of another channel with youtube.profileOf', () => {
+    const borrower = {
+      slug: 'borrower',
+      cdpPort: 9299,
+      youtube: { channelId: 'UCx', useSharedGoogleProfile: false, profileOf: 'renderbots' },
+    };
+    const owner = platformSession(loadChannel('renderbots'), 'youtube', {});
+    const yt = platformSession(borrower, 'youtube', {});
+    expect(yt).toEqual({ port: owner.port, profileDir: owner.profileDir, account: 'UCx' });
+    expect(platformSession(borrower, 'tiktok', {}).port).toBe(9299);
   });
 
   it('finds channels/<slug>/channel.json at the monorepo level', () => {

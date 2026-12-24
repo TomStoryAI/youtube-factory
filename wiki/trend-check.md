@@ -38,3 +38,10 @@ eine Empfehlung geben. **Das Thema des Kanals bleibt dabei gleich.**
   und Opus meist unter 6.000.
 - Der Name „Sculta“ zieht nicht (bestes Short mit dem Namen im Titel: 7.000). Der Größenvergleich
   „953 MB gegen 1,7 MB“ zieht (146.000).
+
+## Stand 2026-12-24: Zeichentrick und „Was wäre wenn“
+
+- Der Mensch hat bestätigt: Recherche gilt **für alle Kanäle, vor jeder neuen Folge**.
+- Es ziehen kurze Clips (18–30 s) mit einem absurden Bild, das man ohne Ton in einer Sekunde versteht,
+  und einem Thema, das jeder kennt. Allgemeine Fragen („alle springen gleichzeitig“) bleiben um 1.200 Views.
+- Zahlen: `channels/stupidwhatif/docs/wiki/what-hits.md`.

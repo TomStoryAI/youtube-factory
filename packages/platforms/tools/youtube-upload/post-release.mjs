@@ -91,6 +91,9 @@ if (!existsSync(releasePath)) fail(`missing ${releasePath} - run the YouTube upl
 const release = JSON.parse(readFileSync(releasePath, 'utf8'));
 const videoId = release.videoId;
 if (!videoId) fail('release.json has no videoId');
+if (!dryRun && release.publishAt && Date.parse(release.publishAt) > Date.now()) {
+  fail(`video is scheduled for ${release.publishAt}; comments work only after it is public`);
+}
 
 const configPath = resolve(episodeDir, 'work', 'post-release.json');
 const config = existsSync(configPath) ? JSON.parse(readFileSync(configPath, 'utf8')) : {};

@@ -165,6 +165,12 @@ export function platformSession(channel, platform, env = process.env) {
   const prefix = { youtube: 'YT', instagram: 'IG', tiktok: 'TT' }[platform];
   if (!prefix) throw new Error(`unknown platform: ${platform}`);
   const block = channel[platform] ?? {};
+  // `profileOf`: this channel hangs on a Google account that is already signed
+  // in elsewhere, so it borrows that channel's Chrome profile and port.
+  if (block.profileOf) {
+    const { port, profileDir } = platformSession(loadChannel(block.profileOf), platform, env);
+    return { port, profileDir, account: block.channelId ?? block.account ?? '' };
+  }
   const isYoutubeShared = platform === 'youtube' && block.useSharedGoogleProfile !== false;
   const port = Number(
     env[`${prefix}_CDP_PORT`] ??
