@@ -66,5 +66,9 @@ status: draft
   Loop-SSIM der Vorschau 0,9911); User-G2: „looks good gief video". Final neu gebaut:
   `episode:timeline -- 005 --force`, `episode:build -- 005 --force`, `qa -- 005` → `final.mp4`
   **48,000 s, 1080×1920, 30 fps, 1440 Frames, 33,4 MB, QA ok, True Loop SSIM 0,9933,
-  −14,7 LUFS, TP −3,6 dBFS**. **Status: G4 offen** — User schaut sich `final.mp4` an;
-  Upload (G5) noch nicht freigegeben.
+  −14,7 LUFS, TP −3,6 dBFS**. **VERÖFFENTLICHT 2026-12-24** (User: „release walter once yuor
+  done"): YouTube https://www.youtube.com/shorts/Gpo6fvpOOOk (public 07:58 UTC,
+  `work/release.json`), Instagram Reel https://www.instagram.com/wissenswalter/reel/DhUucAyoozH/
+  (08:02 UTC, KI-Label an, FB-Crosspost aus); Post-Release-Kommentar mit Link zu 004 gepostet
+  (`UgzY48nHjPTHZWdAFcB4AaABAg`), Anpinnen blockiert weiter durch fehlende Telefonnummer-
+  Bestätigung. Kein TikTok (Kanal hat kein Konto).

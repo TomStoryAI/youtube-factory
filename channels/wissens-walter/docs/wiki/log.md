@@ -2,6 +2,17 @@
 
 ## 2026-12-24
 
+**Episode 005 Redo VERÖFFENTLICHT (YouTube + Instagram)** User: „release walter once yuor done",
+G4+G5 damit freigegeben. YouTube public 07:58 UTC https://www.youtube.com/shorts/Gpo6fvpOOOk
+(videoId `Gpo6fvpOOOk`, API public/uploaded, `work/release.json`); Instagram Reel 08:02 UTC
+https://www.instagram.com/wissenswalter/reel/DhUucAyoozH/ (KI-Label an, FB-Crosspost aus,
+`content/instagram/history.jsonl`). Post-Release-Kommentar mit Link zu 004 gepostet
+(`UgzY48nHjPTHZWdAFcB4AaABAg`); Anpinnen scheitert wie bei 004 an fehlender Telefonnummer-
+Bestätigung. Upload-/Post-Release-Tools liefen aus dem Haupt-Checkout (Secrets + neue
+Scheduling-Skripte des anderen Sessions); `work/upload.json` neu angelegt. Kein TikTok
+(kein Konto). Danach Auftrag: nächste zwei Folgen (006, 007) autonom durch die volle Pipeline
+und für 25./26.12. planen.
+
 **Episode 005 Redo: final.mp4 gebaut, QA ok, True Loop ok — G4 offen** User-G2: „looks good
 gief video". `episode:timeline -- 005 --force` (Caption-Timeline unverändert: 0 / 2,48 / 6,52 /
 11,26 / 16,18 / 21,04 / 26,81 / 31,11 / 36,63 / 42,44 / 47,20 + 0,80 s `10-loop` mit S01
