@@ -10,6 +10,8 @@
     timeStyle: 'short',
   });
   var DASH = '–';
+  // Not a valid channel folder name, so it cannot clash with a channel slug.
+  var ALL = '*';
 
   var updatedEl = document.getElementById('updated');
   var refreshBtn = document.getElementById('refresh');
@@ -718,13 +720,59 @@
     renderPromo(data.promo, errors.promo, caps, channel);
   }
 
+  function renderAllVideos(data) {
+    var nodes = sectionNodes('all-videos');
+    var videos = data.videos || [];
+    hasRendered = true;
+    fatalEl.hidden = true;
+    updatedEl.textContent =
+      'Updated ' +
+      dateTimeFormat.format(new Date(data.generatedAt)) +
+      (data.cached ? ' · cached' : '');
+    nodes.meta.textContent = `${num(videos.length)} public videos`;
+    clear(nodes.body);
+    (data.errors || []).forEach((message) => {
+      nodes.body.append(banner(message, 'warning'));
+    });
+    if (videos.length === 0) {
+      nodes.body.append(el('p', 'empty', 'No public videos yet.'));
+      return;
+    }
+    nodes.body.append(
+      buildTable(
+        [
+          { label: '#', numeric: true },
+          { label: 'Video' },
+          { label: 'Channel' },
+          { label: 'Views', numeric: true },
+          { label: 'Likes', numeric: true },
+          { label: 'Comments', numeric: true },
+          { label: 'Published', numeric: true },
+        ],
+        videos.map((video, index) => [
+          index + 1,
+          externalLink(
+            `https://www.youtube.com/watch?v=${encodeURIComponent(video.videoId)}`,
+            video.title || video.videoId,
+            'title-link',
+          ),
+          video.channelName,
+          el('b', '', num(video.views)),
+          num(video.likes),
+          num(video.comments),
+          formatDate(video.publishedAt),
+        ]),
+      ),
+    );
+  }
+
   function showFatal(message) {
     fatalEl.hidden = false;
     clear(fatalEl);
     fatalEl.append(banner(`Could not load dashboard data: ${message}`, 'error'));
     updatedEl.textContent = 'Update failed';
     if (!hasRendered) {
-      ['comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
+      ['all-videos', 'comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
         renderSectionError(sectionNodes(id), message);
       });
     }
@@ -736,7 +784,10 @@
     var slug = active;
     refreshBtn.disabled = true;
     refreshBtn.textContent = 'Loading…';
-    var url = `/api/stats?channel=${encodeURIComponent(slug)}${refresh ? '&refresh=1' : ''}`;
+    var url =
+      slug === ALL
+        ? `/api/videos${refresh ? '?refresh=1' : ''}`
+        : `/api/stats?channel=${encodeURIComponent(slug)}${refresh ? '&refresh=1' : ''}`;
     fetch(url, { cache: 'no-store' })
       .then((response) => {
         if (!response.ok) {
@@ -751,7 +802,8 @@
       })
       .then((data) => {
         if (seq !== loadSeq || slug !== active) return;
-        render(data, slug);
+        if (slug === ALL) renderAllVideos(data);
+        else render(data, slug);
       })
       .catch((error) => {
         if (seq !== loadSeq || slug !== active) return;
@@ -770,7 +822,7 @@
     costEl.textContent = '';
     updatedEl.textContent = 'Loading…';
     document.getElementById('promo').hidden = false;
-    ['comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
+    ['all-videos', 'comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
       var nodes = sectionNodes(id);
       nodes.meta.textContent = '';
       clear(nodes.body);
@@ -781,7 +833,7 @@
   function buildTabs() {
     var nav = document.getElementById('channel-tabs');
     clear(nav);
-    channels.forEach((channel) => {
+    [{ slug: ALL, name: 'All channels' }].concat(channels).forEach((channel) => {
       var btn = el('button', 'channel-tab', channel.name);
       btn.type = 'button';
       btn.setAttribute('data-slug', channel.slug);
@@ -790,13 +842,15 @@
       });
       nav.append(btn);
     });
-    nav.hidden = channels.length <= 1;
+    nav.hidden = false;
   }
 
   function selectChannel(slug) {
-    var channel = findChannel(slug);
+    var channel = slug === ALL ? { name: 'All channels' } : findChannel(slug);
     if (!channel) return;
     active = slug;
+    document.getElementById('all-videos').hidden = slug !== ALL;
+    document.getElementById('channel-sections').hidden = slug === ALL;
     var nav = document.getElementById('channel-tabs');
     nav.querySelectorAll('.channel-tab').forEach((btn) => {
       var isActive = btn.getAttribute('data-slug') === slug;
@@ -806,7 +860,7 @@
     });
     document.getElementById('channel-title').textContent = `${channel.name} Dashboard`;
     document.title = `${channel.name} Dashboard`;
-    history.replaceState(null, '', `?channel=${encodeURIComponent(slug)}`);
+    history.replaceState(null, '', slug === ALL ? '/' : `?channel=${encodeURIComponent(slug)}`);
     resetSections();
     load(false);
   }
@@ -837,7 +891,7 @@
       }
       buildTabs();
       var requested = new URLSearchParams(location.search).get('channel');
-      var initial = findChannel(requested) ? requested : channels[0].slug;
+      var initial = findChannel(requested) ? requested : ALL;
       selectChannel(initial);
     })
     .catch((error) => {

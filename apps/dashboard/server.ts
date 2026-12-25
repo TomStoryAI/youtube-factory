@@ -18,6 +18,7 @@ import {
   suggestComments,
 } from '@youtube-factory/platforms/comments/suggest';
 import { redactSecrets } from '@youtube-factory/platforms/security/redact';
+import { type AllVideos, collectAllVideos } from '@youtube-factory/platforms/stats/all-videos';
 import { collectDashboard } from '@youtube-factory/platforms/stats/collect';
 import type {
   CommentPlatform,
@@ -29,6 +30,7 @@ export interface DashboardServerOptions {
   channels?: ChannelInfo[];
   channelErrors?: string[];
   collect?: (channel: ChannelInfo) => Promise<DashboardData>;
+  collectVideos?: () => Promise<AllVideos>;
   cacheTtlMs?: number;
   now?: () => number;
   pageHtml?: string;
@@ -238,6 +240,9 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     options.collect ??
     ((channel: ChannelInfo) =>
       collectDashboard({ channel, sharedSecretsDir: options.sharedSecretsDir }));
+  const collectVideos =
+    options.collectVideos ??
+    (() => collectAllVideos({ channels, sharedSecretsDir: options.sharedSecretsDir }));
   const cacheTtlMs = options.cacheTtlMs ?? 60_000;
   const now = options.now ?? (() => Date.now());
   const pageHtml =
@@ -304,6 +309,21 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     });
     pendingCollections.set(channel.slug, task);
     return task;
+  }
+
+  let videosCache: { data: AllVideos; expiresAt: number } | null = null;
+  let pendingVideos: Promise<AllVideos> | null = null;
+
+  async function getVideos(forceRefresh: boolean): Promise<AllVideos & { cached: boolean }> {
+    if (!forceRefresh && videosCache && now() < videosCache.expiresAt) {
+      return { ...videosCache.data, cached: true };
+    }
+    pendingVideos ??= collectVideos().finally(() => {
+      pendingVideos = null;
+    });
+    const data = await pendingVideos;
+    videosCache = { data, expiresAt: now() + cacheTtlMs };
+    return { ...data, cached: false };
   }
 
   function removeFromCache(slug: string, platform: CommentPlatform, id: string): void {
@@ -502,6 +522,21 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         })),
         errors: discovered.errors,
       });
+      return;
+    }
+
+    if (url.pathname === '/api/videos') {
+      if (req.method !== 'GET') {
+        methodNotAllowed(res, 'GET');
+        return;
+      }
+      try {
+        const data = await getVideos(url.searchParams.get('refresh') === '1');
+        sendJson(res, 200, { ...data, errors: data.errors.map(redact) });
+      } catch (error) {
+        const message = redact(error instanceof Error ? error.message : String(error));
+        sendJson(res, 500, { error: message });
+      }
       return;
     }
 

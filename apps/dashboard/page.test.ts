@@ -31,3 +31,9 @@ it('surfaces channel discovery errors and has no stale repo wording', () => {
   expect(js).toContain('No channels configured under channels/');
   expect(js).not.toContain('next to youtube-factory');
 });
+
+it('opens on the list of all channels', () => {
+  expect(html).toContain('id="all-videos"');
+  expect(js).toContain('/api/videos');
+  expect(js).toContain("'All channels'");
+});

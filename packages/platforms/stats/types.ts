@@ -7,6 +7,8 @@ export interface YouTubeStats {
     views: number;
     likes: number;
     comments: number;
+    /** False for private, scheduled and unlisted videos. */
+    isPublic?: boolean;
   }>;
   warnings: string[];
 }
