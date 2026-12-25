@@ -41,6 +41,7 @@ Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 
 * [Ein Go für alle Plattformen](multi-platform-release.md) - Ein „go“ gibt YouTube, Instagram und TikTok frei; Links für alle drei berichten
 * [YouTube-Videos planen](youtube-planen.md) - Vorab hochladen, YouTube startet zur festen Uhrzeit; Einstellung, Prüfung, Fallen
+* [Instagram-Reels planen und Konto einrichten](instagram-planen.md) - Neues Konto, Zuschnitt 9:16, Planen über die Meta Business Suite, KI-Label
 * [TikTok-Release](tiktok-release.md) - QR-Login, Caption nach Upload-Ende, KI-Label, Veröffentlichen und Prüfstatus
 * [Kanal-Automatisierung: YouTube, Instagram & TikTok](channel-automation.md) - Was sich bei Kanal-/Konto-Anlage automatisieren lässt und was nicht (Human-in-the-loop)
 

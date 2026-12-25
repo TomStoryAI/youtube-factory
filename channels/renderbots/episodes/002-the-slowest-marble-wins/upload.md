@@ -28,3 +28,13 @@ Unofficial. Not affiliated with Blender or Anthropic.
 | Altered or synthetic content | Yes |
 | Category | Science & Technology |
 | Visibility | Public, only after the human's "go" for the finished video |
+
+## Instagram Reel
+
+**Caption:**
+> Three AIs each designed a marble run. The slowest marble wins, but it has to reach the cup. #marblerun #blender3d #ai #claude
+
+## TikTok
+
+**Caption:**
+> Three AIs each designed a marble run. The slowest marble wins, but it has to reach the cup. #marblerun #blender3d #ai #claude

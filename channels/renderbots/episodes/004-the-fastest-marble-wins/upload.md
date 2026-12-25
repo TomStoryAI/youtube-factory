@@ -29,3 +29,13 @@ Unofficial. Not affiliated with Blender or Anthropic.
 | Altered or synthetic content | Yes |
 | Category | Science & Technology |
 | Visibility | Scheduled for 2026-12-26T15:00:00+01:00, only after the human's "go" for the finished video |
+
+## Instagram Reel
+
+**Caption:**
+> Yellow, red or blue: pick a marble before the gate opens. 0.01 seconds decide it. Made with AI tools. #marblerun #marblerace #blender3d #ai
+
+## TikTok
+
+**Caption:**
+> Yellow, red or blue: pick a marble before the gate opens. 0.01 seconds decide it. #marblerun #marblerace #blender3d #ai

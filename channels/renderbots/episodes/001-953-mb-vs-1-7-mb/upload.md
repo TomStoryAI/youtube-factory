@@ -31,3 +31,13 @@ Unofficial. Not affiliated with Blender, Sculta or Anthropic.
 | Altered or synthetic content | Yes |
 | Category | Science & Technology |
 | Visibility | Public, only after the human's "go" for the finished video |
+
+## Instagram Reel
+
+**Caption:**
+> Same AI, same marble machine, two tools: Blender (940 MB) and Sculta (1.7 MB). The small one was faster. #blender3d #ai #claude #3dmodeling
+
+## TikTok
+
+**Caption:**
+> Same AI, same marble machine, two tools: Blender (940 MB) and Sculta (1.7 MB). The small one was faster. #blender3d #ai #claude #3dmodeling

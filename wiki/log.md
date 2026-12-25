@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-25
+
+**Creation** [Instagram-Reels planen und Konto einrichten](/instagram-planen.md): Clanker Studio und Deep Build Lab
+sind auf Instagram; geplant wird über die Meta Business Suite, der Uploader stellt jetzt 9:16 ein.
+
 ## 2026-12-24
 
 **Update** [YouTube-Videos planen](/youtube-planen.md): Tägliches Upload-Limit erkennen; die Bestätigung der

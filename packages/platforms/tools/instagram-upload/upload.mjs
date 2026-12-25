@@ -189,6 +189,35 @@ async function reelLinks(page) {
     .evaluateAll((els) => [...new Set(els.map((el) => el.getAttribute('href')).filter(Boolean))]);
 }
 
+/** Instagram preselects a square crop, which cuts off the top and bottom of a 9:16 video. */
+async function selectPortraitCrop(page) {
+  const dialog = page.locator('[role="dialog"]').last();
+  await dialog
+    .locator(
+      'button:has(svg[aria-label="Zuschnitt auswählen"]), button:has(svg[aria-label="Select crop"])',
+    )
+    .first()
+    .click({ force: true });
+  await dialog.getByText('9:16', { exact: true }).first().click({ force: true });
+  // The frame resizes with an animation, so poll until it has settled.
+  let ratio = 0;
+  for (let i = 0; i < 20; i += 1) {
+    await sleep(500);
+    ratio = await dialog
+      .locator('video')
+      .first()
+      .evaluate((video) => {
+        let el = video;
+        while (el && getComputedStyle(el).overflow !== 'hidden') el = el.parentElement;
+        const box = (el ?? video).getBoundingClientRect();
+        return box.width / box.height;
+      });
+    if (Math.abs(ratio - 9 / 16) <= 0.02) break;
+  }
+  if (Math.abs(ratio - 9 / 16) > 0.02) fail(`9:16 crop was not applied (ratio ${ratio})`);
+  console.log('[upload] crop 9:16 selected');
+}
+
 await ensureChrome();
 const browser = await chromium.connectOverCDP(CDP_HTTP);
 const context = browser.contexts()[0] ?? (await browser.newContext());
@@ -283,6 +312,7 @@ try {
     if ((await weiter.count()) > 0) {
       const dialogText = (await page.locator('[role="dialog"]').allInnerTexts()).join(' ');
       if (/Zuschneiden|Crop/i.test(dialogText)) {
+        await selectPortraitCrop(page);
         await weiter.click({ force: true });
         cropReady = true;
         console.log('[upload] crop -> edit');

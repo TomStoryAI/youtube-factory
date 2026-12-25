@@ -27,3 +27,13 @@ Unofficial. Not affiliated with Blender or Anthropic.
 | Altered or synthetic content | Yes |
 | Category | Science & Technology |
 | Visibility | Scheduled for 2026-12-25T15:00:00+01:00, only after the human's "go" for the finished video |
+
+## Instagram Reel
+
+**Caption:**
+> Three AIs stacked Christmas presents without glue. Then the table tilts. Which tower did you pick? #christmas #blender3d #ai #physics
+
+## TikTok
+
+**Caption:**
+> Three AIs stacked Christmas presents without glue. Then the table tilts. Which tower did you pick? #christmas #blender3d #ai #physics

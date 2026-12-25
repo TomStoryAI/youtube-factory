@@ -27,3 +27,13 @@ Unofficial. Not affiliated with Blender, Anthropic or DeepSeek.
 | Altered or synthetic content | Yes |
 | Category | Science & Technology |
 | Visibility | Scheduled for 2026-12-27T15:00:00+01:00, only after the human's "go" for the finished video |
+
+## Instagram Reel
+
+**Caption:**
+> Claude and DeepSeek each built a bridge with the same 40 metres of steel. Which one holds longer? Made with AI tools. #claude #deepseek #ai #engineering
+
+## TikTok
+
+**Caption:**
+> Claude and DeepSeek each built a bridge with the same 40 metres of steel. Which one holds longer? #claude #deepseek #ai #engineering
