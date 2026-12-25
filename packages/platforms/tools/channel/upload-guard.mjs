@@ -92,7 +92,7 @@ export function pickTiktokHandle(handles) {
 
 /**
  * Compares the detected logged-in TikTok handle with the configured account.
- * Throws on a mismatch; warns clearly when the page does not reveal a handle.
+ * Throws on a mismatch and when a configured account cannot be verified.
  */
 export function resolveTiktokAccount({ expected = '', detected = '', warn = console.warn } = {}) {
   const exp = normalizeAccount(expected);
@@ -102,12 +102,11 @@ export function resolveTiktokAccount({ expected = '', detected = '', warn = cons
       `logged-in TikTok account @${det} differs from configured @${exp} — upload aborted`,
     );
   }
-  if (!det) {
-    warn(
-      exp
-        ? `[warn] could not detect the logged-in TikTok account on the page; cannot verify it matches @${exp}`
-        : '[warn] could not detect the logged-in TikTok account on the page',
+  if (exp && !det) {
+    throw new Error(
+      `could not detect the logged-in TikTok account, so it may not be @${exp} — upload aborted`,
     );
   }
+  if (!det) warn('[warn] could not detect the logged-in TikTok account on the page');
   return exp || det;
 }

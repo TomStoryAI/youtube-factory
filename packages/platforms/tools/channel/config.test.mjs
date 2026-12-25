@@ -80,6 +80,31 @@ describe('channel config', () => {
     expect(platformSession(borrower, 'tiktok', {}).port).toBe(9299);
   });
 
+  it('uses the Chrome window of another channel with chromeOf, also when two channels swap', () => {
+    const swapped = {
+      slug: 'deepbuildlab',
+      cdpPort: 9232,
+      tiktok: { account: 'deepbuildlab', chromeOf: 'renderbots' },
+    };
+    const host = loadChannel('renderbots');
+    const tt = platformSession(swapped, 'tiktok', {});
+    expect(tt.port).toBe(host.cdpPort);
+    expect(tt.profileDir).toMatch(/[\\/]renderbots$/);
+    expect(tt.account).toBe('deepbuildlab');
+    expect(platformSession(swapped, 'instagram', {}).port).toBe(9232);
+    expect(platformSession(swapped, 'tiktok', { TT_CDP_PORT: '9999' }).port).toBe(9999);
+  });
+
+  it('keeps the TikTok windows of Clanker Studio and Deep Build Lab apart', () => {
+    const a = platformSession(loadChannel('renderbots'), 'tiktok', {});
+    const b = platformSession(loadChannel('deepbuildlab'), 'tiktok', {});
+    expect(a.account).toBe('clankerstudio');
+    expect(b.account).toBe('deepbuildlab');
+    expect(a.profileDir).toMatch(/[\\/]deepbuildlab$/);
+    expect(b.profileDir).toMatch(/[\\/]renderbots$/);
+    expect(a.port).not.toBe(b.port);
+  });
+
   it('finds channels/<slug>/channel.json at the monorepo level', () => {
     expect(channelFile('wissens-walter')).toMatch(/channels[\\/]wissens-walter[\\/]channel\.json$/);
     expect(listChannelSlugs()).toContain('wissens-walter');

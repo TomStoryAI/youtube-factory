@@ -48,6 +48,6 @@ Deep Build Lab 002 (24.12.2026, 13:00).
 - **Der Computer darf aus sein:** Den Start übernimmt YouTube.
 - **Zeit ändern:** in Studio beim Video unter „Sichtbarkeit“. Kein zweiter Upload.
 
-Instagram: siehe [Instagram-Reels planen](/instagram-planen.md). TikTok kann die Factory noch nicht planen.
+Instagram: siehe [Instagram-Reels planen](/instagram-planen.md). TikTok: siehe [TikTok-Release](/tiktok-release.md).
 
 Siehe auch [Ein Go für alle Plattformen](/multi-platform-release.md).

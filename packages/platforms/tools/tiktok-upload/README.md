@@ -46,6 +46,8 @@ The tool reads the `## TikTok` section of `episodes/<id>-<slug>/upload.md`
 cd channels/<slug>
 node ../../packages/platforms/tools/tiktok-upload/upload.mjs 001 --dry-run
 npm run episode:tiktok -- 001
+# let TikTok publish it later (ISO time with offset, 5-minute steps, at least 30 minutes ahead)
+node ../../packages/platforms/tools/tiktok-upload/upload.mjs 001 --at 2026-12-27T19:00:00+01:00
 ```
 
 What it does:

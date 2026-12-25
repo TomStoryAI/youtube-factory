@@ -85,12 +85,16 @@ describe('TikTok account guards', () => {
     ).toBe('pumperpapst');
   });
 
-  it('warns clearly when the logged-in account cannot be detected', () => {
-    const warn = vi.fn();
-    expect(resolveTiktokAccount({ expected: 'pumperpapst', detected: '', warn })).toBe(
-      'pumperpapst',
+  it('stops when the logged-in account cannot be detected', () => {
+    expect(() => resolveTiktokAccount({ expected: 'pumperpapst', detected: '' })).toThrow(
+      /could not detect.*@pumperpapst/i,
     );
-    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/could not detect.*@pumperpapst/i));
+  });
+
+  it('warns when neither an expected nor a detected account is known', () => {
+    const warn = vi.fn();
+    expect(resolveTiktokAccount({ expected: '', detected: '', warn })).toBe('');
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/could not detect/i));
   });
 });
 

@@ -4,7 +4,8 @@
  * using Playwright over CDP.
  *
  * Usage:
- *   node tools/tiktok-upload/upload.mjs <episodeId> [--dry-run] [--force]
+ *   node tools/tiktok-upload/upload.mjs <episodeId> [--at <ISO time>] [--dry-run] [--force]
+ *     --at 2026-12-26T11:00:00+01:00   let TikTok publish it at that time
  *   node tools/tiktok-upload/upload.mjs --login
  *
  * Reads:
@@ -32,6 +33,7 @@ import {
   resolveTiktokAccount,
   resolveUploadChannel,
 } from '../channel/upload-guard.mjs';
+import { assertSchedule, clearBlockers, parseTiktokSchedule, setSchedule } from './schedule.mjs';
 
 const ROOT = process.cwd();
 let CHANNEL_SLUG;
@@ -53,13 +55,17 @@ const MAX_CAPTION_CHARS = 2200;
 
 const args = process.argv.slice(2);
 const loginOnly = args.includes('--login');
-const episodeArg = args.find((a) => !a.startsWith('--'));
+const atIndex = args.indexOf('--at');
+const publishAt = atIndex === -1 ? undefined : (args[atIndex + 1] ?? '');
+const episodeArg = args.find(
+  (a, i) => !a.startsWith('--') && (atIndex === -1 || i !== atIndex + 1),
+);
 const dryRun = args.includes('--dry-run');
 const force = args.includes('--force');
 
 if (!episodeArg && !loginOnly) {
   console.error(
-    'usage: node tools/tiktok-upload/upload.mjs <episodeId> [--dry-run] [--force]\n' +
+    'usage: node tools/tiktok-upload/upload.mjs <episodeId> [--at <ISO time>] [--dry-run] [--force]\n' +
       '       node tools/tiktok-upload/upload.mjs --login',
   );
   process.exit(1);
@@ -222,6 +228,14 @@ async function checkLoggedIn(page) {
 }
 
 async function detectAccount(page) {
+  // Studio pages often show no profile link, so ask TikTok who is signed in.
+  const username = await page
+    .evaluate(async () => {
+      const res = await fetch('/passport/web/account/info/', { credentials: 'include' });
+      return (await res.json()).data?.username ?? '';
+    })
+    .catch(() => '');
+  if (username) return username;
   const handles = await page
     .evaluate(() => {
       const out = [];
@@ -399,6 +413,32 @@ async function enableAiLabel(page) {
   return false;
 }
 
+/** Text of the Studio list row that carries this caption, or '' if there is none. */
+async function scheduledRow(page, text) {
+  await page.goto('https://www.tiktok.com/tiktokstudio/content', {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  });
+  const start = norm(text).slice(0, 40);
+  for (let i = 0; i < 15; i += 1) {
+    await sleep(2000);
+    const row = await page.evaluate((needle) => {
+      let el = [...document.querySelectorAll('a, span, div')].find(
+        (e) => e.children.length === 0 && (e.textContent || '').includes(needle),
+      );
+      for (let up = 0; el && up < 10; up += 1) {
+        // biome-ignore lint/performance/useDomNodeTextContent: only the text Studio really shows
+        const shown = el.innerText?.replace(/\s+/g, ' ').trim() ?? '';
+        if (/\d{1,2}:\d{2}/.test(shown.replace(needle, ''))) return shown.slice(0, 300);
+        el = el.parentElement;
+      }
+      return '';
+    }, start);
+    if (row) return row;
+  }
+  return '';
+}
+
 async function dismissUploadOverlays(page) {
   // "Automatische Inhaltsprüfungen aktivieren?" -> Abbrechen (don't opt in silently).
   const text = await bodyText(page);
@@ -443,7 +483,19 @@ if ([...caption].length > MAX_CAPTION_CHARS) {
   fail(`TikTok caption is ${[...caption].length} chars (max ${MAX_CAPTION_CHARS})`);
 }
 
+let schedule = null;
+if (publishAt !== undefined) {
+  try {
+    schedule = parseTiktokSchedule(publishAt);
+  } catch (error) {
+    fail(error.message);
+  }
+}
+
 const history = readHistory();
+const scheduled = history.find(
+  (record) => record.kind === 'schedule' && record.episodeId === episodeArg,
+);
 const published = history.find(
   (record) => record.kind === 'publish' && record.episodeId === episodeArg,
 );
@@ -451,13 +503,18 @@ const unresolvedIntent = history.find(
   (record) =>
     record.kind === 'publish-intent' &&
     record.episodeId === episodeArg &&
-    !history.some((r) => r.kind === 'publish' && r.episodeId === episodeArg),
+    !history.some(
+      (r) => (r.kind === 'publish' || r.kind === 'schedule') && r.episodeId === episodeArg,
+    ),
 );
 if (!force) {
   if (published) {
     fail(
       `episode ${episodeArg} already published on TikTok: ${published.permalink || published.videoId} (use --force to post again)`,
     );
+  }
+  if (scheduled) {
+    fail(`episode ${episodeArg} is already scheduled on TikTok for ${scheduled.publishAt}`);
   }
   if (unresolvedIntent) {
     fail(
@@ -476,6 +533,9 @@ const account = TT_SESSION.account || fileAccount;
 console.log(`[meta] episode ${episodeArg} (${slug || 'no-slug'})`);
 console.log(
   `[meta] account ${account ? `@${account}` : '(wird beim Upload erkannt)'} | video ${videoFile} | AI label ON`,
+);
+console.log(
+  `[launch] ${schedule ? `${schedule.dayLabel}, ${schedule.time} (${schedule.zone})` : 'immediately'}`,
 );
 console.log(`[caption:${captionSource}]\n${caption}`);
 if (dryRun) {
@@ -619,19 +679,24 @@ try {
     fail('TikTok caption editor did not appear within 5 minutes');
   })();
 
-  // Caption
-  await captionEditor.click({ force: true });
-  await page.keyboard.press('Control+A').catch(() => {});
-  await page.keyboard.press('Backspace').catch(() => {});
-  await page.keyboard.insertText(caption);
-  await sleep(1500);
-  const actualCaption = await captionEditor
-    .evaluate((el) =>
-      el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement
-        ? el.value
-        : el.textContent,
-    )
-    .catch(() => '');
+  // Caption. Another tab in the same window can take the focus while typing, so retry.
+  let actualCaption = '';
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    await page.bringToFront();
+    await captionEditor.click({ force: true });
+    await page.keyboard.press('Control+A').catch(() => {});
+    await page.keyboard.press('Backspace').catch(() => {});
+    await page.keyboard.insertText(caption);
+    await sleep(1500);
+    actualCaption = await captionEditor
+      .evaluate((el) =>
+        el instanceof HTMLTextAreaElement || el instanceof HTMLInputElement
+          ? el.value
+          : el.textContent,
+      )
+      .catch(() => '');
+    if (norm(actualCaption) === norm(caption)) break;
+  }
   if (norm(actualCaption) !== norm(caption)) {
     fail(
       `caption text in TikTok composer does not match upload.md (got: ${norm(actualCaption).slice(0, 120)})`,
@@ -647,7 +712,16 @@ try {
         'Bitte im TikTok Studio prüfen und das Tool anpassen.',
     );
   }
+  // The first time, TikTok asks to confirm the label; only then does it count.
+  await clearBlockers(page);
+  if (!(await aiLabelState(page)).on) fail('AI label is off again after the pop-ups');
   console.log('[settings] AI label ON');
+
+  if (schedule) {
+    await dismissUploadOverlays(page);
+    await setSchedule(page, schedule);
+    console.log(`[schedule] set and verified: ${schedule.dayLabel}, ${schedule.time}`);
+  }
 
   // Wait for processing, then find the enabled Post button.
   const postButton = await (async () => {
@@ -662,9 +736,9 @@ try {
         fail(`TikTok reported an upload problem: ${text.slice(0, 300)}`);
       }
       const busy = /Wird hochgeladen|Wird verarbeitet|Uploading|Processing/i.test(text);
-      const candidates = page
-        .locator('[data-e2e="post_video_button"], button')
-        .filter({ hasText: /^(Posten|Post|Veröffentlichen|Publish)$/i });
+      const candidates = page.locator('[data-e2e="post_video_button"], button').filter({
+        hasText: schedule ? /^(Planen|Schedule)$/i : /^(Posten|Post|Veröffentlichen|Publish)$/i,
+      });
       const count = await candidates.count().catch(() => 0);
       if (!busy && count > 0) {
         for (let i = 0; i < count; i += 1) {
@@ -685,6 +759,7 @@ try {
     fail('timed out waiting for the enabled Post button');
   })();
 
+  if (schedule) await assertSchedule(page, schedule);
   appendHistory({
     kind: 'publish-intent',
     at: new Date().toISOString(),
@@ -719,7 +794,30 @@ try {
       break;
     }
   }
-  if (!confirmed) fail('timed out waiting for TikTok post confirmation');
+  if (!confirmed) {
+    fail(`timed out waiting for TikTok post confirmation: ${(await bodyText(page)).slice(-400)}`);
+  }
+
+  if (schedule) {
+    // Not public before launch, so the Studio list is the only proof.
+    const row = await scheduledRow(page, caption);
+    appendHistory({
+      kind: 'schedule',
+      at: new Date().toISOString(),
+      episodeId: episodeArg,
+      slug,
+      publishAt: schedule.iso,
+      username: handle || 'unknown',
+      caption,
+      aiGenerated: true,
+      studioRow: row,
+    });
+    if (!row) fail('clicked "Planen", but the video is not in the Studio list; check there first');
+    console.log(`[verify] Studio list: ${row}`);
+    console.log(`[done] scheduled for ${schedule.dayLabel}, ${schedule.time}`);
+    await page.close().catch(() => {});
+    process.exit(0);
+  }
 
   // Resolve the permalink from the page or the profile diff.
   let permalink = '';

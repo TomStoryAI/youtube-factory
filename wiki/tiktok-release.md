@@ -8,11 +8,13 @@ sources:
     resource: repo:packages/platforms/tools/tiktok-upload/upload.mjs
   - id: tiktok-readme
     resource: repo:packages/platforms/tools/tiktok-upload/README.md
+  - id: tiktok-schedule
+    resource: repo:packages/platforms/tools/tiktok-upload/schedule.mjs
   - id: tiktok-config
     resource: repo:channels/pumper-papst/content/tiktok/config.json
 generated:
   by: claude-code/deepseek-flash
-  at: "2026-12-22T11:09:56Z"
+  at: "2026-12-25T19:24:03Z"
 status: draft
 ---
 
@@ -23,7 +25,33 @@ Bibelparodie. Bodybuilding. Predigten.", Profilbild
 `content/channel/pumper-papst-profile.png`, öffentlich). Konfiguration in
 `content/tiktok/config.json`, Publish-Log in `content/tiktok/history.jsonl`.
 
+Clanker Studio (**@clankerstudio**) und Deep Build Lab (**@deepbuildlab**) sind seit 25.12.2026 auch auf TikTok.
+
+## Planen (seit 25.12.2026)
+
+`node ../../packages/platforms/tools/tiktok-upload/upload.mjs 004 --at 2026-12-27T19:00:00+01:00` nutzt TikToks
+eigenen „Zeitplan“. TikTok veröffentlicht selbst, der Computer darf aus sein.
+
+- **Zeit:** nur 5-Minuten-Schritte; unser Tool verlangt 30 Minuten Vorlauf. Zeitversatz ist Pflicht.
+- **Freigabe:** G5 gilt auch hier, für Folge, Tag und Uhrzeit.
+- **Schutz:** Das Tool liest Datum, Uhrzeit, Zeitzone und den Knopf „Planen“ zurück und prüft danach die
+  Studio-Liste. Stimmt etwas nicht, wird nichts gepostet.
+- **Zeit-Rad:** Ein echter Mausklick verschiebt das Rad (20 wurde 23); das Tool klickt deshalb per DOM.
+- **Pop-ups eines neuen Kontos:** Speichern geplanter Videos „Erlauben“, KI-Label „Aktivieren“, automatische
+  Inhaltsprüfung „Abbrechen“, Cookies ablehnen. Bei unbekannten Pop-ups bricht das Tool mit deren Text ab.
+- **Ändern:** in TikTok Studio unter „Beiträge“. Nicht erneut hochladen; `history.jsonl` sperrt Duplikate.
+
 ## Gelernte Fakten
+
+- **Konto prüfen:** Das Tool fragt TikTok vor jedem Upload, wer angemeldet ist, und bricht ab, wenn es ein
+  anderes Konto ist oder keines erkennbar ist. Anlass: Clanker war im Fenster von Deep Build Lab angemeldet.
+- **Vertauschte Fenster:** `tiktok.chromeOf` in `channel.json` nennt den Kanal, in dessen Chrome das
+  TikTok-Konto angemeldet ist. Clanker Studio und Deep Build Lab sind so getauscht.
+- **QR-Anmeldung:** Dem Menschen nie Ports nennen, sondern das Konto groß auf die Seite schreiben.
+- **Login-Tool nicht abbrechen:** Das beendet auch das Chrome-Fenster, das es gestartet hat, samt fremder Tabs.
+- **Zwei Sessions in einem Fenster:** Der andere Tab kann den Fokus nehmen, dann bleibt die Beschreibung leer.
+  Das Tool holt seinen Tab nach vorn und versucht es bis zu viermal.
+- **Profil:** Biografie höchstens 80 Zeichen; der Anzeigename ist nach einer Änderung 7 Tage gesperrt.
 
 - **Web-Registrierung blockiert:** Nach dem Geburtsdatum verlangt TikTok
   „Fahre bitte aus Sicherheitsgründen bei der TikTok-App fort." Ein neues Konto

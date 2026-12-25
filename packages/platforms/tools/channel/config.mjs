@@ -171,12 +171,15 @@ export function platformSession(channel, platform, env = process.env) {
     const { port, profileDir } = platformSession(loadChannel(block.profileOf), platform, env);
     return { port, profileDir, account: block.channelId ?? block.account ?? '' };
   }
+  // `chromeOf`: only this platform's login lives in the Chrome window of another
+  // channel. Not followed further, so two channels can swap windows.
+  const home = block.chromeOf ? loadChannel(block.chromeOf) : channel;
   const isYoutubeShared = platform === 'youtube' && block.useSharedGoogleProfile !== false;
   const port = Number(
     env[`${prefix}_CDP_PORT`] ??
       (isYoutubeShared ? (channel.youtube?.cdpPort ?? 9222) : undefined) ??
       block.cdpPort ??
-      channel.cdpPort ??
+      home.cdpPort ??
       9222,
   );
   const rawProfileDir =
@@ -185,8 +188,8 @@ export function platformSession(channel, platform, env = process.env) {
       ? (channel.youtube?.profileDir ?? join(tmpdir(), 'gemini-cdp-profile'))
       : undefined) ??
     block.profileDir ??
-    channel.profileDir ??
-    join(profileRoot(), channel.slug);
+    home.profileDir ??
+    join(profileRoot(), home.slug);
   const profileDir = expandProfileDir(rawProfileDir, { env });
   const account =
     platform === 'instagram'

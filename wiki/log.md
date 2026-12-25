@@ -2,6 +2,9 @@
 
 ## 2026-12-25
 
+**Update** [TikTok-Release](/tiktok-release.md): Planen über TikToks eigenen Zeitplan (`--at`), Konto-Prüfung vor
+jedem Upload, `chromeOf` für vertauschte Fenster. Clanker Studio und Deep Build Lab sind auf TikTok.
+
 **Creation** [Instagram-Reels planen und Konto einrichten](/instagram-planen.md): Clanker Studio und Deep Build Lab
 sind auf Instagram; geplant wird über die Meta Business Suite, der Uploader stellt jetzt 9:16 ein.
 

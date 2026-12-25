@@ -18,7 +18,8 @@
   },
   "tiktok": {
     "account": "clankerstudio",
-    "status": "todo"
+    "chromeOf": "deepbuildlab",
+    "status": "done"
   },
   "assets": {
     "avatar": "channels/renderbots/assets/avatar.png",

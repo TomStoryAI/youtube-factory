@@ -20,7 +20,8 @@
   },
   "tiktok": {
     "account": "deepbuildlab",
-    "status": "todo"
+    "chromeOf": "renderbots",
+    "status": "done"
   },
   "assets": {
     "avatar": "channels/deepbuildlab/assets/avatar.png",
