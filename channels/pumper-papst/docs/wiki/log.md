@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-25
+
+**Release** Predigt 012 ist auf Wunsch des Menschen auch auf TikTok geplant: 26.12.2026, 13:00, gleichzeitig mit
+YouTube (in der Studio-Liste bestätigt). TikTok ist damit planbar: [TikTok-Release](../../../../wiki/tiktok-release.md).
+
 ## 2026-12-24
 
 **Release** Predigt 011 „Adam und der erste Cheat Day" auf allen drei Plattformen

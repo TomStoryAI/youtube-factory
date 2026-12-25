@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-25
+
+**Release** Start auf TikTok (@deepbuildlab), Freigabe und Zeiten vom Menschen. 001 ist öffentlich:
+https://www.tiktok.com/@deepbuildlab/video/7723324044308729110. In TikTok geplant: 002 am 26.12. um 12:00,
+003 am 26.12. um 21:00, 004 am 27.12. um 19:00, 005 am 28.12. um 19:00. Bild und Biografie sind gesetzt, der
+Anzeigename ist bis 01.01.2027 gesperrt. Anleitung: [TikTok-Release](../../../../wiki/tiktok-release.md).
+
 ## 2026-12-24
 
 **Release** Folgen 003, 004 und 005 vom Menschen freigegeben, hochgeladen und in Studio als „Geplant“

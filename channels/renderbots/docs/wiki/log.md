@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-25
+
+**Release** Start auf TikTok (@clankerstudio), Freigabe und Zeiten vom Menschen. 001 ist öffentlich:
+https://www.tiktok.com/@clankerstudio/video/7723321883604667670. In TikTok geplant: 002 am 26.12. um 11:00,
+003 am 26.12. um 20:00, 004 am 27.12. um 15:00, 005 am 28.12. um 15:00. Bild und Biografie sind gesetzt, der
+Anzeigename ist bis 01.01.2027 gesperrt. Anleitung: [TikTok-Release](../../../../wiki/tiktok-release.md).
+
 ## 2026-12-24
 
 **Release** Folgen 003, 004 und 005 hochgeladen und geplant (Freigabe des Menschen: „yes schedule fo 15:00“),
