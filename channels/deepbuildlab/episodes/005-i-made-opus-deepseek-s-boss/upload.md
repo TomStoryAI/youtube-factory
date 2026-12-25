@@ -36,7 +36,7 @@ The launcher for the second terminal: https://github.com/TomStoryAI/agent-tools.
 ## Instagram Reel
 
 **Caption:**
-> Opus gives the orders, DeepSeek builds. Same score, less than half the price, twice as slow. #agenticcoding #claudecode #coding #devtools #ai
+> Opus gives the orders, DeepSeek builds. Same score, less than half the price, twice as slow. Made with AI tools. #agenticcoding #claudecode #coding #devtools #ai
 
 ## TikTok
 

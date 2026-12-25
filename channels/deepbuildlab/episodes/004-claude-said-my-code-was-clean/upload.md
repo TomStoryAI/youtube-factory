@@ -35,7 +35,7 @@ The prompt to copy: "Report only real bugs: a concrete input that gives a wrong 
 ## Instagram Reel
 
 **Caption:**
-> Same code, same request, different answer. An AI review won't tell you when to stop. #agenticcoding #claudecode #coding #devtools #ai
+> Same code, same request, different answer. An AI review won't tell you when to stop. Made with AI tools. #agenticcoding #claudecode #coding #devtools #ai
 
 ## TikTok
 
