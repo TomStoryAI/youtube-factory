@@ -1,0 +1,235 @@
+{
+  "id": "003",
+  "title": "The Mouse Stole the Cherry! 🍒 Then the Cake Opened",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/01-steps.mp3",
+          "at": 0.05,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/02-mousey.mp3",
+          "at": 1.35,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/03-steps.mp3",
+          "at": 1.85,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.9,
+      "end": 5.3,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/04-boing.mp3",
+          "at": 2.9,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/05-boing.mp3",
+          "at": 3.9,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/06-squish.mp3",
+          "at": 4.35,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.3,
+      "end": 8.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/07-pop.mp3",
+          "at": 5.3,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/08-slidedown.mp3",
+          "at": 5.8,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/09-squish.mp3",
+          "at": 6.6,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/10-steps.mp3",
+          "at": 7.05,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 8.4,
+      "end": 9.6,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/11-growl.mp3",
+          "at": 8.5,
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 9.6,
+      "end": 13.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/12-party.mp3",
+          "at": 9.6,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/13-blower.mp3",
+          "at": 10.6,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/14-gasp.mp3",
+          "at": 11.4,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/15-ding.mp3",
+          "at": 12,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/16-meow.mp3",
+          "at": 12.6,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 13.2,
+      "end": 17.8,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/17-blower.mp3",
+          "at": 13.3,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/18-boing.mp3",
+          "at": 14.4,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/19-boing.mp3",
+          "at": 15.4,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/20-gull.mp3",
+          "at": 16.4,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/21-blower.mp3",
+          "at": 17,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17.8,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-mouse-stole-the-cherry/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/22-whoosh.mp3",
+          "at": 17.8,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/23-thud.mp3",
+          "at": 18.5,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/24-boing.mp3",
+          "at": 19,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/25-pop.mp3",
+          "at": 20.1,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/26-slidedown.mp3",
+          "at": 20.95,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/27-mousey.mp3",
+          "at": 21.65,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/28-steps.mp3",
+          "at": 22,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-mouse-stole-the-cherry/work/audio/sfx/29-steps.mp3",
+          "at": 23.2,
+          "gainDb": -11
+        }
+      ]
+    }
+  ]
+}

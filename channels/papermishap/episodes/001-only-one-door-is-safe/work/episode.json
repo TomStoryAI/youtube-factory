@@ -1,0 +1,219 @@
+{
+  "id": "001",
+  "title": "A, B or C? Only One Door Is Safe 🚪",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/001-only-one-door-is-safe/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/01-growl.mp3",
+          "at": 0.15,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/02-tick.mp3",
+          "at": 0.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/03-tick.mp3",
+          "at": 1.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/04-tick.mp3",
+          "at": 2.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/05-ding.mp3",
+          "at": 3.65,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.9,
+      "end": 7.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/06-steps.mp3",
+          "at": 3.9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/07-creak.mp3",
+          "at": 4.9,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/08-shimmer.mp3",
+          "at": 5.4,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/09-splat.mp3",
+          "at": 6.08,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/10-uhoh.mp3",
+          "at": 6.35,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/11-pop.mp3",
+          "at": 7.35,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7.9,
+      "end": 11,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/12-steps.mp3",
+          "at": 7.9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/13-creak.mp3",
+          "at": 9,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/14-shimmer.mp3",
+          "at": 9.4,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/15-train.mp3",
+          "at": 9.8,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/16-thud.mp3",
+          "at": 10.45,
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 11,
+      "end": 13.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/17-slidedown.mp3",
+          "at": 11,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/18-pop.mp3",
+          "at": 12.75,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 13.4,
+      "end": 19.8,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/19-steps.mp3",
+          "at": 13.4,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/20-creak.mp3",
+          "at": 14.4,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/21-growl.mp3",
+          "at": 15.4,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/22-tick.mp3",
+          "at": 16.7,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/23-snore.mp3",
+          "at": 17.05,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/24-bark.mp3",
+          "at": 18.1,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/25-tada.mp3",
+          "at": 18.7,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 19.8,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-only-one-door-is-safe/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/26-steps.mp3",
+          "at": 20,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/27-whoosh.mp3",
+          "at": 21.8,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-only-one-door-is-safe/work/audio/sfx/28-ding.mp3",
+          "at": 23.3,
+          "gainDb": -12
+        }
+      ]
+    }
+  ]
+}

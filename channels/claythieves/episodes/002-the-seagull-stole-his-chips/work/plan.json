@@ -1,0 +1,227 @@
+{
+  "id": "002",
+  "title": "The Seagull Stole His Chips! 🍟 Big Mistake",
+  "slug": "the-seagull-stole-his-chips",
+  "sourceScript": "episodes/002-the-seagull-stole-his-chips/script.md",
+  "script": "episodes/002-the-seagull-stole-his-chips/script.md",
+  "targetDuration": 22,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Lunch",
+      "scriptLine": "A cat eats chips on a bench, a seagull lands.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.6,
+      "sfx": [
+        {
+          "cue": "01-whoosh",
+          "at": "+0.05",
+          "gainDb": -10
+        },
+        {
+          "cue": "02-splat",
+          "at": "+0.70",
+          "gainDb": -8
+        },
+        {
+          "cue": "03-gull",
+          "at": "+1.40",
+          "gainDb": -7
+        },
+        {
+          "cue": "04-steps",
+          "at": "+2.35",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Staring",
+      "scriptLine": "The cat looks at the gull, the gull looks at the chips.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2,
+      "sfx": [
+        {
+          "cue": "05-uhoh",
+          "at": "+0.40",
+          "gainDb": -9
+        },
+        {
+          "cue": "06-steps",
+          "at": "+0.85",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "The theft",
+      "scriptLine": "The gull takes the whole bag and flies off.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5,
+      "sfx": [
+        {
+          "cue": "07-squish",
+          "at": "+0.00",
+          "gainDb": -3
+        },
+        {
+          "cue": "08-hiccat",
+          "at": "+0.15",
+          "gainDb": -5
+        },
+        {
+          "cue": "09-whoosh",
+          "at": "+1.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "10-meow",
+          "at": "+1.80",
+          "gainDb": -8
+        },
+        {
+          "cue": "11-slideup",
+          "at": "+2.40",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Proud",
+      "scriptLine": "High up it enjoys the moment.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.1,
+      "sfx": [
+        {
+          "cue": "12-shimmer",
+          "at": "+0.30",
+          "gainDb": -10
+        },
+        {
+          "cue": "13-wind",
+          "at": "+1.60",
+          "gainDb": -7
+        },
+        {
+          "cue": "14-biggull",
+          "at": "+2.50",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Payback",
+      "scriptLine": "A bigger gull steals the gull.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2,
+      "sfx": [
+        {
+          "cue": "15-splat",
+          "at": "+0.00",
+          "gainDb": -1
+        },
+        {
+          "cue": "16-gull",
+          "at": "+0.30",
+          "gainDb": -6
+        },
+        {
+          "cue": "17-wind",
+          "at": "+1.70",
+          "gainDb": -5
+        },
+        {
+          "cue": "18-hugegull",
+          "at": "+2.50",
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Bigger",
+      "scriptLine": "A huge one steals both.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.9,
+      "sfx": [
+        {
+          "cue": "19-thud",
+          "at": "+0.00",
+          "gainDb": 0
+        },
+        {
+          "cue": "20-gull",
+          "at": "+0.50",
+          "gainDb": -10
+        },
+        {
+          "cue": "21-whoosh",
+          "at": "+1.10",
+          "gainDb": -5
+        },
+        {
+          "cue": "22-slidedown",
+          "at": "+1.90",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Lunch again",
+      "scriptLine": "The chips fall back into the cat's paws.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.7,
+      "sfx": [
+        {
+          "cue": "23-squish",
+          "at": "+0.00",
+          "gainDb": -3
+        },
+        {
+          "cue": "24-ding",
+          "at": "+0.70",
+          "gainDb": -9
+        },
+        {
+          "cue": "25-munch",
+          "at": "+1.80",
+          "gainDb": -7
+        },
+        {
+          "cue": "26-munch",
+          "at": "+3.20",
+          "gainDb": -7
+        },
+        {
+          "cue": "27-whoosh",
+          "at": "+3.90",
+          "gainDb": -10
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/002-the-seagull-stole-his-chips/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/002-the-seagull-stole-his-chips/work/audio/sfx"
+  }
+}

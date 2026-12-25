@@ -1,0 +1,28 @@
+{
+  "slug": "claythieves",
+  "name": "Clay Thieves",
+  "handle": "@claythieves",
+  "tagline": "Tiny crimes. Instant payback.",
+  "bio": "Tiny clay animals, tiny crimes, instant payback.",
+  "description": "A raccoon, a gull and a mouse steal small things from a cat who has seen it all. Every theft goes wrong within seconds. Short, silent stories in clay style. No words, any language. Pictures, animation and sounds are made with computer graphics and AI tools.",
+  "cdpPort": 9237,
+  "youtube": {
+    "channelId": "UC-cs2SWxXvU-okNODnhimSQ",
+    "handle": "@claythieves",
+    "useSharedGoogleProfile": false,
+    "profileOf": "renderbots",
+    "status": "ready"
+  },
+  "instagram": {
+    "account": "claythieves",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "claythieves",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/claythieves/assets/avatar.png",
+    "banner": "channels/claythieves/assets/banner.png"
+  }
+}

@@ -1,0 +1,627 @@
+{
+ "films": [
+  {
+   "id": "001",
+   "title": "The Wolf Opens Wide 🐺🐑 Wait For The Fold",
+   "slug": "the-wolf-opens-wide",
+   "seconds": 20,
+   "tags": [
+    "wolf",
+    "sheep",
+    "dentist",
+    "scared of the dentist",
+    "paper animation",
+    "unfold",
+    "paper art",
+    "plot twist",
+    "silent animation",
+    "funny animation",
+    "wait for it",
+    "cartoon",
+    "comedy shorts",
+    "animated shorts",
+    "loop animation"
+   ],
+   "tune": {
+    "bars": 10,
+    "beats": 3,
+    "chords": [
+     "9m",
+     "4",
+     "9m",
+     "2m",
+     "5",
+     "0",
+     "4",
+     "9m"
+    ],
+    "instrument": "pluck",
+    "seed": 11,
+    "quiet": [
+     [
+      2,
+      3.4
+     ],
+     [
+      6.6,
+      8
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Cover",
+     "A wolf's jaws snap at a frightened sheep."
+    ],
+    [
+     2.2,
+     "Fold 1",
+     "The page opens: he sits in a dentist's chair and the sheep is the dentist."
+    ],
+    [
+     6.8,
+     "Fold 2",
+     "Below is the waiting room with thirty nervous wolves."
+    ],
+    [
+     9.6,
+     "Next, please",
+     "The helper opens the door with a very large drill."
+    ],
+    [
+     12,
+     "Not me",
+     "All the wolves point at the same poor wolf."
+    ],
+    [
+     15.8,
+     "Closing",
+     "Everything folds back into the first picture."
+    ]
+   ],
+   "cues": [
+    [
+     0.5,
+     "bonk",
+     -9
+    ],
+    [
+     1.35,
+     "bonk",
+     -10
+    ],
+    [
+     2.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     3.25,
+     "flap",
+     -3
+    ],
+    [
+     3.6,
+     "hit",
+     -4
+    ],
+    [
+     4.3,
+     "drill",
+     -11,
+     1.3
+    ],
+    [
+     5.7,
+     "mousey",
+     -13
+    ],
+    [
+     6.8,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     7.85,
+     "flap",
+     -3
+    ],
+    [
+     8.2,
+     "chatter",
+     -10,
+     1.2
+    ],
+    [
+     9.6,
+     "creak",
+     -6
+    ],
+    [
+     9.95,
+     "gasp",
+     -4
+    ],
+    [
+     10.5,
+     "drill",
+     -8,
+     1.2
+    ],
+    [
+     12.0,
+     "pops",
+     -7,
+     0.8
+    ],
+    [
+     12.9,
+     "slidedown",
+     -11
+    ],
+    [
+     14.0,
+     "chatter",
+     -10,
+     1.0
+    ],
+    [
+     15.0,
+     "knock",
+     -8
+    ],
+    [
+     15.8,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     16.7,
+     "flap",
+     -3
+    ],
+    [
+     17.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     18.1,
+     "flap",
+     -3
+    ],
+    [
+     18.4,
+     "uhoh",
+     -9
+    ],
+    [
+     19.4,
+     "bonk",
+     -9
+    ]
+   ],
+   "publishAt": null,
+   "description": "It looks like the end for this sheep. Then the paper unfolds.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #funny #wolf #dentist"
+  },
+  {
+   "id": "002",
+   "title": "There's a Ghost Over His Bed 👻 Look Closer",
+   "slug": "ghost-over-his-bed",
+   "seconds": 20,
+   "tags": [
+    "ghost",
+    "cute ghost",
+    "spooky",
+    "scary story",
+    "paper animation",
+    "unfold",
+    "paper art",
+    "plot twist",
+    "silent animation",
+    "funny animation",
+    "wait for it",
+    "cartoon",
+    "comedy shorts",
+    "animated shorts",
+    "loop animation"
+   ],
+   "tune": {
+    "bars": 10,
+    "beats": 3,
+    "chords": [
+     "4m",
+     "0",
+     "9m",
+     "11"
+    ],
+    "instrument": "pluck",
+    "key": -2,
+    "seed": 23,
+    "quiet": [
+     [
+      2,
+      3.4
+     ],
+     [
+      7.2,
+      8.6
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Cover",
+     "A big ghost hangs over a child's bed."
+    ],
+    [
+     2.2,
+     "Fold 1",
+     "It is a bedsheet on a line; a small ghost is doing the laundry."
+    ],
+    [
+     5,
+     "Hello",
+     "The child waves, the ghost jumps with fright."
+    ],
+    [
+     7.4,
+     "Fold 2",
+     "In the attic his family reads a scary story."
+    ],
+    [
+     11,
+     "The page",
+     "The monster in the book is a smiling child."
+    ],
+    [
+     15.8,
+     "Closing",
+     "Everything folds back into the first picture."
+    ]
+   ],
+   "cues": [
+    [
+     0.1,
+     "wail",
+     -8
+    ],
+    [
+     1.2,
+     "wind",
+     -8,
+     1.0
+    ],
+    [
+     2.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     3.25,
+     "flap",
+     -3
+    ],
+    [
+     3.6,
+     "hit",
+     -4
+    ],
+    [
+     4.3,
+     "squeak",
+     -12
+    ],
+    [
+     5.0,
+     "pop",
+     -6
+    ],
+    [
+     5.4,
+     "boing",
+     -7
+    ],
+    [
+     5.95,
+     "squeals",
+     -9,
+     0.8
+    ],
+    [
+     6.5,
+     "tick",
+     -5
+    ],
+    [
+     7.4,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     8.45,
+     "flap",
+     -3
+    ],
+    [
+     9.0,
+     "wind",
+     -10,
+     1.4
+    ],
+    [
+     10.1,
+     "sigh",
+     -8
+    ],
+    [
+     11.0,
+     "page",
+     -4
+    ],
+    [
+     11.5,
+     "squeals",
+     -6
+    ],
+    [
+     12.8,
+     "chatter",
+     -11,
+     1.0
+    ],
+    [
+     13.9,
+     "mousey",
+     -12
+    ],
+    [
+     15.2,
+     "page",
+     -6
+    ],
+    [
+     15.8,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     16.7,
+     "flap",
+     -3
+    ],
+    [
+     17.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     18.1,
+     "flap",
+     -3
+    ],
+    [
+     18.7,
+     "wail",
+     -9
+    ]
+   ],
+   "publishAt": "2026-12-26T17:00:00+01:00",
+   "description": "Something white is hanging over his bed. Unfold it and find out who is really scared.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #ghost #funny #plottwist"
+  },
+  {
+   "id": "003",
+   "title": "The Shark Only Wanted One Thing 🦈",
+   "slug": "the-shark-only-wanted-one-thing",
+   "seconds": 20,
+   "tags": [
+    "shark",
+    "funny shark",
+    "beach",
+    "ocean",
+    "sad shark",
+    "paper animation",
+    "unfold",
+    "paper art",
+    "plot twist",
+    "silent animation",
+    "funny animation",
+    "wait for it",
+    "cartoon",
+    "comedy shorts",
+    "animated shorts",
+    "loop animation"
+   ],
+   "tune": {
+    "bars": 10,
+    "beats": 4,
+    "chords": [
+     "2m",
+     "7",
+     "0",
+     "9m"
+    ],
+    "instrument": "marimba",
+    "key": 2,
+    "seed": 37,
+    "quiet": [
+     [
+      2,
+      3.4
+     ],
+     [
+      6.8,
+      8.2
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Cover",
+     "A fin rises behind a swimmer."
+    ],
+    [
+     2.2,
+     "Fold 1",
+     "Under water: the shark is carrying his lost swimming ring."
+    ],
+    [
+     7,
+     "Fold 2",
+     "Above is the beach."
+    ],
+    [
+     9.2,
+     "Everybody runs",
+     "The beach empties in a second."
+    ],
+    [
+     11.7,
+     "Alone",
+     "The shark sits on a towel, sheds one tear and then enjoys his ice cream."
+    ],
+    [
+     15.8,
+     "Closing",
+     "Everything folds back into the first picture."
+    ]
+   ],
+   "cues": [
+    [
+     0.2,
+     "splash",
+     -10
+    ],
+    [
+     1.2,
+     "splash",
+     -11
+    ],
+    [
+     2.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     3.25,
+     "flap",
+     -3
+    ],
+    [
+     3.6,
+     "hit",
+     -4
+    ],
+    [
+     4.4,
+     "bubbles",
+     -8,
+     1.2
+    ],
+    [
+     5.6,
+     "squeak",
+     -10
+    ],
+    [
+     7.0,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     8.05,
+     "flap",
+     -3
+    ],
+    [
+     8.2,
+     "gull",
+     -14
+    ],
+    [
+     9.0,
+     "gasp",
+     -4
+    ],
+    [
+     9.2,
+     "squeals",
+     -7
+    ],
+    [
+     9.4,
+     "gallop",
+     -5,
+     1.6
+    ],
+    [
+     11.7,
+     "pop",
+     -6
+    ],
+    [
+     12.8,
+     "drip",
+     -5
+    ],
+    [
+     13.6,
+     "drip",
+     -7
+    ],
+    [
+     14.3,
+     "shimmer",
+     -11
+    ],
+    [
+     15.1,
+     "squish",
+     -9
+    ],
+    [
+     15.8,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     16.7,
+     "flap",
+     -3
+    ],
+    [
+     17.2,
+     "rustle",
+     -5,
+     1.1
+    ],
+    [
+     18.1,
+     "flap",
+     -3
+    ],
+    [
+     18.8,
+     "splash",
+     -10
+    ]
+   ],
+   "publishAt": "2026-12-27T17:00:00+01:00",
+   "description": "Everybody sees the fin. Nobody sees what he is bringing back.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #shark #funny #ocean"
+  }
+ ]
+}

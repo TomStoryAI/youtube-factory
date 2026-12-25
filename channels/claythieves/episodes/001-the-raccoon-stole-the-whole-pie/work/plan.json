@@ -1,0 +1,267 @@
+{
+  "id": "001",
+  "title": "The Raccoon Stole the Whole Pie! 🦝🥧",
+  "slug": "the-raccoon-stole-the-whole-pie",
+  "sourceScript": "episodes/001-the-raccoon-stole-the-whole-pie/script.md",
+  "script": "episodes/001-the-raccoon-stole-the-whole-pie/script.md",
+  "targetDuration": 24,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "In",
+      "scriptLine": "A raccoon comes through the cat flap while the cat sleeps.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "01-snore",
+          "at": "+0.10",
+          "gainDb": -10
+        },
+        {
+          "cue": "02-mousey",
+          "at": "+1.00",
+          "gainDb": -16
+        },
+        {
+          "cue": "03-squish",
+          "at": "+1.70",
+          "gainDb": -7
+        },
+        {
+          "cue": "04-steps",
+          "at": "+2.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "05-snore",
+          "at": "+3.30",
+          "gainDb": -9
+        },
+        {
+          "cue": "06-steps",
+          "at": "+4.10",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "The theft",
+      "scriptLine": "He takes the pie from the stool.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.3,
+      "sfx": [
+        {
+          "cue": "07-pop",
+          "at": "+0.60",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Dinner",
+      "scriptLine": "He eats all of it and gets rounder with every bite.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "08-munch",
+          "at": "+0.40",
+          "gainDb": -4
+        },
+        {
+          "cue": "09-boing",
+          "at": "+0.70",
+          "gainDb": -13
+        },
+        {
+          "cue": "10-munch",
+          "at": "+1.20",
+          "gainDb": -4
+        },
+        {
+          "cue": "11-boing",
+          "at": "+1.50",
+          "gainDb": -13
+        },
+        {
+          "cue": "12-munch",
+          "at": "+2.00",
+          "gainDb": -4
+        },
+        {
+          "cue": "13-boing",
+          "at": "+2.30",
+          "gainDb": -13
+        },
+        {
+          "cue": "14-munch",
+          "at": "+2.80",
+          "gainDb": -4
+        },
+        {
+          "cue": "15-boing",
+          "at": "+3.10",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Clang",
+      "scriptLine": "He drops the dish, the cat wakes up, the chase is on.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "16-clang",
+          "at": "+0.05",
+          "gainDb": -2
+        },
+        {
+          "cue": "17-pop",
+          "at": "+0.20",
+          "gainDb": -9
+        },
+        {
+          "cue": "18-hiccat",
+          "at": "+0.35",
+          "gainDb": -5
+        },
+        {
+          "cue": "19-gallop",
+          "at": "+0.70",
+          "gainDb": -6
+        },
+        {
+          "cue": "20-gallop",
+          "at": "+2.30",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Stuck",
+      "scriptLine": "He no longer fits through the flap.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.6,
+      "sfx": [
+        {
+          "cue": "21-squish",
+          "at": "+0.30",
+          "gainDb": -1
+        },
+        {
+          "cue": "22-squeak",
+          "at": "+0.80",
+          "gainDb": -8
+        },
+        {
+          "cue": "23-mousey",
+          "at": "+1.50",
+          "gainDb": -10
+        },
+        {
+          "cue": "24-uhoh",
+          "at": "+2.10",
+          "gainDb": -7
+        },
+        {
+          "cue": "25-squish",
+          "at": "+3.05",
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Help",
+      "scriptLine": "The cat takes a run-up.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "26-steps",
+          "at": "+0.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "27-drill",
+          "at": "+0.80",
+          "gainDb": -20
+        },
+        {
+          "cue": "28-gallop",
+          "at": "+1.10",
+          "gainDb": -6
+        },
+        {
+          "cue": "29-thud",
+          "at": "+1.55",
+          "gainDb": -1
+        },
+        {
+          "cue": "30-slideup",
+          "at": "+1.65",
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Trap",
+      "scriptLine": "The cat puts out the next pie and closes the eyes.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.9,
+      "sfx": [
+        {
+          "cue": "31-creak",
+          "at": "+0.10",
+          "gainDb": -11
+        },
+        {
+          "cue": "32-steps",
+          "at": "+0.80",
+          "gainDb": -11
+        },
+        {
+          "cue": "33-tick",
+          "at": "+2.50",
+          "gainDb": -7
+        },
+        {
+          "cue": "34-purr",
+          "at": "+3.50",
+          "gainDb": -7
+        },
+        {
+          "cue": "35-creak",
+          "at": "+4.00",
+          "gainDb": -8
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/001-the-raccoon-stole-the-whole-pie/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx"
+  }
+}

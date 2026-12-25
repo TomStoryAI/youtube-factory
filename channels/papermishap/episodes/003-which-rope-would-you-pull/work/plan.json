@@ -1,0 +1,226 @@
+{
+  "id": "003",
+  "title": "Which Rope Would You Pull? 🪢 A, B or C",
+  "slug": "which-rope-would-you-pull",
+  "sourceScript": "episodes/003-which-rope-would-you-pull/script.md",
+  "script": "episodes/003-which-rope-would-you-pull/script.md",
+  "targetDuration": 24,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Choose",
+      "scriptLine": "Three ropes over a waterfall. The countdown runs.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "01-waves",
+          "at": "+0.15",
+          "gainDb": -9
+        },
+        {
+          "cue": "02-tick",
+          "at": "+0.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "03-tick",
+          "at": "+1.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "04-tick",
+          "at": "+2.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "05-ding",
+          "at": "+3.65",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Rope A",
+      "scriptLine": "It is a snake, and she ties him in a bow.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [
+        {
+          "cue": "06-steps",
+          "at": "+0.00",
+          "gainDb": -8
+        },
+        {
+          "cue": "07-creak",
+          "at": "+0.95",
+          "gainDb": -8
+        },
+        {
+          "cue": "08-hiss",
+          "at": "+1.50",
+          "gainDb": -5
+        },
+        {
+          "cue": "09-uhoh",
+          "at": "+2.40",
+          "gainDb": -7
+        },
+        {
+          "cue": "10-pops",
+          "at": "+3.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "11-squeak",
+          "at": "+3.35",
+          "gainDb": -6
+        },
+        {
+          "cue": "12-pop",
+          "at": "+4.35",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Rope B",
+      "scriptLine": "It is a cow's tail, and she kicks.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.7,
+      "sfx": [
+        {
+          "cue": "13-steps",
+          "at": "+0.00",
+          "gainDb": -8
+        },
+        {
+          "cue": "14-creak",
+          "at": "+1.00",
+          "gainDb": -8
+        },
+        {
+          "cue": "15-moo",
+          "at": "+1.50",
+          "gainDb": -5
+        },
+        {
+          "cue": "16-splat",
+          "at": "+2.20",
+          "gainDb": -1
+        },
+        {
+          "cue": "17-slidedown",
+          "at": "+3.20",
+          "gainDb": -8
+        },
+        {
+          "cue": "18-boing",
+          "at": "+4.60",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Rope C",
+      "scriptLine": "It is a shoelace, and a giant shoe tips over.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2,
+      "sfx": [
+        {
+          "cue": "19-steps",
+          "at": "+0.50",
+          "gainDb": -8
+        },
+        {
+          "cue": "20-creak",
+          "at": "+1.30",
+          "gainDb": -8
+        },
+        {
+          "cue": "21-slidedown",
+          "at": "+2.20",
+          "gainDb": -8
+        },
+        {
+          "cue": "22-thud",
+          "at": "+2.80",
+          "gainDb": -2
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Down",
+      "scriptLine": "The shoe has a parachute.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.1,
+      "sfx": [
+        {
+          "cue": "23-parachute",
+          "at": "+0.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "24-tada",
+          "at": "+0.50",
+          "gainDb": -7
+        },
+        {
+          "cue": "25-wind",
+          "at": "+1.70",
+          "gainDb": -7
+        },
+        {
+          "cue": "26-wind",
+          "at": "+3.40",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Next ledge",
+      "scriptLine": "Down there are three ropes.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2,
+      "sfx": [
+        {
+          "cue": "27-pop",
+          "at": "+0.05",
+          "gainDb": -7
+        },
+        {
+          "cue": "28-slideup",
+          "at": "+0.60",
+          "gainDb": -11
+        },
+        {
+          "cue": "29-ding",
+          "at": "+1.50",
+          "gainDb": -12
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/003-which-rope-would-you-pull/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/003-which-rope-would-you-pull/work/audio/sfx"
+  }
+}

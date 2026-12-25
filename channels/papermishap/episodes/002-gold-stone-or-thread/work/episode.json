@@ -1,0 +1,219 @@
+{
+  "id": "002",
+  "title": "Gold, Stone or Thread? Pick a Bridge 🌉",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/002-gold-stone-or-thread/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/01-wind.mp3",
+          "at": 0.15,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/02-tick.mp3",
+          "at": 0.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/03-tick.mp3",
+          "at": 1.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/04-tick.mp3",
+          "at": 2.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/05-ding.mp3",
+          "at": 3.65,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.9,
+      "end": 8.6,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/06-steps.mp3",
+          "at": 3.9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/07-coins.mp3",
+          "at": 5,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/08-coins.mp3",
+          "at": 6.2,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/09-slidedown.mp3",
+          "at": 6.45,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/10-pop.mp3",
+          "at": 7.25,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/11-whoosh.mp3",
+          "at": 7.5,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 8.6,
+      "end": 13.6,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/12-steps.mp3",
+          "at": 8.8,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/13-tick.mp3",
+          "at": 9.65,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/14-tick.mp3",
+          "at": 10.05,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/15-bubbles.mp3",
+          "at": 10.35,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/16-slidedown.mp3",
+          "at": 11,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/17-whoosh.mp3",
+          "at": 12.2,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/18-uhoh.mp3",
+          "at": 13.3,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 13.6,
+      "end": 17.3,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/19-steps.mp3",
+          "at": 13.9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/20-boing.mp3",
+          "at": 15.3,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/21-slidedown.mp3",
+          "at": 16.3,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 17.3,
+      "end": 21.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/22-shimmer.mp3",
+          "at": 17.35,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/23-boing.mp3",
+          "at": 18.1,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/24-tada.mp3",
+          "at": 19,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/25-slideup.mp3",
+          "at": 19.6,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 21.2,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-gold-stone-or-thread/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/26-pop.mp3",
+          "at": 21.25,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/27-squeak.mp3",
+          "at": 22.2,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/002-gold-stone-or-thread/work/audio/sfx/28-ding.mp3",
+          "at": 23.2,
+          "gainDb": -12
+        }
+      ]
+    }
+  ]
+}

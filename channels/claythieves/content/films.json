@@ -1,0 +1,753 @@
+{
+ "films": [
+  {
+   "id": "001",
+   "title": "The Raccoon Stole the Whole Pie! 🦝🥧",
+   "slug": "the-raccoon-stole-the-whole-pie",
+   "seconds": 24,
+   "tags": [
+    "raccoon",
+    "cat",
+    "pie",
+    "cat flap",
+    "raccoon stealing food",
+    "clay animation",
+    "clay style",
+    "funny animals",
+    "instant karma",
+    "animal thief",
+    "cute animals",
+    "silent animation",
+    "funny animation",
+    "cartoon",
+    "comedy shorts",
+    "3d animation"
+   ],
+   "tune": {
+    "bars": 12,
+    "beats": 4,
+    "chords": [
+     "2m",
+     "2m",
+     "7m",
+     "9"
+    ],
+    "instrument": "reed",
+    "seed": 4,
+    "quiet": [
+     [
+      9.2,
+      10
+     ],
+     [
+      14.4,
+      17
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "In",
+     "A raccoon comes through the cat flap while the cat sleeps."
+    ],
+    [
+     4.2,
+     "The theft",
+     "He takes the pie from the stool."
+    ],
+    [
+     5.5,
+     "Dinner",
+     "He eats all of it and gets rounder with every bite."
+    ],
+    [
+     9.4,
+     "Clang",
+     "He drops the dish, the cat wakes up, the chase is on."
+    ],
+    [
+     13.3,
+     "Stuck",
+     "He no longer fits through the flap."
+    ],
+    [
+     16.9,
+     "Help",
+     "The cat takes a run-up."
+    ],
+    [
+     19.1,
+     "Trap",
+     "The cat puts out the next pie and closes the eyes."
+    ]
+   ],
+   "cues": [
+    [
+     0.1,
+     "snore",
+     -10
+    ],
+    [
+     1.0,
+     "mousey",
+     -16
+    ],
+    [
+     1.7,
+     "squish",
+     -7
+    ],
+    [
+     2.0,
+     "steps",
+     -9,
+     1.2
+    ],
+    [
+     3.3,
+     "snore",
+     -9
+    ],
+    [
+     4.1,
+     "steps",
+     -11,
+     0.5
+    ],
+    [
+     4.8,
+     "pop",
+     -8
+    ],
+    [
+     5.9,
+     "munch",
+     -4
+    ],
+    [
+     6.2,
+     "boing",
+     -13,
+     0.4
+    ],
+    [
+     6.7,
+     "munch",
+     -4
+    ],
+    [
+     7.0,
+     "boing",
+     -13,
+     0.4
+    ],
+    [
+     7.5,
+     "munch",
+     -4
+    ],
+    [
+     7.8,
+     "boing",
+     -13,
+     0.4
+    ],
+    [
+     8.3,
+     "munch",
+     -4
+    ],
+    [
+     8.6,
+     "boing",
+     -13,
+     0.4
+    ],
+    [
+     9.45,
+     "clang",
+     -2
+    ],
+    [
+     9.6,
+     "pop",
+     -9
+    ],
+    [
+     9.75,
+     "hiccat",
+     -5
+    ],
+    [
+     10.1,
+     "gallop",
+     -6,
+     1.6
+    ],
+    [
+     11.7,
+     "gallop",
+     -6,
+     1.6
+    ],
+    [
+     13.6,
+     "squish",
+     -1,
+     0.5
+    ],
+    [
+     14.1,
+     "squeak",
+     -8
+    ],
+    [
+     14.8,
+     "mousey",
+     -10
+    ],
+    [
+     15.4,
+     "uhoh",
+     -7
+    ],
+    [
+     16.35,
+     "squish",
+     -7
+    ],
+    [
+     16.9,
+     "steps",
+     -9,
+     0.6
+    ],
+    [
+     17.7,
+     "drill",
+     -20,
+     0.5
+    ],
+    [
+     18.0,
+     "gallop",
+     -6,
+     0.5
+    ],
+    [
+     18.45,
+     "thud",
+     -1
+    ],
+    [
+     18.55,
+     "slideup",
+     -7,
+     0.6
+    ],
+    [
+     19.2,
+     "creak",
+     -11,
+     0.5
+    ],
+    [
+     19.9,
+     "steps",
+     -11,
+     1.2
+    ],
+    [
+     21.6,
+     "tick",
+     -7
+    ],
+    [
+     22.6,
+     "purr",
+     -7,
+     0.5
+    ],
+    [
+     23.1,
+     "creak",
+     -8,
+     0.45
+    ]
+   ],
+   "publishAt": null,
+   "description": "He came in through the cat flap. He did not plan the way out.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #ClayAnimation #raccoon #cat #funny"
+  },
+  {
+   "id": "002",
+   "title": "The Seagull Stole His Chips! 🍟 Big Mistake",
+   "slug": "the-seagull-stole-his-chips",
+   "seconds": 22,
+   "tags": [
+    "seagull",
+    "seagull steals chips",
+    "fries",
+    "cat",
+    "beach",
+    "clay animation",
+    "clay style",
+    "funny animals",
+    "instant karma",
+    "animal thief",
+    "cute animals",
+    "silent animation",
+    "funny animation",
+    "cartoon",
+    "comedy shorts",
+    "3d animation"
+   ],
+   "tune": {
+    "bars": 11,
+    "beats": 4,
+    "chords": [
+     "0",
+     "5",
+     "7",
+     "0"
+    ],
+    "instrument": "reed",
+    "key": 2,
+    "seed": 9,
+    "quiet": [
+     [
+      4.4,
+      5.6
+     ],
+     [
+      10,
+      11.4
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Lunch",
+     "A cat eats chips on a bench, a seagull lands."
+    ],
+    [
+     2.6,
+     "Staring",
+     "The cat looks at the gull, the gull looks at the chips."
+    ],
+    [
+     4.6,
+     "The theft",
+     "The gull takes the whole bag and flies off."
+    ],
+    [
+     8.1,
+     "Proud",
+     "High up it enjoys the moment."
+    ],
+    [
+     11.2,
+     "Payback",
+     "A bigger gull steals the gull."
+    ],
+    [
+     14.4,
+     "Bigger",
+     "A huge one steals both."
+    ],
+    [
+     17.3,
+     "Lunch again",
+     "The chips fall back into the cat's paws."
+    ]
+   ],
+   "cues": [
+    [
+     0.05,
+     "whoosh",
+     -10
+    ],
+    [
+     0.7,
+     "splat",
+     -8,
+     0.3
+    ],
+    [
+     1.4,
+     "gull",
+     -7
+    ],
+    [
+     2.35,
+     "steps",
+     -10,
+     0.4
+    ],
+    [
+     3.0,
+     "uhoh",
+     -9
+    ],
+    [
+     3.45,
+     "steps",
+     -10,
+     0.3
+    ],
+    [
+     4.6,
+     "squish",
+     -3
+    ],
+    [
+     4.75,
+     "hiccat",
+     -5
+    ],
+    [
+     5.6,
+     "whoosh",
+     -6,
+     0.6
+    ],
+    [
+     6.4,
+     "meow",
+     -8
+    ],
+    [
+     7.0,
+     "slideup",
+     -9,
+     1.0
+    ],
+    [
+     8.4,
+     "shimmer",
+     -10
+    ],
+    [
+     9.7,
+     "wind",
+     -7,
+     1.3
+    ],
+    [
+     10.6,
+     "biggull",
+     -8
+    ],
+    [
+     11.2,
+     "splat",
+     -1
+    ],
+    [
+     11.5,
+     "gull",
+     -6
+    ],
+    [
+     12.9,
+     "wind",
+     -5,
+     1.4
+    ],
+    [
+     13.7,
+     "hugegull",
+     -5
+    ],
+    [
+     14.4,
+     "thud",
+     0
+    ],
+    [
+     14.9,
+     "gull",
+     -10
+    ],
+    [
+     15.5,
+     "whoosh",
+     -5,
+     0.9
+    ],
+    [
+     16.3,
+     "slidedown",
+     -8,
+     0.95
+    ],
+    [
+     17.3,
+     "squish",
+     -3
+    ],
+    [
+     18.0,
+     "ding",
+     -9
+    ],
+    [
+     19.1,
+     "munch",
+     -7
+    ],
+    [
+     20.5,
+     "munch",
+     -7
+    ],
+    [
+     21.2,
+     "whoosh",
+     -10,
+     0.7
+    ]
+   ],
+   "publishAt": "2026-12-26T21:00:00+01:00",
+   "description": "One seagull steals the chips. A bigger seagull steals the seagull. Keep watching the sky.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #ClayAnimation #seagull #cat #funny"
+  },
+  {
+   "id": "003",
+   "title": "The Mouse Stole the Cherry! 🍒 Then the Cake Opened",
+   "slug": "the-mouse-stole-the-cherry",
+   "seconds": 24,
+   "tags": [
+    "mouse",
+    "birthday cake",
+    "surprise party",
+    "cherry",
+    "happy birthday",
+    "clay animation",
+    "clay style",
+    "funny animals",
+    "instant karma",
+    "animal thief",
+    "cute animals",
+    "silent animation",
+    "funny animation",
+    "cartoon",
+    "comedy shorts",
+    "3d animation"
+   ],
+   "tune": {
+    "bars": 12,
+    "beats": 4,
+    "chords": [
+     "5",
+     "0",
+     "10",
+     "0"
+    ],
+    "instrument": "reed",
+    "key": 0,
+    "seed": 17,
+    "quiet": [
+     [
+      8.2,
+      10.4
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "On tiptoe",
+     "A mouse sneaks up to a big cake."
+    ],
+    [
+     2.9,
+     "Climbing",
+     "Two jumps and she is on top."
+    ],
+    [
+     5.3,
+     "The theft",
+     "She takes the cherry and jumps down."
+    ],
+    [
+     8.4,
+     "Rumble",
+     "The cake begins to shake."
+    ],
+    [
+     9.6,
+     "Surprise",
+     "The lid flies off: the cake is for her, all her friends are inside."
+    ],
+    [
+     13.2,
+     "Party",
+     "She dances with the cherry."
+    ],
+    [
+     17.8,
+     "Again",
+     "Everybody ducks, she puts the cherry back and goes out to do it all again."
+    ]
+   ],
+   "cues": [
+    [
+     0.05,
+     "steps",
+     -10,
+     1.0
+    ],
+    [
+     1.35,
+     "mousey",
+     -10
+    ],
+    [
+     1.85,
+     "steps",
+     -11,
+     0.6
+    ],
+    [
+     2.9,
+     "boing",
+     -9
+    ],
+    [
+     3.9,
+     "boing",
+     -9
+    ],
+    [
+     4.35,
+     "squish",
+     -8
+    ],
+    [
+     5.3,
+     "pop",
+     -5
+    ],
+    [
+     5.8,
+     "slidedown",
+     -9,
+     0.75
+    ],
+    [
+     6.6,
+     "squish",
+     -4
+    ],
+    [
+     7.05,
+     "steps",
+     -10,
+     1.1
+    ],
+    [
+     8.5,
+     "growl",
+     -5,
+     1.1
+    ],
+    [
+     9.6,
+     "party",
+     -1
+    ],
+    [
+     10.6,
+     "blower",
+     -6
+    ],
+    [
+     11.4,
+     "gasp",
+     -7
+    ],
+    [
+     12.0,
+     "ding",
+     -8
+    ],
+    [
+     12.6,
+     "meow",
+     -9
+    ],
+    [
+     13.3,
+     "blower",
+     -8
+    ],
+    [
+     14.4,
+     "boing",
+     -11
+    ],
+    [
+     15.4,
+     "boing",
+     -11
+    ],
+    [
+     16.4,
+     "gull",
+     -11
+    ],
+    [
+     17.0,
+     "blower",
+     -9
+    ],
+    [
+     17.8,
+     "whoosh",
+     -7
+    ],
+    [
+     18.5,
+     "thud",
+     -5
+    ],
+    [
+     19.0,
+     "boing",
+     -10
+    ],
+    [
+     20.1,
+     "pop",
+     -7
+    ],
+    [
+     20.95,
+     "slidedown",
+     -10,
+     0.6
+    ],
+    [
+     21.65,
+     "mousey",
+     -9
+    ],
+    [
+     22.0,
+     "steps",
+     -10,
+     0.9
+    ],
+    [
+     23.2,
+     "steps",
+     -11,
+     0.7
+    ]
+   ],
+   "publishAt": "2026-12-27T21:00:00+01:00",
+   "description": "She only wanted the cherry. Look at the picture on the wall.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #ClayAnimation #mouse #birthday #funny"
+  }
+ ]
+}

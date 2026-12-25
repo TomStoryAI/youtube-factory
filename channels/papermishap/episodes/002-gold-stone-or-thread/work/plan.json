@@ -1,0 +1,221 @@
+{
+  "id": "002",
+  "title": "Gold, Stone or Thread? Pick a Bridge 🌉",
+  "slug": "gold-stone-or-thread",
+  "sourceScript": "episodes/002-gold-stone-or-thread/script.md",
+  "script": "episodes/002-gold-stone-or-thread/script.md",
+  "targetDuration": 24,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Choose",
+      "scriptLine": "Three bridges over the clouds. The countdown runs.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "01-wind",
+          "at": "+0.15",
+          "gainDb": -9
+        },
+        {
+          "cue": "02-tick",
+          "at": "+0.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "03-tick",
+          "at": "+1.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "04-tick",
+          "at": "+2.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "05-ding",
+          "at": "+3.65",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Bridge A",
+      "scriptLine": "The gold is only loose coins.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.7,
+      "sfx": [
+        {
+          "cue": "06-steps",
+          "at": "+0.00",
+          "gainDb": -8
+        },
+        {
+          "cue": "07-coins",
+          "at": "+1.10",
+          "gainDb": -8
+        },
+        {
+          "cue": "08-coins",
+          "at": "+2.30",
+          "gainDb": -4
+        },
+        {
+          "cue": "09-slidedown",
+          "at": "+2.55",
+          "gainDb": -6
+        },
+        {
+          "cue": "10-pop",
+          "at": "+3.35",
+          "gainDb": -8
+        },
+        {
+          "cue": "11-whoosh",
+          "at": "+3.60",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Bridge B",
+      "scriptLine": "The stones are turtles, and they swim away.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5,
+      "sfx": [
+        {
+          "cue": "12-steps",
+          "at": "+0.20",
+          "gainDb": -8
+        },
+        {
+          "cue": "13-tick",
+          "at": "+1.05",
+          "gainDb": -6
+        },
+        {
+          "cue": "14-tick",
+          "at": "+1.45",
+          "gainDb": -6
+        },
+        {
+          "cue": "15-bubbles",
+          "at": "+1.75",
+          "gainDb": -7
+        },
+        {
+          "cue": "16-slidedown",
+          "at": "+2.40",
+          "gainDb": -6
+        },
+        {
+          "cue": "17-whoosh",
+          "at": "+3.60",
+          "gainDb": -9
+        },
+        {
+          "cue": "18-uhoh",
+          "at": "+4.70",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Bridge C",
+      "scriptLine": "One thin thread. A big spider comes down.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.7,
+      "sfx": [
+        {
+          "cue": "19-steps",
+          "at": "+0.30",
+          "gainDb": -8
+        },
+        {
+          "cue": "20-boing",
+          "at": "+1.70",
+          "gainDb": -11
+        },
+        {
+          "cue": "21-slidedown",
+          "at": "+2.70",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Friend",
+      "scriptLine": "She is delighted and carries him over.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "22-shimmer",
+          "at": "+0.05",
+          "gainDb": -6
+        },
+        {
+          "cue": "23-boing",
+          "at": "+0.80",
+          "gainDb": -7
+        },
+        {
+          "cue": "24-tada",
+          "at": "+1.70",
+          "gainDb": -7
+        },
+        {
+          "cue": "25-slideup",
+          "at": "+2.30",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Next ledge",
+      "scriptLine": "Up there are three bridges.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "26-pop",
+          "at": "+0.05",
+          "gainDb": -7
+        },
+        {
+          "cue": "27-squeak",
+          "at": "+1.00",
+          "gainDb": -11
+        },
+        {
+          "cue": "28-ding",
+          "at": "+2.00",
+          "gainDb": -12
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/002-gold-stone-or-thread/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/002-gold-stone-or-thread/work/audio/sfx"
+  }
+}

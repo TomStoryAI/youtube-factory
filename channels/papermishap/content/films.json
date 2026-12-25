@@ -1,0 +1,711 @@
+{
+ "films": [
+  {
+   "id": "001",
+   "title": "A, B or C? Only One Door Is Safe 🚪",
+   "slug": "only-one-door-is-safe",
+   "seconds": 24,
+   "tags": [
+    "three doors",
+    "which door",
+    "escape room",
+    "puppy",
+    "choose a door",
+    "pick one",
+    "a b or c",
+    "which one would you choose",
+    "paper animation",
+    "choice game",
+    "brain teaser",
+    "funny animation",
+    "silent animation",
+    "cartoon",
+    "comedy shorts"
+   ],
+   "tune": {
+    "bars": 12,
+    "beats": 4,
+    "chords": [
+     "0",
+     "9m",
+     "5",
+     "7"
+    ],
+    "instrument": "marimba",
+    "seed": 5,
+    "quiet": [
+     [
+      0,
+      4
+     ],
+     [
+      14,
+      17
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Choose",
+     "Three doors: gold, light and a growl. The countdown runs."
+    ],
+    [
+     3.9,
+     "Door A",
+     "The treasure is painted on a wall."
+    ],
+    [
+     7.9,
+     "Door B",
+     "The light is a train."
+    ],
+    [
+     11,
+     "Down again",
+     "He floats back like a leaf."
+    ],
+    [
+     13.4,
+     "Door C",
+     "Eyes in the dark. It is a sleepy puppy, and the way out."
+    ],
+    [
+     19.8,
+     "Next room",
+     "Through the door is a room with three doors."
+    ]
+   ],
+   "cues": [
+    [
+     0.15,
+     "growl",
+     -9,
+     0.7
+    ],
+    [
+     0.9,
+     "tick",
+     -4
+    ],
+    [
+     1.9,
+     "tick",
+     -4
+    ],
+    [
+     2.9,
+     "tick",
+     -4
+    ],
+    [
+     3.65,
+     "ding",
+     -12
+    ],
+    [
+     3.9,
+     "steps",
+     -8,
+     0.8
+    ],
+    [
+     4.9,
+     "creak",
+     -6
+    ],
+    [
+     5.4,
+     "shimmer",
+     -9
+    ],
+    [
+     6.08,
+     "splat",
+     -2
+    ],
+    [
+     6.35,
+     "uhoh",
+     -7
+    ],
+    [
+     7.35,
+     "pop",
+     -8
+    ],
+    [
+     7.9,
+     "steps",
+     -8,
+     0.8
+    ],
+    [
+     9.0,
+     "creak",
+     -6
+    ],
+    [
+     9.4,
+     "shimmer",
+     -10
+    ],
+    [
+     9.8,
+     "train",
+     -5
+    ],
+    [
+     10.45,
+     "thud",
+     -1
+    ],
+    [
+     11.0,
+     "slidedown",
+     -8,
+     1.6
+    ],
+    [
+     12.75,
+     "pop",
+     -7
+    ],
+    [
+     13.4,
+     "steps",
+     -8,
+     0.9
+    ],
+    [
+     14.4,
+     "creak",
+     -6,
+     1.1
+    ],
+    [
+     15.4,
+     "growl",
+     -4,
+     1.2
+    ],
+    [
+     16.7,
+     "tick",
+     -5
+    ],
+    [
+     17.05,
+     "snore",
+     -7,
+     0.8
+    ],
+    [
+     18.1,
+     "bark",
+     -4
+    ],
+    [
+     18.7,
+     "tada",
+     -7
+    ],
+    [
+     20.0,
+     "steps",
+     -9,
+     1.6
+    ],
+    [
+     21.8,
+     "whoosh",
+     -8,
+     1.4
+    ],
+    [
+     23.3,
+     "ding",
+     -12,
+     0.6
+    ]
+   ],
+   "publishAt": null,
+   "description": "Gold, sunshine or something that growls. You have three seconds. Which door did you pick?\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #wouldyourather #funny #choose"
+  },
+  {
+   "id": "002",
+   "title": "Gold, Stone or Thread? Pick a Bridge 🌉",
+   "slug": "gold-stone-or-thread",
+   "seconds": 24,
+   "tags": [
+    "which bridge",
+    "three bridges",
+    "spider",
+    "turtles",
+    "choose a door",
+    "pick one",
+    "a b or c",
+    "which one would you choose",
+    "paper animation",
+    "choice game",
+    "brain teaser",
+    "funny animation",
+    "silent animation",
+    "cartoon",
+    "comedy shorts"
+   ],
+   "tune": {
+    "bars": 12,
+    "beats": 4,
+    "chords": [
+     "9m",
+     "5",
+     "0",
+     "7"
+    ],
+    "instrument": "marimba",
+    "key": 1,
+    "seed": 8,
+    "quiet": [
+     [
+      0,
+      4
+     ],
+     [
+      15,
+      17.3
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Choose",
+     "Three bridges over the clouds. The countdown runs."
+    ],
+    [
+     3.9,
+     "Bridge A",
+     "The gold is only loose coins."
+    ],
+    [
+     8.6,
+     "Bridge B",
+     "The stones are turtles, and they swim away."
+    ],
+    [
+     13.6,
+     "Bridge C",
+     "One thin thread. A big spider comes down."
+    ],
+    [
+     17.3,
+     "Friend",
+     "She is delighted and carries him over."
+    ],
+    [
+     21.2,
+     "Next ledge",
+     "Up there are three bridges."
+    ]
+   ],
+   "cues": [
+    [
+     0.15,
+     "wind",
+     -9,
+     0.7
+    ],
+    [
+     0.9,
+     "tick",
+     -4
+    ],
+    [
+     1.9,
+     "tick",
+     -4
+    ],
+    [
+     2.9,
+     "tick",
+     -4
+    ],
+    [
+     3.65,
+     "ding",
+     -12
+    ],
+    [
+     3.9,
+     "steps",
+     -8,
+     0.8
+    ],
+    [
+     5.0,
+     "coins",
+     -8,
+     0.8
+    ],
+    [
+     6.2,
+     "coins",
+     -4
+    ],
+    [
+     6.45,
+     "slidedown",
+     -6
+    ],
+    [
+     7.25,
+     "pop",
+     -8
+    ],
+    [
+     7.5,
+     "whoosh",
+     -10,
+     0.8
+    ],
+    [
+     8.8,
+     "steps",
+     -8,
+     0.7
+    ],
+    [
+     9.65,
+     "tick",
+     -6
+    ],
+    [
+     10.05,
+     "tick",
+     -6
+    ],
+    [
+     10.35,
+     "bubbles",
+     -7,
+     0.8
+    ],
+    [
+     11.0,
+     "slidedown",
+     -6
+    ],
+    [
+     12.2,
+     "whoosh",
+     -9,
+     0.9
+    ],
+    [
+     13.3,
+     "uhoh",
+     -8
+    ],
+    [
+     13.9,
+     "steps",
+     -8,
+     0.9
+    ],
+    [
+     15.3,
+     "boing",
+     -11
+    ],
+    [
+     16.3,
+     "slidedown",
+     -9,
+     1.0
+    ],
+    [
+     17.35,
+     "shimmer",
+     -6
+    ],
+    [
+     18.1,
+     "boing",
+     -7
+    ],
+    [
+     19.0,
+     "tada",
+     -7
+    ],
+    [
+     19.6,
+     "slideup",
+     -10,
+     1.4
+    ],
+    [
+     21.25,
+     "pop",
+     -7
+    ],
+    [
+     22.2,
+     "squeak",
+     -11
+    ],
+    [
+     23.2,
+     "ding",
+     -12,
+     0.7
+    ]
+   ],
+   "publishAt": "2026-12-26T20:00:00+01:00",
+   "description": "One bridge of gold, one of stone, one of a single thread. Three seconds. Which one holds?\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #choose #funny #spider"
+  },
+  {
+   "id": "003",
+   "title": "Which Rope Would You Pull? 🪢 A, B or C",
+   "slug": "which-rope-would-you-pull",
+   "seconds": 24,
+   "tags": [
+    "which rope",
+    "pull the rope",
+    "snake",
+    "parachute",
+    "cow",
+    "choose a door",
+    "pick one",
+    "a b or c",
+    "which one would you choose",
+    "paper animation",
+    "choice game",
+    "brain teaser",
+    "funny animation",
+    "silent animation",
+    "cartoon",
+    "comedy shorts"
+   ],
+   "tune": {
+    "bars": 12,
+    "beats": 4,
+    "chords": [
+     "7",
+     "4m",
+     "0",
+     "2"
+    ],
+    "instrument": "marimba",
+    "key": -2,
+    "seed": 14,
+    "quiet": [
+     [
+      0,
+      4
+     ],
+     [
+      15,
+      17
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Choose",
+     "Three ropes over a waterfall. The countdown runs."
+    ],
+    [
+     4,
+     "Rope A",
+     "It is a snake, and she ties him in a bow."
+    ],
+    [
+     9,
+     "Rope B",
+     "It is a cow's tail, and she kicks."
+    ],
+    [
+     13.7,
+     "Rope C",
+     "It is a shoelace, and a giant shoe tips over."
+    ],
+    [
+     16.9,
+     "Down",
+     "The shoe has a parachute."
+    ],
+    [
+     22,
+     "Next ledge",
+     "Down there are three ropes."
+    ]
+   ],
+   "cues": [
+    [
+     0.15,
+     "waves",
+     -9,
+     0.8
+    ],
+    [
+     0.9,
+     "tick",
+     -4
+    ],
+    [
+     1.9,
+     "tick",
+     -4
+    ],
+    [
+     2.9,
+     "tick",
+     -4
+    ],
+    [
+     3.65,
+     "ding",
+     -12
+    ],
+    [
+     4.0,
+     "steps",
+     -8,
+     0.7
+    ],
+    [
+     4.95,
+     "creak",
+     -8,
+     0.4
+    ],
+    [
+     5.5,
+     "hiss",
+     -5
+    ],
+    [
+     6.4,
+     "uhoh",
+     -7
+    ],
+    [
+     7.0,
+     "pops",
+     -9,
+     0.6
+    ],
+    [
+     7.35,
+     "squeak",
+     -6
+    ],
+    [
+     8.35,
+     "pop",
+     -8
+    ],
+    [
+     9.0,
+     "steps",
+     -8,
+     0.8
+    ],
+    [
+     10.0,
+     "creak",
+     -8,
+     0.4
+    ],
+    [
+     10.5,
+     "moo",
+     -5
+    ],
+    [
+     11.2,
+     "splat",
+     -1
+    ],
+    [
+     12.2,
+     "slidedown",
+     -8,
+     0.9
+    ],
+    [
+     13.6,
+     "boing",
+     -8
+    ],
+    [
+     14.2,
+     "steps",
+     -8,
+     0.7
+    ],
+    [
+     15.0,
+     "creak",
+     -8,
+     0.4
+    ],
+    [
+     15.9,
+     "slidedown",
+     -8,
+     0.6
+    ],
+    [
+     16.5,
+     "thud",
+     -2
+    ],
+    [
+     16.95,
+     "parachute",
+     -3
+    ],
+    [
+     17.4,
+     "tada",
+     -7
+    ],
+    [
+     18.6,
+     "wind",
+     -7,
+     1.6
+    ],
+    [
+     20.3,
+     "wind",
+     -8,
+     1.4
+    ],
+    [
+     22.05,
+     "pop",
+     -7
+    ],
+    [
+     22.6,
+     "slideup",
+     -11,
+     0.9
+    ],
+    [
+     23.5,
+     "ding",
+     -12,
+     0.45
+    ]
+   ],
+   "publishAt": "2026-12-27T20:00:00+01:00",
+   "description": "Green, white or red. One bites, one kicks and one gets you out of here.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #choose #funny #wouldyourather"
+  }
+ ]
+}

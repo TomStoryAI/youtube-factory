@@ -1,0 +1,28 @@
+{
+  "slug": "unfoldedwrong",
+  "name": "Unfolded Wrong",
+  "handle": "@unfoldedwrong",
+  "tagline": "It's not what it looks like.",
+  "bio": "Paper pictures that unfold into something else.",
+  "description": "It looks like trouble. Then the paper unfolds. Short silent paper stories where every fold changes what you thought you saw, and the last fold takes you back to the start. No words, any language. Pictures, animation and sounds are made with computer graphics and AI tools.",
+  "cdpPort": 9235,
+  "youtube": {
+    "channelId": "UCWEyJ7EKXquUClWRAIkhDkw",
+    "handle": "@unfoldedwrong",
+    "useSharedGoogleProfile": false,
+    "profileOf": "renderbots",
+    "status": "ready"
+  },
+  "instagram": {
+    "account": "unfoldedwrong",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "unfoldedwrong",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/unfoldedwrong/assets/avatar.png",
+    "banner": "channels/unfoldedwrong/assets/banner.png"
+  }
+}

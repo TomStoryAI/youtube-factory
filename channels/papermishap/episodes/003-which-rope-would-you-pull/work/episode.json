@@ -1,0 +1,224 @@
+{
+  "id": "003",
+  "title": "Which Rope Would You Pull? 🪢 A, B or C",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/003-which-rope-would-you-pull/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/01-waves.mp3",
+          "at": 0.15,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/02-tick.mp3",
+          "at": 0.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/03-tick.mp3",
+          "at": 1.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/04-tick.mp3",
+          "at": 2.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/05-ding.mp3",
+          "at": 3.65,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4,
+      "end": 9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/06-steps.mp3",
+          "at": 4,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/07-creak.mp3",
+          "at": 4.95,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/08-hiss.mp3",
+          "at": 5.5,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/09-uhoh.mp3",
+          "at": 6.4,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/10-pops.mp3",
+          "at": 7,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/11-squeak.mp3",
+          "at": 7.35,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/12-pop.mp3",
+          "at": 8.35,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 9,
+      "end": 13.7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/13-steps.mp3",
+          "at": 9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/14-creak.mp3",
+          "at": 10,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/15-moo.mp3",
+          "at": 10.5,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/16-splat.mp3",
+          "at": 11.2,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/17-slidedown.mp3",
+          "at": 12.2,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/18-boing.mp3",
+          "at": 13.6,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 13.7,
+      "end": 16.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/19-steps.mp3",
+          "at": 14.2,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/20-creak.mp3",
+          "at": 15,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/21-slidedown.mp3",
+          "at": 15.9,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/22-thud.mp3",
+          "at": 16.5,
+          "gainDb": -2
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 16.9,
+      "end": 22,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/23-parachute.mp3",
+          "at": 16.95,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/24-tada.mp3",
+          "at": 17.4,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/25-wind.mp3",
+          "at": 18.6,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/26-wind.mp3",
+          "at": 20.3,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 22,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-which-rope-would-you-pull/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/27-pop.mp3",
+          "at": 22.05,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/28-slideup.mp3",
+          "at": 22.6,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-which-rope-would-you-pull/work/audio/sfx/29-ding.mp3",
+          "at": 23.5,
+          "gainDb": -12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "003",
+  "title": "The Shark Only Wanted One Thing 🦈",
+  "slug": "the-shark-only-wanted-one-thing",
+  "sourceScript": "episodes/003-the-shark-only-wanted-one-thing/script.md",
+  "script": "episodes/003-the-shark-only-wanted-one-thing/script.md",
+  "targetDuration": 20,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Cover",
+      "scriptLine": "A fin rises behind a swimmer.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "01-splash",
+          "at": "+0.20",
+          "gainDb": -10
+        },
+        {
+          "cue": "02-splash",
+          "at": "+1.20",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Fold 1",
+      "scriptLine": "Under water: the shark is carrying his lost swimming ring.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.8,
+      "sfx": [
+        {
+          "cue": "03-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "04-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "05-hit",
+          "at": "+1.40",
+          "gainDb": -4
+        },
+        {
+          "cue": "06-bubbles",
+          "at": "+2.20",
+          "gainDb": -8
+        },
+        {
+          "cue": "07-squeak",
+          "at": "+3.40",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Fold 2",
+      "scriptLine": "Above is the beach.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "08-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "09-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "10-gull",
+          "at": "+1.20",
+          "gainDb": -14
+        },
+        {
+          "cue": "11-gasp",
+          "at": "+2.00",
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Everybody runs",
+      "scriptLine": "The beach empties in a second.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.5,
+      "sfx": [
+        {
+          "cue": "12-squeals",
+          "at": "+0.00",
+          "gainDb": -7
+        },
+        {
+          "cue": "13-gallop",
+          "at": "+0.20",
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Alone",
+      "scriptLine": "The shark sits on a towel, sheds one tear and then enjoys his ice cream.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.1,
+      "sfx": [
+        {
+          "cue": "14-pop",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "15-drip",
+          "at": "+1.10",
+          "gainDb": -5
+        },
+        {
+          "cue": "16-drip",
+          "at": "+1.90",
+          "gainDb": -7
+        },
+        {
+          "cue": "17-shimmer",
+          "at": "+2.60",
+          "gainDb": -11
+        },
+        {
+          "cue": "18-squish",
+          "at": "+3.40",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Closing",
+      "scriptLine": "Everything folds back into the first picture.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "19-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "20-flap",
+          "at": "+0.90",
+          "gainDb": -3
+        },
+        {
+          "cue": "21-rustle",
+          "at": "+1.40",
+          "gainDb": -5
+        },
+        {
+          "cue": "22-flap",
+          "at": "+2.30",
+          "gainDb": -3
+        },
+        {
+          "cue": "23-splash",
+          "at": "+3.00",
+          "gainDb": -10
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/003-the-shark-only-wanted-one-thing/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx"
+  }
+}

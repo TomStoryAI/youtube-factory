@@ -1,0 +1,199 @@
+{
+  "id": "002",
+  "title": "There's a Ghost Over His Bed 👻 Look Closer",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/002-ghost-over-his-bed/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/01-wail.mp3",
+          "at": 0.1,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/02-wind.mp3",
+          "at": 1.2,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.2,
+      "end": 5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/03-rustle.mp3",
+          "at": 2.2,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/04-flap.mp3",
+          "at": 3.25,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/05-hit.mp3",
+          "at": 3.6,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/06-squeak.mp3",
+          "at": 4.3,
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5,
+      "end": 7.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/07-pop.mp3",
+          "at": 5,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/08-boing.mp3",
+          "at": 5.4,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/09-squeals.mp3",
+          "at": 5.95,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/10-tick.mp3",
+          "at": 6.5,
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 7.4,
+      "end": 11,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/11-rustle.mp3",
+          "at": 7.4,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/12-flap.mp3",
+          "at": 8.45,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/13-wind.mp3",
+          "at": 9,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/14-sigh.mp3",
+          "at": 10.1,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 11,
+      "end": 15.8,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/15-page.mp3",
+          "at": 11,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/16-squeals.mp3",
+          "at": 11.5,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/17-chatter.mp3",
+          "at": 12.8,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/18-mousey.mp3",
+          "at": 13.9,
+          "gainDb": -12
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/19-page.mp3",
+          "at": 15.2,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 15.8,
+      "end": 20,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-ghost-over-his-bed/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/20-rustle.mp3",
+          "at": 15.8,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/21-flap.mp3",
+          "at": 16.7,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/22-rustle.mp3",
+          "at": 17.2,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/23-flap.mp3",
+          "at": 18.1,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-ghost-over-his-bed/work/audio/sfx/24-wail.mp3",
+          "at": 18.7,
+          "gainDb": -9
+        }
+      ]
+    }
+  ]
+}

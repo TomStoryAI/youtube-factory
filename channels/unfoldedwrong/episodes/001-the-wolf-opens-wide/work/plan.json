@@ -1,0 +1,196 @@
+{
+  "id": "001",
+  "title": "The Wolf Opens Wide 🐺🐑 Wait For The Fold",
+  "slug": "the-wolf-opens-wide",
+  "sourceScript": "episodes/001-the-wolf-opens-wide/script.md",
+  "script": "episodes/001-the-wolf-opens-wide/script.md",
+  "targetDuration": 20,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Cover",
+      "scriptLine": "A wolf's jaws snap at a frightened sheep.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "01-bonk",
+          "at": "+0.50",
+          "gainDb": -9
+        },
+        {
+          "cue": "02-bonk",
+          "at": "+1.35",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Fold 1",
+      "scriptLine": "The page opens: he sits in a dentist's chair and the sheep is the dentist.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.6,
+      "sfx": [
+        {
+          "cue": "03-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "04-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "05-hit",
+          "at": "+1.40",
+          "gainDb": -4
+        },
+        {
+          "cue": "06-drill",
+          "at": "+2.10",
+          "gainDb": -11
+        },
+        {
+          "cue": "07-mousey",
+          "at": "+3.50",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Fold 2",
+      "scriptLine": "Below is the waiting room with thirty nervous wolves.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "08-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "09-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "10-chatter",
+          "at": "+1.40",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Next, please",
+      "scriptLine": "The helper opens the door with a very large drill.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.4,
+      "sfx": [
+        {
+          "cue": "11-creak",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "12-gasp",
+          "at": "+0.35",
+          "gainDb": -4
+        },
+        {
+          "cue": "13-drill",
+          "at": "+0.90",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Not me",
+      "scriptLine": "All the wolves point at the same poor wolf.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.8,
+      "sfx": [
+        {
+          "cue": "14-pops",
+          "at": "+0.00",
+          "gainDb": -7
+        },
+        {
+          "cue": "15-slidedown",
+          "at": "+0.90",
+          "gainDb": -11
+        },
+        {
+          "cue": "16-chatter",
+          "at": "+2.00",
+          "gainDb": -10
+        },
+        {
+          "cue": "17-knock",
+          "at": "+3.00",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Closing",
+      "scriptLine": "Everything folds back into the first picture.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "18-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "19-flap",
+          "at": "+0.90",
+          "gainDb": -3
+        },
+        {
+          "cue": "20-rustle",
+          "at": "+1.40",
+          "gainDb": -5
+        },
+        {
+          "cue": "21-flap",
+          "at": "+2.30",
+          "gainDb": -3
+        },
+        {
+          "cue": "22-uhoh",
+          "at": "+2.60",
+          "gainDb": -9
+        },
+        {
+          "cue": "23-bonk",
+          "at": "+3.60",
+          "gainDb": -9
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/001-the-wolf-opens-wide/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/001-the-wolf-opens-wide/work/audio/sfx"
+  }
+}

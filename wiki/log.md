@@ -2,6 +2,10 @@
 
 ## 2026-12-25
 
+**Creation** Drei Kanäle ohne Stimme (Unfolded Wrong, Paper Mishap, Clay Thieves): eigene Papier- und Knetfiguren,
+berechnete Geräusche, Bildfolge direkt in die Pipeline. Ablauf und Fallen:
+[Making a film](../channels/unfoldedwrong/docs/wiki/making-films.md).
+
 **Update** [TikTok-Release](/tiktok-release.md): Planen über TikToks eigenen Zeitplan (`--at`), Konto-Prüfung vor
 jedem Upload, `chromeOf` für vertauschte Fenster. Clanker Studio und Deep Build Lab sind auf TikTok.
 

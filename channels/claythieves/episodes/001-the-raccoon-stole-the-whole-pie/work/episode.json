@@ -1,0 +1,265 @@
+{
+  "id": "001",
+  "title": "The Raccoon Stole the Whole Pie! 🦝🥧",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/01-snore.mp3",
+          "at": 0.1,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/02-mousey.mp3",
+          "at": 1,
+          "gainDb": -16
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/03-squish.mp3",
+          "at": 1.7,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/04-steps.mp3",
+          "at": 2,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/05-snore.mp3",
+          "at": 3.3,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/06-steps.mp3",
+          "at": 4.1,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4.2,
+      "end": 5.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/07-pop.mp3",
+          "at": 4.8,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.5,
+      "end": 9.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/08-munch.mp3",
+          "at": 5.9,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/09-boing.mp3",
+          "at": 6.2,
+          "gainDb": -13
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/10-munch.mp3",
+          "at": 6.7,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/11-boing.mp3",
+          "at": 7,
+          "gainDb": -13
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/12-munch.mp3",
+          "at": 7.5,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/13-boing.mp3",
+          "at": 7.8,
+          "gainDb": -13
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/14-munch.mp3",
+          "at": 8.3,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/15-boing.mp3",
+          "at": 8.6,
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 9.4,
+      "end": 13.3,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/16-clang.mp3",
+          "at": 9.45,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/17-pop.mp3",
+          "at": 9.6,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/18-hiccat.mp3",
+          "at": 9.75,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/19-gallop.mp3",
+          "at": 10.1,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/20-gallop.mp3",
+          "at": 11.7,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 13.3,
+      "end": 16.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/21-squish.mp3",
+          "at": 13.6,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/22-squeak.mp3",
+          "at": 14.1,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/23-mousey.mp3",
+          "at": 14.8,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/24-uhoh.mp3",
+          "at": 15.4,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/25-squish.mp3",
+          "at": 16.35,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 16.9,
+      "end": 19.1,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/26-steps.mp3",
+          "at": 16.9,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/27-drill.mp3",
+          "at": 17.7,
+          "gainDb": -20
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/28-gallop.mp3",
+          "at": 18,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/29-thud.mp3",
+          "at": 18.45,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/30-slideup.mp3",
+          "at": 18.55,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 19.1,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/31-creak.mp3",
+          "at": 19.2,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/32-steps.mp3",
+          "at": 19.9,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/33-tick.mp3",
+          "at": 21.6,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/34-purr.mp3",
+          "at": 22.6,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/001-the-raccoon-stole-the-whole-pie/work/audio/sfx/35-creak.mp3",
+          "at": 23.1,
+          "gainDb": -8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# ---------- 1. Dentist's chair (patient's feet to -Y, head to +Y) ----------
+dentist_base = revolve([(0,0),(0.39,0),(0.415,0.015),(0.425,0.04),(0.415,0.07),(0.38,0.095),(0.2,0.125),(0.17,0.14),(0,0.14)]) | mat("dentist_base_grey", color=(0.55,0.6,0.66), roughness=0.4)
+
+dentist_column = union([cyl(0.11, 0.38, z0=0.12), cyl(0.15, 0.06, z0=0.44) | bevel(sharp, 0.015, segs=3)]) | mat("dentist_column_steel", color=(0.8,0.83,0.87), roughness=0.3)
+
+dentist_seat = box(0.62, 0.7, 0.16, z0=0.48) | bevel(all, 0.05, segs=4) | mat("dentist_seat_teal", color=(0.1,0.65,0.68), roughness=0.45)
+
+# built upright, turned 37 degrees backwards, then moved to the hinge at the rear of the seat
+dentist_back = box(0.58, 0.14, 0.84, z0=0) | bevel(all, 0.05, segs=4) | rot(-37,0,0) | move(0,0.3,0.6) | mat("dentist_back_teal", color=(0.1,0.65,0.68), roughness=0.45)
+
+dentist_headrest = box(0.36, 0.16, 0.27, z0=0.81) | bevel(all, 0.05, segs=4) | rot(-37,0,0) | move(0,0.3,0.6) | mat("dentist_headrest_mint", color=(0.55,0.9,0.85), roughness=0.45)
+
+dentist_legrest = box(0.54, 0.74, 0.13) | bevel(all, 0.045, segs=4) | rot(26,0,0) | move(0,-0.645,0.398) | mat("dentist_legrest_teal", color=(0.1,0.65,0.68), roughness=0.45)
+
+# left and right as seen by the patient, who faces -Y
+def dentist_arm(s) = union([box(0.12, 0.5, 0.09) | bevel(all, 0.035, segs=4) | move(s*0.39, -0.02, 0.84), box(0.08, 0.14, 0.32) | bevel(all, 0.02, segs=3) | move(s*0.335, -0.02, 0.67)])
+dentist_arm_left = dentist_arm(1) | mat("dentist_arm_left_white", color=(0.93,0.94,0.95), roughness=0.4)
+dentist_arm_right = dentist_arm(-1) | mat("dentist_arm_right_white", color=(0.93,0.94,0.95), roughness=0.4)
+
+# ---------- 2. Dentist's drill (tip down) ----------
+_drill_body = revolve([(0,0.4),(0.06,0.4),(0.072,0.41),(0.08,0.44),(0.082,0.5),(0.082,0.8),(0.078,0.85),(0.064,0.882),(0.04,0.896),(0,0.9)])
+_drill_rings = union([torus(0.08, 0.02) | move(0, 0, 0.5+0.065*i) for i in range(4)])
+drill_handle = _drill_body | add(_drill_rings) | move(2,0,0) | mat("drill_handle_blue", color=(0.15,0.45,0.9), roughness=0.4)
+
+drill_neck = revolve([(0,0.2),(0.026,0.2),(0.034,0.21),(0.036,0.25),(0.05,0.3),(0.056,0.34),(0.056,0.42),(0,0.42)]) | move(2,0,0) | mat("drill_neck_silver", color=(0.82,0.85,0.88), roughness=0.25)
+
+drill_bit = revolve([(0,0),(0.012,0.05),(0.019,0.06),(0.012,0.08),(0.019,0.09),(0.012,0.11),(0.019,0.12),(0.012,0.14),(0.016,0.155),(0.016,0.22),(0,0.22)]) | move(2,0,0) | mat("drill_bit_gold", color=(0.95,0.72,0.2), roughness=0.3)
+
+# ---------- 3. Waiting-room chair ----------
+chair_seat = box(0.6, 0.58, 0.1, z0=0.42) | bevel(all, 0.035, segs=4) | move(4,-0.01,0) | mat("chair_seat_orange", color=(0.98,0.5,0.12), roughness=0.5)
+
+_chair_slot = box(0.26, 0.3, 0.07) | bevel(all, 0.03, segs=4)
+chair_back = box(0.58, 0.09, 0.48, z0=0) | bevel(all, 0.035, segs=4) | cut(_chair_slot, at=[(0,0,0.37)]) | rot(-6,0,0) | move(4,0.205,0.47) | mat("chair_back_orange", color=(0.98,0.5,0.12), roughness=0.5)
+
+_chair_posts = union([cone(0.03, 0.042, 0.45, z0=0) | move(0.24*(2*(i%2)-1), 0.22, 0) for i in range(2)])
+_chair_posts_front = union([cone(0.03, 0.042, 0.45, z0=0) | move(0.24*(2*i-1), -0.22, 0) for i in range(2)])
+_chair_rails = union([box(0.04, 0.44, 0.04, at=(-0.24,0,0.37)), box(0.04, 0.44, 0.04, at=(0.24,0,0.37)), box(0.48, 0.036, 0.036, at=(0,-0.22,0.37)), box(0.48, 0.036, 0.036, at=(0,0.22,0.37))])
+chair_legs = union([_chair_posts, _chair_posts_front, _chair_rails]) | move(4,0,0) | mat("chair_legs_navy", color=(0.16,0.22,0.38), roughness=0.4)
+
+# ---------- 4. Wooden door with frame ----------
+_door_post = box(0.14, 0.2, 2.07, z0=0) | bevel(all, 0.02, segs=3)
+_door_top = box(1.1, 0.24, 0.16, z0=2.04) | bevel(all, 0.035, segs=4)
+door_frame = union([_door_post | move(-0.46,0,0), _door_post | move(0.46,0,0), _door_top]) | move(6,0,0) | mat("door_frame_cream", color=(0.95,0.87,0.7), roughness=0.6)
+
+_door_recess = box(0.54, 0.06, 0.76)
+_door_panel = box(0.42, 0.07, 0.64) | bevel(all, 0.012, segs=3)
+_door_slab = box(0.81, 0.1, 2.05, z0=0.01) | bevel(all, 0.008, segs=2) | cut(_door_recess, at=[(0,-0.055,0.55),(0,-0.055,1.5),(0,0.055,0.55),(0,0.055,1.5)])
+door_leaf = union([_door_slab, _door_panel | move(0,0,0.55), _door_panel | move(0,0,1.5)]) | move(6,0,0) | mat("door_leaf_wood", color=(0.62,0.35,0.16), roughness=0.6)
+
+_knob_plate = cyl(0.045, 0.13, axis=y) | bevel(sharp, 0.006, segs=2)
+_knob_stem = cyl(0.018, 0.16, axis=y)
+door_knob = union([_knob_plate, _knob_stem, sphere(0.042) | move(0,-0.08,0), sphere(0.042) | move(0,0.08,0)]) | move(6.33,0,1.02) | mat("door_knob_brass", color=(0.98,0.76,0.2), roughness=0.25)
+
+# ---------- 5. Pie in a dish ----------
+pie_dish = revolve([(0,0),(0.2,0),(0.215,0.01),(0.285,0.185),(0.282,0.197),(0.272,0.202),(0.26,0.2),(0.19,0.03),(0,0.03),(0,0)]) | move(8,0,0) | mat("pie_dish_blue", color=(0.2,0.5,0.85), roughness=0.3)
+
+pie_filling = revolve([(0,0.02),(0.195,0.02),(0.26,0.185),(0.2,0.2),(0.1,0.217),(0,0.222)]) | move(8,0,0) | mat("pie_filling_cherry", color=(0.75,0.06,0.12), roughness=0.3)
+
+# five strips each way, rising and dipping in opposite phase at every crossing
+def pie_z(x, y, s) = 0.224 + 0.02*(1-(x*x+y*y)/0.0625) + 0.012*s
+def pie_half(i) = sqrt(0.06-(i-2)*(i-2)*0.0081)
+def pie_t(i, k) = pie_half(i)*(k/12-1)
+def strip_x(i) = tube([(pie_t(i,k), (i-2)*0.09, pie_z(pie_t(i,k), (i-2)*0.09, cos(pi*(pie_t(i,k)/0.09+i)))) for k in range(25)], r=0.02)
+def strip_y(i) = tube([((i-2)*0.09, pie_t(i,k), pie_z((i-2)*0.09, pie_t(i,k), 0-cos(pi*(pie_t(i,k)/0.09+i)))) for k in range(25)], r=0.02)
+_strips_x = union([strip_x(i) for i in range(5)])
+_strips_y = union([strip_y(i) for i in range(5)])
+pie_lattice = union([_strips_x, _strips_y]) | move(8,0,0) | mat("pie_lattice_dough", color=(0.96,0.75,0.4), roughness=0.65)
+
+_crust_ring = torus(0.255, 0.03) | move(0,0,0.215)
+_crust_waves = union([sphere(0.036) | move(0.262*cos(2*pi*i/20), 0.262*sin(2*pi*i/20), 0.217) for i in range(20)])
+pie_crust = union([_crust_ring, _crust_waves]) | move(8,0,0) | mat("pie_crust_golden", color=(0.87,0.58,0.24), roughness=0.65)
+
+# ---------- 6. Cake stand ----------
+stand_foot = revolve([(0,0),(0.2,0),(0.212,0.008),(0.215,0.02),(0.2,0.036),(0.13,0.056),(0.08,0.085),(0.052,0.13),(0.048,0.165),(0.068,0.19),(0.078,0.215),(0.068,0.24),(0.048,0.265),(0.05,0.31),(0.07,0.35),(0.11,0.39),(0,0.39)]) | move(10,0,0) | mat("stand_foot_pink", color=(0.96,0.5,0.66), roughness=0.35)
+
+stand_plate = revolve([(0,0.37),(0.3,0.37),(0.335,0.38),(0.348,0.4),(0.35,0.43),(0.345,0.444),(0.335,0.45),(0.323,0.446),(0.315,0.432),(0.305,0.415),(0.29,0.408),(0,0.408),(0,0.37)]) | move(10,0,0) | mat("stand_plate_pale_pink", color=(1.0,0.82,0.88), roughness=0.3)

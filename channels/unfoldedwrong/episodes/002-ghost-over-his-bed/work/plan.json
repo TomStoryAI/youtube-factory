@@ -1,0 +1,201 @@
+{
+  "id": "002",
+  "title": "There's a Ghost Over His Bed 👻 Look Closer",
+  "slug": "ghost-over-his-bed",
+  "sourceScript": "episodes/002-ghost-over-his-bed/script.md",
+  "script": "episodes/002-ghost-over-his-bed/script.md",
+  "targetDuration": 20,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Cover",
+      "scriptLine": "A big ghost hangs over a child's bed.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "01-wail",
+          "at": "+0.10",
+          "gainDb": -8
+        },
+        {
+          "cue": "02-wind",
+          "at": "+1.20",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Fold 1",
+      "scriptLine": "It is a bedsheet on a line; a small ghost is doing the laundry.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "03-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "04-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "05-hit",
+          "at": "+1.40",
+          "gainDb": -4
+        },
+        {
+          "cue": "06-squeak",
+          "at": "+2.10",
+          "gainDb": -12
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Hello",
+      "scriptLine": "The child waves, the ghost jumps with fright.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.4,
+      "sfx": [
+        {
+          "cue": "07-pop",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "08-boing",
+          "at": "+0.40",
+          "gainDb": -7
+        },
+        {
+          "cue": "09-squeals",
+          "at": "+0.95",
+          "gainDb": -9
+        },
+        {
+          "cue": "10-tick",
+          "at": "+1.50",
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Fold 2",
+      "scriptLine": "In the attic his family reads a scary story.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.6,
+      "sfx": [
+        {
+          "cue": "11-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "12-flap",
+          "at": "+1.05",
+          "gainDb": -3
+        },
+        {
+          "cue": "13-wind",
+          "at": "+1.60",
+          "gainDb": -10
+        },
+        {
+          "cue": "14-sigh",
+          "at": "+2.70",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "The page",
+      "scriptLine": "The monster in the book is a smiling child.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.8,
+      "sfx": [
+        {
+          "cue": "15-page",
+          "at": "+0.00",
+          "gainDb": -4
+        },
+        {
+          "cue": "16-squeals",
+          "at": "+0.50",
+          "gainDb": -6
+        },
+        {
+          "cue": "17-chatter",
+          "at": "+1.80",
+          "gainDb": -11
+        },
+        {
+          "cue": "18-mousey",
+          "at": "+2.90",
+          "gainDb": -12
+        },
+        {
+          "cue": "19-page",
+          "at": "+4.20",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Closing",
+      "scriptLine": "Everything folds back into the first picture.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "20-rustle",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "21-flap",
+          "at": "+0.90",
+          "gainDb": -3
+        },
+        {
+          "cue": "22-rustle",
+          "at": "+1.40",
+          "gainDb": -5
+        },
+        {
+          "cue": "23-flap",
+          "at": "+2.30",
+          "gainDb": -3
+        },
+        {
+          "cue": "24-wail",
+          "at": "+2.90",
+          "gainDb": -9
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/002-ghost-over-his-bed/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/002-ghost-over-his-bed/work/audio/sfx"
+  }
+}

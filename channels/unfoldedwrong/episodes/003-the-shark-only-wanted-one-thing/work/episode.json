@@ -1,0 +1,194 @@
+{
+  "id": "003",
+  "title": "The Shark Only Wanted One Thing 🦈",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/01-splash.mp3",
+          "at": 0.2,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/02-splash.mp3",
+          "at": 1.2,
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 2.2,
+      "end": 7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/03-rustle.mp3",
+          "at": 2.2,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/04-flap.mp3",
+          "at": 3.25,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/05-hit.mp3",
+          "at": 3.6,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/06-bubbles.mp3",
+          "at": 4.4,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/07-squeak.mp3",
+          "at": 5.6,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 7,
+      "end": 9.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/08-rustle.mp3",
+          "at": 7,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/09-flap.mp3",
+          "at": 8.05,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/10-gull.mp3",
+          "at": 8.2,
+          "gainDb": -14
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/11-gasp.mp3",
+          "at": 9,
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 9.2,
+      "end": 11.7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/12-squeals.mp3",
+          "at": 9.2,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/13-gallop.mp3",
+          "at": 9.4,
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 11.7,
+      "end": 15.8,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/14-pop.mp3",
+          "at": 11.7,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/15-drip.mp3",
+          "at": 12.8,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/16-drip.mp3",
+          "at": 13.6,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/17-shimmer.mp3",
+          "at": 14.3,
+          "gainDb": -11
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/18-squish.mp3",
+          "at": 15.1,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 15.8,
+      "end": 20,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/003-the-shark-only-wanted-one-thing/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/19-rustle.mp3",
+          "at": 15.8,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/20-flap.mp3",
+          "at": 16.7,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/21-rustle.mp3",
+          "at": 17.2,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/22-flap.mp3",
+          "at": 18.1,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/003-the-shark-only-wanted-one-thing/work/audio/sfx/23-splash.mp3",
+          "at": 18.8,
+          "gainDb": -10
+        }
+      ]
+    }
+  ]
+}

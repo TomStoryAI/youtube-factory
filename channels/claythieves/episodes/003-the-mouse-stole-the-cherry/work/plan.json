@@ -1,0 +1,237 @@
+{
+  "id": "003",
+  "title": "The Mouse Stole the Cherry! 🍒 Then the Cake Opened",
+  "slug": "the-mouse-stole-the-cherry",
+  "sourceScript": "episodes/003-the-mouse-stole-the-cherry/script.md",
+  "script": "episodes/003-the-mouse-stole-the-cherry/script.md",
+  "targetDuration": 24,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "On tiptoe",
+      "scriptLine": "A mouse sneaks up to a big cake.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.9,
+      "sfx": [
+        {
+          "cue": "01-steps",
+          "at": "+0.05",
+          "gainDb": -10
+        },
+        {
+          "cue": "02-mousey",
+          "at": "+1.35",
+          "gainDb": -10
+        },
+        {
+          "cue": "03-steps",
+          "at": "+1.85",
+          "gainDb": -11
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Climbing",
+      "scriptLine": "Two jumps and she is on top.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.4,
+      "sfx": [
+        {
+          "cue": "04-boing",
+          "at": "+0.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "05-boing",
+          "at": "+1.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "06-squish",
+          "at": "+1.45",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "The theft",
+      "scriptLine": "She takes the cherry and jumps down.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.1,
+      "sfx": [
+        {
+          "cue": "07-pop",
+          "at": "+0.00",
+          "gainDb": -5
+        },
+        {
+          "cue": "08-slidedown",
+          "at": "+0.50",
+          "gainDb": -9
+        },
+        {
+          "cue": "09-squish",
+          "at": "+1.30",
+          "gainDb": -4
+        },
+        {
+          "cue": "10-steps",
+          "at": "+1.75",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Rumble",
+      "scriptLine": "The cake begins to shake.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.2,
+      "sfx": [
+        {
+          "cue": "11-growl",
+          "at": "+0.10",
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Surprise",
+      "scriptLine": "The lid flies off: the cake is for her, all her friends are inside.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.6,
+      "sfx": [
+        {
+          "cue": "12-party",
+          "at": "+0.00",
+          "gainDb": -1
+        },
+        {
+          "cue": "13-blower",
+          "at": "+1.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "14-gasp",
+          "at": "+1.80",
+          "gainDb": -7
+        },
+        {
+          "cue": "15-ding",
+          "at": "+2.40",
+          "gainDb": -8
+        },
+        {
+          "cue": "16-meow",
+          "at": "+3.00",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Party",
+      "scriptLine": "She dances with the cherry.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.6,
+      "sfx": [
+        {
+          "cue": "17-blower",
+          "at": "+0.10",
+          "gainDb": -8
+        },
+        {
+          "cue": "18-boing",
+          "at": "+1.20",
+          "gainDb": -11
+        },
+        {
+          "cue": "19-boing",
+          "at": "+2.20",
+          "gainDb": -11
+        },
+        {
+          "cue": "20-gull",
+          "at": "+3.20",
+          "gainDb": -11
+        },
+        {
+          "cue": "21-blower",
+          "at": "+3.80",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Again",
+      "scriptLine": "Everybody ducks, she puts the cherry back and goes out to do it all again.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 6.2,
+      "sfx": [
+        {
+          "cue": "22-whoosh",
+          "at": "+0.00",
+          "gainDb": -7
+        },
+        {
+          "cue": "23-thud",
+          "at": "+0.70",
+          "gainDb": -5
+        },
+        {
+          "cue": "24-boing",
+          "at": "+1.20",
+          "gainDb": -10
+        },
+        {
+          "cue": "25-pop",
+          "at": "+2.30",
+          "gainDb": -7
+        },
+        {
+          "cue": "26-slidedown",
+          "at": "+3.15",
+          "gainDb": -10
+        },
+        {
+          "cue": "27-mousey",
+          "at": "+3.85",
+          "gainDb": -9
+        },
+        {
+          "cue": "28-steps",
+          "at": "+4.20",
+          "gainDb": -10
+        },
+        {
+          "cue": "29-steps",
+          "at": "+5.40",
+          "gainDb": -11
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/003-the-mouse-stole-the-cherry/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/003-the-mouse-stole-the-cherry/work/audio/sfx"
+  }
+}

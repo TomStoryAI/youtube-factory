@@ -1,0 +1,28 @@
+{
+  "slug": "papermishap",
+  "name": "Paper Mishap",
+  "handle": "@papermishap",
+  "tagline": "Pick A, B or C. He will pick wrong first.",
+  "bio": "A, B or C? Pip always picks wrong first.",
+  "description": "Three ways out, three seconds to choose. Pip is made of paper and tries A, B and C for you, usually in the worst order. Pick your way before he does. No words, any language. Pictures, animation and sounds are made with computer graphics and AI tools.",
+  "cdpPort": 9236,
+  "youtube": {
+    "channelId": "UC7TbEKviuarHYAYxP35vK4w",
+    "handle": "@papermishap",
+    "useSharedGoogleProfile": false,
+    "profileOf": "renderbots",
+    "status": "ready"
+  },
+  "instagram": {
+    "account": "papermishap",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "papermishap",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/papermishap/assets/avatar.png",
+    "banner": "channels/papermishap/assets/banner.png"
+  }
+}
