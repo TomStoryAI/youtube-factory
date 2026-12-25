@@ -1,0 +1,394 @@
+{
+  "spent": 3.1607635999999997,
+  "runs": [
+    {
+      "way": "A",
+      "rep": 1,
+      "model": "claude-opus-5-6",
+      "wallMs": 205395,
+      "turns": 5,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 29651,
+        "cache_read_input_tokens": 39236,
+        "output_tokens": 18786,
+        "output_tokens_details": {
+          "thinking_tokens": 8033
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 29651,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 256,
+            "cache_read_input_tokens": 23821,
+            "cache_creation_input_tokens": 21245,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 21245
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.6617284000000001,
+      "isError": true,
+      "subtype": "error_max_budget_usd",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "B",
+      "rep": 1,
+      "model": "claude-opus-5-6",
+      "wallMs": 135428,
+      "turns": 8,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 34189,
+        "cache_read_input_tokens": 203916,
+        "output_tokens": 15227,
+        "output_tokens_details": {
+          "thinking_tokens": 6821
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 34189,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 880,
+            "cache_read_input_tokens": 48140,
+            "cache_creation_input_tokens": 1464,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1464
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.642216,
+      "isError": true,
+      "subtype": "error_max_budget_usd",
+      "pass": 0,
+      "total": 52,
+      "failed": [
+        "no props.glb"
+      ],
+      "extra": []
+    },
+    {
+      "way": "C",
+      "rep": 1,
+      "model": "claude-opus-5-6",
+      "wallMs": 87282,
+      "turns": 1,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2443,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 10517,
+        "output_tokens_details": {
+          "thinking_tokens": 6501
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2443,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 10517,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 2443,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2443
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.229892,
+      "isError": false,
+      "subtype": "success",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "D",
+      "rep": 1,
+      "model": "claude-sonnet-5-6",
+      "wallMs": 49724,
+      "turns": 1,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2447,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 7631,
+        "output_tokens_details": {
+          "thinking_tokens": 4801
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 2447,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 7631,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 2447,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2447
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.08610200000000001,
+      "isError": false,
+      "subtype": "success",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "A",
+      "rep": 2,
+      "model": "claude-opus-5-6",
+      "wallMs": 148465,
+      "turns": 4,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 30634,
+        "cache_read_input_tokens": 82649,
+        "output_tokens": 16890,
+        "output_tokens_details": {
+          "thinking_tokens": 7267
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 30634,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 245,
+            "cache_read_input_tokens": 43413,
+            "cache_creation_input_tokens": 2636,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 2636
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.5994258,
+      "isError": false,
+      "subtype": "success",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "B",
+      "rep": 2,
+      "model": "claude-opus-5-6",
+      "wallMs": 125798,
+      "turns": 7,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 38398,
+        "cache_read_input_tokens": 156361,
+        "output_tokens": 13261,
+        "output_tokens_details": {
+          "thinking_tokens": 5136
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 38398,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 791,
+            "cache_read_input_tokens": 46328,
+            "cache_creation_input_tokens": 7485,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 7485
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.6319347999999999,
+      "isError": true,
+      "subtype": "error_max_budget_usd",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "C",
+      "rep": 2,
+      "model": "claude-opus-5-6",
+      "wallMs": 91718,
+      "turns": 1,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 461,
+        "cache_read_input_tokens": 1982,
+        "output_tokens": 10843,
+        "output_tokens_details": {
+          "thinking_tokens": 6950
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 461,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 10843,
+            "cache_read_input_tokens": 1982,
+            "cache_creation_input_tokens": 461,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 461
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.2209524,
+      "isError": false,
+      "subtype": "success",
+      "pass": 52,
+      "total": 52,
+      "failed": [],
+      "extra": []
+    },
+    {
+      "way": "D",
+      "rep": 2,
+      "model": "claude-sonnet-5-6",
+      "wallMs": 55244,
+      "turns": 1,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 465,
+        "cache_read_input_tokens": 1982,
+        "output_tokens": 8645,
+        "output_tokens_details": {
+          "thinking_tokens": 5385
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 465,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 8645,
+            "cache_read_input_tokens": 1982,
+            "cache_creation_input_tokens": 465,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 465
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.0885122,
+      "isError": false,
+      "subtype": "success",
+      "scriptError": "ERR: line 43: expected ']', got identifier 'for'\n",
+      "pass": 0,
+      "total": 52,
+      "failed": [
+        "no props.glb"
+      ],
+      "extra": []
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+**Update** [Bots vergleichen](/bot-vergleich.md): Requisiten für Kurzfilme mit Blender und drei Sculta-Wegen gemessen ($3.16).
+
 **Release** Start auf TikTok (@clankerstudio), Freigabe und Zeiten vom Menschen. 001 ist öffentlich:
 https://www.tiktok.com/@clankerstudio/video/7723321883604667670. In TikTok geplant: 002 am 26.12. um 11:00,
 003 am 26.12. um 20:00, 004 am 27.12. um 15:00, 005 am 28.12. um 15:00. Bild und Biografie sind gesetzt, der
