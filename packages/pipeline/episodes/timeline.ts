@@ -282,11 +282,11 @@ export function buildManifest(
     width: 1080,
     height: 1920,
     fps: 30,
-    vo: `public/${paths.vo}`,
+    ...(config.format.silent ? {} : { vo: `public/${paths.vo}` }),
     ...(plan.audio.music
       ? { music: { file: `public/${plan.audio.music}`, gainDb: plan.audio.musicGainDb ?? -18 } }
       : {}),
     shots: buildTimeline(plan, captions, paths, config),
-    captionsFile: paths.captions,
+    ...(config.format.silent ? {} : { captionsFile: paths.captions }),
   };
 }

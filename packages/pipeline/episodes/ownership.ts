@@ -34,7 +34,7 @@ export function assertEpisodeOwnership(
     }
   }
 
-  if (!episode.vo.startsWith(audioPrefix)) {
+  if (episode.vo && !episode.vo.startsWith(audioPrefix)) {
     throw new Error(`${manifestPath}: voice-over ${episode.vo} is outside ${audioPrefix}`);
   }
   if (episode.music && !episode.music.file.startsWith(audioPrefix)) {

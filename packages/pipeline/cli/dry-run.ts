@@ -81,7 +81,7 @@ async function main() {
   mkdirSync(dirname(out), { recursive: true });
   await mixAudio({
     video: paths.outVisual,
-    vo: stagedPath(episode.vo),
+    vo: episode.vo ? stagedPath(episode.vo) : undefined,
     music: episode.music ? stagedPath(episode.music.file) : undefined,
     sfx: [],
     out,

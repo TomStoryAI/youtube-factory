@@ -50,7 +50,8 @@ export interface Episode {
   width: 1080;
   height: 1920;
   fps: 30;
-  vo: string;
+  /** Missing only in silent formats. */
+  vo?: string;
   music?: { file: string; gainDb: number };
   shots: Shot[];
   captionsFile?: string;
@@ -92,7 +93,7 @@ const episodeSchema = z.object({
   width: z.literal(1080),
   height: z.literal(1920),
   fps: z.literal(30),
-  vo: z.string().min(1),
+  vo: z.string().min(1).optional(),
   music: z.object({ file: z.string().min(1), gainDb: z.number() }).optional(),
   shots: z.array(shotSchema).min(1),
   captionsFile: z.string().optional(),
@@ -115,6 +116,9 @@ export function parseEpisode(
 
   const episode = result.data as unknown as Episode;
   const shots = episode.shots;
+  if (!episode.vo && !config.format.silent) {
+    throw new Error('invalid episode: the voice-over (vo) is missing');
+  }
   const { maxEpisodeSec, allowedMotions, scenes } = config.format;
 
   if (shots[0].start !== 0) {

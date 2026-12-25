@@ -297,16 +297,26 @@ try {
     }
   }
 
-  // Category: verify Studio has the requested category selected (channel default is Comedy).
+  // Category: new channels start with "Menschen & Blogs", so pick the requested one if it differs.
   if (meta.category) {
-    const hasCategory = await page.evaluate((category) => {
-      return [...document.querySelectorAll('ytcp-uploads-dialog ytcp-dropdown-trigger')].some(
-        (el) =>
-          el.textContent.trim() === category || el.textContent.trim().endsWith(`\n${category}`),
-      );
-    }, meta.category);
-    if (!hasCategory)
-      console.warn(`[warn] category "${meta.category}" is not preselected - check it in Studio`);
+    const trigger = dlg
+      .locator('#category ytcp-dropdown-trigger, #category-container ytcp-dropdown-trigger')
+      .first();
+    const current = async () => (await trigger.innerText().catch(() => '')).trim();
+    if ((await current()) !== meta.category && (await trigger.count())) {
+      await clickForce(trigger);
+      await page.waitForTimeout(700);
+      await page.evaluate((label) => {
+        const item = [...document.querySelectorAll('tp-yt-paper-item')].find(
+          (el) => el.offsetParent !== null && el.textContent.trim() === label,
+        );
+        if (item) item.click();
+        else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      }, meta.category);
+      await page.waitForTimeout(700);
+    }
+    if ((await current()) !== meta.category)
+      console.warn(`[warn] category "${meta.category}" is not set - check it in Studio`);
     else console.log(`[details] category ok: ${meta.category}`);
   }
   console.log('[details] metadata filled');

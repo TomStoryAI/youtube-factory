@@ -45,6 +45,7 @@ if (!id) {
 try {
   const config = await loadPipelineConfig();
   const plan = loadPlan(id, '.', config);
+  if (!plan.audio.vo) throw new Error(`episode ${id} has no voice (silent format)`);
   const paths = episodePaths(id, plan.slug);
   mkdirSync(dirname(paths.vo), { recursive: true });
 

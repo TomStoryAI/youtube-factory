@@ -16,7 +16,7 @@ async function main() {
   const out = paths.final;
   const inputs: MixInputs = {
     video: paths.outVisual,
-    vo: stagedPath(episode.vo),
+    vo: episode.vo ? stagedPath(episode.vo) : undefined,
     music: episode.music ? stagedPath(episode.music.file) : undefined,
     sfx: episode.shots.flatMap((shot) =>
       (shot.sfx ?? []).map((sfx) => ({ ...sfx, file: stagedPath(sfx.file) })),

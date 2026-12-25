@@ -6,7 +6,8 @@ const execFileAsync = promisify(execFile);
 
 export interface MixInputs {
   video: string;
-  vo: string;
+  /** Missing in films without a voice; then nothing ducks the music. */
+  vo?: string;
   music?: string;
   musicGainDb?: number;
   sfx: Sfx[];
@@ -45,7 +46,10 @@ function loudnormTarget(measured?: Loudness): string {
 function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
   const parts: string[] = [];
   const mixInputs: string[] = [];
-  let nextInput = 2;
+  if (!inputs.vo && !inputs.music && inputs.sfx.length === 0) {
+    throw new Error('nothing to mix: no voice, music or sounds');
+  }
+  let nextInput = inputs.vo ? 2 : 1;
   // Pad short streams and trim long ones to the episode length; otherwise the
   // sidechain bed and amix end at the VO, and -shortest cuts the video tail.
   const bound =
@@ -53,7 +57,11 @@ function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
       ? ''
       : `,apad=whole_dur=${inputs.duration},atrim=0:${inputs.duration}`;
 
-  if (inputs.music) {
+  if (inputs.music && !inputs.vo) {
+    parts.push(`[1:a]volume=${dbToVolume(inputs.musicGainDb ?? MUSIC_GAIN_DB)}${bound}[music]`);
+    mixInputs.push('[music]');
+    nextInput += 1;
+  } else if (inputs.music) {
     // The VO feeds both the sidechain key and the mix, so it must be split.
     parts.push(`[1:a]volume=1${bound},asplit=2[vo][voKey]`);
     mixInputs.push('[vo]');
@@ -65,7 +73,7 @@ function buildFilterGraph(inputs: MixInputs, measured?: Loudness): string {
     );
     mixInputs.push('[musicduck]');
     nextInput += 1;
-  } else {
+  } else if (inputs.vo) {
     parts.push(`[1:a]volume=1${bound}[vo]`);
     mixInputs.push('[vo]');
   }
@@ -98,8 +106,7 @@ function buildArgs(inputs: MixInputs, output: string[], measured?: Loudness): st
     '-y',
     '-i',
     inputs.video,
-    '-i',
-    inputs.vo,
+    ...(inputs.vo ? ['-i', inputs.vo] : []),
     ...(inputs.music ? ['-i', inputs.music] : []),
     ...inputs.sfx.flatMap((sfx) => ['-i', sfx.file]),
     '-filter_complex',
@@ -161,7 +168,7 @@ export function parseLoudnorm(stderr: string): { input_i: number; input_tp: numb
  * Video is stream-copied; audio becomes AAC 48 kHz.
  */
 export async function mixAudio(inputs: MixInputs): Promise<void> {
-  if (inputs.duration !== undefined) {
+  if (inputs.vo && inputs.duration !== undefined) {
     const voDuration = await probeDuration(inputs.vo);
     if (voDuration > inputs.duration + 0.05) {
       throw new Error(

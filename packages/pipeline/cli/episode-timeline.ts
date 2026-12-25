@@ -31,11 +31,13 @@ try {
   if (existsSync(paths.manifest) && !force) {
     throw new Error(`${paths.manifest} exists - pass --force to regenerate it`);
   }
-  if (!existsSync(paths.captions)) {
+  if (!config.format.silent && !existsSync(paths.captions)) {
     throw new Error(`missing ${paths.captions} - run npm run episode:captions -- ${id} first`);
   }
 
-  const captions = JSON.parse(readFileSync(paths.captions, 'utf8')) as CaptionPage[];
+  const captions = config.format.silent
+    ? []
+    : (JSON.parse(readFileSync(paths.captions, 'utf8')) as CaptionPage[]);
   const manifest = buildManifest(plan, captions, paths, config);
   parseEpisode(manifest, config);
 

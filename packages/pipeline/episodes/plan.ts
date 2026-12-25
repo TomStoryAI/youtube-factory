@@ -39,7 +39,7 @@ export interface EpisodePlan {
   styleSuffix: string;
   refs: Record<string, string[]>;
   shots: PlanShot[];
-  audio: { vo: string; music?: string; musicGainDb?: number; sfxDir: string };
+  audio: { vo?: string; music?: string; musicGainDb?: number; sfxDir: string };
 }
 
 const ALL_MOTIONS = [
@@ -84,7 +84,7 @@ const planSchema = z.object({
   refs: z.record(z.string(), z.array(z.string().min(1))).optional(),
   shots: z.array(planShotSchema).min(1),
   audio: z.object({
-    vo: z.string().min(1),
+    vo: z.string().min(1).optional(),
     music: z.string().min(1).optional(),
     musicGainDb: z.number().optional(),
     sfxDir: z.string().min(1),
@@ -107,6 +107,10 @@ export function parsePlan(
   }
   const raw = result.data;
   const { targetDuration, planShots, allowedMotions, promptBased, scenes } = config.format;
+
+  if (!raw.audio.vo && !config.format.silent) {
+    throw new Error('invalid plan: audio.vo is required, only silent formats have no voice');
+  }
 
   const range = `${targetDuration.min}–${targetDuration.max} seconds`;
   if (raw.targetDuration < targetDuration.min || raw.targetDuration > targetDuration.max) {
@@ -235,7 +239,7 @@ export function checkPlanFiles(
   if (!exists(plan.script)) failures.push(`missing spoken script: ${plan.script}`);
 
   if (options.requireMedia) {
-    if (!exists(plan.audio.vo)) failures.push(`missing raw VO: ${plan.audio.vo}`);
+    if (plan.audio.vo && !exists(plan.audio.vo)) failures.push(`missing raw VO: ${plan.audio.vo}`);
     if (plan.audio.music && !exists(plan.audio.music)) {
       failures.push(`missing music bed: ${plan.audio.music}`);
     }

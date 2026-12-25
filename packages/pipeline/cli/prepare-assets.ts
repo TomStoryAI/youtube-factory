@@ -1,5 +1,6 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { DEFAULT_PIPELINE_CONFIG, type PipelineConfig } from '../config';
 import { stagedPath } from '../episodes/paths';
 import type { Episode } from '../episodes/schema';
 
@@ -37,7 +38,7 @@ export function prepareAssets(episode: Episode, root = '.'): string[] {
     }
   }
 
-  prepared.push(ensureAsset(episode.vo, 'voice-over', root));
+  if (episode.vo) prepared.push(ensureAsset(episode.vo, 'voice-over', root));
 
   if (episode.music) {
     prepared.push(ensureAsset(episode.music.file, 'music bed', root));
@@ -77,6 +78,14 @@ export function assertProductionCaptions(captionsFile: string | undefined): void
       `captions in ${captionsFile} are empty - run npm run episode:captions -- <id> before rendering`,
     );
   }
+}
+
+/** The same check for a whole episode; silent formats have no captions. */
+export function assertCaptions(
+  episode: Episode,
+  config: PipelineConfig = DEFAULT_PIPELINE_CONFIG,
+): void {
+  if (!config.format.silent) assertProductionCaptions(episode.captionsFile);
 }
 
 const isDirectRun = process.argv[1]

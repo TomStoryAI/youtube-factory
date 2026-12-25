@@ -47,10 +47,10 @@ export function nextAction(
   } else if (!hasFiles(paths.pickedShots)) {
     return 'G2 — review prompts.md, generate + pick images';
   }
-  if (!existsSync(paths.vo)) {
+  if (!config.format.silent && !existsSync(paths.vo)) {
     return `G3 — generate + approve voice (npm run episode:voice -- ${id})`;
   }
-  if (!existsSync(paths.captions)) return 'captions';
+  if (!config.format.silent && !existsSync(paths.captions)) return 'captions';
   if (!existsSync(paths.manifest)) return `timeline: npm run episode:timeline -- ${id}`;
   if (!existsSync(paths.final)) return `build: npm run episode:build -- ${id}`;
   return 'G4/G5 — review final.mp4, finish upload.md';

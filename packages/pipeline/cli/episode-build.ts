@@ -1,17 +1,17 @@
 import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { mixAudio } from '../audio/mix';
 import { loadPipelineConfig } from '../config';
-import { remotionRenderArgs } from '../episodes/build';
+import { framesRenderArgs, remotionRenderArgs } from '../episodes/build';
 import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths, stagedPath } from '../episodes/paths';
 import { loadPlan } from '../episodes/plan';
 import { parseEpisode } from '../episodes/schema';
 import { checkLoopSeam } from '../qa/loop';
 import { qaFile } from '../qa/run';
-import { assertProductionCaptions, prepareAssets } from './prepare-assets';
+import { assertCaptions, prepareAssets } from './prepare-assets';
 
 const execFileAsync = promisify(execFile);
 
@@ -57,21 +57,24 @@ async function main() {
   const duration = episode.shots[episode.shots.length - 1].end;
 
   await stage('prepare', () => {
-    assertProductionCaptions(episode.captionsFile);
+    assertCaptions(episode, config);
     prepareAssets(episode);
   });
 
   mkdirSync(dirname(paths.outVisual), { recursive: true });
+  const { frames } = config.format;
   await stage('render', () =>
-    execFileAsync(
-      process.execPath,
-      remotionRenderArgs(paths.manifest, paths.outVisual, {
-        root: process.cwd(),
-        renderEntry: config.format.renderEntry,
-        compositionId: config.format.compositionId,
-      }),
-      { maxBuffer: 64 * 1024 * 1024 },
-    ),
+    frames
+      ? execFileAsync('ffmpeg', framesRenderArgs(join(frames, id), duration, paths.outVisual))
+      : execFileAsync(
+          process.execPath,
+          remotionRenderArgs(paths.manifest, paths.outVisual, {
+            root: process.cwd(),
+            renderEntry: config.format.renderEntry,
+            compositionId: config.format.compositionId,
+          }),
+          { maxBuffer: 64 * 1024 * 1024 },
+        ),
   );
 
   mkdirSync(dirname(paths.final), { recursive: true });
@@ -79,7 +82,7 @@ async function main() {
   await stage('mix', () =>
     mixAudio({
       video: paths.outVisual,
-      vo: stagedPath(episode.vo),
+      vo: episode.vo ? stagedPath(episode.vo) : undefined,
       music: episode.music ? stagedPath(episode.music.file) : undefined,
       musicGainDb: episode.music?.gainDb,
       sfx: episode.shots.flatMap((shot) =>

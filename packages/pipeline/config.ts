@@ -40,6 +40,10 @@ export interface FormatConfig {
   scenes: boolean;
   /** Prompt/ref/styleSuffix-based plans. */
   promptBased: boolean;
+  /** Films without a voice: no voice file and no captions, shots follow their duration hints. */
+  silent?: boolean;
+  /** Finished pictures `<frames>/<id>/f_0000.jpg` (30 per second) are the film; Remotion is not used. */
+  frames?: string;
   defaultTargetDuration: number;
   defaultImageOptions: number;
   defaultMusicGainDb: number;
