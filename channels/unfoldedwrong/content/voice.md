@@ -1,3 +1,4 @@
 # Voice
 
-**Unfolded Wrong** has no voice and no text on the screen. Every film must work without sound.
+**Unfolded Wrong** has no spoken voice. Short sentences stand on the screen: "you", present tense, no advice, no comfort phrases.
+Every film must work without sound.

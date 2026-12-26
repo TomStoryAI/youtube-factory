@@ -1,15 +1,13 @@
 # Unfolded Wrong
 
-A picture shows something bad. The paper unfolds and it was something else; the second fold turns it round once more. At the end everything folds back into the first picture.
-
-YouTube Shorts without words, 20 to 24 seconds, made to loop. One script per film in `tools/blender/`, story, sounds and upload texts in `content/films.json`.
+The thoughts everybody has and nobody says, and the psychology behind them, as short animated films with text on screen.
 
 ```bash
-python ../unfoldedwrong/tools/blender/render.py unfoldedwrong 001 film    # pictures
-node tools/episode.mjs 001                 # sounds, plan, upload texts
-npm run episode:timeline -- 001
-npm run episode:build -- 001     # film with sound, all checks
-npm run episode:release -- 001   # upload
+npm run film -- 004               # pictures, sound, plan, upload texts from content/thoughts.json
+npm run episode:timeline -- 004
+npm run episode:build -- 004      # film with sound, all checks
+npm run episode:release -- 004    # upload
 ```
 
+`tools/blender/` and `tools/episode.mjs` belong to the stopped paper films (001 to 003) and are still used by Paper Mishap and Clay Thieves.
 Details: `docs/wiki/index.md`.

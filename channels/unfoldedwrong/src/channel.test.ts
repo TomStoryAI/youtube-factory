@@ -12,7 +12,29 @@ it('is a channel without a voice', () => {
 const folders = readdirSync('episodes').filter((name) =>
   existsSync(`episodes/${name}/work/plan.json`),
 );
-it.each(folders)('%s has a valid plan with a sound at least every three seconds', (name) => {
+type Film = { id: string; slug: string; psychology: string; description: string; seconds: number };
+const drawn: Film[] = read('content/thoughts.json').films;
+const isDrawn = (name: string) => drawn.some((film) => name === `${film.id}-${film.slug}`);
+const paper = folders.filter((name) => !isDrawn(name));
+
+it.each(drawn)(
+  'film $id explains its psychology and names the study in the description',
+  (film) => {
+    const effect = film.psychology.split(':')[0].toLowerCase();
+    expect(film.description).toContain('The psychology:');
+    expect(film.description).toContain('Source:');
+    expect(film.description.toLowerCase()).toContain(effect);
+  },
+);
+
+it.each(folders.filter(isDrawn))('%s has a valid plan as long as its film', (name) => {
+  const plan = parsePlan(read(`episodes/${name}/work/plan.json`), config);
+  const film = drawn.find((f) => f.id === plan.id);
+  const sum = plan.shots.reduce((total, shot) => total + (shot.durationHint ?? 0), 0);
+  expect(sum).toBeCloseTo(film?.seconds ?? 0, 2);
+});
+
+it.each(paper)('%s has a valid plan with a sound at least every three seconds', (name) => {
   const plan = parsePlan(read(`episodes/${name}/work/plan.json`), config);
   const times = [0, plan.targetDuration];
   let start = 0;

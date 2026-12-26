@@ -1,0 +1,78 @@
+{
+  "id": "005",
+  "title": "Why Does Your Brain Show You THIS at 3 AM?",
+  "slug": "why-your-brain-does-this-at-3-am",
+  "sourceScript": "episodes/005-why-your-brain-does-this-at-3-am/script.md",
+  "script": "episodes/005-why-your-brain-does-this-at-3-am/script.md",
+  "targetDuration": 30,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "3:00 AM, wide awake. A click, and the blanket becomes a cinema screen.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "02",
+      "beat": "Replay",
+      "scriptLine": "You call the teacher Mom. The class laughs. Rewind. Again, closer.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 6.3
+    },
+    {
+      "id": "03",
+      "beat": "Who else",
+      "scriptLine": "The picture moves back: you sit in a cinema.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "04",
+      "beat": "Nobody",
+      "scriptLine": "You look left and right. Every other seat is empty.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.7
+    },
+    {
+      "id": "05",
+      "beat": "Own films",
+      "scriptLine": "A whole street is awake, every window with an embarrassing film of its own.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2
+    },
+    {
+      "id": "06",
+      "beat": "The truth",
+      "scriptLine": "The same classroom as it was: everybody is thinking about themselves.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.6
+    },
+    {
+      "id": "07",
+      "beat": "Let it go",
+      "scriptLine": "You close your eyes. The clock jumps to 3:01. Click. Back to the first picture.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4
+    }
+  ],
+  "audio": {
+    "music": "episodes/005-why-your-brain-does-this-at-3-am/work/audio/music/score.wav",
+    "musicGainDb": 0,
+    "sfxDir": "episodes/005-why-your-brain-does-this-at-3-am/work/audio/sfx"
+  }
+}

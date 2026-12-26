@@ -1,0 +1,85 @@
+{
+  "id": "004",
+  "title": "What Do They Say When You Leave the Room?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/004-what-do-they-say-when-you-leave/work/audio/music/score.wav",
+    "gainDb": 0
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 3.2,
+      "end": 10.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 10.5,
+      "end": 13.7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 13.7,
+      "end": 16.7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/04.png"
+    },
+    {
+      "id": "05",
+      "start": 16.7,
+      "end": 21.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 21.4,
+      "end": 27,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 27,
+      "end": 31.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/07.png"
+    },
+    {
+      "id": "08",
+      "start": 31.4,
+      "end": 32,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/004-what-do-they-say-when-you-leave/work/shots/picked/08.png"
+    }
+  ]
+}

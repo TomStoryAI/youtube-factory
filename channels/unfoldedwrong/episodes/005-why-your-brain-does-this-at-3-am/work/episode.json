@@ -1,0 +1,76 @@
+{
+  "id": "005",
+  "title": "Why Does Your Brain Show You THIS at 3 AM?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/005-why-your-brain-does-this-at-3-am/work/audio/music/score.wav",
+    "gainDb": 0
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 3.2,
+      "end": 9.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 9.5,
+      "end": 12.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 12.5,
+      "end": 17.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/04.png"
+    },
+    {
+      "id": "05",
+      "start": 17.2,
+      "end": 21.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 21.4,
+      "end": 26,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 26,
+      "end": 30,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/005-why-your-brain-does-this-at-3-am/work/shots/picked/07.png"
+    }
+  ]
+}

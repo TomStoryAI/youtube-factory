@@ -1,0 +1,87 @@
+{
+  "id": "004",
+  "title": "What Do They Say When You Leave the Room?",
+  "slug": "what-do-they-say-when-you-leave",
+  "sourceScript": "episodes/004-what-do-they-say-when-you-leave/script.md",
+  "script": "episodes/004-what-do-they-say-when-you-leave/script.md",
+  "targetDuration": 32,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "The door has just shut behind you. Laughter breaks out inside.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "02",
+      "beat": "The script",
+      "scriptLine": "Inside your head giant grins throw words at you.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 7.3
+    },
+    {
+      "id": "03",
+      "beat": "Open the door",
+      "scriptLine": "Silence. You reach for the handle and light floods the hallway.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "04",
+      "beat": "The dog",
+      "scriptLine": "They were laughing at the dog with a cake on its head.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "05",
+      "beat": "Secretly",
+      "scriptLine": "The laughter fades and each of them worries about what they said.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.7
+    },
+    {
+      "id": "06",
+      "beat": "Every door",
+      "scriptLine": "Everyone stands behind a door of their own, then the lights go on.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.6
+    },
+    {
+      "id": "07",
+      "beat": "The turn",
+      "scriptLine": "They look at you, worried, then happy: they wondered what you say about them.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.4
+    },
+    {
+      "id": "08",
+      "beat": "Loop",
+      "scriptLine": "The door shuts and the question starts again.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 0.6
+    }
+  ],
+  "audio": {
+    "music": "episodes/004-what-do-they-say-when-you-leave/work/audio/music/score.wav",
+    "musicGainDb": 0,
+    "sfxDir": "episodes/004-what-do-they-say-when-you-leave/work/audio/sfx"
+  }
+}

@@ -11,3 +11,4 @@ episodes/*/work/shots/raw/
 episodes/*/work/shots/picked/
 episodes/dry-run/work/audio/
 episodes/dry-run/work/shots/
+episodes/*/work/audio/music/*.wav

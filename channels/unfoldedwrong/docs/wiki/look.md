@@ -2,15 +2,17 @@
 type: Look Bible
 title: Look
 description: How a film of Unfolded Wrong looks and what every film needs.
-tags: [look, animation, story]
+tags: [look, animation, story, psychology]
 sources:
+  - id: feedback
+    resource: chat:2026-12-26
   - id: kit
-    resource: repo:channels/unfoldedwrong/tools/blender/paper.py
+    resource: repo:channels/unfoldedwrong/src/drawn/people.tsx
   - id: films
-    resource: repo:channels/unfoldedwrong/content/films.json
+    resource: repo:channels/unfoldedwrong/content/thoughts.json
 generated:
-  by: claude-code
-  at: "2026-12-25T21:45:00.000Z"
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-26T07:20:00Z"
 status: active
 ---
 
@@ -18,17 +20,18 @@ status: active
 
 ## Idea of the channel
 
-A picture shows something bad. The paper unfolds and it was something else; the second fold turns it round once more. At the end everything folds back into the first picture.
+Everyday wrong thoughts: the thoughts everybody has and nobody says, and the deep psychology of why we behave the way we do.
+The film first shows the thought as it feels, then unfolds it: that is not what is going on.
 
 ## Rules
 
-- **Material:** flat cut-outs of coloured card with a soft shadow, on a folded sheet with a cream edge, on a teal desk with pencil, scissors and scraps.
-- **Movement:** characters change 12 times a second (two or three film pictures per pose), camera and folds run at 30.
-- **Cover:** must frighten or worry at once, big faces, no empty first second.
-- **First fold at 2.2 s**, second fold at about 7 s, folding back from 15.8 s, loop at 20 s.
-- **The third scene needs its own joke** and a camera that goes close to it. Thirty small wolves are only funny once the camera shows the one they point at.
-- No text, no brands, no known characters. Never call the films handmade.
+- **Hook:** a question everybody already asks themselves, complete in the first picture. Within 1.5 s something happens that makes it worse.
+- **Dive into the eye** at about 3 s: from the real room into the head. It is the sign of the series.
+- **The turn** in the middle is an image, not a sentence: the dog with the cake, the empty cinema.
+- **Real psychology:** one effect, one published study, named in the picture. Say only what the study found; no invented percentages.
+- **Description always explains the psychology** in plain words and names the study (request of the human, 2026-12-26). A test checks this.
+- **Last line turns the hook round**, then the film returns to its first picture.
+- **Drawing:** big faces, simple bodies, few colours. Night blue is alone, red is the head, warm yellow is the truth. No voice, text on screen.
+- Never topics like self-harm for the sake of a hook.
 
-## More ideas
-
-A ghost, a shark, a crocodile, a burglar: anything people are afraid of and that can turn out to be harmless.
+The older paper films (001 to 003) are stopped.
