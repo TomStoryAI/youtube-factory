@@ -1,0 +1,28 @@
+{
+  "slug": "lastonerunning",
+  "name": "Last One Running",
+  "handle": "@lastonerunning",
+  "bio": "Giant spiders, shaky bridges, bad decisions. Who makes it to the end?",
+  "description": "Something huge is coming, and somebody has to make it to the end. Giant spiders, shaky bridges and very bad decisions in short 3D films without words, so they work in every language. Who would you be? Pictures, animation and sounds are made with computer graphics and AI tools.",
+  "cdpPort": 9238,
+  "youtube": {
+    "channelId": "UCrLg46h_DM3o51pIpdM0w-Q",
+    "handle": "@lastonerunning",
+    "useSharedGoogleProfile": false,
+    "profileOf": "renderbots",
+    "status": "ready"
+  },
+  "instagram": {
+    "account": "lastonerunning",
+    "status": "todo"
+  },
+  "tiktok": {
+    "account": "lastonerunning",
+    "status": "todo"
+  },
+  "assets": {
+    "avatar": "channels/lastonerunning/assets/avatar.png",
+    "banner": "channels/lastonerunning/assets/banner.png"
+  },
+  "tagline": "Who makes it?"
+}

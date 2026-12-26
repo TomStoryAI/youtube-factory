@@ -479,6 +479,50 @@ export const SOUNDS = {
       (t) => env(t, s, 0.12, 0.25) * (0.7 + 0.3 * Math.sin(TAU * 23 * t)),
     );
   },
+  /** Many hard little feet: a giant spider. */
+  skitter: (s = 1.2, seed = 34) =>
+    layer(
+      s,
+      Array.from({ length: Math.floor((s - 0.1) * 17) }, (_, k) => [
+        layer(0.09, [
+          [thump(0.09, 520 + 160 * (k % 4), 230, 60), 0, 0.7],
+          [
+            filter(noise(0.05, seed + k), 'band', 2600 + 300 * (k % 3), 2).map(
+              (x, i) => x * Math.exp((-90 * i) / RATE) * env(i / RATE, 0.05, 0.002, 0.02),
+            ),
+            0,
+            0.8,
+          ],
+        ]),
+        0.02 + k / 17 + 0.008 * (k % 2),
+        k % 4 ? 0.65 : 1,
+      ]),
+    ),
+  /** Fangs closing. */
+  chomp: (s = 0.4, seed = 35) =>
+    layer(s, [
+      [thump(s, 330, 90, 22), 0, 1],
+      [bell(74, 0.25, [1, 1.7, 2.9]), 0.012, 0.35],
+      [
+        filter(noise(0.12, seed), 'band', 1500, 1.5).map(
+          (x, i) => x * Math.exp((-45 * i) / RATE) * env(i / RATE, 0.12, 0.003, 0.03),
+        ),
+        0,
+        0.9,
+      ],
+    ]),
+  /** A thread of silk shoots out and sticks. */
+  silk: (s = 0.5, seed = 36) =>
+    layer(s, [
+      [
+        filter(noise(0.26, seed), 'band', (t) => 900 + 9000 * t, 2.5).map(
+          (x, i) => x * env(i / RATE, 0.26, 0.02, 0.05),
+        ),
+        0,
+        1,
+      ],
+      [SOUNDS.splat(s - 0.22, seed + 1), 0.21, 0.9],
+    ]),
   bark: (s = 0.55) =>
     layer(
       s,

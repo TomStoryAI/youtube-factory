@@ -1,0 +1,729 @@
+{
+  "films": [
+    {
+      "id": "001",
+      "title": "Can YOU Outrun a T. rex? 🦖",
+      "slug": "can-you-outrun-a-t-rex",
+      "seconds": 22,
+      "description": "Slowest first. Would you have made it?\n\nT. rex could probably only walk fast: about 5 metres per second, roughly 11 mph. Source: Sellers et al. 2017, PeerJ, \"Investigating the running abilities of Tyrannosaurus rex\". Other studies allow higher speeds. The runners' speeds are rounded; YOU is a short sprint of an average adult.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #trex #dinosaur #animation #speed",
+      "tags": [
+        "t rex",
+        "t rex speed",
+        "outrun a t rex",
+        "dinosaur",
+        "dinosaurs",
+        "tyrannosaurus rex",
+        "how fast was t rex",
+        "speed comparison",
+        "chase",
+        "would you survive",
+        "3d animation",
+        "funny animation",
+        "cheetah speed",
+        "animation shorts"
+      ],
+      "beats": [
+        [
+          0,
+          "Bite one",
+          "Everybody already runs, the jaws are open. Radar 3 mph. Grandma with her walker is eaten at 0.85 s."
+        ],
+        [
+          1.2,
+          "Bite two",
+          "The car, the cheetah and the sprinter shoot past the camera. Radar 8. The jogger is eaten at 3.1 s."
+        ],
+        [
+          3.4,
+          "Bite three",
+          "The chicken dodges left and right. Radar 10. Eaten at 5.0 s, feathers everywhere."
+        ],
+        [
+          5.7,
+          "YOU",
+          "Only YOU are left, and the sign says YOU ?. Radar 11, red. The open jaws hang over you."
+        ],
+        [
+          8.6,
+          "Three misses",
+          "From the side: the teeth snap shut three times, each time a hand behind you. The radar shakes and stays at 11."
+        ],
+        [
+          12.6,
+          "15",
+          "YOU ? turns into YOU 15. The gap grows, the radar falls."
+        ],
+        [
+          13.9,
+          "They waited",
+          "Sprinter, cheetah with sunglasses and car have been waiting. Behind them he runs out of breath."
+        ],
+        [
+          16.4,
+          "Flat",
+          "He falls over, worn out, tongue out. His belly swells."
+        ],
+        [
+          18.3,
+          "Burp",
+          "Chicken, jogger and Grandma fly out and land in front of him."
+        ],
+        [
+          19.2,
+          "Grandma",
+          "She hits him on the nose with the walker. Twice. He wakes up."
+        ],
+        [
+          20.4,
+          "Again",
+          "He roars, everybody turns and runs. Radar 3. This is second 0."
+        ]
+      ]
+    },
+    {
+      "id": "002",
+      "title": "Who Escapes The Giant Spider? 🕷️ Lazy vs Discipline vs Obsession",
+      "slug": "who-escapes-the-giant-spider",
+      "seconds": 24,
+      "description": "Motivation, Discipline, Obsession and Lazy. One giant spider, one cave. Who escapes first, and was it fair?\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #spider #motivation #discipline #animation",
+      "tags": [
+        "giant spider",
+        "who escapes",
+        "motivation vs discipline",
+        "discipline vs obsession",
+        "lazy",
+        "mindset",
+        "spider chase",
+        "3d animation",
+        "funny animation",
+        "animation shorts"
+      ],
+      "beats": [
+        [
+          0,
+          "Who escapes first?",
+          "Four runners with names, a giant spider with its front legs up right behind LAZY."
+        ],
+        [
+          0.6,
+          "The rope",
+          "LAZY ropes himself to MOTIVATION, sits down on a skateboard and is pulled away from the fangs. He falls asleep."
+        ],
+        [
+          2,
+          "Empty",
+          "MOTIVATION leads, but his name tag runs empty like a battery. At 6.3 s the spider wraps him in silk."
+        ],
+        [
+          6.4,
+          "The wrong end",
+          "The rope is wrapped in with him and pulls LAZY towards the fangs. He throws it to OBSESSION just in time."
+        ],
+        [
+          8.7,
+          "Rocks",
+          "From the side: OBSESSION runs through every rock, DISCIPLINE jumps every one, LAZY sleeps behind."
+        ],
+        [
+          13.9,
+          "Level",
+          "OBSESSION and DISCIPLINE side by side, the spider over LAZY. The sign turns red."
+        ],
+        [
+          17,
+          "The cave",
+          "From inside the dark cave they come closer. One pillar stands in front of it."
+        ],
+        [
+          20.1,
+          "Crash",
+          "OBSESSION tries to run through the pillar. It does not break. The rope slings LAZY past DISCIPLINE."
+        ],
+        [
+          21,
+          "1 LAZY",
+          "Asleep, he is first. DISCIPLINE is second. The spider is too big for the door."
+        ],
+        [
+          22.9,
+          "Again",
+          "Out of the dark: second 0."
+        ]
+      ],
+      "tune": {
+        "bars": 16,
+        "beats": 4,
+        "chords": [
+          "9m",
+          "9m",
+          "5",
+          "4"
+        ],
+        "instrument": "pluck",
+        "seed": 7,
+        "quiet": [
+          [
+            7.3,
+            8.1
+          ],
+          [
+            20.1,
+            20.7
+          ]
+        ]
+      },
+      "cues": [
+        [
+          0.02,
+          "skitter",
+          -9,
+          1.3
+        ],
+        [
+          0.6,
+          "whoosh",
+          -8
+        ],
+        [
+          1.3,
+          "chomp",
+          -2
+        ],
+        [
+          1.42,
+          "boing",
+          -10
+        ],
+        [
+          2.4,
+          "skitter",
+          -13,
+          1.5
+        ],
+        [
+          3.1,
+          "snore",
+          -7
+        ],
+        [
+          4.2,
+          "skitter",
+          -13,
+          1.3
+        ],
+        [
+          4.5,
+          "slidedown",
+          -8,
+          0.9
+        ],
+        [
+          5.6,
+          "gasp",
+          -5
+        ],
+        [
+          6.12,
+          "silk",
+          -3
+        ],
+        [
+          6.45,
+          "boing",
+          -9
+        ],
+        [
+          6.95,
+          "uhoh",
+          -7
+        ],
+        [
+          7.65,
+          "whoosh",
+          -7
+        ],
+        [
+          8.2,
+          "chomp",
+          0
+        ],
+        [
+          8.35,
+          "whoosh",
+          -8
+        ],
+        [
+          9,
+          "skitter",
+          -12,
+          1.2
+        ],
+        [
+          9.7,
+          "hit",
+          -3
+        ],
+        [
+          10.2,
+          "chomp",
+          -3
+        ],
+        [
+          10.45,
+          "snore",
+          -8
+        ],
+        [
+          11,
+          "hit",
+          -3
+        ],
+        [
+          11.6,
+          "chomp",
+          -3
+        ],
+        [
+          12.3,
+          "hit",
+          -3
+        ],
+        [
+          13,
+          "chomp",
+          -3
+        ],
+        [
+          13.9,
+          "growl",
+          -5
+        ],
+        [
+          15,
+          "chomp",
+          -2
+        ],
+        [
+          15.3,
+          "snore",
+          -7
+        ],
+        [
+          16.4,
+          "chomp",
+          -1
+        ],
+        [
+          17,
+          "skitter",
+          -10,
+          1.5
+        ],
+        [
+          18.6,
+          "chomp",
+          -3
+        ],
+        [
+          18.8,
+          "snore",
+          -8
+        ],
+        [
+          19.8,
+          "chomp",
+          -3
+        ],
+        [
+          20.1,
+          "steps",
+          -7,
+          0.5
+        ],
+        [
+          20.65,
+          "bonk",
+          2
+        ],
+        [
+          20.7,
+          "thud",
+          0
+        ],
+        [
+          20.75,
+          "boing",
+          -7
+        ],
+        [
+          20.95,
+          "whoosh",
+          -6
+        ],
+        [
+          21.15,
+          "tada",
+          -5
+        ],
+        [
+          21.6,
+          "silk",
+          -5
+        ],
+        [
+          21.95,
+          "snore",
+          -5
+        ],
+        [
+          22.55,
+          "chomp",
+          -5
+        ],
+        [
+          23,
+          "skitter",
+          -11,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "003",
+      "title": "Will It Hold ONE More? 🌉🦖",
+      "slug": "will-it-hold-one-more",
+      "seconds": 23,
+      "description": "A car, a T-Rex, a grandma and more on one old bridge. Which one is too much? Guess before the end.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #bridge #trex #animation #satisfying",
+      "tags": [
+        "will it hold",
+        "one more",
+        "bridge",
+        "rope bridge",
+        "bridge test",
+        "t rex",
+        "how many until it breaks",
+        "weight test",
+        "3d animation",
+        "funny animation",
+        "butterfly",
+        "animation shorts"
+      ],
+      "tune": {
+        "bars": 12,
+        "beats": 4,
+        "chords": [
+          "0",
+          "0",
+          "5",
+          "7"
+        ],
+        "instrument": "marimba",
+        "seed": 12,
+        "quiet": [
+          [
+            0.7,
+            1.5
+          ],
+          [
+            11.2,
+            12.6
+          ],
+          [
+            14.8,
+            18.9
+          ]
+        ]
+      },
+      "beats": [
+        [
+          0,
+          "It falls",
+          "A red car on a rope bridge, a T-Rex falling towards it. The sign shows 1."
+        ],
+        [
+          0.9,
+          "2",
+          "He lands on the car. The bridge drops deep, planks break, and it holds."
+        ],
+        [
+          3.6,
+          "3",
+          "Grandma lands on his back."
+        ],
+        [
+          5.8,
+          "4",
+          "A cheetah in sunglasses lands on his head."
+        ],
+        [
+          7.9,
+          "5",
+          "LAZY lands on the tail, on his skateboard, asleep."
+        ],
+        [
+          10,
+          "6",
+          "A chicken lands on the head of Grandma. The sign turns red."
+        ],
+        [
+          11.4,
+          "A rope snaps",
+          "Everything tilts. It holds."
+        ],
+        [
+          13,
+          "One more",
+          "A butterfly flutters down. Nobody moves."
+        ],
+        [
+          16.9,
+          "7",
+          "It sits down on the chicken. One second of silence."
+        ],
+        [
+          17.9,
+          "Snap",
+          "Everybody falls. The butterfly stays in the air."
+        ],
+        [
+          19.5,
+          "Again",
+          "The bridge swings back up, the car lands, the T-Rex falls: second 0."
+        ]
+      ],
+      "cues": [
+        [
+          0.05,
+          "whoosh",
+          -8,
+          0.8
+        ],
+        [
+          0.9,
+          "thud",
+          0
+        ],
+        [
+          0.95,
+          "clang",
+          -7
+        ],
+        [
+          1.1,
+          "boing",
+          -5
+        ],
+        [
+          1.9,
+          "creak",
+          -6
+        ],
+        [
+          2.1,
+          "pop",
+          -9
+        ],
+        [
+          3,
+          "wail",
+          -13,
+          0.6
+        ],
+        [
+          3.6,
+          "thud",
+          -6
+        ],
+        [
+          3.65,
+          "boing",
+          -9
+        ],
+        [
+          4.2,
+          "pop",
+          -10
+        ],
+        [
+          4.6,
+          "creak",
+          -7
+        ],
+        [
+          5.3,
+          "whoosh",
+          -10
+        ],
+        [
+          5.8,
+          "thud",
+          -6
+        ],
+        [
+          5.85,
+          "hiccat",
+          -9
+        ],
+        [
+          6.3,
+          "pop",
+          -10
+        ],
+        [
+          6.9,
+          "creak",
+          -6
+        ],
+        [
+          7.4,
+          "whoosh",
+          -10
+        ],
+        [
+          7.9,
+          "thud",
+          -6
+        ],
+        [
+          8.1,
+          "snore",
+          -7
+        ],
+        [
+          8.5,
+          "pop",
+          -10
+        ],
+        [
+          9,
+          "creak",
+          -5
+        ],
+        [
+          9.4,
+          "whoosh",
+          -10
+        ],
+        [
+          10,
+          "squeak",
+          -6
+        ],
+        [
+          10.1,
+          "boing",
+          -9
+        ],
+        [
+          10.7,
+          "creak",
+          -3
+        ],
+        [
+          11.4,
+          "snip",
+          -1
+        ],
+        [
+          11.45,
+          "whoosh",
+          -5
+        ],
+        [
+          11.7,
+          "gasp",
+          -4
+        ],
+        [
+          12.2,
+          "creak",
+          -3,
+          0.9
+        ],
+        [
+          13.2,
+          "shimmer",
+          -10
+        ],
+        [
+          14.3,
+          "shimmer",
+          -12
+        ],
+        [
+          15.2,
+          "wind",
+          -9
+        ],
+        [
+          15.9,
+          "snore",
+          -10
+        ],
+        [
+          16.9,
+          "ding",
+          -9
+        ],
+        [
+          17.5,
+          "tick",
+          -6
+        ],
+        [
+          17.9,
+          "hit",
+          0
+        ],
+        [
+          17.95,
+          "snip",
+          -2
+        ],
+        [
+          18.1,
+          "squeals",
+          -5
+        ],
+        [
+          18.6,
+          "slidedown",
+          -7,
+          0.9
+        ],
+        [
+          19.5,
+          "whoosh",
+          -8
+        ],
+        [
+          19.7,
+          "creak",
+          -9
+        ],
+        [
+          20.3,
+          "pops",
+          -9,
+          0.5
+        ],
+        [
+          21.1,
+          "thud",
+          -2
+        ],
+        [
+          21.15,
+          "boing",
+          -8
+        ],
+        [
+          22,
+          "growl",
+          -7,
+          0.9
+        ]
+      ]
+    }
+  ]
+}

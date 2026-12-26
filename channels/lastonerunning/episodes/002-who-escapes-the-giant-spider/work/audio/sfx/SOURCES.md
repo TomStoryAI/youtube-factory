@@ -1,0 +1,45 @@
+# Sounds
+
+Every sound and the music are computed by our own `channels/unfoldedwrong/tools/audio/foley.mjs`. No recordings, no samples, no third-party rights.
+
+- 01-skitter: 0.02 s
+- 02-whoosh: 0.60 s
+- 03-chomp: 1.30 s
+- 04-boing: 1.42 s
+- 05-skitter: 2.40 s
+- 06-snore: 3.10 s
+- 07-skitter: 4.20 s
+- 08-slidedown: 4.50 s
+- 09-gasp: 5.60 s
+- 10-silk: 6.12 s
+- 11-boing: 6.45 s
+- 12-uhoh: 6.95 s
+- 13-whoosh: 7.65 s
+- 14-chomp: 8.20 s
+- 15-whoosh: 8.35 s
+- 16-skitter: 9.00 s
+- 17-hit: 9.70 s
+- 18-chomp: 10.20 s
+- 19-snore: 10.45 s
+- 20-hit: 11.00 s
+- 21-chomp: 11.60 s
+- 22-hit: 12.30 s
+- 23-chomp: 13.00 s
+- 24-growl: 13.90 s
+- 25-chomp: 15.00 s
+- 26-snore: 15.30 s
+- 27-chomp: 16.40 s
+- 28-skitter: 17.00 s
+- 29-chomp: 18.60 s
+- 30-snore: 18.80 s
+- 31-chomp: 19.80 s
+- 32-steps: 20.10 s
+- 33-bonk: 20.65 s
+- 34-thud: 20.70 s
+- 35-boing: 20.75 s
+- 36-whoosh: 20.95 s
+- 37-tada: 21.15 s
+- 38-silk: 21.60 s
+- 39-snore: 21.95 s
+- 40-chomp: 22.55 s
+- 41-skitter: 23.00 s

@@ -1,0 +1,361 @@
+{
+  "id": "003",
+  "title": "Will It Hold ONE More? 🌉🦖",
+  "slug": "will-it-hold-one-more",
+  "sourceScript": "episodes/003-will-it-hold-one-more/script.md",
+  "script": "episodes/003-will-it-hold-one-more/script.md",
+  "targetDuration": 23,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "It falls",
+      "scriptLine": "A red car on a rope bridge, a T-Rex falling towards it. The sign shows 1.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 0.9,
+      "sfx": [
+        {
+          "cue": "01-whoosh",
+          "at": "+0.05",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "2",
+      "scriptLine": "He lands on the car. The bridge drops deep, planks break, and it holds.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.7,
+      "sfx": [
+        {
+          "cue": "02-thud",
+          "at": "+0.00",
+          "gainDb": 0
+        },
+        {
+          "cue": "03-clang",
+          "at": "+0.05",
+          "gainDb": -7
+        },
+        {
+          "cue": "04-boing",
+          "at": "+0.20",
+          "gainDb": -5
+        },
+        {
+          "cue": "05-creak",
+          "at": "+1.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "06-pop",
+          "at": "+1.20",
+          "gainDb": -9
+        },
+        {
+          "cue": "07-wail",
+          "at": "+2.10",
+          "gainDb": -13
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "3",
+      "scriptLine": "Grandma lands on his back.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "08-thud",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "09-boing",
+          "at": "+0.05",
+          "gainDb": -9
+        },
+        {
+          "cue": "10-pop",
+          "at": "+0.60",
+          "gainDb": -10
+        },
+        {
+          "cue": "11-creak",
+          "at": "+1.00",
+          "gainDb": -7
+        },
+        {
+          "cue": "12-whoosh",
+          "at": "+1.70",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "4",
+      "scriptLine": "A cheetah in sunglasses lands on his head.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.1,
+      "sfx": [
+        {
+          "cue": "13-thud",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "14-hiccat",
+          "at": "+0.05",
+          "gainDb": -9
+        },
+        {
+          "cue": "15-pop",
+          "at": "+0.50",
+          "gainDb": -10
+        },
+        {
+          "cue": "16-creak",
+          "at": "+1.10",
+          "gainDb": -6
+        },
+        {
+          "cue": "17-whoosh",
+          "at": "+1.60",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "5",
+      "scriptLine": "LAZY lands on the tail, on his skateboard, asleep.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.1,
+      "sfx": [
+        {
+          "cue": "18-thud",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "19-snore",
+          "at": "+0.20",
+          "gainDb": -7
+        },
+        {
+          "cue": "20-pop",
+          "at": "+0.60",
+          "gainDb": -10
+        },
+        {
+          "cue": "21-creak",
+          "at": "+1.10",
+          "gainDb": -5
+        },
+        {
+          "cue": "22-whoosh",
+          "at": "+1.50",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "6",
+      "scriptLine": "A chicken lands on the head of Grandma. The sign turns red.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.4,
+      "sfx": [
+        {
+          "cue": "23-squeak",
+          "at": "+0.00",
+          "gainDb": -6
+        },
+        {
+          "cue": "24-boing",
+          "at": "+0.10",
+          "gainDb": -9
+        },
+        {
+          "cue": "25-creak",
+          "at": "+0.70",
+          "gainDb": -3
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "A rope snaps",
+      "scriptLine": "Everything tilts. It holds.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.6,
+      "sfx": [
+        {
+          "cue": "26-snip",
+          "at": "+0.00",
+          "gainDb": -1
+        },
+        {
+          "cue": "27-whoosh",
+          "at": "+0.05",
+          "gainDb": -5
+        },
+        {
+          "cue": "28-gasp",
+          "at": "+0.30",
+          "gainDb": -4
+        },
+        {
+          "cue": "29-creak",
+          "at": "+0.80",
+          "gainDb": -3
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "One more",
+      "scriptLine": "A butterfly flutters down. Nobody moves.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "30-shimmer",
+          "at": "+0.20",
+          "gainDb": -10
+        },
+        {
+          "cue": "31-shimmer",
+          "at": "+1.30",
+          "gainDb": -12
+        },
+        {
+          "cue": "32-wind",
+          "at": "+2.20",
+          "gainDb": -9
+        },
+        {
+          "cue": "33-snore",
+          "at": "+2.90",
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "7",
+      "scriptLine": "It sits down on the chicken. One second of silence.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1,
+      "sfx": [
+        {
+          "cue": "34-ding",
+          "at": "+0.00",
+          "gainDb": -9
+        },
+        {
+          "cue": "35-tick",
+          "at": "+0.60",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Snap",
+      "scriptLine": "Everybody falls. The butterfly stays in the air.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.6,
+      "sfx": [
+        {
+          "cue": "36-hit",
+          "at": "+0.00",
+          "gainDb": 0
+        },
+        {
+          "cue": "37-snip",
+          "at": "+0.05",
+          "gainDb": -2
+        },
+        {
+          "cue": "38-squeals",
+          "at": "+0.20",
+          "gainDb": -5
+        },
+        {
+          "cue": "39-slidedown",
+          "at": "+0.70",
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Again",
+      "scriptLine": "The bridge swings back up, the car lands, the T-Rex falls: second 0.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.5,
+      "sfx": [
+        {
+          "cue": "40-whoosh",
+          "at": "+0.00",
+          "gainDb": -8
+        },
+        {
+          "cue": "41-creak",
+          "at": "+0.20",
+          "gainDb": -9
+        },
+        {
+          "cue": "42-pops",
+          "at": "+0.80",
+          "gainDb": -9
+        },
+        {
+          "cue": "43-thud",
+          "at": "+1.60",
+          "gainDb": -2
+        },
+        {
+          "cue": "44-boing",
+          "at": "+1.65",
+          "gainDb": -8
+        },
+        {
+          "cue": "45-growl",
+          "at": "+2.50",
+          "gainDb": -7
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/003-will-it-hold-one-more/work/audio/music/tune.mp3",
+    "musicGainDb": -3,
+    "sfxDir": "episodes/003-will-it-hold-one-more/work/audio/sfx"
+  }
+}

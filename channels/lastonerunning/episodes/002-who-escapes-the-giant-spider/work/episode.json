@@ -1,0 +1,328 @@
+{
+  "id": "002",
+  "title": "Who Escapes The Giant Spider? 🕷️ Lazy vs Discipline vs Obsession",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "music": {
+    "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/music/tune.mp3",
+    "gainDb": -3
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 0.6,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/01-skitter.mp3",
+          "at": 0.02,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 0.6,
+      "end": 2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/02-whoosh.mp3",
+          "at": 0.6,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/03-chomp.mp3",
+          "at": 1.3,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/04-boing.mp3",
+          "at": 1.42,
+          "gainDb": -10
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 2,
+      "end": 6.4,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/05-skitter.mp3",
+          "at": 2.4,
+          "gainDb": -13
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/06-snore.mp3",
+          "at": 3.1,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/07-skitter.mp3",
+          "at": 4.2,
+          "gainDb": -13
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/08-slidedown.mp3",
+          "at": 4.5,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/09-gasp.mp3",
+          "at": 5.6,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/10-silk.mp3",
+          "at": 6.12,
+          "gainDb": -3
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 6.4,
+      "end": 8.7,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/11-boing.mp3",
+          "at": 6.45,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/12-uhoh.mp3",
+          "at": 6.95,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/13-whoosh.mp3",
+          "at": 7.65,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/14-chomp.mp3",
+          "at": 8.2,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/15-whoosh.mp3",
+          "at": 8.35,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 8.7,
+      "end": 13.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/16-skitter.mp3",
+          "at": 9,
+          "gainDb": -12
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/17-hit.mp3",
+          "at": 9.7,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/18-chomp.mp3",
+          "at": 10.2,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/19-snore.mp3",
+          "at": 10.45,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/20-hit.mp3",
+          "at": 11,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/21-chomp.mp3",
+          "at": 11.6,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/22-hit.mp3",
+          "at": 12.3,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/23-chomp.mp3",
+          "at": 13,
+          "gainDb": -3
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 13.9,
+      "end": 17,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/24-growl.mp3",
+          "at": 13.9,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/25-chomp.mp3",
+          "at": 15,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/26-snore.mp3",
+          "at": 15.3,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/27-chomp.mp3",
+          "at": 16.4,
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17,
+      "end": 20.1,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/28-skitter.mp3",
+          "at": 17,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/29-chomp.mp3",
+          "at": 18.6,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/30-snore.mp3",
+          "at": 18.8,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/31-chomp.mp3",
+          "at": 19.8,
+          "gainDb": -3
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 20.1,
+      "end": 21,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/32-steps.mp3",
+          "at": 20.1,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/33-bonk.mp3",
+          "at": 20.65,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/34-thud.mp3",
+          "at": 20.7,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/35-boing.mp3",
+          "at": 20.75,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/36-whoosh.mp3",
+          "at": 20.95,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 21,
+      "end": 22.9,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/37-tada.mp3",
+          "at": 21.15,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/38-silk.mp3",
+          "at": 21.6,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/39-snore.mp3",
+          "at": 21.95,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/40-chomp.mp3",
+          "at": 22.55,
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 22.9,
+      "end": 24,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-who-escapes-the-giant-spider/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-who-escapes-the-giant-spider/work/audio/sfx/41-skitter.mp3",
+          "at": 23,
+          "gainDb": -11
+        }
+      ]
+    }
+  ]
+}

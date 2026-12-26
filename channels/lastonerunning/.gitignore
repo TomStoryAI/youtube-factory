@@ -1,0 +1,13 @@
+node_modules/
+build/
+.cache/
+.superpowers/
+*.log
+.secrets/
+episodes/*/final.mp4
+episodes/*/final-*.mp4
+episodes/*/work/audio/vo/*.mp3
+episodes/*/work/shots/raw/
+episodes/*/work/shots/picked/
+episodes/dry-run/work/audio/
+episodes/dry-run/work/shots/
