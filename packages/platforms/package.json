@@ -10,7 +10,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "youtube:auth": "tsx cli/youtube-auth.ts"
+    "youtube:auth": "tsx cli/youtube-auth.ts",
+    "analytics:connect": "tsx cli/analytics-connect.ts",
+    "analytics": "tsx cli/analytics.ts"
   },
   "dependencies": {
     "@youtube-factory/pipeline": "*",

@@ -4,6 +4,7 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { describe, expect, it } from 'vitest';
 import {
   buildAuthUrl,
+  createPkce,
   ensureToken,
   exchangeCode,
   loadTokenStore,
@@ -39,6 +40,30 @@ describe('readClientFile', () => {
     const path = join(tempDir('auth-'), 'missing.json');
     expect(() => readClientFile(path)).toThrow(path);
   });
+});
+
+it('ties the login to this program with PKCE and asks only for the given scopes', async () => {
+  const pkce = createPkce();
+  const url = new URL(
+    buildAuthUrl(client, 'http://127.0.0.1:1/oauth2/callback', 'st', { scopes: ['a', 'b'], pkce }),
+  );
+  expect(url.searchParams.get('scope')).toBe('a b');
+  expect(url.searchParams.get('code_challenge_method')).toBe('S256');
+  expect(url.searchParams.get('code_challenge')).toBe(pkce.challenge);
+  expect(url.href).not.toContain(pkce.verifier);
+  let sent = '';
+  await exchangeCode(
+    client,
+    'code',
+    'http://127.0.0.1:1/oauth2/callback',
+    async (_url, init) => {
+      sent = String(init?.body);
+      return new Response(JSON.stringify({ access_token: 'x', refresh_token: 'y', expires_in: 1 }));
+    },
+    new Date(),
+    pkce,
+  );
+  expect(new URLSearchParams(sent).get('code_verifier')).toBe(pkce.verifier);
 });
 
 describe('buildAuthUrl', () => {

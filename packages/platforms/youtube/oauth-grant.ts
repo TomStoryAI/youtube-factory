@@ -20,10 +20,10 @@ export function channelYouTubeTokenFile(channel: ChannelInfo): string {
   return join(channel.projectRoot, '.secrets', 'youtube-oauth.json');
 }
 
-export async function verifyGrantedChannel(
+/** The channel the person picked in Google's login. */
+export async function readGrantedChannel(
   fetchImpl: FetchLike,
   accessToken: string,
-  expectedChannelId: string,
 ): Promise<GrantedChannel> {
   const response = await fetchImpl(
     'https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',
@@ -44,11 +44,19 @@ export async function verifyGrantedChannel(
   };
   const item = body.items?.[0];
   if (!item?.id) throw new Error('authorized token has no YouTube channel');
-  const title = item.snippet?.title ?? '';
-  if (item.id !== expectedChannelId) {
+  return { id: item.id, title: item.snippet?.title ?? '' };
+}
+
+export async function verifyGrantedChannel(
+  fetchImpl: FetchLike,
+  accessToken: string,
+  expectedChannelId: string,
+): Promise<GrantedChannel> {
+  const { id, title } = await readGrantedChannel(fetchImpl, accessToken);
+  if (id !== expectedChannelId) {
     throw new Error(
-      `authorized channel ${title} (${item.id}) does not match channel.json youtube.channelId (${expectedChannelId})`,
+      `authorized channel ${title} (${id}) does not match channel.json youtube.channelId (${expectedChannelId})`,
     );
   }
-  return { id: item.id, title };
+  return { id, title };
 }

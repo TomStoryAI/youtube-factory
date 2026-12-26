@@ -1,3 +1,4 @@
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { FetchLike } from './client';
@@ -33,15 +34,34 @@ export function readClientFile(path: string): OAuthClient {
   return { clientId, clientSecret };
 }
 
-export function buildAuthUrl(client: OAuthClient, redirectUri: string, state: string): string {
+export interface Pkce {
+  verifier: string;
+  challenge: string;
+}
+
+/** One-time proof that the program that started the login is the one that finishes it. */
+export function createPkce(): Pkce {
+  const verifier = randomBytes(48).toString('base64url');
+  return { verifier, challenge: createHash('sha256').update(verifier).digest('base64url') };
+}
+
+export function buildAuthUrl(
+  client: OAuthClient,
+  redirectUri: string,
+  state: string,
+  options: { scopes?: readonly string[]; pkce?: Pkce } = {},
+): string {
   const params = new URLSearchParams({
     client_id: client.clientId,
     redirect_uri: redirectUri,
     response_type: 'code',
-    scope: SCOPE,
+    scope: options.scopes?.join(' ') ?? SCOPE,
     access_type: 'offline',
     prompt: 'consent',
     state,
+    ...(options.pkce
+      ? { code_challenge: options.pkce.challenge, code_challenge_method: 'S256' }
+      : {}),
   });
   return `${AUTH_ENDPOINT}?${params.toString()}`;
 }
@@ -52,6 +72,7 @@ export async function exchangeCode(
   redirectUri: string,
   fetchImpl: FetchLike = fetch,
   now: Date = new Date(),
+  pkce?: Pkce,
 ): Promise<TokenStore> {
   const response = await fetchImpl(TOKEN_ENDPOINT, {
     method: 'POST',
@@ -62,6 +83,7 @@ export async function exchangeCode(
       client_id: client.clientId,
       client_secret: client.clientSecret,
       redirect_uri: redirectUri,
+      ...(pkce ? { code_verifier: pkce.verifier } : {}),
     }).toString(),
   });
   if (!response.ok) {

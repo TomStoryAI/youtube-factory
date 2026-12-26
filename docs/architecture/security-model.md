@@ -44,6 +44,7 @@ Trust boundaries:
 | YouTube OAuth client (desktop) | `packages/platforms/.secrets/youtube-client.json` or `<channel>/.secrets/` | gitignored, never logged |
 | Shared YouTube read token | `packages/platforms/.secrets/youtube-oauth.json` | gitignored, `0600` on POSIX |
 | Channel YouTube reply token | `<channel>/.secrets/youtube-oauth.json` | gitignored, `0600` on POSIX, channel-ID verified before saving |
+| Channel analytics tokens (read-only) | `packages/platforms/.secrets/analytics/<channelId>.json` | gitignored; read-only scopes enforced before saving; folder limited to the current user (`icacls` on Windows, `0700` elsewhere) |
 | Instagram token | `<channel>/.secrets/instagram-token.txt` | gitignored |
 | Chrome session profiles (TikTok/IG/Gemini/YouTube) | `.chrome-profiles/<slug>` or `%TEMP%\…` | gitignored, outside repo history, local only |
 | LLM API usage | local `claude` CLI login | no API keys stored in repo |
@@ -80,7 +81,10 @@ Trust boundaries:
 - `exchangeCode` requires a refresh token, then `verifyGrantedChannel` confirms the granted
   channel matches `channel.json` `youtube.channelId` before the token is saved.
 - Token stores are written with mode `0600` inside a `0700` directory.
-- *Gap:* PKCE is not implemented yet; the client secret is stored locally as a desktop client.
+- The analytics login (`cli/analytics-connect.ts`) uses the same callback server plus PKCE and stops
+  if Google grants anything beyond the two read-only scopes.
+- *Gap:* `youtube-auth.ts` (comment replies) does not use PKCE yet; the client secret is stored
+  locally as a desktop client.
 
 ### Secrets & repo hygiene
 
