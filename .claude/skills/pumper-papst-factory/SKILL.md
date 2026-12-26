@@ -5,6 +5,9 @@ description: Use when producing a Pumper Papst YouTube Short from script to a QA
 
 # Pumper Papst — Episode Factory
 
+**Auf YouTube stillgelegt seit 2026-12-26** (`channels/pumper-papst/docs/wiki/log.md`): keine neuen Folgen
+vorschlagen oder anfangen, außer der Mensch wünscht es ausdrücklich.
+
 Alle Befehle im Kanalordner `channels/pumper-papst/` ausführen (alle Pfade in diesem
 Skill sind relativ dazu). Vorher lesen: `content/bible/look.md`, das Episoden-Skript,
 `content/voice.md` und `docs/superpowers/specs/2026-12-10-pumper-papst-factory-design.md`.

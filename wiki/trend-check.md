@@ -17,7 +17,7 @@ status: draft
 # Trend-Check vor jeder Folge
 
 Wunsch des Menschen: vor jeder Folge zuerst ansehen, was gerade Millionen Views bekommt, und dann
-eine Empfehlung geben. **Das Thema des Kanals bleibt dabei gleich.**
+eine Empfehlung geben. Davor kommen die [eigenen Zahlen](eigene-zahlen.md). **Das Thema des Kanals bleibt dabei gleich.**
 
 - **Befehl:** `npm run trends` im Kanalordner oder `npm run trends -- <slug>` in der Repo-Wurzel. Suchwörter und festes Thema stehen in
   `channels/<slug>/content/trends.json`. Der Bericht landet lokal in `channels/<slug>/build/trends/`.

@@ -10,7 +10,7 @@ Dieses Wiki ist das gemeinsame Gedächtnis aller Kanäle in diesem Repo: Hooks, 
 funktioniert, Produktion, Release und Plattformwissen. Jeder Kanal hat zusätzlich sein
 eigenes Wiki:
 
-* [Pumper Papst — Humor-Wiki](../channels/pumper-papst/docs/wiki/index.md)
+* [Pumper Papst — Humor-Wiki](../channels/pumper-papst/docs/wiki/index.md) - auf YouTube stillgelegt seit 2026-12-26
 * [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md)
 * [Pysio](../channels/pysio/docs/wiki/index.md)
 * [Clanker Studio](../channels/renderbots/docs/wiki/index.md)
@@ -23,6 +23,8 @@ siehe [Factory-Lessons pflegen](lessons.md).
 
 ## Hooks & Reichweite
 
+* [Eigene Zahlen vor jeder Folge](eigene-zahlen.md) - Welche eigenen Videos liefen und bei welchem Satz die Leute gingen; kommt vor dem Trend-Check
+* [Sekunde 3 bis 8](sekunde-3-bis-8.md) - Nach dem Hook läuft die Sache selbst, erklärt wird danach; drei umgeschriebene Beispiele
 * [Trend-Check vor jeder Folge](trend-check.md) - Zuerst schauen, was gerade Views bekommt, dann drei Themen im festen Kanalthema empfehlen
 * [Hook-Recherche und Hook-Bau](hooks.md) - Hook vor dem Skript recherchieren: View-Analyse 004, Hook-Muster, Trendwörter/News 2026, Checkliste vor G1
 

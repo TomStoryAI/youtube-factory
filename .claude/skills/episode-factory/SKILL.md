@@ -30,7 +30,27 @@ artifact.
 
 ## Trend check — before every new episode
 
-Do this before scaffolding or writing a script, in any channel that has `content/trends.json`:
+Skip channels with `youtube.status: "retired"` in their `channel.json`: propose and plan no new episodes for them
+unless the human asks.
+
+First look at our own videos, in every channel. The command is in the repo root and covers all channels:
+
+```bash
+npm --prefix ../.. run analytics
+```
+
+- **Reviews due come first.** For every episode of this channel listed there, do Stage 7 before
+  planning a new one.
+- Name the channel's best and weakest video, and for each the second and the spoken words where most
+  viewers left. Compare `rank at 5s` (50 is the middle), not only the raw drop.
+- Say what the next episode keeps and what it changes because of that. One change per episode, so
+  the next numbers can show whether it worked.
+- Keep the figures in the chat; the repo is public. How to read them: `wiki/eigene-zahlen.md`.
+- If it reports a missing or expired login, ask the human to run
+  `npm --prefix ../.. run analytics:connect`.
+
+Then check the trends before scaffolding or writing a script, in any channel that has
+`content/trends.json`:
 
 ```bash
 npm run trends
@@ -41,7 +61,7 @@ npm run trends
 2. Look for the pattern behind the winners: the promise in the first line, the length, what is
    seen in the first second. Borrow the pattern, never the script, title or pictures.
 3. Recommend three topics and name your favourite. For each: the working title, the hook for the
-   first two seconds, two or three linked videos with their views as evidence, and what we would
+   first two seconds, what is seen and said in seconds 3-8, two or three linked videos with their views as evidence, and what we would
    build or measure ourselves.
 4. **The channel's subject stays fixed.** It is the `subject` line in `content/trends.json`. Drop
    any idea outside it, however many views it gets. Only the human changes that line.
@@ -138,6 +158,18 @@ npm run episode:tiktok -- <id>
 
 Report status and the full link for every platform, including failures and retry commands.
 Never run a login, account setup or upload without the human's explicit instruction.
+
+## Stage 7 — Review (72 hours after release)
+
+`npm --prefix ../.. run analytics` lists released episodes without a review under "Reviews due".
+For each one write `work/review.md` with three lines, without figures because the repo is public:
+
+- **Held:** what kept viewers, or "too few viewers" below 100 engaged views.
+- **Lost:** the second, the spoken words and the picture where most viewers left.
+- **Next:** the one thing the next episode changes because of it.
+
+If the episode has `work/success.md`, tell the human in chat which goals it met. A lesson that
+appears in two or more reviews goes into the channel wiki.
 
 ## Rules
 

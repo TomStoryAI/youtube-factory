@@ -42,6 +42,9 @@ Deep Build Lab 002 (24.12.2026, 13:00).
   Steht dort „Tägliches Upload-Limit erreicht“, hilft nur Warten (24 Stunden) oder die einmalige Bestätigung
   der Identität („Überprüfung starten“). Die macht nur der Mensch. Beobachtet bei Clanker Studio 003
   (24.12.2026); nach der Bestätigung lief der Upload. Folgen deshalb nicht erst am Tag des Starts hochladen.
+  Vermutung vom 26.12.2026: Das Limit zählt über alle Kanäle des Kontos. Ein neuer Kanal ohne Video war gesperrt, nachdem in
+  24 Stunden zehn Videos auf anderen Kanälen hochgeladen wurden. Uploads deshalb über die Tage verteilen; eine Nummer
+  bestätigt höchstens zwei Kanäle pro Jahr.
 - **Fehler nach dem Klick:** Zuerst in Studio nachsehen. Der Klick kann trotzdem gewirkt haben, ein
   zweiter Upload wäre ein Duplikat.
 - **Erst nach dem Start:** Kommentar schreiben und anpinnen. `post-release.mjs` bricht vorher ab.

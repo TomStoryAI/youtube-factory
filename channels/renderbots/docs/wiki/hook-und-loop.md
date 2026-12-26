@@ -22,6 +22,8 @@ Sekunden, um hineinzukommen.
 - **Erster Satz:** eine einfache Behauptung, dann „But...“. Beispiel: „Sculta beat Blender. But... there's
   a catch.“ Keine Zahlen, bevor die Namen bekannt sind. Das „BUT...“ erscheint genau auf dem Wort.
 - **Danach vorstellen:** je ein Satz und ein Bild, was die beiden Dinge sind. Erst dann beginnt der Test.
+- **Test ab der nächsten Folge:** Vor dem Vorstellen muss etwas rollen, fallen oder brechen, siehe
+  [Sekunde 3 bis 8](../../../../wiki/sekunde-3-bis-8.md). 002 macht das, 001 nicht.
 - **Letzter Satz:** „And this is why we say:“ führt in den ersten Satz zurück. Bild, Überschrift und
   Musiktakt müssen an der Naht passen; die Länge ist ein Vielfaches von 0,5 Sekunden.
 - Überschriften an der Naht hart wechseln. Eine Überblendung macht beide kurz unlesbar.

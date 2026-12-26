@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-26
+
+**Decision** Pumper Papst ist auf YouTube stillgelegt (Entscheidung des Menschen: „Stop, keep videos"). Keine neuen
+Folgen für YouTube; alle Videos bleiben online. Grund: 12 Folgen kommen nicht über die ersten Zuschauer hinaus, die
+neuesten laufen am schwächsten. `youtube.status` in `channel.json` steht auf `retired`. Das ist nur ein
+Signal für die Planung, keine technische Sperre. Folge 020 (Sandow) bleibt unfertig liegen.
+
 ## 2026-12-25
 
 **Release** Predigt 012 ist auf Wunsch des Menschen auch auf TikTok geplant: 26.12.2026, 13:00, gleichzeitig mit

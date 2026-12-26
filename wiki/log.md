@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-26
+
+**Creation** [Sekunde 3 bis 8](/sekunde-3-bis-8.md): Regel zum Testen, warum die Leute nach dem Hook gehen, mit drei
+Beispielen. Dazu Rückblicke (`work/review.md`) für 13 Folgen, die seit der Veröffentlichung keinen hatten.
+
+**Creation** [Eigene Zahlen vor jeder Folge](/eigene-zahlen.md): Statistiken und Absprungstellen aller Kanäle kommen
+per YouTube Analytics API (nur lesend) und stehen jetzt am Anfang der Recherche.
+
 ## 2026-12-25
 
 **Creation** Drei Kanäle ohne Stimme (Unfolded Wrong, Paper Mishap, Clay Thieves): eigene Papier- und Knetfiguren,
