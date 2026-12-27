@@ -51,5 +51,5 @@ Three.js, p5.js or GSAP: which prototype would you have picked?
 | Language | English |
 | Audience | Not made for kids |
 | Altered / synthetic content disclosure | Yes |
-| Visibility | Not decided. `work/upload.json` says private until the human names platform and time (G5) |
+| Visibility | YouTube scheduled: 2026-12-28, 19:00 German time, approved by the human (G5). TikTok and Instagram not decided |
 | Cover frame | 0:00 |
