@@ -1,0 +1,600 @@
+{
+  "id": "001",
+  "title": "One onion eats an apple 🧅🍎 (it escalates)",
+  "slug": "eine-zwiebel-isst-einen-apfel",
+  "sourceScript": "episodes/001-eine-zwiebel-isst-einen-apfel/script.md",
+  "script": "episodes/001-eine-zwiebel-isst-einen-apfel/script.md",
+  "targetDuration": 30,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "One onion",
+      "scriptLine": "ONE ONION. A single onion stands in a meadow to classical music.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.4,
+      "sfx": [
+        {
+          "cue": "01-squeak",
+          "at": "+0.89",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "One apple",
+      "scriptLine": "ONE APPLE. The apple suspects something.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 0.64,
+      "sfx": [
+        {
+          "cue": "02-gasp",
+          "at": "+0.05",
+          "gainDb": -7
+        },
+        {
+          "cue": "03-silk",
+          "at": "+0.60",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "Eating",
+      "scriptLine": "CHOMP CHOMP. The onion lifts it up and takes four bites.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.23,
+      "sfx": [
+        {
+          "cue": "04-squeak",
+          "at": "+0.42",
+          "gainDb": -4
+        },
+        {
+          "cue": "05-chomp",
+          "at": "+0.74",
+          "gainDb": 2
+        },
+        {
+          "cue": "06-munch",
+          "at": "+0.92",
+          "gainDb": -4
+        },
+        {
+          "cue": "07-chomp",
+          "at": "+1.19",
+          "gainDb": 2
+        },
+        {
+          "cue": "08-gasp",
+          "at": "+1.21",
+          "gainDb": -4
+        },
+        {
+          "cue": "09-munch",
+          "at": "+1.37",
+          "gainDb": -4
+        },
+        {
+          "cue": "10-chomp",
+          "at": "+1.64",
+          "gainDb": 3
+        },
+        {
+          "cue": "11-munch",
+          "at": "+1.82",
+          "gainDb": -3
+        },
+        {
+          "cue": "12-chomp",
+          "at": "+2.09",
+          "gainDb": 3
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Swallowing",
+      "scriptLine": "GULP. The rest goes down whole and keeps kicking in the belly. UH OH.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.63,
+      "sfx": [
+        {
+          "cue": "13-gasp",
+          "at": "+0.04",
+          "gainDb": -2
+        },
+        {
+          "cue": "14-squish",
+          "at": "+0.31",
+          "gainDb": 2
+        },
+        {
+          "cue": "15-slidedown",
+          "at": "+0.33",
+          "gainDb": -4
+        },
+        {
+          "cue": "16-squeals",
+          "at": "+0.58",
+          "gainDb": -10
+        },
+        {
+          "cue": "17-growl",
+          "at": "+0.89",
+          "gainDb": -3
+        },
+        {
+          "cue": "18-uhoh",
+          "at": "+1.24",
+          "gainDb": -3
+        },
+        {
+          "cue": "19-creak",
+          "at": "+1.46",
+          "gainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Transformation",
+      "scriptLine": "ONION IS NOW A PEAR. The skin bursts off, the techno starts.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.17,
+      "sfx": [
+        {
+          "cue": "20-pop",
+          "at": "+0.00",
+          "gainDb": 1
+        },
+        {
+          "cue": "21-silk",
+          "at": "+0.03",
+          "gainDb": -4
+        },
+        {
+          "cue": "22-pop",
+          "at": "+0.44",
+          "gainDb": 1
+        },
+        {
+          "cue": "23-silk",
+          "at": "+0.46",
+          "gainDb": -4
+        },
+        {
+          "cue": "24-pop",
+          "at": "+0.88",
+          "gainDb": 1
+        },
+        {
+          "cue": "25-silk",
+          "at": "+0.90",
+          "gainDb": -4
+        },
+        {
+          "cue": "26-pop",
+          "at": "+1.31",
+          "gainDb": 1
+        },
+        {
+          "cue": "27-silk",
+          "at": "+1.33",
+          "gainDb": -4
+        },
+        {
+          "cue": "28-boing",
+          "at": "+1.52",
+          "gainDb": -3
+        },
+        {
+          "cue": "29-tada",
+          "at": "+1.74",
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "A walk",
+      "scriptLine": "PEAR GOES FOR A WALK. An eye with teeth rises behind it.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.51,
+      "sfx": [
+        {
+          "cue": "30-steps",
+          "at": "+0.00",
+          "gainDb": -2
+        },
+        {
+          "cue": "31-steps",
+          "at": "+1.68",
+          "gainDb": -1
+        },
+        {
+          "cue": "32-creak",
+          "at": "+2.10",
+          "gainDb": -2
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "The bridge",
+      "scriptLine": "NICE BRIDGE. The pear looks down.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.3,
+      "sfx": [
+        {
+          "cue": "33-growl",
+          "at": "+0.20",
+          "gainDb": -2
+        },
+        {
+          "cue": "34-gasp",
+          "at": "+0.82",
+          "gainDb": -1
+        },
+        {
+          "cue": "35-wind",
+          "at": "+0.98",
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "The jump",
+      "scriptLine": "CANNONBALL. Crouch, somersault, gone.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.12,
+      "sfx": [
+        {
+          "cue": "36-creak",
+          "at": "+0.00",
+          "gainDb": -1
+        },
+        {
+          "cue": "37-boing",
+          "at": "+0.32",
+          "gainDb": 3
+        },
+        {
+          "cue": "38-slideup",
+          "at": "+0.40",
+          "gainDb": -2
+        },
+        {
+          "cue": "39-whoosh",
+          "at": "+0.73",
+          "gainDb": 0
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "The fall",
+      "scriptLine": "WEEEEEEE. JUICER AHEAD. Tongues, eyes and a mill of teeth.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.1,
+      "sfx": [
+        {
+          "cue": "40-whoosh",
+          "at": "+0.00",
+          "gainDb": 0
+        },
+        {
+          "cue": "41-squeals",
+          "at": "+0.16",
+          "gainDb": -3
+        },
+        {
+          "cue": "42-gasp",
+          "at": "+1.38",
+          "gainDb": 2
+        },
+        {
+          "cue": "43-squeals",
+          "at": "+1.57",
+          "gainDb": -2
+        },
+        {
+          "cue": "44-drill",
+          "at": "+2.65",
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Orange juice",
+      "scriptLine": "PEAR IS NOW JUICE. The glass is a blender. Only the eyes are left.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.08,
+      "sfx": [
+        {
+          "cue": "45-slidedown",
+          "at": "+0.00",
+          "gainDb": -2
+        },
+        {
+          "cue": "46-splash",
+          "at": "+0.38",
+          "gainDb": 3
+        },
+        {
+          "cue": "47-drill",
+          "at": "+0.60",
+          "gainDb": -3
+        },
+        {
+          "cue": "48-splat",
+          "at": "+0.75",
+          "gainDb": 2
+        },
+        {
+          "cue": "49-splash",
+          "at": "+1.12",
+          "gainDb": 2
+        },
+        {
+          "cue": "50-splat",
+          "at": "+1.49",
+          "gainDb": 3
+        },
+        {
+          "cue": "51-pop",
+          "at": "+1.86",
+          "gainDb": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "Thirst",
+      "scriptLine": "ONIONS ARE THIRSTY. Hundreds of eyes open in the dark.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.57,
+      "sfx": [
+        {
+          "cue": "52-bubbles",
+          "at": "+0.00",
+          "gainDb": -1
+        },
+        {
+          "cue": "53-growl",
+          "at": "+0.21",
+          "gainDb": 1
+        },
+        {
+          "cue": "54-growl",
+          "at": "+0.57",
+          "gainDb": 1
+        },
+        {
+          "cue": "55-gasp",
+          "at": "+1.22",
+          "gainDb": 2
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "beat": "RAVE",
+      "scriptLine": "ONION RAVE. DRINK THE PEAR. DJ ONION. ONION TORNADO.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.3,
+      "sfx": [
+        {
+          "cue": "56-party",
+          "at": "+0.00",
+          "gainDb": 0
+        },
+        {
+          "cue": "57-munch",
+          "at": "+0.36",
+          "gainDb": -3
+        },
+        {
+          "cue": "58-bubbles",
+          "at": "+1.07",
+          "gainDb": -3
+        },
+        {
+          "cue": "59-munch",
+          "at": "+1.77",
+          "gainDb": -2
+        },
+        {
+          "cue": "60-bubbles",
+          "at": "+2.48",
+          "gainDb": -2
+        },
+        {
+          "cue": "61-hugegull",
+          "at": "+3.35",
+          "gainDb": -5
+        },
+        {
+          "cue": "62-whoosh",
+          "at": "+3.60",
+          "gainDb": 0
+        },
+        {
+          "cue": "63-growl",
+          "at": "+4.24",
+          "gainDb": 2
+        },
+        {
+          "cue": "64-whoosh",
+          "at": "+4.24",
+          "gainDb": 2
+        },
+        {
+          "cue": "65-chomp",
+          "at": "+4.60",
+          "gainDb": 2
+        },
+        {
+          "cue": "66-party",
+          "at": "+4.77",
+          "gainDb": 1
+        },
+        {
+          "cue": "67-growl",
+          "at": "+4.94",
+          "gainDb": 2
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "beat": "Scream",
+      "scriptLine": "TOO MANY EYES. A face on every beat.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.06,
+      "sfx": [
+        {
+          "cue": "68-chomp",
+          "at": "+0.00",
+          "gainDb": 3
+        },
+        {
+          "cue": "69-growl",
+          "at": "+0.03",
+          "gainDb": 2
+        },
+        {
+          "cue": "70-chomp",
+          "at": "+0.35",
+          "gainDb": 3
+        },
+        {
+          "cue": "71-chomp",
+          "at": "+0.70",
+          "gainDb": 3
+        },
+        {
+          "cue": "72-hugegull",
+          "at": "+0.70",
+          "gainDb": -4
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "beat": "Throat",
+      "scriptLine": "ONION IN ONION. In the mouth of the onion is an onion, and in its mouth is an onion.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.41,
+      "sfx": [
+        {
+          "cue": "73-gasp",
+          "at": "+0.00",
+          "gainDb": 4
+        },
+        {
+          "cue": "74-chomp",
+          "at": "+0.17",
+          "gainDb": 4
+        },
+        {
+          "cue": "75-growl",
+          "at": "+0.35",
+          "gainDb": 4
+        },
+        {
+          "cue": "76-chomp",
+          "at": "+0.53",
+          "gainDb": 4
+        },
+        {
+          "cue": "77-gasp",
+          "at": "+0.70",
+          "gainDb": 4
+        },
+        {
+          "cue": "78-chomp",
+          "at": "+0.88",
+          "gainDb": 4
+        },
+        {
+          "cue": "79-growl",
+          "at": "+1.05",
+          "gainDb": 4
+        },
+        {
+          "cue": "80-chomp",
+          "at": "+1.23",
+          "gainDb": 4
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "beat": "Going home",
+      "scriptLine": "PARTY IS OVER. One onion leaves. STILL HUNGRY. Second 0.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.48,
+      "sfx": [
+        {
+          "cue": "81-growl",
+          "at": "+0.03",
+          "gainDb": 3
+        },
+        {
+          "cue": "82-steps",
+          "at": "+0.07",
+          "gainDb": -3
+        },
+        {
+          "cue": "83-whoosh",
+          "at": "+0.85",
+          "gainDb": -3
+        },
+        {
+          "cue": "84-ding",
+          "at": "+1.41",
+          "gainDb": -6
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/001-eine-zwiebel-isst-einen-apfel/work/audio/music/tune.mp3",
+    "musicGainDb": -2,
+    "sfxDir": "episodes/001-eine-zwiebel-isst-einen-apfel/work/audio/sfx"
+  }
+}
