@@ -1,0 +1,778 @@
+{
+  "id": "002",
+  "title": "A hamster bites an onion 🐹🧅🐴 (it becomes a HONSE)",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "music": {
+    "file": "public/episodes/002-hamster-bites-onion/work/audio/music/tune.mp3",
+    "gainDb": -2
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/01.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/01-steps.mp3",
+          "at": 0.5,
+          "gainDb": -10
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/02-squeak.mp3",
+          "at": 1.55,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/03-steps.mp3",
+          "at": 2.25,
+          "gainDb": -8
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/04-mousey.mp3",
+          "at": 2.95,
+          "gainDb": -9
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/05-steps.mp3",
+          "at": 3.48,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/106-ding.mp3",
+          "at": 0.63,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4.2,
+      "end": 5.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/02.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/06-gasp.mp3",
+          "at": 4.2,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/07-creak.mp3",
+          "at": 4.4,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/08-drip.mp3",
+          "at": 4.7,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/09-growl.mp3",
+          "at": 4.8,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/10-whoosh.mp3",
+          "at": 5.25,
+          "gainDb": -2
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.5,
+      "end": 6.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/03.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/11-chomp.mp3",
+          "at": 5.5,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/12-squeals.mp3",
+          "at": 5.53,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/13-splat.mp3",
+          "at": 5.58,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/14-squish.mp3",
+          "at": 5.75,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/15-munch.mp3",
+          "at": 6.1,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/16-squish.mp3",
+          "at": 6.3,
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 6.5,
+      "end": 8.97,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/04.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/17-uhoh.mp3",
+          "at": 6.8,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/18-creak.mp3",
+          "at": 7.25,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/19-pop.mp3",
+          "at": 7.7,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/20-squish.mp3",
+          "at": 8,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/21-pop.mp3",
+          "at": 8.25,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/22-silk.mp3",
+          "at": 8.49,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/23-pop.mp3",
+          "at": 8.68,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/107-ding.mp3",
+          "at": 6.58,
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 8.97,
+      "end": 9.87,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/05.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/24-tada.mp3",
+          "at": 8.97,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/25-boing.mp3",
+          "at": 9.01,
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 9.87,
+      "end": 10.96,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/06.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/26-wind.mp3",
+          "at": 9.91,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/27-wail.mp3",
+          "at": 10.3,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/28-boing.mp3",
+          "at": 10.3,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/29-boing.mp3",
+          "at": 10.63,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/108-ding.mp3",
+          "at": 9.91,
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 10.96,
+      "end": 12.77,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/07.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/30-creak.mp3",
+          "at": 10.96,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/31-growl.mp3",
+          "at": 11.04,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/32-drip.mp3",
+          "at": 11.28,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/33-gasp.mp3",
+          "at": 11.39,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/34-squeals.mp3",
+          "at": 11.53,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/35-whoosh.mp3",
+          "at": 11.78,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/36-chomp.mp3",
+          "at": 11.97,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/37-splat.mp3",
+          "at": 11.97,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/38-wail.mp3",
+          "at": 12,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/39-squish.mp3",
+          "at": 12.19,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/40-munch.mp3",
+          "at": 12.37,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/41-squish.mp3",
+          "at": 12.55,
+          "gainDb": 1
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 12.77,
+      "end": 14.3,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/08.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/42-squish.mp3",
+          "at": 12.8,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/43-squish.mp3",
+          "at": 12.98,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/44-pop.mp3",
+          "at": 13.25,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/45-growl.mp3",
+          "at": 13.49,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/46-pop.mp3",
+          "at": 13.82,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/109-ding.mp3",
+          "at": 12.85,
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "start": 14.3,
+      "end": 15.88,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/09.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/47-hugegull.mp3",
+          "at": 14.3,
+          "gainDb": -4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/48-growl.mp3",
+          "at": 14.32,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/49-squish.mp3",
+          "at": 14.55,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/50-whoosh.mp3",
+          "at": 15.03,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/51-boing.mp3",
+          "at": 15.31,
+          "gainDb": -2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/110-ding.mp3",
+          "at": 14.54,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 15.88,
+      "end": 18.41,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/10.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/52-gallop.mp3",
+          "at": 15.88,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/53-squeals.mp3",
+          "at": 15.91,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/54-squeals.mp3",
+          "at": 16.39,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/55-growl.mp3",
+          "at": 16.86,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/56-gasp.mp3",
+          "at": 16.92,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/57-whoosh.mp3",
+          "at": 17.05,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/58-chomp.mp3",
+          "at": 17.14,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/59-splat.mp3",
+          "at": 17.15,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/60-thud.mp3",
+          "at": 17.18,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/61-munch.mp3",
+          "at": 17.46,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/62-squeals.mp3",
+          "at": 17.55,
+          "gainDb": -3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/63-whoosh.mp3",
+          "at": 17.68,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/64-chomp.mp3",
+          "at": 17.78,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/65-splat.mp3",
+          "at": 17.79,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/66-whoosh.mp3",
+          "at": 18.12,
+          "gainDb": -1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/67-squish.mp3",
+          "at": 18.25,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/68-pop.mp3",
+          "at": 18.3,
+          "gainDb": 3
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 18.41,
+      "end": 20.93,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/11.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/69-gallop.mp3",
+          "at": 18.41,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/70-whoosh.mp3",
+          "at": 18.94,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/71-chomp.mp3",
+          "at": 19.04,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/72-thud.mp3",
+          "at": 19.05,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/73-creak.mp3",
+          "at": 19.23,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/74-thud.mp3",
+          "at": 19.48,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/75-thud.mp3",
+          "at": 19.64,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/76-chomp.mp3",
+          "at": 19.67,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/77-thud.mp3",
+          "at": 19.86,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/78-munch.mp3",
+          "at": 20.05,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/79-chomp.mp3",
+          "at": 20.3,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/80-thud.mp3",
+          "at": 20.33,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/111-ding.mp3",
+          "at": 18.52,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "start": 20.93,
+      "end": 21.88,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/12.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/81-growl.mp3",
+          "at": 20.93,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/82-gasp.mp3",
+          "at": 21.44,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/83-chomp.mp3",
+          "at": 21.75,
+          "gainDb": 4
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "start": 21.88,
+      "end": 23.14,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/13.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/84-whoosh.mp3",
+          "at": 21.88,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/85-squish.mp3",
+          "at": 22.35,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/86-squish.mp3",
+          "at": 22.83,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/112-ding.mp3",
+          "at": 21.96,
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "start": 23.14,
+      "end": 26.93,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/14.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/87-whoosh.mp3",
+          "at": 23.21,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/88-chomp.mp3",
+          "at": 23.46,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/89-thud.mp3",
+          "at": 23.48,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/90-chomp.mp3",
+          "at": 23.78,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/91-thud.mp3",
+          "at": 23.79,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/92-chomp.mp3",
+          "at": 24.09,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/93-munch.mp3",
+          "at": 24.25,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/94-gasp.mp3",
+          "at": 24.38,
+          "gainDb": 1
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/95-chomp.mp3",
+          "at": 24.72,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/96-thud.mp3",
+          "at": 24.74,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/97-chomp.mp3",
+          "at": 25.2,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/98-munch.mp3",
+          "at": 25.39,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/99-chomp.mp3",
+          "at": 25.67,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/100-thud.mp3",
+          "at": 25.69,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/101-whoosh.mp3",
+          "at": 25.95,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/102-squish.mp3",
+          "at": 26.27,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/103-chomp.mp3",
+          "at": 26.3,
+          "gainDb": 5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/104-thud.mp3",
+          "at": 26.32,
+          "gainDb": 4
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/105-growl.mp3",
+          "at": 26.62,
+          "gainDb": 2
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/113-ding.mp3",
+          "at": 24.39,
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "start": 26.93,
+      "end": 30,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/002-hamster-bites-onion/work/shots/picked/15.png",
+      "sfx": [
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/114-ding.mp3",
+          "at": 28.34,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/115-growl.mp3",
+          "at": 27.24,
+          "gainDb": -7
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/116-growl.mp3",
+          "at": 27.6,
+          "gainDb": 3
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/117-pop.mp3",
+          "at": 27.96,
+          "gainDb": 0
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/118-mousey.mp3",
+          "at": 28.01,
+          "gainDb": -6
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/119-boing.mp3",
+          "at": 28.8,
+          "gainDb": -5
+        },
+        {
+          "file": "public/episodes/002-hamster-bites-onion/work/audio/sfx/120-ding.mp3",
+          "at": 29.28,
+          "gainDb": -12
+        }
+      ]
+    }
+  ]
+}

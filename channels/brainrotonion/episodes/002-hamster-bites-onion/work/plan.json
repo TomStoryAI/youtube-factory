@@ -1,0 +1,780 @@
+{
+  "id": "002",
+  "title": "A hamster bites an onion 🐹🧅🐴 (it becomes a HONSE)",
+  "slug": "hamster-bites-onion",
+  "sourceScript": "episodes/002-hamster-bites-onion/script.md",
+  "script": "episodes/002-hamster-bites-onion/script.md",
+  "targetDuration": 30,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hamster and onion",
+      "scriptLine": "HAMSTER MEETS ONION. He stands far behind it and stares. He comes closer whenever it looks away: HE JUST WANTS TO TALK.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 4.2,
+      "sfx": [
+        {
+          "cue": "01-steps",
+          "at": "+0.50",
+          "gainDb": -10
+        },
+        {
+          "cue": "02-squeak",
+          "at": "+1.55",
+          "gainDb": -9
+        },
+        {
+          "cue": "03-steps",
+          "at": "+2.25",
+          "gainDb": -8
+        },
+        {
+          "cue": "04-mousey",
+          "at": "+2.95",
+          "gainDb": -9
+        },
+        {
+          "cue": "05-steps",
+          "at": "+3.48",
+          "gainDb": -5
+        },
+        {
+          "cue": "106-ding",
+          "at": "+0.63",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "The jaw",
+      "scriptLine": "HE IS VERY HUNGRY. The onion looks into a jaw full of needles and slime.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.3,
+      "sfx": [
+        {
+          "cue": "06-gasp",
+          "at": "+0.00",
+          "gainDb": -4
+        },
+        {
+          "cue": "07-creak",
+          "at": "+0.20",
+          "gainDb": -5
+        },
+        {
+          "cue": "08-drip",
+          "at": "+0.50",
+          "gainDb": -4
+        },
+        {
+          "cue": "09-growl",
+          "at": "+0.60",
+          "gainDb": -4
+        },
+        {
+          "cue": "10-whoosh",
+          "at": "+1.05",
+          "gainDb": -2
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "The bite",
+      "scriptLine": "CHOMP! He tears a piece out and chews. An eye looks out of his mouth: MMMMM.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1,
+      "sfx": [
+        {
+          "cue": "11-chomp",
+          "at": "+0.00",
+          "gainDb": 4
+        },
+        {
+          "cue": "12-squeals",
+          "at": "+0.03",
+          "gainDb": -4
+        },
+        {
+          "cue": "13-splat",
+          "at": "+0.08",
+          "gainDb": 0
+        },
+        {
+          "cue": "14-squish",
+          "at": "+0.25",
+          "gainDb": 1
+        },
+        {
+          "cue": "15-munch",
+          "at": "+0.60",
+          "gainDb": 0
+        },
+        {
+          "cue": "16-squish",
+          "at": "+0.80",
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "Infected",
+      "scriptLine": "UH OH... Fur grows out of the wound, then ears, cheeks and teeth.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.47,
+      "sfx": [
+        {
+          "cue": "17-uhoh",
+          "at": "+0.30",
+          "gainDb": -2
+        },
+        {
+          "cue": "18-creak",
+          "at": "+0.75",
+          "gainDb": -3
+        },
+        {
+          "cue": "19-pop",
+          "at": "+1.20",
+          "gainDb": 0
+        },
+        {
+          "cue": "20-squish",
+          "at": "+1.50",
+          "gainDb": 0
+        },
+        {
+          "cue": "21-pop",
+          "at": "+1.75",
+          "gainDb": 1
+        },
+        {
+          "cue": "22-silk",
+          "at": "+1.99",
+          "gainDb": -1
+        },
+        {
+          "cue": "23-pop",
+          "at": "+2.18",
+          "gainDb": 1
+        },
+        {
+          "cue": "107-ding",
+          "at": "+0.08",
+          "gainDb": -9
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "HONION",
+      "scriptLine": "HONION! Half hamster, half onion.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 0.9,
+      "sfx": [
+        {
+          "cue": "24-tada",
+          "at": "+0.00",
+          "gainDb": -3
+        },
+        {
+          "cue": "25-boing",
+          "at": "+0.04",
+          "gainDb": -1
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "The horse",
+      "scriptLine": "A WILD HORSE APPEARS. It has very good hair.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.09,
+      "sfx": [
+        {
+          "cue": "26-wind",
+          "at": "+0.04",
+          "gainDb": -7
+        },
+        {
+          "cue": "27-wail",
+          "at": "+0.43",
+          "gainDb": -7
+        },
+        {
+          "cue": "28-boing",
+          "at": "+0.43",
+          "gainDb": -3
+        },
+        {
+          "cue": "29-boing",
+          "at": "+0.76",
+          "gainDb": -2
+        },
+        {
+          "cue": "108-ding",
+          "at": "+0.04",
+          "gainDb": -8
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "The second bite",
+      "scriptLine": "The horse looks into a jaw full of needles. NOOOO. The honion leaps at its neck: CHOMP!!! It chews on the mane.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.81,
+      "sfx": [
+        {
+          "cue": "30-creak",
+          "at": "+0.00",
+          "gainDb": -2
+        },
+        {
+          "cue": "31-growl",
+          "at": "+0.08",
+          "gainDb": 0
+        },
+        {
+          "cue": "32-drip",
+          "at": "+0.32",
+          "gainDb": -1
+        },
+        {
+          "cue": "33-gasp",
+          "at": "+0.43",
+          "gainDb": 1
+        },
+        {
+          "cue": "34-squeals",
+          "at": "+0.57",
+          "gainDb": -3
+        },
+        {
+          "cue": "35-whoosh",
+          "at": "+0.82",
+          "gainDb": 2
+        },
+        {
+          "cue": "36-chomp",
+          "at": "+1.01",
+          "gainDb": 5
+        },
+        {
+          "cue": "37-splat",
+          "at": "+1.01",
+          "gainDb": 2
+        },
+        {
+          "cue": "38-wail",
+          "at": "+1.04",
+          "gainDb": 0
+        },
+        {
+          "cue": "39-squish",
+          "at": "+1.23",
+          "gainDb": 2
+        },
+        {
+          "cue": "40-munch",
+          "at": "+1.41",
+          "gainDb": 1
+        },
+        {
+          "cue": "41-squish",
+          "at": "+1.59",
+          "gainDb": 1
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "It is happening",
+      "scriptLine": "IT IS HAPPENING. The honion crawls into the hole. The horse swallows its own head, an onion swells out of its chest.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.53,
+      "sfx": [
+        {
+          "cue": "42-squish",
+          "at": "+0.03",
+          "gainDb": 2
+        },
+        {
+          "cue": "43-squish",
+          "at": "+0.21",
+          "gainDb": 2
+        },
+        {
+          "cue": "44-pop",
+          "at": "+0.48",
+          "gainDb": 2
+        },
+        {
+          "cue": "45-growl",
+          "at": "+0.72",
+          "gainDb": 0
+        },
+        {
+          "cue": "46-pop",
+          "at": "+1.05",
+          "gainDb": 2
+        },
+        {
+          "cue": "109-ding",
+          "at": "+0.08",
+          "gainDb": -7
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "beat": "HONSE",
+      "scriptLine": "HONSE!!! 1/2 horse, 1/4 hamster, 1/4 onion. Its head goes round once. The techno drops.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.58,
+      "sfx": [
+        {
+          "cue": "47-hugegull",
+          "at": "+0.00",
+          "gainDb": -4
+        },
+        {
+          "cue": "48-growl",
+          "at": "+0.02",
+          "gainDb": 3
+        },
+        {
+          "cue": "49-squish",
+          "at": "+0.25",
+          "gainDb": -1
+        },
+        {
+          "cue": "50-whoosh",
+          "at": "+0.73",
+          "gainDb": 0
+        },
+        {
+          "cue": "51-boing",
+          "at": "+1.01",
+          "gainDb": -2
+        },
+        {
+          "cue": "110-ding",
+          "at": "+0.24",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Run fruits",
+      "scriptLine": "RUN FRUITS RUN!!! The apples and pears of film 001 run for their lives. CRUNCH! BYE PEAR.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.53,
+      "sfx": [
+        {
+          "cue": "52-gallop",
+          "at": "+0.00",
+          "gainDb": 1
+        },
+        {
+          "cue": "53-squeals",
+          "at": "+0.03",
+          "gainDb": -1
+        },
+        {
+          "cue": "54-squeals",
+          "at": "+0.51",
+          "gainDb": -3
+        },
+        {
+          "cue": "55-growl",
+          "at": "+0.98",
+          "gainDb": 0
+        },
+        {
+          "cue": "56-gasp",
+          "at": "+1.04",
+          "gainDb": 0
+        },
+        {
+          "cue": "57-whoosh",
+          "at": "+1.17",
+          "gainDb": 1
+        },
+        {
+          "cue": "58-chomp",
+          "at": "+1.26",
+          "gainDb": 5
+        },
+        {
+          "cue": "59-splat",
+          "at": "+1.27",
+          "gainDb": 1
+        },
+        {
+          "cue": "60-thud",
+          "at": "+1.30",
+          "gainDb": 0
+        },
+        {
+          "cue": "61-munch",
+          "at": "+1.58",
+          "gainDb": -1
+        },
+        {
+          "cue": "62-squeals",
+          "at": "+1.67",
+          "gainDb": -3
+        },
+        {
+          "cue": "63-whoosh",
+          "at": "+1.80",
+          "gainDb": 1
+        },
+        {
+          "cue": "64-chomp",
+          "at": "+1.90",
+          "gainDb": 5
+        },
+        {
+          "cue": "65-splat",
+          "at": "+1.91",
+          "gainDb": 1
+        },
+        {
+          "cue": "66-whoosh",
+          "at": "+2.24",
+          "gainDb": -1
+        },
+        {
+          "cue": "67-squish",
+          "at": "+2.37",
+          "gainDb": 3
+        },
+        {
+          "cue": "68-pop",
+          "at": "+2.42",
+          "gainDb": 3
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "The city",
+      "scriptLine": "NOW THE CITY. One bite into a skyscraper and it falls on its head. TASTY BUILDING.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 2.52,
+      "sfx": [
+        {
+          "cue": "69-gallop",
+          "at": "+0.00",
+          "gainDb": 2
+        },
+        {
+          "cue": "70-whoosh",
+          "at": "+0.53",
+          "gainDb": 1
+        },
+        {
+          "cue": "71-chomp",
+          "at": "+0.63",
+          "gainDb": 5
+        },
+        {
+          "cue": "72-thud",
+          "at": "+0.64",
+          "gainDb": 4
+        },
+        {
+          "cue": "73-creak",
+          "at": "+0.82",
+          "gainDb": 1
+        },
+        {
+          "cue": "74-thud",
+          "at": "+1.07",
+          "gainDb": 4
+        },
+        {
+          "cue": "75-thud",
+          "at": "+1.23",
+          "gainDb": 3
+        },
+        {
+          "cue": "76-chomp",
+          "at": "+1.26",
+          "gainDb": 4
+        },
+        {
+          "cue": "77-thud",
+          "at": "+1.45",
+          "gainDb": 3
+        },
+        {
+          "cue": "78-munch",
+          "at": "+1.64",
+          "gainDb": 0
+        },
+        {
+          "cue": "79-chomp",
+          "at": "+1.89",
+          "gainDb": 4
+        },
+        {
+          "cue": "80-thud",
+          "at": "+1.92",
+          "gainDb": 2
+        },
+        {
+          "cue": "111-ding",
+          "at": "+0.11",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "beat": "You too",
+      "scriptLine": "YOU TOO. The honse eats the camera.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 0.95,
+      "sfx": [
+        {
+          "cue": "81-growl",
+          "at": "+0.00",
+          "gainDb": 3
+        },
+        {
+          "cue": "82-gasp",
+          "at": "+0.51",
+          "gainDb": 3
+        },
+        {
+          "cue": "83-chomp",
+          "at": "+0.82",
+          "gainDb": 4
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "beat": "The throat",
+      "scriptLine": "Rings of teeth, and the cars and the fruit are here.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 1.26,
+      "sfx": [
+        {
+          "cue": "84-whoosh",
+          "at": "+0.00",
+          "gainDb": 1
+        },
+        {
+          "cue": "85-squish",
+          "at": "+0.47",
+          "gainDb": 2
+        },
+        {
+          "cue": "86-squish",
+          "at": "+0.95",
+          "gainDb": 2
+        },
+        {
+          "cue": "112-ding",
+          "at": "+0.08",
+          "gainDb": -6
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "beat": "Moon",
+      "scriptLine": "NOW THE MOON. It bites it open: THE MOON IS AN ONION?! It eats all of it. STILL HUNGRY.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.79,
+      "sfx": [
+        {
+          "cue": "87-whoosh",
+          "at": "+0.07",
+          "gainDb": 1
+        },
+        {
+          "cue": "88-chomp",
+          "at": "+0.32",
+          "gainDb": 5
+        },
+        {
+          "cue": "89-thud",
+          "at": "+0.34",
+          "gainDb": 5
+        },
+        {
+          "cue": "90-chomp",
+          "at": "+0.64",
+          "gainDb": 4
+        },
+        {
+          "cue": "91-thud",
+          "at": "+0.65",
+          "gainDb": 2
+        },
+        {
+          "cue": "92-chomp",
+          "at": "+0.95",
+          "gainDb": 4
+        },
+        {
+          "cue": "93-munch",
+          "at": "+1.11",
+          "gainDb": 0
+        },
+        {
+          "cue": "94-gasp",
+          "at": "+1.24",
+          "gainDb": 1
+        },
+        {
+          "cue": "95-chomp",
+          "at": "+1.58",
+          "gainDb": 5
+        },
+        {
+          "cue": "96-thud",
+          "at": "+1.60",
+          "gainDb": 3
+        },
+        {
+          "cue": "97-chomp",
+          "at": "+2.06",
+          "gainDb": 4
+        },
+        {
+          "cue": "98-munch",
+          "at": "+2.25",
+          "gainDb": 0
+        },
+        {
+          "cue": "99-chomp",
+          "at": "+2.53",
+          "gainDb": 5
+        },
+        {
+          "cue": "100-thud",
+          "at": "+2.55",
+          "gainDb": 3
+        },
+        {
+          "cue": "101-whoosh",
+          "at": "+2.81",
+          "gainDb": 2
+        },
+        {
+          "cue": "102-squish",
+          "at": "+3.13",
+          "gainDb": 4
+        },
+        {
+          "cue": "103-chomp",
+          "at": "+3.16",
+          "gainDb": 5
+        },
+        {
+          "cue": "104-thud",
+          "at": "+3.18",
+          "gainDb": 4
+        },
+        {
+          "cue": "105-growl",
+          "at": "+3.48",
+          "gainDb": 2
+        },
+        {
+          "cue": "113-ding",
+          "at": "+1.25",
+          "gainDb": -5
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "beat": "Hamster again",
+      "scriptLine": "BURP. The honse is a hamster, the world grows back, an onion pops out of the ground. Second 0.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.07,
+      "sfx": [
+        {
+          "cue": "114-ding",
+          "at": "+1.41",
+          "gainDb": -5
+        },
+        {
+          "cue": "115-growl",
+          "at": "+0.31",
+          "gainDb": -7
+        },
+        {
+          "cue": "116-growl",
+          "at": "+0.67",
+          "gainDb": 3
+        },
+        {
+          "cue": "117-pop",
+          "at": "+1.03",
+          "gainDb": 0
+        },
+        {
+          "cue": "118-mousey",
+          "at": "+1.08",
+          "gainDb": -6
+        },
+        {
+          "cue": "119-boing",
+          "at": "+1.87",
+          "gainDb": -5
+        },
+        {
+          "cue": "120-ding",
+          "at": "+2.35",
+          "gainDb": -12
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "music": "episodes/002-hamster-bites-onion/work/audio/music/tune.mp3",
+    "musicGainDb": -2,
+    "sfxDir": "episodes/002-hamster-bites-onion/work/audio/sfx"
+  }
+}

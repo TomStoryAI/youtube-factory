@@ -85,8 +85,13 @@ export function flyingWords(camera, words) {
   };
 }
 
-/** list: [[from beat, 'LINE ONE|LINE TWO', madness 0 to 1, low?], ...]; every text stays until the next one. */
-export function labels(camera, list) {
+/** Options: top = height of the first line, size = biggest letters, colours of the lines instead of dancing colours.
+ * list: [[from beat, 'LINE ONE|LINE TWO', madness 0 to 1, low?], ...]; every text stays until the next one. */
+export function labels(
+  camera,
+  list,
+  { top = 0.345, size: big = 0.12, wide: room = 0.49, colours } = {},
+) {
   // The collision test runs without a browser and needs no text.
   if (typeof document === 'undefined') return () => {};
   const plane = new THREE.PlaneGeometry(320 / 260, 384 / 260);
@@ -98,7 +103,7 @@ export function labels(camera, list) {
     const cards = lines.flatMap((line, row) => {
       const signs = [...line].map((sign) => (sign === ' ' ? { wide: 0.32 } : letter(sign)));
       const wide = signs.reduce((sum, sign) => sum + sign.wide + 0.05, 0);
-      const size = Math.min(0.12, 0.49 / wide);
+      const size = Math.min(big, room / wide);
       let x = -wide / 2;
       return signs.flatMap((sign, i) => {
         const at = x + sign.wide / 2;
@@ -119,9 +124,9 @@ export function labels(camera, list) {
         return [{ card, x: at * size, row, size, i }];
       });
     });
-    const heights = lines.map((_, row) => cards.find((c) => c.row === row).size);
+    const heights = lines.map((_, row) => cards.find((c) => c.row === row)?.size ?? 0);
     const rowY = (row) =>
-      (low ? -0.165 : 0.345) -
+      (low ? -0.165 : top) -
       heights.slice(0, row).reduce((s, h) => s + h * 1.12, 0) -
       heights[row] / 2;
     return { from, to: list[n + 1]?.[0] ?? Infinity, group, cards, mad, rowY };
@@ -148,8 +153,12 @@ export function labels(camera, list) {
         const s = size * mix(1.7, 1, Math.min(1, land)) * (1 + 0.18 * mad * punch);
         card.scale.set(s, s * (1 + 0.2 * mad * punch), 1);
         card.material.color
-          .set(COLOURS[mad < 0.2 ? 0 : (i + beat) % COLOURS.length])
-          .multiplyScalar(1.5);
+          .set(
+            colours && mad !== 0.45
+              ? colours[row % colours.length]
+              : COLOURS[mad < 0.2 ? 0 : (i + beat) % COLOURS.length],
+          )
+          .multiplyScalar(colours ? 1 : 1.5);
         card.material.opacity = Math.min(1, Math.max(0, land * 3));
       }
     }
