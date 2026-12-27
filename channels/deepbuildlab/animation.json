@@ -3,6 +3,7 @@
   "fps": 60,
   "poses": 60,
   "episodes": {
-    "005": "gsap"
+    "005": "gsap",
+    "006": "gsap"
   }
 }

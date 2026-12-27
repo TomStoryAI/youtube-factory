@@ -1,0 +1,421 @@
+{
+  "id": "006",
+  "title": "We Fixed Our Clunky Animation",
+  "slug": "same-script-same-voice-new-look",
+  "sourceScript": "episodes/006-same-script-same-voice-new-look/script.md",
+  "script": "episodes/006-same-script-same-voice-new-look/spoken.md",
+  "targetDuration": 39.9,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "The old look",
+      "scriptLine": "My old animation looked like this.",
+      "keywords": [
+        "old"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "opening": true,
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.1
+    },
+    {
+      "id": "02",
+      "beat": "The problem",
+      "scriptLine": "Kind of clunky.",
+      "keywords": [
+        "clunky"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.2
+    },
+    {
+      "id": "03",
+      "beat": "The prototypes",
+      "scriptLine": "So we rebuilt one scene as prototypes in different JavaScript frameworks.",
+      "keywords": [
+        "prototypes"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "Rebuild this scene",
+          "lines": [
+            "Same scene,",
+            "as prototypes"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.7,
+      "sfx": [
+        {
+          "cue": "screens-swim",
+          "at": "+1.55",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "beat": "The frameworks",
+      "scriptLine": "Three.js. p5.js. And GSAP.",
+      "keywords": [
+        "GSAP"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "Three.js, p5.js, GSAP",
+          "lines": [
+            "Different JS",
+            "frameworks"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "05",
+      "beat": "Human review",
+      "scriptLine": "Then we watched every one and judged the look and feel ourselves.",
+      "keywords": [
+        "ourselves"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "items": [
+            {
+              "label": "Look",
+              "value": "by eye",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Feel",
+              "value": "by eye",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Human",
+            "review"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.1
+    },
+    {
+      "id": "06",
+      "beat": "The choice",
+      "scriptLine": "We settled on GSAP.",
+      "keywords": [
+        "GSAP"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "GSAP",
+          "lines": [
+            "We settled",
+            "on GSAP"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.8,
+      "sfx": [
+        {
+          "cue": "click",
+          "at": "+0.05",
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "The new look",
+      "scriptLine": "And this is how it looks now.",
+      "keywords": [
+        "now"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "The new",
+            "animation"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 7.8
+    },
+    {
+      "id": "08",
+      "beat": "The question",
+      "scriptLine": "So, is beautiful more expensive?",
+      "keywords": [
+        "expensive"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Is beautiful",
+            "expensive?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2
+    },
+    {
+      "id": "09",
+      "beat": "Render time",
+      "scriptLine": "Rendering? Only a little.",
+      "keywords": [
+        "little"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "97 ms",
+              "amount": 86
+            },
+            {
+              "label": "New look",
+              "value": "112 ms",
+              "amount": 100,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Render time:",
+            "only 16% more"
+          ],
+          "source": "Milliseconds per picture, same PC",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.6
+    },
+    {
+      "id": "10",
+      "beat": "Context",
+      "scriptLine": "But Claude writes eight times the code, and that fills up context.",
+      "keywords": [
+        "eight"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "98 lines",
+              "amount": 12
+            },
+            {
+              "label": "New look",
+              "value": "798 lines",
+              "amount": 100,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "Animation code:",
+            "8 times more"
+          ],
+          "source": "New code for episode 005",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "tower-rises",
+          "at": "+0.5",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "The learning",
+      "scriptLine": "So test small first, then build in a fresh chat.",
+      "keywords": [
+        "small",
+        "fresh"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "command": "New chat",
+          "lines": [
+            "Test small,",
+            "then a fresh chat"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.2
+    },
+    {
+      "id": "12",
+      "beat": "Loop",
+      "scriptLine": "It's hard to believe",
+      "keywords": [
+        "believe"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.4,
+      "sfx": [
+        {
+          "cue": "line-wipes",
+          "at": "+0.08",
+          "gainDb": -21
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "vo": "episodes/006-same-script-same-voice-new-look/work/audio/vo/raw.mp3",
+    "music": "episodes/006-same-script-same-voice-new-look/work/audio/music/lab-pulse-006.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/006-same-script-same-voice-new-look/work/audio/sfx"
+  }
+}

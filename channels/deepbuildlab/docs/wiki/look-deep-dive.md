@@ -26,6 +26,10 @@ status: draft
 - **Weicher Film mit GSAP (Folge 005, 2026-12-27):** Karten fließen als Kästen in CSS 3D ineinander und wechseln
   zwischen flach und räumlich. Farben, Schrift und Taucher bleiben, kein Leuchten, keine Bewegungsunschärfe. Der Taucher
   trägt die Nachrichten. Vorlage: `tools/gsap/e005.tsx`.
+- **Alter und neuer Look im Vergleich (Folge 005):** 10 harte Schnitte gegen 0, dafür 98 wiederverwendbare Zeilen gegen
+  798 Zeilen für einen Film. Kosten, Technik und Fallen: `episodes/006-same-script-same-voice-new-look/style-change.md`.
+- **Remotion-Szenen in GSAP:** Ganze Akte laufen live in einem GSAP-Film mit, nicht nur der Taucher (`tools/gsap/e006.tsx`).
+  Bausteine für neue Filme: `tools/gsap/kit.tsx`.
 - **Kontaktbogen:** `npm run episode:contact -- <id>` rendert eine kleine Vorschau; jede Karte
   spielt ihre Szene ab. Standbilder reichen nicht, um Animation zu beurteilen.
 - **Nur Bekanntes zeigen:** Zuschauer kennen weder unsere anderen Kanäle noch verworfene Entwürfe.

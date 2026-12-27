@@ -13,3 +13,6 @@ export function setClock(seconds: number): void {
 }
 
 export const useCurrentFrame = (): number => frame;
+
+/** For scenes that also ask for the frame rate, e.g. for a spring. */
+export const useVideoConfig = () => ({ fps: SCENE_FPS, width: 1080, height: 1920 });

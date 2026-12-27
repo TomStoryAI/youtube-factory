@@ -1,0 +1,26 @@
+{
+  "title": "We Fixed Our Clunky Animation",
+  "description": "My old animation looked clunky. So we rebuilt one scene as prototypes in three JavaScript frameworks: Three.js, p5.js and GSAP. Then we watched every one, judged the look and feel ourselves, and settled on GSAP.\n\nIs beautiful more expensive? Measured on episode 005, old look against new look:\n• Render time: 97 ms per picture before, 112 ms now. That is 16% more.\n• Animation code written for the episode: 98 lines before, 798 now. About eight times as much, and that fills up Claude's context.\n\nWhat we take from it:\n1. Test small first: one scene, a few frameworks, the same seconds.\n2. Let a person watch and decide.\n3. Build the full film in a fresh chat.\n\nOne episode, one PC, December 27, 2026. The old look also uses a shared library of finished scenes, which is not in the 98 lines. The fresh chat is our advice, not something we measured.\n\nThe animation is code (GSAP and Remotion), written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with GSAP, Three.js, p5.js, Remotion or Anthropic.\n\n#ClaudeCode #GSAP #Shorts",
+  "tags": [
+    "GSAP",
+    "Three.js",
+    "p5.js",
+    "JavaScript animation",
+    "web animation",
+    "motion design",
+    "Claude Code",
+    "Claude Opus 5.6",
+    "agentic coding",
+    "AI coding",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "private",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

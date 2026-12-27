@@ -1,0 +1,418 @@
+{
+  "id": "006",
+  "title": "We Fixed Our Clunky Animation",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/006-same-script-same-voice-new-look/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/006-same-script-same-voice-new-look/work/audio/music/lab-pulse-006.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 2.337,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "opening": true
+        }
+      }
+    },
+    {
+      "id": "02",
+      "start": 2.337,
+      "end": 3.736,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "03",
+      "start": 3.736,
+      "end": 8.157,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Same scene,",
+            "as prototypes"
+          ],
+          "highlightIndex": 1,
+          "command": "Rebuild this scene"
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-same-script-same-voice-new-look/work/audio/sfx/screens-swim.mp3",
+          "at": 5.286,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "start": 8.157,
+      "end": 11.736,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Different JS",
+            "frameworks"
+          ],
+          "highlightIndex": 1,
+          "command": "Three.js, p5.js, GSAP"
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 11.736,
+      "end": 15.627,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "gates",
+          "lines": [
+            "Human",
+            "review"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Look",
+              "value": "by eye",
+              "amount": 50,
+              "highlight": true
+            },
+            {
+              "label": "Feel",
+              "value": "by eye",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 15.627,
+      "end": 17.457,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "We settled",
+            "on GSAP"
+          ],
+          "highlightIndex": 1,
+          "command": "GSAP"
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-same-script-same-voice-new-look/work/audio/sfx/click.mp3",
+          "at": 15.677,
+          "gainDb": -19
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 17.457,
+      "end": 24.387,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "The new",
+            "animation"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 24.387,
+      "end": 26.957,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Is beautiful",
+            "expensive?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 26.957,
+      "end": 28.806,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "Render time:",
+            "only 16% more"
+          ],
+          "highlightIndex": 1,
+          "source": "Milliseconds per picture, same PC",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "97 ms",
+              "amount": 86
+            },
+            {
+              "label": "New look",
+              "value": "112 ms",
+              "amount": 100,
+              "highlight": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "start": 28.806,
+      "end": 32.776,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "bars",
+          "lines": [
+            "Animation code:",
+            "8 times more"
+          ],
+          "highlightIndex": 1,
+          "source": "New code for episode 005",
+          "items": [
+            {
+              "label": "Old look",
+              "value": "98 lines",
+              "amount": 12
+            },
+            {
+              "label": "New look",
+              "value": "798 lines",
+              "amount": 100,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-same-script-same-voice-new-look/work/audio/sfx/tower-rises.mp3",
+          "at": 29.306,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 32.776,
+      "end": 38.577,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "command",
+          "lines": [
+            "Test small,",
+            "then a fresh chat"
+          ],
+          "highlightIndex": 1,
+          "command": "New chat"
+        }
+      }
+    },
+    {
+      "id": "12",
+      "start": 38.577,
+      "end": 39.1,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/006-same-script-same-voice-new-look/work/audio/sfx/line-wipes.mp3",
+          "at": 38.657,
+          "gainDb": -21
+        }
+      ]
+    },
+    {
+      "id": "12-loop",
+      "start": 39.1,
+      "end": 39.9,
+      "loopBack": true,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "My old animation",
+            "was clunky"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "Old look",
+              "value": "clunky",
+              "amount": 50
+            },
+            {
+              "label": "New look",
+              "value": "smooth",
+              "amount": 50,
+              "highlight": true
+            }
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/006-same-script-same-voice-new-look/work/captions.json"
+}

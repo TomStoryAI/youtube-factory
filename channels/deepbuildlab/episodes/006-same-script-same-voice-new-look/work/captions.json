@@ -1,0 +1,615 @@
+[
+  {
+    "text": "My old animation",
+    "startMs": 6,
+    "endMs": 906,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 6,
+        "endMs": 186
+      },
+      {
+        "text": "old",
+        "startMs": 267,
+        "endMs": 347
+      },
+      {
+        "text": "animation",
+        "startMs": 426,
+        "endMs": 906
+      }
+    ]
+  },
+  {
+    "text": "looked like this.",
+    "startMs": 987,
+    "endMs": 1966,
+    "tokens": [
+      {
+        "text": "looked",
+        "startMs": 987,
+        "endMs": 1146
+      },
+      {
+        "text": "like",
+        "startMs": 1266,
+        "endMs": 1386
+      },
+      {
+        "text": "this.",
+        "startMs": 1466,
+        "endMs": 1966
+      }
+    ]
+  },
+  {
+    "text": "Kind of clunky.",
+    "startMs": 2337,
+    "endMs": 3386,
+    "tokens": [
+      {
+        "text": "Kind",
+        "startMs": 2337,
+        "endMs": 2587
+      },
+      {
+        "text": "of",
+        "startMs": 2627,
+        "endMs": 2746
+      },
+      {
+        "text": "clunky.",
+        "startMs": 2826,
+        "endMs": 3386
+      }
+    ]
+  },
+  {
+    "text": "So we rebuilt one scene",
+    "startMs": 3736,
+    "endMs": 5307,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 3736,
+        "endMs": 3946
+      },
+      {
+        "text": "we",
+        "startMs": 4107,
+        "endMs": 4267
+      },
+      {
+        "text": "rebuilt",
+        "startMs": 4387,
+        "endMs": 4667
+      },
+      {
+        "text": "one",
+        "startMs": 4827,
+        "endMs": 4987
+      },
+      {
+        "text": "scene",
+        "startMs": 5067,
+        "endMs": 5307
+      }
+    ]
+  },
+  {
+    "text": "as prototypes",
+    "startMs": 5387,
+    "endMs": 6107,
+    "tokens": [
+      {
+        "text": "as",
+        "startMs": 5387,
+        "endMs": 5466
+      },
+      {
+        "text": "prototypes",
+        "startMs": 5546,
+        "endMs": 6107
+      }
+    ]
+  },
+  {
+    "text": "in different JavaScript",
+    "startMs": 6227,
+    "endMs": 7227,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 6227,
+        "endMs": 6347
+      },
+      {
+        "text": "different",
+        "startMs": 6506,
+        "endMs": 6667
+      },
+      {
+        "text": "JavaScript",
+        "startMs": 6747,
+        "endMs": 7227
+      }
+    ]
+  },
+  {
+    "text": "frameworks.",
+    "startMs": 7307,
+    "endMs": 7847,
+    "tokens": [
+      {
+        "text": "frameworks.",
+        "startMs": 7307,
+        "endMs": 7847
+      }
+    ]
+  },
+  {
+    "text": "Three.js.",
+    "startMs": 8157,
+    "endMs": 9017,
+    "tokens": [
+      {
+        "text": "Three.js.",
+        "startMs": 8157,
+        "endMs": 9017
+      }
+    ]
+  },
+  {
+    "text": "p5.js.",
+    "startMs": 9207,
+    "endMs": 10247,
+    "tokens": [
+      {
+        "text": "p5.js.",
+        "startMs": 9207,
+        "endMs": 10247
+      }
+    ]
+  },
+  {
+    "text": "And GSAP.",
+    "startMs": 10507,
+    "endMs": 11357,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 10507,
+        "endMs": 10667
+      },
+      {
+        "text": "GSAP.",
+        "startMs": 10747,
+        "endMs": 11357
+      }
+    ]
+  },
+  {
+    "text": "Then we watched",
+    "startMs": 11736,
+    "endMs": 12667,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 11736,
+        "endMs": 12027
+      },
+      {
+        "text": "we",
+        "startMs": 12107,
+        "endMs": 12267
+      },
+      {
+        "text": "watched",
+        "startMs": 12386,
+        "endMs": 12667
+      }
+    ]
+  },
+  {
+    "text": "every one",
+    "startMs": 12747,
+    "endMs": 13386,
+    "tokens": [
+      {
+        "text": "every",
+        "startMs": 12747,
+        "endMs": 13066
+      },
+      {
+        "text": "one",
+        "startMs": 13146,
+        "endMs": 13386
+      }
+    ]
+  },
+  {
+    "text": "and judged the look",
+    "startMs": 13466,
+    "endMs": 14187,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 13466,
+        "endMs": 13546
+      },
+      {
+        "text": "judged",
+        "startMs": 13627,
+        "endMs": 13867
+      },
+      {
+        "text": "the",
+        "startMs": 13947,
+        "endMs": 14027
+      },
+      {
+        "text": "look",
+        "startMs": 14107,
+        "endMs": 14187
+      }
+    ]
+  },
+  {
+    "text": "and feel ourselves.",
+    "startMs": 14267,
+    "endMs": 15287,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 14267,
+        "endMs": 14347
+      },
+      {
+        "text": "feel",
+        "startMs": 14427,
+        "endMs": 14587
+      },
+      {
+        "text": "ourselves.",
+        "startMs": 14667,
+        "endMs": 15287
+      }
+    ]
+  },
+  {
+    "text": "We settled on GSAP.",
+    "startMs": 15627,
+    "endMs": 17056,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 15627,
+        "endMs": 15787
+      },
+      {
+        "text": "settled",
+        "startMs": 15867,
+        "endMs": 16107
+      },
+      {
+        "text": "on",
+        "startMs": 16186,
+        "endMs": 16346
+      },
+      {
+        "text": "GSAP.",
+        "startMs": 16427,
+        "endMs": 17056
+      }
+    ]
+  },
+  {
+    "text": "And this is",
+    "startMs": 17457,
+    "endMs": 18186,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 17457,
+        "endMs": 17627
+      },
+      {
+        "text": "this",
+        "startMs": 17707,
+        "endMs": 18026
+      },
+      {
+        "text": "is",
+        "startMs": 18107,
+        "endMs": 18186
+      }
+    ]
+  },
+  {
+    "text": "how it looks now.",
+    "startMs": 18227,
+    "endMs": 18966,
+    "tokens": [
+      {
+        "text": "how",
+        "startMs": 18227,
+        "endMs": 18267
+      },
+      {
+        "text": "it",
+        "startMs": 18346,
+        "endMs": 18427
+      },
+      {
+        "text": "looks",
+        "startMs": 18547,
+        "endMs": 18666
+      },
+      {
+        "text": "now.",
+        "startMs": 18747,
+        "endMs": 18966
+      }
+    ]
+  },
+  {
+    "text": "So, is beautiful",
+    "startMs": 24387,
+    "endMs": 25747,
+    "tokens": [
+      {
+        "text": "So,",
+        "startMs": 24387,
+        "endMs": 24837
+      },
+      {
+        "text": "is",
+        "startMs": 24977,
+        "endMs": 25267
+      },
+      {
+        "text": "beautiful",
+        "startMs": 25346,
+        "endMs": 25747
+      }
+    ]
+  },
+  {
+    "text": "more expensive?",
+    "startMs": 25826,
+    "endMs": 26646,
+    "tokens": [
+      {
+        "text": "more",
+        "startMs": 25826,
+        "endMs": 25907
+      },
+      {
+        "text": "expensive?",
+        "startMs": 25986,
+        "endMs": 26646
+      }
+    ]
+  },
+  {
+    "text": "Rendering?",
+    "startMs": 26957,
+    "endMs": 27506,
+    "tokens": [
+      {
+        "text": "Rendering?",
+        "startMs": 26957,
+        "endMs": 27506
+      }
+    ]
+  },
+  {
+    "text": "Only a little.",
+    "startMs": 27776,
+    "endMs": 28517,
+    "tokens": [
+      {
+        "text": "Only",
+        "startMs": 27776,
+        "endMs": 28067
+      },
+      {
+        "text": "a",
+        "startMs": 28107,
+        "endMs": 28146
+      },
+      {
+        "text": "little.",
+        "startMs": 28227,
+        "endMs": 28517
+      }
+    ]
+  },
+  {
+    "text": "But Claude writes",
+    "startMs": 28806,
+    "endMs": 29747,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 28806,
+        "endMs": 28947
+      },
+      {
+        "text": "Claude",
+        "startMs": 29026,
+        "endMs": 29346
+      },
+      {
+        "text": "writes",
+        "startMs": 29547,
+        "endMs": 29747
+      }
+    ]
+  },
+  {
+    "text": "eight times the code,",
+    "startMs": 29826,
+    "endMs": 31017,
+    "tokens": [
+      {
+        "text": "eight",
+        "startMs": 29826,
+        "endMs": 29986
+      },
+      {
+        "text": "times",
+        "startMs": 30067,
+        "endMs": 30387
+      },
+      {
+        "text": "the",
+        "startMs": 30466,
+        "endMs": 30547
+      },
+      {
+        "text": "code,",
+        "startMs": 30627,
+        "endMs": 31017
+      }
+    ]
+  },
+  {
+    "text": "and that fills",
+    "startMs": 31127,
+    "endMs": 31666,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 31127,
+        "endMs": 31267
+      },
+      {
+        "text": "that",
+        "startMs": 31346,
+        "endMs": 31427
+      },
+      {
+        "text": "fills",
+        "startMs": 31506,
+        "endMs": 31666
+      }
+    ]
+  },
+  {
+    "text": "up context.",
+    "startMs": 31747,
+    "endMs": 32517,
+    "tokens": [
+      {
+        "text": "up",
+        "startMs": 31747,
+        "endMs": 31826
+      },
+      {
+        "text": "context.",
+        "startMs": 31907,
+        "endMs": 32517
+      }
+    ]
+  },
+  {
+    "text": "So test small first,",
+    "startMs": 32776,
+    "endMs": 34136,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 32776,
+        "endMs": 33026
+      },
+      {
+        "text": "test",
+        "startMs": 33106,
+        "endMs": 33267
+      },
+      {
+        "text": "small",
+        "startMs": 33346,
+        "endMs": 33666
+      },
+      {
+        "text": "first,",
+        "startMs": 33746,
+        "endMs": 34136
+      }
+    ]
+  },
+  {
+    "text": "then build",
+    "startMs": 34386,
+    "endMs": 34867,
+    "tokens": [
+      {
+        "text": "then",
+        "startMs": 34386,
+        "endMs": 34627
+      },
+      {
+        "text": "build",
+        "startMs": 34746,
+        "endMs": 34867
+      }
+    ]
+  },
+  {
+    "text": "in a fresh chat.",
+    "startMs": 34907,
+    "endMs": 35746,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 34907,
+        "endMs": 35026
+      },
+      {
+        "text": "a",
+        "startMs": 35106,
+        "endMs": 35186
+      },
+      {
+        "text": "fresh",
+        "startMs": 35267,
+        "endMs": 35346
+      },
+      {
+        "text": "chat.",
+        "startMs": 35427,
+        "endMs": 35746
+      }
+    ]
+  },
+  {
+    "text": "It's hard to believe",
+    "startMs": 38577,
+    "endMs": 39627,
+    "tokens": [
+      {
+        "text": "It's",
+        "startMs": 38577,
+        "endMs": 38807
+      },
+      {
+        "text": "hard",
+        "startMs": 38887,
+        "endMs": 38967
+      },
+      {
+        "text": "to",
+        "startMs": 39047,
+        "endMs": 39127
+      },
+      {
+        "text": "believe",
+        "startMs": 39207,
+        "endMs": 39627
+      }
+    ]
+  }
+]

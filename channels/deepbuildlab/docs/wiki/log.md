@@ -2,6 +2,14 @@
 
 ## 2026-12-27
 
+**Produktion** Folge 006 „We Fixed Our Clunky Animation“ angelegt (Ordner heißt noch nach dem ersten Arbeitstitel): Skript,
+Plan, Stimme (Marcus) und fertiger Schnitt, QA bestanden. G1, Stimme (G3) und Schnitt (G4) freigegeben, Mensch: „love it“. Upload (G5) offen. Das erste Skript hat der Mensch verworfen,
+weil es Kosten, Codezeilen und Aufrufe aufzählte. **Lehre: eine Folge, eine Botschaft.** Hier: alte Animation war klobig →
+Prototypen in verschiedenen JS-Frameworks → ein Mensch prüft Look und Gefühl → einer gewinnt → das Ergebnis lange zeigen.
+Dazu will der Mensch ein Learning für den Zuschauer: Gemessen braucht der neue Look 16 % mehr Renderzeit (97 gegen 112 ms pro
+Bild, `work/evidence/render-time.mjs`), aber achtmal so viel Animationscode. Rat im Film: klein testen, dann in einem frischen
+Chat bauen. Nur Messwerte, die dieses Learning tragen, kommen in den Film; der Rest steht in `style-change.md`.
+
 **Produktion** Neue Fassung der Folge 005 als GSAP-Film (`tools/gsap/e005.tsx`), Stimme und Skript bleiben. Der Mensch
 wollte schönere, viel weichere Animation in den Farben des Kanals, ohne Neon und ohne Bewegungsunschärfe:
 [Look Bible](look-deep-dive.md). Schnitt und fertiger Film freigegeben (G4).

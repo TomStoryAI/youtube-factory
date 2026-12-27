@@ -1,0 +1,179 @@
+{
+  "measuredAt": "2026-12-27",
+  "subject": "Episode 005, same script, voice, word times and colours: first film in Remotion (2026-12-24), second film in GSAP (2026-12-27)",
+  "cost": {
+    "method": "Tokens of the one Claude Code session that made the second film, times API list prices. Not an invoice. Tool: session-cost.mjs",
+    "model": "claude-opus-5-6",
+    "pricePerMillionTokens": {
+      "input": 4,
+      "output": 20,
+      "write5m": 5,
+      "write1h": 8,
+      "read": 0.2
+    },
+    "phases": {
+      "feasibility": {
+        "answers": 7,
+        "toolCalls": 18,
+        "input": 16,
+        "output": 5703,
+        "write5m": 0,
+        "write1h": 98484,
+        "read": 657275,
+        "usd": 1.03
+      },
+      "total": {
+        "answers": 113,
+        "toolCalls": 195,
+        "input": 260,
+        "output": 161401,
+        "write5m": 0,
+        "write1h": 637706,
+        "read": 22187875,
+        "usd": 12.77
+      },
+      "prototypes": {
+        "answers": 17,
+        "toolCalls": 30,
+        "input": 36,
+        "output": 57143,
+        "write5m": 0,
+        "write1h": 116598,
+        "read": 3716930,
+        "usd": 2.82
+      },
+      "colours": {
+        "answers": 16,
+        "toolCalls": 24,
+        "input": 40,
+        "output": 14981,
+        "write5m": 0,
+        "write1h": 56901,
+        "read": 4864319,
+        "usd": 1.73
+      },
+      "engine": {
+        "answers": 4,
+        "toolCalls": 8,
+        "input": 10,
+        "output": 18401,
+        "write5m": 0,
+        "write1h": 95495,
+        "read": 1044039,
+        "usd": 1.34
+      },
+      "film": {
+        "answers": 16,
+        "toolCalls": 36,
+        "input": 34,
+        "output": 29699,
+        "write5m": 0,
+        "write1h": 95201,
+        "read": 2787853,
+        "usd": 1.91
+      },
+      "final": {
+        "answers": 23,
+        "toolCalls": 41,
+        "input": 52,
+        "output": 16456,
+        "write5m": 0,
+        "write1h": 114750,
+        "read": 2934966,
+        "usd": 1.83
+      },
+      "release": {
+        "answers": 30,
+        "toolCalls": 38,
+        "input": 72,
+        "output": 19018,
+        "write5m": 0,
+        "write1h": 60277,
+        "read": 6182493,
+        "usd": 2.1
+      }
+    },
+    "summariesUsd": [
+      0.155,
+      0.12
+    ],
+    "searchAndSetupUsd": 7.08,
+    "filmItselfUsd": 3.86,
+    "finishedFilmUsd": 10.94,
+    "voiceCredits": 0,
+    "firstFilm": "unknown: made on another computer, its history is not here"
+  },
+  "workingMinutes": {
+    "feasibility": 1.3,
+    "prototypes": 20.4,
+    "colours": 10.5,
+    "engineAndFilm": 19,
+    "finalWithVoice": 8.1
+  },
+  "motion": {
+    "method": "motion.mjs on both films at 60 fps with captions; the first film was made and uploaded at 30 fps, here it is rendered at 60 for the comparison",
+    "old": {
+      "pictures": 2136,
+      "unchanged": 46,
+      "median": 0.30757,
+      "p90": 1.0764,
+      "biggest": 97.6825,
+      "hardCuts": [
+        2.43,
+        5.95,
+        9.6,
+        14.55,
+        18.25,
+        22.52,
+        25.55,
+        29.87,
+        32.53,
+        34.8
+      ],
+      "calmShare": 0.65
+    },
+    "new": {
+      "pictures": 2136,
+      "unchanged": 0,
+      "median": 1.4657,
+      "p90": 7.11299,
+      "biggest": 27.5236,
+      "hardCuts": [],
+      "calmShare": 0.15
+    }
+  },
+  "code": {
+    "oldSceneLines": 98,
+    "oldSceneUsedInShots": 4,
+    "oldSceneLibraryLines": 1977,
+    "newFilmLines": 798,
+    "prototypeLines": 693,
+    "gsapEngineCommitLinesAdded": 834
+  },
+  "render": {
+    "remotion": {
+      "seconds": 305,
+      "pictures": 2137,
+      "tabs": 4
+    },
+    "gsap": {
+      "picturesSeconds": 214,
+      "pictures": 2137,
+      "pages": 2,
+      "captionsAndMixSeconds": 163
+    },
+    "note": "Other programs were running, so this is no speed ranking"
+  },
+  "renderFair": {
+    "method": "render-time.mjs: 107 same moments of episode 005, 1080x1920, one tab, same Chrome, two rounds in turns, no other render running",
+    "remotionMsPerPicture": [
+      99,
+      94
+    ],
+    "gsapMsPerPicture": [
+      109,
+      115
+    ],
+    "gsapSlowerPercent": 16
+  }
+}
