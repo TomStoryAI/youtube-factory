@@ -19,6 +19,10 @@ describe('framesRenderArgs', () => {
     expect(args).toContain(join(dir, 'f_%04d.jpg'));
     expect(args.at(-1)).toBe('out.mp4');
   });
+  it('gives both ends of the loop the same fixed quality', () => {
+    const args = framesRenderArgs(dir, 0.5, 60, 'out.mp4');
+    expect(args[args.indexOf('-x264-params') + 1]).toBe('zones=0,2,q=6/27,29,q=6');
+  });
   it('refuses a film with a missing picture', () => {
     rmSync(join(dir, 'f_0012.jpg'));
     expect(() => framesRenderArgs(dir, 0.5, 60, 'out.mp4')).toThrow(/f_0012/);

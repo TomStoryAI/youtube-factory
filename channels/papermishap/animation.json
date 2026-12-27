@@ -1,5 +1,10 @@
 {
-  "engine": "blender",
+  "engine": "three",
   "fps": 60,
-  "poses": 60
+  "poses": 60,
+  "episodes": {
+    "001": "blender",
+    "002": "blender",
+    "003": "blender"
+  }
 }

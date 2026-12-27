@@ -141,7 +141,7 @@
      0.8
     ],
     [
-     9.0,
+     9,
      "creak",
      -6
     ],
@@ -161,7 +161,7 @@
      -1
     ],
     [
-     11.0,
+     11,
      "slidedown",
      -8,
      1.6
@@ -211,7 +211,7 @@
      -7
     ],
     [
-     20.0,
+     20,
      "steps",
      -9,
      1.6
@@ -343,7 +343,7 @@
      0.8
     ],
     [
-     5.0,
+     5,
      "coins",
      -8,
      0.8
@@ -392,7 +392,7 @@
      0.8
     ],
     [
-     11.0,
+     11,
      "slidedown",
      -6
     ],
@@ -422,7 +422,7 @@
      16.3,
      "slidedown",
      -9,
-     1.0
+     1
     ],
     [
      17.35,
@@ -435,7 +435,7 @@
      -7
     ],
     [
-     19.0,
+     19,
      "tada",
      -7
     ],
@@ -571,7 +571,7 @@
      -12
     ],
     [
-     4.0,
+     4,
      "steps",
      -8,
      0.7
@@ -593,7 +593,7 @@
      -7
     ],
     [
-     7.0,
+     7,
      "pops",
      -9,
      0.6
@@ -609,13 +609,13 @@
      -8
     ],
     [
-     9.0,
+     9,
      "steps",
      -8,
      0.8
     ],
     [
-     10.0,
+     10,
      "creak",
      -8,
      0.4
@@ -648,7 +648,7 @@
      0.7
     ],
     [
-     15.0,
+     15,
      "creak",
      -8,
      0.4
@@ -706,6 +706,303 @@
    ],
    "publishAt": "2026-12-27T20:00:00+01:00",
    "description": "Green, white or red. One bites, one kicks and one gets you out of here.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #choose #funny #wouldyourather"
+  },
+  {
+   "id": "004",
+   "title": "Which Balloon Would You Grab? 🎈 A, B or C",
+   "slug": "which-balloon-would-you-grab",
+   "seconds": 22,
+   "tags": [
+    "which balloon",
+    "balloon",
+    "balloon pop",
+    "floating island",
+    "pick one",
+    "a b or c",
+    "which one would you choose",
+    "paper animation",
+    "paper art",
+    "choice game",
+    "brain teaser",
+    "funny animation",
+    "silent animation",
+    "cartoon",
+    "comedy shorts"
+   ],
+   "tune": {
+    "bars": 11,
+    "beats": 4,
+    "chords": [
+     "0",
+     "9m",
+     "5",
+     "7"
+    ],
+    "instrument": "marimba",
+    "key": 2,
+    "seed": 21,
+    "quiet": [
+     [
+      10.2,
+      11.3
+     ],
+     [
+      12.6,
+      14
+     ]
+    ]
+   },
+   "beats": [
+    [
+     0,
+     "Choose",
+     "Three balloons over an island that falls apart. The countdown runs."
+    ],
+    [
+     2.4,
+     "Balloon A",
+     "The golden one carries him up."
+    ],
+    [
+     3.85,
+     "Out of air",
+     "It races around with him and shrinks. He falls back."
+    ],
+    [
+     7.58,
+     "Balloon B",
+     "The striped one rises calmly, then a bird sits down on it."
+    ],
+    [
+     10.2,
+     "Pop",
+     "One peck. For a moment he does not know it yet."
+    ],
+    [
+     11.25,
+     "Only one left",
+     "The island crumbles under him, the grim one waits."
+    ],
+    [
+     12.6,
+     "Balloon C",
+     "It growls at him, then it smiles."
+    ],
+    [
+     14.4,
+     "The ride",
+     "Up through the clouds, past the paper moon."
+    ],
+    [
+     18.6,
+     "Next island",
+     "Up there hang three balloons."
+    ]
+   ],
+   "cues": [
+    [
+     0.05,
+     "tick",
+     -3
+    ],
+    [
+     0.35,
+     "thud",
+     -7
+    ],
+    [
+     0.82,
+     "tick",
+     -3
+    ],
+    [
+     1.5,
+     "thud",
+     -7
+    ],
+    [
+     1.57,
+     "tick",
+     -3
+    ],
+    [
+     2.3,
+     "ding",
+     -10
+    ],
+    [
+     2.42,
+     "boing",
+     -6
+    ],
+    [
+     2.75,
+     "shimmer",
+     -9
+    ],
+    [
+     2.95,
+     "slideup",
+     -9
+    ],
+    [
+     3.85,
+     "squeals",
+     -3
+    ],
+    [
+     4.6,
+     "whoosh",
+     -7
+    ],
+    [
+     5.3,
+     "whoosh",
+     -7
+    ],
+    [
+     6.1,
+     "slidedown",
+     -6
+    ],
+    [
+     6.8,
+     "splat",
+     -1
+    ],
+    [
+     6.85,
+     "thud",
+     -5
+    ],
+    [
+     6.95,
+     "uhoh",
+     -7
+    ],
+    [
+     7.58,
+     "boing",
+     -6
+    ],
+    [
+     7.85,
+     "shimmer",
+     -12
+    ],
+    [
+     8.7,
+     "flap",
+     -8
+    ],
+    [
+     9.5,
+     "pop",
+     -8
+    ],
+    [
+     10,
+     "knock",
+     -6
+    ],
+    [
+     10.2,
+     "pops",
+     0
+    ],
+    [
+     10.22,
+     "hit",
+     -4
+    ],
+    [
+     10.6,
+     "slidedown",
+     -6
+    ],
+    [
+     11.25,
+     "splat",
+     -1
+    ],
+    [
+     11.4,
+     "uhoh",
+     -8
+    ],
+    [
+     11.7,
+     "growl",
+     -5
+    ],
+    [
+     12.35,
+     "creak",
+     -6
+    ],
+    [
+     12.6,
+     "boing",
+     -6
+    ],
+    [
+     12.65,
+     "thud",
+     -5
+    ],
+    [
+     13.05,
+     "growl",
+     -1
+    ],
+    [
+     14,
+     "tada",
+     -5
+    ],
+    [
+     14.4,
+     "whoosh",
+     -5
+    ],
+    [
+     15.7,
+     "shimmer",
+     -9
+    ],
+    [
+     17.4,
+     "shimmer",
+     -11
+    ],
+    [
+     18.3,
+     "whoosh",
+     -9
+    ],
+    [
+     20.05,
+     "slidedown",
+     -10
+    ],
+    [
+     20.4,
+     "thud",
+     -4
+    ],
+    [
+     20.6,
+     "pop",
+     -10
+    ],
+    [
+     21.3,
+     "gasp",
+     -7
+    ]
+   ],
+   "publishAt": "2026-12-28T20:00:00+01:00",
+   "description": "Gold, stripes or teeth. One runs out of air, one meets a bird and one takes you home.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #animation #choose #funny #wouldyourather"
   }
  ]
 }

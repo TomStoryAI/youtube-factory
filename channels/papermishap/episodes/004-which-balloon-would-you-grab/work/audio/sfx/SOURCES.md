@@ -1,0 +1,44 @@
+# Sounds
+
+Every sound and the music are computed by our own `channels/unfoldedwrong/tools/audio/foley.mjs`. No recordings, no samples, no third-party rights.
+
+- 01-tick: 0.05 s
+- 02-thud: 0.35 s
+- 03-tick: 0.82 s
+- 04-thud: 1.50 s
+- 05-tick: 1.57 s
+- 06-ding: 2.30 s
+- 07-boing: 2.42 s
+- 08-shimmer: 2.75 s
+- 09-slideup: 2.95 s
+- 10-squeals: 3.85 s
+- 11-whoosh: 4.60 s
+- 12-whoosh: 5.30 s
+- 13-slidedown: 6.10 s
+- 14-splat: 6.80 s
+- 15-thud: 6.85 s
+- 16-uhoh: 6.95 s
+- 17-boing: 7.58 s
+- 18-shimmer: 7.85 s
+- 19-flap: 8.70 s
+- 20-pop: 9.50 s
+- 21-knock: 10.00 s
+- 22-pops: 10.20 s
+- 23-hit: 10.22 s
+- 24-slidedown: 10.60 s
+- 25-splat: 11.25 s
+- 26-uhoh: 11.40 s
+- 27-growl: 11.70 s
+- 28-creak: 12.35 s
+- 29-boing: 12.60 s
+- 30-thud: 12.65 s
+- 31-growl: 13.05 s
+- 32-tada: 14.00 s
+- 33-whoosh: 14.40 s
+- 34-shimmer: 15.70 s
+- 35-shimmer: 17.40 s
+- 36-whoosh: 18.30 s
+- 37-slidedown: 20.05 s
+- 38-thud: 20.40 s
+- 39-pop: 20.60 s
+- 40-gasp: 21.30 s

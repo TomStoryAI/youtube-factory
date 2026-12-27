@@ -74,7 +74,7 @@ export function framesRenderArgs(
     ['-c:v', 'libx264', '-preset', 'medium', '-crf', '14'],
     // First and last pictures are key frames of the same quality: paper grain must not flicker where the film starts again.
     ['-force_key_frames', `expr:eq(n,0)+eq(n,${total - 3})`],
-    ['-x264-params', `zones=0,2,crf=4/${total - 3},${total - 1},crf=4`],
+    ['-x264-params', `zones=0,2,q=6/${total - 3},${total - 1},q=6`],
     ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'],
     ['-movflags', '+faststart', outPath],
   ].flat();
