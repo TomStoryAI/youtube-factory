@@ -7,7 +7,13 @@ export interface RawChannelConfig {
   cdpPort?: number;
   youtube?: { channelId?: string; status?: string; [k: string]: unknown };
   instagram?: { account?: string; status?: string; [k: string]: unknown };
-  tiktok?: { account?: string; status?: string; cdpPort?: number; [k: string]: unknown };
+  tiktok?: {
+    account?: string;
+    status?: string;
+    cdpPort?: number;
+    chromeOf?: string;
+    [k: string]: unknown;
+  };
   [k: string]: unknown;
 }
 

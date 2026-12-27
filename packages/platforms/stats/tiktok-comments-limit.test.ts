@@ -4,6 +4,7 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokComments } from './tiktok-comments';
+import { embedResponse } from './tiktok-embed-fixture';
 
 it('caps concurrent TikTok comment requests', async () => {
   const root = tempDir('yf-tt-limit-');
@@ -22,7 +23,8 @@ it('caps concurrent TikTok comment requests', async () => {
   let inFlight = 0;
   let maxInFlight = 0;
   let requests = 0;
-  const fetchImpl: FetchLike = async () => {
+  const fetchImpl: FetchLike = async (input) => {
+    if (input.includes('/embed/')) return embedResponse('chan', []);
     requests += 1;
     inFlight += 1;
     maxInFlight = Math.max(maxInFlight, inFlight);

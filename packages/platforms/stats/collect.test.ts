@@ -6,6 +6,7 @@ import { resolveChannel } from '../channels/config';
 import type { ChannelInfo, RawChannelConfig } from '../channels/types';
 import type { FetchLike } from '../youtube/client';
 import { collectDashboard } from './collect';
+import { embedResponse } from './tiktok-embed-fixture';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
@@ -262,6 +263,7 @@ it('collects TikTok stats even when YouTube and Instagram fail', async () => {
         },
       });
     }
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     throw new Error(`unexpected ${url}`);
   };
 
@@ -385,6 +387,7 @@ it('collects unanswered comments for YouTube, Instagram and TikTok', async () =>
       });
     }
     if (url.pathname.endsWith('/ic1/replies')) return jsonResponse({ data: [] });
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     throw new Error(`unexpected ${url}`);
   };
 

@@ -58,7 +58,7 @@ slug is skipped and listed in `errors` (surfaced by `/api/channels`) — it neve
 | YouTube stats + comments | `youtube.channelId` non-empty and `youtube.status !== "todo"` | own token if present, else shared read token |
 | YouTube reply posting | YouTube enabled **and** `<project>/.secrets/youtube-oauth.json` exists | per-channel OAuth grant; run `npm run youtube:auth -- <slug>` |
 | Instagram stats + comments + replies | `instagram.account` and `status !== "todo"` | token from `<project>/.secrets/instagram-token.txt` |
-| TikTok stats + comments + replies | `tiktok.account` and `status !== "todo"` | reads `content/tiktok/history.jsonl`; replies via the channel's CDP port |
+| TikTok stats + comments + replies | `tiktok.account` and `status !== "todo"` | public video list from TikTok's embed page (newest 10) plus `content/tiktok/history.jsonl`; replies via the channel's CDP port, or that of `tiktok.chromeOf` |
 | Promo comments | `content/promo/config.json` exists | reads `content/promo/{history.jsonl,targets.json}` (local data, gitignored) |
 | Reply suggestions | every enabled platform | voice from `<project>/content/comments/voice.md` and the channel wiki's `factory/own-comments.md`; runs `deepseek -p` with model `deepseek-flash` (override: `COMMENTS_SUGGEST_MODEL`, `DEEPSEEK_CLI_PATH` or legacy `CLAUDE_CLI_PATH`; Windows default wrapper `~/.claude/deepseek.ps1`) |
 

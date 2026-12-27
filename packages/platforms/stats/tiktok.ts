@@ -42,6 +42,73 @@ function readPublishes(path: string): TikTokPublishRecord[] {
   return [...byVideo.values()];
 }
 
+interface EmbedVideo {
+  id?: string;
+  desc?: string;
+  privateItem?: boolean;
+}
+
+/** The newest public videos of an account, read from TikTok's embed page (no login needed). */
+async function fetchPublicVideos(
+  fetchImpl: FetchLike,
+  account: string,
+): Promise<TikTokPublishRecord[]> {
+  const path = `/embed/@${account}`;
+  const response = await fetchImpl(`https://www.tiktok.com${path}`, {
+    headers: { 'User-Agent': TIKTOK_USER_AGENT, Accept: 'text/html,application/xhtml+xml' },
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const match = (await response.text()).match(
+    /<script[^>]*\bid=["']__FRONTITY_CONNECT_STATE__["'][^>]*>([\s\S]*?)<\/script>/i,
+  );
+  if (!match) throw new Error('embed JSON not found');
+  let state: { source?: { data?: Record<string, { videoList?: EmbedVideo[] } | undefined> } };
+  try {
+    state = JSON.parse(match[1]) as typeof state;
+  } catch {
+    throw new Error('invalid embed JSON');
+  }
+  const list = state.source?.data?.[path]?.videoList;
+  if (!Array.isArray(list)) throw new Error('embed JSON has no video list');
+  return list.flatMap((video) =>
+    video.id && !video.privateItem
+      ? [
+          {
+            kind: 'publish' as const,
+            videoId: video.id,
+            permalink: `https://www.tiktok.com/@${account}/video/${video.id}`,
+            caption: video.desc ?? '',
+          },
+        ]
+      : [],
+  );
+}
+
+/**
+ * Logged uploads plus what is public on the profile. The local log alone is not enough: it is
+ * gitignored, so a fresh clone has none, and scheduled videos have no ID when they are logged.
+ */
+export async function listTikTokVideos(input: {
+  root?: string;
+  account: string;
+  fetchImpl: FetchLike;
+}): Promise<{ videos: TikTokPublishRecord[]; warning: string | null }> {
+  const logged = readTikTokPublishes(input.root ?? '');
+  try {
+    const listed = await fetchPublicVideos(input.fetchImpl, input.account);
+    // 'unknown' marks an upload whose ID was not found; the profile list has the real one.
+    const known = logged.filter((record) => record.videoId !== 'unknown');
+    const ids = new Set(known.map((record) => record.videoId));
+    return { videos: [...known, ...listed.filter((v) => !ids.has(v.videoId))], warning: null };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    return {
+      videos: logged,
+      warning: `TikTok video list @${input.account}: ${message}; showing only locally logged uploads`,
+    };
+  }
+}
+
 function extractScope(html: string, label: string): Record<string, unknown> {
   const match = html.match(
     /<script[^>]*\bid=["']__UNIVERSAL_DATA_FOR_REHYDRATION__["'][^>]*>([\s\S]*?)<\/script>/i,
@@ -110,8 +177,6 @@ export async function collectTikTokStats(input: {
 }): Promise<TikTokStats> {
   const fetchImpl = input.fetchImpl ?? fetch;
   const account = input.account;
-  const publishes = readTikTokPublishes(input.root ?? '');
-
   const profileScope = await fetchPage(
     fetchImpl,
     `https://www.tiktok.com/@${account}`,
@@ -133,7 +198,12 @@ export async function collectTikTokStats(input: {
       userInfo.user.avatarLarger ?? userInfo.user.avatarMedium ?? userInfo.user.avatarThumb ?? null,
   };
 
-  const warnings: string[] = [];
+  const { videos: publishes, warning } = await listTikTokVideos({
+    root: input.root,
+    account,
+    fetchImpl,
+  });
+  const warnings: string[] = warning ? [warning] : [];
   const videos: TikTokVideoStats[] = await Promise.all(
     publishes.map(async (record): Promise<TikTokVideoStats> => {
       const permalink =

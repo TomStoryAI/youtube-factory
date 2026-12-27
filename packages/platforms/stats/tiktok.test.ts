@@ -4,6 +4,7 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokStats } from './tiktok';
+import { embedResponse } from './tiktok-embed-fixture';
 
 function pageResponse(scope: Record<string, unknown>, status = 200): Response {
   const html = `<!doctype html><html><head><script id="__UNIVERSAL_DATA_FOR_REHYDRATION__" type="application/json">${JSON.stringify(
@@ -102,6 +103,7 @@ it('collects TikTok profile and published video stats sorted newest first', asyn
   const fetchImpl: FetchLike = async (input, init) => {
     seen.push({ url: input, userAgent: new Headers(init?.headers).get('User-Agent') });
     const url = new URL(input);
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     if (url.pathname === '/@pumperpapst') return pageResponse(profileScope);
     if (url.pathname.endsWith('/video/7719909067963043094')) {
       return pageResponse(videoScope('7719909067963043094', '1797431404', 'Predigt 001 Caption'));
@@ -143,7 +145,7 @@ it('collects TikTok profile and published video stats sorted newest first', asyn
   });
   expect(stats.videos[1].caption).toBe('Predigt 001 Caption');
   expect(stats.warnings).toEqual([]);
-  expect(seen).toHaveLength(3);
+  expect(seen).toHaveLength(4);
   expect(seen.every((entry) => /Mozilla\/5\.0/.test(entry.userAgent ?? ''))).toBe(true);
 });
 
@@ -151,6 +153,7 @@ it('keeps a row with null metrics and a warning when a video page fails', async 
   const root = fixtureRoot([publishOld, publishNew]);
   const fetchImpl: FetchLike = async (input) => {
     const url = new URL(input);
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     if (url.pathname === '/@pumperpapst') return pageResponse(profileScope);
     if (url.pathname.endsWith('/video/7719909067963043094')) return pageResponse(profileScope, 500);
     if (url.pathname.endsWith('/video/7719910824998980886')) {
@@ -169,7 +172,41 @@ it('keeps a row with null metrics and a warning when a video page fails', async 
   expect(stats.warnings[0]).toContain('7719909067963043094');
 });
 
-it('renders empty videos when the history file is missing', async () => {
+it('lists public videos that are missing from the local history', async () => {
+  const root = fixtureRoot([
+    { kind: 'schedule', episodeId: '002', publishAt: '2026-12-16T14:40:00Z' },
+    { ...publishOld, videoId: 'unknown', permalink: '' },
+    publishOld,
+  ]);
+  const fetchImpl: FetchLike = async (input) => {
+    const url = new URL(input);
+    if (url.pathname === '/embed/@pumperpapst') {
+      return embedResponse('pumperpapst', [
+        { id: '7719910824998980886', desc: 'Predigt 002 Caption' },
+        { id: '7719909067963043094', desc: 'Predigt 001 Caption' },
+        { id: '1', desc: 'private', privateItem: true },
+      ]);
+    }
+    if (url.pathname === '/@pumperpapst') return pageResponse(profileScope);
+    if (url.pathname.endsWith('/video/7719909067963043094')) {
+      return pageResponse(videoScope('7719909067963043094', '1797431404', 'Predigt 001 Caption'));
+    }
+    if (url.pathname.endsWith('/video/7719910824998980886')) {
+      return pageResponse(videoScope('7719910824998980886', '1797432000', 'Predigt 002 Caption'));
+    }
+    throw new Error(`unexpected ${input}`);
+  };
+
+  const stats = await collectTikTokStats({ root, account: 'pumperpapst', fetchImpl });
+
+  expect(stats.videos.map((video) => [video.videoId, video.episodeId, video.views])).toEqual([
+    ['7719910824998980886', null, 31],
+    ['7719909067963043094', '001', 31],
+  ]);
+  expect(stats.warnings).toEqual([]);
+});
+
+it('says so when the public video list cannot be read', async () => {
   const root = tempDir('tiktok-empty-');
   const fetchImpl: FetchLike = async () => pageResponse(profileScope);
 
@@ -177,7 +214,9 @@ it('renders empty videos when the history file is missing', async () => {
 
   expect(stats.profile.username).toBe('pumperpapst');
   expect(stats.videos).toEqual([]);
-  expect(stats.warnings).toEqual([]);
+  expect(stats.warnings).toEqual([
+    'TikTok video list @pumperpapst: embed JSON not found; showing only locally logged uploads',
+  ]);
 });
 
 it('throws a readable error when the profile page has no stats JSON', async () => {

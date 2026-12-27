@@ -96,6 +96,14 @@ it('resolves the tiktok CDP port in priority order', () => {
 
   const none = resolveChannel({ projectRoot: root, config: {} });
   expect(tiktokCdpPort(none, {})).toBe('9222');
+
+  const swapped = resolveChannel({
+    projectRoot: root,
+    config: { slug: 'a', cdpPort: 9200, tiktok: { account: 'a', chromeOf: 'b' } },
+  });
+  const home = resolveChannel({ projectRoot: root, config: { slug: 'b', cdpPort: 9201 } });
+  expect(tiktokCdpPort(swapped, {}, [swapped, home])).toBe('9201');
+  expect(() => tiktokCdpPort(swapped, {}, [swapped])).toThrow('unknown channel "b"');
 });
 
 it('names both paths when shared tokens exist only in the old factory package', () => {

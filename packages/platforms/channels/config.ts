@@ -69,7 +69,17 @@ export function resolveChannel(input: {
   };
 }
 
-export function tiktokCdpPort(channel: ChannelInfo, env: NodeJS.ProcessEnv = process.env): string {
+/** `tiktok.chromeOf` names the channel whose Chrome window holds this TikTok login. */
+export function tiktokCdpPort(
+  channel: ChannelInfo,
+  env: NodeJS.ProcessEnv = process.env,
+  channels: ChannelInfo[] = [],
+): string {
   const envPort = env.TT_CDP_PORT?.trim();
-  return envPort || String(channel.config.tiktok?.cdpPort ?? channel.config.cdpPort ?? '9222');
+  if (envPort) return envPort;
+  const { chromeOf, cdpPort } = channel.config.tiktok ?? {};
+  const home = chromeOf ? channels.find((other) => other.slug === chromeOf) : channel;
+  if (!home)
+    throw new Error(`${channel.slug}: tiktok.chromeOf names unknown channel "${chromeOf}"`);
+  return String(cdpPort ?? home.config.cdpPort ?? '9222');
 }

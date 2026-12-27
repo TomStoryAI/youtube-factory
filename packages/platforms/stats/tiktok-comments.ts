@@ -1,6 +1,6 @@
 import type { FetchLike } from '../youtube/client';
 import { mapLimit } from './concurrency';
-import { readTikTokPublishes } from './tiktok';
+import { listTikTokVideos } from './tiktok';
 import { TIKTOK_USER_AGENT, tiktokToNumber, tiktokUnixSecondsToIso } from './tiktok-common';
 import type { CommentsPlatformStats, OpenComment } from './types';
 
@@ -178,18 +178,18 @@ export async function collectTikTokComments(
   const root = options.root ?? '';
   const ownAccount = options.account;
 
-  let publishes: ReturnType<typeof readTikTokPublishes>;
+  let list: Awaited<ReturnType<typeof listTikTokVideos>>;
   try {
-    publishes = readTikTokPublishes(root);
+    list = await listTikTokVideos({ root, account: ownAccount, fetchImpl });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return { comments: [], warning: message };
   }
 
-  const warnings: string[] = [];
+  const warnings: string[] = list.warning ? [list.warning] : [];
   const comments: OpenComment[] = [];
 
-  await mapLimit(publishes, TIKTOK_COMMENT_CONCURRENCY, async (record) => {
+  await mapLimit(list.videos, TIKTOK_COMMENT_CONCURRENCY, async (record) => {
     const videoId = record.videoId;
     if (!videoId || videoId === 'unknown') return;
     const permalink =

@@ -4,6 +4,7 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { FetchLike } from '../youtube/client';
 import { collectTikTokComments } from './tiktok-comments';
+import { embedResponse } from './tiktok-embed-fixture';
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
@@ -146,6 +147,7 @@ it('lists open TikTok comments and replies, skipping own and already answered on
         });
       }
     }
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     throw new Error(`unexpected ${url}`);
   };
 
@@ -239,6 +241,7 @@ it('paginates comments and replies, falls back to inline replies and reports per
     if (url.pathname === '/api/comment/list/' && url.searchParams.get('aweme_id') === 'vidB') {
       return jsonResponse({ status_code: 5, status_msg: 'rate limited' });
     }
+    if (url.pathname === '/embed/@pumperpapst') return embedResponse('pumperpapst', []);
     throw new Error(`unexpected ${url}`);
   };
 
@@ -257,9 +260,7 @@ it('paginates comments and replies, falls back to inline replies and reports per
 
 it('returns an empty list without warnings when no TikTok videos were published', async () => {
   const root = tiktokRoot();
-  const fetchImpl: FetchLike = async () => {
-    throw new Error('should not fetch');
-  };
+  const fetchImpl: FetchLike = async () => embedResponse('pumperpapst', []);
   const stats = await collectTikTokComments({ root, account: 'pumperpapst', fetchImpl });
   expect(stats).toEqual({ comments: [], warning: null });
 });
@@ -275,4 +276,26 @@ it('reports malformed TikTok history without throwing', async () => {
   });
   expect(stats.comments).toEqual([]);
   expect(stats.warning).toContain('TikTok history line 1');
+});
+
+it('checks comments of public videos that are missing from the local history', async () => {
+  const fetchImpl: FetchLike = async (input) => {
+    const url = new URL(input);
+    if (url.pathname === '/embed/@pumperpapst') {
+      return embedResponse('pumperpapst', [{ id: 'vidX', desc: 'Geplant' }]);
+    }
+    expect(url.searchParams.get('aweme_id')).toBe('vidX');
+    return jsonResponse({
+      status_code: 0,
+      comments: [{ cid: 'c1', text: 'Hi', create_time: 1797432000, user: { unique_id: 'fan' } }],
+      has_more: 0,
+    });
+  };
+  const stats = await collectTikTokComments({
+    root: tiktokRoot(),
+    account: 'pumperpapst',
+    fetchImpl,
+  });
+  expect(stats.warning).toBeNull();
+  expect(stats.comments).toMatchObject([{ id: 'c1', videoId: 'vidX', videoTitle: 'Geplant' }]);
 });
