@@ -51,5 +51,5 @@ The launcher for the second terminal: https://github.com/TomStoryAI/agent-tools.
 | Language | English |
 | Audience | Not made for kids |
 | Altered / synthetic content disclosure | Yes |
-| Visibility | Scheduled: 2026-12-27, 19:00 German time, after the human's OK (G5) |
+| Visibility | Scheduled: 2026-12-27, 19:00 German time, approved by the human (G5) |
 | Cover frame | 0:00 |
