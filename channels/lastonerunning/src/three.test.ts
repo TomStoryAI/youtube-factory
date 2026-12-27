@@ -6,6 +6,8 @@ import * as mindsets from '../tools/three/e002.js';
 // @ts-expect-error plain JavaScript without types
 import * as bridge from '../tools/three/e003.js';
 // @ts-expect-error plain JavaScript without types
+import * as painting from '../tools/three/e004.js';
+// @ts-expect-error plain JavaScript without types
 import { hits } from '../tools/three/hits.mjs';
 
 it('never lets the T. rex run faster than the study says', () => {
@@ -71,4 +73,32 @@ it('film 003: the bridge hangs lower with each one and starts again where it end
 
 it('film 003: nobody sticks in anybody', () => {
   expect(hits(bridge.film, bridge.seconds)).toEqual([]);
+});
+
+it('film 004: the picture stays flat until the frame has been seen, then it opens once', () => {
+  const all = Array.from({ length: painting.PAINTED * 60 }, (_, i) => painting.open(i / 60));
+  expect(painting.open(2.3)).toBe(0);
+  expect(all.at(-1)).toBe(1);
+  expect(all.every((v, i) => i === 0 || v >= all[i - 1])).toBe(true);
+});
+
+it('film 004: he leaps, lands and is free before the gallery turns to paint and tears', () => {
+  const order = [painting.CUT.out, painting.LEAP, painting.LAND, painting.PAINTED, painting.TORN];
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  expect(painting.TORN + 2).toBeLessThan(painting.seconds);
+});
+
+it('film 004: cuts fall exactly between two pictures', () => {
+  for (const cut of Object.values(painting.CUT) as number[])
+    expect(Math.abs(cut * 60 - Math.round(cut * 60))).toBeLessThan(1e-6);
+});
+
+it('film 004: the torn edge only comes closer, and the painter leaps before the film ends', () => {
+  const all = Array.from({ length: painting.seconds * 30 }, (_, i) => painting.edge(i / 30));
+  expect(all.every((v, i) => i === 0 || v >= all[i - 1])).toBe(true);
+  expect(painting.LEAP).toBeLessThan(painting.seconds);
+});
+
+it('film 004: the painter never runs through the cypress', () => {
+  expect(hits(painting.film, painting.seconds, { perSecond: 30 })).toEqual([]);
 });

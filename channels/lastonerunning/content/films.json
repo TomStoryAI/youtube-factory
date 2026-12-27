@@ -724,6 +724,338 @@
           0.9
         ]
       ]
+    },
+    {
+      "id": "004",
+      "title": "Can He Escape His Painting? 🎨🌀",
+      "slug": "can-he-escape-his-painting",
+      "seconds": 20,
+      "description": "A painter runs from his own painting while the sky eats it, stroke by stroke. Does he get out? Watch the frame.\n\nNo words, so it works in every language. Pictures, animation and sounds are made with computer graphics and AI tools.\n\n#shorts #art #painting #animation #loop",
+      "tags": [
+        "painting",
+        "living painting",
+        "art animation",
+        "starry night",
+        "van gogh style",
+        "inside a painting",
+        "escape",
+        "oil painting",
+        "2d to 3d",
+        "3d animation",
+        "infinite loop",
+        "animation shorts"
+      ],
+      "tune": {
+        "bars": 12,
+        "beats": 3,
+        "chords": [
+          "9m",
+          "5",
+          "4",
+          "7"
+        ],
+        "instrument": "reed",
+        "seed": 21,
+        "quiet": [
+          [
+            1.4,
+            2.9
+          ],
+          [
+            10,
+            12.4
+          ],
+          [
+            14,
+            15.6
+          ]
+        ]
+      },
+      "beats": [
+        [
+          0,
+          "Running",
+          "A flat oil painting. The painter already runs from the swirl in the sky."
+        ],
+        [
+          1.2,
+          "The frame",
+          "The camera swings aside: it is only a canvas on a wall."
+        ],
+        [
+          2.4,
+          "It opens",
+          "The picture breaks open into real space and the camera dives in."
+        ],
+        [
+          4.2,
+          "It eats",
+          "The swirl becomes a hole and pulls in the village, stroke by stroke."
+        ],
+        [
+          6.5,
+          "The cypress",
+          "From the side: the big tree is torn out and streams across the sky."
+        ],
+        [
+          9,
+          "The leap",
+          "Back at the frame. He runs, and jumps out of the picture."
+        ],
+        [
+          12,
+          "Free",
+          "He lands in the gallery. Behind him the canvas is empty. He cheers."
+        ],
+        [
+          13.9,
+          "Paint",
+          "The floor and the walls turn into brush strokes."
+        ],
+        [
+          15.1,
+          "Another frame",
+          "He pounds against the canvas: the gallery is a painting too."
+        ],
+        [
+          16.7,
+          "Torn",
+          "The gallery is torn into its own middle."
+        ],
+        [
+          18.4,
+          "Again",
+          "Behind it hangs the first painting. He is already running: second 0."
+        ]
+      ],
+      "cues": [
+        [
+          0,
+          "steps",
+          -9,
+          1.2
+        ],
+        [
+          0.05,
+          "page",
+          -5
+        ],
+        [
+          1,
+          "whoosh",
+          -5,
+          0.8
+        ],
+        [
+          1.6,
+          "pops",
+          -9,
+          0.7
+        ],
+        [
+          1.9,
+          "creak",
+          -9,
+          0.7
+        ],
+        [
+          2.3,
+          "gasp",
+          -4
+        ],
+        [
+          2.45,
+          "whoosh",
+          -1,
+          1.2
+        ],
+        [
+          2.6,
+          "shimmer",
+          -5,
+          1.4
+        ],
+        [
+          3.5,
+          "hit",
+          0
+        ],
+        [
+          3.7,
+          "steps",
+          -8,
+          2.6
+        ],
+        [
+          4.2,
+          "rustle",
+          -6,
+          1.4
+        ],
+        [
+          5.1,
+          "gasp",
+          -6
+        ],
+        [
+          5.4,
+          "wind",
+          -9,
+          2.5
+        ],
+        [
+          5.6,
+          "pops",
+          -8,
+          0.9
+        ],
+        [
+          6.5,
+          "rustle",
+          -4,
+          1.2
+        ],
+        [
+          6.7,
+          "creak",
+          -2,
+          0.9
+        ],
+        [
+          7.3,
+          "whoosh",
+          -3,
+          1.3
+        ],
+        [
+          7.6,
+          "wail",
+          -10,
+          1
+        ],
+        [
+          8.2,
+          "rustle",
+          -6,
+          1
+        ],
+        [
+          9,
+          "steps",
+          -5,
+          1.3
+        ],
+        [
+          9.1,
+          "uhoh",
+          -7
+        ],
+        [
+          9.6,
+          "wind",
+          -8,
+          1.6
+        ],
+        [
+          10.3,
+          "boing",
+          -3
+        ],
+        [
+          10.4,
+          "whoosh",
+          -2,
+          0.9
+        ],
+        [
+          12,
+          "thud",
+          -1
+        ],
+        [
+          12.5,
+          "tada",
+          -6
+        ],
+        [
+          13.9,
+          "rustle",
+          -6,
+          1.2
+        ],
+        [
+          14.4,
+          "uhoh",
+          -4
+        ],
+        [
+          14.6,
+          "rustle",
+          -5,
+          1
+        ],
+        [
+          15.2,
+          "gasp",
+          -4
+        ],
+        [
+          15.5,
+          "thud",
+          -8
+        ],
+        [
+          15.8,
+          "thud",
+          -8
+        ],
+        [
+          16.1,
+          "thud",
+          -8
+        ],
+        [
+          16.7,
+          "creak",
+          -3,
+          0.8
+        ],
+        [
+          16.9,
+          "whoosh",
+          -1,
+          1.4
+        ],
+        [
+          17.2,
+          "rustle",
+          -3,
+          1.2
+        ],
+        [
+          18.3,
+          "shimmer",
+          -6,
+          1.2
+        ],
+        [
+          18.6,
+          "steps",
+          -9,
+          1.4
+        ],
+        [
+          19.2,
+          "pop",
+          -9
+        ],
+        [
+          19.32,
+          "pop",
+          -8
+        ]
+      ],
+      "publishAt": "2026-12-28T10:00:00+01:00"
     }
   ]
 }

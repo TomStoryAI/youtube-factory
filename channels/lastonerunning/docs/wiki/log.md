@@ -1,5 +1,17 @@
 # Log
 
+## 2026-12-27
+
+**Update** Film 004 is built, 20 seconds, scheduled for 2026-12-28 10:00 (`tools/three/e004.js`): *Can He Escape His Painting?* It starts as a flat oil
+painting, the camera swings aside and shows canvas and frame, then the picture opens into real space and the swirl in the sky eats it stroke by
+stroke. He leaps into the gallery, but the gallery is a painting too; it is torn, and behind it hangs the first picture: second 0.
+
+**Technique** Brush strokes stand in the world and are pressed onto the canvas along the rays of one eye point, so flat and 3D are the same
+strokes. For the ending a second camera films the room into a texture, and strokes on a second canvas take their colors from it.
+
+**Feedback** The human found the first 004 (black hole, toy figures on the desert road) terrible and asked for art and a switch from 2D to 3D.
+New films should not start from the desert road with toy figures again.
+
 ## 2026-12-26
 
 **Update** Films 002 (giant spider) and 003 (bridge) are finished and pass all checks; the human gave the go for both. The upload stopped at YouTube's daily upload limit, although the channel had no video yet and Studio shows uploading as active. Ten videos had gone up on other channels of the same account in the 24 hours before, so the limit probably counts for the whole account (not confirmed). The human does not want phone verification: wait and try again.

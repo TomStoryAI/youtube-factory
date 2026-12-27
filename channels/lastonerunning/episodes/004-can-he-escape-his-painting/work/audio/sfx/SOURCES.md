@@ -1,0 +1,44 @@
+# Sounds
+
+Every sound and the music are computed by our own `channels/unfoldedwrong/tools/audio/foley.mjs`. No recordings, no samples, no third-party rights.
+
+- 01-steps: 0.00 s
+- 02-page: 0.05 s
+- 03-whoosh: 1.00 s
+- 04-pops: 1.60 s
+- 05-creak: 1.90 s
+- 06-gasp: 2.30 s
+- 07-whoosh: 2.45 s
+- 08-shimmer: 2.60 s
+- 09-hit: 3.50 s
+- 10-steps: 3.70 s
+- 11-rustle: 4.20 s
+- 12-gasp: 5.10 s
+- 13-wind: 5.40 s
+- 14-pops: 5.60 s
+- 15-rustle: 6.50 s
+- 16-creak: 6.70 s
+- 17-whoosh: 7.30 s
+- 18-wail: 7.60 s
+- 19-rustle: 8.20 s
+- 20-steps: 9.00 s
+- 21-uhoh: 9.10 s
+- 22-wind: 9.60 s
+- 23-boing: 10.30 s
+- 24-whoosh: 10.40 s
+- 25-thud: 12.00 s
+- 26-tada: 12.50 s
+- 27-rustle: 13.90 s
+- 28-uhoh: 14.40 s
+- 29-rustle: 14.60 s
+- 30-gasp: 15.20 s
+- 31-thud: 15.50 s
+- 32-thud: 15.80 s
+- 33-thud: 16.10 s
+- 34-creak: 16.70 s
+- 35-whoosh: 16.90 s
+- 36-rustle: 17.20 s
+- 37-shimmer: 18.30 s
+- 38-steps: 18.60 s
+- 39-pop: 19.20 s
+- 40-pop: 19.32 s
