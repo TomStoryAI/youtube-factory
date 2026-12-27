@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 
 const html = readFileSync(new URL('./page.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('./page.css', import.meta.url), 'utf8');
+const insights = readFileSync(new URL('./insights.js', import.meta.url), 'utf8');
 const js = readFileSync(new URL('./page.js', import.meta.url), 'utf8');
 
 it('contains the channel switcher hooks and channel-aware endpoints', () => {
@@ -32,7 +33,13 @@ it('surfaces channel discovery errors and has no stale repo wording', () => {
   expect(js).not.toContain('next to youtube-factory');
 });
 
-it('opens on the list of all channels', () => {
+it('opens on the insights and keeps the list of all channels', () => {
+  expect(html).toContain('id="insights"');
+  expect(html).toContain('<script src="/insights.js" defer></script>');
+  expect(js).toContain('/api/insights');
+  expect(js).toContain("requested === 'all' ? ALL : INSIGHTS");
+  expect(insights).not.toMatch(/innerHTML|insertAdjacentHTML/);
+  expect(() => new Function(insights)).not.toThrow();
   expect(html).toContain('id="all-videos"');
   expect(js).toContain('/api/videos');
   expect(js).toContain("'All channels'");

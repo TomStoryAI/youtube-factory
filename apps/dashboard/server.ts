@@ -1,5 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import {
+  type AllAnalytics,
+  collectAllAnalytics,
+  savedAnalytics,
+} from '@youtube-factory/platforms/analytics/all';
 import { tiktokCdpPort } from '@youtube-factory/platforms/channels/config';
 import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
 import type { ChannelInfo } from '@youtube-factory/platforms/channels/types';
@@ -31,6 +36,8 @@ export interface DashboardServerOptions {
   channelErrors?: string[];
   collect?: (channel: ChannelInfo) => Promise<DashboardData>;
   collectVideos?: () => Promise<AllVideos>;
+  collectInsights?: () => Promise<AllAnalytics>;
+  savedInsights?: () => AllAnalytics | null;
   cacheTtlMs?: number;
   now?: () => number;
   pageHtml?: string;
@@ -43,6 +50,7 @@ export interface DashboardServerOptions {
   reply?: (input: PostReplyInput & { channel: ChannelInfo }) => Promise<PostReplyResult>;
 }
 
+const INSIGHTS_MAX_AGE_MS = 6 * 3_600_000;
 const MAX_BODY_BYTES = 65_536;
 
 class BodyError extends Error {
@@ -243,6 +251,10 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
   const collectVideos =
     options.collectVideos ??
     (() => collectAllVideos({ channels, sharedSecretsDir: options.sharedSecretsDir }));
+  const collectInsights =
+    options.collectInsights ??
+    (() => collectAllAnalytics({ channels, sharedSecretsDir: options.sharedSecretsDir }));
+  const savedInsights = options.savedInsights ?? (() => savedAnalytics());
   const cacheTtlMs = options.cacheTtlMs ?? 60_000;
   const now = options.now ?? (() => Date.now());
   const pageHtml =
@@ -256,6 +268,10 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
       body: readFileSync(new URL('./page.js', import.meta.url), 'utf8'),
       contentType: 'text/javascript; charset=utf-8',
     },
+  };
+  pageAssets['/insights.js'] = {
+    body: readFileSync(new URL('./insights.js', import.meta.url), 'utf8'),
+    contentType: 'text/javascript; charset=utf-8',
   };
   const suggestFn =
     options.suggest ??
@@ -275,7 +291,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
           root: input.channel.projectRoot,
           now: () => new Date(now()),
           ownChannelId: input.channel.config.youtube?.channelId,
-          tiktokCdpPort: tiktokCdpPort(input.channel),
+          tiktokCdpPort: tiktokCdpPort(input.channel, process.env, channels),
         },
       ));
 
@@ -324,6 +340,20 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     const data = await pendingVideos;
     videosCache = { data, expiresAt: now() + cacheTtlMs };
     return { ...data, cached: false };
+  }
+
+  let pendingInsights: Promise<AllAnalytics> | null = null;
+
+  /** YouTube updates these numbers about once a day, so a saved round is good for six hours. */
+  async function getInsights(forceRefresh: boolean): Promise<AllAnalytics & { cached: boolean }> {
+    const saved = forceRefresh ? null : savedInsights();
+    if (saved && now() - Date.parse(saved.checkedAt) < INSIGHTS_MAX_AGE_MS) {
+      return { ...saved, cached: true };
+    }
+    pendingInsights ??= collectInsights().finally(() => {
+      pendingInsights = null;
+    });
+    return { ...(await pendingInsights), cached: false };
   }
 
   function removeFromCache(slug: string, platform: CommentPlatform, id: string): void {
@@ -533,6 +563,31 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
       try {
         const data = await getVideos(url.searchParams.get('refresh') === '1');
         sendJson(res, 200, { ...data, errors: data.errors.map(redact) });
+      } catch (error) {
+        const message = redact(error instanceof Error ? error.message : String(error));
+        sendJson(res, 500, { error: message });
+      }
+      return;
+    }
+
+    if (url.pathname === '/api/insights') {
+      if (req.method !== 'GET') {
+        methodNotAllowed(res, 'GET');
+        return;
+      }
+      try {
+        const data = await getInsights(url.searchParams.get('refresh') === '1');
+        sendJson(res, 200, {
+          checkedAt: data.checkedAt,
+          cached: data.cached,
+          channels: data.channels.map((channel) => ({
+            ...channel,
+            errors: channel.errors.map(redact),
+          })),
+          failed: data.failed.map(redact),
+          notConnected: data.notConnected,
+          reviewsDue: data.reviewsDue,
+        });
       } catch (error) {
         const message = redact(error instanceof Error ? error.message : String(error));
         sendJson(res, 500, { error: message });

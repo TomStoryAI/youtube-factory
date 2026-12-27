@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { analyticsTokenFile, connectedChannelIds } from '../analytics/store';
 import { DEFAULT_SHARED_SECRETS_DIR } from '../channels/config';
 import type { ChannelInfo } from '../channels/types';
 import { youtubeOwnTokenFile } from '../paths';
@@ -53,6 +54,8 @@ function defaultCredentials(
   return [
     ...channels.map((channel) => youtubeOwnTokenFile(channel.projectRoot)),
     join(sharedSecretsDir, 'youtube-oauth.json'),
+    // Read-only logins of the analytics report; the video list is public data.
+    ...connectedChannelIds(sharedSecretsDir).map((id) => analyticsTokenFile(sharedSecretsDir, id)),
   ]
     .filter((path) => existsSync(path))
     .map((path) => async () => ({ token: await ensureToken(path) }));

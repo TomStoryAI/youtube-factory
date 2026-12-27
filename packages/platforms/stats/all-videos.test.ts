@@ -1,3 +1,6 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { resolveChannel } from '../channels/config';
 import { redactSecrets } from '../security/redact';
@@ -112,4 +115,29 @@ it('explains when no login works', async () => {
 
 it('redacts Google API keys', () => {
   expect(redactSecrets('bad key AIzaSyExample_123-x!')).toBe('bad key [redacted]!');
+});
+
+it('falls back to a read-only analytics login', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'videos-'));
+  mkdirSync(join(dir, 'analytics'));
+  writeFileSync(
+    join(dir, 'analytics', 'UCVMo2gqfmk0GSqnB_TKU8YA.json'),
+    JSON.stringify({
+      clientId: 'id',
+      clientSecret: 'secret',
+      refreshToken: 'refresh',
+      accessToken: 'read-only',
+      accessTokenExpiresAt: '2099-01-01T00:00:00Z',
+      scope: '',
+    }),
+  );
+  const seen: Headers[] = [];
+  const result = await collectAllVideos({
+    channels: [channel('a')],
+    sharedSecretsDir: dir,
+    fetchImpl: api({ UC_a: [{ id: 'a1', views: 1 }] }, seen),
+  });
+  rmSync(dir, { recursive: true, force: true });
+  expect(result.videos).toHaveLength(1);
+  expect(seen[0].get('authorization')).toBe('Bearer read-only');
 });

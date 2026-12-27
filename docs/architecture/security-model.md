@@ -56,6 +56,8 @@ Trust boundaries:
 
 ### Dashboard HTTP server (`apps/dashboard/server.ts`)
 
+- `/api/insights` returns private channel numbers (no tokens): localhost only, `GET` only, `no-store`,
+  errors redacted. Saved rounds stay in the gitignored `.cache/analytics/`.
 - Binds to `127.0.0.1` only.
 - **Every** request (GET and POST) is checked by `rejectUnsafeRequest`: `Host` hostname must be
   `127.0.0.1` or `localhost`; when an `Origin` header is present it must match the request host.

@@ -12,6 +12,7 @@
   var DASH = '–';
   // Not a valid channel folder name, so it cannot clash with a channel slug.
   var ALL = '*';
+  var INSIGHTS = '+';
 
   var updatedEl = document.getElementById('updated');
   var refreshBtn = document.getElementById('refresh');
@@ -778,12 +779,49 @@
     }
   }
 
+  /** The private Analytics numbers: their own page, and on top of every channel page. */
+  function loadInsights(refresh) {
+    var slug = active;
+    var seq = loadSeq;
+    var root = document.getElementById('insights');
+    if (slug === ALL) return Promise.resolve();
+    return fetch(`/api/insights${refresh ? '?refresh=1' : ''}`, { cache: 'no-store' })
+      .then((response) =>
+        response.json().then((body) => {
+          if (!response.ok) throw new Error(body?.error || `HTTP ${response.status}`);
+          return body;
+        }),
+      )
+      .then((data) => {
+        if (seq !== loadSeq || slug !== active) return;
+        window.FactoryInsights.render(root, data, slug === INSIGHTS ? null : slug);
+        if (slug === INSIGHTS) {
+          updatedEl.textContent = `Updated ${dateTimeFormat.format(new Date(data.checkedAt))}`;
+        }
+      })
+      .catch((error) => {
+        if (seq !== loadSeq || slug !== active) return;
+        clear(root);
+        root.append(banner(`Insights: ${errorMessage(error)}`, 'error'));
+        if (slug === INSIGHTS) updatedEl.textContent = 'Update failed';
+      });
+  }
+
   function load(refresh) {
     if (!active) return;
     var seq = ++loadSeq;
     var slug = active;
     refreshBtn.disabled = true;
     refreshBtn.textContent = 'Loading…';
+    var insights = loadInsights(refresh);
+    if (slug === INSIGHTS) {
+      insights.finally(() => {
+        if (seq !== loadSeq) return;
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Refresh';
+      });
+      return;
+    }
     var url =
       slug === ALL
         ? `/api/videos${refresh ? '?refresh=1' : ''}`
@@ -822,6 +860,9 @@
     costEl.textContent = '';
     updatedEl.textContent = 'Loading…';
     document.getElementById('promo').hidden = false;
+    var insightsRoot = document.getElementById('insights');
+    clear(insightsRoot);
+    insightsRoot.append(el('p', 'loading', 'Loading insights…'));
     ['all-videos', 'comments', 'youtube', 'tiktok', 'instagram', 'promo'].forEach((id) => {
       var nodes = sectionNodes(id);
       nodes.meta.textContent = '';
@@ -833,24 +874,35 @@
   function buildTabs() {
     var nav = document.getElementById('channel-tabs');
     clear(nav);
-    [{ slug: ALL, name: 'All channels' }].concat(channels).forEach((channel) => {
-      var btn = el('button', 'channel-tab', channel.name);
-      btn.type = 'button';
-      btn.setAttribute('data-slug', channel.slug);
-      btn.addEventListener('click', () => {
-        if (channel.slug !== active) selectChannel(channel.slug);
+    [
+      { slug: INSIGHTS, name: 'Insights' },
+      { slug: ALL, name: 'All channels' },
+    ]
+      .concat(channels)
+      .forEach((channel) => {
+        var btn = el('button', 'channel-tab', channel.name);
+        btn.type = 'button';
+        btn.setAttribute('data-slug', channel.slug);
+        btn.addEventListener('click', () => {
+          if (channel.slug !== active) selectChannel(channel.slug);
+        });
+        nav.append(btn);
       });
-      nav.append(btn);
-    });
     nav.hidden = false;
   }
 
   function selectChannel(slug) {
-    var channel = slug === ALL ? { name: 'All channels' } : findChannel(slug);
+    var channel =
+      slug === ALL
+        ? { name: 'All channels' }
+        : slug === INSIGHTS
+          ? { name: 'Insights' }
+          : findChannel(slug);
     if (!channel) return;
     active = slug;
     document.getElementById('all-videos').hidden = slug !== ALL;
-    document.getElementById('channel-sections').hidden = slug === ALL;
+    document.getElementById('channel-sections').hidden = slug === ALL || slug === INSIGHTS;
+    document.getElementById('insights').hidden = slug === ALL;
     var nav = document.getElementById('channel-tabs');
     nav.querySelectorAll('.channel-tab').forEach((btn) => {
       var isActive = btn.getAttribute('data-slug') === slug;
@@ -860,7 +912,15 @@
     });
     document.getElementById('channel-title').textContent = `${channel.name} Dashboard`;
     document.title = `${channel.name} Dashboard`;
-    history.replaceState(null, '', slug === ALL ? '/' : `?channel=${encodeURIComponent(slug)}`);
+    history.replaceState(
+      null,
+      '',
+      slug === INSIGHTS
+        ? '/'
+        : slug === ALL
+          ? '?channel=all'
+          : `?channel=${encodeURIComponent(slug)}`,
+    );
     resetSections();
     load(false);
   }
@@ -891,7 +951,7 @@
       }
       buildTabs();
       var requested = new URLSearchParams(location.search).get('channel');
-      var initial = findChannel(requested) ? requested : ALL;
+      var initial = findChannel(requested) ? requested : requested === 'all' ? ALL : INSIGHTS;
       selectChannel(initial);
     })
     .catch((error) => {
