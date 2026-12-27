@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { recorder } from './encode.js';
 import { flag } from './flags.js';
 import { place } from './physics.mjs';
 
@@ -61,11 +62,11 @@ const skins = flags.map((image) => {
 
 /** One scene per round: the track is still, only motion parts, marbles, camera and light move. */
 const stages = show.rounds.map((round, index) => {
-  const look = LOOKS[round.keep === 1 && !tall ? 5 : index % 5];
+  const look = round.look ?? LOOKS[round.keep === 1 && !tall ? 5 : index % 5];
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(look.sky);
   scene.environment = env;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = look.dark ? 0.12 : 0.55;
   const { track } = round;
   const deep = 8 - track.bottom;
   const paint = (color, o = {}) =>
@@ -108,6 +109,7 @@ const stages = show.rounds.map((round, index) => {
       clipShadows: true,
     }),
     bumper: paint('#FFB829', { emissive: '#ff8a00', emissiveIntensity: 0.25 }),
+    hammer: paint('#2b2f45', { metalness: 0.6, roughness: 0.3 }),
   };
   if (look.bar === '#FF5447') paints.spinner = paint('#3D80FF');
   const moving = [];
@@ -115,14 +117,16 @@ const stages = show.rounds.map((round, index) => {
   for (const part of track.parts) {
     const length = Math.hypot(part.bx - part.ax, part.by - part.ay);
     const material = paints[part.kind] ?? paints.bar;
-    if (length === 0) {
+    if (length === 0 && !part.motion) {
       const key = `${part.kind}${part.r}`;
       if (!pegs.has(key)) pegs.set(key, { material, r: part.r, list: [] });
       pegs.get(key).list.push(part);
       continue;
     }
     const mesh = new THREE.Mesh(
-      new RoundedBoxGeometry(length + part.r * 2, part.r * 2, 1.5, 3, part.r * 0.95),
+      length
+        ? new RoundedBoxGeometry(length + part.r * 2, part.r * 2, 1.5, 3, part.r * 0.95)
+        : new THREE.CylinderGeometry(part.r, part.r, 1.5, 36).rotateX(Math.PI / 2),
       material,
     );
     mesh.castShadow = true;
@@ -197,7 +201,7 @@ const stages = show.rounds.map((round, index) => {
     return ring;
   });
   const bumps = round.hits.filter((h) => h[4] === 'bumper');
-  const sun = new THREE.DirectionalLight('#fff6e6', 2.6);
+  const sun = new THREE.DirectionalLight('#fff6e6', look.dark ? 0.12 : 2.6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 4;
@@ -212,8 +216,65 @@ const stages = show.rounds.map((round, index) => {
     far: 60,
   });
   scene.add(sun, sun.target);
-  return { scene, round, moving, marbles, rings, bumps, lit, sun, look };
+  // In the dark one lamp follows the front of the race.
+  const lamp = look.dark ? new THREE.PointLight('#ffb066', 260, 17, 1.6) : null;
+  if (lamp) scene.add(lamp);
+  return {
+    scene,
+    round,
+    moving,
+    marbles,
+    rings,
+    bumps,
+    lit,
+    sun,
+    look,
+    lamp,
+    sky: weather(scene, round),
+  };
 });
+
+/** Snow, leaves and the rest: every flake's place is a formula of the time, so any picture can be drawn alone. */
+function weather(scene, round) {
+  const kind = {
+    snow: { many: 130, size: 0.13, color: '#ffffff', fall: 3.2, sway: 0.7, round: true },
+    hearts: { many: 46, size: 0.24, color: '#ff4f7d', fall: 1.6, sway: 0.9 },
+    wind: { many: 60, size: 0.09, long: 14, color: '#ffffff', fall: 0.6, sway: 0.2, blow: 16 },
+    rain: { many: 120, size: 0.05, tall: 11, color: '#4d8fe0', fall: 26, sway: 0 },
+    petals: { many: 60, size: 0.2, color: '#ff7fb2', fall: 1.9, sway: 1.5 },
+    sparks: { many: 46, size: 0.12, color: '#ffffff', fall: -1.4, sway: 0.6, round: true },
+    leaves: { many: 60, size: 0.27, color: '#d9621e', fall: 2.4, sway: 1.9 },
+    embers: { many: 60, size: 0.09, color: '#ff8a2b', fall: -2.2, sway: 0.8, round: true },
+  }[round.weather];
+  if (!kind) return null;
+  const mesh = new THREE.InstancedMesh(
+    kind.round ? new THREE.SphereGeometry(1, 10, 8) : new THREE.BoxGeometry(2, 2, 0.4),
+    new THREE.MeshBasicMaterial({ color: kind.color, transparent: true, opacity: 0.8 }),
+    kind.many,
+  );
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  return { mesh, kind, wind: round.wind };
+}
+const flake = new THREE.Object3D();
+const wrap = (v, size) => ((v % size) + size) % size;
+function blow({ mesh, kind, wind }, t, lookY) {
+  for (let i = 0; i < kind.many; i++) {
+    const [a, b, d] = [(i * 0.618034) % 1, (i * 0.377003) % 1, (i * 0.731059) % 1];
+    // The wind on screen is the wind of the physics: it turns when the push turns.
+    const drift = wind ? kind.blow * -Math.cos(t * 1.1) : 0;
+    const x = wrap(a * 44 + drift + Math.sin(t * (0.8 + b) + i) * kind.sway, 44) - 22;
+    const y = lookY + 16 - wrap(d * 32 + t * kind.fall * (0.7 + b * 0.6) + lookY, 32);
+    const inside = Math.abs(x) < HALF + 0.6;
+    flake.position.set(x, y, inside ? -0.55 : -1.5 + b * 4);
+    flake.rotation.set(0, 0, kind.long || kind.tall ? 0 : t * (b - 0.5) * 3 + i);
+    const s = kind.size * (0.7 + d * 0.6);
+    flake.scale.set(s * (kind.long ?? 1), s * (kind.tall ?? 1), s);
+    flake.updateMatrix();
+    mesh.setMatrixAt(i, flake.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+}
 
 function put(mesh, part) {
   mesh.position.set((part.ax + part.bx) / 2, (part.ay + part.by) / 2, 0);
@@ -261,6 +322,8 @@ function drawRace(stage, t, lookY, sway = 0, away = far) {
   eye.lookAt(sway * 0.3, lookY, 0);
   stage.sun.position.set(-7, lookY + 15, 22);
   stage.sun.target.position.set(0, lookY, 0);
+  if (stage.lamp) stage.lamp.position.set(0, lookY + 1, 6.5);
+  if (stage.sky) blow(stage.sky, t, lookY);
   renderer.render(stage.scene, eye);
   c.drawImage(renderer.domElement, 0, 0);
 }
@@ -349,8 +412,11 @@ function map(round, t) {
     badge(round.starters[i], x, y + k * h, 13);
   }
   box(W - 330, 36, 294, 104, 22, 'rgba(27,33,64,.86)');
+  if (show.year) months(show.rounds.indexOf(round));
   text(
-    `ROUND ${show.rounds.indexOf(round) + 1} OF ${show.rounds.length}`,
+    show.year
+      ? round.name.toUpperCase()
+      : `ROUND ${show.rounds.indexOf(round) + 1} OF ${show.rounds.length}`,
     W - 183,
     66,
     22,
@@ -358,6 +424,17 @@ function map(round, t) {
     'center',
   );
   text(`${Math.max(0, t - round.track.opens).toFixed(1)} s`, W - 183, 107, 42, '#fff', 'center');
+}
+
+/** The year as twelve boxes on top: what is done, what runs, what is still to come. */
+function months(now) {
+  const [w, x0] = [86, 1010 - 6 * 86];
+  box(x0 - 10, 20, 12 * w + 20, 54, 18, 'rgba(27,33,64,.86)');
+  show.rounds.forEach((r, i) => {
+    if (i <= now) box(x0 + i * w + 3, 28, w - 6, 38, 10, i === now ? '#FFB829' : '#24C294');
+    const color = i === now ? INK : i < now ? '#fff' : 'rgba(255,255,255,.55)';
+    text(r.name.slice(0, 3).toUpperCase(), x0 + (i + 0.5) * w, 48, 24, color, 'center');
+  });
 }
 
 /** Shorts: the flags in their order of the moment, the leader on the left. */
@@ -460,8 +537,8 @@ function paintIntro(part, t) {
   const { round } = stage;
   const k = ease(t / (part.seconds - 0.5));
   const from = round.track.finish + 6;
-  if (part.round === 0) {
-    // The film opens on the marbles themselves.
+  if (part.round === 0 || show.year) {
+    // Close to the marbles first, then the whole width of the track.
     const back = ease((t - 0.8) / (part.seconds - 1.2));
     drawRace(stage, 0, 0.2 - 4.2 * back, 3 * (1 - back) * Math.cos(t), 19 + (far - 19) * back);
   } else drawRace(stage, 0, from + (-4 - from) * k, Math.sin(k * Math.PI) * 3);
@@ -472,9 +549,26 @@ function paintIntro(part, t) {
   c.save();
   c.globalAlpha = pop;
   if (part.round === 0) {
-    loud(`${n} COUNTRIES`, W / 2, 680, 160, '#fff');
-    loud('ONLY 1 SURVIVES', W / 2, 850, 124, '#FFB829');
-    if (t > 1.8) loud('Pick yours now', W / 2, 985, 70, '#fff');
+    const [a, b, d] = show.title ?? [`${n} COUNTRIES`, 'ONLY 1 SURVIVES', 'Pick yours now'];
+    if (show.year && t > 3.2) {
+      loud(round.name.toUpperCase(), W / 2, 640, 210, '#fff');
+      loud(round.rule, W / 2, 830, 92, '#FFB829');
+    } else {
+      loud(a, W / 2, 680, 160, '#fff');
+      loud(b, W / 2, 850, shrink(b, 124, 1700), '#FFB829');
+      if (t > 1.8) loud(d, W / 2, 985, 70, '#fff');
+    }
+  } else if (show.year) {
+    loud(round.name.toUpperCase(), W / 2, 400, 210, '#fff');
+    loud(round.rule, W / 2, 590, shrink(round.rule, 92, 1700), '#FFB829');
+    if (!last)
+      loud(
+        n - round.keep > 1 ? `The last ${n - round.keep} are out.` : 'The last one is out.',
+        W / 2,
+        730,
+        64,
+        '#fff',
+      );
   } else {
     loud(last ? 'LAST ROUND' : `ROUND ${part.round + 1}`, W / 2, 370, 96, '#FFB829');
     loud(round.name.toUpperCase(), W / 2, 530, 160, '#fff');
@@ -511,10 +605,29 @@ function tile(team, x, y, size, out, k) {
   c.restore();
 }
 
+/** The year has no time for a long board: who is out, how many are left, on. */
+function paintOut(round, t) {
+  c.globalAlpha = ease(t / 0.2) * 0.72;
+  c.fillStyle = INK;
+  c.fillRect(0, 0, W, H);
+  c.globalAlpha = 1;
+  const n = round.out.length;
+  text(`${round.name.toUpperCase()} TAKES`, W / 2, 190, 84, '#fff', 'center');
+  round.out.forEach((team, i) => {
+    const k = ease((t - 0.15 - i * 0.2) / 0.22);
+    tile(team, W / 2 + (i - (n - 1) / 2) * 460, 470, 160, true, k);
+  });
+  if (t > 1) loud(`${round.through.length} LEFT`, W / 2, 860, 150, '#24C294');
+}
+
 function paintBoard(part, t) {
   const stage = stages[part.round];
   const { round } = stage;
   drawRace(stage, round.seconds, lookAt(round, round.seconds));
+  if (show.year) {
+    paintOut(round, t);
+    return;
+  }
   c.globalAlpha = ease(t / 0.3) * 0.88;
   c.fillStyle = INK;
   c.fillRect(0, 0, W, H);
@@ -555,9 +668,9 @@ function paintPodium(part, t) {
     c.fillRect(-9, -5, 18, 10);
     c.restore();
   }
-  text('CHAMPION', W / 2, 110, 84, '#FFB829', 'center');
+  text(show.champion ?? 'CHAMPION', W / 2, 110, 84, '#FFB829', 'center');
   const k = ease(t / 0.5);
-  badge(winner, W / 2, 340, 150 * k + Math.sin(t * 3) * 4);
+  badge(winner, W / 2, 340, Math.max(0, 150 * k + Math.sin(t * 3) * 4));
   text(show.teams[winner].name.toUpperCase(), W / 2, 570, 110, '#fff', 'center');
   places.slice(1, 4).forEach((team, i) => {
     tile(
@@ -572,7 +685,14 @@ function paintPodium(part, t) {
       text(['2nd', '3rd', '4th'][i], W / 2 + (i - 1) * 260 - 104, 725, 32, '#FFB829', 'center');
   });
   if (t > 3)
-    text('Who takes the next cup? Write your country below.', W / 2, 930, 52, '#fff', 'center');
+    text(
+      show.ask ?? 'Who takes the next cup? Write your country below.',
+      W / 2,
+      930,
+      52,
+      '#fff',
+      'center',
+    );
   text(
     'Simulated physics. Nobody picks the winner.',
     W / 2,
@@ -597,56 +717,28 @@ window.still = (t) => {
 
 /** The preview picture: the marbles at the gate, close, with four words. */
 window.thumbnail = () => {
-  drawRace(stages[0], 0, 0.9, -1.2, 17.5);
-  loud(`${show.teams.length} COUNTRIES`, W / 2, 760, 190, '#fff');
-  loud('1 SURVIVES', W / 2, 960, 190, '#FFB829');
+  if (show.year) {
+    // Four months side by side: the promise is that every one is another world.
+    const strips = [0, 3, 8, 9].map((i) => {
+      const t = stages[i].round.track.opens + 3.4;
+      drawRace(stages[i], t, lookAt(stages[i].round, t) + 1, 0, 25);
+      const copy = document.createElement('canvas');
+      [copy.width, copy.height] = [W / 4, H];
+      copy.getContext('2d').drawImage(canvas, -W * 0.375, 0);
+      return copy;
+    });
+    strips.forEach((strip, i) => {
+      c.drawImage(strip, (i * W) / 4, 0);
+      if (i) box((i * W) / 4 - 6, 0, 12, H, 0, '#fff');
+    });
+  } else drawRace(stages[0], 0, 0.9, -1.2, 17.5);
+  const [a, b] = show.preview ?? [`${show.teams.length} COUNTRIES`, '1 SURVIVES'];
+  loud(a, W / 2, 760, shrink(a, 190, 1700), '#fff');
+  loud(b, W / 2, 960, shrink(b, 190, 1760), '#FFB829');
   return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
 
-/** Encodes pictures [from, to) and sends them to the server as one H.264 stream. */
-window.encode = async (from, to, name) => {
-  const parts = [];
-  let failed;
-  const encoder = new VideoEncoder({
-    output: (chunk) => {
-      const bytes = new Uint8Array(chunk.byteLength);
-      chunk.copyTo(bytes);
-      parts.push(bytes);
-    },
-    error: (e) => {
-      failed = e;
-    },
-  });
-  const config = {
-    codec: 'avc1.64002a',
-    width: W,
-    height: H,
-    framerate: FPS,
-    bitrate: 16e6,
-    avc: { format: 'annexb' },
-    latencyMode: 'quality',
-  };
-  const hard = await VideoEncoder.isConfigSupported({
-    ...config,
-    hardwareAcceleration: 'prefer-hardware',
-  });
-  encoder.configure({
-    ...config,
-    hardwareAcceleration: hard.supported ? 'prefer-hardware' : 'no-preference',
-  });
-  for (let i = from; i < to; i++) {
-    picture(i / FPS);
-    const frame = new VideoFrame(canvas, { timestamp: ((i - from) * 1e6) / FPS });
-    encoder.encode(frame, { keyFrame: (i - from) % 120 === 0 });
-    frame.close();
-    while (encoder.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 1));
-    if (failed) throw failed;
-    if (i % 60 === 0) await new Promise((r) => setTimeout(r, 0));
-  }
-  await encoder.flush();
-  await fetch(`/part/${name}`, { method: 'POST', body: new Blob(parts) });
-  return { hardware: hard.supported, bytes: parts.reduce((s, p) => s + p.length, 0) };
-};
+recorder(canvas, picture);
 window.seconds = show.seconds;
 if (new URLSearchParams(location.search).has('play')) {
   const start = performance.now();

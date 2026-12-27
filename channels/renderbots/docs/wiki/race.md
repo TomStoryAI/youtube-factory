@@ -36,6 +36,12 @@ Neue Folge: Eintrag in `tools/race/shows.mjs` mit neuem `seed` und eigenen Strec
 - **Jede Folge neue Strecken und eine neue Idee.** Gleiche Filme mit anderem Seed wären Massenware:
   [Geld verdienen](../../../../wiki/geld-verdienen.md).
 
+## Zwölf Monate
+
+`year1` (Folge 011) hat für jeden Monat eine eigene Falle und eigene Physik: `air` in `physics.mjs` ändert Schwerkraft, Haftung,
+Abprall und Wind. Die Runden stehen in `year.mjs`. Bricht ein langes Rendering ab, nutzt derselbe Befehl
+`node tools/race/render.mjs year1 film` die fertigen Teile weiter.
+
 ## Fallen
 
 - Ein Stift oder Puffer braucht mehr als eine Murmelbreite Abstand zur Wand, sonst bleiben Murmeln dort liegen.

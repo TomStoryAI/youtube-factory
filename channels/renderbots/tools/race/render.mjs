@@ -8,7 +8,7 @@
  *   node tools/race/render.mjs <show> play               address for watching it live
  */
 import { spawnSync } from 'node:child_process';
-import { createWriteStream, readFileSync, writeFileSync } from 'node:fs';
+import { createWriteStream, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve, sep } from 'node:path';
@@ -23,15 +23,22 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module" src="/film.js"></script>`;
 
-/** Only this folder's scripts and Three.js can be read. */
-export function fileFor(url) {
+/** Only the scripts of the film's folder, of this folder and Three.js can be read. */
+export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const [root, rest] = path.startsWith('/three/') ? [three, path.slice(7)] : [here, path.slice(1)];
+  const [root, rest] = path.startsWith('/three/')
+    ? [three, path.slice(7)]
+    : path.startsWith('/race/')
+      ? [here, path.slice(6)]
+      : [folder, path.slice(1)];
   const file = resolve(root, rest);
   return file.startsWith(root + sep) && TYPES[extname(file)] ? file : undefined;
 }
 
-async function main() {
+const made = (file) => statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+
+/** Runs the command line for the film.js of a folder. */
+export async function draw(folder = here) {
   const [id, mode, a, b] = process.argv.slice(2);
   if (!/^[a-z0-9]+$/.test(id ?? '') || !['stills', 'film', 'thumbnail', 'play'].includes(mode))
     throw new Error(
@@ -48,7 +55,7 @@ async function main() {
       else if (path === '/show.json' || path === '/show.bin')
         response.end(readFileSync(join(out, path)));
       else {
-        const file = fileFor(request.url);
+        const file = fileFor(request.url, folder);
         response.writeHead(200, { 'content-type': TYPES[extname(file)] }).end(readFileSync(file));
       }
     } catch {
@@ -97,22 +104,25 @@ async function main() {
     const first = Math.round(Number(a ?? 0) * 60);
     const last = Math.round(Math.min(seconds, Number(b ?? seconds)) * 60);
     const names = [];
+    const whole = a === undefined && b === undefined;
     const started = Date.now();
     // Half a minute at a time keeps the memory small.
     for (let from = first; from < last; from += 1800) {
       const to = Math.min(last, from + 1800);
-      const name = `p${String(names.length).padStart(3, '0')}`;
-      const info = await page.evaluate(([x, y, n]) => window.encode(x, y, n), [from, to, name]);
+      const name = whole ? `p${String(names.length).padStart(3, '0')}` : `x${from}to${to}`;
       names.push(name);
+      // After a crash the finished pieces of the same baked show are used again.
+      if (made(join(out, `${name}.h264`)) > made(join(out, 'show.json'))) continue;
+      const info = await page.evaluate(([x, y, n]) => window.encode(x, y, n), [from, to, name]);
       const rate = (to - first) / ((Date.now() - started) / 1000);
       console.log(
         `${to - first}/${last - first} pictures, ${rate.toFixed(0)}/s, ${info.hardware ? 'graphics card' : 'processor'}`,
       );
     }
-    const whole = join(out, 'picture.h264');
-    writeFileSync(whole, '');
+    const stream = join(out, 'picture.h264');
+    writeFileSync(stream, '');
     for (const name of names)
-      writeFileSync(whole, readFileSync(join(out, `${name}.h264`)), { flag: 'a' });
+      writeFileSync(stream, readFileSync(join(out, `${name}.h264`)), { flag: 'a' });
     const mux = spawnSync(
       'ffmpeg',
       [
@@ -122,7 +132,7 @@ async function main() {
         '-r',
         '60',
         '-i',
-        whole,
+        stream,
         '-c',
         'copy',
         '-movflags',
@@ -138,4 +148,4 @@ async function main() {
   }
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await draw();

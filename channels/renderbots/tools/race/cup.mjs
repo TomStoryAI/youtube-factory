@@ -116,11 +116,12 @@ export const ROUNDS = [
 export function playCup(teams, { seed = 1, rounds = ROUNDS, tail = 9 } = {}) {
   let field = teams.map((_, i) => i);
   return rounds.map((round, i) => {
-    const track = buildTrack({ seed: seed * 100 + i, plan: round.plan });
+    const track = buildTrack({ seed: seed * 100 + i, plan: round.plan, opens: round.opens });
     const last = i === rounds.length - 1;
     const result = race(track, field.length, {
       seed: seed * 1000 + i,
       places: round.keep,
+      air: round.air,
       tail: last ? tail : 2.5,
     });
     const starters = field;

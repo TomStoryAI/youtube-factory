@@ -93,3 +93,26 @@ it('serves only scripts of the race folder and Three.js', () => {
   expect(fileFor('/../../channel.json')).toBeUndefined();
   expect(fileFor('/%2e%2e%2f%2e%2e%2fchannel.json')).toBeUndefined();
 });
+
+describe('the year', () => {
+  const { seed, rounds: months } = SHOWS.year1;
+  it('has twelve months and loses somebody in every one', () => {
+    expect(months).toHaveLength(12);
+    let left = TEAMS.length;
+    for (const { keep } of months) {
+      expect(keep).toBeLessThan(left);
+      left = keep;
+    }
+    expect(left).toBe(1);
+  });
+  it('changes the physics: the same track runs differently on ice, in wind and with half gravity', () => {
+    const track = buildTrack({ seed, plan: [['pins', 4]], opens: 1 });
+    const end = (air) => race(track, 4, { limit: 4, air }).frames.at(-1).join();
+    const all = [{}, { grip: 0 }, { wind: 13 }, { gravity: 0.5 }, { bounce: 1.8 }].map(end);
+    expect(new Set(all).size).toBe(5);
+  });
+  it('never needs a kick', () => {
+    for (const round of playCup(TEAMS, { seed, rounds: months, tail: 9 }))
+      expect([round.name, round.nudges.length]).toEqual([round.name, 0]);
+  }, 60_000);
+});

@@ -27,6 +27,10 @@ export function bake(id) {
     const ranks = ranking(round);
     return {
       name: round.name,
+      rule: round.rule,
+      look: round.look,
+      weather: round.weather,
+      wind: round.air?.wind,
       keep: round.keep,
       seconds: round.seconds,
       count: round.frames.length,
@@ -39,7 +43,11 @@ export function bake(id) {
       hits: round.hits.map((h) =>
         h.map((v) => (typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v)),
       ),
-      lines: commentary(round, ranks, teams, { win: show.win, gap: show.gap }),
+      lines: commentary(round, ranks, teams, {
+        win: show.win,
+        gap: show.gap,
+        what: show.year ? round.name : 'the round',
+      }),
       at: {
         frames: keep(round.frames),
         rows: keep(glide(ranks)),
@@ -60,6 +68,12 @@ export function bake(id) {
       size: show.size,
       seed: show.seed,
       hook: show.hook,
+      year: show.year,
+      title: show.title,
+      preview: show.preview,
+      champion: show.champion,
+      ask: show.ask,
+      music: show.music,
       end: show.end,
       teams,
       rounds,

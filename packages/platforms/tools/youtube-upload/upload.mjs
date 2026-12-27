@@ -28,6 +28,7 @@ import { assertYoutubeChannelId, resolveUploadChannel } from '../channel/upload-
 import { videoFromText } from './link.mjs';
 import { checkMetaVisibility } from './schedule.mjs';
 import { dismissPrecheckNotice, readStudioRow, setSchedule } from './studio-schedule.mjs';
+import { studioFor } from './switch.mjs';
 
 const ROOT = process.cwd();
 let CHANNEL_SLUG;
@@ -175,17 +176,12 @@ console.log(`[meta] channel ${channelId} | video ${videoFile} | visibility ${met
 await ensureChrome();
 const browser = await chromium.connectOverCDP(CDP_HTTP);
 const context = browser.contexts()[0] ?? (await browser.newContext());
-const page =
-  context.pages().find((p) => p.url().includes('studio.youtube.com')) ??
-  context.pages()[0] ??
-  (await context.newPage());
+const page = await studioFor(context, { channelId, handle: CHANNEL.youtube?.handle }).catch(
+  (error) => fail(error.message),
+);
 
 try {
-  await page.goto(`https://studio.youtube.com/channel/${channelId}/videos/upload`, {
-    waitUntil: 'domcontentloaded',
-    timeout: 60000,
-  });
-  await page.waitForTimeout(3000);
+  await page.waitForTimeout(2000);
   if (!page.url().includes(`/channel/${channelId}`)) {
     fail(
       `Studio redirected to ${page.url()} instead of channel ${channelId} - wrong Google account?`,
@@ -466,6 +462,13 @@ try {
       process.exitCode = 1;
     }
   } else {
+    // Studio's closing notice counts as an open upload and would block the next channel switch.
+    await page
+      .getByRole('button', { name: 'Schließen' })
+      .filter({ visible: true })
+      .last()
+      .click({ timeout: 5000 })
+      .catch(() => console.log('[publish] closing notice still open; close it in Studio'));
     const oembedRes = await fetch(
       `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
     );

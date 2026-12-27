@@ -43,6 +43,7 @@ import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
 import { resolveUploadChannel } from '../channel/upload-guard.mjs';
+import { studioFor } from './switch.mjs';
 
 const ROOT = process.cwd();
 let CHANNEL_SLUG;
@@ -51,7 +52,8 @@ try {
 } catch (error) {
   fail(error.message);
 }
-const YT_SESSION = platformSession(loadChannel(CHANNEL_SLUG), 'youtube');
+const CHANNEL = loadChannel(CHANNEL_SLUG);
+const YT_SESSION = platformSession(CHANNEL, 'youtube');
 const CDP_HTTP = `http://127.0.0.1:${YT_SESSION.port}`;
 const args = process.argv.slice(2);
 const episodeArg = args.find((a) => !a.startsWith('--'));
@@ -291,8 +293,18 @@ async function withStudioPage(url, fn) {
   const browser = await chromium.connectOverCDP(CDP_HTTP);
   try {
     const context = browser.contexts()[0] ?? (await browser.newContext());
+    const { channelId, handle } = CHANNEL.youtube ?? {};
+    if (channelId) await studioFor(context, { channelId, handle });
     const page = await context.newPage();
     try {
+      // A link to a video opens as the last used channel; the channel's own page sets the right one.
+      if (channelId) {
+        await page.goto(`https://studio.youtube.com/channel/${channelId}/videos/upload`, {
+          waitUntil: 'domcontentloaded',
+          timeout: 60000,
+        });
+        await page.waitForTimeout(4000);
+      }
       await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForTimeout(6000);
       if (/accounts\.google\.com|signin/i.test(page.url()))

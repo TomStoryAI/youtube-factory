@@ -92,6 +92,38 @@ export function builder(seed) {
       }
       return y - rows * 4.4 - 2.2;
     },
+    pistons(y, rows = 5) {
+      // Small roofs that jump up and down, every second one against its neighbour.
+      for (let row = 0; row < rows; row++) {
+        const cy = y - 3.2 - row * 4.6;
+        const xs = row % 2 ? [-3.6, 0, 3.6] : [-5.4, -1.8, 1.8, 5.4];
+        const speed = 3.4 + rand() * 1.2;
+        for (const [i, x] of xs.entries()) {
+          const motion = { type: 'slide', dx: 0, dy: 1.1, speed, phase: i * Math.PI + row };
+          add(x - 0.95, cy - 0.45, x, cy + 0.3, { kind: 'slider', sound: 'metal', motion });
+          add(x, cy + 0.3, x + 0.95, cy - 0.45, { kind: 'slider', sound: 'metal', motion });
+        }
+      }
+      return y - rows * 4.6 - 2.6;
+    },
+    pendulums(y, rows = 4) {
+      // Hammers on long arms. They hang from the wall and hit whatever rolls past.
+      for (let row = 0; row < rows; row++) {
+        const cy = y - 1.8 - row * 5.8;
+        const xs = row % 2 ? [0] : [-4, 4];
+        const speed = 1.9 + rand() * 0.5;
+        const motion = (x) => ({ type: 'swing', cx: x, cy, wide: 1, speed, phase: x + row * 1.3 });
+        for (const x of xs) {
+          const o = { kind: 'spinner', sound: 'metal', e: 0.3 };
+          add(0, 0, 0, -2.9, { ...o, r: 0.14, motion: motion(x) });
+          add(0, -3.4, 0, -3.4, { ...o, r: 0.85, kind: 'hammer', motion: motion(x) });
+        }
+        if (row % 2)
+          for (const side of [-1, 1])
+            add(side * HALF, cy - 1.2, side * 5.2, cy - 2.8, { mu: 0.16 });
+      }
+      return y - rows * 5.8 - 2.4;
+    },
     stairs(y, steps = 5) {
       const side = rand() < 0.5 ? 1 : -1;
       for (let i = 0; i < steps; i++) {
@@ -122,7 +154,8 @@ export function builder(seed) {
       }
       return y - rows * 2.7 - 2;
     },
-    split(y) {
+    split(y, arm = 3) {
+      // An arm of 2.2 leaves room beside the mill; with 3 a marble can be held against the wall.
       // A short lane with a mill in it, and a long lane without.
       add(-0.8, y - 2, -0.8, y - 15, { kind: 'wall' });
       add(HALF, y - 1.2, 3.2, y - 3.2);
@@ -131,7 +164,7 @@ export function builder(seed) {
         const left = i % 2 === 0;
         add(left ? -0.8 : HALF, top, left ? 5.6 : 1.6, top - 1.7, { mu: 0.18 });
       }
-      spin(-4.4, y - 8.4, 3, 3, 1.25, rand() * 6);
+      spin(-4.4, y - 8.4, arm, 3, 1.25, rand() * 6);
       return y - 17;
     },
   };

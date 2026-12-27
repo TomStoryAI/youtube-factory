@@ -14,5 +14,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Stimme](voice.md) - Vorschlag Hope, Untertitel aus Wortzeiten
 * [Bots vergleichen: Methode und Fallen](bot-vergleich.md) - Blender gegen Sculta, wie gemessen wird
 * [Rennmaschine](race.md) - Lange Länder-Rennen und kurze Sprints aus eigener Physik, ein Befehl je Film
+* [Duellmaschine](duel.md) - Kurze Duelle von oben: Monster auf dem Teller, Katze gegen Hund in Ringen
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

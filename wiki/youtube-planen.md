@@ -35,6 +35,11 @@ Deep Build Lab 002 (24.12.2026, 13:00).
   „Die Vorabprüfung deiner Inhalte läuft noch“ mit „OK“ zeigen; erst nach OK erscheint die Bestätigung
   („Veröffentlichungszeitpunkt festgelegt …“). Das Tool klickt solche Hinweise („OK“, „Trotzdem
   veröffentlichen“) jetzt selbst weg (`dismissPrecheckNotice`); beobachtet bei Predigt 011 (24.12.2026).
+- **Kanalwechsel macht das Upload-Tool seit 2026-12-27 selbst** (`switch.mjs`, Handle aus `channel.json`). Nach einem Wechsel lehnt
+  Studio direkte Links zum neuen Kanal ab, bis einmal die Startseite `studio.youtube.com` offen war. Ist noch ein Upload-Fenster
+  offen, bricht das Tool ab, statt es zu stören.
+  Ein direkter Link auf ein Video (`/video/<id>/edit`) öffnet als zuletzt gewählter Kanal: zuerst die Seite des Kanals öffnen.
+- **Upload-Grenze:** Am 2026-12-27 gingen rund 13 Uploads über alle Kanäle durch, ohne Sperre. Die genaue Grenze ist unbekannt.
 - **Geteiltes Chrome (Clanker Studio, Stupid What If):** Vor dem Start prüfen, ob ein anderer `upload.mjs`
   läuft; das Tool übernimmt sonst dessen Studio-Tab und bricht den Upload ab. Meldet Studio nach dem
   Kanalwechsel weiter „nicht berechtigt“, merkt sich der alte Tab den vorigen Kanal: neuen Tab über

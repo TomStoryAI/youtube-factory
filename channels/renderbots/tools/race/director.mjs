@@ -85,7 +85,12 @@ const nth = (n) =>
   `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
 
 /** Short lines for the screen, each one true at its second. At most one every `gap` seconds. */
-export function commentary(round, ranks, teams, { gap = 5.5, win = 'WINS THE CUP!' } = {}) {
+export function commentary(
+  round,
+  ranks,
+  teams,
+  { gap = 5.5, win = 'WINS THE CUP!', what = 'the round' } = {},
+) {
   const name = (i) => teams[round.starters[i]].name;
   const lines = [];
   const free = (t) => lines.every((l) => Math.abs(l.t - t) >= gap);
@@ -132,7 +137,7 @@ export function commentary(round, ranks, teams, { gap = 5.5, win = 'WINS THE CUP
     first.t + 0.15,
     round.keep === 1
       ? `${teams[first.team].name} ${win}`
-      : `${teams[first.team].name} wins the round!`,
+      : `${teams[first.team].name} wins ${what}!`,
     first.team,
     9,
   );

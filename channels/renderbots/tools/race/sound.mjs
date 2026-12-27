@@ -14,14 +14,14 @@ const BPM = 124;
 const BEAT = 60 / BPM;
 
 const rand = random(4242);
-const noise = () => rand() * 2 - 1;
-const shape = (seconds, make) => {
+export const noise = () => rand() * 2 - 1;
+export const shape = (seconds, make) => {
   const out = new Float32Array(Math.round(seconds * RATE));
   for (let i = 0; i < out.length; i++)
     out[i] = make(i / RATE, i) * Math.min(1, (out.length - i) / 200);
   return out;
 };
-const bell = (list, decay) => (t) =>
+export const bell = (list, decay) => (t) =>
   list.reduce(
     (s, [f, a], i) => s + a * Math.sin(TAU * f * t) * Math.exp(-t * decay * (1 + i * 0.6)),
     0,
@@ -84,7 +84,7 @@ const HITS = {
   ),
 };
 
-const midi = (n) => 440 * 2 ** ((n - 69) / 12);
+export const midi = (n) => 440 * 2 ** ((n - 69) / 12);
 const kick = shape(
   0.28,
   (t) => Math.sin(TAU * (48 * t + 9 * (1 - Math.exp(-t * 34)))) * Math.exp(-t * 11),
@@ -141,6 +141,23 @@ const TUNES = [
   [3, null, null, 2, null, null, 1, null, 2, null, null, 3, null, 4, null, null],
   [0, 1, 2, null, 3, null, 2, 1, 0, 1, 2, null, 4, null, 3, null],
 ];
+/** A second film must not sound like the first one: other chords, other tunes. */
+const MUSIC = [
+  { chords: CHORDS, tunes: TUNES },
+  {
+    chords: [
+      [62, 65, 69],
+      [58, 62, 65],
+      [53, 57, 60],
+      [60, 64, 67],
+    ],
+    tunes: [
+      [0, 2, null, 4, null, 3, 2, null, 0, 2, null, 4, null, 3, null, 2],
+      [4, null, 3, null, 2, null, 0, null, 2, null, 3, 2, null, null, 0, null],
+      [2, null, 2, 3, null, 4, null, 2, 0, null, 0, 2, null, 3, null, null],
+    ],
+  },
+];
 const cache = new Map();
 const once = (key, make) => {
   if (!cache.has(key)) cache.set(key, make());
@@ -159,6 +176,7 @@ export function compose(show) {
     }
   };
   const data = show.data;
+  const { chords, tunes } = MUSIC[show.music ?? 0];
   for (const part of show.parts) {
     const round = show.rounds[part.round];
     const last = part.round === show.rounds.length - 1;
@@ -176,7 +194,7 @@ export function compose(show) {
       }
       if (part.kind === 'podium') level = 3;
       if (part.kind === 'board') level = 1;
-      const chord = CHORDS[bar % 4].map((n) => n + up);
+      const chord = chords[bar % 4].map((n) => n + up);
       const start = part.start + t0;
       const room = part.start + part.seconds;
       const play = (sample, at, gain, pan) => at < room - 0.02 && put(sample, at, gain, pan);
@@ -185,7 +203,7 @@ export function compose(show) {
         start,
         0.05,
       );
-      const tune = TUNES[(part.round + Math.floor(bar / 4)) % 3];
+      const tune = tunes[(part.round + Math.floor(bar / 4)) % 3];
       const scale = [chord[0] + 12, chord[1] + 12, chord[2] + 12, chord[0] + 24, chord[1] + 24];
       for (let s = 0; s < 16; s++) {
         const at = start + (s * BEAT) / 4;
@@ -294,7 +312,7 @@ export function compose(show) {
   return out;
 }
 
-function wav(file, [left, right]) {
+export function wav(file, [left, right]) {
   const head = Buffer.alloc(44);
   const bytes = left.length * 4;
   head.write('RIFF', 0);

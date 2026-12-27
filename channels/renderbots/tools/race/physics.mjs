@@ -25,8 +25,9 @@ export function place(part, t) {
   const m = part.motion;
   if (!m) return part;
   if (m.type === 'gate') return t >= m.openAt ? null : part;
-  if (m.type === 'spin') {
-    const angle = m.phase + m.speed * t;
+  if (m.type === 'spin' || m.type === 'swing') {
+    const angle =
+      m.type === 'spin' ? m.phase + m.speed * t : m.wide * Math.sin(m.phase + m.speed * t);
     const [c, s] = [Math.cos(angle), Math.sin(angle)];
     const turn = (x, y) => [m.cx + x * c - y * s, m.cy + x * s + y * c];
     const [ax, ay] = turn(part.ax, part.ay);
@@ -40,7 +41,10 @@ export function place(part, t) {
 
 function surfaceSpeed(part, t, x, y) {
   const m = part.motion;
-  if (m?.type === 'spin') return [-m.speed * (y - m.cy), m.speed * (x - m.cx)];
+  if (m?.type === 'spin' || m?.type === 'swing') {
+    const turn = m.type === 'spin' ? m.speed : m.wide * m.speed * Math.cos(m.phase + m.speed * t);
+    return [-turn * (y - m.cy), turn * (x - m.cx)];
+  }
   if (m?.type === 'slide') {
     const k = m.speed * Math.cos(m.phase + m.speed * t);
     return [m.dx * k, m.dy * k];
@@ -50,7 +54,7 @@ function surfaceSpeed(part, t, x, y) {
 
 function reach(part) {
   const m = part.motion;
-  if (m?.type === 'spin') {
+  if (m?.type === 'spin' || m?.type === 'swing') {
     const r = Math.max(Math.hypot(part.ax, part.ay), Math.hypot(part.bx, part.by));
     return [m.cy - r - part.r, m.cy + r + part.r];
   }
@@ -74,11 +78,17 @@ function bounce(b, nx, ny, sx, sy, e, mu) {
 }
 
 /**
- * Runs one race. Ends `tail` seconds after `places` marbles crossed the line, or after `limit` seconds.
+ * Runs one race. `air` changes the world: gravity, grip and bounce are factors, wind is a push that
+ * swings from side to side. Ends `tail` seconds after `places` marbles crossed the line, or after `limit` seconds.
  * @returns {{seconds:number, frames:Float32Array[], order:{racer:number,t:number}[], hits:number[][],
  *   nudges:number[][]}} each frame holds x, y and angle of every marble
  */
-export function race(track, count, { seed = 1, places = count, tail = 4, limit = 240 } = {}) {
+export function race(
+  track,
+  count,
+  { seed = 1, places = count, tail = 4, limit = 240, air = {} } = {},
+) {
+  const { gravity = 1, grip = 1, bounce: spring = 1, wind = 0 } = air;
   const rand = random(seed);
   const slots = track.start.slice(0, count);
   if (slots.length < count) throw new Error(`track has ${slots.length} start places for ${count}`);
@@ -121,7 +131,8 @@ export function race(track, count, { seed = 1, places = count, tail = 4, limit =
       const placed = new Map();
       for (let i = 0; i < count; i++) {
         const b = balls[i];
-        b.vy += GRAVITY * dt;
+        b.vy += GRAVITY * gravity * dt;
+        if (wind && t > track.opens) b.vx += wind * Math.sin((t - track.opens) * 1.1) * dt;
         const drag = 1 - DRAG * dt * Math.hypot(b.vx, b.vy);
         b.vx *= drag;
         b.vy *= drag;
@@ -146,7 +157,7 @@ export function race(track, count, { seed = 1, places = count, tail = 4, limit =
           b.x += nx * (R + p.r - d) * 0.6;
           b.y += ny * (R + p.r - d) * 0.6;
           const [sx, sy] = surfaceSpeed(part, t, px, py);
-          const speed = bounce(b, nx, ny, sx, sy, p.e, p.mu);
+          const speed = bounce(b, nx, ny, sx, sy, Math.min(1.15, p.e * spring), p.mu * grip);
           if (speed > 2.5 && speed > (loudest.get(i)?.[3] ?? 0))
             loudest.set(i, [t, px, py, speed, p.sound]);
         }

@@ -2,6 +2,11 @@
 
 ## 2026-12-27
 
+**Release** Film 005 is public: https://www.youtube.com/shorts/IRV6V22jqVw (oEmbed 200). *Medusa vs Hydra vs Minotaur vs Achilles*, a
+simulated fight on a Greek plate, made with the [duel engine](../../../renderbots/docs/wiki/duel.md). Third format of the channel, after chase and
+suspense. Released by the manager under the owner's order to run the channels alone; the owner has not said that they watched it.
+Numbers after 48 hours on 2026-12-29.
+
 **Update** Film 004 is built, 20 seconds, scheduled for 2026-12-28 10:00 (`tools/three/e004.js`): *Can He Escape His Painting?* It starts as a flat oil
 painting, the camera swings aside and shows canvas and frame, then the picture opens into real space and the swirl in the sky eats it stroke by
 stroke. He leaps into the gallery, but the gallery is a painting too; it is torn, and behind it hangs the first picture: second 0.

@@ -2,6 +2,15 @@
 
 ## 2026-12-27
 
+**Creation** [Duellmaschine](/duel.md) und Zwölf-Monate-Rennen in der [Rennmaschine](/race.md).
+
+**Release** In Studio steht bei allen dreien „Geplant“: 011 „12 Months, 12 Traps“ am 2026-12-30 um 18:00 mit Thumbnail
+(https://www.youtube.com/watch?v=YrouycO4iHs), 012 „Cat or Dog“ am 2026-12-28 um 21:00 (https://www.youtube.com/shorts/gJG7TOuGU7I),
+013 „2027 Goes To…“ am 2026-12-31 um 15:00 (https://www.youtube.com/shorts/_FSjlKMf_40). Freigegeben vom Manager im Auftrag des Menschen,
+die Kanäle selbst zu leiten; ob der Mensch die Filme angesehen hat, ist nicht bekannt. Den Ton hat noch niemand angehört, nur gemessen.
+Offen: „Ähnliches Video“ von 013 auf 011 setzen, sobald 011 öffentlich ist.
+
+
 **Creation** [Rennmaschine](/race.md): langer Murmel-Cup (009, 24 Länder, sechs Runden) und Sprint-Short (010). Der Kanal macht
 ab jetzt vor allem lange Rennen.
 

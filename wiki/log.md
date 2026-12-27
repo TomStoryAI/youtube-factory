@@ -2,6 +2,9 @@
 
 ## 2026-12-27
 
+**Update** [YouTube-Videos planen](/youtube-planen.md): Das Upload-Tool wechselt im geteilten Chrome selbst auf den richtigen Kanal.
+
+
 **Update** [YouTube-Videos planen](/youtube-planen.md): langer Upload erprobt, Knopf im Menü „Erstellen“, Thumbnail vor dem Start,
 „Ähnliches Video“ erst nach dem Start.
 
