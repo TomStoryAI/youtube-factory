@@ -1,6 +1,7 @@
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import type { Overlay } from '../episodes/schema';
+import { useCurrentFrame, useVideoConfig } from '../render/scene-time';
 import type { LookTheme } from './theme';
 
 const textShadow = '0 4px 18px rgba(0,0,0,.85), 0 0 3px rgba(0,0,0,.9)';

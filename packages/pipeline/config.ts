@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { type AnimationConfig, DEFAULT_ANIMATION, loadAnimation } from './animation/config';
 import type { EpisodePlan } from './episodes/plan';
 import type { MotionType } from './episodes/schema';
 
@@ -42,8 +43,6 @@ export interface FormatConfig {
   promptBased: boolean;
   /** Films without a voice: no voice file and no captions, shots follow their duration hints. */
   silent?: boolean;
-  /** Finished pictures `<frames>/<id>/f_0000.jpg` (30 per second) are the film; Remotion is not used. */
-  frames?: string;
   defaultTargetDuration: number;
   defaultImageOptions: number;
   defaultMusicGainDb: number;
@@ -65,6 +64,13 @@ export interface PipelineConfig {
   slug: string;
   format: FormatConfig;
   brand: BrandConfig;
+  /** From `animation.json`; loadPipelineConfig fills it in, never write it into the config file. */
+  animation?: AnimationConfig;
+}
+
+/** Engine, frame rate and poses of a channel. */
+export function animationOf(config: PipelineConfig): AnimationConfig {
+  return config.animation ?? DEFAULT_ANIMATION;
 }
 
 /** Identity helper for type-checked channel configs. */
@@ -118,7 +124,7 @@ export const DEFAULT_PIPELINE_CONFIG: PipelineConfig = {
 };
 
 /**
- * Loads `pipeline.config.ts` from the channel folder (the process cwd when a
+ * Loads `pipeline.config.ts` and `animation.json` from the channel folder (the process cwd when a
  * channel script runs). CLIs call this before reading channel data.
  */
 export async function loadPipelineConfig(root = process.cwd()): Promise<PipelineConfig> {
@@ -131,5 +137,5 @@ export async function loadPipelineConfig(root = process.cwd()): Promise<Pipeline
   if (!config?.format || !config.brand) {
     throw new Error(`${file} must export a PipelineConfig (definePipelineConfig)`);
   }
-  return config;
+  return { ...config, animation: loadAnimation(root) };
 }

@@ -10,13 +10,15 @@ import {
   useVideoConfig,
 } from 'remotion';
 import type { CaptionPage } from '../captions/group';
-import type { Episode } from '../episodes/schema';
+import type { RenderEpisode } from '../episodes/schema';
+import { FilmLayer } from '../render/film-layer';
+import { shotTimes } from '../render/scene-time';
 import { Captions } from './Captions';
 import { Overlays } from './Overlays';
 import { Shot } from './Shot';
 import { DEFAULT_LOOK_THEME, type LookTheme } from './theme';
 
-export type EpisodeProps = Episode & { captions?: CaptionPage[] };
+export type EpisodeProps = RenderEpisode;
 
 export const EpisodeVideo: React.FC<EpisodeProps & { theme?: LookTheme }> = ({
   theme = DEFAULT_LOOK_THEME,
@@ -53,24 +55,24 @@ export const EpisodeVideo: React.FC<EpisodeProps & { theme?: LookTheme }> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: theme.colors.background }}>
-      {episode.shots.map((shot, index) => {
+      {episode.film ? <FilmLayer dir={episode.film} /> : null}
+      {(episode.film ? [] : episode.shots).map((shot, index) => {
         const previous = index > 0 ? episode.shots[index - 1] : undefined;
+        const times = shotTimes(shot, fps);
         const isLoopBack = shot.id.endsWith('-loop');
         return (
           <Sequence
             key={shot.id}
-            from={Math.round(shot.start * fps)}
-            durationInFrames={Math.round((shot.end - shot.start) * fps)}
+            from={times.from}
+            durationInFrames={times.durationInFrames}
             premountFor={fps}
           >
             <Shot
               shot={shot}
-              durationInFrames={Math.round((shot.end - shot.start) * fps)}
-              globalStartFrame={Math.round(shot.start * fps)}
+              durationInFrames={times.sceneLength}
+              globalStartFrame={times.sceneFrom}
               previousShot={isLoopBack ? previous : undefined}
-              previousDurationInFrames={
-                previous ? Math.round((previous.end - previous.start) * fps) : undefined
-              }
+              previousDurationInFrames={previous ? shotTimes(previous, fps).sceneLength : undefined}
               loopBack={isLoopBack}
               theme={theme}
             />

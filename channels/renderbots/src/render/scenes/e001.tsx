@@ -1,5 +1,6 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { E001 } from '../../data/e001';
 import { Clip, Headline, Paper, ramp, Source, usePop } from '../kit';
 import { DISPLAY, MONO, PALETTE } from '../theme';

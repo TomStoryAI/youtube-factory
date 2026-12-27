@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { CaptionPage } from '../captions/group';
 import { DEFAULT_PIPELINE_CONFIG, type PipelineConfig } from '../config';
 import { parseScene, type SceneSpec } from './scenes';
 
@@ -49,12 +50,23 @@ export interface Episode {
   title: string;
   width: 1080;
   height: 1920;
-  fps: 30;
+  /** 60 in new episodes; older manifests say 30. The build always uses the rate of the channel. */
+  fps: 30 | 60;
   /** Missing only in silent formats. */
   vo?: string;
   music?: { file: string; gainDb: number };
   shots: Shot[];
   captionsFile?: string;
+}
+
+/** What episode:build hands to the Remotion renderer of a channel. */
+export interface RenderEpisode extends Omit<Episode, 'fps'> {
+  fps: number;
+  captions?: CaptionPage[];
+  /** Folder in the public folder with the finished pictures of a blender or three film; replaces the shots. */
+  film?: string;
+  /** New poses per second when the channel wants fewer than frames. */
+  poses?: number;
 }
 
 const motionSchema = z.object({
@@ -92,7 +104,7 @@ const episodeSchema = z.object({
   title: z.string().min(1),
   width: z.literal(1080),
   height: z.literal(1920),
-  fps: z.literal(30),
+  fps: z.union([z.literal(30), z.literal(60)]),
   vo: z.string().min(1).optional(),
   music: z.object({ file: z.string().min(1), gainDb: z.number() }).optional(),
   shots: z.array(shotSchema).min(1),

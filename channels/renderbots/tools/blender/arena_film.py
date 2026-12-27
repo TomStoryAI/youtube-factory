@@ -19,6 +19,7 @@ for name in ("runs", "film", "episode", "shots", "out"):
 ap.add_argument("--size", type=int, default=1080)
 ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--still", type=int, default=0)
+ap.add_argument("--fps", type=int, default=60)
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 RUNS = json.loads(pathlib.Path(a.runs).read_text(encoding="utf8"))
@@ -280,7 +281,7 @@ for shot in EPISODE["shots"]:
     if shot["id"] not in a.shots.split(","):
         continue
     plan = FILM["shots"][shot["id"]]
-    count = round(shot["end"] * 30) - round(shot["start"] * 30)
+    count = round(shot["end"] * a.fps) - round(shot["start"] * a.fps)
     out = pathlib.Path(a.out).resolve() / shot["id"]
     out.mkdir(parents=True, exist_ok=True)
     eye0, look0, eye1, look1, camera.lens = FILM["views"][plan["view"]]
@@ -288,7 +289,7 @@ for shot in EPISODE["shots"]:
         picture = out / f"f_{f:04d}.jpg"
         if picture.exists() and not a.still:
             continue
-        t = (f - count if plan.get("fromEnd") else f) / 30
+        t = (f - count if plan.get("fromEnd") else f) / a.fps
         for move in movers:
             move.shot = t
             move(along(plan["race"], t), plan)

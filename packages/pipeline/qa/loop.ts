@@ -46,7 +46,7 @@ function tail(error: unknown): string {
 export async function checkLoopSeam(
   file: string,
   durationSec: number,
-  fps = 30,
+  fps = 60,
 ): Promise<{ ok: boolean; failures: string[] }> {
   const failures: string[] = [];
   const dir = mkdtempSync(join(tmpdir(), 'loop-seam-'));

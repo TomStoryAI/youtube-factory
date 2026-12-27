@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-27
+
+**Creation** [Animations-Engine und 60 fps](/animation-engine.md): Jeder Kanal wählt seine Engine in `animation.json`, alle
+rendern mit 60 Bildern pro Sekunde, die QA prüft echte Bewegung statt nur der Zahl in der Datei.
+
 ## 2026-12-26
 
 **Creation** [Sekunde 3 bis 8](/sekunde-3-bis-8.md): Regel zum Testen, warum die Leute nach dem Hook gehen, mit drei

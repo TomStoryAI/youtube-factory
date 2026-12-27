@@ -1,9 +1,10 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { Img, staticFile, useCurrentFrame } from 'remotion';
+import { Img, staticFile } from 'remotion';
 import tower from '../../data/e003.json';
 import race from '../../data/e004.json';
 import bridges from '../../data/e005.json';
-import { Headline, Paper, ramp } from '../kit';
+import { Headline, Paper, ramp, useFilmPicture } from '../kit';
 import { DISPLAY, MONO, PALETTE } from '../theme';
 import { Stamp } from './e002';
 
@@ -35,10 +36,10 @@ export const Film: React.FC<{ episode: string; shot: string; length: number }> =
   shot,
   length,
 }) => {
-  const frame = Math.max(0, Math.min(useCurrentFrame(), length - 1));
+  const picture = useFilmPicture(length);
   return (
     <Img
-      src={staticFile(`clips/${episode}/${shot}/f_${String(frame).padStart(4, '0')}.jpg`)}
+      src={staticFile(`clips/${episode}/${shot}/${picture}`)}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
     />
   );

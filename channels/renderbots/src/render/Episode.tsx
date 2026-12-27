@@ -1,5 +1,12 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
-import type { Episode, Shot } from '@youtube-factory/pipeline/episodes/schema';
+import type { RenderEpisode, Shot } from '@youtube-factory/pipeline/episodes/schema';
+import { FilmLayer } from '@youtube-factory/pipeline/render/film-layer';
+import {
+  SCENE_FPS,
+  shotTimes,
+  useCurrentFrame,
+  useVideoConfig,
+} from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
@@ -9,8 +16,7 @@ import {
   delayRender,
   Sequence,
   staticFile,
-  useCurrentFrame,
-  useVideoConfig,
+  useVideoConfig as useRealConfig,
 } from 'remotion';
 import { ramp } from './kit';
 import { arenaScene } from './scenes/arena';
@@ -28,16 +34,16 @@ import {
 import { e002 } from './scenes/e002';
 import { DISPLAY, PALETTE } from './theme';
 
-export type EpisodeProps = Episode & { captions?: CaptionPage[] };
+export type EpisodeProps = RenderEpisode;
 
-const frames = (shot: Shot, fps: number) =>
-  Math.round(shot.end * fps) - Math.round(shot.start * fps);
+/** Length of a shot in scene time. */
+const frames = (shot: Shot, fps: number) => shotTimes(shot, fps).sceneLength;
 
 const Opening: React.FC<{ butAt: number }> = ({ butAt }) => (
   <Hook frame={useCurrentFrame()} butAt={butAt} />
 );
 
-function visual(shot: Shot, episode: Episode, butAt: number): React.ReactNode {
+function visual(shot: Shot, episode: EpisodeProps, butAt: number): React.ReactNode {
   const { fps } = episode;
   if (episode.id === '002') return e002(shot.id, frames(shot, fps));
   const arena = arenaScene(episode.id, shot.id, frames(shot, fps));
@@ -125,7 +131,7 @@ const Captions: React.FC<{ pages: CaptionPage[] }> = ({ pages }) => {
 };
 
 export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
-  const { fps } = useVideoConfig();
+  const { fps } = useRealConfig();
   const [captions, setCaptions] = useState<CaptionPage[]>(episode.captions ?? []);
   const [handle] = useState(() => delayRender('load captions'));
 
@@ -150,15 +156,16 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
   }, [episode.captions, episode.captionsFile, handle]);
 
   const but = captions.flatMap((page) => page.tokens).find((token) => /^but/i.test(token.text));
-  const butAt = but ? (but.startMs / 1000) * fps : Number.POSITIVE_INFINITY;
+  const butAt = but ? (but.startMs / 1000) * SCENE_FPS : Number.POSITIVE_INFINITY;
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.ink }}>
-      {episode.shots.map((shot) => (
+      {episode.film ? <FilmLayer dir={episode.film} /> : null}
+      {(episode.film ? [] : episode.shots).map((shot) => (
         <Sequence
           key={shot.id}
-          from={Math.round(shot.start * fps)}
-          durationInFrames={frames(shot, fps)}
+          from={shotTimes(shot, fps).from}
+          durationInFrames={shotTimes(shot, fps).durationInFrames}
           premountFor={10}
         >
           {visual(shot, episode, butAt)}

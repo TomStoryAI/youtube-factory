@@ -17,8 +17,14 @@ document.body.append(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 600);
-const { film, seconds } = await import(`./e${query.get('id')}.js`);
-const pose = film(scene, camera);
+const fps = Number(query.get('fps'));
+// Length, shots and texts of the episode, once episode:timeline has written them.
+const answer = await fetch('/episode.json');
+const episode = answer.ok ? await answer.json() : undefined;
+const module = await import(`/e${query.get('id')}.js`);
+const seconds = module.seconds ?? episode?.shots.at(-1).end;
+if (!seconds) throw new Error('the film exports no seconds and the episode has no timeline yet');
+const pose = module.film(scene, camera, { episode, seconds });
 
 const half = { type: THREE.HalfFloatType };
 const single = new THREE.WebGLRenderTarget(W, H, { ...half, samples: 4 });
@@ -71,7 +77,7 @@ function draw(t, blur = 1) {
   renderer.clear();
   add.uniforms.part.value = 1 / blur;
   for (let i = 0; i < blur; i++) {
-    const at = t + ((i / blur) * 0.5) / 30;
+    const at = t + ((i / blur) * 0.5) / fps;
     pose(at >= seconds ? at - seconds : at);
     renderer.setRenderTarget(single);
     renderer.clear();

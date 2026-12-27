@@ -1,5 +1,6 @@
+import { useCurrentFrame, useVideoConfig } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 
 /**
  * Lightweight "living" layer: a few hand-drawn music notes and sparkles drift

@@ -1,8 +1,8 @@
 """Paper kit: cut-out figures on one real sheet that folds. Used by Unfolded Wrong and Paper Mishap.
 
 Everything is drawn flat, in the coordinates in which the viewer sees it. A Page then carries the drawing onto the sheet
-(front or back) and the folds bend sheet and figures together. Figures move in 12 pictures per second (stop motion),
-the camera moves in 30.
+(front or back) and the folds bend sheet and figures together. animation.json of the channel says how many poses per second the
+figures get (60 is smooth, 12 is stop motion); the camera always moves with every picture.
 
     sheet lies in X (right) / Y (up), Z points to the viewer; 1 unit is about 1 cm
     Node      a figure or a part of it: place, turn and size may be functions of time
@@ -23,7 +23,10 @@ import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
 
-FPS, STEP = 30, 12
+# Pictures and new poses per second. render.py passes on what animation.json of the channel says; fewer poses than pictures give
+# the stop-motion look.
+FPS, STEP = 60, 60
+NERVOUS = 12          # changes per second of everything that shivers, whatever the number of poses
 TAU = math.tau
 
 INK, WHITE, CREAM = "#2b2a33", "#fbf7ee", "#f3e6cc"
@@ -66,9 +69,10 @@ def wave(t, period, size=1.0, phase=0.0):
 
 
 def shiver(t, size, seed=0):
-    """Small nervous jump that is different in every picture."""
-    r = random.Random(int(t * STEP + 0.01) * 7919 + seed)
-    return size * (r.random() * 2 - 1)
+    """Small nervous movement, never the same twice. With many poses it runs softly from one place to the next instead of jumping."""
+    k = int(t * NERVOUS + 0.01)
+    here, there = (random.Random(n * 7919 + seed).random() * 2 - 1 for n in (k, k + 1))
+    return size * (here if STEP <= NERVOUS else here + (there - here) * ease(t * NERVOUS - k))
 
 
 def blink(t, seed=0, every=2.6):
@@ -510,6 +514,7 @@ class Film:
 
     # ---------------- rendering
     def main(self):
+        global FPS, STEP
         ap = argparse.ArgumentParser()
         ap.add_argument("--out", required=True)
         ap.add_argument("--frames", default="")          # from:to, to not included
@@ -517,7 +522,10 @@ class Film:
         ap.add_argument("--width", type=int, default=1080)
         ap.add_argument("--samples", type=int, default=32)
         ap.add_argument("--every", type=int, default=1)
+        ap.add_argument("--fps", type=int, default=FPS)
+        ap.add_argument("--poses", type=int, default=STEP)
         a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+        FPS, STEP = a.fps, a.poses
         s, out = self.scene, pathlib.Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
         s.render.engine = "BLENDER_EEVEE_NEXT"

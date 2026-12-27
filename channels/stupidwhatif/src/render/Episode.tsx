@@ -1,5 +1,11 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
-import type { Episode } from '@youtube-factory/pipeline/episodes/schema';
+import type { RenderEpisode } from '@youtube-factory/pipeline/episodes/schema';
+import { FilmLayer } from '@youtube-factory/pipeline/render/film-layer';
+import {
+  shotTimes,
+  useCurrentFrame,
+  useVideoConfig,
+} from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
@@ -9,20 +15,13 @@ import {
   delayRender,
   Sequence,
   staticFile,
-  useCurrentFrame,
-  useVideoConfig,
 } from 'remotion';
 import { Cartoon } from '../cartoon/Cartoon';
 import { DISPLAY, PALETTE } from '../cartoon/theme';
 
-export type EpisodeProps = Episode & {
-  captions?: CaptionPage[];
-  /** 2 renders every second frame: the same drawings, in half the time. */
-  step?: 1 | 2;
-};
+export type EpisodeProps = RenderEpisode;
 
 export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
-  const step = episode.step ?? 1;
   const [captions, setCaptions] = useState<CaptionPage[]>(episode.captions ?? []);
   const [handle] = useState(() => delayRender('load captions'));
 
@@ -49,21 +48,17 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.cream }}>
-      {episode.shots.map((shot) => {
-        const from = Math.round(shot.start * episode.fps);
-        const length = Math.round(shot.end * episode.fps) - from;
+      {episode.film ? <FilmLayer dir={episode.film} /> : null}
+      {(episode.film ? [] : episode.shots).map((shot) => {
+        const { from, durationInFrames, sceneLength } = shotTimes(shot, episode.fps);
         if (!shot.scene) throw new Error(`shot ${shot.id} has no scene`);
         return (
-          <Sequence
-            key={shot.id}
-            from={Math.round(from / step)}
-            durationInFrames={Math.round((from + length) / step) - Math.round(from / step)}
-          >
+          <Sequence key={shot.id} from={from} durationInFrames={durationInFrames}>
             <Cartoon
               props={shot.scene.props}
-              length={length}
+              length={sceneLength}
               frozenFrame={shot.scene.frozenFrame}
-              step={step}
+              poses={episode.poses}
             />
           </Sequence>
         );

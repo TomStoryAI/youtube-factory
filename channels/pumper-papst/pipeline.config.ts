@@ -98,7 +98,7 @@ const config: PipelineConfig = definePipelineConfig({
 
 ## Checklist before upload
 
-- [ ] Final render passes (1080×1920, 30 fps, ≤60 s, −14 LUFS, true peak ≤ −1 dBTP)
+- [ ] Final render passes (1080×1920, 60 fps, ≤60 s, −14 LUFS, true peak ≤ −1 dBTP)
 - [ ] \`work/captions.json\` is non-empty and checked by eye against the audio
 - [ ] No text artifacts inside any image; all text comes from Remotion
 - [ ] Characters consistent across shots; reference sheets respected

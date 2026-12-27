@@ -27,7 +27,7 @@ lesen, dann nur die nötigen Seiten.
 
 ## Pipeline & Gates
 
-Format: 25–40 s, 8–18 Plan-Shots, 0,8 s Loop-Back, 1080×1920, 30 fps, H.264/AAC 48 kHz,
+Format: 25–40 s, 8–18 Plan-Shots, 0,8 s Loop-Back, 1080×1920, 60 fps, H.264/AAC 48 kHz,
 −14 LUFS ±1, True Peak ≤ −1 dBTP. Jede Episode zeigt eine echte Evidenz, einen Takeaway
 und einen Loop.
 

@@ -1,7 +1,8 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import film from '../../data/e002.json';
-import { Headline, Paper, ramp, Source, usePop } from '../kit';
+import { Headline, Paper, ramp, Source, useFilmPicture, usePop } from '../kit';
 import { DISPLAY, MONO, PALETTE } from '../theme';
 
 const LANES = [
@@ -24,10 +25,10 @@ export function raceTime(shot: ShotId, seconds: number): number {
 }
 
 const Film: React.FC<{ shot: ShotId; length: number }> = ({ shot, length }) => {
-  const frame = Math.min(useCurrentFrame(), length - 1);
+  const picture = useFilmPicture(length);
   return (
     <Img
-      src={staticFile(`clips/002/${shot}/f_${String(Math.max(0, frame)).padStart(4, '0')}.jpg`)}
+      src={staticFile(`clips/002/${shot}/${picture}`)}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
     />
   );

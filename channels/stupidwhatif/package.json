@@ -22,6 +22,7 @@
     "episode:voice": "tsx ../../packages/pipeline/cli/episode-voice.ts",
     "episode:captions": "tsx ../../packages/pipeline/cli/episode-captions.ts",
     "episode:timeline": "tsx ../../packages/pipeline/cli/episode-timeline.ts",
+    "episode:animate": "tsx ../../packages/pipeline/cli/episode-animate.ts",
     "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
     "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
     "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",

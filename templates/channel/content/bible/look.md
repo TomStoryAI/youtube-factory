@@ -7,7 +7,7 @@ This is the look bible for **__NAME__**. Edit it together with `src/render/index
 The fenced block below is copied into new episode scripts by `npm run episode:new`.
 
 ```text
-vertical 9:16, 1080×1920, 30 fps, clean modern short-video look
+vertical 9:16, 1080×1920, 60 fps, clean modern short-video look
 ```
 
 ## Theme

@@ -6,10 +6,13 @@ python render.py <channel> <id> film                            1080 x 1920 into
 python render.py <channel> <id> sheet [--step 0.5]              picture sheet of the finished film
 python render.py <channel> <id> loop                            closes the loop (already part of film)
 
+Pictures and poses per second come from animation.json of the channel.
+
 Pictures that exist are kept, so a stopped film goes on where it was; --fresh starts again.
 """
 import argparse
 import concurrent.futures
+import json
 import pathlib
 import re
 import shutil
@@ -19,12 +22,12 @@ import time
 
 CHANNELS = pathlib.Path(__file__).resolve().parents[3]
 GUARD = CHANNELS / "pysio/tools/blender/guard.py"
-FPS = 30
+FPS, POSES = 60, 60          # replaced by animation.json of the channel
 
 
 def start(script, out, *more):
     done = subprocess.run([sys.executable, str(GUARD), "blender", "-b", "--factory-startup", "--python-exit-code", "3", "--python", str(script), "--",
-                           "--out", str(out), *more], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                           "--out", str(out), "--fps", str(FPS), "--poses", str(POSES), *more], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     text = done.stdout.decode("utf8", "replace")
     if done.returncode:
         raise RuntimeError(text[-3500:])
@@ -59,20 +62,32 @@ def film(script, out, total, *more):
         raise SystemExit(f"{len(missing)} pictures are missing, first {missing[0]}")
 
 
+def keep_or_refuse(out):
+    """Pictures of a stopped film are used again, but only when they were made for the same rate."""
+    note, rate = out / "rate.txt", f"{FPS} fps, {POSES} poses"
+    old = note.read_text(encoding="utf8") if note.exists() else "30 fps, 12 poses"
+    if any(out.glob("f_*.jpg")) and old != rate:
+        raise SystemExit(f"{out} holds pictures for {old}, the channel wants {rate}. Start again with --fresh; that deletes the old pictures.")
+    out.mkdir(parents=True, exist_ok=True)
+    note.write_text(rate, encoding="utf8")
+
+
 def alike(a, b):
     done = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(a), "-i", str(b), "-lavfi", "ssim", "-f", "null", "-"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return float(re.search(r"All:([0-9.]+)", done.stdout.decode("utf8", "replace")).group(1))
 
 
 def close(out, total):
-    """The last twelfth of a second shows the first picture again. Only where the film already comes back to it: a real jump
+    """The last pose shows the first picture again. Only where the film already comes back to it: a real jump
     must stay visible for the loop check of the pipeline."""
-    last = [f for f in range(total - 4, total) if int(f / FPS * 12 + 1e-6) == int((total - 1) / FPS * 12 + 1e-6)]
+    pose = lambda f: int(f / FPS * POSES + 1e-6)          # noqa: E731
+    last = [f for f in range(total - FPS, total) if pose(f) == pose(total - 1)]
     picture = lambda f: out / f"f_{f:04d}.jpg"          # noqa: E731
     match = alike(picture(last[0]), picture(0))
     # A lively film changes more from one pose to the next, and clay gets new fingerprints four times a second (about 0.90).
     # So the step over the seam is measured against the steps next to it.
-    around = [*range(total - 13, total - 3, 3), 0, 3, 5, 8, 10]
+    near = [round(f * FPS / 30) for f in (13, 10, 7, 4)]
+    around = [*(total - f for f in near), *(round(f * FPS / 30) for f in (0, 3, 5, 8, 10))]
     steps = [alike(picture(p), picture(q)) for p, q in zip(around, around[1:]) if q]
     if match < min(0.9, min(steps) - 0.02):
         print(f"LOOP JUMPS: the last picture is only {match:.3f} like the first one")
@@ -96,6 +111,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     channel = CHANNELS / a.channel
     script = channel / f"tools/blender/e{a.id}.py"
+    animation = json.loads((channel / "animation.json").read_text(encoding="utf8"))
+    FPS, POSES = animation["fps"], animation.get("poses", animation["fps"])
     work = channel / "build/film" / a.id
     work.mkdir(parents=True, exist_ok=True)
     clips = channel / "build/public/clips" / a.id
@@ -116,6 +133,7 @@ if __name__ == "__main__":
     elif a.what == "film":
         if a.fresh:
             shutil.rmtree(clips, ignore_errors=True)
+        keep_or_refuse(clips)
         film(script, clips, total)
         close(clips, total)
         print(clips)

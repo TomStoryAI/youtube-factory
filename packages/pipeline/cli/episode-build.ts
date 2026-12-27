@@ -1,14 +1,15 @@
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { engineFor, engineOf } from '../animation/config';
 import { mixAudio } from '../audio/mix';
-import { loadPipelineConfig } from '../config';
-import { framesRenderArgs, remotionRenderArgs } from '../episodes/build';
+import { animationOf, loadPipelineConfig } from '../config';
+import { checkPictures, filmDir, framesRenderArgs, remotionRenderArgs } from '../episodes/build';
 import { assertEpisodeOwnership } from '../episodes/ownership';
 import { episodePaths, stagedPath } from '../episodes/paths';
 import { loadPlan } from '../episodes/plan';
-import { parseEpisode } from '../episodes/schema';
+import { parseEpisode, type RenderEpisode } from '../episodes/schema';
 import { checkLoopSeam } from '../qa/loop';
 import { qaFile } from '../qa/run';
 import { assertCaptions, prepareAssets } from './prepare-assets';
@@ -62,20 +63,43 @@ async function main() {
   });
 
   mkdirSync(dirname(paths.outVisual), { recursive: true });
-  const { frames } = config.format;
-  await stage('render', () =>
-    frames
-      ? execFileAsync('ffmpeg', framesRenderArgs(join(frames, id), duration, paths.outVisual))
-      : execFileAsync(
-          process.execPath,
-          remotionRenderArgs(paths.manifest, paths.outVisual, {
-            root: process.cwd(),
-            renderEntry: config.format.renderEntry,
-            compositionId: config.format.compositionId,
-          }),
-          { maxBuffer: 64 * 1024 * 1024 },
-        ),
-  );
+  const animation = animationOf(config);
+  const { fps, poses } = animation;
+  const engine = engineFor(animation, id);
+  const pictures = engineOf(engine).output === 'pictures';
+  console.log(`${engine}, ${fps} fps${poses < fps ? `, ${poses} poses per second` : ''}`);
+  await stage('render', () => {
+    const dir = join('build/public', filmDir(id));
+    if (pictures) {
+      try {
+        checkPictures(dir, duration, fps);
+      } catch (error) {
+        throw new Error(`${errorTail(error)}\nrun npm run episode:animate -- ${id} first`);
+      }
+    }
+    // Without a voice there are no captions, so the pictures already are the film.
+    if (pictures && config.format.silent) {
+      return execFileAsync('ffmpeg', framesRenderArgs(dir, duration, fps, paths.outVisual));
+    }
+    // The manifest only holds times in seconds; rate, poses and film come from the channel.
+    const props: RenderEpisode = {
+      ...episode,
+      fps,
+      ...(poses < fps ? { poses } : {}),
+      ...(pictures ? { film: filmDir(id) } : {}),
+    };
+    const propsFile = join(dirname(paths.outVisual), `${id}-props.json`);
+    writeFileSync(propsFile, `${JSON.stringify(props, null, 2)}\n`);
+    return execFileAsync(
+      process.execPath,
+      remotionRenderArgs(propsFile, paths.outVisual, {
+        root: process.cwd(),
+        renderEntry: config.format.renderEntry,
+        compositionId: config.format.compositionId,
+      }),
+      { maxBuffer: 64 * 1024 * 1024 },
+    );
+  });
 
   mkdirSync(dirname(paths.final), { recursive: true });
 
@@ -97,7 +121,7 @@ async function main() {
     const result = await qaFile(paths.final, duration, config);
     if (!result.ok) throw new Error(result.failures.join('\n'));
     if (config.format.loopSeamQa) {
-      const seam = await checkLoopSeam(paths.final, duration);
+      const seam = await checkLoopSeam(paths.final, duration, fps);
       if (!seam.ok) throw new Error(seam.failures.join('\n'));
     }
   });

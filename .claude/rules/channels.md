@@ -11,6 +11,8 @@ paths:
   Details: `wiki/channel-automation.md`.
 - Jeder Kanal liegt unter `channels/<slug>/` mit `channel.json`, `content/`, `episodes/`,
   `src/`, `tools/` und `docs/wiki/`.
+- `animation.json` legt Animations-Engine und 60 fps fest; ändern mit
+  `npm run animation -- <kanal> <engine>` in der Repo-Wurzel. Details: `wiki/animation-engine.md`.
 - Kanal-Scripts und npm-Befehle immer im Kanalordner ausführen:
   `cd channels/<slug> && npm run …`.
 - Geteiltes Wissen: `wiki/index.md`. Kanalspezifisch: `channels/<slug>/docs/wiki/index.md`

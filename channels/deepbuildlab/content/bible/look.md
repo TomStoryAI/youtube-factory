@@ -64,7 +64,7 @@ keine lila KI-Verläufe.
 Die älteren Szenenarten (`hook`, `statement`, `terminal`, `bars`, `file-tree`, `loop`) sind noch
 im Code, gehören aber zum alten Look und kommen nicht in neue Folgen.
 
-## Layout und Tempo (1080×1920, 30 fps)
+## Layout und Tempo (1080×1920, 60 fps)
 
 - Quelle oben (`y` 150), Headline ab 226, Bild 620–1450, Notiz 1452, Captions unten
   (`bottom: 150`). Rechts 12 % ruhig halten.

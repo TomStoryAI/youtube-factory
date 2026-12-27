@@ -1,6 +1,6 @@
 import type { StorySceneProps } from '@youtube-factory/pipeline/episodes/scenes';
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { useCurrentFrame } from 'remotion';
 import { DISPLAY_FONT, MONO_FONT } from '../../fonts';
 import { PALETTE } from '../../theme';
 import type { SceneProps } from '../shared';

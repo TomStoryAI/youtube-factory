@@ -1,5 +1,7 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
-import type { Episode } from '@youtube-factory/pipeline/episodes/schema';
+import type { RenderEpisode } from '@youtube-factory/pipeline/episodes/schema';
+import { FilmLayer } from '@youtube-factory/pipeline/render/film-layer';
+import { shotTimes } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
@@ -15,7 +17,7 @@ import { CaptionOverlay } from './CaptionOverlay';
 import { Overlays } from './Overlays';
 import { Shot } from './Shot';
 
-export type EpisodeProps = Episode & { captions?: CaptionPage[] };
+export type EpisodeProps = RenderEpisode;
 
 export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
   const { fps } = useVideoConfig();
@@ -49,16 +51,20 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#1c1917' }}>
-      {episode.shots.map((shot) => (
-        <Sequence
-          key={shot.id}
-          from={Math.round(shot.start * fps)}
-          durationInFrames={Math.round((shot.end - shot.start) * fps)}
-          premountFor={fps}
-        >
-          <Shot shot={shot} durationInFrames={Math.round((shot.end - shot.start) * fps)} />
-        </Sequence>
-      ))}
+      {episode.film ? <FilmLayer dir={episode.film} /> : null}
+      {(episode.film ? [] : episode.shots).map((shot) => {
+        const times = shotTimes(shot, fps);
+        return (
+          <Sequence
+            key={shot.id}
+            from={times.from}
+            durationInFrames={times.durationInFrames}
+            premountFor={fps}
+          >
+            <Shot shot={shot} durationInFrames={times.sceneLength} />
+          </Sequence>
+        );
+      })}
       <Overlays overlays={allOverlays} />
       <CaptionOverlay pages={captions} />
     </AbsoluteFill>

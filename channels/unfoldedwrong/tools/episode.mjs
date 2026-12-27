@@ -14,6 +14,7 @@ import { music, RATE, SOUNDS } from './audio/foley.mjs';
 
 const id = process.argv[2];
 const channel = JSON.parse(readFileSync('channel.json', 'utf8'));
+const { fps } = JSON.parse(readFileSync('animation.json', 'utf8'));
 const film = JSON.parse(readFileSync('content/films.json', 'utf8')).films.find((f) => f.id === id);
 if (!film) throw new Error(`content/films.json has no film ${id}`);
 
@@ -93,7 +94,7 @@ const cues = film.cues.map(([at, name, gainDb, seconds], k) => {
 const shots = film.beats.map(([start, beat, scriptLine], k) => {
   const end = film.beats[k + 1]?.[0] ?? film.seconds;
   const shot = String(k + 1).padStart(2, '0');
-  const picture = `build/public/clips/${id}/f_${String(Math.round(start * 30)).padStart(4, '0')}.jpg`;
+  const picture = `build/public/clips/${id}/f_${String(Math.round(start * fps)).padStart(4, '0')}.jpg`;
   if (existsSync(picture))
     execFileSync('ffmpeg', [
       '-loglevel',

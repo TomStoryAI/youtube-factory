@@ -1,6 +1,7 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
+import { useCurrentFrame, useVideoConfig } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { captionState } from './caption-state';
 import { CAPTION_FONT } from './fonts';
 import { PALETTE } from './theme';

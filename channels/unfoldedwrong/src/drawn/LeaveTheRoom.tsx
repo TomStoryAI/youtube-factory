@@ -1,5 +1,6 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { Bubble, type Cam, Say, Source, Svg, type } from './kit';
 import { A, B, C, clamp, D, ease, G, type Mood, mix, Person, pop, YOU } from './people';
 

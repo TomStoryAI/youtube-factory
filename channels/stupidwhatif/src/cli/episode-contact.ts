@@ -28,9 +28,9 @@ async function main() {
   const manifest = buildPreviewManifest(plan, paths, config);
   mkdirSync(paths.stillsDir, { recursive: true });
   mkdirSync('build/public', { recursive: true });
-  writeFileSync(paths.previewManifest, `${JSON.stringify({ ...manifest, step: 2 }, null, 2)}\n`);
-  // Drawings change every second frame, so 15 fps shows all of them. Three
-  // workers at most, so other work keeps running.
+  writeFileSync(paths.previewManifest, `${JSON.stringify({ ...manifest, fps: 15 }, null, 2)}\n`);
+  // A quick look at 15 fps; the film itself is drawn at the rate of the channel.
+  // Three workers at most, so other work keeps running.
   await run(
     process.execPath,
     [

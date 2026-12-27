@@ -1,5 +1,5 @@
+import { hold, useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { useCurrentFrame } from 'remotion';
 import { Dave } from './Dave';
 import { Face } from './Face';
 import { ball, box, group, line, shape } from './ink';
@@ -26,14 +26,16 @@ export const Cartoon: React.FC<{
   props: unknown;
   length: number;
   frozenFrame?: number;
-  /** Frames of the 30 fps film per rendered frame; 2 in the quick preview. */
-  step?: number;
-}> = ({ props, length, frozenFrame, step = 1 }) => {
-  const current = useCurrentFrame() * step;
+  /** New drawings per second if the channel wants fewer than frames, 15 is the classic look. */
+  poses?: number;
+}> = ({ props, length, frozenFrame, poses }) => {
+  const current = useCurrentFrame();
   const scene = parseCartoon(props);
-  // Drawn animation runs on twos: a new drawing every second frame.
-  const frame = Math.floor((frozenFrame ?? current) / 2) * 2;
-  const boil = Math.floor(frame / 6) % 3;
+  const frame = hold(frozenFrame ?? current, poses);
+  // The hand-drawn wobble of the lines: three versions, five changes per second. Smooth films
+  // flow from one version to the next, stepped ones jump.
+  const boil = Math.floor(frame / 6);
+  const flow = poses === undefined ? (frame % 6) / 6 : 0;
   const things = scene.things ?? [];
   const view = cameraView(scene.camera ?? 'push', frame, length);
 
@@ -54,9 +56,33 @@ export const Cartoon: React.FC<{
     >
       <defs>
         <filter id="boil" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="1" seed={boil + 2} />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.011"
+            numOctaves="1"
+            seed={(boil % 3) + 2}
+            result="now"
+          />
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.011"
+            numOctaves="1"
+            seed={((boil + 1) % 3) + 2}
+            result="next"
+          />
+          <feComposite
+            in="now"
+            in2="next"
+            operator="arithmetic"
+            k1={0}
+            k2={1 - flow}
+            k3={flow}
+            k4={0}
+            result="wobble"
+          />
           <feDisplacementMap
             in="SourceGraphic"
+            in2="wobble"
             scale="13"
             xChannelSelector="R"
             yChannelSelector="G"
@@ -97,7 +123,7 @@ function cameraView(camera: string, frame: number, length: number): View {
   const t = frame / Math.max(1, length);
   const step = camera === 'push' ? t * 0.08 : camera === 'pull' ? 0.08 - t * 0.08 : 0.03;
   const force = camera === 'shake' ? Math.max(0, 1 - frame / 24) * 26 : 0;
-  const dx = Math.sin(frame * 2.3) * force;
+  const dx = Math.sin(frame * 0.84) * force;
   const dy = Math.cos(frame * 1.9) * force;
   return { x: 540 + dx, y: EYE + dy, zoom: CLOSE + step };
 }

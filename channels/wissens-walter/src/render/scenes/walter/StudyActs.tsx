@@ -1,5 +1,5 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { useCurrentFrame } from 'remotion';
 import { CAPTION_FONT } from '../../fonts';
 import { PALETTE } from '../../theme';
 import { walterHands } from './motion';

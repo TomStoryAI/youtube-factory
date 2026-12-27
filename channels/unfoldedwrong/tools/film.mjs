@@ -14,6 +14,7 @@ import { writeScore } from './audio/score.mjs';
 
 const [id, flag, times] = process.argv.slice(2);
 const channel = JSON.parse(readFileSync('channel.json', 'utf8'));
+const { fps } = JSON.parse(readFileSync('animation.json', 'utf8'));
 const film = JSON.parse(readFileSync('content/thoughts.json', 'utf8')).films.find(
   (f) => f.id === id,
 );
@@ -33,6 +34,8 @@ async function pictures() {
     id: `film${id}`,
     puppeteerInstance: browser,
   });
+  if (composition.fps !== fps)
+    throw new Error(`src/drawn/index.tsx: ${composition.fps} fps, not ${fps}`);
   const common = { serveUrl, composition, puppeteerInstance: browser, inputProps: {} };
   if (flag === '--stills') {
     const out = `build/stills/${id}`;
@@ -43,7 +46,7 @@ async function pictures() {
       for (let i = w; i < list.length; i += 4)
         await renderStill({
           ...common,
-          frame: Math.round(list[i] * 30),
+          frame: Math.round(list[i] * fps),
           scale: 0.4,
           output: resolve(out, `${String(i).padStart(2, '0')}.png`),
         });
@@ -128,7 +131,7 @@ else {
     writeScore(id, film.seconds, `${work}/audio/music/score.wav`);
     if (flag !== '--sound') await pictures();
     film.beats.forEach(([start], k) => {
-      const from = `build/public/clips/${id}/f_${String(Math.round(start * 30)).padStart(4, '0')}.jpg`;
+      const from = `build/public/clips/${id}/f_${String(Math.round(start * fps)).padStart(4, '0')}.jpg`;
       const to = `${work}/shots/picked/${String(k + 1).padStart(2, '0')}.png`;
       execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', from, to]);
     });

@@ -8,7 +8,7 @@ const fallbackProps: EpisodeProps = {
   title: 'Channel',
   width: 1080,
   height: 1920,
-  fps: 30,
+  fps: 60,
   vo: 'public/audio/placeholder/vo.mp3',
   shots: [
     {
@@ -43,6 +43,7 @@ export function createRoot(theme: LookTheme = DEFAULT_LOOK_THEME): React.FC {
         height={fallbackProps.height}
         defaultProps={fallbackProps as unknown as Record<string, unknown>}
         calculateMetadata={({ props }) => ({
+          fps: (props as unknown as EpisodeProps).fps,
           durationInFrames: durationOf(props as unknown as EpisodeProps),
         })}
       />

@@ -9,7 +9,7 @@ const fallback: EpisodeProps = {
   title: 'Stupid What If',
   width: 1080,
   height: 1920,
-  fps: 30,
+  fps: 60,
   vo: 'public/audio/placeholder/vo.mp3',
   shots: [
     {
@@ -34,14 +34,13 @@ export const RemotionRoot: React.FC = () => (
       id="Episode"
       component={EpisodeVideo as unknown as React.FC<Record<string, unknown>>}
       durationInFrames={lengthOf(fallback)}
-      fps={30}
+      fps={fallback.fps}
       width={1080}
       height={1920}
       defaultProps={fallback as unknown as Record<string, unknown>}
       calculateMetadata={({ props }) => {
         const episode = props as unknown as EpisodeProps;
-        const step = episode.step ?? 1;
-        return { fps: 30 / step, durationInFrames: Math.round(lengthOf(episode) / step) };
+        return { fps: episode.fps, durationInFrames: lengthOf(episode) };
       }}
     />
     <Still id="Avatar" component={Avatar} width={1080} height={1080} />

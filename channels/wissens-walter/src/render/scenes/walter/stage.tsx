@@ -1,5 +1,6 @@
+import { useCurrentFrame, useVideoConfig } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, interpolateColors, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolateColors, spring } from 'remotion';
 import { CAPTION_FONT, MONO_FONT } from '../../fonts';
 import { PALETTE } from '../../theme';
 import { H, ramp, W } from './motion';

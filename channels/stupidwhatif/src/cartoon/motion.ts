@@ -83,8 +83,9 @@ export function place(item: Travel, frame: number, length: number, seed = 0): Pl
       break;
     }
     case 'shake':
-      x += Math.sin(clock * 2.1) * 7;
-      base.turn = Math.sin(clock * 1.7) * 2.5;
+      // About 5 times per second; faster turns into a blur at 60 pictures per second.
+      x += Math.sin(clock * 1.04) * 7;
+      base.turn = Math.sin(clock * 1.44) * 2.5;
       break;
     case 'sway':
       base.turn = Math.sin(clock / 9) * 6;

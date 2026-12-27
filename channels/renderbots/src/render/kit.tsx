@@ -1,3 +1,8 @@
+import {
+  SCENE_FPS,
+  useCurrentFrame,
+  useVideoConfig,
+} from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import {
   AbsoluteFill,
@@ -6,26 +11,29 @@ import {
   interpolate,
   spring,
   staticFile,
-  useCurrentFrame,
-  useVideoConfig,
+  useVideoConfig as useRealConfig,
+  useCurrentFrame as useRealFrame,
 } from 'remotion';
 import { DISPLAY, MONO, PALETTE } from './theme';
 
+/** Pictures per second in the clips of tools/blender/clips.py. */
+const CLIP_FPS = 60;
 /** Number of pictures in each rendered clip; every clip repeats without a seam. */
 export const CLIP_FRAMES = {
-  hero: 30,
-  wheel: 30,
-  drop: 30,
+  hero: 60,
+  wheel: 60,
+  drop: 60,
   'clay-hero': 1,
-  'orbit-blender': 90,
-  'orbit-sculta': 90,
+  'orbit-blender': 180,
+  'orbit-sculta': 180,
 } as const;
 export type ClipName = keyof typeof CLIP_FRAMES;
 
-/** Picture index of a repeating clip; negative frames count back from the end. */
+/** Picture index of a repeating clip at a scene time; negative times count back from the end. */
 export function clipFrame(name: ClipName, frame: number): number {
   const count = CLIP_FRAMES[name];
-  return ((Math.floor(frame) % count) + count) % count;
+  const picture = Math.floor((frame * CLIP_FPS) / SCENE_FPS + 1e-6);
+  return ((picture % count) + count) % count;
 }
 
 export const Clip: React.FC<{
@@ -51,6 +59,13 @@ export const Clip: React.FC<{
     />
   );
 };
+
+/** The picture of a filmed shot that belongs to this moment, one per real frame. */
+export function useFilmPicture(length: number): string {
+  const { fps } = useRealConfig();
+  const last = Math.round((length * fps) / SCENE_FPS) - 1;
+  return `f_${String(Math.max(0, Math.min(useRealFrame(), last))).padStart(4, '0')}.jpg`;
+}
 
 /** 0 to 1 between two frames, eased out. */
 export function ramp(frame: number, from: number, to: number): number {

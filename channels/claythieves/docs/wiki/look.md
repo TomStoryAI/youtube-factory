@@ -23,7 +23,7 @@ A raccoon, a gull or a mouse steals something small. Payback follows within seco
 ## Rules
 
 - **Material:** 3D figures of melted balls with fingerprints and dents, soft warm light, thick shadows.
-- **Movement:** poses 12 times a second, camera at 30. Squash when something lands, puffs of clay, crumbs.
+- **Movement:** 60 new poses and pictures a second (`animation.json`; `poses: 12` brings the stop-motion look back). Squash when something lands, puffs of clay, crumbs.
 - **Faces:** big eyes, thick lids, brows only when needed.
 - **Camera:** close. Every film was too wide at first; keep the acting animal at a third of the picture height or more and follow the story.
 - **First picture:** thief and loot are both in the frame. The last second leads back to it (`again(...)` in the film scripts).

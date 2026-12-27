@@ -1,7 +1,8 @@
 import type { Shot as ShotData } from '@youtube-factory/pipeline/episodes/schema';
 import { motionStyle } from '@youtube-factory/pipeline/render/motion';
+import { useCurrentFrame, useVideoConfig } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 
 export const Shot: React.FC<{ shot: ShotData; durationInFrames: number }> = ({
   shot,

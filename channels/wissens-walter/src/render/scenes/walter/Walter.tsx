@@ -1,5 +1,5 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { useCurrentFrame } from 'remotion';
 import { PALETTE } from '../../theme';
 import { armVector, SHOULDER_LEFT, SHOULDER_RIGHT } from './motion';
 

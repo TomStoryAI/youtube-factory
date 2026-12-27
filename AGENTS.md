@@ -14,7 +14,7 @@ a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
 ```text
 apps/dashboard/        Local dashboard app (server, page.html/css/js, CLI, tests)
 packages/platforms/      Shared library: channel discovery, channel/upload tools, stats, comments, OAuth
-packages/pipeline/     Shared episode pipeline: schema, plan, timeline, audio, captions, QA, CLIs, tools
+packages/pipeline/     Shared episode pipeline: schema, plan, timeline, animation engines, audio, captions, QA, CLIs, tools
 channels/<slug>/       Channel projects (content, episodes, wikis, renderer, channel features)
 wiki/                  Shared OKF-v0.3 knowledge (hooks, production, release, formats)
 docs/architecture/     Architecture, non-functional requirements, security model, ADRs
@@ -32,6 +32,7 @@ npm run lint           # Biome check
 npm run format         # Biome format --write
 npm run test           # hook tests + vitest in every workspace
 npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
+npm run animation      # animation engine per channel: table, or -- <channel> <engine> to change it
 npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
 ```
 
@@ -66,6 +67,8 @@ The wiki is the repo's memory. Before reading code or long docs:
   its command and reading the output.
 - Non-trivial changes: write or update a spec in `docs/superpowers/specs/` and a plan in
   `docs/superpowers/plans/`; implement test-first (`TDD`), keep `npm run check` green per commit.
+- Every channel renders 60 fps with the engine in its `animation.json`; scenes import `useCurrentFrame` from
+  `@youtube-factory/pipeline/render/scene-time`, never from `remotion`. Details: `wiki/animation-engine.md`.
 - Never start `blender.exe` directly: use `channels/pysio/tools/blender/guard.py` (or `kit.py`), which limits
   how much runs at once. Unlimited parallel renders crashed the whole computer on 2026-12-22.
 - Architecture decisions are recorded as ADRs in `docs/architecture/decisions/`.

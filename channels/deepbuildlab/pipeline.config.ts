@@ -102,7 +102,7 @@ Source / evidence: <!-- Claude: work/evidence/ file + method + date -->
 
 ## Checklist before upload
 
-- [ ] Final render passes (1080×1920, 30 fps, <=40 s, -14 LUFS, true peak <= -1 dBTP)
+- [ ] Final render passes (1080×1920, 60 fps, <=40 s, -14 LUFS, true peak <= -1 dBTP)
 - [ ] \`work/captions.json\` is non-empty and checked by eye against the audio
 - [ ] Frame 0 is caption-free and identical to the last frame (true loop)
 - [ ] Loop seam QA passed (frame SSIM >= 0.99, last 100 ms not silent)

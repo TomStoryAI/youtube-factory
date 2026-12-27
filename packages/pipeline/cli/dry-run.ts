@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { promisify } from 'node:util';
 import { mixAudio } from '../audio/mix';
-import { loadPipelineConfig } from '../config';
+import { animationOf, loadPipelineConfig } from '../config';
 import { remotionRenderArgs } from '../episodes/build';
 import { episodePaths, stagedPath } from '../episodes/paths';
 import { parseEpisode } from '../episodes/schema';
@@ -37,7 +37,7 @@ async function main() {
   const spec: ExpectedSpec = {
     width: 1080,
     height: 1920,
-    fps: 30,
+    fps: animationOf(config).fps,
     codec: 'h264',
     audioCodec: 'aac',
     sampleRate: 48000,

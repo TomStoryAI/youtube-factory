@@ -14,6 +14,7 @@ from mathutils import Euler, Matrix, Vector
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "unfoldedwrong/tools/blender"))
+import paper  # noqa: E402
 from paper import INK, Film, blink, clamp, ease, go, keys, pop, rgb, shiver, wave  # noqa: E402,F401
 
 PROPS = HERE.parents[1] / "assets/props/props.glb"
@@ -315,7 +316,8 @@ class Clay(Film):
             n.pose(t)
         for o, node in self.parts:
             o.hide_render = not node.visible(t)
-        r = random.Random(int(t * 4))          # a new touch of the fingers four times a second, very small
+        # A new touch of the fingers four times a second, very small. Smooth films keep their fingerprints, otherwise the clay flickers.
+        r = random.Random(int(t * 4) if paper.STEP <= paper.NERVOUS else 0)
         self.breath.inputs[1].default_value = [0.035 * r.uniform(-1, 1) for _ in range(3)]
 
     def aim(self, t):

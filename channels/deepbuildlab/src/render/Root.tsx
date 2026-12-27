@@ -8,7 +8,7 @@ const fallbackProps: EpisodeProps = {
   title: 'Deep Build Lab',
   width: 1080,
   height: 1920,
-  fps: 30,
+  fps: 60,
   vo: 'public/audio/placeholder/vo.mp3',
   shots: [
     {
@@ -44,6 +44,7 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props: current }) => {
           const episodeProps = current as unknown as EpisodeProps;
           return {
+            fps: episodeProps.fps,
             durationInFrames: Math.round(
               episodeProps.shots[episodeProps.shots.length - 1].end * episodeProps.fps,
             ),

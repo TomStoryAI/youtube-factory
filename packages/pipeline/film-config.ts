@@ -3,7 +3,7 @@ import type { EpisodePlan } from './episodes/plan';
 
 /**
  * Format of the channels whose episodes are finished films without a voice:
- * the pictures come from `tools/blender/e<id>.py` as `build/public/clips/<id>/f_0000.jpg`,
+ * the engine in `animation.json` makes the pictures (`episode:animate`),
  * the pipeline adds music and sounds and checks the result.
  */
 export function silentFilmConfig({ slug, name }: { slug: string; name: string }): PipelineConfig {
@@ -11,7 +11,6 @@ export function silentFilmConfig({ slug, name }: { slug: string; name: string })
     slug,
     format: {
       silent: true,
-      frames: 'build/public/clips',
       maxEpisodeSec: 31,
       targetDuration: { min: 20, max: 30 },
       planShots: { min: 3, max: 16 },

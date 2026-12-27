@@ -16,6 +16,7 @@
     "channel:new": "node packages/platforms/tools/channel/new-channel.mjs",
     "channel:handle": "node packages/platforms/tools/channel/handle-check.mjs",
     "test:new-channel": "node packages/platforms/tools/channel/test-new-channel.mjs",
+    "animation": "tsx packages/pipeline/cli/animation.ts",
     "dashboard": "npm run start -w @youtube-factory/dashboard --",
     "trends": "node packages/platforms/trends/scan.mjs",
     "analytics:connect": "npm run analytics:connect -w @youtube-factory/platforms --",

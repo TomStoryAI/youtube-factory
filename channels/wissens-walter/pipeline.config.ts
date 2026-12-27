@@ -98,7 +98,7 @@ Quelle: <!-- Claude: study / source -->
 
 ## Checklist before upload
 
-- [ ] Final render passes (1080×1920, 30 fps, ≤55 s, −14 LUFS, true peak ≤ −1 dBTP)
+- [ ] Final render passes (1080×1920, 60 fps, ≤55 s, −14 LUFS, true peak ≤ −1 dBTP)
 - [ ] \`work/captions.json\` is non-empty and checked by eye against the audio
 - [ ] All scenes drawn in Remotion code (\`kind: "walter"\` acts); no generated images
 - [ ] Wissens-Walter rig consistent across shots; no text inside the figure

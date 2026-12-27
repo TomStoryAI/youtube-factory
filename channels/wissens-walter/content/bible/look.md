@@ -36,7 +36,7 @@ No neon, no pure black or white, no gradients beyond flat tonal steps, no glossy
   plate); one headline line sits on a flat mustard block (`highlightIndex`).
 - **Labels, numbers, source tags:** `JetBrains Mono` 500/700.
 
-## Layout (1080×1920, 30 fps)
+## Layout (1080×1920, 60 fps)
 
 - **Top (y ≈ 116):** short poster headline, 1–4 lines, auto-fitted to the safe width. Frame 0 of
   shot 01 shows the complete hook headline (thumbnail, loop start and loop end). `source` tag

@@ -1,9 +1,9 @@
 """Turns a machine.glb (built by an AI bot from tools/bench/task.md) into film pictures.
 
 python <pysio>/guard.py blender -b --factory-startup --python tools/blender/machine.py -- \
-    --glb machine.glb --out folder --shot hero [--frames 30] [--size 540] [--still 0]
+    --glb machine.glb --out folder --shot hero [--frames 60] [--size 540] [--still 0]
 
-Shots: hero, wheel, drop (moving, repeat after 30 frames), orbit (frozen, camera turns once around).
+Shots: hero, wheel, drop (moving, repeat after one second, 60 frames), orbit (frozen, camera turns once around).
 --clay 1 shows plain grey geometry without movement, as it comes out of a modelling tool.
 """
 import argparse
@@ -21,13 +21,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--glb", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--shot", default="hero", choices=["hero", "wheel", "drop", "orbit"])
-ap.add_argument("--frames", type=int, default=30)
+ap.add_argument("--frames", type=int, default=60)
 ap.add_argument("--size", type=int, default=1080)
 ap.add_argument("--samples", type=int, default=32)
 ap.add_argument("--still", type=int, default=-1)
 ap.add_argument("--clay", type=int, default=0)
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
-FPS = 30
+FPS = 60
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(pathlib.Path(a.glb).resolve()))

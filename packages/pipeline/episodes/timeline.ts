@@ -281,7 +281,7 @@ export function buildManifest(
     title: plan.title,
     width: 1080,
     height: 1920,
-    fps: 30,
+    fps: 60,
     ...(config.format.silent ? {} : { vo: `public/${paths.vo}` }),
     ...(plan.audio.music
       ? { music: { file: `public/${plan.audio.music}`, gainDb: plan.audio.musicGainDb ?? -18 } }

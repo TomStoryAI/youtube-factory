@@ -1,7 +1,8 @@
 import type React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, staticFile } from 'remotion';
 import type { Shot as ShotData } from '../episodes/schema';
 import { motionStyle } from '../render/motion';
+import { useCurrentFrame, useVideoConfig } from '../render/scene-time';
 import type { LookTheme } from './theme';
 
 export interface ShotProps {

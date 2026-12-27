@@ -1,7 +1,8 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
 import { activeCaption, SAFE } from '@youtube-factory/pipeline/render/captions';
+import { useCurrentFrame, useVideoConfig } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { CAPTION_FONT, textShadow } from './fonts';
 
 export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) => {

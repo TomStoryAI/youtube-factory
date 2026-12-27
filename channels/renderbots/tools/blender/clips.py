@@ -14,11 +14,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 CHANNEL = HERE.parents[1]
 GUARD = CHANNEL.parent / "pysio/tools/blender/guard.py"
 CLIPS = {  # name: model, shot, frames, clay
-    "hero": ("sculta", "hero", 30, 0),
-    "orbit-blender": ("blender", "orbit", 90, 1),
-    "wheel": ("sculta", "wheel", 30, 0),
-    "drop": ("sculta", "drop", 30, 0),
-    "orbit-sculta": ("sculta", "orbit", 90, 1),
+    "hero": ("sculta", "hero", 60, 0),
+    "orbit-blender": ("blender", "orbit", 180, 1),
+    "wheel": ("sculta", "wheel", 60, 0),
+    "drop": ("sculta", "drop", 60, 0),
+    "orbit-sculta": ("sculta", "orbit", 180, 1),
     "clay-hero": ("sculta", "hero", 1, 1),
 }
 

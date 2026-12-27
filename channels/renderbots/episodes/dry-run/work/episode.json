@@ -3,7 +3,7 @@
   "title": "Dry Run",
   "width": 1080,
   "height": 1920,
-  "fps": 30,
+  "fps": 60,
   "vo": "public/episodes/dry-run/work/audio/vo/vo.mp3",
   "music": {
     "file": "public/episodes/dry-run/work/audio/music/organ.mp3",

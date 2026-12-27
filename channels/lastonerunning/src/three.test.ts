@@ -7,22 +7,6 @@ import * as mindsets from '../tools/three/e002.js';
 import * as bridge from '../tools/three/e003.js';
 // @ts-expect-error plain JavaScript without types
 import { hits } from '../tools/three/hits.mjs';
-// @ts-expect-error plain JavaScript without types
-import { fileFor, loops } from '../tools/three/render.mjs';
-
-it('serves only the film folder and Three.js', () => {
-  expect(fileFor('/page.html?id=001')).toMatch(/page\.html$/);
-  expect(fileFor('/three/build/three.module.js')).toMatch(/three\.module\.js$/);
-  for (const url of [
-    '/../../package.json',
-    '/%2e%2e/%2e%2e/channel.json',
-    '/render.mjs',
-    '/three/package.json',
-  ])
-    expect(fileFor(url)).toBeUndefined();
-  // Climbing out ends in the film folder, never above it.
-  expect(fileFor('/three/%2e%2e/%2e%2e/x.js')).toMatch(/tools.three.x\.js$/);
-});
 
 it('never lets the T. rex run faster than the study says', () => {
   const all = Array.from({ length: seconds * 30 }, (_, i) => speed(i / 30));
@@ -87,11 +71,4 @@ it('film 003: the bridge hangs lower with each one and starts again where it end
 
 it('film 003: nobody sticks in anybody', () => {
   expect(hits(bridge.film, bridge.seconds)).toEqual([]);
-});
-
-it('accepts a loop that is one normal step, not a jump', () => {
-  expect(loops(0.8, 0.85)).toBe(true);
-  expect(loops(1, 1)).toBe(true);
-  expect(loops(0.5, 0.85)).toBe(false);
-  expect(loops(0.95, 1)).toBe(false);
 });

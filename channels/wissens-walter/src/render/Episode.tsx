@@ -1,5 +1,7 @@
 import type { CaptionPage } from '@youtube-factory/pipeline/captions/group';
-import type { Episode } from '@youtube-factory/pipeline/episodes/schema';
+import type { RenderEpisode } from '@youtube-factory/pipeline/episodes/schema';
+import { FilmLayer } from '@youtube-factory/pipeline/render/film-layer';
+import { shotTimes } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
@@ -16,7 +18,7 @@ import { Overlays } from './Overlays';
 import { Shot } from './Shot';
 import { PALETTE } from './theme';
 
-export type EpisodeProps = Episode & { captions?: CaptionPage[] };
+export type EpisodeProps = RenderEpisode;
 
 export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
   const { fps } = useVideoConfig();
@@ -50,24 +52,24 @@ export const EpisodeVideo: React.FC<EpisodeProps> = (episode) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.cream }}>
-      {episode.shots.map((shot, index) => {
+      {episode.film ? <FilmLayer dir={episode.film} /> : null}
+      {(episode.film ? [] : episode.shots).map((shot, index) => {
         const previous = index > 0 ? episode.shots[index - 1] : undefined;
+        const times = shotTimes(shot, fps);
         const isLoopBack = shot.loopBack === true || shot.id.endsWith('-loop');
         return (
           <Sequence
             key={shot.id}
-            from={Math.round(shot.start * fps)}
-            durationInFrames={Math.round((shot.end - shot.start) * fps)}
+            from={times.from}
+            durationInFrames={times.durationInFrames}
             premountFor={fps}
           >
             <Shot
               shot={shot}
-              durationInFrames={Math.round((shot.end - shot.start) * fps)}
-              globalStartFrame={Math.round(shot.start * fps)}
+              durationInFrames={times.sceneLength}
+              globalStartFrame={times.sceneFrom}
               previousShot={isLoopBack ? previous : undefined}
-              previousDurationInFrames={
-                previous ? Math.round((previous.end - previous.start) * fps) : undefined
-              }
+              previousDurationInFrames={previous ? shotTimes(previous, fps).sceneLength : undefined}
               loopBack={isLoopBack}
             />
           </Sequence>

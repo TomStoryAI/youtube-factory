@@ -1,5 +1,5 @@
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { useCurrentFrame } from 'remotion';
 import { PALETTE } from '../../theme';
 
 export type DiverMood = 'calm' | 'strain' | 'happy';

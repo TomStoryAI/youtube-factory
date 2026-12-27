@@ -29,7 +29,7 @@ export const Face: React.FC<{ mood: Mood; frame: number; seed?: number }> = ({
 }) => {
   const eye = EYES[mood];
   const blink = (frame + 40 + seed * 37) % 96 < 4 && !['dead', 'love', 'strain'].includes(mood);
-  const jitter = mood === 'scared' ? Math.sin(frame * 1.9) * 3 : 0;
+  const jitter = mood === 'scared' ? Math.sin(frame * 1.24) * 3 : 0;
   const glance = mood === 'blank' && Math.floor((frame + seed * 53) / 70) % 3 === 1 ? 7 : 0;
 
   const drawEye = (side: -1 | 1) => {
@@ -95,7 +95,7 @@ const Mouth: React.FC<{ mood: Mood; frame: number }> = ({ mood, frame }) => {
       return group(
         ball(-60, 34, 25, C.brick),
         ball(60, 34, 25, C.brick),
-        line(`M -26 ${50 + Math.sin(frame * 2) * 3} q 9 -14 18 0 t 18 0 t 18 0`, 11),
+        line(`M -26 ${50 + Math.sin(frame * 1.14) * 3} q 9 -14 18 0 t 18 0 t 18 0`, 11),
       );
     case 'eating':
       return ball(

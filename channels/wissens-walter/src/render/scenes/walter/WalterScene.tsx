@@ -1,6 +1,7 @@
 import type { WalterAct, WalterSceneProps } from '@youtube-factory/pipeline/episodes/scenes';
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { PALETTE } from '../../theme';
 import {
   BrainCopyAct,

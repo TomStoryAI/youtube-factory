@@ -19,6 +19,7 @@ export const RemotionRoot: React.FC = () => {
       calculateMetadata={({ props: current }) => {
         const episodeProps = current as unknown as EpisodeProps;
         return {
+          fps: episodeProps.fps,
           durationInFrames: Math.round(
             episodeProps.shots[episodeProps.shots.length - 1].end * episodeProps.fps,
           ),

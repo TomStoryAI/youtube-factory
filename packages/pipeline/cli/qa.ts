@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { loadPipelineConfig } from '../config';
+import { animationOf, loadPipelineConfig } from '../config';
 import { episodePaths, resolveEpisodeSlug } from '../episodes/paths';
 import { checkLoopSeam } from '../qa/loop';
 import { qaFile } from '../qa/run';
@@ -35,7 +35,7 @@ async function main() {
   const result = await qaFile(file, expectedDurationSec, config);
   const failures = [...result.failures];
   if (config.format.loopSeamQa && expectedDurationSec !== undefined) {
-    const seam = await checkLoopSeam(file, expectedDurationSec);
+    const seam = await checkLoopSeam(file, expectedDurationSec, animationOf(config).fps);
     if (!seam.ok) failures.push(...seam.failures);
   }
   if (failures.length === 0) {

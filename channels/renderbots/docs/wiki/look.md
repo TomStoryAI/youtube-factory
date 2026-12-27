@@ -19,5 +19,5 @@ status: draft
 - Vollständige Fassung: `channels/renderbots/content/bible/look.md`.
 - **Grau heißt unverändertes Ergebnis**, Farbe heißt von uns in Blender animiert und beleuchtet.
 - **Farbeinstellung in Blender:** „Standard“ statt „AgX“. AgX macht die Spielzeugfarben blass.
-- **Schleifen:** 30 Bilder reichen, wenn sich die Bewegung nach einer Sekunde wiederholt. Ein voller Film
+- **Schleifen:** 60 Bilder reichen, wenn sich die Bewegung nach einer Sekunde wiederholt. Ein voller Film
   braucht so nur wenige Minuten Rechenzeit.

@@ -44,5 +44,7 @@ The last 0.8 seconds show frame 0 again. That is why nothing may enter at the st
 
 ## Speed
 
-`episode:contact` renders 15 instead of 30 frames per second. The drawings change every second frame
-anyway, so it shows the same pictures in about half the time.
+`episode:contact` renders 15 instead of 60 frames per second, so it needs about a quarter of the time. The film itself moves with
+every frame; `poses: 15` in `animation.json` brings the stepped cartoon look back.
+
+Keep shaking below about 6 turns per second (`Math.sin(frame * 1.2)`). Faster shaking is a blur at 60 fps.

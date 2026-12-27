@@ -8,7 +8,7 @@ const sample: EpisodeProps = {
   title: 'Clanker Studio',
   width: 1080,
   height: 1920,
-  fps: 30,
+  fps: 60,
   vo: 'public/none.mp3',
   shots: [{ id: '02', start: 0, end: 2, motion: { type: 'static' } }],
 };
@@ -29,6 +29,7 @@ export const Root: React.FC = () => (
       height={sample.height}
       defaultProps={sample as unknown as Record<string, unknown>}
       calculateMetadata={({ props }) => ({
+        fps: (props as unknown as EpisodeProps).fps,
         durationInFrames: length(props as unknown as EpisodeProps),
       })}
     />

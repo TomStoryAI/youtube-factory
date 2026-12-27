@@ -31,7 +31,7 @@ Something huge is coming, or something is about to break, and one question stays
 - **Nobody dies.** Who was caught comes back at the end and starts the chase again: that is the loop.
 - **Picture:** toy-like figures, low sun behind the chaser, purple sky, orange desert, real motion blur.
 - **Bodies never pass through each other.** Runners have their own lanes, and `tools/three/hits.mjs` tests every moment of a film; wanted crashes are listed in the test.
-- **The last picture is a copy of the first.** `render.mjs` allows that only if the step over the loop is no bigger than a normal step.
+- **The last picture is a copy of the first.** `packages/pipeline/animation/three/render.mjs` allows that only if the step over the loop is no bigger than a normal step.
 - **Real speeds** (film 001 only) need their source in the description.
 
 ## What gets views in this subject (2026-12-26)
