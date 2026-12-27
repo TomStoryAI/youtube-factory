@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-27
+
+**Produktion** Neue Fassung der Folge 005 als GSAP-Film (`tools/gsap/e005.tsx`), Stimme und Skript bleiben. Der Mensch
+wollte schönere, viel weichere Animation in den Farben des Kanals, ohne Neon und ohne Bewegungsunschärfe:
+[Look Bible](look-deep-dive.md). Schnitt (G4) am Stummfilm freigegeben; Upload (G5) steht aus.
+Stimme aus dem ElevenLabs-Verlauf geholt: [Schnitt und Ton](schnitt-und-ton.md).
+
 ## 2026-12-25
 
 **Release** Start auf TikTok (@deepbuildlab), Freigabe und Zeiten vom Menschen. 001 ist öffentlich:

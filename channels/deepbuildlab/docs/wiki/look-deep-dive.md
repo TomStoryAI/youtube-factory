@@ -23,6 +23,9 @@ status: draft
   `command`, seit Folge 002 auch `balance`, `coins` (`CompareActs.tsx`), `blueprint`,
   `gates` (`BuildActs.tsx`) und `logbook`, `repo` (`HistoryActs.tsx`). Neue Akte außerdem in
   `packages/pipeline/episodes/scenes.ts` eintragen.
+- **Weicher Film mit GSAP (Folge 005, 2026-12-27):** Karten fließen als Kästen in CSS 3D ineinander und wechseln
+  zwischen flach und räumlich. Farben, Schrift und Taucher bleiben, kein Leuchten, keine Bewegungsunschärfe. Der Taucher
+  trägt die Nachrichten. Vorlage: `tools/gsap/e005.tsx`.
 - **Kontaktbogen:** `npm run episode:contact -- <id>` rendert eine kleine Vorschau; jede Karte
   spielt ihre Szene ab. Standbilder reichen nicht, um Animation zu beurteilen.
 - **Nur Bekanntes zeigen:** Zuschauer kennen weder unsere anderen Kanäle noch verworfene Entwürfe.

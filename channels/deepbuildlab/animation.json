@@ -1,5 +1,8 @@
 {
   "engine": "remotion",
   "fps": 60,
-  "poses": 60
+  "poses": 60,
+  "episodes": {
+    "005": "gsap"
+  }
 }

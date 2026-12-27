@@ -23,7 +23,7 @@ How to do it:
 
 One run per side on small, clearly written jobs, December 24, 2026, at API list prices. The Opus session that passed the messages on is not in the price.
 
-The animation is code (Remotion), written with Claude. Voice and script are made with AI tools.
+The animation is code (GSAP and Remotion), written with Claude. Voice and script are made with AI tools.
 
 Unofficial. Not affiliated with DeepSeek or Anthropic.
 

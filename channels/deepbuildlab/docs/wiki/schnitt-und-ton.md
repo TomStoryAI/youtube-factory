@@ -22,6 +22,10 @@ status: draft
 - **Pausen verschieben die Wortzeiten:** `episode:voice` kürzt lange Pausen (Folge 002: vier Stellen,
   zusammen 0,25 s). Vor den Untertiteln den Versatz zwischen `raw.mp3` und `vo.mp3` messen und die
   Wortzeiten verschieben.
+- **Fehlende Stimme wiederfinden:** `raw.mp3` liegt nur lokal. Auf einem anderen Rechner steht die Originalaufnahme
+  noch im ElevenLabs-Verlauf (Flow nach Datum suchen, Text mit `spoken.md` vergleichen). Danach muss `vo.mp3` so lang
+  sein wie `targetDuration` minus 0,2 s: Folge 005 brauchte `episode:voice -- 005 --max-pause 1`, mit der
+  Voreinstellung wäre die Stimme 0,5 s zu kurz und liefe den Untertiteln davon.
 - **Länge für die Schleife:** `targetDuration` = Länge der Stimme plus 0,2 s. Sonst entsteht am
   Ende Stille vor dem Neustart.
 - **Sounds:** nie über ElevenLabs. CC0-Aufnahmen aus den Schwesterkanälen plus selbst erzeugte

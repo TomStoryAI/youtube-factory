@@ -39,4 +39,5 @@ status: draft
   abgeschnitten. Jede Überschrift im Standbild prüfen.
 - **Lautheit:** Eine einzelne Spitze in der Stimme hielt den Mix bei -15,4 LUFS, die QA verlangt -14
   ± 1. Ein leichter Kompressor auf `vo.mp3` vor dem Build hat es behoben.
+  Folge 005 brauchte ihn auch in der neuen Fassung: `acompressor=threshold=-20dB:ratio=2.5`, danach -14,5 LUFS.
 - **Untertitel:** Satzweise in gleich große Gruppen bis vier Wörter teilen, dann steht kaum ein Wort allein.
