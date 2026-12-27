@@ -6,8 +6,8 @@
 wollte schönere, viel weichere Animation in den Farben des Kanals, ohne Neon und ohne Bewegungsunschärfe:
 [Look Bible](look-deep-dive.md). Schnitt und fertiger Film freigegeben (G4).
 **Release** Neue Fassung auf YouTube geplant, Zeit vom Menschen: 27.12. um 19:00,
-[zPC9H0-pR2M](https://www.youtube.com/shorts/zPC9H0-pR2M). Die alte Fassung `bpZ8owCvGUk` war danach noch für dieselbe
-Zeit geplant und muss vorher auf „Privat“. TikTok: alte Fassung noch für 28.12. um 19:00 geplant.
+[zPC9H0-pR2M](https://www.youtube.com/shorts/zPC9H0-pR2M). Die alte Fassung `bpZ8owCvGUk` ist seitdem privat, nicht gelöscht.
+Mensch zum neuen Look: „the new look is boss“. TikTok: alte Fassung noch für 28.12. um 19:00 geplant.
 
 Stimme aus dem ElevenLabs-Verlauf geholt: [Schnitt und Ton](schnitt-und-ton.md).
 
