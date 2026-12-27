@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-27
+
+**Decision** Shorts stop here: no film filled its first test audience. Published and scheduled films stay. The idea can come
+back as long narrated stories, that is where "what if" gets its views. Reasons: [plan](../../../../wiki/geld-verdienen.md).
+
 ## 2026-12-24
 
 - Research after the slow start of 001: [what gets views](/what-hits.md). Shorter, one absurd picture, known topics.

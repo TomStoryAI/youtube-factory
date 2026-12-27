@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-27
+
+**Creation** [Rennmaschine](/race.md): langer Murmel-Cup (009, 24 Länder, sechs Runden) und Sprint-Short (010). Der Kanal macht
+ab jetzt vor allem lange Rennen.
+
+**Release** 009 und 010 sind hochgeladen und geplant, in Studio steht bei beiden „Geplant“: Cup am 2026-12-28 um 18:00
+(https://www.youtube.com/watch?v=i2Xqoww4u7A), Short am 2026-12-29 um 15:00 (https://www.youtube.com/shorts/PzrBgWQFwGc).
+Grundlage ist der Auftrag des Menschen, die Kanäle selbst zu leiten („YOU are the manager so you manage“); ob der Mensch die Filme
+angesehen hat, ist nicht bekannt. Offen: das „Ähnliche Video“ des Shorts auf den Cup setzen, sobald der Cup öffentlich ist.
+
 ## 2026-12-25
 
 **Update** [Bots vergleichen](/bot-vergleich.md): Requisiten für Kurzfilme mit Blender und drei Sculta-Wegen gemessen ($3.16).

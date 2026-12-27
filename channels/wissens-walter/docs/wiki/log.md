@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-27
+
+**Entscheidung** Auf YouTube stillgelegt: keine neuen Folgen mehr, die alten Videos bleiben öffentlich. Kein Film hat
+sein erstes Testpublikum gefüllt. Begründung und Plan: [Geld verdienen](../../../../wiki/geld-verdienen.md).
+
 ## 2026-12-24
 
 **Folgen 006 & 007 auf YouTube geplant (25./26.12., 18:00)** Upload-Tool aus dem Haupt-Checkout

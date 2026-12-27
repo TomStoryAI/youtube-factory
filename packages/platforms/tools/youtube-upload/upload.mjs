@@ -20,11 +20,12 @@
  * is not running with that port, this script launches it.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
 import { assertYoutubeChannelId, resolveUploadChannel } from '../channel/upload-guard.mjs';
+import { videoFromText } from './link.mjs';
 import { checkMetaVisibility } from './schedule.mjs';
 import { dismissPrecheckNotice, readStudioRow, setSchedule } from './studio-schedule.mjs';
 
@@ -196,7 +197,21 @@ try {
   // setInputFiles rejects files > 50 MB over CDP).
   const dlg = page.locator('ytcp-uploads-dialog');
   if (!(await dlg.count())) {
-    await clickForce(page.locator('button[aria-label="Videos hochladen"]').first());
+    // Only an empty video list has its own upload button; otherwise it is in the "Erstellen" menu.
+    const direct = page.locator('button[aria-label="Videos hochladen"]').first();
+    const create = page.locator('button[aria-label="Erstellen"]').first();
+    await direct.or(create).first().waitFor({ state: 'attached', timeout: 30000 });
+    await page.waitForTimeout(3000);
+    if (await direct.count()) {
+      await clickForce(direct);
+    } else {
+      await clickForce(create);
+      const item = page
+        .locator('tp-yt-paper-item:visible', { hasText: 'Videos hochladen' })
+        .first();
+      await item.waitFor({ state: 'visible', timeout: 10000 });
+      await item.click();
+    }
     await page.waitForTimeout(2000);
   }
   if (!(await dlg.count())) fail('upload dialog did not open');
@@ -322,7 +337,10 @@ try {
   console.log('[details] metadata filled');
 
   // Wait until upload/processing finished on the details step.
-  const uploadDeadline = Date.now() + 40 * 60 * 1000;
+  // A long film can have a gigabyte; 40 minutes are enough for a Short only.
+  const minutes = Math.max(40, Math.ceil(statSync(videoFile).size / 1e7));
+  const uploadDeadline = Date.now() + minutes * 60 * 1000;
+  let uploaded = false;
   let lastLog = 0;
   while (Date.now() < uploadDeadline) {
     const { text, nextDisabled } = await page.evaluate(() => {
@@ -341,9 +359,15 @@ try {
       lastLog = Date.now();
     }
     const busy = /Wird hochgeladen|Wird geprüft/.test(text);
-    if (!busy && !nextDisabled && text.includes('Vorabprüfung')) break;
+    if (text.includes('Tägliches Upload-Limit erreicht')) fail('daily upload limit reached');
+    if (!busy && !nextDisabled && text.includes('Vorabprüfung')) {
+      uploaded = true;
+      break;
+    }
     await page.waitForTimeout(2000);
   }
+  if (!uploaded)
+    fail(`upload not finished after ${minutes} minutes; the tab goes on, finish it in Studio`);
   console.log('[upload] processing finished');
 
   // Advance to the Sichtbarkeit (REVIEW) step.
@@ -381,10 +405,18 @@ try {
     if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
   }
 
-  const linkBefore = await page.evaluate(() => {
-    const t = document.querySelector('ytcp-uploads-dialog')?.textContent || '';
-    return t.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/)?.[0] ?? null;
-  });
+  // The link element first: in the text of the whole dialog other words can follow the id directly.
+  const readLink = async () => {
+    const texts = await page.evaluate(() => {
+      const dialog = document.querySelector('ytcp-uploads-dialog');
+      const links = [
+        ...document.querySelectorAll('ytcp-uploads-dialog a, ytcp-video-share-dialog a'),
+      ];
+      return [...links.map((a) => a.href), dialog?.textContent ?? ''];
+    });
+    return texts.map(videoFromText).find(Boolean) ?? null;
+  };
+  const linkBefore = await readLink();
 
   // Publish / save
   const publishLabel = schedule
@@ -406,8 +438,7 @@ try {
       : /Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/;
     if (done.test(body)) {
       confirmed = true;
-      const m = body.match(/https:\/\/youtube\.com\/shorts\/[A-Za-z0-9_-]+/);
-      if (m) link = m[0];
+      link = (await readLink()) ?? videoFromText(body) ?? link;
       break;
     }
     const notice = await dismissPrecheckNotice(page);
@@ -415,16 +446,19 @@ try {
   }
   if (!confirmed) fail('publish confirmation did not appear');
   if (!link) fail('could not determine video link');
-  const videoId = link.match(/shorts\/([A-Za-z0-9_-]+)/)?.[1];
-  if (!videoId) fail(`could not parse video id from ${link}`);
-  const cleanUrl = `https://www.youtube.com/shorts/${videoId}`;
+  const { id: videoId, url: cleanUrl } = link;
   console.log(`[publish] confirmed: ${cleanUrl}`);
 
   // Verify publicly via oEmbed. Scheduled videos are private until launch: read Studio instead.
   let oembedTitle = null;
   let studioRow = null;
   if (schedule) {
-    studioRow = await readStudioRow(page, channelId, videoId);
+    // Studio shows "Ausstehend" while it still processes the file; a long film needs longer.
+    for (let attempt = 0; attempt < 12; attempt++) {
+      studioRow = await readStudioRow(page, channelId, videoId);
+      if (studioRow && studioRow.visibility !== 'Ausstehend') break;
+      await page.waitForTimeout(10000);
+    }
     if (studioRow?.visibility === 'Geplant' && studioRow.date.startsWith(schedule.date)) {
       console.log(`[verify] Studio list: ${JSON.stringify(studioRow)}`);
     } else {

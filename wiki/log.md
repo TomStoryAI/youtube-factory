@@ -2,6 +2,12 @@
 
 ## 2026-12-27
 
+**Update** [YouTube-Videos planen](/youtube-planen.md): langer Upload erprobt, Knopf im Menü „Erstellen“, Thumbnail vor dem Start,
+„Ähnliches Video“ erst nach dem Start.
+
+**Creation** [Geld verdienen](/geld-verdienen.md): Regeln des Partnerprogramms ab 01.02.2027, lange Murmelrennen als Produkt,
+Entscheidung je Kanal. Neuer Befehl `npm run boss`.
+
 **Creation** Engine `gsap` für [Animations-Engine und 60 fps](animation-engine.md): Filme aus Karten und Kästen in
 CSS 3D. Erster Film ist Folge 005 von Deep Build Lab; der Mensch fand sie unter drei Prototypen am schönsten und
 professionellsten, Bewegungsunschärfe wollte er nicht.

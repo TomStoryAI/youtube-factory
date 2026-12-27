@@ -11,15 +11,19 @@ funktioniert, Produktion, Release und Plattformwissen. Jeder Kanal hat zusätzli
 eigenes Wiki:
 
 * [Pumper Papst — Humor-Wiki](../channels/pumper-papst/docs/wiki/index.md) - auf YouTube stillgelegt seit 2026-12-26
-* [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md)
+* [Wissens-Walter](../channels/wissens-walter/docs/wiki/index.md) - auf YouTube stillgelegt seit 2026-12-27
 * [Pysio](../channels/pysio/docs/wiki/index.md)
 * [Clanker Studio](../channels/renderbots/docs/wiki/index.md)
-* [Stupid What If](../channels/stupidwhatif/docs/wiki/index.md)
+* [Stupid What If](../channels/stupidwhatif/docs/wiki/index.md) - auf YouTube stillgelegt seit 2026-12-27
 
 **Sparsam lesen:** Erst diese Seite, dann gezielt nur die Seiten, die du wirklich
 brauchst — siehe [Context und Token sparen](context-und-token-sparen.md). Neues
 Gelerntes gehört hierher (geteilt) bzw. ins Kanal-Wiki, nicht in Skills oder Prompts —
 siehe [Factory-Lessons pflegen](lessons.md).
+
+## Strategie
+
+* [Geld verdienen: Regeln, Weg und Kanäle](geld-verdienen.md) - Was das Partnerprogramm verlangt, warum lange Videos, welcher Kanal weiterläuft
 
 ## Hooks & Reichweite
 

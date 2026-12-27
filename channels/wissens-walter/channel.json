@@ -12,8 +12,8 @@
     "useSharedGoogleProfile": true,
     "cdpPort": 9222,
     "profileDir": "%TEMP%\\gemini-cdp-profile",
-    "status": "done",
-    "updatedAt": "2026-12-20T12:43:52.696Z"
+    "status": "retired",
+    "updatedAt": "2026-12-27T18:29:08Z"
   },
   "instagram": {
     "account": "wissenswalter",

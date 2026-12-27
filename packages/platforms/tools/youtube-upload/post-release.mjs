@@ -29,7 +29,8 @@
  *   --dry-run              print the plan; no API writes, no browser
  *   --playlist "<name>"    override playlist name
  *   --comment "<text>"     override pinned comment text
- *   --cover <path>         override cover image (jpg/png, 9:16, < 2 MB)
+ *   --cover <path>         override cover image (jpg/png, < 2 MB; 9:16 Shorts, 16:9 long);
+ *                          alone it also works on a scheduled video, without a token
  *   --cover-auto <1|2|3>   pick Studio's nth auto-generated thumbnail
  *   --skip-playlist | --skip-comment | --skip-cover
  *   --no-pin               post the comment but do not pin it
@@ -91,9 +92,6 @@ if (!existsSync(releasePath)) fail(`missing ${releasePath} - run the YouTube upl
 const release = JSON.parse(readFileSync(releasePath, 'utf8'));
 const videoId = release.videoId;
 if (!videoId) fail('release.json has no videoId');
-if (!dryRun && release.publishAt && Date.parse(release.publishAt) > Date.now()) {
-  fail(`video is scheduled for ${release.publishAt}; comments work only after it is public`);
-}
 
 const configPath = resolve(episodeDir, 'work', 'post-release.json');
 const config = existsSync(configPath) ? JSON.parse(readFileSync(configPath, 'utf8')) : {};
@@ -109,6 +107,11 @@ const skip = {
   cover: flag('--skip-cover'),
 };
 
+const coverOnly = (skip.playlist || !playlistName) && (skip.comment || !commentText);
+if (!dryRun && !coverOnly && release.publishAt && Date.parse(release.publishAt) > Date.now()) {
+  fail(`video is scheduled for ${release.publishAt}; comments work only after it is public`);
+}
+
 if (coverPath && coverAuto) fail('use either --cover <file> or --cover-auto <n>, not both');
 
 console.log(
@@ -122,8 +125,9 @@ if (coverAuto && !skip.cover) console.log(`[meta] cover: auto-generated frame #$
 // ---------------------------------------------------------------- Data API
 
 const tokenPath = resolve(ROOT, '.secrets/youtube-oauth.json');
-if (!existsSync(tokenPath)) fail('missing .secrets/youtube-oauth.json');
-const store = JSON.parse(readFileSync(tokenPath, 'utf8'));
+// The cover is set in Studio; only playlist and comment need the API.
+if (!coverOnly && !existsSync(tokenPath)) fail('missing .secrets/youtube-oauth.json');
+const store = coverOnly ? {} : JSON.parse(readFileSync(tokenPath, 'utf8'));
 let accessToken = null;
 async function apiToken() {
   if (accessToken) return accessToken;

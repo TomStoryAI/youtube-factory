@@ -1,0 +1,141 @@
+#!/usr/bin/env node
+/**
+ * Pictures of a baked show, drawn and encoded by the installed Chrome on the graphics card.
+ *
+ *   node tools/race/render.mjs <show> stills 0,12,60     build/race/<show>/still-*.jpg
+ *   node tools/race/render.mjs <show> film [from] [to]   build/race/<show>/picture.mp4
+ *   node tools/race/render.mjs <show> thumbnail          build/race/<show>/thumbnail.jpg
+ *   node tools/race/render.mjs <show> play               address for watching it live
+ */
+import { spawnSync } from 'node:child_process';
+import { createWriteStream, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { dirname, extname, join, resolve, sep } from 'node:path';
+import { pipeline } from 'node:stream/promises';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const three = resolve(dirname(createRequire(import.meta.url).resolve('three')), '..');
+const TYPES = { '.js': 'text/javascript', '.mjs': 'text/javascript' };
+const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#111}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module" src="/film.js"></script>`;
+
+/** Only this folder's scripts and Three.js can be read. */
+export function fileFor(url) {
+  const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
+  const [root, rest] = path.startsWith('/three/') ? [three, path.slice(7)] : [here, path.slice(1)];
+  const file = resolve(root, rest);
+  return file.startsWith(root + sep) && TYPES[extname(file)] ? file : undefined;
+}
+
+async function main() {
+  const [id, mode, a, b] = process.argv.slice(2);
+  if (!/^[a-z0-9]+$/.test(id ?? '') || !['stills', 'film', 'thumbnail', 'play'].includes(mode))
+    throw new Error(
+      'usage: render.mjs <show> stills <seconds,…> | film [from] [to] | thumbnail | play',
+    );
+  const out = resolve('build', 'race', id);
+  const server = createServer(async (request, response) => {
+    try {
+      const path = request.url.split('?')[0];
+      if (request.method === 'POST' && /^\/part\/[a-z0-9]+$/.test(path)) {
+        await pipeline(request, createWriteStream(join(out, `${path.slice(6)}.h264`)));
+        response.end('ok');
+      } else if (path === '/') response.writeHead(200, { 'content-type': 'text/html' }).end(PAGE);
+      else if (path === '/show.json' || path === '/show.bin')
+        response.end(readFileSync(join(out, path)));
+      else {
+        const file = fileFor(request.url);
+        response.writeHead(200, { 'content-type': TYPES[extname(file)] }).end(readFileSync(file));
+      }
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  await new Promise((done) => server.listen(mode === 'play' ? 4392 : 0, '127.0.0.1', done));
+  const address = `http://127.0.0.1:${server.address().port}/`;
+  if (mode === 'play') {
+    console.log(`${address}?play`);
+    return;
+  }
+  const browser = await chromium.launch({
+    channel: 'chrome',
+    headless: true,
+    args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
+  });
+  try {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(0);
+    page.on('pageerror', (e) => console.error(`page: ${e.message}`));
+    page.on(
+      'console',
+      (m) =>
+        m.type() === 'error' &&
+        !m.location().url.endsWith('favicon.ico') &&
+        console.error(`page: ${m.text()}`),
+    );
+    await page.goto(address);
+    await page.waitForFunction(() => window.ready, undefined, { timeout: 60_000 });
+    if (mode === 'thumbnail') {
+      const file = join(out, 'thumbnail.jpg');
+      writeFileSync(file, Buffer.from(await page.evaluate(() => window.thumbnail()), 'base64'));
+      console.log(file);
+      return;
+    }
+    if (mode === 'stills') {
+      for (const t of a.split(',').map(Number)) {
+        const file = join(out, `still-${t}.jpg`);
+        writeFileSync(file, Buffer.from(await page.evaluate((s) => window.still(s), t), 'base64'));
+        console.log(file);
+      }
+      return;
+    }
+    const seconds = await page.evaluate(() => window.seconds);
+    const first = Math.round(Number(a ?? 0) * 60);
+    const last = Math.round(Math.min(seconds, Number(b ?? seconds)) * 60);
+    const names = [];
+    const started = Date.now();
+    // Half a minute at a time keeps the memory small.
+    for (let from = first; from < last; from += 1800) {
+      const to = Math.min(last, from + 1800);
+      const name = `p${String(names.length).padStart(3, '0')}`;
+      const info = await page.evaluate(([x, y, n]) => window.encode(x, y, n), [from, to, name]);
+      names.push(name);
+      const rate = (to - first) / ((Date.now() - started) / 1000);
+      console.log(
+        `${to - first}/${last - first} pictures, ${rate.toFixed(0)}/s, ${info.hardware ? 'graphics card' : 'processor'}`,
+      );
+    }
+    const whole = join(out, 'picture.h264');
+    writeFileSync(whole, '');
+    for (const name of names)
+      writeFileSync(whole, readFileSync(join(out, `${name}.h264`)), { flag: 'a' });
+    const mux = spawnSync(
+      'ffmpeg',
+      [
+        '-y',
+        '-v',
+        'error',
+        '-r',
+        '60',
+        '-i',
+        whole,
+        '-c',
+        'copy',
+        '-movflags',
+        '+faststart',
+        join(out, 'picture.mp4'),
+      ],
+      { encoding: 'utf8' },
+    );
+    if (mux.status !== 0) throw new Error(`ffmpeg: ${mux.stderr ?? mux.error}`);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
