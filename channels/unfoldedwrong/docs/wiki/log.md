@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-27
+
+**Update** Film 006 "They Were Typing… Then They Stopped." is the first one with the GSAP engine (`tools/gsap/e006.tsx`): one camera move without cuts, glowing
+lines on a canvas for the inside of the head, the known figures from `people.tsx`, a phone in CSS 3D. The human likes the film and chose the voice Kristen; the final video passes `qa` and is public since 2026-12-27, 14:29: <https://www.youtube.com/shorts/XpBt8rJFIGc>. The first try found no upload button, because another channel was active in the shared Chrome: run `youtube-profile.mjs --switch-only` before `episode:release`.
+
+**Update** The human wants a voice (film 006). It is mixed into the score by `tools/audio/voice.mjs`, because the format of the channel has no voice track. Every phrase is brought to the same level first: a phrase spoken with `[quietly]` came out below the music.
+
+**Update** For a film with its own engine `npm run film -- <id>` would draw with Remotion. Use `--texts`, then `episode:animate -- <id> film`, then `film -- <id> --sound`.
+
 ## 2026-12-26
 
 **Update** Films 2 (ghost) and 3 (shark) deleted from YouTube before release, on the human's request: film 1 had 4 views

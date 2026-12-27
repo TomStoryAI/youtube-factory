@@ -1,0 +1,76 @@
+{
+  "id": "006",
+  "title": "They Were Typing… Then They Stopped.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "music": {
+    "file": "public/episodes/006-they-were-typing-then-they-stopped/work/audio/music/score.wav",
+    "gainDb": 0
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.2,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/01.png"
+    },
+    {
+      "id": "02",
+      "start": 3.2,
+      "end": 10.8,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/02.png"
+    },
+    {
+      "id": "03",
+      "start": 10.8,
+      "end": 14.25,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/03.png"
+    },
+    {
+      "id": "04",
+      "start": 14.25,
+      "end": 20,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/04.png"
+    },
+    {
+      "id": "05",
+      "start": 20,
+      "end": 25.1,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/05.png"
+    },
+    {
+      "id": "06",
+      "start": 25.1,
+      "end": 28.5,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/06.png"
+    },
+    {
+      "id": "07",
+      "start": 28.5,
+      "end": 31.6,
+      "motion": {
+        "type": "static"
+      },
+      "image": "public/episodes/006-they-were-typing-then-they-stopped/work/shots/picked/07.png"
+    }
+  ]
+}

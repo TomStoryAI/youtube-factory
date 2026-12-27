@@ -1,12 +1,13 @@
 // Computed soundtracks of the drawn films: no recordings, no samples, no third-party rights.
 import { writeFileSync } from 'node:fs';
+import { filmTime } from './voice-006.mjs';
 
 const R = 48000;
 const TAU = Math.PI * 2;
 
 /** A track of `seconds` and the instruments that write into it. */
 function studio(seconds) {
-  const N = R * seconds;
+  const N = Math.round(R * seconds);
   const L = new Float64Array(N);
   let s = 7;
   const rnd = () => {
@@ -115,6 +116,22 @@ const heartbeat = (k, from, to, faster) => {
     k.thump(x, 0.65);
     k.thump(x + 0.2, 0.42);
   }
+};
+
+/** The same instruments for a score written in seconds of the story, while a voice sets the clock of the film. */
+const onClock = (k, clock) => {
+  const at =
+    (play) =>
+    (from, ...rest) =>
+      play(clock(from), ...rest);
+  return {
+    ...k,
+    tone: at(k.tone),
+    thump: at(k.thump),
+    click: at(k.click),
+    whoosh: at(k.whoosh),
+    pad: (from, len, ...rest) => k.pad(clock(from), clock(from + len) - clock(from), ...rest),
+  };
 };
 
 const SCORES = {
@@ -271,6 +288,123 @@ const SCORES = {
     projector(28.62, 29.75, 0.45);
     kids(28.75, 1, 0.5);
     k.pad(29, 1, [55, 58.3], 0.2);
+  },
+
+  /** They were typing. Then they stopped. */
+  '006': (instruments) => {
+    const k = onClock(instruments, filmTime);
+    /** One of the three dots; the same little song every time, so that the ear waits for it. */
+    const dots = (from, to, g) => {
+      for (let i = 0, x = from; x < to; i++, x += 0.1745)
+        if (i % 4 < 3) k.tone(x, 0.16, [523.3, 587.3, 659.3][i % 4], g, 0.004, 22);
+    };
+    const keys = (from, n, each, g) => {
+      for (let i = 0; i < n; i++) {
+        k.click(from + i * each, g * (1 + 0.25 * (i % 3)));
+        k.tone(from + i * each, 0.05, 1500 + 130 * ((i * 7) % 5), g * 0.05, 0.002, 60);
+      }
+    };
+    const erase = (from, n) => {
+      for (let i = 0; i < n; i++) k.tone(from + i * 0.055, 0.07, 620 - i * 22, 0.13, 0.002, 34);
+    };
+    // The phone
+    k.pad(0, 3.3, [55, 82.4], 0.26);
+    dots(0.04, 1.2, 0.34);
+    k.tone(1.25, 0.3, 311.1, 0.4, 0.002, 12);
+    k.thump(1.27, 0.9, 58);
+    k.thump(1.95, 0.7, 50);
+    k.thump(2.2, 0.55, 50);
+    k.whoosh(2.4, 0.78, 1.1);
+    k.thump(3.2, 1.1, 46);
+    // The knot: a tone for every loop of the line, higher and closer all the time
+    dots(3.25, 3.75, 0.3);
+    k.pad(3.3, 6.1, [49, 51.9, 73.4, 103.8], 0.42);
+    heartbeat(k, 3.7, 9.2, 0.05);
+    for (let i = 0, x = 3.8; x < 9.2; i++, x += Math.max(0.07, 0.24 - i * 0.0045))
+      k.tone(
+        x,
+        0.3,
+        220 * 2 ** ([0, 3, 6, 7, 10, 6, 13, 9][i % 8] / 12 + i / 60),
+        0.1 + i * 0.0022,
+        0.004,
+        9,
+      );
+    for (const x of [4.5, 5.55, 6.58, 7.45, 8.45]) {
+      k.thump(x, 0.75, 105);
+      k.click(x + 0.04, 1.6);
+      k.click(x + 0.13, 1.1);
+    }
+    k.whoosh(8.4, 0.95, 1);
+    // The thread
+    k.thump(9.35, 0.8, 52);
+    k.pad(9.35, 3.6, [110, 164.8, 246.9], 0.32);
+    for (let i = 0; i < 16; i++)
+      k.tone(
+        9.9 + i * 0.14,
+        0.7,
+        440 * 2 ** ([0, 3, 7, 10, 12, 15, 19, 22][i % 8] / 12),
+        0.15,
+        0.004,
+        5,
+      );
+    k.whoosh(12, 0.75, 0.7, 700);
+    // The other side
+    k.thump(12.78, 0.6, 70);
+    k.pad(12.8, 5.8, [98, 146.8, 233.1], 0.2);
+    keys(13.05, 10, 0.085, 1.5);
+    erase(14.05, 10);
+    keys(14.75, 14, 0.05, 1.5);
+    erase(15.5, 14);
+    keys(16.35, 12, 0.05, 1.5);
+    erase(16.95, 12);
+    keys(17.5, 3, 0.1, 1.8);
+    erase(17.95, 3);
+    for (const [x, f] of [
+      [14.15, 196],
+      [15.6, 174.6],
+      [17.05, 155.6],
+      [18.05, 130.8],
+    ]) {
+      k.tone(x, 0.8, f, 0.34, 0.004, 5);
+      k.thump(x, 0.5, 80);
+    }
+    // Everybody waits: many small dots, never an answer
+    k.whoosh(18.5, 1.4, 0.7, 380);
+    k.pad(18.7, 5, [87.3, 130.8, 207.7], 0.34);
+    for (let i = 0; i < 26; i++)
+      k.tone(
+        19.6 + i * 0.15,
+        0.2,
+        [523.3, 587.3, 659.3, 392, 440, 493.9][(i * 5) % 6],
+        0.13,
+        0.004,
+        15,
+      );
+    // One hello, then all of them
+    k.tone(23.55, 2.4, 523.3, 0.42, 0.004, 1.6);
+    k.thump(23.75, 0.8, 65);
+    k.tone(23.85, 2.2, 784, 0.3, 0.004, 1.8);
+    k.pad(23.6, 3.9, [65.4, 130.8, 196, 329.6], 0.5);
+    for (let i = 0; i < 30; i++)
+      k.tone(
+        24.1 + i * 0.075,
+        1,
+        261.6 * 2 ** ([0, 4, 7, 11, 12, 16, 19, 23, 24][(i * 4) % 9] / 12),
+        0.15,
+        0.004,
+        3.5,
+      );
+    k.whoosh(26.1, 1.1, 0.7, 600);
+    // Your turn
+    k.pad(27.1, 2, [55, 82.4, 130.8], 0.3);
+    keys(27.35, 3, 0.2, 2.4);
+    erase(28.45, 3);
+    k.tone(28.6, 0.8, 155.6, 0.34, 0.004, 5);
+    k.whoosh(28.75, 0.6, 1, 800);
+    k.thump(29.38, 0.9, 74);
+    k.pad(29.3, 0.7, [55, 82.4], 0.26);
+    // Three dots again, in step with those at the start
+    dots(30.04 - 4 * 0.1745, 29.99, 0.34);
   },
 };
 

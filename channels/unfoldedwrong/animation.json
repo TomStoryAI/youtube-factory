@@ -5,6 +5,7 @@
   "episodes": {
     "001": "blender",
     "002": "blender",
-    "003": "blender"
+    "003": "blender",
+    "006": "gsap"
   }
 }

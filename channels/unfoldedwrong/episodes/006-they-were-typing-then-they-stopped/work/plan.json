@@ -1,0 +1,78 @@
+{
+  "id": "006",
+  "title": "They Were Typing… Then They Stopped.",
+  "slug": "they-were-typing-then-they-stopped",
+  "sourceScript": "episodes/006-they-were-typing-then-they-stopped/script.md",
+  "script": "episodes/006-they-were-typing-then-they-stopped/script.md",
+  "targetDuration": 31.6,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Hook",
+      "scriptLine": "Three dots bounce on your phone. They vanish: last seen just now. Your face appears in the dark glass.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "02",
+      "beat": "The knot",
+      "scriptLine": "The three dots become one glowing line that ties itself into a knot around you.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 7.6
+    },
+    {
+      "id": "03",
+      "beat": "The thread",
+      "scriptLine": "The line leaves your window and runs across the night to another one.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.45
+    },
+    {
+      "id": "04",
+      "beat": "The other side",
+      "scriptLine": "Your friend writes to you and deletes it. Four times.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.75
+    },
+    {
+      "id": "05",
+      "beat": "Everybody",
+      "scriptLine": "A whole city of windows, and every thread stops halfway.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 5.1
+    },
+    {
+      "id": "06",
+      "beat": "One hello",
+      "scriptLine": "One thread meets the other. Then all of them light up.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "07",
+      "beat": "Your turn",
+      "scriptLine": "You type hey and delete it. The phone turns over: three dots, and the film starts again.",
+      "keywords": [],
+      "source": "capture",
+      "motion": "static",
+      "durationHint": 3.1
+    }
+  ],
+  "audio": {
+    "music": "episodes/006-they-were-typing-then-they-stopped/work/audio/music/score.wav",
+    "musicGainDb": 0,
+    "sfxDir": "episodes/006-they-were-typing-then-they-stopped/work/audio/sfx"
+  }
+}

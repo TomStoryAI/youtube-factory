@@ -31,7 +31,7 @@ The film first shows the thought as it feels, then unfolds it: that is not what 
 - **Real psychology:** one effect, one published study, named in the picture. Say only what the study found; no invented percentages.
 - **Description always explains the psychology** in plain words and names the study (request of the human, 2026-12-26). A test checks this.
 - **Last line turns the hook round**, then the film returns to its first picture.
-- **Drawing:** big faces, simple bodies, few colours. Night blue is alone, red is the head, warm yellow is the truth. No voice, text on screen.
+- **Drawing:** big faces, simple bodies, few colours. Night blue is alone, red is the head, warm yellow is the truth. Text on screen; from film 006 on also a voice that says the same words (`content/voice.md`).
 - Never topics like self-harm for the sake of a hook.
 
 The older paper films (001 to 003) are stopped.

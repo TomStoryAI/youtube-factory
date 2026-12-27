@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { writeScore } from './audio/score.mjs';
+import { addVoice } from './audio/voice.mjs';
 
 const [id, flag, times] = process.argv.slice(2);
 const channel = JSON.parse(readFileSync('channel.json', 'utf8'));
@@ -114,7 +115,7 @@ function texts() {
   const rows = film.beats.map(([t, b, s]) => `| ${t.toFixed(1)} s | ${b} | ${s} |`).join('\n');
   writeFileSync(
     `${folder}/script.md`,
-    `# ${film.title}\n\n**Film ${id}** · ${film.seconds} s · text on screen, no voice\n\n**Thought:** ${film.thought}\n\n**Psychology:** ${film.psychology}\n\nMade from \`content/thoughts.json\`; change it there and run \`npm run film -- ${id} --texts\`.\n\n| From | Beat | What happens |\n|---|---|---|\n${rows}\n`,
+    `# ${film.title}\n\n**Film ${id}** · ${film.seconds} s · ${film.voice ? `text on screen, voice: ${film.voice}` : 'text on screen, no voice'}\n\n**Thought:** ${film.thought}\n\n**Psychology:** ${film.psychology}\n\nMade from \`content/thoughts.json\`; change it there and run \`npm run film -- ${id} --texts\`.\n\n| From | Beat | What happens |\n|---|---|---|\n${rows}\n`,
   );
   writeFileSync(
     `${folder}/upload.md`,
@@ -128,7 +129,9 @@ else {
     mkdirSync(join(work, d), { recursive: true });
   texts();
   if (flag !== '--texts') {
-    writeScore(id, film.seconds, `${work}/audio/music/score.wav`);
+    const track = `${work}/audio/music/score.wav`;
+    writeScore(id, film.seconds, film.voice ? `build/${id}-score.wav` : track);
+    if (film.voice) await addVoice({ id, folder, score: `build/${id}-score.wav`, out: track });
     if (flag !== '--sound') await pictures();
     film.beats.forEach(([start], k) => {
       const from = `build/public/clips/${id}/f_${String(Math.round(start * fps)).padStart(4, '0')}.jpg`;

@@ -39,6 +39,26 @@
         [21.4, "The truth", "The same classroom as it was: everybody is thinking about themselves."],
         [26, "Let it go", "You close your eyes. The clock jumps to 3:01. Click. Back to the first picture."]
       ]
+    },
+    {
+      "id": "006",
+      "slug": "they-were-typing-then-they-stopped",
+      "title": "They Were Typing… Then They Stopped.",
+      "seconds": 31.6,
+      "voice": "Kristen",
+      "thought": "They started a message and stopped. It must be about me.",
+      "psychology": "The surprise of reaching out: people underestimate how much others appreciate it when they get in touch (Liu, Rim, Min and Min, Journal of Personality and Social Psychology, 2023).",
+      "description": "Three little dots. Then nothing. And your brain fills in the rest.\n\n🧠 The psychology: researchers call it the surprise of reaching out. In 13 experiments with more than 5,900 people, those who got in touch with someone underestimated how much the other person would appreciate it. The more surprising the message was, the bigger the gap. So the message you keep deleting is probably worth more than you think.\n\nSource: Liu, Rim, Min & Min (2023), The Surprise of Reaching Out: Appreciated More Than We Think, Journal of Personality and Social Psychology.\n\nWho would be surprised to hear from you today?\n\nUnfolded Wrong: the thoughts everybody has and nobody says. Animation, voice and sounds are made with computer graphics and AI tools.\n\n#shorts #psychology #overthinking #friendship #animation",
+      "tags": ["psychology", "overthinking", "typing then stopped", "why did they stop typing", "left on read", "texting anxiety", "old friends", "reaching out", "social anxiety", "human behavior", "psychology facts", "animation", "animated short", "relatable"],
+      "beats": [
+        [0, "Hook", "Three dots bounce on your phone. They vanish: last seen just now. Your face appears in the dark glass."],
+        [3.2, "The knot", "The three dots become one glowing line that ties itself into a knot around you."],
+        [10.8, "The thread", "The line leaves your window and runs across the night to another one."],
+        [14.25, "The other side", "Your friend writes to you and deletes it. Four times."],
+        [20, "Everybody", "A whole city of windows, and every thread stops halfway."],
+        [25.1, "One hello", "One thread meets the other. Then all of them light up."],
+        [28.5, "Your turn", "You type hey and delete it. The phone turns over: three dots, and the film starts again."]
+      ]
     }
   ]
 }
