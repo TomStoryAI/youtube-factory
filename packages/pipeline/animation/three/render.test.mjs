@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { expect, it } from 'vitest';
-import { fileFor, loops } from './render.mjs';
+import { loops } from '../pictures.mjs';
+import { fileFor } from './render.mjs';
 
 const films = resolve('films');
 

@@ -2,6 +2,10 @@
 
 ## 2026-12-27
 
+**Creation** Engine `gsap` für [Animations-Engine und 60 fps](animation-engine.md): Filme aus Karten und Kästen in
+CSS 3D. Erster Film ist Folge 005 von Deep Build Lab; der Mensch fand sie unter drei Prototypen am schönsten und
+professionellsten, Bewegungsunschärfe wollte er nicht.
+
 **Creation** [Animations-Engine und 60 fps](/animation-engine.md): Jeder Kanal wählt seine Engine in `animation.json`, alle
 rendern mit 60 Bildern pro Sekunde, die QA prüft echte Bewegung statt nur der Zahl in der Datei.
 

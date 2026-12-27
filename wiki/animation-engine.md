@@ -36,13 +36,22 @@ npm run animation -- deepbuildlab three                    # dann für den ganze
 | `blender-clips` | Blender-Clip je Shot, Text darüber | `tools/blender/` |
 | `blender` | ein Blender-Film je Folge | `tools/blender/` |
 | `three` | ein Three.js-Film je Folge, läuft auf der Grafikkarte | `tools/three/e<id>.js` |
+| `gsap` | ein GSAP-Film je Folge: Karten und Kästen in CSS 3D, in Chrome fotografiert | `tools/gsap/e<id>.tsx` |
 | `drawn` | ein gezeichneter Film ohne Stimme | `src/drawn/` |
 
-Danach im Kanalordner `npm run episode:animate -- <id>` und `npm run episode:build -- <id>`. Bei `three` geht vorher
+Danach im Kanalordner `npm run episode:animate -- <id>` und `npm run episode:build -- <id>`. Bei `three` und `gsap` geht vorher
 auch `stills 0,1.5`, `draft`, `film` oder `play` hinter der Nummer; für fertige Bilder `film`.
 
-Der Wechsel macht aus alten Szenen keine neuen: Jede neue Folge braucht ihre Filmdatei. Für `three` legt der Befehl mit
+Der Wechsel macht aus alten Szenen keine neuen: Jede neue Folge braucht ihre Filmdatei. Für `three` und `gsap` legt der Befehl mit
 `--episode` einen bewegten Anfang an.
+
+## Filme mit GSAP
+
+- Eine angehaltene Timeline bauen und nur mit `tl.seek(t)` bewegen. Alles hängt allein an der Zeit t.
+- Bewegungen überlappen lassen: Die nächste Karte kommt, während die alte noch geht. Lange, weiche Landungen wirken ruhig.
+- Figuren aus Remotion-Szenen gehen mit: Im Film ersetzt `animation/gsap/clock.ts` die Uhr, vorher `setClock(t)` rufen.
+- Dauerbewegung (Licht, Blasen) in ganzen Schwingungen über die Filmlänge, sonst springt der Loop.
+- Untertitel, Stimme und Sounds kommen weiter aus `episode:build`.
 
 ## Fallen
 

@@ -67,6 +67,18 @@ export const ENGINES = {
       ...(args.length > 0 ? args : ['film']),
     ],
   },
+  gsap: {
+    about: 'one GSAP film per episode: slides and boxes in CSS 3D, photographed in Chrome',
+    output: 'pictures',
+    channelFiles: [],
+    filmScript: (id) => `tools/gsap/e${id}.tsx`,
+    command: ({ id, args }) => [
+      'node',
+      '../../packages/pipeline/animation/gsap/render.mjs',
+      id,
+      ...(args.length > 0 ? args : ['film']),
+    ],
+  },
   drawn: {
     about: 'one drawn Remotion film per episode, with text instead of a voice',
     output: 'pictures',

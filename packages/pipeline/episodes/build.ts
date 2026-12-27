@@ -6,6 +6,8 @@ export interface RemotionRenderOptions {
   root: string;
   renderEntry: string;
   compositionId: string;
+  /** The pictures of a finished film are drawn already; captions go on top without visible loss. */
+  film?: boolean;
 }
 
 /** Resolves Remotion's CLI binary from the channel folder (npm hoists it to the repo root). */
@@ -35,6 +37,7 @@ export function remotionRenderArgs(
     options.compositionId,
     outPath,
     `--props=${manifestPath}`,
+    ...(options.film ? ['--jpeg-quality=96', '--crf=12'] : []),
   ];
 }
 

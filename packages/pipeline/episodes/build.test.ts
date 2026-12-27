@@ -46,3 +46,12 @@ it('passes the manifest explicitly to Remotion with the configured entry and com
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('puts captions on a finished film without a second visible loss', () => {
+  const options = { root: process.cwd(), renderEntry: 'index.ts', compositionId: 'Episode' };
+  expect(remotionRenderArgs('e.json', 'e.mp4', { ...options, film: true })).toEqual([
+    ...remotionRenderArgs('e.json', 'e.mp4', options),
+    '--jpeg-quality=96',
+    '--crf=12',
+  ]);
+});

@@ -8,21 +8,13 @@
  *   npm run episode:animate -- 001 draft            the same with less motion blur
  *   npm run episode:animate -- 001 play             address for watching it live
  */
-import { execFileSync, spawnSync } from 'node:child_process';
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { closeLoop, freshFolder, manifestOf, parseJob, pictureName, sheet } from '../pictures.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const three = resolve(dirname(createRequire(import.meta.url).resolve('three')), '..');
@@ -40,45 +32,8 @@ export function fileFor(url, films = resolve('tools/three')) {
   return file.startsWith(root + sep) && TYPES[extname(file)] ? file : undefined;
 }
 
-/** How alike two pictures are, 1 = the same. */
-export function alike(a, b) {
-  const { stderr } = spawnSync('ffmpeg', ['-i', a, '-i', b, '-lavfi', 'ssim', '-f', 'null', '-'], {
-    encoding: 'utf8',
-  });
-  const found = /All:([\d.]+)/.exec(stderr);
-  if (!found) throw new Error(`cannot compare ${a} and ${b}`);
-  return Number(found[1]);
-}
-
-/** The step from the end to the start may not be bigger than a normal step from picture to picture. */
-export const loops = (end, normal) => 1 - end <= 2 * (1 - normal) + 0.01;
-
-/** The timeline of an episode, if there is one already. */
-function manifestOf(id) {
-  const folder =
-    existsSync('episodes') && readdirSync('episodes').find((n) => n.startsWith(`${id}-`));
-  const file = folder && join('episodes', folder, 'work/episode.json');
-  return file && existsSync(file) ? file : undefined;
-}
-
-/** Checks the loop, then ends on the first picture, which the loop check of the build expects. */
-function closeLoop(folder, count) {
-  const at = (i) => join(folder, `f_${String(i).padStart(4, '0')}.jpg`);
-  const end = alike(at(count - 1), at(0));
-  const normal = alike(at(0), at(1));
-  if (!loops(end, normal)) {
-    // Not every channel loops; where it has to, the check of episode:build refuses the film.
-    console.log(`LOOP JUMPS: ${end} at the end, ${normal} normally`);
-    return;
-  }
-  copyFileSync(at(0), at(count - 1));
-  console.log(`loop closes: ${end.toFixed(3)} at the end, ${normal.toFixed(3)} normally`);
-}
-
 async function main() {
-  const [id, mode, times] = process.argv.slice(2);
-  if (!/^\d{3}$/.test(id ?? '') || !['stills', 'draft', 'film', 'play'].includes(mode))
-    throw new Error('usage: render.mjs <id> stills 0,1.5 | draft | film | play');
+  const { id, mode, times } = parseJob(process.argv.slice(2));
   const { fps } = JSON.parse(readFileSync('animation.json', 'utf8'));
   const manifest = manifestOf(id);
   const server = createServer((request, response) => {
@@ -123,17 +78,10 @@ async function main() {
     const seconds = await first.evaluate(() => window.filmSeconds);
     const film = mode !== 'stills';
     const blur = mode === 'film' ? 8 : 3;
-    const out =
-      mode === 'film'
-        ? `build/public/clips/${id}`
-        : film
-          ? `build/draft/${id}`
-          : `build/stills/${id}`;
-    rmSync(out, { recursive: true, force: true });
-    mkdirSync(out, { recursive: true });
+    const out = freshFolder(id, mode);
     const list = film
       ? Array.from({ length: Math.round(seconds * fps) }, (_, i) => i / fps)
-      : times.split(',').map(Number);
+      : times;
     const pages = [first];
     while (film && pages.length < 3) pages.push(await open());
     const start = Date.now();
@@ -146,35 +94,14 @@ async function main() {
             ([t, blur, quality]) => window.picture(t, blur, quality),
             [list[i], blur, film ? 0.95 : 0.9],
           );
-          writeFileSync(
-            join(out, `f_${String(i).padStart(4, '0')}.jpg`),
-            Buffer.from(data, 'base64'),
-          );
+          writeFileSync(join(out, pictureName(i)), Buffer.from(data, 'base64'));
         }
       }),
     );
     if (mode === 'film') closeLoop(out, list.length);
-    const every = film ? fps / 2 : 1;
-    const count = Math.ceil(list.length / every);
-    const wide = film ? 11 : Math.min(6, count);
-    execFileSync('ffmpeg', [
-      '-loglevel',
-      'error',
-      '-y',
-      '-framerate',
-      String(fps),
-      '-i',
-      join(out, 'f_%04d.jpg'),
-      '-vf',
-      `select='not(mod(n,${every}))',scale=${film ? 180 : 330}:-1,tile=${wide}x${Math.ceil(count / wide)}:padding=6`,
-      '-frames:v',
-      '1',
-      '-fps_mode',
-      'vfr',
-      `build/${id}-${mode}.jpg`,
-    ]);
+    const overview = sheet(out, { id, mode, count: list.length, fps });
     console.log(
-      `${list.length} pictures in ${((Date.now() - start) / 1000).toFixed(0)} s, sheet: build/${id}-${mode}.jpg`,
+      `${list.length} pictures in ${((Date.now() - start) / 1000).toFixed(0)} s, sheet: ${overview}`,
     );
   } finally {
     await browser.close();

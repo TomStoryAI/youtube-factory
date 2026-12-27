@@ -96,6 +96,7 @@ async function main() {
         root: process.cwd(),
         renderEntry: config.format.renderEntry,
         compositionId: config.format.compositionId,
+        film: pictures,
       }),
       { maxBuffer: 64 * 1024 * 1024 },
     );

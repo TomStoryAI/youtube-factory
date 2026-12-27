@@ -57,3 +57,29 @@ export function film(scene, camera, { episode, seconds }) {
 }
 `;
 }
+
+/** First film for the gsap engine: one card per shot flows in, and the last one leads into the first. */
+export function gsapStarter(id: string): string {
+  return `// Film ${id}. Build one paused timeline, then only move it to the time the engine asks for.
+export function film(root, { gsap, episode, seconds }) {
+  root.style.cssText += 'background:#0f4f5c;perspective:2000px';
+  const shots = episode?.shots.filter((s) => !s.loopBack) ?? [{ id: '01', start: 0, end: seconds }];
+  const tl = gsap.timeline({ paused: true });
+  shots.forEach((shot, i) => {
+    const card = document.createElement('div');
+    card.textContent = shot.id;
+    card.style.cssText =
+      'position:absolute;left:140px;top:760px;width:800px;height:400px;border-radius:40px;background:#effbf6;color:#08313d;font:800 160px/400px sans-serif;text-align:center';
+    root.append(card);
+    const enter = { x: 0, rotationY: 0, duration: 0.8, ease: 'power3.out' };
+    const leave = { x: -1400, rotationY: -60, duration: 0.8, ease: 'power3.in' };
+    if (i > 0) tl.fromTo(card, { x: 1400, rotationY: 60 }, enter, shot.start - 0.4);
+    if (shots.length > 1) tl.to(card, leave, shot.end - 0.6);
+    // The first card comes back at the end, exactly to where the film starts.
+    if (i === 0) tl.fromTo(card, { x: 1400, rotationY: 60 }, { ...enter, immediateRender: false }, seconds - 0.8);
+    tl.fromTo(card, { y: 0 }, { y: -30, duration: seconds / 6, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 0);
+  });
+  return (t) => tl.seek(t, false);
+}
+`;
+}
