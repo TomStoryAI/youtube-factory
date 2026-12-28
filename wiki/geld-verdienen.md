@@ -112,6 +112,7 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
   einer neuen Liste ein Fehler 409, denselben Befehl nach einigen Sekunden noch einmal starten.
 - **Aussehen des Kanals:** `npm run episode:release -- --look` setzt Banner (`assets.banner`), Trailer für neue Besucher (`trailer`) und die
   Playlists als Reihen der Startseite. Ohne Startseite landet ein Besucher im Tab „Videos“, also bei den schwächsten langen Filmen.
+  Die Startseite muss in Studio unter „Anpassen“, „Tab Übersicht“ einmal eingeschaltet werden (bei Clanker Studio seit 28.12.2026 an).
   Das Profilbild kann nur Studio: `node ../../packages/platforms/tools/channel/youtube-profile.mjs --avatar`.
 - **Vorschaubild:** `work/thumbnail.jpg` (höchstens 2 MB), dann `npm run episode:release -- <id> --thumbnail`. Es gilt für Suche und
   Vorschläge. Im Shorts-Tab zeigte YouTube danach zunächst weiter ein eigenes Bild aus dem Film (28.12.2026).
