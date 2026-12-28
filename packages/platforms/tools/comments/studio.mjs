@@ -39,7 +39,7 @@ const done = new Set(
 await launchChrome({ port, profileDir });
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
 try {
-  const page = await studioFor(browser.contexts()[0], { channelId, handle });
+  const page = await studioFor(browser.contexts()[0], { channelId, handle, waitMs: 0 });
   const rows = page.locator('ytcp-comment-thread').filter({ visible: true });
   const read = (row) =>
     row.evaluate((e) => {

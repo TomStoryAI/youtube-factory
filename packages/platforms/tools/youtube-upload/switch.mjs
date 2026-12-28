@@ -1,3 +1,5 @@
+import { holdStudio } from './hold.mjs';
+
 /** Several channels share one signed-in Chrome. Before an upload it has to stand on the right one. */
 
 /** The one account row that belongs to a handle, or -1. A handle never matches a longer one. */
@@ -34,7 +36,8 @@ async function allowed(page, channelId) {
  * Returns a Studio tab of the channel; switches the account when Chrome stands on another channel.
  * Throws when an upload dialog is open anywhere in this Chrome: switching would break that upload.
  */
-export async function studioFor(context, { channelId, handle }) {
+export async function studioFor(context, { channelId, handle, waitMs }) {
+  await holdStudio({ waitMs });
   const studio = () => context.pages().filter((p) => p.url().includes('studio.youtube.com'));
   for (const tab of studio())
     if (await tab.locator('ytcp-uploads-dialog[workflow-step]').count())

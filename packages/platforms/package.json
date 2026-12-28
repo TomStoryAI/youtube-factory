@@ -13,7 +13,8 @@
     "youtube:auth": "tsx cli/youtube-auth.ts",
     "analytics:connect": "tsx cli/analytics-connect.ts",
     "analytics": "tsx cli/analytics.ts",
-    "boss": "tsx cli/boss.ts"
+    "boss": "tsx cli/boss.ts",
+    "comments:helper": "tsx cli/comments-helper.ts"
   },
   "dependencies": {
     "@youtube-factory/pipeline": "*",

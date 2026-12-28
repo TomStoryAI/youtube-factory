@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Update** [Geld verdienen](/geld-verdienen.md): Der Kommentar-Helfer ist jetzt ein Skript, das alle 30 Minuten läuft und Haiku in
+einem Rutsch antworten lässt.
+
 **Update** [Geld verdienen](/geld-verdienen.md): was wir bisher gelernt haben, und der Kommentar-Helfer, der Zuschauern antwortet.
 
 **Update** [YouTube-Videos planen](/youtube-planen.md): sofort öffentlich mit Vorabprüfung, geplante Filme vorziehen, „Ähnliches Video“

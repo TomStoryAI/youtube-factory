@@ -21,6 +21,7 @@
     "trends": "node packages/platforms/trends/scan.mjs",
     "analytics:connect": "npm run analytics:connect -w @youtube-factory/platforms --",
     "analytics": "npm run analytics -w @youtube-factory/platforms --",
+    "comments:helper": "npm run --silent comments:helper -w @youtube-factory/platforms --",
     "boss": "npm run --silent boss -w @youtube-factory/platforms -- --skip pysio,deepbuildlab",
     "wiki:check": "tsx packages/pipeline/cli/wiki-check.ts",
     "typecheck": "npm run typecheck --workspaces --if-present",
