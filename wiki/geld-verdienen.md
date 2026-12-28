@@ -50,7 +50,7 @@ Wer hier entscheidet und wie, steht in `.claude/rules/manager.md`. Der Kreislauf
 4. **Verdoppeln oder streichen:** Ein Gewinner bekommt sofort einen Verwandten. Eine Zutat gilt erst nach drei Filmen als bewiesen.
 
 **Entscheidung vom 28.12.2026:** Vorrang haben Rennen mit umgedrehter Regel („der Letzte gewinnt“), denn so entstand der einzige
-Ausreißer. „Such dir eine Seite aus“ und die langen Rennen ruhen: Die einen enden alle bei rund 1.000 Views, die anderen sah niemand.
+Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit einer Steigerung (018), also gehen die nächsten Filme dorthin. „Such dir eine Seite aus“ und die langen Rennen ruhen: Die einen enden alle bei rund 1.000 Views, die anderen sah niemand.
 
 ## Was wir gelernt haben (Stand 28.12.2026)
 
@@ -62,6 +62,17 @@ Ausreißer. „Such dir eine Seite aus“ und die langen Rennen ruhen: Die einen
   der erste Moment, eine Wendung nach zwei Dritteln und eine Schleife mehr als die Menge.
 - **Idee vor dem Bauen angreifen lassen.** Gemini prüft Idee und fertigen Film. Es urteilt gut über Tempo, seine Titel verraten aber
   oft die Pointe: nicht alles übernehmen.
+- **Der Gewinner bisher ist 018** (Katze, 29 Dominosteine): eine Regel, die ein Kind sofort versteht, dazu ein Maß, das explodiert, mit
+  bekannten Vergleichen. 019 bis 021 blieben weit dahinter. Drei Filme sind noch kein Beweis, aber mehrere Regeln zugleich bremsen.
+- **Views sind nicht Liebe.** 018 bekam im Verhältnis sehr wenige Likes und Abos. Darum bekommt der Kanal ab 022 Figuren mit einer Beziehung:
+  Die Katze fängt an, der Hamster bleibt ruhig und gewinnt. Wette: Figuren bringen Abos, Zahlen bringen Views.
+- **Zuschauer etwas geben, das sie entscheiden:** Der Hamster hat noch keinen Namen, die Kommentare taufen ihn. Den Namen im nächsten Film
+  mit ihm benutzen, sonst war die Frage gelogen.
+- **Keine zwei Filme mit demselben Trick kurz nacheinander**, auch nicht vom Gewinner. Verwandt heißt: gleiche Figur, neue Mechanik.
+- **Ursache muss man sehen.** Gemini verstand im ersten Schnitt von 022 die Pointe nicht, weil der Grund fehlte. ChatGPT bekam die Datei
+  nicht: Vor dem Glauben prüfen, ob ein Berater den Film wirklich gesehen hat.
+- **Geschmack des Menschen:** Ton weich statt laut, lieber mehr Stufen in einer Steigerung, Körperteile müssen echt aussehen (Arme!),
+  Bewegungen in natürlicher Richtung. Einen Schnitt zeigen, bevor er öffentlich wird, wenn er da ist.
 - **Noch offen:** Ob die 3D-Filme länger gesehen werden als die flachen. Das zeigen erst die Zahlen zur Sehdauer.
 
 ## Nicht entmonetarisiert werden
@@ -127,6 +138,9 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
 
 - **Dominos zum Mond (023) geparkt bis frühestens 18.01.2027** (Mensch und Rat, 28.12.2026): Ein zweiter Domino-Film kurz nach dem ersten
   macht den Kanal zur Ein-Trick-Show. Stattdessen 022: ein süßer Hamster als zweite Figur, die gegen die Katze gewinnt.
+- **Wenn 022 seine Wette gewinnt:** sofort ein zweiter Film mit Katze und Hamster, aber mit anderer Mechanik als Tempo. Verliert er, zählt
+  zuerst die Sehdauer: Wischen die Leute am Anfang weg, war es das erste Bild, sonst die Mitte.
+
 Vom Rat am 28.12.2026, jede mit eigener Mechanik. Bei KI-Vergleichen steht das Ende nie vorher fest.
 
 1. **Rette die Vase (gebaut, Folge 021):** ChatGPT, Gemini und Claude bauen je einen Schutz für eine Vase. Dann kommt die Katze und schiebt

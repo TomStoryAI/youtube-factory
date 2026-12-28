@@ -13,6 +13,7 @@ import {
   catRate,
   catTurns,
   clamp,
+  HOT,
   heat,
   LEAP,
   lerp,
@@ -22,6 +23,7 @@ import {
   SECONDS,
   SPIN,
   STOP,
+  STORM,
   smooth,
   speed,
   strides,
@@ -151,7 +153,7 @@ seeds.frustumCulled = false;
 scene.add(seeds);
 const helper = new THREE.Object3D();
 function placeSeeds(t) {
-  const up = PUSHES[1].at;
+  const up = STORM;
   // Turns of the storm since it began; it stands still from the moment he stops the wheel.
   const flown = Math.max(0, Math.min(t, STOP) - up);
   for (let i = 0; i < SEEDS; i++) {
@@ -208,7 +210,7 @@ const sparks = new THREE.InstancedMesh(
 sparks.frustumCulled = false;
 scene.add(sparks);
 function placeSparks(t) {
-  const hot = PUSHES[2].at + 0.1;
+  const hot = HOT + 0.1;
   for (let i = 0; i < SPARKS; i++) {
     const life = 0.55;
     const phase = (t - hot) / life + i / SPARKS;
@@ -329,13 +331,13 @@ function act(t) {
   wheel.heat(clamp(h - 3) ** 1.5 * (0.85 + 0.15 * buzz(3, 9)));
 
   // The hamster gets calmer the faster it goes.
-  const hum = smooth(PUSHES[2].at + 0.75, PUSHES[2].at + 0.95, t) * (1 - smooth(6.95, 7.1, t));
-  const raise = smooth(7.2, 7.5, t);
+  const hum = smooth(HOT + 0.75, HOT + 0.95, t) * (1 - smooth(STOP - 1.05, STOP - 0.9, t));
+  const raise = smooth(STOP - 0.8, STOP - 0.5, t);
   const tap = smooth(STOP - 0.1, STOP, t);
   const done = smooth(STOP + 1.0, STOP + 1.5, t);
   const wind = clamp((h - 1.2) / 1.6) * (1 - hum * 0.35);
   const blink = (at) => 1 - Math.min(1, Math.abs(t - at) / 0.07);
-  const shut = Math.max(hum, blink(2.35), blink(4.4), blink(9.4), blink(12.4));
+  const shut = Math.max(hum, blink(3.8), blink(5.4), blink(10.4), blink(13.4));
   const hand =
     raise > 0 && done < 1
       ? [
@@ -344,7 +346,7 @@ function act(t) {
           lerp(lerp(lerp(0.32, 0.8, raise), 0.79, tap), 0.32, done),
         ]
       : undefined;
-  const sway = hum * Math.sin((t - 6) * TAU * 1.1);
+  const sway = hum * Math.sin((t - 7) * TAU * 1.1);
   hamster.holder.position.set(
     AXLE.x + rattle * 0.6 * buzz(5, 27),
     FLOOR + rattle * 0.8 * Math.abs(buzz(6, 31)),
@@ -352,7 +354,8 @@ function act(t) {
   );
   hamster.pose({
     stride: strides.at(t),
-    run: running(t) * (1 - smooth(7.1, 7.35, t) * (1 - smooth(AGAIN, AGAIN + 0.4, t))),
+    run:
+      running(t) * (1 - smooth(STOP - 0.9, STOP - 0.65, t) * (1 - smooth(AGAIN, AGAIN + 0.4, t))),
     turn: [-0.95 - 0.12 * raise * (1 - done), 0.08 + 0.05 * hum + 0.04 * raise],
     tilt: -0.05 + 0.1 * sway + 0.1 * raise * (1 - done),
     shut,
@@ -378,7 +381,7 @@ function act(t) {
   const dizzy = smooth(DIZZY.from, DIZZY.from + 0.3, t) * (1 - smooth(DIZZY.to - 0.2, DIZZY.to, t));
   const w = t * TAU * 1.05;
   const near = (from, to, x = 0.2) => smooth(from, from + x, t) * (1 - smooth(to - x, to, t));
-  const joy = near(PUSHES[1].at + 0.3, PUSHES[2].at - 0.2);
+  const joy = near(STORM + 0.3, HOT - 0.2);
   // At both ends of the loop it looks at us: a secret between it and the viewer.
   const secret = Math.max(1 - smooth(0.4, 0.62, t), smooth(SECONDS - 0.95, SECONDS - 0.65, t));
   const shock = near(LEAP.paw - 0.1, SPIN.from + 0.4, 0.08);
@@ -396,7 +399,7 @@ function act(t) {
         0.2 * shock +
         0.22 * dizzy -
         0.2 * flung +
-        blink(1.9) * 0.8,
+        blink(3.6) * 0.8,
     ),
     tilt:
       -0.05 +
@@ -485,27 +488,30 @@ const mix = (a, b, k) => ({
 });
 /** [until, from this view, to that view] */
 const CUTS = [
-  [1.5, WIDE, NEAR],
-  [2.45, HIM, FACE],
-  [3.95, NEAR, WIDE],
-  [4.6, CATFACE, CATFACE],
-  [5.8, WIDE, NEAR],
-  [7.15, HIM, FACE],
+  [3.35, WIDE, NEAR],
+  [4.15, HIM, FACE],
+  [5.15, NEAR, WIDE],
+  [5.65, CATFACE, CATFACE],
+  [6.75, WIDE, NEAR],
+  [8.15, HIM, FACE],
   [LEAP.from - 0.02, FACE, FACE],
   [SECONDS, BACK, WIDE],
 ];
+/** The first taps come quickly; each one takes the camera a step closer. */
+const closer = (t) =>
+  PUSHES.slice(0, 3).reduce((k, { at }) => k + smooth(at - 0.12, at + 0.3, t) / 3, 0);
 function view(frame, t) {
   const n = CUTS.findIndex(([to]) => frame < to);
   const [to, a, b] = CUTS[n];
   const from = n ? CUTS[n - 1][0] : 0;
   const k =
-    n === CUTS.length - 1 ? smooth(11.2, SECONDS - 0.3, t) : clamp((t - from) / (to - from));
-  const s = mix(a, b, n === 0 ? smooth(0.6, 1.5, t) : k);
+    n === CUTS.length - 1 ? smooth(12.2, SECONDS - 0.3, t) : clamp((t - from) / (to - from));
+  const s = mix(a, b, n === 0 ? closer(t) : k);
   // Every hit goes through the camera, and at full speed everything trembles.
   let shake = 0.01 * clamp(heat(t) - 2) + 0.025 * clamp(heat(t) - 3);
   PUSHES.forEach((p, i) => {
     const d = t - p.at;
-    if (d > 0) shake += 0.06 * (i + 1) * Math.exp(-d * 9);
+    if (d > 0) shake += 0.036 * (i + 1) * Math.exp(-d * 9);
   });
   const q = t * TAU;
   const d = v(Math.sin(q * 13) + Math.sin(q * 21.3), Math.sin(q * 17 + 1) + Math.sin(q * 23.7), 0);
@@ -569,8 +575,10 @@ function words(t) {
       return;
     }
     const d = t - PUSHES[n].at;
-    line(kmh(calm(speed(t))), 235, 128, n === 2 ? '#ff6a3c' : '#ffd23c', { pop: popped(d) });
-    line(PUSHES[n].says, 352, 53, '#ffffff', { alpha: smooth(0.2, 0.35, d) });
+    line(kmh(calm(speed(t))), 235, 128, n === PUSHES.length - 1 ? '#ff6a3c' : '#ffd23c', {
+      pop: popped(d),
+    });
+    line(PUSHES[n].says, 352, 53, '#ffffff', { alpha: smooth(0.08, 0.2, d) });
     return;
   }
   if (t < SPIN.from) return line('0 km/h', 235, 128, '#ffffff', { pop: popped(t - STOP) });

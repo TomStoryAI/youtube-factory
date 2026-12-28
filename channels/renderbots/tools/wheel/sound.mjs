@@ -7,12 +7,14 @@ import {
   catRate,
   catTurns,
   clamp,
+  HOT,
   heat,
   LEAP,
   PUSHES,
   SECONDS,
   SPIN,
   STOP,
+  STORM,
   smooth,
   strides,
   wheelTurns,
@@ -102,16 +104,17 @@ export function compose() {
       );
     }),
     start,
-    0.9,
+    0.34,
     0.05,
     0.12,
   );
   // The paw on the rim: every hit deeper than the last.
-  PUSHES.forEach(({ at }, i) => {
-    put(thud(82 - 17 * i, 0.4 + 0.2 * i, 0.9), at, 0.95 + 0.12 * i, -0.15, 0.2);
-    put(wood(420 - 70 * i, 0.2), at, 0.5, -0.15, 0.15);
-    burst(at, 0.18 + 0.12 * i, 0.55, 0.7 + 0.3 * i, 0.25);
-    put(slide(200 + 80 * i, 900 + 700 * i, 0.4, 0.7), at + 0.02, 0.12, 0, 0.25);
+  PUSHES.forEach(({ at }, n) => {
+    const i = n / 2;
+    put(thud(82 - 17 * i, 0.4 + 0.2 * i, 0.9), at, 0.3 + 0.12 * i, -0.15, 0.15);
+    put(wood(420 - 70 * i, 0.2), at, 0.24, -0.15, 0.12);
+    burst(at, 0.18 + 0.12 * i, 0.3, 0.12 + 0.1 * i, 0.2);
+    put(slide(200 + 80 * i, 900 + 700 * i, 0.4, 0.7), at + 0.02, 0.05, 0, 0.2);
     // The paw comes: a short breath of air.
     put(
       wind(
@@ -121,17 +124,17 @@ export function compose() {
         (u) => u ** 2,
       ),
       at - 0.2,
-      0.8,
+      0.3,
       -0.3,
       0.1,
     );
   });
   // The table and the seeds rattle.
-  for (let t = PUSHES[1].at + 0.3; t < STOP - 0.03; t += 0.05 - 0.02 * clamp(heat(t) - 3))
+  for (let t = STORM + 0.3; t < STOP - 0.03; t += 0.05 - 0.02 * clamp(heat(t) - 3))
     put(
       wood(500 + 1500 * rand(), 0.05),
       t + 0.02 * rand(),
-      (0.05 + 0.1 * clamp(heat(t) - 3)) * (0.4 + rand()),
+      (0.03 + 0.04 * clamp(heat(t) - 3)) * (0.4 + rand()),
       rand() * 1.4 - 0.7,
       0.1,
     );
@@ -146,8 +149,8 @@ export function compose() {
           Math.min(1, t * 40) *
           Math.min(1, (0.24 - t) * 14),
       ),
-      5.95 + i * 0.25,
-      0.3,
+      HOT + 0.75 + i * 0.25,
+      0.26,
       0.2,
       0.2,
     );
@@ -165,13 +168,13 @@ export function compose() {
       11,
     ),
     STOP,
-    0.62,
+    0.5,
     0.15,
     0.1,
   );
   // The speed leaves the wheel: a spark that zips round the rim and up the arm.
   const zip = LEAP.body - LEAP.from;
-  put(slide(520, 3400, zip, 1.5), LEAP.from, 0.17, 0, 0.12);
+  put(slide(520, 3400, zip, 1.5), LEAP.from, 0.08, 0, 0.12);
   put(
     wind(
       zip,
@@ -180,7 +183,7 @@ export function compose() {
       (u, t) => (0.4 + 0.6 * Math.sign(Math.sin(TAU * 47 * t))) * (0.3 + 0.7 * u),
     ),
     LEAP.from,
-    0.55,
+    0.2,
     -0.1,
     0.1,
   );
@@ -204,12 +207,12 @@ export function compose() {
       );
     }),
     SPIN.from,
-    1.15,
+    0.42,
     0,
     0.3,
   );
-  put(thud(48, 0.7, 0.8), SPIN.from, 1.2, 0, 0.3);
-  burst(SPIN.from, 0.4, 0.5, 1.2, 0.3);
+  put(thud(48, 0.7, 0.8), SPIN.from, 0.45, 0, 0.2);
+  burst(SPIN.from, 0.4, 0.3, 0.3, 0.2);
   // Seeds rain on the table while it turns.
   for (let i = 0; i < 26; i++)
     put(
@@ -220,12 +223,12 @@ export function compose() {
       0.12,
     );
   // It sits down again, and little birds go round its head.
-  put(thud(74, 0.3, 0.6), SPIN.end - 0.2, 0.75, -0.1, 0.15);
+  put(thud(74, 0.3, 0.6), SPIN.end - 0.2, 0.38, -0.1, 0.15);
   for (let i = 0; i < 5; i++)
     put(
       slide(2500 + 260 * (i % 2), 3300 + 260 * (i % 3), 0.075, 0.7),
       SPIN.end - 0.1 + i * 0.15,
-      0.12,
+      0.08,
       Math.sin(i * 1.7) * 0.6,
       0.25,
     );
@@ -256,12 +259,12 @@ export function compose() {
     if (at >= SPIN.end - 0.3 && at < AGAIN) continue;
     const whirl = at >= SPIN.from && at < SPIN.end;
     const n = PUSHES.filter((p) => at >= p.at - 0.01).length;
-    const level = whirl ? 3 : at < STOP ? n : 0;
+    const level = whirl ? 3 : at < STOP ? Math.min(3, Math.ceil(n * 0.6)) : 0;
     // A held breath before every push.
-    if (PUSHES.some((p) => at > p.at - 0.2 && at < p.at - 0.01)) continue;
+    if (PUSHES.some((p) => at > p.at - 0.2 && at < p.at - 0.01 && p.at >= 3)) continue;
     const up = level * 2;
     // He trots alone at both ends of the loop, so the strings are closer there.
-    const near = level ? 1 : 1.9;
+    const near = level ? 1 : 1.25;
     const quarter = s >> 2;
     const eighth = s >> 1;
     if (s % 4 === 0) put(pluck(BASS[quarter % 8] + up, 0.3, 0.2), at, 0.8 * near, -0.1, 0.1, music);

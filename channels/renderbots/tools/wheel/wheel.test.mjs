@@ -27,7 +27,7 @@ test('the last picture runs into the first one', () => {
 });
 
 test('the counter climbs with every push, and one small paw ends it at once', () => {
-  expect([START, ...PUSHES.map((p) => p.speed)]).toEqual([5, 500, 5000, 50_000]);
+  expect([START, ...PUSHES.map((p) => p.speed)]).toEqual([5, 50, 150, 500, 5000, 50_000]);
   for (const p of PUSHES) expect(speed(p.at + 0.5)).toBeCloseTo(p.speed, 3);
   expect(speed(STOP - 0.001)).toBe(50_000);
   expect(speed(STOP)).toBe(0);
@@ -35,7 +35,9 @@ test('the counter climbs with every push, and one small paw ends it at once', ()
 });
 
 test('the claims under the counter are true', () => {
-  const [race, jet, earth] = PUSHES.map((p) => p.speed);
+  const [human, cheetah, race, jet, earth] = PUSHES.map((p) => p.speed);
+  expect(human).toBeGreaterThan(44.72); // top speed of the fastest sprint ever, Berlin 2009
+  expect(cheetah).toBeGreaterThan(120); // the highest speed anybody claims for one
   expect(race).toBeGreaterThan(372); // fastest ever in a Formula 1 race
   expect(jet).toBeGreaterThan(3530); // the fastest jet ever, the SR-71
   expect(earth).toBeGreaterThan(40_270); // escape velocity

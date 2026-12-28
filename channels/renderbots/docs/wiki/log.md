@@ -2,8 +2,8 @@
 
 ## 2026-12-28
 
-**Update** Folge 022 „3 Cat Taps. 50,000 km/h. One Tiny Paw.“ ist gebaut: erste zweite Figur des Kanals, ein Hamster. Der Rat strich einen
-von vier Stößen und die Pause vor der Drehung. Veröffentlichung am 29.12. Bauweise: [Hamsterrad](/wheel.md).
+**Update** Folge 022 „5 Cat Taps. 50,000 km/h. One Tiny Paw.“ ist gebaut: erste zweite Figur des Kanals, ein Hamster. Der Rat
+strich die Pause vor der Drehung, der Mensch wollte zwei Tempos mehr und leiseren Ton. Veröffentlichung am 29.12. Bauweise: [Hamsterrad](/wheel.md).
 
 **Release** 021 „ChatGPT vs Gemini vs Claude vs One Angry Cat“ ist öffentlich: https://www.youtube.com/shorts/OBILiaHvTEs (oEmbed 200),
 als erster Film mit übersetzten Titeln. Die erste Fassung (mruq9g21anM) ist privat: Der Arm der Katze war ein steifes Rohr. Dazu zwei Playlists („AI vs AI: Same Task, No Mercy“, „One Very Bossy Cat“) und neuer Kanaltext.

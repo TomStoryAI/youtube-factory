@@ -22,4 +22,5 @@ if (process.argv[2] !== 'sound') {
   );
   if (status !== 0) throw new Error('render failed');
 }
-finish(out);
+// Softer than the others: the owner found the first cut too loud.
+finish(out, -19);

@@ -10,8 +10,8 @@ const run = (command, args) => {
   if (status !== 0) throw new Error(`${command} ${args[0]} failed: ${error?.message ?? status}`);
 };
 
-/** picture.mp4 and sound.wav of a folder become final.mp4, at YouTube's loudness, read once to the end. */
-export function finish(out) {
+/** picture.mp4 and sound.wav of a folder become final.mp4, at YouTube's loudness or softer, read once to the end. */
+export function finish(out, loud = -14) {
   const final = join(out, 'final.mp4');
   const quiet = ['-y', '-v', 'error'];
   const input = [
@@ -26,7 +26,7 @@ export function finish(out) {
   ];
   const audio = [
     '-af',
-    'loudnorm=I=-14:TP=-1:LRA=9',
+    `loudnorm=I=${loud}:TP=-1:LRA=9`,
     '-ar',
     '48000',
     '-c:a',

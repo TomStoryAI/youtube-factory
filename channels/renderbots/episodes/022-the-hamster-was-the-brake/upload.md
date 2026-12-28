@@ -1,4 +1,4 @@
-# 3 Cat Taps. 50,000 km/h. One Tiny Paw.: upload sheet
+# 5 Cat Taps. 50,000 km/h. One Tiny Paw.: upload sheet
 
 YouTube: `work/upload.json`, sent with `npm run episode:release -- 022`.
 
@@ -7,9 +7,9 @@ YouTube: `work/upload.json`, sent with `npm run episode:release -- 022`.
 ## TikTok
 
 **Caption:**
-> Three taps, 50,000 km/h, one tiny paw. He still needs a name. Made with AI tools. #cat #hamster #animation #funnyanimals
+> Five taps, 50,000 km/h, one tiny paw. He still needs a name. Made with AI tools. #cat #hamster #animation #funnyanimals
 
 ## Instagram Reel
 
 **Caption:**
-> Three taps, 50,000 km/h, one tiny paw. He still needs a name. Made with AI tools. #cat #hamster #animation #funnyanimals
+> Five taps, 50,000 km/h, one tiny paw. He still needs a name. Made with AI tools. #cat #hamster #animation #funnyanimals
