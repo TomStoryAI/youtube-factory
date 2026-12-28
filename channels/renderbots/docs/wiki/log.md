@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Release** 019 „My Cat Broke Everything. Even Earth.“ ist öffentlich: https://www.youtube.com/shorts/4ENSJ5u3Nhw (oEmbed 200).
+Gemini hat den Film vor der Veröffentlichung mit Ton gesehen; danach wurde das Warten vor der Erde kürzer. Bauweise: [Tisch-Film](/table.md).
+
 **Release** 018 „One Cat Tap. 29 Dominoes. Bye, Empire State.“ ist öffentlich: https://www.youtube.com/shorts/-B4V-KcAcbM (oEmbed 200). Der
 Mensch hielt die Qualität für zu niedrig und verlangte Gemini als Berater. Dessen Kritik und der neue Maßstab stehen in
 [Domino-Film und Qualitätsmaßstab](/domino.md).

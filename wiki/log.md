@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+**Update** [Geld verdienen](/geld-verdienen.md): was wir bisher gelernt haben, und der Kommentar-Helfer, der Zuschauern antwortet.
+
 **Update** [YouTube-Videos planen](/youtube-planen.md): sofort öffentlich mit Vorabprüfung, geplante Filme vorziehen, „Ähnliches Video“
 per Befehl, Upload-Grenze zählt wohl je Kanal.
 

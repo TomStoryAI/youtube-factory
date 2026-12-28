@@ -16,5 +16,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Rennmaschine](race.md) - Lange Länder-Rennen und kurze Sprints aus eigener Physik, ein Befehl je Film
 * [Duellmaschine](duel.md) - Kurze Duelle von oben: Monster auf dem Teller, Katze gegen Hund in Ringen
 * [Domino-Film und Qualitätsmaßstab](domino.md) - Licht, Fell, Stadt und Ton von Folge 018; was Gemini an den älteren Filmen bemängelt hat
+* [Tisch-Film mit der starrenden Katze](table.md) - Folge 019: sitzende Katze, schrumpfende Welten, Scherben und die Riesen-Schleife
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

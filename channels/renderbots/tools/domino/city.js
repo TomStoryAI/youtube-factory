@@ -288,7 +288,7 @@ function lamp() {
     ),
   );
 }
-function house(tint) {
+export function house(tint) {
   const roof = new THREE.CylinderGeometry(0.01, 6.6, 3.4, 4, 1)
     .rotateY(Math.PI / 4)
     .scale(1.05, 1, 0.9)

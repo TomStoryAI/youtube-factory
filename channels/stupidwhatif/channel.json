@@ -6,6 +6,7 @@
   "bio": "Stupid questions, answered far too seriously. Starring Dave.",
   "description": "What if you were locked in your apartment for 90 days? We take one stupid question and answer it far too seriously, until it stops making sense. Starring Dave, who did not agree to any of this. Everything is drawn and made up. Do not copy Dave. AI-generated content is disclosed.",
   "cdpPort": 9234,
+  "commentHelper": true,
   "youtube": {
     "channelId": "UC1nyWDxZdgsbYygAckPuY1g",
     "handle": "@stupidwhatif",

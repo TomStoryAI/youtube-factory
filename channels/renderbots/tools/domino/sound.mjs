@@ -43,7 +43,7 @@ export function hit(i) {
 }
 
 /** Four echoes that never meet, for the size of the place. */
-function hall(send) {
+export function hall(send) {
   const out = new Float32Array(send.length);
   for (const [d, back] of [
     [1687, 0.74],

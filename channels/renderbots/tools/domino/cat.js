@@ -1,9 +1,9 @@
 /** An orange kitten lying in wait: fur from many thin shells, eyes that can swallow the camera. Metres. */
 import * as THREE from 'three';
 
-const ORANGE = new THREE.Color('#e8862e');
-const STRIPE = new THREE.Color('#a8480f');
-const WHITE = new THREE.Color('#fff3e2');
+export const ORANGE = new THREE.Color('#e8862e');
+export const STRIPE = new THREE.Color('#a8480f');
+export const WHITE = new THREE.Color('#fff3e2');
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const mix = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a)));
 
@@ -140,7 +140,7 @@ const wet = (more) => {
 };
 
 /** The head looks along +z of its own group; its middle is the origin. */
-function head() {
+export function head() {
   const group = new THREE.Group();
   const face = (p) => {
     const muzzle = 1 - mix(0.011, 0.02, Math.hypot(p.x, (p.y + 0.011) * 1.1, (p.z - 0.036) * 0.7));

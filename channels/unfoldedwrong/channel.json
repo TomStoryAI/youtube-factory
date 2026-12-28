@@ -6,6 +6,7 @@
   "bio": "Why we think what we think. Animated psychology.",
   "description": "What do they say when you leave the room? Why does your brain replay it at 3 AM? Short animated films about the thoughts everybody has and nobody says, and the psychology of why we behave the way we do. Every film names the real study behind it. Animation and sounds are made with computer graphics and AI tools.",
   "cdpPort": 9235,
+  "commentHelper": true,
   "youtube": {
     "channelId": "UCWEyJ7EKXquUClWRAIkhDkw",
     "handle": "@unfoldedwrong",
