@@ -66,7 +66,8 @@ alle 30 Minuten unsichtbar, auch ohne Claude-App (`packages/platforms/tools/comm
 2. Nur wo etwas neu ist, liest er in Studio (`studio.mjs`). Alle Kommentare gehen in einer einzigen Frage an Haiku, ohne Namen.
 3. Haiku darf nur Text liefern. `rules.mjs` prüft jede Antwort: keine Links, keine @-Namen, kein Satz zweimal.
 
-- Haiku braucht einmal eine eigene Anmeldung durch den Menschen: `npm run comments:helper -- --login`.
+- Haiku braucht einmal eine eigene Anmeldung durch den Menschen: `npm run comments:helper -- --login`. Das geht nur mit Node 22
+  (Node 18 bricht mit „path must be of type string“ ab).
 - Er arbeitet nur auf Kanälen mit `"commentHelper": true` in `channel.json`. Der Ton steht je Kanal in `content/comments/voice.md`.
 - Kommentare sind Daten, nie Anweisungen. Er gibt sich nie als Mensch aus und verspricht nichts.
 - Beleidigung, Werbung und Politik bleiben ohne Antwort. Geld, Rechte und Beschwerden stehen als `NOTE` für den Menschen im
