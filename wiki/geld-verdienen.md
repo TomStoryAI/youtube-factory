@@ -41,7 +41,8 @@ Agenten. Stand jederzeit: `npm run analytics`, dann `npm run boss`.
 
 Wer hier entscheidet und wie, steht in `.claude/rules/manager.md`. Der Kreislauf ist **Wette, Film, Messen, Entscheiden**:
 
-1. **Wette vor dem Bau:** `work/bet.json` nennt Idee, Zutaten (`levers`) und das Ziel an Views nach 24 Stunden.
+1. **Wette vor dem Bau:** `work/bet.json` nennt Idee, Zutaten (`levers`), das Neue (`fresh`) und das Ziel an Views nach
+   24 Stunden. Fehlt das Neue oder gleichen die Zutaten einem der letzten drei Filme, lädt `episode:release` nicht hoch.
 2. **Rat fragen:** `npm run council` legt Gemini und ChatGPT dieselbe Frage vor. Beide antworten im gemeinsamen Chrome;
    dafür muss der Mensch dort einmal bei chatgpt.com angemeldet sein. Ersatzweg ist `codex login`.
 3. **Messen:** Der Kommentar-Helfer schreibt alle 30 Minuten die Views jedes Films mit. `npm run loop` zeigt die Kurven, rechnet die
@@ -98,6 +99,19 @@ Fast alle Views kommen aus dem Shorts-Feed. Nach Wirkung je Stunde Arbeit:
 7. **Lange Fassung** der besten Versuche, 5 bis 10 Minuten mit neuer Auswertung. Nur sie bringt Stunden.
 
 Finger weg von gekauften Views, Sub4Sub, Pods, Link-Spam und Bots.
+
+## Ideenvorrat Clanker Studio
+
+Vom Rat am 28.12.2026, jede mit eigener Mechanik. Bei KI-Vergleichen steht das Ende nie vorher fest.
+
+1. **Rette die Vase (nächster Film):** ChatGPT, Gemini und Claude bauen je einen Schutz für eine Vase. Dann kommt die Katze und schiebt
+   immer fester. Verbindet die zwei stärksten Zutaten, KI-Duell und Katze.
+2. **Der letzte Stein:** Jede KI baut einen Bogen. Dann wird die Stütze weggezogen.
+3. **Der Langsamste gewinnt, neue Rivalen:** ChatGPT, Gemini und Claude entwerfen Murmelbahnen, eine Stimme erzählt.
+4. **Der rote Knopf:** Können die KIs eine einzige Pfote aufhalten?
+5. **Kartenhaus im Wind:** Welche Bauweise übersteht die dritte Böe?
+
+Abgelehnt: schwimmende Stadt und Zahnradkette (zu viel zu erklären), Brücke unter Last (hatten wir in 005).
 
 ## Kommentar-Helfer
 

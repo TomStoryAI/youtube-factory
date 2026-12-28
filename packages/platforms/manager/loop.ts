@@ -15,6 +15,8 @@ export interface Bet {
   idea: string;
   /** The ingredients being tested, for example "cat" or "rule-flip". */
   levers: string[];
+  /** What this film has that none of ours had before, in one sentence. Missing for older films. */
+  fresh?: string;
   /** Views after 24 hours that count as won. Missing for films from before the loop. */
   views24h?: number;
 }
@@ -61,7 +63,23 @@ export function parseBet(text: string): Bet {
     throw new Error('bet.json needs levers in small letters, like "rule-flip"');
   if (raw.views24h !== undefined && !(raw.views24h > 0))
     throw new Error('views24h must be positive');
-  return { idea: raw.idea, levers: raw.levers, views24h: raw.views24h };
+  if (raw.fresh !== undefined && (typeof raw.fresh !== 'string' || !raw.fresh.trim()))
+    throw new Error('fresh must be a sentence');
+  return {
+    idea: raw.idea,
+    levers: raw.levers,
+    ...(raw.fresh ? { fresh: raw.fresh } : {}),
+    views24h: raw.views24h,
+  };
+}
+
+/** Films that could be swapped for one another cost the monetisation of the whole channel. Says why a film must not go out. */
+export function interchangeable(bet: Bet, latest: Bet[]): string | null {
+  if (!bet.views24h) return 'bet.json needs views24h: what counts as won?';
+  if (!bet.fresh) return 'bet.json needs "fresh": what does this film have that none of ours had?';
+  const mix = (b: Bet) => [...new Set(b.levers)].sort().join(', ');
+  const twin = latest.find((b) => mix(b) === mix(bet));
+  return twin ? `same ingredients (${mix(bet)}) as "${twin.idea}"` : null;
 }
 
 export function readSnapshots(file: string): Snapshot[] {

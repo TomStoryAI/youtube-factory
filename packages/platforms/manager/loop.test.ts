@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import {
   type Film,
+  interchangeable,
   levers,
   orders,
   parseBet,
@@ -106,4 +107,13 @@ test('a bet needs an idea and clean lever names', () => {
   ]);
   expect(() => parseBet('{"levers":["a"]}')).toThrow(/idea/);
   expect(() => parseBet('{"idea":"x","levers":["Rule Flip"]}')).toThrow(/levers/);
+});
+
+test('a film that could be swapped for a recent one does not go out', () => {
+  const bet = { idea: 'x', levers: ['cat', 'twist-end'], fresh: 'the cat loses', views24h: 3000 };
+  const old = (...levers: string[]) => ({ idea: 'old', levers });
+  expect(interchangeable(bet, [old('cat'), old('marbles')])).toBeNull();
+  expect(interchangeable(bet, [old('twist-end', 'cat')])).toMatch(/same ingredients.*"old"/);
+  expect(interchangeable({ ...bet, fresh: undefined }, [])).toMatch(/fresh/);
+  expect(interchangeable({ ...bet, views24h: undefined }, [])).toMatch(/views24h/);
 });

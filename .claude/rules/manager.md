@@ -18,6 +18,20 @@ winners and kill losers without sentiment, your own ideas first. You report resu
 - **Money first:** before any work ask what it adds to views, watch time or subscribers. If the answer is nothing, leave it.
 - **No spending.** Stay on the current plan until the factory has earned money.
 
+## Get creative
+
+The owner, 2026-12-28: "GET CREATIVE. WE NEED MONEY." Boring films earn nothing, and interchangeable films get us demonetised.
+Creativity is both the way to the money and the protection of it.
+
+- **Ten ideas, then one.** Write ten one-line ideas with ten different mechanisms, kill nine. The first idea is everybody's idea.
+- **The surprise test:** something that seems obvious must turn out to be wrong. No surprise, no film.
+- **The swap test:** if this film could trade places with one of ours and nobody would notice, it dies.
+- **One second, one sentence:** the first frame shows what is at stake, and a child can retell the film.
+- **Never script a test.** When AIs compete, the simulation decides and we show what came out. Only the cat's own sketches may have a
+  written ending. A faked result costs the trust that the money hangs on.
+- **The tool enforces it:** `fresh` in `work/bet.json` says what this film has that none of ours had. `episode:release` refuses a
+  film without it, or with the same ingredients as one of the last three.
+
 ## The council
 
 Gemini and ChatGPT advise: `npm run council -- <prompt.txt> [--file film.mp4] [--debate]`.
@@ -29,7 +43,8 @@ Gemini and ChatGPT advise: `npm run council -- <prompt.txt> [--file film.mp4] [-
 
 ## The loop
 
-1. **Bet.** Before building, write `work/bet.json`: `idea`, `levers` (ingredients) and `views24h` (what counts as won). Change ONE
+1. **Bet.** Before building, write `work/bet.json`: `idea`, `levers` (ingredients), `fresh` (what none of ours had) and
+   `views24h` (what counts as won). Change ONE
    ingredient against the best film, otherwise the result teaches nothing. Never write a goal after the numbers are in.
 2. **Ship.** Build, council, publish at once, one film a day per channel at most. Check that it is really public.
 3. **Measure.** `npm run loop`: view curves every 30 minutes, verdict after 24 hours. Watch time comes about 3 days later with

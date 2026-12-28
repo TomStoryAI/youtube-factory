@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Decision** [Geld verdienen](/geld-verdienen.md): Jeder Film braucht etwas Neues (`fresh`), sonst lädt `episode:release` nicht hoch.
+Dazu ein Ideenvorrat vom Rat und eine neue Kanalbeschreibung für Clanker Studio.
+
 **Decision** [Geld verdienen](/geld-verdienen.md): Kanalprüfung mit Gemini und ChatGPT. Automatische Antworten und Likes sind aus,
 höchstens ein Film je Tag und Kanal, Hochladen soll über die offizielle Schnittstelle laufen. Dazu sieben Wege ohne Werbegeld.
 

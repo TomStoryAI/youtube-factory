@@ -2,6 +2,7 @@
  * Publishes a finished episode through YouTube's official API. Runs in the channel folder:
  *   npm run episode:release -- <id> [--check] [--second]
  *   npm run episode:release -- --about      puts "description" of channel.json on the channel page
+ * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
  */
@@ -9,6 +10,7 @@ import { existsSync, openAsBlob, readdirSync, readFileSync, writeFileSync } from
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { discoverChannels } from '../channels/discover';
+import { interchangeable, parseBet } from '../manager/loop';
 import { redactSecrets } from '../security/redact';
 import { assertYoutubeChannelId, resolveUploadChannel } from '../tools/channel/upload-guard.mjs';
 import { checkMetaVisibility } from '../tools/youtube-upload/schedule.mjs';
@@ -70,6 +72,20 @@ async function main(): Promise<void> {
   assertYoutubeChannelId({ metaChannelId: meta.channelId, channel: channel.config });
   const schedule = checkMetaVisibility(meta, {});
   const resource = videoResource(meta, schedule?.iso);
+  const betOf = (episode: string) => {
+    const file = join('episodes', episode, 'work', 'bet.json');
+    return existsSync(file) ? parseBet(readFileSync(file, 'utf8')) : null;
+  };
+  const bet = betOf(name);
+  if (!bet) throw new Error('no work/bet.json: write the bet before the film goes out');
+  const latest = readdirSync('episodes')
+    .filter((n) => n !== name && existsSync(join('episodes', n, 'work', 'release.json')))
+    .sort()
+    .slice(-3)
+    .map(betOf)
+    .filter((b) => b !== null);
+  const twin = interchangeable(bet, latest);
+  if (twin) throw new Error(`not going out: ${twin}`);
   const film = await openAsBlob(join(dir, 'final.mp4'), { type: 'video/mp4' });
   console.log(`${meta.title} (${(film.size / 1e6).toFixed(1)} MB), ${meta.visibility}`);
   if (values.check) return;
