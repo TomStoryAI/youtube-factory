@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+**Regel** Jeder neue Clanker-Film geht auf YouTube, TikTok und Instagram: [Geld verdienen](/geld-verdienen.md), [TikTok-Release](/tiktok-release.md).
+
 **Update** [Geld verdienen](/geld-verdienen.md): Lehren aus 018 bis 022: eine Regel statt vieler, Figuren für Abos, Geschmack des Menschen.
 
 **Update** [Geld verdienen](/geld-verdienen.md): Banner, Trailer, Startseite und Vorschaubilder über die offizielle Schnittstelle.

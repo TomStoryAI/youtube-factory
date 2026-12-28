@@ -102,7 +102,7 @@ Videos, Titel und die Kanalbeschreibung.
 Fast alle Views kommen aus dem Shorts-Feed. Nach Wirkung je Stunde Arbeit:
 
 1. **Verwandte des Gewinners:** KI-Modelle treten gegeneinander an, echte Physik entscheidet, eine Stimme erzählt.
-2. **Instagram:** Das Konto für Clanker Studio ist da, die Filme ab 009 fehlen dort. Dieselbe Datei ohne Wasserzeichen. TikTok nur auf Ansage.
+2. **Instagram:** Das Konto für Clanker Studio ist da, dort stehen erst fünf Filme (28.12.2026), die Dominos fehlen. Dieselbe Datei ohne Wasserzeichen.
 3. **Erste Sekunde und Regel sofort im Bild.** Kein Vorspann.
 4. **Serie mit Wiedererkennung:** gleiche Rivalen, gleiche Katze, jedes Mal eine andere Aufgabe.
 5. **Suche:** Titel mit den echten Namen (ChatGPT, Gemini, Claude), denn danach wird gesucht.
@@ -129,10 +129,14 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
   Vorschläge. Im Shorts-Tab zeigte YouTube danach zunächst weiter ein eigenes Bild aus dem Film (28.12.2026).
 - **Kanaltext und Suchwörter:** `description` und `keywords` in `channel.json`, dann `npm run episode:release -- --about`.
 - **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
-- **TikTok:** Nur einzelne Filme und nur auf Ansage des Menschen: [TikTok-Release](/tiktok-release.md).
+- **Jeder Clanker-Film geht auf YouTube, TikTok und Instagram** (Anweisung des Menschen, 28.12.2026). Reihenfolge und Regeln:
+  [Ein Go für alle Plattformen](/multi-platform-release.md). Alte Filme nur einzeln nachholen, die besten zuerst, nie ein ganzer Schwung.
+  TikTok: `npm run episode:tiktok -- <id>`, Instagram: `npm run episode:instagram:web -- <id>`.
 - **Zuschauertest:** Fünf bis zehn Leute sehen den Film einmal und sagen, wann sie gewischt hätten, worum es ging, was nervte und wem sie
   ihn schicken würden. Einzeln fragen, nicht um Likes bitten, vorher nichts verraten.
-- **Instagram:** Bedingungen noch nicht gelesen, deshalb dort von Hand oder über Metas Schnittstelle.
+- **Risiko bei Instagram:** Metas Bedingungen (4.2) verbieten automatisierten Zugriff ohne Erlaubnis. Unser Weg über die Webseite ist also
+  eine Grauzone, höchstens ein Film am Tag. Sauber wäre Metas Schnittstelle (`episode:instagram`, fertig gebaut); dafür muss der Mensch einmal
+  eine Meta-App anlegen.
 
 ## Ideenvorrat Clanker Studio
 

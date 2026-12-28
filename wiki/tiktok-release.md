@@ -29,7 +29,7 @@ Clanker Studio (**@clankerstudio**) und Deep Build Lab (**@deepbuildlab**) sind 
 
 ## Vor jedem Upload (28.12.2026)
 
-- **Freigabe:** Jeder Film nur auf Ansage des Menschen. Die Nutzungsbedingungen ändern sich am 14.01.2027; dann die neue Fassung samt
+- **Freigabe:** Neue Clanker-Filme gehen immer auch auf TikTok (Mensch, 28.12.2026), andere Kanäle nur auf Ansage. Die Nutzungsbedingungen ändern sich am 14.01.2027; dann die neue Fassung samt
   „Zusatzbedingungen Deutschland“ lesen. Sicherer Weg bis dahin: von Hand in der App.
 - **Inhaltsprüfung:** Solange „Überprüfung läuft“ dasteht, tut ein Klick auf „Veröffentlichen“ nichts. Das Tool wartet jetzt darauf. Danach
   steht der Film einige Minuten auf „Nur ich“ und „Inhalt wird überprüft“, bevor er öffentlich wird.

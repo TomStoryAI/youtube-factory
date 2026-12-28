@@ -63,7 +63,8 @@ Losing the channel loses all the money. Rules and reasons: `wiki/geld-verdienen.
   monetisation of the whole channel.
 - **No automatic likes or replies.** The comment helper only counts.
 - **Uploads go through YouTube's official API:** `npm run episode:release -- <id>` in the channel folder. It refuses a second film
-  within 20 hours. If a channel is not connected, it names the one command the owner has to run. Never upload by browser instead.
+  within 20 hours. If a channel is not connected, it names the one command the owner has to run. Never upload to YouTube by browser instead.
+- **Every Clanker Studio film also goes to TikTok and Instagram** (the owner, 2026-12-28): `wiki/multi-platform-release.md`.
 
 Also: no bought or faked views, no copied material, no near-identical mass films, always
 the label for AI-made content, honest titles, no lies to viewers. Passwords, contracts, payments, identity checks and accepting
