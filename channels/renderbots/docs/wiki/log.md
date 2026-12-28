@@ -1,5 +1,19 @@
 # Log
 
+## 2026-12-28
+
+**Release** 018 „One Cat Tap. 29 Dominoes. Bye, Empire State.“ ist öffentlich: https://www.youtube.com/shorts/-B4V-KcAcbM (oEmbed 200). Der
+Mensch hielt die Qualität für zu niedrig und verlangte Gemini als Berater. Dessen Kritik und der neue Maßstab stehen in
+[Domino-Film und Qualitätsmaßstab](/domino.md).
+
+**Release** Vier neue Shorts sind öffentlich (oEmbed 200): 014 „Every Bounce Adds a Cat“ (https://www.youtube.com/shorts/apHmElqp8fY),
+015 „Follow the Cat“ (https://www.youtube.com/shorts/q99LUfSeKjc), 016 „100 Cats“ (https://www.youtube.com/shorts/3oZAd9-9cAw) und
+017 „Fire vs Ocean vs Jungle vs Ice“ (https://www.youtube.com/shorts/PWL_VQC0Hck). 017 war für Last One Running gedacht, dort war das
+tägliche Upload-Limit erreicht. 014 ging möglicherweise vor dem Ende der Vorabprüfung live; Studio zeigt keinen Hinweis.
+
+**Decision** Der Mensch will fertige Filme sofort öffentlich statt geplant („WHY DID YOU SCHEDULE“). 009 bis 013 sind deshalb seit dem
+Abend des 27.12. öffentlich, die Termine unten gelten nicht mehr. Die Shorts verweisen über „Ähnliches Video“ auf 009 oder 011.
+
 ## 2026-12-27
 
 **Creation** [Duellmaschine](/duel.md) und Zwölf-Monate-Rennen in der [Rennmaschine](/race.md).

@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-28
+
+**Update** [YouTube-Videos planen](/youtube-planen.md): sofort öffentlich mit Vorabprüfung, geplante Filme vorziehen, „Ähnliches Video“
+per Befehl, Upload-Grenze zählt wohl je Kanal.
+
 ## 2026-12-27
 
 **Update** [YouTube-Videos planen](/youtube-planen.md): Das Upload-Tool wechselt im geteilten Chrome selbst auf den richtigen Kanal.

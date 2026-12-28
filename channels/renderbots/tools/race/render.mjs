@@ -71,7 +71,13 @@ export async function draw(folder = here) {
   const browser = await chromium.launch({
     channel: 'chrome',
     headless: true,
-    args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
+    args: [
+      '--use-angle=d3d11',
+      '--enable-gpu',
+      '--ignore-gpu-blocklist',
+      // Without it a laptop draws on the slow graphics inside the processor.
+      '--force_high_performance_gpu',
+    ],
   });
   try {
     const page = await browser.newPage();
@@ -105,10 +111,11 @@ export async function draw(folder = here) {
     const last = Math.round(Math.min(seconds, Number(b ?? seconds)) * 60);
     const names = [];
     const whole = a === undefined && b === undefined;
+    const piece = (await page.evaluate(() => window.piece)) ?? 1800;
     const started = Date.now();
-    // Half a minute at a time keeps the memory small.
-    for (let from = first; from < last; from += 1800) {
-      const to = Math.min(last, from + 1800);
+    // Pieces keep the memory small, and a crash costs only one of them.
+    for (let from = first; from < last; from += piece) {
+      const to = Math.min(last, from + piece);
       const name = whole ? `p${String(names.length).padStart(3, '0')}` : `x${from}to${to}`;
       names.push(name);
       // After a crash the finished pieces of the same baked show are used again.

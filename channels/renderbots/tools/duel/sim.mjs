@@ -3,6 +3,10 @@
  * Both return { seconds, frames, events, winner }. An event is { t, kind, x, y, ... } and drives sound and sparks.
  */
 import { random } from '../race/physics.mjs';
+import { cats } from './crowd.mjs';
+import { shell } from './cups.mjs';
+import { survive } from './floor.mjs';
+import { war } from './planet.mjs';
 
 export const FPS = 60;
 const STEPS = 8;
@@ -303,4 +307,8 @@ export function pick(play, from, [shortest, longest]) {
 export const DUELS = {
   monsters: () => pick(battle, 1, [24, 34]),
   catdog: () => pick(flee, 1, [22, 32]),
+  cats: () => ({ seed: 1, ...cats(1) }),
+  planet: () => pick(war, 1, [20, 32]),
+  cups: () => ({ seed: 1, ...shell(1) }),
+  floor: () => pick(survive, 1, [20, 28]),
 };

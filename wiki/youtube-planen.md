@@ -39,7 +39,13 @@ Deep Build Lab 002 (24.12.2026, 13:00).
   Studio direkte Links zum neuen Kanal ab, bis einmal die Startseite `studio.youtube.com` offen war. Ist noch ein Upload-Fenster
   offen, bricht das Tool ab, statt es zu stören.
   Ein direkter Link auf ein Video (`/video/<id>/edit`) öffnet als zuletzt gewählter Kanal: zuerst die Seite des Kanals öffnen.
-- **Upload-Grenze:** Am 2026-12-27 gingen rund 13 Uploads über alle Kanäle durch, ohne Sperre. Die genaue Grenze ist unbekannt.
+- **Sofort öffentlich:** `visibility: "public"` in `upload.json`; das Tool wartet, bis die Vorabprüfung wirklich fertig ist, und glaubt
+  erst der öffentlichen Abfrage. Vorher meldete es einmal „veröffentlicht“, obwohl Studio noch nachfragte.
+- **Geplantes sofort veröffentlichen:** `node ../../packages/platforms/tools/youtube-upload/go-live.mjs <Folge> …` im Kanalordner.
+- **„Ähnliches Video“ setzen:** `link-short.mjs <langer Film> <Short> …`, ebenda. Nur öffentliche Videos stehen zur Wahl.
+- **Upload-Grenze zählt wohl je Kanal:** Am 2026-12-28 meldete Last One Running nach zwei Uploads in 24 Stunden „Tägliches Upload-Limit
+  erreicht“, Clanker Studio nahm kurz darauf weitere an. Studio bietet eine einmalige Bestätigung der Identität an, die das Limit anhebt;
+  das kann nur der Mensch. Das Tool erkennt die Meldung und bricht sauber ab.
 - **Geteiltes Chrome (Clanker Studio, Stupid What If):** Vor dem Start prüfen, ob ein anderer `upload.mjs`
   läuft; das Tool übernimmt sonst dessen Studio-Tab und bricht den Upload ab. Meldet Studio nach dem
   Kanalwechsel weiter „nicht berechtigt“, merkt sich der alte Tab den vorigen Kanal: neuen Tab über

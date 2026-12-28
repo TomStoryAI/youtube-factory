@@ -123,3 +123,31 @@ export async function readStudioRow(page, channelId, videoId) {
   }
   return null;
 }
+
+/**
+ * What the upload dialog says about Studio's check: the closing line, or null while it runs. The advice "… bis die
+ * Vorabprüfung abgeschlossen ist" stands there during the check, so only the sentence with its full stop counts.
+ */
+export function precheckResult(text) {
+  if (/Wird (geprüft|hochgeladen|verarbeitet)/.test(text)) return null;
+  return text.match(/Vorabprüfung abgeschlossen\.[^\n]*/)?.[0] ?? null;
+}
+
+/** Waits until Studio has checked the video of the open upload dialog; returns its last word. */
+export async function waitForPrecheck(page, minutes = 20) {
+  for (let i = 0; i < minutes * 12; i++) {
+    const { text, step } = await page.evaluate(() => ({
+      // biome-ignore lint/performance/useDomNodeTextContent: only the visible status counts
+      text: document.querySelector('ytcp-uploads-dialog')?.innerText ?? '',
+      step: document
+        .querySelector('ytcp-uploads-dialog button[test-id="CHECKS"]')
+        ?.getAttribute('state'),
+    }));
+    const result = precheckResult(text);
+    if (result) return result;
+    // The tick at the step counts too: the line below may still talk about a slow processing.
+    if (step === 'completed' && !/Wird geprüft/.test(text)) return 'step ticked by Studio';
+    await page.waitForTimeout(5000);
+  }
+  throw new Error(`Studio's check did not finish in ${minutes} minutes`);
+}

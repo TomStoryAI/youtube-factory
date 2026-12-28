@@ -27,7 +27,12 @@ import { loadChannel, platformSession } from '../channel/config.mjs';
 import { assertYoutubeChannelId, resolveUploadChannel } from '../channel/upload-guard.mjs';
 import { videoFromText } from './link.mjs';
 import { checkMetaVisibility } from './schedule.mjs';
-import { dismissPrecheckNotice, readStudioRow, setSchedule } from './studio-schedule.mjs';
+import {
+  dismissPrecheckNotice,
+  readStudioRow,
+  setSchedule,
+  waitForPrecheck,
+} from './studio-schedule.mjs';
 import { studioFor } from './switch.mjs';
 
 const ROOT = process.cwd();
@@ -250,6 +255,18 @@ try {
   await page.keyboard.insertText(description);
   await page.waitForTimeout(600);
   console.log('[details] title and description set');
+  // Studio says so within seconds and greys the form out; without this the tool dies at the next field.
+  await page.waitForTimeout(3000);
+  if (/Tägliches Upload-Limit erreicht/.test(await dlg.innerText())) {
+    await dlg
+      .locator('#close-button, [aria-label="Schließen"]')
+      .first()
+      .click()
+      .catch(() => {});
+    fail(
+      'daily upload limit reached; nothing was uploaded, try again when older uploads are 24 h old',
+    );
+  }
 
   // Audience
   const kidsRadio = meta.madeForKids ? 'VIDEO_MADE_FOR_KIDS_MFK' : 'VIDEO_MADE_FOR_KIDS_NOT_MFK';
@@ -401,6 +418,12 @@ try {
     if (checked !== 'true') fail(`visibility radio ${visibilityName} did not select`);
   }
 
+  if (meta.visibility === 'public') {
+    // Publishing while Studio still checks the video can get it restricted, and Studio stops to ask.
+    const checked = await waitForPrecheck(page);
+    console.log(`[publish] precheck: ${checked}`);
+  }
+
   // The link element first: in the text of the whole dialog other words can follow the id directly.
   const readLink = async () => {
     const texts = await page.evaluate(() => {
@@ -427,11 +450,16 @@ try {
   const pubDeadline = Date.now() + 60000;
   while (Date.now() < pubDeadline) {
     await page.waitForTimeout(1000);
-    const body = await page.evaluate(() => document.body.textContent);
+    // Studio keeps the texts of all its messages hidden in the page: for "public" only the seen ones count.
+    const body = await page.evaluate(
+      // biome-ignore lint/performance/useDomNodeTextContent: hidden messages must not count
+      (all) => (all ? document.body.textContent : document.body.innerText),
+      Boolean(schedule),
+    );
     const done = schedule
       ? // The second text appears while Studio is still processing the video.
         /Veröffentlichungszeitpunkt festgelegt|Dein Video wird am .{5,60} auf .öffentlich. gestellt/
-      : /Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/;
+      : /Video veröffentlicht|Video wird verarbeitet|Video ist veröffentlicht|Video wurde veröffentlicht|Video gespeichert|Änderungen gespeichert/;
     if (done.test(body)) {
       confirmed = true;
       link = (await readLink()) ?? videoFromText(body) ?? link;
@@ -462,16 +490,24 @@ try {
       process.exitCode = 1;
     }
   } else {
+    const oembedUrl = `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`;
+    let oembedRes = await fetch(oembedUrl);
+    // YouTube needs up to some minutes until everybody can see a new video.
+    for (let i = 0; i < 18 && meta.visibility === 'public' && !oembedRes.ok; i++) {
+      await page.waitForTimeout(10000);
+      oembedRes = await fetch(oembedUrl);
+    }
+    if (meta.visibility === 'public' && !oembedRes.ok) {
+      console.error(`[verify] NOT PUBLIC (${oembedRes.status}), check Studio: ${cleanUrl}`);
+      process.exitCode = 1;
+    }
     // Studio's closing notice counts as an open upload and would block the next channel switch.
     await page
       .getByRole('button', { name: 'Schließen' })
       .filter({ visible: true })
       .last()
-      .click({ timeout: 5000 })
+      .click({ timeout: 15000 })
       .catch(() => console.log('[publish] closing notice still open; close it in Studio'));
-    const oembedRes = await fetch(
-      `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`,
-    );
     if (oembedRes.ok) {
       const oembed = await oembedRes.json();
       oembedTitle = oembed.title;

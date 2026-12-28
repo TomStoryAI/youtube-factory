@@ -1,7 +1,11 @@
 // Draws a baked duel, any picture at any time, on one flat canvas.
 import { recorder } from '../race/encode.js';
 import { catdog } from './catdog.js';
+import { cats } from './cats.js';
+import { cups } from './cups.js';
+import { floor } from './floor.js';
 import { monsters } from './monsters.js';
+import { planet } from './planet.js';
 
 const show = await (await fetch('/show.json')).json();
 const canvas = document.createElement('canvas');
@@ -9,7 +13,7 @@ const canvas = document.createElement('canvas');
 canvas.style.height = '100vh';
 document.body.append(canvas);
 const c = canvas.getContext('2d', { alpha: false });
-const paint = { monsters, catdog }[show.id](show, c);
+const paint = { monsters, catdog, cats, planet, cups, floor }[show.id](show, c);
 
 function picture(t) {
   c.setTransform(1, 0, 0, 1, 0, 0);
