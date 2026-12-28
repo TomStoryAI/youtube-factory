@@ -4,7 +4,9 @@
 
 **Release** 022 „5 Cat Taps. 50,000 km/h. One Tiny Paw.“ ist öffentlich: https://www.youtube.com/shorts/SVyFYj3q02w (oEmbed 200), Vorschaubild
 und Playlist „One Very Bossy Cat“ gesetzt. Zweiter Film am selben Tag, auf ausdrückliche Anweisung des Menschen (`--second`).
-TikTok: https://www.tiktok.com/@clankerstudio/video/7724397328659942678 (oEmbed 200). Instagram fehlt noch, das Konto war abgemeldet.
+TikTok: https://www.tiktok.com/@clankerstudio/video/7724397328659942678 (oEmbed 200). Instagram: https://www.instagram.com/aiclankerstudio/reel/Dhf-Rptx38d/ (HTTP 200).
+
+**Update** Das Katzen-Profilbild steht jetzt auch auf TikTok und Instagram, wie auf YouTube.
 
 **Update** Folge 022 „5 Cat Taps. 50,000 km/h. One Tiny Paw.“ ist gebaut: erste zweite Figur des Kanals, ein Hamster. Der Rat
 strich die Pause vor der Drehung, der Mensch wollte zwei Tempos mehr und leiseren Ton. Bauweise: [Hamsterrad](/wheel.md).

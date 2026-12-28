@@ -25,7 +25,8 @@ Zuerst genutzt bei Clanker Studio (@aiclankerstudio) und Deep Build Lab (@deepbu
 - **Anzeigename:** Steht nach der Anmeldung auf dem echten Namen des Menschen. Sofort auf den Kanalnamen ändern
   (`accountscenter.instagram.com`, Profil, Name). Nur zwei Änderungen in 14 Tagen.
 - **Creator-Konto** (`/accounts/convert_to_professional_account/`, „Digital Creator“) ist für das Planen nötig.
-- **Profilbild:** nach dem Hochladen auf der Profilseite prüfen, der erste Versuch ging still verloren.
+- **Profilbild:** nach dem Hochladen auf der Profilseite prüfen, der erste Versuch ging still verloren. Über den
+  Knopf „Foto ändern“ und dann „Foto hochladen“ klappt es (28.12.2026).
 
 ## Sofort posten
 

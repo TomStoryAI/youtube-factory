@@ -58,6 +58,8 @@ eigenen „Zeitplan“. TikTok veröffentlicht selbst, der Computer darf aus sei
 - **Login-Tool nicht abbrechen:** Das beendet auch das Chrome-Fenster, das es gestartet hat, samt fremder Tabs.
 - **Zwei Sessions in einem Fenster:** Der andere Tab kann den Fokus nehmen, dann bleibt die Beschreibung leer.
   Das Tool holt seinen Tab nach vorn und versucht es bis zu viermal.
+- **Profilbild:** „Profil bearbeiten“, Datei wählen, „Anwenden“, „Speichern“. Das neue Bild erscheint erst nach etwa einer Minute; nicht gleich
+  noch einmal hochladen (28.12.2026).
 - **Profil:** Biografie höchstens 80 Zeichen; der Anzeigename ist nach einer Änderung 7 Tage gesperrt.
 
 - **Web-Registrierung blockiert:** Nach dem Geburtsdatum verlangt TikTok
