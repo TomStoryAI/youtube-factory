@@ -509,7 +509,9 @@ function text(
   g.lineJoin = 'round';
   g.font = `900 ${size}px "Arial Black", Arial`;
   g.translate(x, y);
-  const fit = Math.min(1, widest / g.measureText(words).width) * (1 + pop);
+  const wide = g.measureText(words).width;
+  // It never leaves the picture, not even while it pops up.
+  const fit = Math.min(Math.min(1, widest / wide) * (1 + pop), 1040 / wide);
   g.scale(fit, fit);
   g.shadowColor = 'rgba(0,0,0,.45)';
   g.shadowBlur = 22;

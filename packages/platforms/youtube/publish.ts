@@ -144,19 +144,40 @@ export async function translate(
 ): Promise<string[]> {
   checkLocalizations(localizations);
   const headers = jsonHeaders(token);
-  const now = await answer<{ items?: { localizations?: Localizations }[] }>(
-    await fetchImpl(`${API}/videos?part=localizations&id=${encodeURIComponent(videoId)}`, {
+  type Snippet = {
+    title: string;
+    description?: string;
+    tags?: string[];
+    categoryId: string;
+    defaultLanguage?: string;
+    defaultAudioLanguage?: string;
+  };
+  const now = await answer<{ items?: { snippet: Snippet; localizations?: Localizations }[] }>(
+    await fetchImpl(`${API}/videos?part=snippet,localizations&id=${encodeURIComponent(videoId)}`, {
       headers,
     }),
   );
-  if (!now.items?.[0]) throw new Error(`video ${videoId} not found`);
+  const film = now.items?.[0];
+  if (!film) throw new Error(`video ${videoId} not found`);
   // An update replaces the whole list, so what is there already goes back in.
-  const all = { ...now.items[0].localizations, ...localizations };
+  const all = { ...film.localizations, ...localizations };
+  const { title, description, tags, categoryId, defaultLanguage, defaultAudioLanguage } =
+    film.snippet;
+  // YouTube answers "en" even where no language was ever set, and then refuses translations. So it is always sent, together with
+  // the film's own texts, because an update clears what it does not name.
+  const snippet = {
+    title,
+    description: description ?? '',
+    tags: tags ?? [],
+    categoryId,
+    defaultLanguage: defaultLanguage ?? 'en',
+    defaultAudioLanguage: defaultAudioLanguage ?? 'en',
+  };
   await answer(
-    await fetchImpl(`${API}/videos?part=localizations`, {
+    await fetchImpl(`${API}/videos?part=snippet,localizations`, {
       method: 'PUT',
       headers,
-      body: JSON.stringify({ id: videoId, localizations: all }),
+      body: JSON.stringify({ id: videoId, snippet, localizations: all }),
     }),
   );
   return Object.keys(all);
@@ -184,20 +205,24 @@ export async function fillPlaylist(
   const mine = await answer<{ items?: { id: string; snippet: { title: string } }[] }>(
     await fetchImpl(`${API}/playlists?part=snippet&mine=true&maxResults=50`, { headers }),
   );
+  const known = mine.items?.find((p) => p.snippet.title === title)?.id;
   const id =
-    mine.items?.find((p) => p.snippet.title === title)?.id ??
+    known ??
     (
       await post('playlists?part=snippet,status', {
         snippet: { title, description, defaultLanguage: 'en' },
         status: { privacyStatus: 'public' },
       })
     ).id;
-  const there = await answer<{ items?: { contentDetails: { videoId: string } }[] }>(
-    await fetchImpl(
-      `${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(id)}`,
-      { headers },
-    ),
-  );
+  // YouTube answers 404 when a list created a moment ago is asked for its films.
+  const there = known
+    ? await answer<{ items?: { contentDetails: { videoId: string } }[] }>(
+        await fetchImpl(
+          `${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(known)}`,
+          { headers },
+        ),
+      )
+    : {};
   const have = new Set(there.items?.map((i) => i.contentDetails.videoId));
   const missing = videoIds.filter((v) => !have.has(v));
   for (const videoId of missing)
@@ -207,13 +232,18 @@ export async function fillPlaylist(
   return { id, added: missing.length };
 }
 
-/** Changes only the text of the About section. Returns the text that was there before. */
+/** Changes only the text of the About section, and the keywords if there are any. Returns the text that was there before. */
 export async function setDescription(
   fetchImpl: FetchLike,
   token: string,
   channelId: string,
   description: string,
+  words: string[] = [],
 ): Promise<string> {
+  // YouTube wants one line, with quotes around keywords of several words, and allows 500 characters.
+  const keywords = words.map((w) => (w.includes(' ') ? `"${w}"` : w)).join(' ');
+  if (keywords.length > 500)
+    throw new Error(`keywords: ${keywords.length} characters, 500 allowed`);
   const headers = jsonHeaders(token);
   type Channel = { id: string; brandingSettings: { channel: Record<string, unknown> } };
   const now = await answer<{ items?: Channel[] }>(
@@ -230,7 +260,9 @@ export async function setDescription(
       headers,
       body: JSON.stringify({
         id: channelId,
-        brandingSettings: { channel: { ...channel, description } },
+        brandingSettings: {
+          channel: { ...channel, description, ...(keywords ? { keywords } : {}) },
+        },
       }),
     }),
   );

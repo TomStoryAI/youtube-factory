@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Release** 021 „ChatGPT vs Gemini vs Claude vs One Angry Cat“ ist öffentlich: https://www.youtube.com/shorts/mruq9g21anM (oEmbed 200),
+als erster Film mit übersetzten Titeln. Dazu zwei Playlists („AI vs AI: Same Task, No Mercy“, „One Very Bossy Cat“) und neuer Kanaltext.
+
 **Update** Folge 021 „3 AIs vs 1 Cat“ ist gebaut: ChatGPT, Gemini und Claude schützen eine Vase mit je 10 Steinen. Der Test rechnet jetzt in
 Node mit Rapier, ohne Blender. Der Rat sah den ersten Schnitt; danach wurde der Anfang kürzer und der achte Hieb schwerer. Bauweise:
 [Rette die Vase](/vase.md).

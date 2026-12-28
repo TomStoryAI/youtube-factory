@@ -1,7 +1,7 @@
 /**
  * Publishes a finished episode through YouTube's official API. Runs in the channel folder:
  *   npm run episode:release -- <id> [--check] [--second]
- *   npm run episode:release -- --about      puts "description" of channel.json on the channel page
+ *   npm run episode:release -- --about      puts "description" and "keywords" of channel.json on the channel page
  *   npm run episode:release -- <id> --titles   adds the "localizations" of upload.json to a film that is up
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
@@ -58,9 +58,12 @@ async function main(): Promise<void> {
   };
 
   if (values.about) {
-    const text = (channel.config as { description?: string }).description;
+    const { description: text, keywords } = channel.config as {
+      description?: string;
+      keywords?: string[];
+    };
     if (!text) throw new Error('channel.json has no description');
-    const before = await setDescription(fetch, await login(), channelId, text);
+    const before = await setDescription(fetch, await login(), channelId, text, keywords);
     console.log(`before: ${before}\nnow:    ${text}`);
     return;
   }

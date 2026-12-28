@@ -108,7 +108,9 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
 
 - **Übersetzte Titel:** `localizations` in `work/upload.json` (Sprachkürzel, Titel, Text). Neue Filme gehen damit hoch, für fertige gibt es
   `npm run episode:release -- 018 019 --titles`. Zuerst für Filme, die ohne Sprache funktionieren.
-- **Serien als Playlists:** `playlists` in `channel.json`, dann `npm run episode:release -- --playlists`. Das Werkzeug ergänzt nur.
+- **Serien als Playlists:** `playlists` in `channel.json`, dann `npm run episode:release -- --playlists`. Das Werkzeug ergänzt nur. Kommt bei
+  einer neuen Liste ein Fehler 409, denselben Befehl nach einigen Sekunden noch einmal starten.
+- **Kanaltext und Suchwörter:** `description` und `keywords` in `channel.json`, dann `npm run episode:release -- --about`.
 - **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
 - **TikTok:** In Nutzungsbedingungen (Fassung ab 14.01.2027) und Community-Richtlinien steht kein Verbot, eigene Filme per Skript
   hochzuladen. Sparsam bleiben. **Instagram:** Bedingungen noch nicht gelesen, deshalb dort von Hand oder über Metas Schnittstelle.

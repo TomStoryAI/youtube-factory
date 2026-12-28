@@ -97,6 +97,17 @@ test('a new channel text keeps country and keywords', async () => {
   });
 });
 
+test('channel keywords go out in one line, phrases in quotes', async () => {
+  let sent = '';
+  const api = async (_url: string, init?: RequestInit) => {
+    if (init?.method === 'PUT') sent = String(init.body);
+    return json({ items: [{ id: 'UC1', brandingSettings: { channel: {} } }] });
+  };
+  await setDescription(api, 't', 'UC1', 'new', ['AI vs AI', 'cat']);
+  expect(JSON.parse(sent).brandingSettings.channel.keywords).toBe('"AI vs AI" cat');
+  await expect(setDescription(api, 't', 'UC1', 'new', ['x'.repeat(501)])).rejects.toThrow(/500/);
+});
+
 const es = { title: 'Gana la más lenta', description: 'Tres canicas.' };
 
 test('translated titles go out with the film, broken ones do not', async () => {
@@ -117,16 +128,17 @@ test('translated titles go out with the film, broken ones do not', async () => {
   expect(seen[0]).toContain('part=snippet,status,localizations');
 });
 
-test('translating a film keeps the languages it already has and touches nothing else', async () => {
+test('translating a film keeps the languages it already has', async () => {
   const sent: { url: string; body: unknown }[] = [];
   const api = async (url: string, init?: RequestInit) => {
     if (init?.method === 'PUT') sent.push({ url, body: JSON.parse(String(init.body)) });
-    return json({ items: [{ localizations: { fr: { title: 'Lent', description: 'Trois.' } } }] });
+    const fr = { title: 'Lent', description: 'Trois.' };
+    return json({ items: [{ snippet: { defaultLanguage: 'en' }, localizations: { fr } }] });
   };
   expect(await translate(api, 't', 'vid', { es })).toEqual(['fr', 'es']);
   expect(sent).toHaveLength(1);
-  expect(sent[0]?.url).toMatch(/videos\?part=localizations$/);
-  expect(sent[0]?.body).toEqual({
+  expect(sent[0]?.url).toMatch(/videos\?part=snippet,localizations$/);
+  expect(sent[0]?.body).toMatchObject({
     id: 'vid',
     localizations: { fr: { title: 'Lent', description: 'Trois.' }, es },
   });
@@ -145,6 +157,8 @@ test('a playlist is created once and only gets the films it lacks', async () => 
           posts.push(JSON.parse(String(init.body)));
           return json({ id: 'new' });
         }
+        if (url.includes('/playlistItems') && !playlists.length)
+          return json({ error: { message: 'cannot be found' } }, { status: 404 });
         return url.includes('/playlistItems')
           ? json({ items: there.map((videoId) => ({ contentDetails: { videoId } })) })
           : json({ items: playlists });
@@ -163,4 +177,24 @@ test('a playlist is created once and only gets the films it lacks', async () => 
   expect(again.posts).toMatchObject([
     { snippet: { playlistId: 'old', resourceId: { videoId: 'b' } } },
   ]);
+});
+
+test('a film without a language gets one, and its own texts go back in', async () => {
+  let put: { url: string; body: unknown } | undefined;
+  const snippet = { title: 'Slowest wins', description: 'Marbles.', tags: ['a'], categoryId: '28' };
+  await translate(
+    async (url, init) => {
+      if (init?.method === 'PUT') put = { url, body: JSON.parse(String(init.body)) };
+      return json({ items: [{ snippet: { ...snippet, channelTitle: 'x' } }] });
+    },
+    't',
+    'vid',
+    { es },
+  );
+  expect(put?.url).toMatch(/part=snippet,localizations$/);
+  expect(put?.body).toEqual({
+    id: 'vid',
+    snippet: { ...snippet, defaultLanguage: 'en', defaultAudioLanguage: 'en' },
+    localizations: { es },
+  });
 });
