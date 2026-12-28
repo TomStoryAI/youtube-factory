@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Decision** [Geld verdienen](/geld-verdienen.md): Jeder Film ist eine Wette, `npm run loop` rechnet sie ab, ein Rat aus Gemini und
+ChatGPT prüft vorher. Rennen mit umgedrehter Regel haben Vorrang, lange Rennen und „Such dir eine Seite aus“ ruhen.
+
 **Update** [Geld verdienen](/geld-verdienen.md): Der Kommentar-Helfer ist jetzt ein Skript, das alle 30 Minuten läuft und Haiku in
 einem Rutsch antworten lässt.
 

@@ -14,7 +14,8 @@
     "analytics:connect": "tsx cli/analytics-connect.ts",
     "analytics": "tsx cli/analytics.ts",
     "boss": "tsx cli/boss.ts",
-    "comments:helper": "tsx cli/comments-helper.ts"
+    "comments:helper": "tsx cli/comments-helper.ts",
+    "loop": "tsx cli/loop.ts"
   },
   "dependencies": {
     "@youtube-factory/pipeline": "*",

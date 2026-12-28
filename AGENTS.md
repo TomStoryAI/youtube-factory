@@ -9,6 +9,11 @@ A production monorepo for producing, publishing and analysing YouTube Shorts acr
 channels (pumper-papst, wissens-walter, deepbuildlab) — built agent-first: specs → plans → TDD,
 a shared OKF wiki as long-term memory, skills, hooks and human approval gates.
 
+## Highest order: the manager
+
+Read `.claude/rules/manager.md` first, in every session: who you are here, the council of advisers, and the loop of bet, measure
+and decide. It covers every channel except `pysio` and `deepbuildlab`.
+
 ## Repo map
 
 ```text
@@ -33,6 +38,8 @@ npm run format         # Biome format --write
 npm run test           # hook tests + vitest in every workspace
 npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
 npm run animation      # animation engine per channel: table, or -- <channel> <engine> to change it
+npm run loop           # settles the bet of every film and prints the next orders
+npm run council -- f   # asks Gemini and ChatGPT the question in file f
 npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
 ```
 
@@ -64,7 +71,7 @@ The wiki is the repo's memory. Before reading code or long docs:
   ledgers, third-party snapshots or raw media; keep them local and gitignored.
 - Production has **human gates** (G1 script/look, G2 images, G3 voice, G4 cut, G5 upload). Stop
   and wait for an explicit human answer at each gate; never claim a stage passed without running
-  its command and reading the output.
+  its command and reading the output. On the channels of the manager (`.claude/rules/manager.md`) the manager decides at the gates.
 - Non-trivial changes: write or update a spec in `docs/superpowers/specs/` and a plan in
   `docs/superpowers/plans/`; implement test-first (`TDD`), keep `npm run check` green per commit.
 - Every channel renders 60 fps with the engine in its `animation.json`; scenes import `useCurrentFrame` from

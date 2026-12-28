@@ -23,6 +23,7 @@ import {
   runHelper,
   signedIn,
 } from '../comments/helper';
+import { record } from '../manager/loop';
 import { commentsVoiceFile } from '../paths';
 import { redactSecrets } from '../security/redact';
 import { ensureToken } from '../youtube/auth';
@@ -90,6 +91,18 @@ async function main(): Promise<void> {
       const videos = await client.getVideos(
         token,
         await client.getUploadsVideoIds(token, channelId),
+      );
+      // The same answer holds the views: every round draws the curve of every film a bit further.
+      record(
+        join(FACTORY_ROOT, '.cache', 'loop', 'views.jsonl'),
+        videos.map((v) => ({
+          id: v.videoId,
+          channel: channels.find((c) => c.config.youtube?.channelId === channelId)?.slug ?? '',
+          published: v.publishedAt,
+          title: v.title,
+          views: v.viewCount,
+        })),
+        new Date(),
       );
       return videos.reduce((sum, video) => sum + video.commentCount, 0);
     },

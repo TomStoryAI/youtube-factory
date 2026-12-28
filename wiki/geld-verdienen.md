@@ -39,11 +39,17 @@ Agenten. Stand jederzeit: `npm run analytics`, dann `npm run boss`.
 
 ## Der Weg
 
-1. **Lange Filme sind das Produkt**, 8 Minuten und mehr. Shorts sind die Werbung dafür.
-2. **Murmelrennen zuerst.** Unser einziger Ausreißer war ein Murmelrennen, und lange Länder-Rennen kleiner Kanäle laufen im
-   Trend-Check stark. Gebaut wird mit der [Rennmaschine](../channels/renderbots/docs/wiki/race.md).
-3. **Ein Film gilt nach einem Tag als messbar.** Neue Kanäle bekommen ein erstes Testpublikum. Wer es bei drei Filmen nie
-   füllt, hört auf; wer weit darüber hinausgeht, bekommt mehr Filme.
+Wer hier entscheidet und wie, steht in `.claude/rules/manager.md`. Der Kreislauf ist **Wette, Film, Messen, Entscheiden**:
+
+1. **Wette vor dem Bau:** `work/bet.json` nennt Idee, Zutaten (`levers`) und das Ziel an Views nach 24 Stunden.
+2. **Rat fragen:** `npm run council` legt Gemini und ChatGPT dieselbe Frage vor. ChatGPT spricht über die Codex-Anmeldung des
+   Menschen (`codex login`).
+3. **Messen:** Der Kommentar-Helfer schreibt alle 30 Minuten die Views jedes Films mit. `npm run loop` zeigt die Kurven, rechnet die
+   Wetten ab, vergleicht die Zutaten und nennt den nächsten Auftrag.
+4. **Verdoppeln oder streichen:** Ein Gewinner bekommt sofort einen Verwandten. Eine Zutat gilt erst nach drei Filmen als bewiesen.
+
+**Entscheidung vom 28.12.2026:** Vorrang haben Rennen mit umgedrehter Regel („der Letzte gewinnt“), denn so entstand der einzige
+Ausreißer. „Such dir eine Seite aus“ und die langen Rennen ruhen: Die einen enden alle bei rund 1.000 Views, die anderen sah niemand.
 
 ## Was wir gelernt haben (Stand 28.12.2026)
 

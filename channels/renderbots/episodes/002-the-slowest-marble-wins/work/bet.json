@@ -1,0 +1,8 @@
+{
+  "idea": "The rule is turned around: the slowest marble wins, so every second of waiting is exciting",
+  "levers": [
+    "ai-duel",
+    "marbles",
+    "rule-flip"
+  ]
+}

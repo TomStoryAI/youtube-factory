@@ -4,7 +4,8 @@
 
 ## Claude Code specifics
 
-- Rules live in `.claude/rules/` (`channels.md`, `factory.md`, `git-push.md`, `secrets.md`,
+- `.claude/rules/manager.md` has no path scope on purpose: the owner's highest order loads in every session.
+- Rules live in `.claude/rules/` (`channels.md`, `factory.md`, `git-push.md`, `manager.md`, `secrets.md`,
   `wiki.md`); they are loaded by path scope.
 - Project skills: `episode-factory` (channel-neutral episode production with gates G1–G5),
   `stupid-what-if-episode` (drawn comedy episodes written as data, no animation code),
