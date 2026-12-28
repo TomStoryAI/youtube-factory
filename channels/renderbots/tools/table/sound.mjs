@@ -11,7 +11,7 @@ const rand = () => {
 };
 
 /** Noise between two filters; both may move with time (0 to 1). */
-const wind = (seconds, high, low, curve) => {
+export const wind = (seconds, high, low, curve) => {
   let [a, b, c] = [0, 0, 0];
   return shape(seconds, (t) => {
     const u = t / seconds;
@@ -21,7 +21,7 @@ const wind = (seconds, high, low, curve) => {
     return (b - c) * curve(u, t);
   });
 };
-const partials = (seconds, list, decay) =>
+export const partials = (seconds, list, decay) =>
   shape(
     seconds,
     (t) =>
@@ -30,7 +30,7 @@ const partials = (seconds, list, decay) =>
         0,
       ) * Math.min(1, t * 3000),
   );
-const thud = (f, seconds, dirt = 0.4) => {
+export const thud = (f, seconds, dirt = 0.4) => {
   let low = 0;
   return shape(seconds, (t) => {
     low += (noise() - low) * 0.08;
@@ -44,7 +44,7 @@ const thud = (f, seconds, dirt = 0.4) => {
     );
   });
 };
-const wood = (f, seconds = 0.25) =>
+export const wood = (f, seconds = 0.25) =>
   partials(
     seconds,
     [
@@ -55,7 +55,7 @@ const wood = (f, seconds = 0.25) =>
     ],
     7 / seconds,
   );
-const slide = (from, to, seconds, curve = 1) => {
+export const slide = (from, to, seconds, curve = 1) => {
   let p = 0;
   return shape(seconds, (t) => {
     const u = t / seconds;

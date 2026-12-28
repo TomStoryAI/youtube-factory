@@ -17,5 +17,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Duellmaschine](duel.md) - Kurze Duelle von oben: Monster auf dem Teller, Katze gegen Hund in Ringen
 * [Domino-Film und Qualitätsmaßstab](domino.md) - Licht, Fell, Stadt und Ton von Folge 018; was Gemini an den älteren Filmen bemängelt hat
 * [Tisch-Film mit der starrenden Katze](table.md) - Folge 019: sitzende Katze, schrumpfende Welten, Scherben und die Riesen-Schleife
+* [Rennen „Der Letzte gewinnt“](last.md) - Folge 020: Kamera mit Licht als eigenes Teil, Brett mit fünf Bahnen, Silvesteruhr
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

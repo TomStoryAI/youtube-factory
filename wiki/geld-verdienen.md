@@ -42,8 +42,8 @@ Agenten. Stand jederzeit: `npm run analytics`, dann `npm run boss`.
 Wer hier entscheidet und wie, steht in `.claude/rules/manager.md`. Der Kreislauf ist **Wette, Film, Messen, Entscheiden**:
 
 1. **Wette vor dem Bau:** `work/bet.json` nennt Idee, Zutaten (`levers`) und das Ziel an Views nach 24 Stunden.
-2. **Rat fragen:** `npm run council` legt Gemini und ChatGPT dieselbe Frage vor. ChatGPT spricht über die Codex-Anmeldung des
-   Menschen (`codex login`).
+2. **Rat fragen:** `npm run council` legt Gemini und ChatGPT dieselbe Frage vor. Beide antworten im gemeinsamen Chrome;
+   dafür muss der Mensch dort einmal bei chatgpt.com angemeldet sein. Ersatzweg ist `codex login`.
 3. **Messen:** Der Kommentar-Helfer schreibt alle 30 Minuten die Views jedes Films mit. `npm run loop` zeigt die Kurven, rechnet die
    Wetten ab, vergleicht die Zutaten und nennt den nächsten Auftrag.
 4. **Verdoppeln oder streichen:** Ein Gewinner bekommt sofort einen Verwandten. Eine Zutat gilt erst nach drei Filmen als bewiesen.

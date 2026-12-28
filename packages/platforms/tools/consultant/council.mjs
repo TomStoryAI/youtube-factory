@@ -2,8 +2,8 @@
 /**
  * The council: Gemini and ChatGPT get the same question, without seeing each other, and may then attack each other.
  *   npm run council -- <prompt.txt> [--file film.mp4] [--debate] [--chat <Gemini chat address>]
- * Gemini watches the film with sound. ChatGPT gets one sheet of pictures from it. ChatGPT speaks through the owner's Codex
- * login; when that has run out, the owner runs `codex login`. Everything here goes to Google and OpenAI: no secrets,
+ * Gemini watches the film with sound. ChatGPT gets one sheet of pictures from it. ChatGPT speaks in the shared Chrome;
+ * if nobody is signed in there, through the owner's Codex login. Everything here goes to Google and OpenAI: no secrets,
  * nothing personal. Every session is kept in .cache/council/. The manager decides, the council only advises.
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -18,6 +18,8 @@ const KEEP = join(import.meta.dirname, '..', '..', '.cache', 'council');
 export function reason(name, stderr) {
   if (/log ?out and sign in|not logged in|401 Unauthorized/i.test(stderr))
     return `${name} is signed out; the owner has to run: codex login`;
+  if (/signed out in the shared Chrome/.test(stderr))
+    return `${name} is signed out; the owner has to sign in at chatgpt.com in the factory's Chrome`;
   return `${name} gave no answer: ${/^(?:Error|ERROR):? (.{1,160})/m.exec(stderr)?.[1] ?? 'unknown reason'}`;
 }
 
@@ -89,6 +91,21 @@ function sheet(film, folder) {
   return file;
 }
 
+/** A small copy: the full film takes too long to hand over to the browser. */
+function small(film, folder) {
+  const file = join(folder, 'film.mp4');
+  const video = ['-vf', 'scale=720:-2', '-c:v', 'libx264', '-crf', '25', '-preset', 'fast'];
+  const audio = ['-c:a', 'aac', '-b:a', '160k'];
+  const { status } = spawnSync('ffmpeg', [
+    ...['-y', '-v', 'error', '-i', film],
+    ...video,
+    ...audio,
+    file,
+  ]);
+  if (status !== 0) throw new Error('ffmpeg could not make the small copy');
+  return file;
+}
+
 async function gemini(prompt, { folder, file, chat }) {
   const ask = join(folder, 'gemini.txt');
   writeFileSync(ask, prompt);
@@ -102,7 +119,23 @@ async function gemini(prompt, { folder, file, chat }) {
   return { name: 'Gemini', text: text.trim(), chat: address };
 }
 
+const seen = (picture) =>
+  picture
+    ? 'The picture shows the film in 24 stills, left to right, top to bottom; you cannot hear it. '
+    : '';
+
 async function chatgpt(prompt, { folder, picture }) {
+  const ask = join(folder, 'chatgpt-question.txt');
+  writeFileSync(ask, `${seen(picture)}${prompt}`);
+  const args = [join(import.meta.dirname, 'chatgpt.mjs'), ask];
+  if (picture) args.push('--file', picture);
+  const { ok, out, err } = await run(process.execPath, args, '', 420_000);
+  if (ok && out.trim()) return { name: 'ChatGPT', text: out.trim() };
+  const other = await codex(prompt, { folder, picture });
+  return other.text ? other : { name: 'ChatGPT', error: reason('ChatGPT', err) };
+}
+
+async function codex(prompt, { folder, picture }) {
   // An empty folder and read-only: it is asked for an opinion, not for work on this computer.
   const empty = mkdtempSync(join(tmpdir(), 'council-'));
   const answer = join(folder, 'chatgpt.txt');
@@ -121,7 +154,7 @@ async function chatgpt(prompt, { folder, picture }) {
     ...(picture ? ['-i', picture] : []),
     '-',
   ];
-  const text = `Answer from your own judgement, without running commands or reading files.${picture ? ' The picture shows the film in 24 stills, left to right, top to bottom; you cannot hear it.' : ''}\n\n${prompt}`;
+  const text = `Answer from your own judgement, without running commands or reading files. ${seen(picture)}\n\n${prompt}`;
   const { ok, err } = await run(process.env.CODEX_CLI_PATH ?? 'codex', args, text, 240_000);
   rmSync(empty, { recursive: true, force: true });
   if (!ok || !existsSync(answer)) return { name: 'ChatGPT', error: reason('ChatGPT', err) };
@@ -150,7 +183,7 @@ async function main() {
 
   const picture = file && sheet(file, folder);
   const first = await Promise.all([
-    gemini(prompt, { folder, file, chat: values.chat }),
+    gemini(prompt, { folder, file: file && small(file, folder), chat: values.chat }),
     chatgpt(prompt, { folder, picture }),
   ]);
   const parts = [`# Question\n\n${prompt}`];

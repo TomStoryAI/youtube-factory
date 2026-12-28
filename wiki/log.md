@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Update** [Geld verdienen](/geld-verdienen.md): Der Rat fragt ChatGPT jetzt im gemeinsamen Chrome; Gemini bekommt eine kleine Kopie des
+Films, weil große Dateien beim Übergeben abbrachen.
+
 **Decision** [Geld verdienen](/geld-verdienen.md): Jeder Film ist eine Wette, `npm run loop` rechnet sie ab, ein Rat aus Gemini und
 ChatGPT prüft vorher. Rennen mit umgedrehter Regel haben Vorrang, lange Rennen und „Such dir eine Seite aus“ ruhen.
 

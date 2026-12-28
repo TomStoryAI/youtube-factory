@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Release** 020 „The LAST Ball Into 2027 Wins“ ist öffentlich: https://www.youtube.com/shorts/c6IjkhBcTAc (oEmbed 200). Der Rat wählte
+die Idee und sah zwei Fassungen: zwei tote Sekunden fielen weg, die Texte wurden klarer. Bauweise: [Der Letzte gewinnt](/last.md).
+
 **Release** 019 „My Cat Broke Everything. Even Earth.“ ist öffentlich: https://www.youtube.com/shorts/4ENSJ5u3Nhw (oEmbed 200).
 Gemini hat den Film vor der Veröffentlichung mit Ton gesehen; danach wurde das Warten vor der Erde kürzer. Bauweise: [Tisch-Film](/table.md).
 

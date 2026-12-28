@@ -7,12 +7,13 @@ const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const near = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a)));
 const egg = (sx, sy, sz, n = 64) =>
   new THREE.SphereGeometry(1, n, Math.round(n * 0.7)).scale(sx, sy, sz);
-// Whole breaths fit into the film, so that it can start again.
-const BREATH = (Math.PI * 2) / SECONDS;
 const SIZE = 14.5;
 const PLACE = v(-0.34, 0, -0.92);
 
-export function sittingCat() {
+/** `seconds`: length of the film, for breaths that fit into it. */
+export function sittingCat(seconds = SECONDS) {
+  // Whole breaths fit into the film, so that it can start again.
+  const BREATH = (Math.PI * 2) / seconds;
   const all = new THREE.Group();
   const stripes = (p) =>
     ORANGE.clone().lerp(STRIPE, near(0.1, 0.7, Math.sin(p.y * 17 + Math.sin(p.x * 6) * 1.3)) * 0.8);
