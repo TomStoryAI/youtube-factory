@@ -4,6 +4,18 @@
   "handle": "@clankerstudio",
   "bio": "AI vs AI. Physics decides. The cat ruins it. Unofficial tests.",
   "description": "Same task. Different AIs. No practice runs. No mercy.\n\nClaude, DeepSeek and other AI models build bridges, towers and marble runs. A physics simulation decides who embarrasses themselves. We never touch the result, even when the biggest AI loses. Especially then.\n\nThen there is the cat. It has no interest in engineering, physics or keeping things intact.\n\nEvery film is its own 3D experiment or its own disaster, made with code and AI tools, and labelled that way. Small studio. Large damage.\n\nUnofficial: not affiliated with OpenAI, Google, Anthropic, DeepSeek, Sculta or Blender.",
+  "playlists": [
+    {
+      "title": "AI vs AI: Same Task, No Mercy",
+      "description": "ChatGPT, Claude, Gemini, DeepSeek and others get the same task. A physics simulation decides. Made with code and AI tools, unofficial.",
+      "episodes": ["021", "002", "005", "003", "004", "001"]
+    },
+    {
+      "title": "One Very Bossy Cat",
+      "description": "It has no interest in engineering, physics or keeping things intact. Made with code and AI tools.",
+      "episodes": ["018", "021", "019", "020", "014", "015", "016", "012"]
+    }
+  ],
   "cdpPort": 9233,
   "commentHelper": "watch",
   "youtube": {

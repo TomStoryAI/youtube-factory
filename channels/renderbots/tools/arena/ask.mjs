@@ -50,7 +50,7 @@ function ask(model) {
     const shell = ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', LAUNCHER];
     const child = other
       ? spawn('powershell.exe', [...shell, ...args], { cwd, env, windowsHide: true })
-      : spawn('claude', args, { cwd, env, windowsHide: true });
+      : spawn(process.env.CLAUDE_CLI_PATH ?? 'claude', args, { cwd, env, windowsHide: true });
     let stdout = '';
     let stderr = '';
     // The launcher starts a second program, so the whole family is stopped.

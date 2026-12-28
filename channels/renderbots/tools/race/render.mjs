@@ -23,16 +23,17 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 <script type="module" src="/film.js"></script>`;
 
-/** Only the scripts of the film's folder, of this folder, of the domino and table films and Three.js can be read. */
+/** Only the scripts of the film's folder, of this folder, of the domino, table and last films and Three.js can be read. */
 export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const [, name, inside] = /^\/(three|race|domino|table)\/(.*)$/.exec(path) ?? [];
+  const [, name, inside] = /^\/(three|race|domino|table|last)\/(.*)$/.exec(path) ?? [];
   const root =
     {
       three,
       race: here,
       domino: resolve(here, '..', 'domino'),
       table: resolve(here, '..', 'table'),
+      last: resolve(here, '..', 'last'),
     }[name] ?? folder;
   const rest = name ? inside : path.slice(1);
   const file = resolve(root, rest);

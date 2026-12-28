@@ -2,6 +2,10 @@
 
 ## 2026-12-28
 
+**Update** Folge 021 „3 AIs vs 1 Cat“ ist gebaut: ChatGPT, Gemini und Claude schützen eine Vase mit je 10 Steinen. Der Test rechnet jetzt in
+Node mit Rapier, ohne Blender. Der Rat sah den ersten Schnitt; danach wurde der Anfang kürzer und der achte Hieb schwerer. Bauweise:
+[Rette die Vase](/vase.md).
+
 **Release** 020 „The LAST Ball Into 2027 Wins“ ist öffentlich: https://www.youtube.com/shorts/c6IjkhBcTAc (oEmbed 200). Der Rat wählte
 die Idee und sah zwei Fassungen: zwei tote Sekunden fielen weg, die Texte wurden klarer. Bauweise: [Der Letzte gewinnt](/last.md).
 

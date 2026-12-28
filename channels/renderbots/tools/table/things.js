@@ -577,7 +577,7 @@ function earth() {
 }
 
 /** The table itself: legs, apron and a top with real grain. Also as the planks it ends as. */
-const WOOD = () => {
+export const WOOD = () => {
   const m = std('#fff', { roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 });
   m.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader
