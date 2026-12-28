@@ -1,6 +1,7 @@
 /** The kitten sitting on its table, staring. Built once per size of the world. */
 import * as THREE from 'three';
 import { furry, head, makeCat, ORANGE, STRIPE, WHITE } from '/domino/cat.js';
+import { foreleg } from './leg.js';
 import { SECONDS } from './model.mjs';
 
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -9,6 +10,8 @@ const egg = (sx, sy, sz, n = 64) =>
   new THREE.SphereGeometry(1, n, Math.round(n * 0.7)).scale(sx, sy, sz);
 const SIZE = 14.5;
 const PLACE = v(-0.34, 0, -0.92);
+/** The elbow goes outwards; the further the paw crosses the chest, the more it goes to the front. */
+const elbowSide = (x) => v(0.8 - 0.6 * near(0.2, -0.5, x), 0.3, 0.55 + 0.75 * near(0.2, -0.5, x));
 
 /** `seconds`: length of the film, for breaths that fit into it. */
 export function sittingCat(seconds = SECONDS) {
@@ -20,7 +23,7 @@ export function sittingCat(seconds = SECONDS) {
   const fur = { long: 0.075, dense: 78, layers: 20 };
   const chest = furry(
     egg(0.43, 0.66, 0.4, 96),
-    (p) => stripes(p).lerp(WHITE, near(0.1, 0.24, p.z) * (1 - near(0.2, 0.36, Math.abs(p.x)))),
+    (p) => stripes(p).lerp(WHITE, near(0.1, 0.24, p.z) * (1 - near(0.13, 0.25, Math.abs(p.x)))),
     fur,
   );
   chest.position.set(0, 0.62, -0.05);
@@ -39,13 +42,8 @@ export function sittingCat(seconds = SECONDS) {
     all.add(thigh, foot);
   }
   // The leg it sits on.
-  const leg = furry(
-    new THREE.CylinderGeometry(0.115, 0.14, 0.78, 40, 30, true),
-    () => WHITE.clone(),
-    { long: 0.03, dense: 150, layers: 14, root: 0.66 },
-  );
-  leg.position.set(-0.17, 0.44, 0.33);
-  leg.rotation.x = -0.12;
+  const leg = foreleg(0.72);
+  leg.reach(v(-0.25, 0.82, 0.09), v(-0.17, 0.1, 0.41), v(-0.5, 0, 0.6));
   const sole = furry(egg(0.155, 0.1, 0.19, 40), () => WHITE.clone(), {
     long: 0.03,
     dense: 150,
@@ -53,7 +51,7 @@ export function sittingCat(seconds = SECONDS) {
     root: 0.7,
   });
   sole.position.set(-0.17, 0.09, 0.43);
-  all.add(leg, sole);
+  all.add(leg.group, sole);
   const tail = new THREE.Group();
   tail.add(
     furry(
@@ -96,11 +94,13 @@ export function sittingCat(seconds = SECONDS) {
   });
   all.position.copy(PLACE);
 
-  const { paw, arm } = makeCat();
+  const { paw } = makeCat();
+  const arm = foreleg();
   const holder = new THREE.Group();
-  holder.add(all, paw, arm);
-  const shoulder = v(PLACE.x + 0.3, 0.72, PLACE.z + 0.28);
-  const thick = 30;
+  holder.add(all, paw, arm.group);
+  // Inside the chest, so that the leg grows out of the body.
+  const shoulder = v(PLACE.x + 0.25, 0.82, PLACE.z + 0.09);
+  const thick = 25;
 
   /**
    * at: place of the paw; look: where the head turns (right, up); lid: 0 wide open, 1 shut; claw: 0 to 1 pressing.
@@ -108,15 +108,14 @@ export function sittingCat(seconds = SECONDS) {
   function pose({ at, press, look = [0, 0], tilt = 0, lid = 0.35, t = 0, bob = 0 }) {
     paw.scale.setScalar(thick);
     paw.position.set(...at);
-    paw.rotation.set(0.25 + 0.25 * press, 0.25, 0, 'YXZ');
+    // The toes point where the lower leg points.
+    const yaw = Math.atan2(at[0] - shoulder.x, at[2] - shoulder.z);
+    paw.rotation.set(0.25 + 0.25 * press, 0.85 * yaw, 0, 'YXZ');
     const wrist = v(0, 0.0012, -0.004)
       .multiplyScalar(thick)
       .applyEuler(paw.rotation)
       .add(paw.position);
-    const far = wrist.distanceTo(shoulder);
-    arm.position.copy(wrist);
-    arm.scale.set(thick * 0.86, thick * 0.86, far);
-    arm.quaternion.setFromUnitVectors(v(0, 0, 1), wrist.clone().sub(shoulder).normalize());
+    arm.reach(shoulder, wrist, elbowSide(at[0]));
     neck.rotation.set(-look[1], look[0], tilt, 'YXZ');
     neck.position.y = 1.42 + bob + 0.008 * Math.sin(t * BREATH * 8);
     chest.scale.setScalar(1 + 0.008 * Math.sin(t * BREATH * 8));

@@ -5,6 +5,7 @@ import { hash } from '/domino/city.js';
 import { lens, stage } from '/last/lens.js';
 import { recorder } from '/race/encode.js';
 import { sittingCat } from '/table/cat.js';
+import { foreleg } from '/table/leg.js';
 import { FLOOR } from '/table/model.mjs';
 import { WOOD } from '/table/things.js';
 import { kitchen } from '/table/worlds.js';
@@ -94,8 +95,9 @@ cat.holder.scale.set(-CAT, CAT, CAT);
 cat.holder.position.set(-1.9, 0, 0.6);
 scene.add(cat.holder);
 /** The paw of the strips comes from the left, its shoulder is out of the picture. */
-const { paw, arm } = makeCat();
-scene.add(paw, arm);
+const { paw } = makeCat();
+const arm = foreleg(2.4, 0.84);
+scene.add(paw, arm.group);
 
 function vaseMaterial() {
   const c = document.createElement('canvas');
@@ -288,15 +290,15 @@ const mixed = ([a, b, k]) => a.bodies.map((p, i) => between(p, b.bodies[i], k));
 
 function pawFromLeft(x, y = 1.5) {
   const thick = 118;
-  paw.visible = arm.visible = true;
+  paw.visible = arm.group.visible = true;
   paw.scale.setScalar(thick);
   paw.position.set(x, y, 0);
-  paw.rotation.set(0, Math.PI / 2, 0);
+  // The paw hangs a little from the arch of the leg.
+  paw.rotation.set(0.22, Math.PI / 2, 0, 'YXZ');
   const wrist = v(x - 0.45, y + 0.1, 0);
-  const shoulder = v(x - 11, y + 2.2, 0.8);
-  arm.position.copy(wrist);
-  arm.scale.set(thick * 0.86, thick * 0.86, wrist.distanceTo(shoulder));
-  arm.quaternion.setFromUnitVectors(v(0, 0, 1), wrist.clone().sub(shoulder).normalize());
+  // The shoulder stays where the cat sits, so the leg stretches when it strikes.
+  arm.group.scale.setScalar(5.2);
+  arm.reach(v(-11.5, y - 0.4, 1.2), wrist, v(0, 1, 0.3));
 }
 
 /** One strip: a shelf, exactly as the test recorded it. */
@@ -369,7 +371,7 @@ const stand = [0, 0, 1.5, 0, 0, 0, 1];
 /** The whole picture with the cat behind the table. */
 function whole(t) {
   cat.holder.visible = true;
-  paw.visible = arm.visible = false;
+  paw.visible = arm.group.visible = false;
   const end = t >= STRIPS[3];
   const serious = t >= STRIPS[1] && t < STRIPS[2];
   const again = smooth(23.3, 23.55, t);
@@ -405,7 +407,11 @@ function whole(t) {
     }
     const hit = a.paw ?? -1.5;
     at = v(lerp(-4.2, hit, smooth(-0.06, 0.12, t)), 1.6, 0.4);
-    at.lerp(v(-3.6, 1.0, 0.8), smooth(0.6, 0.95, t));
+    // The paw comes back in an arc, lifted off the table, and settles.
+    const back = smooth(0.6, 1.15, t);
+    at.lerp(v(-3.6, 1.0, 0.8), back);
+    at.y += 1.5 * Math.sin(Math.PI * back);
+    at.z += 0.9 * Math.sin(Math.PI * back);
     at.lerp(v(-2.3, 1.7, 0.5), smooth(1.8, 2.7, t) * (0.9 + 0.1 * Math.sin(t * 14)));
     to(during(0.75, 0.95, 1.25, 1.42), 0.02, 0);
     tilt = lerp(tilt, 0.2, during(0.78, 1, 1.25, 1.42));

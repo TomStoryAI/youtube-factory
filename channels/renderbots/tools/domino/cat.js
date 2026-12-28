@@ -7,11 +7,14 @@ export const WHITE = new THREE.Color('#fff3e2');
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const mix = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a)));
 
-/** Fur on any shape: the shape itself plus shells, whose hairs get thinner and lighter towards the tip. */
+/**
+ * Fur on any shape: the shape itself plus shells, whose hairs get thinner and lighter towards the tip.
+ * `bends`: the shape moves. Its attribute `rest` keeps every hair in its place, `coat` holds length and root shade per point.
+ */
 export function furry(
   geometry,
   paint,
-  { long = 0.004, dense = 1500, layers = 22, droop = 0.3, root = 0.42 } = {},
+  { long = 0.004, dense = 1500, layers = 22, droop = 0.3, root = 0.42, bends = false } = {},
 ) {
   const at = geometry.attributes.position;
   const colours = new Float32Array(at.count * 3);
@@ -23,12 +26,14 @@ export function furry(
     geometry,
     new THREE.MeshStandardMaterial({
       vertexColors: true,
-      color: root > 0.6 ? '#e6d8c8' : '#8a6a50',
+      color: root > 0.6 || bends ? '#e6d8c8' : '#8a6a50',
       roughness: 1,
     }),
   );
   skin.castShadow = skin.receiveShadow = true;
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+  // Without its own key Three.js would hand out the program of a coat that does not move.
+  if (bends) material.customProgramCacheKey = () => `bends ${layers}`;
   material.onBeforeCompile = (s) => {
     s.uniforms.hairs = { value: long };
     s.uniforms.dense = { value: dense };
@@ -36,18 +41,19 @@ export function furry(
     s.vertexShader = s.vertexShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying float vShell; varying vec3 vRoot; uniform float hairs, droop;',
+        '#include <common>\nvarying float vShell; varying vec3 vRoot; uniform float hairs, droop;' +
+          (bends ? ' attribute vec3 rest; attribute vec2 coat; varying float vShade;' : ''),
       )
       .replace(
         '#include <begin_vertex>',
-        `vShell = (float(gl_InstanceID) + 1.) / ${layers.toFixed(1)}; vRoot = position;
-        vec3 transformed = position + normalize(normal + vec3(0., -droop, 0.) * vShell * vShell) * hairs * vShell;`,
+        `vShell = (float(gl_InstanceID) + 1.) / ${layers.toFixed(1)}; vRoot = ${bends ? 'rest; vShade = coat.y' : 'position'};
+        vec3 transformed = position + normalize(normal + vec3(0., -droop, 0.) * vShell * vShell) * hairs${bends ? ' * coat.x' : ''} * vShell;`,
       );
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
         `#include <common>
-        varying float vShell; varying vec3 vRoot; uniform float dense;
+        varying float vShell; varying vec3 vRoot; uniform float dense;${bends ? ' varying float vShade;' : ''}
         float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }`,
       )
       .replace(
@@ -62,7 +68,7 @@ export function furry(
           if (r > 0. && distance(g, c + vec3(a,b,d)) < r) hair = max(hair, .88 + .24*a);
         }
         if (hair == 0.) discard;
-        diffuseColor.rgb *= hair * mix(${root.toFixed(2)}, 1.12, vShell);`,
+        diffuseColor.rgb *= hair * mix(${bends ? 'vShade' : root.toFixed(2)}, 1.12, vShell);`,
       );
   };
   const shells = new THREE.InstancedMesh(geometry, material, layers);

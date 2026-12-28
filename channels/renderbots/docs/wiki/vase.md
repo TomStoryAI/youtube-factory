@@ -29,6 +29,10 @@ ChatGPT, Gemini und Claude schützen eine Vase mit je 10 Steinen. Die Katze schl
 - **Drei Streifen im Hochformat:** Breite Regale passen nicht nebeneinander. Drei Streifen zu je 440 Pixeln zeigen alle im selben Moment.
   Unter Pixel 1560 liegt nur Boden, dort verdeckt YouTube das Bild.
 - **Gesicht auf der Vase:** Zwei Augen und ein Mund, die Angst folgt dem letzten Hieb. Ohne sie ist es ein Statiktest.
-- **Katze spiegeln:** Mit negativem x-Maßstab schlägt sie von links, sonst sieht man das offene Ende des Arms.
+- **Vorderbeine:** Die erste Fassung ging mit einem steifen Rohr als Arm hinaus und musste wieder herunter. Jetzt baut
+  `tools/table/leg.js` jedes Bein: Schulter im Brustkorb, Ellbogen, schmales Handgelenk, Fell und Streifen wie am Körper. Die Schulter
+  bleibt stehen, nur die Pfote bewegt sich. Wo wenig Bein im Bild ist, beginnt die Socke später (`sock`), sonst sieht man nur Weiß.
+- **Vor jeder Veröffentlichung:** Jeden Körperteil der Figur in voller Größe ansehen, auch mitten in der Bewegung, nicht nur den Bogen mit
+  kleinen Bildern. Den Rat ausdrücklich fragen, was am hässlichsten ist.
 - **Stimme:** Ein einziger Aufruf, danach an den Pausen geschnitten und im Film verteilt. Das spart Guthaben und erlaubt neues Timing.
 - **Ton aus dem Test:** `bumps()` findet Stöße als Sprünge der Geschwindigkeit; jeder Klang sitzt damit genau auf dem Bild.
