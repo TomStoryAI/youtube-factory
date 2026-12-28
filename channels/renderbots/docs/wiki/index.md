@@ -19,5 +19,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Tisch-Film mit der starrenden Katze](table.md) - Folge 019: sitzende Katze, schrumpfende Welten, Scherben und die Riesen-Schleife
 * [Rennen „Der Letzte gewinnt“](last.md) - Folge 020: Kamera mit Licht als eigenes Teil, Brett mit fünf Bahnen, Silvesteruhr
 * [Rette die Vase](vase.md) - Folge 021: KI-Duell gegen die Katze, Test mit Rapier, drei Streifen im Hochformat, Ton aus dem Test
+* [Hamsterrad](wheel.md) - Folge 022: Hamster als zweite Figur, eine Uhr für Bild und Ton, Stille als Pointe, saubere Fellfarbe
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

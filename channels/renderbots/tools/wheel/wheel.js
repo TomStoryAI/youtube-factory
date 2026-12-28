@@ -47,6 +47,15 @@ export function makeWheel() {
     sole.position.set(side * 0.72, foot + 0.055, 0.02);
   }
   holder.add(turning);
-  /** Height of the axle above the table. */
-  return { holder, turning, height: -foot };
+  /** hot: 0 cold, 1 glows. `height` is the axle above the table. */
+  const heat = (hot) => {
+    for (const [m, k] of [
+      [pink, 1.5],
+      [white, 0.9],
+    ]) {
+      m.emissive.set('#ff7a1c');
+      m.emissiveIntensity = hot * k;
+    }
+  };
+  return { holder, turning, heat, height: -foot };
 }

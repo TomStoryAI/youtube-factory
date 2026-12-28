@@ -252,8 +252,29 @@ export function makeHamster() {
       { ...FUR, long: 0.045, dense: 125, layers: 18, root: 0.72 },
     );
     holder.add(foot, sleeve);
-    return { x, z, foot, sleeve };
+    return { x, z, foot, sleeve, size };
   });
+
+  // The arm he uses: wide at the shoulder, slim at the wrist.
+  const bone = new THREE.SphereGeometry(1, 44, 40);
+  {
+    const at = bone.attributes.position;
+    for (let i = 0; i < at.count; i++) {
+      const y = at.getY(i);
+      // Blunt ends, not the points of a spindle.
+      const wide = (0.09 - 0.03 * y) * Math.max(0.02, 1 - y * y) ** -0.24;
+      at.setXYZ(i, at.getX(i) * wide, y * 0.24, at.getZ(i) * wide);
+    }
+    bone.computeVertexNormals();
+  }
+  const arm = furry(bone, () => CREAM.clone(), {
+    ...FUR,
+    long: 0.034,
+    dense: 140,
+    layers: 18,
+    root: 0.72,
+  });
+  holder.add(arm);
 
   /**
    * stride: where he is in his step (0 to 1), run: 0 stands, 1 gallops. turn: head to the side and up. shut: 0 open, 1 happily shut.
@@ -268,25 +289,38 @@ export function makeHamster() {
     trunk.scale.set(1 + squash * 0.5, 1 - squash, 1 + squash * 0.5);
     head.position.set(0, 0.64 + hop * 1.3, 0.25 + 0.03 * run);
     head.rotation.set(-turn[1], turn[0], tilt, 'YXZ');
-    head.scale.set(1 + puff * 0.1, 1 - puff * 0.04, 1 - puff * 0.05);
+    // The wind comes from the front: cheeks go wide, the face gets flat.
+    head.scale.set(1 + puff * 0.13, 1 - puff * 0.05, 1 - puff * 0.09);
     nose.scale.setScalar(1 + 0.07 * Math.sin(w * 3));
     for (const { eye, bow } of eyes) {
       eye.visible = shut < 0.8;
       bow.visible = !eye.visible;
       eye.scale.y = 1 - shut * 0.8;
     }
-    legs.forEach(({ x, z, foot, sleeve }, i) => {
-      if (hand && i === 1) {
+    arm.visible = Boolean(hand);
+    legs[0].sleeve.visible = !hand;
+    legs.forEach(({ x, z, foot, sleeve, size }, i) => {
+      if (hand && i === 0) {
         foot.position.set(...hand);
-        foot.rotation.set(-1.1, 0, 0);
-        sleeve.position.lerpVectors(v(x, 0.34, z), foot.position, 0.55);
+        // Palm to the front, fingers up: stop.
+        foot.rotation.set(-1.25, 0, 0);
+        foot.scale.setScalar(1.5);
+        // From inside the chest to the wrist, as long as it has to be.
+        const from = v(x * 0.6, 0.31, z - 0.06);
+        const way = foot.position.clone().sub(from);
+        arm.scale.y = way.length() / 0.47;
+        arm.position.copy(from).addScaledVector(way, 0.48);
+        arm.quaternion.setFromUnitVectors(v(0, 1, 0), way.normalize());
         return;
       }
+      foot.scale.setScalar(size);
       const at = w + [0, Math.PI, Math.PI, 0][i];
       const swing = run * 0.15 * Math.cos(at);
       const lift = run * 0.09 * Math.max(0, Math.sin(at));
       foot.position.set(x, 0.035 + lift, z + swing + 0.05);
       foot.rotation.set(run * 0.7 * Math.max(0, Math.sin(at)), 0, 0);
+      sleeve.rotation.set(0, 0, 0);
+      sleeve.scale.setScalar(1);
       sleeve.position.set(x * 0.94, 0.19 + lift * 0.6, z * 0.92 + swing * 0.5);
     });
   }

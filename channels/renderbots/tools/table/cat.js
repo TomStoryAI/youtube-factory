@@ -103,9 +103,9 @@ export function sittingCat(seconds = SECONDS) {
   const thick = 25;
 
   /**
-   * at: place of the paw; look: where the head turns (right, up); lid: 0 wide open, 1 shut; claw: 0 to 1 pressing.
+   * at: place of the paw; look: where the head turns (right, up); lid: 0 wide open, 1 shut; sly: lids slant to the nose; claw: 0 to 1 pressing.
    */
-  function pose({ at, press, look = [0, 0], tilt = 0, lid = 0.35, t = 0, bob = 0 }) {
+  function pose({ at, press, look = [0, 0], tilt = 0, lid = 0.35, t = 0, bob = 0, sly = 0 }) {
     paw.scale.setScalar(thick);
     paw.position.set(...at);
     // The toes point where the lower leg points.
@@ -120,7 +120,9 @@ export function sittingCat(seconds = SECONDS) {
     neck.position.y = 1.42 + bob + 0.008 * Math.sin(t * BREATH * 8);
     chest.scale.setScalar(1 + 0.008 * Math.sin(t * BREATH * 8));
     tail.rotation.set(0, 0, 0.14 * Math.sin(t * BREATH * 7));
-    for (const l of lids) l.rotation.x = -1.15 + 2.5 * lid;
+    lids.forEach((l, i) => {
+      l.rotation.set(-1.15 + 2.5 * lid, 0, (i ? 1 : -1) * sly, 'ZXY');
+    });
   }
-  return { holder, pose };
+  return { holder, pose, eyes };
 }
