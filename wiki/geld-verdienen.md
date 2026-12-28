@@ -76,7 +76,11 @@ Videos, Titel und die Kanalbeschreibung.
   noch (`"commentHelper": "watch"`) und meldet neue Kommentare. Antworten gibt ein Mensch.
 - **Hochladen über die offizielle Schnittstelle.** Die Nutzungsbedingungen verbieten Zugriff „using any automated means“ ohne
   Erlaubnis, also auch unser Hochladen per Browser. Seit dem 02.11.2026 dürfen Uploads über die YouTube Data API auch ohne Prüfung
-  des Projekts öffentlich sein. Der Umbau steht aus und braucht einmal die Zustimmung des Menschen im Google-Konto.
+  des Projekts öffentlich sein. `npm run episode:release -- <id>` macht das jetzt so (`packages/platforms/cli/publish.ts`), mit
+  KI-Kennzeichen und Sperre für einen zweiten Film innerhalb von 20 Stunden. `--check` prüft nur, `--about` setzt die
+  Kanalbeschreibung aus `channel.json`. Je Kanal einmal durch den Menschen:
+  `npm run youtube:auth -w @youtube-factory/platforms -- <kanal>`. „Ähnliches Video“ kann die Schnittstelle nicht, das setzt er in
+  Studio.
 - **Vor dem Antrag aufräumen, nicht jetzt.** Beide Berater wollten Auswahl- und Katzenfilme sofort privat stellen. Abgelehnt: Private
   Videos verlieren ihre Views, und die Katze ist der schnellste Starter. Die Auswahlfilme werden vor dem Antrag geprüft.
 - Eine Garantie gibt es nicht. Geprüft wird immer der ganze Kanal.

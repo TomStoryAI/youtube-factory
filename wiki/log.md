@@ -5,6 +5,8 @@
 **Decision** [Geld verdienen](/geld-verdienen.md): Kanalprüfung mit Gemini und ChatGPT. Automatische Antworten und Likes sind aus,
 höchstens ein Film je Tag und Kanal, Hochladen soll über die offizielle Schnittstelle laufen. Dazu sieben Wege ohne Werbegeld.
 
+**Update** [Geld verdienen](/geld-verdienen.md): `episode:release` lädt über die YouTube Data API hoch, nicht mehr per Browser.
+
 **Update** [Geld verdienen](/geld-verdienen.md): Der Rat fragt ChatGPT jetzt im gemeinsamen Chrome; Gemini bekommt eine kleine Kopie des
 Films, weil große Dateien beim Übergeben abbrachen.
 

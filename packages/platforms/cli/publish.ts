@@ -1,0 +1,124 @@
+/**
+ * Publishes a finished episode through YouTube's official API. Runs in the channel folder:
+ *   npm run episode:release -- <id> [--check] [--second]
+ *   npm run episode:release -- --about      puts "description" of channel.json on the channel page
+ * --check stops before anything is sent. --second allows a second film within 20 hours.
+ * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
+ */
+import { existsSync, openAsBlob, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { discoverChannels } from '../channels/discover';
+import { redactSecrets } from '../security/redact';
+import { assertYoutubeChannelId, resolveUploadChannel } from '../tools/channel/upload-guard.mjs';
+import { checkMetaVisibility } from '../tools/youtube-upload/schedule.mjs';
+import { ensureToken } from '../youtube/auth';
+import { createYouTubeClient } from '../youtube/client';
+import { channelYouTubeTokenFile, verifyGrantedChannel } from '../youtube/oauth-grant';
+import {
+  setDescription,
+  tooSoon,
+  type UploadMeta,
+  uploadVideo,
+  videoResource,
+} from '../youtube/publish';
+
+async function main(): Promise<void> {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      about: { type: 'boolean' },
+      check: { type: 'boolean' },
+      second: { type: 'boolean' },
+      force: { type: 'boolean' },
+    },
+  });
+  const slug = resolveUploadChannel({ cwd: process.cwd(), env: process.env });
+  const channel = discoverChannels().channels.find((c) => c.slug === slug);
+  const channelId = channel?.config.youtube?.channelId;
+  if (!channel || !channelId) throw new Error(`${slug} has no youtube.channelId in channel.json`);
+  const tokenFile = channelYouTubeTokenFile(channel);
+  const login = async () => {
+    if (!existsSync(tokenFile))
+      throw new Error(
+        `${slug} is not connected: npm run youtube:auth -w @youtube-factory/platforms -- ${slug}`,
+      );
+    const token = await ensureToken(tokenFile);
+    await verifyGrantedChannel(fetch, token, channelId);
+    return token;
+  };
+
+  if (values.about) {
+    const text = (channel.config as { description?: string }).description;
+    if (!text) throw new Error('channel.json has no description');
+    const before = await setDescription(fetch, await login(), channelId, text);
+    console.log(`before: ${before}\nnow:    ${text}`);
+    return;
+  }
+
+  const id = positionals[0];
+  if (!id) throw new Error('usage: npm run episode:release -- <id> [--check] [--second]');
+  const name = readdirSync('episodes').find((n) => n === id || n.startsWith(`${id}-`));
+  if (!name) throw new Error(`episode ${id} not found under episodes/`);
+  const dir = join('episodes', name);
+  const release = join(dir, 'work', 'release.json');
+  if (existsSync(release) && !values.force)
+    throw new Error(`already released, see ${release} (--force uploads again)`);
+  const meta = JSON.parse(readFileSync(join(dir, 'work', 'upload.json'), 'utf8')) as UploadMeta & {
+    channelId?: string;
+  };
+  assertYoutubeChannelId({ metaChannelId: meta.channelId, channel: channel.config });
+  const schedule = checkMetaVisibility(meta, {});
+  const resource = videoResource(meta, schedule?.iso);
+  const film = await openAsBlob(join(dir, 'final.mp4'), { type: 'video/mp4' });
+  console.log(`${meta.title} (${(film.size / 1e6).toFixed(1)} MB), ${meta.visibility}`);
+  if (values.check) return;
+
+  const token = await login();
+  const client = createYouTubeClient();
+  const last = tooSoon(
+    await client.getVideos(token, await client.getUploadsVideoIds(token, channelId)),
+    new Date(),
+  );
+  if (last && !values.second)
+    throw new Error(`one film a day: "${last}" went out less than 20 hours ago`);
+
+  const video = await uploadVideo(fetch, token, resource, film);
+  const record = {
+    episodeId: id,
+    videoId: video.id,
+    url: `https://www.youtube.com/watch?v=${video.id}`,
+    title: meta.title,
+    visibility: meta.visibility,
+    channelId,
+    releasedAt: new Date().toISOString(),
+    ...(schedule ? { publishAt: schedule.iso } : {}),
+  };
+  // Written before the check: a film that is up must never be uploaded twice.
+  const save = () => writeFileSync(release, `${JSON.stringify(record, null, 2)}\n`);
+  save();
+  if (video.privacyStatus !== resource.status.privacyStatus)
+    throw new Error(`${record.url} is up, but ${video.privacyStatus}`);
+  if (meta.visibility !== 'public') {
+    console.log(`${record.url} is up, ${meta.visibility}`);
+    return;
+  }
+  for (let i = 0; i < 20; i++) {
+    const page = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(record.url)}`;
+    const seen = await fetch(page);
+    if (seen.ok) {
+      const { width, height } = (await seen.json()) as { width: number; height: number };
+      if (height > width) record.url = `https://www.youtube.com/shorts/${video.id}`;
+      save();
+      console.log(`public: ${record.url}`);
+      return;
+    }
+    await new Promise((done) => setTimeout(done, 15_000));
+  }
+  throw new Error(`${record.url} is up, but strangers cannot see it after five minutes`);
+}
+
+main().catch((error) => {
+  console.error(redactSecrets(error instanceof Error ? error.message : String(error)));
+  process.exitCode = 1;
+});

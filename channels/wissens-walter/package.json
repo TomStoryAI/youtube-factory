@@ -26,7 +26,7 @@
     "episode:animate": "tsx ../../packages/pipeline/cli/episode-animate.ts",
     "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
     "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
-    "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
+    "episode:release": "tsx ../../packages/platforms/cli/publish.ts",
     "episode:postrelease": "node ../../packages/platforms/tools/youtube-upload/post-release.mjs",
     "episode:instagram:web": "node ../../packages/platforms/tools/instagram-upload/upload.mjs",
     "episode:tiktok": "node ../../packages/platforms/tools/tiktok-upload/upload.mjs",

@@ -17,7 +17,7 @@
     "episode:animate": "node tools/bake.mjs && node --import tsx --import ./tools/gpu.mjs ../../packages/pipeline/cli/episode-animate.ts",
     "episode:build": "tsx ../../packages/pipeline/cli/episode-build.ts",
     "episode:upload": "tsx ../../packages/pipeline/cli/episode-upload.ts",
-    "episode:release": "node ../../packages/platforms/tools/youtube-upload/upload.mjs",
+    "episode:release": "tsx ../../packages/platforms/cli/publish.ts",
     "dashboard": "tsx ../../apps/dashboard/cli.ts --channel brainrotonion",
     "channel:list": "node ../../packages/platforms/tools/channel/cli.mjs list",
     "channel:launch": "node ../../packages/platforms/tools/channel/cli.mjs launch",

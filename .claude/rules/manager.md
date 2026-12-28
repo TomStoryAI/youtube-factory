@@ -47,7 +47,8 @@ Losing the channel loses all the money. Rules and reasons: `wiki/geld-verdienen.
 - **At most one film a day per channel**, three to five a week. Every film asks its own question; interchangeable films cost the
   monetisation of the whole channel.
 - **No automatic likes or replies.** The comment helper only counts.
-- **Uploads go through YouTube's official API.** Until the owner has connected it, no new upload without the owner's word.
+- **Uploads go through YouTube's official API:** `npm run episode:release -- <id>` in the channel folder. It refuses a second film
+  within 20 hours. If a channel is not connected, it names the one command the owner has to run. Never upload by browser instead.
 
 Also: no bought or faked views, no copied material, no near-identical mass films, always
 the label for AI-made content, honest titles, no lies to viewers. Passwords, contracts, payments, identity checks and accepting
