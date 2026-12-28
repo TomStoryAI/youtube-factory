@@ -328,9 +328,13 @@ function church() {
 }
 
 /** Walls with rows of windows, some of them lit; the rows follow the real size of the house. */
+/** 1 at night: far more windows are lit. Set it before the first picture. */
+export const NIGHT = { value: 0 };
+
 export function facade(color = '#ffffff') {
   const material = std(color, { roughness: 0.75 });
   material.onBeforeCompile = (s) => {
+    s.uniforms.night = NIGHT;
     s.vertexShader = s.vertexShader
       .replace(
         '#include <common>',
@@ -349,7 +353,7 @@ export function facade(color = '#ffffff') {
     s.fragmentShader = s.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nvarying vec3 vWall; varying vec3 vFlat; varying float vSeed; float h2(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } float pane; float lit;',
+        '#include <common>\nvarying vec3 vWall; varying vec3 vFlat; varying float vSeed; float h2(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); } float pane; float lit; uniform float night;',
       )
       .replace(
         '#include <color_fragment>',
@@ -358,7 +362,8 @@ export function facade(color = '#ffffff') {
           vec2 f = fract(q), w = fwidth(q); vec2 e = max(w, vec2(.03));
           vec2 m = smoothstep(vec2(.2)-e, vec2(.2)+e, f) * (1. - smoothstep(vec2(.8)-e, vec2(.8)+e, f));
           pane = mix(m.x*m.y, .36, clamp(max(w.x,w.y)*1.4-.35, 0., 1.)) * step(abs(vFlat.y), .5);
-          lit = step(.93, h2(floor(q)+vSeed*91.)) * pane * (1.-clamp(max(w.x,w.y)*1.4-.35,0.,1.));
+          lit = step(mix(.93,.52,night), h2(floor(q)+vSeed*91.)) * pane * (1.-clamp(max(w.x,w.y)*1.4-.35,0.,1.));
+          lit = mix(lit, .4*pane, night*clamp(max(w.x,w.y)*1.4-.35,0.,1.));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.09,.14,.2), pane*.85); }`,
       )
       .replace(
@@ -367,7 +372,7 @@ export function facade(color = '#ffffff') {
       )
       .replace(
         '#include <emissivemap_fragment>',
-        'totalEmissiveRadiance += vec3(1.,.72,.35) * lit * .55;',
+        'totalEmissiveRadiance += vec3(1.,.72,.35) * lit * mix(.55, 1.5, night);',
       );
   };
   return material;

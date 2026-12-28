@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { recorder } from '/race/encode.js';
 import { makeCat } from './cat.js';
 import { hash, inTheWay, makeCity, makeWorld } from './city.js';
+import { makeGround } from './ground.js';
 import {
   angles,
   COUNT,
@@ -19,8 +19,8 @@ import {
   THICK,
   TOWER,
   towerAngle,
-  WIDE,
 } from './model.mjs';
+import { makeDominoes } from './stone.js';
 
 const [W, H] = [1080, 1920];
 const FOV = 38;
@@ -92,159 +92,12 @@ for (const [light, size] of [
   scene.add(light, light.target);
 }
 
-// Ground: deck, garden path, square, streets. Rings that get wider keep it exact close to the lens.
 const size = { value: 1 };
-{
-  const rings = 54;
-  const around = 72;
-  const at = [];
-  const index = [];
-  for (let i = 0; i <= rings; i++) {
-    const r = i === 0 ? 0 : 0.4 * 1.26 ** i;
-    for (let j = 0; j <= around; j++)
-      at.push(
-        Math.cos((j / around) * Math.PI * 2) * r,
-        0,
-        Math.sin((j / around) * Math.PI * 2) * r,
-      );
-  }
-  for (let i = 0; i < rings; i++)
-    for (let j = 0; j < around; j++) {
-      const a = i * (around + 1) + j;
-      index.push(a, a + 1, a + around + 1, a + 1, a + around + 2, a + around + 1);
-    }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-  g.setAttribute(
-    'normal',
-    new THREE.Float32BufferAttribute(
-      at.map((_, i) => (i % 3 === 1 ? 1 : 0)),
-      3,
-    ),
-  );
-  g.setIndex(index);
-  const material = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.7 });
-  material.onBeforeCompile = (s) => {
-    s.uniforms.size = size;
-    s.vertexShader = s.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec2 vG;')
-      .replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\nvG = (modelMatrix*vec4(position,1.)).xz;',
-      );
-    s.fragmentShader = s.fragmentShader
-      .replace(
-        '#include <common>',
-        `#include <common>
-        varying vec2 vG; uniform float size; float shiny;
-        float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-        float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
-        float fine(vec2 p){ vec2 w=fwidth(p); return mix(n2(p), .5, clamp(max(w.x,w.y)*1.2-.2,0.,1.)); }
-        float line(float x, float half_){ float w=fwidth(x); return (1.-smoothstep(half_-w,half_+w,abs(x)))*clamp(1.6-w*2.,0.,1.); }
-        vec3 lin(vec3 c){ return pow(c, vec3(2.2)); }`,
-      )
-      .replace(
-        '#include <color_fragment>',
-        `#include <color_fragment>
-        { vec2 p = vG*size; shiny=.75; vec3 c;
-          float lane = max(.9, p.x*.21+1.4);
-          float deck = step(abs(p.y),1.5)*step(-1.4,p.x)*step(p.x,1.75);
-          float grass = fine(p*3.)*.5+fine(p*17.)*.3+fine(p*90.)*.4;
-          vec3 green = lin(mix(vec3(.30,.44,.16),vec3(.56,.66,.27),grass));
-          if (deck>.5) {
-            float k=p.y/.13+.45, id=floor(k), g=line(abs(fract(k)-.5)-.5,.022);
-            float grain=fine(vec2(p.x*9.+id*7.3,p.y*160.))*.45+fine(vec2(p.x*42.+id*3.1,p.y*900.))*.35+fine(vec2(p.x*260.,p.y*4200.))*.3;
-            float ringy=.5+.5*sin((p.y*230.+fine(vec2(p.x*5.+id*13.,p.y*24.))*9.));
-            c=mix(vec3(.44,.23,.10),vec3(.82,.52,.27),clamp(grain*.8+ringy*.22,0.,1.))*(.86+.24*h2(vec2(id,3.)));
-            c=lin(c)*(1.-.85*g); shiny=.42+.25*grain;
-          } else if (p.x<14.) {
-            vec2 k=p/vec2(.9,.6); k.x+=.5*mod(floor(k.y),2.); vec2 f=abs(fract(k)-.5)-.5;
-            float g=max(line(f.x,.014),line(f.y,.02));
-            vec3 stone=lin(vec3(.80,.73,.63)*(.86+.2*h2(floor(k))+.12*fine(p*14.)-.05))*(1.-.6*g);
-            c=mix(green,stone,step(abs(p.y),lane)*step(1.75,p.x));
-          } else {
-            bool near=p.x<400.&&abs(p.y)<450.; float step_=near?34.:74., from=near?70.:380.;
-            vec2 q=vec2((p.x-from)/step_, p.y/step_), f=abs(fract(q+.5)-.5);
-            float road=step(.40,max(f.x,f.y));
-            vec2 e=abs(f-.5)*step_;
-            float dash=max(line(e.x,.35)*step(.5,fract(p.y/9.)),line(e.y,.35)*step(.5,fract(p.x/9.)));
-            vec3 walk=lin(vec3(.72,.68,.61)*(.9+.16*fine(p*.4)));
-            vec3 street=lin(vec3(.36,.36,.39)*(.9+.2*fine(p*.8)))+dash*.4;
-            c=mix(walk,street,road); c=mix(c,lin(vec3(.50,.55,.42)),smoothstep(2400.,3300.,length(p))); if(p.x<66.&&abs(p.y)<450.) c=green;
-            // The square along the chain, its slabs grow with it.
-            float s=pow(2.,floor(log2(max(p.x,1.)*.16))); vec2 k=p/s, g=abs(fract(k)-.5)-.5;
-            float j=max(line(g.x,.012),line(g.y,.012));
-            vec3 slab=lin(vec3(.86,.78,.66)*(.9+.14*h2(floor(k))+.08*fine(p*7./s)))*(1.-.45*j);
-            c=mix(c,slab,smoothstep(.0,.02,(lane-abs(p.y))/lane)); shiny=.62;
-          }
-          diffuseColor.rgb=c; }`,
-      )
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = shiny;');
-  };
-  const ground = new THREE.Mesh(g, material);
-  ground.receiveShadow = true;
-  ground.frustumCulled = false;
-  scene.add(ground);
-  window.ground = ground;
-}
+window.ground = makeGround(size);
+scene.add(window.ground);
 
-// Dominoes.
-function pips(top, bottom, bump) {
-  const c = document.createElement('canvas');
-  c.width = 512;
-  c.height = 1024;
-  const g = c.getContext('2d');
-  g.fillStyle = bump ? '#fff' : '#fff8ea';
-  g.fillRect(0, 0, 512, 1024);
-  const spots = {
-    1: [4],
-    2: [0, 8],
-    3: [0, 4, 8],
-    4: [0, 2, 6, 8],
-    5: [0, 2, 4, 6, 8],
-    6: [0, 2, 3, 5, 6, 8],
-  };
-  g.fillStyle = bump ? '#000' : '#16161a';
-  g.fillRect(56, 502, 400, 20);
-  [top, bottom].forEach((n, half) => {
-    for (const s of spots[n]) {
-      const [x, y] = [256 + ((s % 3) - 1) * 138, 256 + half * 512 + (Math.floor(s / 3) - 1) * 138];
-      if (bump) {
-        const r = g.createRadialGradient(x, y, 10, x, y, 56);
-        r.addColorStop(0, '#000');
-        r.addColorStop(0.75, '#333');
-        r.addColorStop(1, '#fff');
-        g.fillStyle = r;
-      }
-      g.beginPath();
-      g.arc(x, y, bump ? 56 : 50, 0, 7);
-      g.fill();
-    }
-  });
-  const t = new THREE.CanvasTexture(c);
-  if (!bump) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 16;
-  return t;
-}
-const slab = new RoundedBoxGeometry(THICK, 1, WIDE, 5, 0.026).translate(-THICK / 2, 0.5, 0);
-const ivory = { roughness: 0.24, clearcoat: 0.7, clearcoatRoughness: 0.12 };
-const plain = new THREE.MeshPhysicalMaterial({ color: '#fff3dc', ...ivory });
-const dominoes = [];
-for (let i = 1; i <= COUNT; i++) {
-  const n = [1 + Math.floor(hash(i, 2) * 6), 1 + Math.floor(hash(i, 8) * 6)];
-  const face = new THREE.MeshPhysicalMaterial({
-    map: pips(...n),
-    bumpMap: pips(...n, true),
-    bumpScale: 3,
-    ...ivory,
-  });
-  const m = new THREE.Mesh(slab, [face, face, plain, plain, plain, plain]);
-  m.castShadow = m.receiveShadow = true;
-  m.position.x = foot(i);
-  m.scale.setScalar(height(i));
-  world.add(m);
-  dominoes.push(m);
-}
+const dominoes = makeDominoes(COUNT);
+world.add(...dominoes);
 
 // The camera, in heights of the domino in view: [domino, around, up, away, look x, look y, lens opening].
 const PATH = [
