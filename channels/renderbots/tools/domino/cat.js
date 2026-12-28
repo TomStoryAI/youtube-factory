@@ -129,7 +129,7 @@ function eyeTexture() {
   return t;
 }
 
-const wet = (more) => {
+export const wet = (more) => {
   const m = new THREE.MeshPhysicalMaterial({
     clearcoat: 1,
     clearcoatRoughness: 0.03,

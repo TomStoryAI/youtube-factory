@@ -124,6 +124,8 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
 
 ## Ideenvorrat Clanker Studio
 
+- **Dominos zum Mond (023) geparkt bis frühestens 18.01.2027** (Mensch und Rat, 28.12.2026): Ein zweiter Domino-Film kurz nach dem ersten
+  macht den Kanal zur Ein-Trick-Show. Stattdessen 022: ein süßer Hamster als zweite Figur, die gegen die Katze gewinnt.
 Vom Rat am 28.12.2026, jede mit eigener Mechanik. Bei KI-Vergleichen steht das Ende nie vorher fest.
 
 1. **Rette die Vase (gebaut, Folge 021):** ChatGPT, Gemini und Claude bauen je einen Schutz für eine Vase. Dann kommt die Katze und schiebt
