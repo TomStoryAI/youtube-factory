@@ -27,6 +27,13 @@ Bibelparodie. Bodybuilding. Predigten.", Profilbild
 
 Clanker Studio (**@clankerstudio**) und Deep Build Lab (**@deepbuildlab**) sind seit 25.12.2026 auch auf TikTok.
 
+## Vor jedem Upload (28.12.2026)
+
+- **Freigabe:** Jeder Film nur auf Ansage des Menschen. Die Nutzungsbedingungen ändern sich am 14.01.2027; dann die neue Fassung samt
+  „Zusatzbedingungen Deutschland“ lesen. Sicherer Weg bis dahin: von Hand in der App.
+- **Inhaltsprüfung:** Solange „Überprüfung läuft“ dasteht, tut ein Klick auf „Veröffentlichen“ nichts. Das Tool wartet jetzt darauf. Danach
+  steht der Film einige Minuten auf „Nur ich“ und „Inhalt wird überprüft“, bevor er öffentlich wird.
+
 ## Planen (seit 25.12.2026)
 
 `node ../../packages/platforms/tools/tiktok-upload/upload.mjs 004 --at 2026-12-27T19:00:00+01:00` nutzt TikToks

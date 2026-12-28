@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+**Update** [TikTok-Release](/tiktok-release.md): Das Tool wartet jetzt auf TikToks Inhaltsprüfung, Uploads nur auf Ansage.
+
 **Update** [Geld verdienen](/geld-verdienen.md): Warum Filme früh stehen bleiben, dazu übersetzte Titel und Playlists über die
 offizielle Schnittstelle.
 

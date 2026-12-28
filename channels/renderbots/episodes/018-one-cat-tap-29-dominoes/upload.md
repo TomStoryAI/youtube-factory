@@ -19,6 +19,5 @@ Made with code and AI tools: an AI modelled the cat, the city and the light, and
 
 ## TikTok
 
-One cat tap. 29 dominoes. Bye, Empire State. 🐱 What should the cat knock over next?
-
-#cat #domino #physics #3danimation
+**Caption:**
+> One cat tap. 29 dominoes. Bye, Empire State. 🐱 What should the cat knock over next? Made with AI tools. #cat #domino #physics #3danimation

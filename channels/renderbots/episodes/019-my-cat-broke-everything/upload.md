@@ -19,6 +19,5 @@ Made with code and AI tools: an AI modelled the cat, the things and the light, a
 
 ## TikTok
 
-My cat broke everything. Even Earth. 🐱 Total damage: $5,000,000,367,703,503. No regrets.
-
-#cat #funnycat #3danimation
+**Caption:**
+> My cat broke everything. Even Earth. 🐱 Total damage: $5,000,000,367,703,503. No regrets. Made with AI tools. #cat #funnycat #3danimation

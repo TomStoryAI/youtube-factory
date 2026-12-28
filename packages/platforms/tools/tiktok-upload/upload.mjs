@@ -759,6 +759,13 @@ try {
     fail('timed out waiting for the enabled Post button');
   })();
 
+  // While TikTok's short content check runs, a click on the button does nothing.
+  const checkDeadline = Date.now() + 12 * 60_000;
+  while (/Überprüfung läuft|Checking in progress/i.test(await bodyText(page))) {
+    if (Date.now() > checkDeadline) fail('TikTok content check still running, nothing was posted');
+    await sleep(5000);
+  }
+
   if (schedule) await assertSchedule(page, schedule);
   appendHistory({
     kind: 'publish-intent',

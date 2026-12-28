@@ -91,7 +91,7 @@ Videos, Titel und die Kanalbeschreibung.
 Fast alle Views kommen aus dem Shorts-Feed. Nach Wirkung je Stunde Arbeit:
 
 1. **Verwandte des Gewinners:** KI-Modelle treten gegeneinander an, echte Physik entscheidet, eine Stimme erzählt.
-2. **TikTok und Instagram:** Konten für Clanker Studio sind da, die Filme ab 009 fehlen dort. Dieselbe Datei ohne Wasserzeichen.
+2. **Instagram:** Das Konto für Clanker Studio ist da, die Filme ab 009 fehlen dort. Dieselbe Datei ohne Wasserzeichen. TikTok nur auf Ansage.
 3. **Erste Sekunde und Regel sofort im Bild.** Kein Vorspann.
 4. **Serie mit Wiedererkennung:** gleiche Rivalen, gleiche Katze, jedes Mal eine andere Aufgabe.
 5. **Suche:** Titel mit den echten Namen (ChatGPT, Gemini, Claude), denn danach wird gesucht.
@@ -112,8 +112,10 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
   einer neuen Liste ein Fehler 409, denselben Befehl nach einigen Sekunden noch einmal starten.
 - **Kanaltext und Suchwörter:** `description` und `keywords` in `channel.json`, dann `npm run episode:release -- --about`.
 - **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
-- **TikTok:** In Nutzungsbedingungen (Fassung ab 14.01.2027) und Community-Richtlinien steht kein Verbot, eigene Filme per Skript
-  hochzuladen. Sparsam bleiben. **Instagram:** Bedingungen noch nicht gelesen, deshalb dort von Hand oder über Metas Schnittstelle.
+- **TikTok:** Nur einzelne Filme und nur auf Ansage des Menschen: [TikTok-Release](/tiktok-release.md).
+- **Zuschauertest:** Fünf bis zehn Leute sehen den Film einmal und sagen, wann sie gewischt hätten, worum es ging, was nervte und wem sie
+  ihn schicken würden. Einzeln fragen, nicht um Likes bitten, vorher nichts verraten.
+- **Instagram:** Bedingungen noch nicht gelesen, deshalb dort von Hand oder über Metas Schnittstelle.
 
 ## Ideenvorrat Clanker Studio
 
