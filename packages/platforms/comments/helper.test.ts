@@ -10,6 +10,7 @@ import {
   readState,
   runHelper,
   systemPrompt,
+  watch,
 } from './helper';
 
 const row = (key: string, text = 'nice', answered = false): OpenRow => ({
@@ -163,4 +164,26 @@ test('the newest Claude Code of the desktop app is found', () => {
   expect(claudePath({ LOCALAPPDATA: home }, home)).toBe(newest);
   expect(claudePath({ CLAUDE_CLI_PATH: 'mine' }, home)).toBe('mine');
   expect(claudePath({}, home)).toBe('claude');
+});
+
+test('a watched channel is only counted, and one that fails does not stop the others', async () => {
+  const stateFile = join(mkdtempSync(join(tmpdir(), 'watch-')), 'watch.json');
+  const lines: string[] = [];
+  const counts: Record<string, number> = { a: 2, c: 0 };
+  const round = () =>
+    watch({
+      channels: ['a', 'b', 'c'].map((slug) => ({ slug, channelId: slug })),
+      stateFile,
+      count: async (id) => {
+        if (id === 'b') throw new Error('no answer');
+        return counts[id] ?? 0;
+      },
+      log: (line) => lines.push(line),
+    });
+  expect(await round()).toBe(1);
+  expect(lines).toEqual(['a: 2 new comments wait for a human answer', 'b: no answer']);
+  counts.a = 3;
+  lines.length = 0;
+  await round();
+  expect(lines[0]).toBe('a: 1 new comments wait for a human answer');
 });

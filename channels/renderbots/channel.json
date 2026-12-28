@@ -2,10 +2,10 @@
   "slug": "renderbots",
   "name": "Clanker Studio",
   "handle": "@clankerstudio",
-  "bio": "We make AI bots build and animate 3D things, and show what really happened. Unofficial tests.",
-  "description": "Clanker Studio gives AI bots the same 3D job and shows what really happened. We measure the results, animate them in Blender and tell you which tool to use for what, in about 30 seconds. Unofficial: not affiliated with Blender, Sculta or Anthropic. AI-generated content is disclosed.",
+  "bio": "AI vs AI in real 3D experiments. Physics decides, the cat is the referee. Unofficial tests.",
+  "description": "Original 3D experiments with a loser every time. We give AI models the same task, let real physics decide and show what happened, failures included. In between, one very bossy cat tests how much a table, a city and a planet can take. Every idea, rule and result is ours; the films are made with code and AI tools, and we always say so. Unofficial: not affiliated with OpenAI, Google, Anthropic or Blender.",
   "cdpPort": 9233,
-  "commentHelper": true,
+  "commentHelper": "watch",
   "youtube": {
     "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
     "handle": "@clankerstudio",

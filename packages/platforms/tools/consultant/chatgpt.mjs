@@ -25,34 +25,40 @@ for (const f of files) if (!existsSync(f)) throw new Error(`no such file: ${f}`)
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${values.port}`);
 const page = await browser.contexts()[0].newPage();
 try {
-  await page.goto('https://chatgpt.com/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // A temporary chat stays out of the owner's list of chats.
+  await page.goto('https://chatgpt.com/?temporary-chat=true', {
+    waitUntil: 'domcontentloaded',
+    timeout: 60000,
+  });
   await page.waitForTimeout(5000);
-  const door = page
-    .getByRole('button', { name: /^(Anmelden|Log in)$/ })
-    .or(page.getByRole('link', { name: /^(Anmelden|Log in)$/ }));
+  const door = page.getByRole('button', { name: /^(Anmelden|Log in)$/ });
   if ((await door.count()) || !page.url().startsWith('https://chatgpt.com/'))
     throw new Error('ChatGPT is signed out in the shared Chrome');
-  const editor = page.locator('#prompt-textarea').first();
-  await editor.waitFor({ state: 'visible', timeout: 30000 });
-  if (files.length) {
-    await page.locator('input[type=file]').first().setInputFiles(files);
-    await page.waitForTimeout(4000);
+  // Only the notice about temporary chats is clicked away. Anything else is for the owner to read.
+  const dialog = page.getByRole('dialog').filter({ visible: true });
+  if (await dialog.count()) {
+    if (!/wird nicht im Verlauf angezeigt/.test(await dialog.first().innerText()))
+      throw new Error('ChatGPT shows a dialog that the owner has to read');
+    await dialog.first().getByRole('button', { name: 'Weiter' }).click();
+    await page.waitForTimeout(800);
   }
-  await editor.click();
+  const editor = page.locator('.ProseMirror[contenteditable="true"]').first();
+  await editor.click({ timeout: 20000 });
   await page.keyboard.insertText(prompt);
+  if (files.length) {
+    await page.locator('input[type=file][accept="image/*"]').first().setInputFiles(files);
+    await page.waitForTimeout(6000);
+  }
   // The send button stays grey until every file has arrived.
-  await page
-    .locator('[data-testid="send-button"]:not([disabled])')
-    .first()
-    .click({ timeout: 90000 });
-  const answers = page.locator('[data-message-author-role="assistant"]');
+  await page.locator('button[aria-label="Senden"]:not([disabled])').click({ timeout: 60000 });
+  const answers = page.locator('[data-markdown-text-style="assistant-message"]');
   let last = '';
   let same = 0;
-  for (let i = 0; i < 100 && same < 4; i++) {
+  for (let i = 0; i < 100 && same < 3; i++) {
     await page.waitForTimeout(2500);
     if (!(await answers.count())) continue;
     const text = (await answers.last().innerText()).trim();
-    const busy = await page.locator('[data-testid="stop-button"]').count();
+    const busy = await page.locator('button[aria-label="Stoppen"]').count();
     same = !busy && text && text === last ? same + 1 : 0;
     last = text;
   }

@@ -270,3 +270,29 @@ export function askHaiku(
     child.stdin.end(input);
   });
 }
+
+/** Only counts: says which channel has new comments, so that a human can answer them. Returns how many channels failed. */
+export async function watch(deps: {
+  channels: { slug: string; channelId: string }[];
+  stateFile: string;
+  count: (channelId: string) => Promise<number>;
+  log: (line: string) => void;
+}): Promise<number> {
+  const known: Record<string, number> = existsSync(deps.stateFile)
+    ? JSON.parse(readFileSync(deps.stateFile, 'utf8'))
+    : {};
+  let failed = 0;
+  for (const { slug, channelId } of deps.channels) {
+    try {
+      const now = await deps.count(channelId);
+      const fresh = now - (known[slug] ?? 0);
+      if (fresh > 0) deps.log(`${slug}: ${fresh} new comments wait for a human answer`);
+      known[slug] = now;
+    } catch (error) {
+      failed += 1;
+      deps.log(`${slug}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  writeFileSync(deps.stateFile, JSON.stringify(known));
+  return failed;
+}

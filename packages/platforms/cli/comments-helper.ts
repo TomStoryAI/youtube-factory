@@ -1,5 +1,7 @@
 /**
- * npm run comments:helper: likes and answers new comments on every channel with "commentHelper": true.
+ * npm run comments:helper: reads views and comment counts of every channel with "commentHelper" through the official API.
+ * "watch" only counts and says when something new is there. true would also like and answer through Studio: YouTube's rules
+ * forbid engagement by automatic systems, so no channel is set to that (wiki/geld-verdienen.md).
  * npm run comments:helper -- --login: signs Claude Code in once, so that Haiku answers outside the app too.
  */
 import { spawnSync } from 'node:child_process';
@@ -22,6 +24,7 @@ import {
   type OpenRow,
   runHelper,
   signedIn,
+  watch,
 } from '../comments/helper';
 import { record } from '../manager/loop';
 import { commentsVoiceFile } from '../paths';
@@ -63,8 +66,9 @@ async function main(): Promise<void> {
     process.exitCode = spawnSync(claudePath(), ['auth', 'login'], { stdio: 'inherit' }).status ?? 1;
     return;
   }
+  const mode = (c: { config: unknown }) => (c.config as { commentHelper?: unknown }).commentHelper;
   const channels = discoverChannels().channels.filter(
-    (c) => (c.config as { commentHelper?: unknown }).commentHelper === true,
+    (c) => mode(c) === true || mode(c) === 'watch',
   );
   const ids = connectedChannelIds(DEFAULT_SHARED_SECRETS_DIR);
   const reader = channels
@@ -79,33 +83,46 @@ async function main(): Promise<void> {
       ? readFileSync(file, 'utf8')
       : 'No own voice yet: warm, playful, a little absurd.';
   };
+  const count = async (channelId: string): Promise<number> => {
+    const videos = await client.getVideos(token, await client.getUploadsVideoIds(token, channelId));
+    // The same answer holds the views: every round draws the curve of every film a bit further.
+    record(
+      join(FACTORY_ROOT, '.cache', 'loop', 'views.jsonl'),
+      videos.map((v) => ({
+        id: v.videoId,
+        channel: channels.find((c) => c.config.youtube?.channelId === channelId)?.slug ?? '',
+        published: v.publishedAt,
+        title: v.title,
+        views: v.viewCount,
+      })),
+      new Date(),
+    );
+    return videos.reduce((sum, video) => sum + video.commentCount, 0);
+  };
+  const watched = channels.filter((c) => mode(c) === 'watch');
+  const lost = await watch({
+    channels: watched.map((c) => ({
+      slug: c.slug,
+      channelId: String(c.config.youtube?.channelId),
+    })),
+    stateFile: join(DIR, 'watch.json'),
+    count,
+    log,
+  });
+  const active = channels.filter((c) => mode(c) === true);
+  if (!active.length) {
+    if (lost) process.exitCode = 1;
+    return;
+  }
   const failed = await runHelper({
-    channels: channels.map((c) => ({
+    channels: active.map((c) => ({
       slug: c.slug,
       name: c.name,
       channelId: String(c.config.youtube?.channelId),
       voice: voice(c.slug),
     })),
     stateFile: join(DIR, 'state.json'),
-    count: async (channelId) => {
-      const videos = await client.getVideos(
-        token,
-        await client.getUploadsVideoIds(token, channelId),
-      );
-      // The same answer holds the views: every round draws the curve of every film a bit further.
-      record(
-        join(FACTORY_ROOT, '.cache', 'loop', 'views.jsonl'),
-        videos.map((v) => ({
-          id: v.videoId,
-          channel: channels.find((c) => c.config.youtube?.channelId === channelId)?.slug ?? '',
-          published: v.publishedAt,
-          title: v.title,
-          views: v.viewCount,
-        })),
-        new Date(),
-      );
-      return videos.reduce((sum, video) => sum + video.commentCount, 0);
-    },
+    count,
     list: async (slug) => {
       if (!signedIn())
         throw new Error('new comments, but no login yet: npm run comments:helper -- --login');
@@ -124,7 +141,7 @@ async function main(): Promise<void> {
     },
     log,
   });
-  if (failed) process.exitCode = 1;
+  if (failed || lost) process.exitCode = 1;
 }
 
 main().catch((error) => {
