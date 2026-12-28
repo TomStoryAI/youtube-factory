@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+**Update** [Geld verdienen](/geld-verdienen.md): Banner, Trailer, Startseite und Vorschaubilder über die offizielle Schnittstelle.
+
 **Update** [TikTok-Release](/tiktok-release.md): Das Tool wartet jetzt auf TikToks Inhaltsprüfung, Uploads nur auf Ansage.
 
 **Update** [Geld verdienen](/geld-verdienen.md): Warum Filme früh stehen bleiben, dazu übersetzte Titel und Playlists über die

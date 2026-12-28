@@ -3,6 +3,8 @@
  *   npm run episode:release -- <id> [--check] [--second]
  *   npm run episode:release -- --about      puts "description" and "keywords" of channel.json on the channel page
  *   npm run episode:release -- <id> --titles   adds the "localizations" of upload.json to a film that is up
+ *   npm run episode:release -- <id> --thumbnail  puts work/thumbnail.jpg on a film that is up
+ *   npm run episode:release -- --look       banner (assets.banner), "trailer" and the playlists as rows of the start page
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
@@ -19,6 +21,7 @@ import { checkMetaVisibility } from '../tools/youtube-upload/schedule.mjs';
 import { ensureToken } from '../youtube/auth';
 import { createYouTubeClient } from '../youtube/client';
 import { channelYouTubeTokenFile, verifyGrantedChannel } from '../youtube/oauth-grant';
+import { dressChannel, setThumbnail } from '../youtube/page';
 import {
   fillPlaylist,
   type Playlist,
@@ -37,6 +40,8 @@ async function main(): Promise<void> {
       about: { type: 'boolean' },
       titles: { type: 'boolean' },
       playlists: { type: 'boolean' },
+      look: { type: 'boolean' },
+      thumbnail: { type: 'boolean' },
       check: { type: 'boolean' },
       second: { type: 'boolean' },
       force: { type: 'boolean' },
@@ -76,14 +81,39 @@ async function main(): Promise<void> {
     if (!videoId) throw new Error(`${file} names no video`);
     return { folder, videoId };
   };
-  if (values.playlists) {
+  if (values.thumbnail) {
+    if (!positionals[0]) throw new Error('usage: npm run episode:release -- <id> --thumbnail');
+    const { folder, videoId } = released(positionals[0]);
+    const image = await openAsBlob(join('episodes', folder, 'work', 'thumbnail.jpg'));
+    await setThumbnail(fetch, await login(), videoId, image);
+    console.log(`thumbnail set: https://www.youtube.com/shorts/${videoId}`);
+    return;
+  }
+  if (values.playlists || values.look) {
     const lists = (channel.config as { playlists?: Playlist[] }).playlists;
     if (!lists?.length) throw new Error('channel.json has no playlists');
     const films = lists.map((list) => list.episodes.map((e) => released(e).videoId));
+    const { trailer, assets } = channel.config as {
+      trailer?: string;
+      assets?: { banner?: string };
+    };
+    const film = values.look && trailer ? released(trailer).videoId : undefined;
     const token = await login();
+    const ids: string[] = [];
     for (const [i, list] of lists.entries()) {
       const { id, added } = await fillPlaylist(fetch, token, list, films[i] ?? []);
       console.log(`${list.title}: ${added} added, https://www.youtube.com/playlist?list=${id}`);
+      ids.push(id);
+    }
+    if (values.look) {
+      // Paths in channel.json start at the repo root, this command runs in channels/<slug>.
+      const banner = assets?.banner && (await openAsBlob(join('..', '..', assets.banner)));
+      const done = await dressChannel(fetch, token, channelId, {
+        ...(banner ? { banner } : {}),
+        ...(film ? { trailer: film } : {}),
+        playlists: ids,
+      });
+      console.log(`changed: ${done.join(', ') || 'nothing'}`);
     }
     return;
   }

@@ -4,7 +4,10 @@
  * assets/avatar.png, assets/banner.png and channel.json.
  *
  * Usage, in the channel folder:
- *   node ../../packages/platforms/tools/channel/youtube-profile.mjs [--switch-only]
+ *   node ../../packages/platforms/tools/channel/youtube-profile.mjs [--switch-only | --avatar]
+ *
+ * --avatar sets the picture alone: the official API has no way to do that. Banner and text go through
+ * `npm run episode:release -- --look` and `-- --about`.
  *
  * Several channels share one signed-in Chrome. Studio answers "Du bist nicht berechtigt" while
  * another of them is active, so the script first picks the channel in YouTube's channel switcher.
@@ -18,6 +21,7 @@ import { resolveUploadChannel } from './upload-guard.mjs';
 const channel = loadChannel(resolveUploadChannel({ cwd: process.cwd(), env: process.env }));
 const { channelId } = channel.youtube;
 const switchOnly = process.argv.includes('--switch-only');
+const avatarOnly = process.argv.includes('--avatar');
 const { port } = platformSession(channel, 'youtube');
 const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`);
 const context = browser.contexts()[0];
@@ -57,9 +61,10 @@ async function uploadPicture(page, index, name) {
 
 const page = await switchChannel();
 if (!switchOnly) {
-  await uploadPicture(page, 0, 'banner');
+  if (!avatarOnly) await uploadPicture(page, 0, 'banner');
   await uploadPicture(page, 1, 'avatar');
-  await page.locator('#textbox[contenteditable]').first().fill(channel.description);
+  if (!avatarOnly)
+    await page.locator('#textbox[contenteditable]').first().fill(channel.description);
   await page.waitForTimeout(1000);
   await page.getByRole('button', { name: 'Veröffentlichen' }).first().click();
   await page.waitForTimeout(6000);

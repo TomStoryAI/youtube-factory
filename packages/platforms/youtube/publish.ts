@@ -87,7 +87,7 @@ export function tooSoon(
   return films.find((f) => now.getTime() - Date.parse(f.publishedAt) < hours * 3_600_000)?.title;
 }
 
-async function answer<T>(response: Response): Promise<T> {
+export async function answer<T>(response: Response): Promise<T> {
   if (response.ok) return (await response.json()) as T;
   let message = 'request failed';
   try {
@@ -130,7 +130,7 @@ export async function uploadVideo(
   return { id: done.id, privacyStatus: done.status?.privacyStatus ?? 'unknown' };
 }
 
-const jsonHeaders = (token: string) => ({
+export const jsonHeaders = (token: string) => ({
   Authorization: `Bearer ${token}`,
   'Content-Type': 'application/json',
 });

@@ -110,6 +110,11 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
   `npm run episode:release -- 018 019 --titles`. Zuerst für Filme, die ohne Sprache funktionieren.
 - **Serien als Playlists:** `playlists` in `channel.json`, dann `npm run episode:release -- --playlists`. Das Werkzeug ergänzt nur. Kommt bei
   einer neuen Liste ein Fehler 409, denselben Befehl nach einigen Sekunden noch einmal starten.
+- **Aussehen des Kanals:** `npm run episode:release -- --look` setzt Banner (`assets.banner`), Trailer für neue Besucher (`trailer`) und die
+  Playlists als Reihen der Startseite. Ohne Startseite landet ein Besucher im Tab „Videos“, also bei den schwächsten langen Filmen.
+  Das Profilbild kann nur Studio: `node ../../packages/platforms/tools/channel/youtube-profile.mjs --avatar`.
+- **Vorschaubild:** `work/thumbnail.jpg` (höchstens 2 MB), dann `npm run episode:release -- <id> --thumbnail`. Es gilt für Suche und
+  Vorschläge. Im Shorts-Tab zeigte YouTube danach zunächst weiter ein eigenes Bild aus dem Film (28.12.2026).
 - **Kanaltext und Suchwörter:** `description` und `keywords` in `channel.json`, dann `npm run episode:release -- --about`.
 - **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
 - **TikTok:** Nur einzelne Filme und nur auf Ansage des Menschen: [TikTok-Release](/tiktok-release.md).
