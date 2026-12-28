@@ -2,6 +2,8 @@
  * Publishes a finished episode through YouTube's official API. Runs in the channel folder:
  *   npm run episode:release -- <id> [--check] [--second]
  *   npm run episode:release -- --about      puts "description" of channel.json on the channel page
+ *   npm run episode:release -- <id> --titles   adds the "localizations" of upload.json to a film that is up
+ *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
@@ -18,8 +20,11 @@ import { ensureToken } from '../youtube/auth';
 import { createYouTubeClient } from '../youtube/client';
 import { channelYouTubeTokenFile, verifyGrantedChannel } from '../youtube/oauth-grant';
 import {
+  fillPlaylist,
+  type Playlist,
   setDescription,
   tooSoon,
+  translate,
   type UploadMeta,
   uploadVideo,
   videoResource,
@@ -30,6 +35,8 @@ async function main(): Promise<void> {
     allowPositionals: true,
     options: {
       about: { type: 'boolean' },
+      titles: { type: 'boolean' },
+      playlists: { type: 'boolean' },
       check: { type: 'boolean' },
       second: { type: 'boolean' },
       force: { type: 'boolean' },
@@ -55,6 +62,40 @@ async function main(): Promise<void> {
     if (!text) throw new Error('channel.json has no description');
     const before = await setDescription(fetch, await login(), channelId, text);
     console.log(`before: ${before}\nnow:    ${text}`);
+    return;
+  }
+
+  const released = (episode: string) => {
+    const folder = readdirSync('episodes').find((n) => n.startsWith(`${episode}-`));
+    const file = join('episodes', folder ?? '', 'work', 'release.json');
+    if (!folder || !existsSync(file)) throw new Error(`episode ${episode} is not released yet`);
+    const { videoId } = JSON.parse(readFileSync(file, 'utf8')) as { videoId?: string };
+    if (!videoId) throw new Error(`${file} names no video`);
+    return { folder, videoId };
+  };
+  if (values.playlists) {
+    const lists = (channel.config as { playlists?: Playlist[] }).playlists;
+    if (!lists?.length) throw new Error('channel.json has no playlists');
+    const films = lists.map((list) => list.episodes.map((e) => released(e).videoId));
+    const token = await login();
+    for (const [i, list] of lists.entries()) {
+      const { id, added } = await fillPlaylist(fetch, token, list, films[i] ?? []);
+      console.log(`${list.title}: ${added} added, https://www.youtube.com/playlist?list=${id}`);
+    }
+    return;
+  }
+  if (values.titles) {
+    if (!positionals.length) throw new Error('usage: npm run episode:release -- <id> … --titles');
+    const jobs = positionals.map((episode) => {
+      const { folder, videoId } = released(episode);
+      const text = readFileSync(join('episodes', folder, 'work', 'upload.json'), 'utf8');
+      const { localizations } = JSON.parse(text) as UploadMeta;
+      if (!localizations) throw new Error(`episode ${episode}: upload.json has no localizations`);
+      return { episode, videoId, localizations };
+    });
+    const token = await login();
+    for (const { episode, videoId, localizations } of jobs)
+      console.log(episode, (await translate(fetch, token, videoId, localizations)).join(' '));
     return;
   }
 

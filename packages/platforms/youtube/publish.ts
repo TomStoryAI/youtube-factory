@@ -2,8 +2,7 @@
 import type { FetchLike } from './client';
 
 const API = 'https://www.googleapis.com/youtube/v3';
-const UPLOAD =
-  'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
+const UPLOAD = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=';
 
 /** What an episode's work/upload.json says. */
 export interface UploadMeta {
@@ -17,7 +16,11 @@ export interface UploadMeta {
   alteredContent: boolean;
   visibility: string;
   publishAt?: string;
+  /** Title and text in other languages, by language code: { "es": { title, description } }. */
+  localizations?: Localizations;
 }
+
+export type Localizations = Record<string, { title: string; description: string }>;
 
 // The names Studio shows; the API wants its own numbers and codes.
 const CATEGORIES: Record<string, string> = {
@@ -35,6 +38,18 @@ function known(table: Record<string, string>, value: string, what: string): stri
   const found = table[value];
   if (!found) throw new Error(`${what} "${value}" has no API code yet, see youtube/publish.ts`);
   return found;
+}
+
+/** YouTube shows people the title in their own language, if there is one. */
+export function checkLocalizations(all: Localizations): Localizations {
+  for (const [code, text] of Object.entries(all)) {
+    if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(code))
+      throw new Error(`"${code}" is no language code`);
+    if (!text.title?.trim() || text.title.length > 100 || /[<>]/.test(text.title))
+      throw new Error(`${code}: title needs 1 to 100 characters without < and >`);
+    if (!text.description?.trim()) throw new Error(`${code}: description is missing`);
+  }
+  return all;
 }
 
 export function videoResource(meta: UploadMeta, publishAt?: string) {
@@ -59,6 +74,7 @@ export function videoResource(meta: UploadMeta, publishAt?: string) {
       selfDeclaredMadeForKids: meta.madeForKids,
       containsSyntheticMedia: meta.alteredContent,
     },
+    ...(meta.localizations ? { localizations: checkLocalizations(meta.localizations) } : {}),
   };
 }
 
@@ -89,7 +105,7 @@ export async function uploadVideo(
   resource: ReturnType<typeof videoResource>,
   film: Blob,
 ): Promise<{ id: string; privacyStatus: string }> {
-  const start = await fetchImpl(UPLOAD, {
+  const start = await fetchImpl(`${UPLOAD}${Object.keys(resource).join(',')}`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${token}`,
@@ -114,6 +130,83 @@ export async function uploadVideo(
   return { id: done.id, privacyStatus: done.status?.privacyStatus ?? 'unknown' };
 }
 
+const jsonHeaders = (token: string) => ({
+  Authorization: `Bearer ${token}`,
+  'Content-Type': 'application/json',
+});
+
+/** Adds translations to a film that is already up and leaves everything else about it alone. */
+export async function translate(
+  fetchImpl: FetchLike,
+  token: string,
+  videoId: string,
+  localizations: Localizations,
+): Promise<string[]> {
+  checkLocalizations(localizations);
+  const headers = jsonHeaders(token);
+  const now = await answer<{ items?: { localizations?: Localizations }[] }>(
+    await fetchImpl(`${API}/videos?part=localizations&id=${encodeURIComponent(videoId)}`, {
+      headers,
+    }),
+  );
+  if (!now.items?.[0]) throw new Error(`video ${videoId} not found`);
+  // An update replaces the whole list, so what is there already goes back in.
+  const all = { ...now.items[0].localizations, ...localizations };
+  await answer(
+    await fetchImpl(`${API}/videos?part=localizations`, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ id: videoId, localizations: all }),
+    }),
+  );
+  return Object.keys(all);
+}
+
+export interface Playlist {
+  title: string;
+  description: string;
+  /** Episode ids in the order viewers see them. */
+  episodes: string[];
+}
+
+/** Creates a public playlist once and adds the films it does not have yet. Removes nothing. */
+export async function fillPlaylist(
+  fetchImpl: FetchLike,
+  token: string,
+  { title, description }: Playlist,
+  videoIds: string[],
+): Promise<{ id: string; added: number }> {
+  const headers = jsonHeaders(token);
+  const post = async (path: string, body: unknown) =>
+    answer<{ id: string }>(
+      await fetchImpl(`${API}/${path}`, { method: 'POST', headers, body: JSON.stringify(body) }),
+    );
+  const mine = await answer<{ items?: { id: string; snippet: { title: string } }[] }>(
+    await fetchImpl(`${API}/playlists?part=snippet&mine=true&maxResults=50`, { headers }),
+  );
+  const id =
+    mine.items?.find((p) => p.snippet.title === title)?.id ??
+    (
+      await post('playlists?part=snippet,status', {
+        snippet: { title, description, defaultLanguage: 'en' },
+        status: { privacyStatus: 'public' },
+      })
+    ).id;
+  const there = await answer<{ items?: { contentDetails: { videoId: string } }[] }>(
+    await fetchImpl(
+      `${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${encodeURIComponent(id)}`,
+      { headers },
+    ),
+  );
+  const have = new Set(there.items?.map((i) => i.contentDetails.videoId));
+  const missing = videoIds.filter((v) => !have.has(v));
+  for (const videoId of missing)
+    await post('playlistItems?part=snippet', {
+      snippet: { playlistId: id, resourceId: { kind: 'youtube#video', videoId } },
+    });
+  return { id, added: missing.length };
+}
+
 /** Changes only the text of the About section. Returns the text that was there before. */
 export async function setDescription(
   fetchImpl: FetchLike,
@@ -121,7 +214,7 @@ export async function setDescription(
   channelId: string,
   description: string,
 ): Promise<string> {
-  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  const headers = jsonHeaders(token);
   type Channel = { id: string; brandingSettings: { channel: Record<string, unknown> } };
   const now = await answer<{ items?: Channel[] }>(
     await fetchImpl(`${API}/channels?part=brandingSettings&id=${encodeURIComponent(channelId)}`, {

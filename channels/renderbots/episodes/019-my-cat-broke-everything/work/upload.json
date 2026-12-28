@@ -1,7 +1,18 @@
 {
   "title": "My Cat Broke Everything. Even Earth. 🐱",
   "description": "Total damage: $5,000,000,367,703,503. No regrets.\n\nDid you see who was already sitting on the floor at the start?\n\nMade with code and AI tools: an AI modelled the cat, the things and the light, and computed every sound.\n\n#Cat #FunnyCat #Shorts",
-  "tags": ["cat", "funny cat", "cat knocks things off table", "cat breaks everything", "orange cat", "kitten", "3d animation", "size comparison", "satisfying", "Clanker Studio"],
+  "tags": [
+    "cat",
+    "funny cat",
+    "cat knocks things off table",
+    "cat breaks everything",
+    "orange cat",
+    "kitten",
+    "3d animation",
+    "size comparison",
+    "satisfying",
+    "Clanker Studio"
+  ],
   "category": "Unterhaltung",
   "language": "Englisch",
   "madeForKids": false,
@@ -9,5 +20,39 @@
   "alteredContent": true,
   "visibility": "public",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
-  "video": "final.mp4"
+  "video": "final.mp4",
+  "localizations": {
+    "es": {
+      "title": "Mi gato lo rompió todo. Hasta la Tierra. 🐱",
+      "description": "Daños totales: 5.000.000.367.703.503 dólares. Sin remordimientos.\n\nHecho con código y herramientas de IA."
+    },
+    "pt": {
+      "title": "Meu gato quebrou tudo. Até a Terra. 🐱",
+      "description": "Prejuízo total: 5.000.000.367.703.503 dólares. Sem arrependimentos.\n\nFeito com código e ferramentas de IA."
+    },
+    "de": {
+      "title": "Meine Katze hat alles kaputt gemacht. Sogar die Erde. 🐱",
+      "description": "Gesamtschaden: 5.000.000.367.703.503 Dollar. Keine Reue.\n\nMit Code und KI-Werkzeugen gemacht."
+    },
+    "fr": {
+      "title": "Mon chat a tout cassé. Même la Terre. 🐱",
+      "description": "Dégâts : 5 000 000 367 703 503 dollars. Aucun regret.\n\nRéalisé avec du code et des outils d’IA."
+    },
+    "it": {
+      "title": "Il mio gatto ha rotto tutto. Anche la Terra. 🐱",
+      "description": "Danni totali: 5.000.000.367.703.503 dollari. Nessun rimorso.\n\nRealizzato con codice e strumenti di IA."
+    },
+    "hi": {
+      "title": "मेरी बिल्ली ने सब तोड़ दिया। धरती भी। 🐱",
+      "description": "कुल नुकसान: 5,000,000,367,703,503 डॉलर। कोई पछतावा नहीं।\n\nकोड और AI टूल्स से बनाया गया।"
+    },
+    "id": {
+      "title": "Kucingku Merusak Semuanya. Bahkan Bumi. 🐱",
+      "description": "Total kerugian: 5.000.000.367.703.503 dolar. Tanpa penyesalan.\n\nDibuat dengan kode dan alat AI."
+    },
+    "ja": {
+      "title": "うちの猫が全部壊した。地球まで。🐱",
+      "description": "被害総額：5,000,000,367,703,503ドル。反省はなし。\n\nコードとAIツールで制作。"
+    }
+  }
 }

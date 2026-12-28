@@ -2,6 +2,9 @@
 
 ## 2026-12-28
 
+**Update** [Geld verdienen](/geld-verdienen.md): Warum Filme früh stehen bleiben, dazu übersetzte Titel und Playlists über die
+offizielle Schnittstelle.
+
 **Decision** [Geld verdienen](/geld-verdienen.md): Jeder Film braucht etwas Neues (`fresh`), sonst lädt `episode:release` nicht hoch.
 Dazu ein Ideenvorrat vom Rat und eine neue Kanalbeschreibung für Clanker Studio.
 

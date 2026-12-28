@@ -22,5 +22,39 @@
   "alteredContent": true,
   "visibility": "public",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
-  "video": "final.mp4"
+  "video": "final.mp4",
+  "localizations": {
+    "es": {
+      "title": "La ÚLTIMA bola en llegar a 2027 gana 🐱",
+      "description": "Cinco bolas, 13 segundos para que acabe 2026 y una regla: gana la última en entrar.\n\nHecho con código y herramientas de IA."
+    },
+    "pt": {
+      "title": "A ÚLTIMA bola a entrar em 2027 vence 🐱",
+      "description": "Cinco bolas, 13 segundos para o fim de 2026 e uma regra: vence a última a entrar.\n\nFeito com código e ferramentas de IA."
+    },
+    "de": {
+      "title": "Die LETZTE Kugel ins Jahr 2027 gewinnt 🐱",
+      "description": "Fünf Kugeln, noch 13 Sekunden bis 2027, eine Regel: Die letzte, die hineinfällt, gewinnt.\n\nMit Code und KI-Werkzeugen gemacht."
+    },
+    "fr": {
+      "title": "La DERNIÈRE bille à entrer en 2027 gagne 🐱",
+      "description": "Cinq billes, 13 secondes avant la fin de 2026, une règle : la dernière à entrer gagne.\n\nRéalisé avec du code et des outils d’IA."
+    },
+    "it": {
+      "title": "Vince l’ULTIMA pallina a entrare nel 2027 🐱",
+      "description": "Cinque palline, 13 secondi alla fine del 2026 e una regola: vince l’ultima a entrare.\n\nRealizzato con codice e strumenti di IA."
+    },
+    "hi": {
+      "title": "2027 में जाने वाली आख़िरी गेंद जीतेगी 🐱",
+      "description": "पाँच गेंदें, 2026 के आख़िरी 13 सेकंड, एक नियम: जो सबसे आख़िर में अंदर जाए, वही जीतेगी।\n\nकोड और AI टूल्स से बनाया गया।"
+    },
+    "id": {
+      "title": "Bola TERAKHIR yang Masuk 2027 Menang 🐱",
+      "description": "Lima bola, 13 detik tersisa di 2026, satu aturan: yang terakhir masuk menang.\n\nDibuat dengan kode dan alat AI."
+    },
+    "ja": {
+      "title": "2027年に最後に入ったボールが勝ち 🐱",
+      "description": "ボール5個、2026年は残り13秒。ルールは一つ、最後に入ったら勝ち。\n\nコードとAIツールで制作。"
+    }
+  }
 }

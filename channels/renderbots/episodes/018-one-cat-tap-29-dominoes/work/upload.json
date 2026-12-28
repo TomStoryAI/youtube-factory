@@ -20,5 +20,39 @@
   "alteredContent": true,
   "visibility": "public",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
-  "video": "final.mp4"
+  "video": "final.mp4",
+  "localizations": {
+    "es": {
+      "title": "Un toque de gato. 29 fichas de dominó. Adiós, Empire State. 🐱",
+      "description": "Una ficha puede derribar otra 1,5 veces más grande. Empieza en 5 mm, y la número 29 mide 426 metros. ¿Qué debería tirar el gato después?\n\nHecho con código y herramientas de IA."
+    },
+    "pt": {
+      "title": "Um toque do gato. 29 dominós. Adeus, Empire State. 🐱",
+      "description": "Um dominó pode derrubar outro 1,5 vez maior. Começa com 5 mm, e o número 29 tem 426 metros. O que o gato deve derrubar depois?\n\nFeito com código e ferramentas de IA."
+    },
+    "de": {
+      "title": "Ein Katzenstups. 29 Dominos. Tschüss, Empire State. 🐱",
+      "description": "Ein Dominostein kann einen 1,5-mal so großen umwerfen. Der erste misst 5 mm, Nummer 29 ist 426 Meter hoch. Was soll die Katze als Nächstes umwerfen?\n\nMit Code und KI-Werkzeugen gemacht."
+    },
+    "fr": {
+      "title": "Une patte de chat. 29 dominos. Adieu, Empire State. 🐱",
+      "description": "Un domino peut en renverser un autre 1,5 fois plus grand. Le premier fait 5 mm, le numéro 29 mesure 426 mètres. Que doit renverser le chat ensuite ?\n\nRéalisé avec du code et des outils d’IA."
+    },
+    "it": {
+      "title": "Un tocco del gatto. 29 domino. Addio, Empire State. 🐱",
+      "description": "Una tessera può abbatterne una 1,5 volte più grande. La prima è di 5 mm, la numero 29 è alta 426 metri. Cosa dovrebbe far cadere il gatto dopo?\n\nRealizzato con codice e strumenti di IA."
+    },
+    "hi": {
+      "title": "बिल्ली का एक टैप। 29 डोमिनो। बाय, एम्पायर स्टेट। 🐱",
+      "description": "एक डोमिनो अपने से 1.5 गुना बड़े डोमिनो को गिरा सकता है। शुरुआत 5 मिमी से, और 29वाँ 426 मीटर ऊँचा है। बिल्ली अब क्या गिराए?\n\nकोड और AI टूल्स से बनाया गया।"
+    },
+    "id": {
+      "title": "Satu Sentuhan Kucing. 29 Domino. Dadah, Empire State. 🐱",
+      "description": "Satu domino bisa menjatuhkan yang 1,5 kali lebih besar. Mulai dari 5 mm, dan nomor 29 setinggi 426 meter. Apa yang harus dijatuhkan kucing berikutnya?\n\nDibuat dengan kode dan alat AI."
+    },
+    "ja": {
+      "title": "猫のひと押し。ドミノ29枚。さよならエンパイアステート 🐱",
+      "description": "ドミノは自分の1.5倍の大きさを倒せる。最初は5mm、29枚目は高さ426m。次は猫に何を倒してほしい？\n\nコードとAIツールで制作。"
+    }
+  }
 }

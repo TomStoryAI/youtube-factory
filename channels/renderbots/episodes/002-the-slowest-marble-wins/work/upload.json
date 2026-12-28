@@ -23,5 +23,39 @@
   "visibility": "scheduled",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
   "video": "final.mp4",
-  "publishAt": "2026-12-24T14:00:00+01:00"
+  "publishAt": "2026-12-24T14:00:00+01:00",
+  "localizations": {
+    "es": {
+      "title": "Gana la canica más lenta. La IA más grande perdió.",
+      "description": "Tres modelos de IA diseñaron una pista de canicas. Gana la más lenta, pero tiene que llegar al vaso.\n\nHecho con código y herramientas de IA. No oficial."
+    },
+    "pt": {
+      "title": "A bolinha mais lenta vence. A maior IA perdeu.",
+      "description": "Três modelos de IA criaram uma pista de bolinhas. A mais lenta vence, mas precisa chegar ao copo.\n\nFeito com código e ferramentas de IA. Não oficial."
+    },
+    "de": {
+      "title": "Die langsamste Murmel gewinnt. Die größte KI verlor.",
+      "description": "Drei KI-Modelle haben je eine Murmelbahn entworfen. Die langsamste Murmel gewinnt, aber sie muss im Becher ankommen.\n\nMit Code und KI-Werkzeugen gemacht. Inoffiziell."
+    },
+    "fr": {
+      "title": "La bille la plus lente gagne. La plus grande IA a perdu.",
+      "description": "Trois modèles d’IA ont conçu une piste à billes. La plus lente gagne, mais elle doit atteindre le gobelet.\n\nRéalisé avec du code et des outils d’IA. Non officiel."
+    },
+    "it": {
+      "title": "Vince la biglia più lenta. L’IA più grande ha perso.",
+      "description": "Tre modelli di IA hanno progettato una pista per biglie. Vince la più lenta, ma deve arrivare nel bicchiere.\n\nRealizzato con codice e strumenti di IA. Non ufficiale."
+    },
+    "hi": {
+      "title": "सबसे धीमा कंचा जीतता है। सबसे बड़ा AI हार गया।",
+      "description": "तीन AI मॉडल ने कंचों का ट्रैक बनाया। सबसे धीमा कंचा जीतता है, लेकिन उसे कप तक पहुँचना होगा।\n\nकोड और AI टूल्स से बनाया गया। अनौपचारिक।"
+    },
+    "id": {
+      "title": "Kelereng Paling Lambat Menang. AI Terbesar Kalah.",
+      "description": "Tiga model AI merancang lintasan kelereng. Yang paling lambat menang, tetapi harus sampai ke gelas.\n\nDibuat dengan kode dan alat AI. Tidak resmi."
+    },
+    "ja": {
+      "title": "一番遅いビー玉が勝ち。最大のAIが負けた。",
+      "description": "3つのAIモデルがビー玉コースを設計。一番遅い玉が勝ち。ただしカップに入らなければならない。\n\nコードとAIツールで制作。 非公式。"
+    }
+  }
 }

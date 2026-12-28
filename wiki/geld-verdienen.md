@@ -100,11 +100,24 @@ Fast alle Views kommen aus dem Shorts-Feed. Nach Wirkung je Stunde Arbeit:
 
 Finger weg von gekauften Views, Sub4Sub, Pods, Link-Spam und Bots.
 
+**Warum die meisten Filme früh stehen bleiben** (28.12.2026, Rat einig): Der Feed zeigt jeden Film erst einer kleinen Gruppe. Weiter kommt
+nur, was sie nicht wegwischt und fast ganz ansieht. Genau darin lag der Gewinner deutlich vor allen anderen (Werte: `npm run loop`). Eine
+feste Grenze nennt YouTube nicht. Mehr Filme helfen also nicht, eine bessere erste Sekunde schon.
+
+Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
+
+- **Übersetzte Titel:** `localizations` in `work/upload.json` (Sprachkürzel, Titel, Text). Neue Filme gehen damit hoch, für fertige gibt es
+  `npm run episode:release -- 018 019 --titles`. Zuerst für Filme, die ohne Sprache funktionieren.
+- **Serien als Playlists:** `playlists` in `channel.json`, dann `npm run episode:release -- --playlists`. Das Werkzeug ergänzt nur.
+- **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
+- **TikTok:** In Nutzungsbedingungen (Fassung ab 14.01.2027) und Community-Richtlinien steht kein Verbot, eigene Filme per Skript
+  hochzuladen. Sparsam bleiben. **Instagram:** Bedingungen noch nicht gelesen, deshalb dort von Hand oder über Metas Schnittstelle.
+
 ## Ideenvorrat Clanker Studio
 
 Vom Rat am 28.12.2026, jede mit eigener Mechanik. Bei KI-Vergleichen steht das Ende nie vorher fest.
 
-1. **Rette die Vase (nächster Film):** ChatGPT, Gemini und Claude bauen je einen Schutz für eine Vase. Dann kommt die Katze und schiebt
+1. **Rette die Vase (gebaut, Folge 021):** ChatGPT, Gemini und Claude bauen je einen Schutz für eine Vase. Dann kommt die Katze und schiebt
    immer fester. Verbindet die zwei stärksten Zutaten, KI-Duell und Katze.
 2. **Der letzte Stein:** Jede KI baut einen Bogen. Dann wird die Stütze weggezogen.
 3. **Der Langsamste gewinnt, neue Rivalen:** ChatGPT, Gemini und Claude entwerfen Murmelbahnen, eine Stimme erzählt.

@@ -1,5 +1,13 @@
 import { expect, test } from 'vitest';
-import { setDescription, tooSoon, type UploadMeta, uploadVideo, videoResource } from './publish';
+import {
+  fillPlaylist,
+  setDescription,
+  tooSoon,
+  translate,
+  type UploadMeta,
+  uploadVideo,
+  videoResource,
+} from './publish';
 
 const meta: UploadMeta = {
   title: 'Slowest wins',
@@ -87,4 +95,72 @@ test('a new channel text keeps country and keywords', async () => {
     id: 'UC1',
     brandingSettings: { channel: { country: 'DE', description: 'new' } },
   });
+});
+
+const es = { title: 'Gana la más lenta', description: 'Tres canicas.' };
+
+test('translated titles go out with the film, broken ones do not', async () => {
+  expect(videoResource(meta)).not.toHaveProperty('localizations');
+  const resource = videoResource({ ...meta, localizations: { es } });
+  expect(resource).toMatchObject({ localizations: { es } });
+  const broken = (code: string, text: object) => () =>
+    videoResource({ ...meta, localizations: { [code]: { ...es, ...text } } });
+  expect(broken('Spanisch', {})).toThrow(/no language code/);
+  expect(broken('es', { title: 'x'.repeat(101) })).toThrow(/100 characters/);
+  expect(broken('es', { description: '' })).toThrow(/description/);
+  const seen: string[] = [];
+  const start = async (url: string) => {
+    seen.push(url);
+    return json({ error: { message: 'stop' } }, { status: 400 });
+  };
+  await expect(uploadVideo(start, 't', resource, new Blob(['x']))).rejects.toThrow(/stop/);
+  expect(seen[0]).toContain('part=snippet,status,localizations');
+});
+
+test('translating a film keeps the languages it already has and touches nothing else', async () => {
+  const sent: { url: string; body: unknown }[] = [];
+  const api = async (url: string, init?: RequestInit) => {
+    if (init?.method === 'PUT') sent.push({ url, body: JSON.parse(String(init.body)) });
+    return json({ items: [{ localizations: { fr: { title: 'Lent', description: 'Trois.' } } }] });
+  };
+  expect(await translate(api, 't', 'vid', { es })).toEqual(['fr', 'es']);
+  expect(sent).toHaveLength(1);
+  expect(sent[0]?.url).toMatch(/videos\?part=localizations$/);
+  expect(sent[0]?.body).toEqual({
+    id: 'vid',
+    localizations: { fr: { title: 'Lent', description: 'Trois.' }, es },
+  });
+  await expect(translate(async () => json({ items: [] }), 't', 'gone', { es })).rejects.toThrow(
+    /not found/,
+  );
+});
+
+test('a playlist is created once and only gets the films it lacks', async () => {
+  const list = { title: 'AI vs AI', description: 'Duels.', episodes: ['002'] };
+  const run = async (playlists: object[], there: string[]) => {
+    const posts: unknown[] = [];
+    const result = await fillPlaylist(
+      async (url, init) => {
+        if (init?.method === 'POST') {
+          posts.push(JSON.parse(String(init.body)));
+          return json({ id: 'new' });
+        }
+        return url.includes('/playlistItems')
+          ? json({ items: there.map((videoId) => ({ contentDetails: { videoId } })) })
+          : json({ items: playlists });
+      },
+      't',
+      list,
+      ['a', 'b'],
+    );
+    return { result, posts };
+  };
+  const first = await run([], []);
+  expect(first.result).toEqual({ id: 'new', added: 2 });
+  expect(first.posts[0]).toMatchObject({ status: { privacyStatus: 'public' } });
+  const again = await run([{ id: 'old', snippet: { title: 'AI vs AI' } }], ['a']);
+  expect(again.result).toEqual({ id: 'old', added: 1 });
+  expect(again.posts).toMatchObject([
+    { snippet: { playlistId: 'old', resourceId: { videoId: 'b' } } },
+  ]);
 });
