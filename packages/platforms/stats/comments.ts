@@ -15,6 +15,8 @@ export interface CollectCommentsOptions {
   enabled: { youtube: boolean; instagram: boolean; tiktok: boolean };
   fetchImpl?: FetchLike;
   root?: string;
+  /** Used when there is no API token. */
+  instagramCollector?: () => Promise<CommentsPlatformStats>;
   youtubeClient?: Pick<YouTubeClient, 'getUploadsVideoIds' | 'getVideos' | 'listVideoComments'>;
   /** Injectable TikTok collector for tests. */
   tiktokCollector?: () => Promise<CommentsPlatformStats>;
@@ -100,6 +102,7 @@ async function collectInstagramComments(
 ): Promise<CommentsPlatformStats> {
   if (!options.enabled.instagram) return { comments: [], warning: null };
   const token = options.instagramToken?.trim() ?? '';
+  if (!token && options.instagramCollector) return options.instagramCollector();
   if (!token) {
     return { comments: [], warning: 'Instagram token unavailable: comments not checked.' };
   }

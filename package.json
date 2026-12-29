@@ -24,6 +24,7 @@
     "loop": "npm run --silent loop -w @youtube-factory/platforms -- --skip pysio,deepbuildlab",
     "stay": "node packages/platforms/tools/youtube-upload/stay.mjs",
     "council": "node packages/platforms/tools/consultant/council.mjs",
+    "comments:connect": "npm run --silent comments:connect -w @youtube-factory/platforms --",
     "comments:helper": "npm run --silent comments:helper -w @youtube-factory/platforms --",
     "boss": "npm run --silent boss -w @youtube-factory/platforms -- --skip pysio,deepbuildlab",
     "wiki:check": "tsx packages/pipeline/cli/wiki-check.ts",

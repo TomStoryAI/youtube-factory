@@ -69,6 +69,20 @@ export function resolveChannel(input: {
   };
 }
 
+/** The Chrome window in which this channel is signed in to Instagram, if it has one. */
+export function instagramCdpPort(channel: ChannelInfo): string | undefined {
+  const port = channel.config.instagram?.cdpPort ?? channel.config.cdpPort;
+  return port === undefined ? undefined : String(port);
+}
+
+/** Links a reply may contain, letter for letter: `replyLinks` in channel.json. */
+export function replyLinks(channel: ChannelInfo): string[] {
+  const links = channel.config.replyLinks;
+  return Array.isArray(links)
+    ? links.filter((link): link is string => typeof link === 'string' && link.length > 3)
+    : [];
+}
+
 /** `tiktok.chromeOf` names the channel whose Chrome window holds this TikTok login. */
 export function tiktokCdpPort(
   channel: ChannelInfo,

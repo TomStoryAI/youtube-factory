@@ -190,6 +190,53 @@
     nodes.body.append(banner(message || 'Stats unavailable', 'error'));
   }
 
+  /** The system prompt of the drafts. Saving it drafts every open comment again, so the change is seen at once. */
+  function personaBox() {
+    var slug = active;
+    var box = el('details', 'persona');
+    var area = el('textarea', 'reply-input persona-input');
+    var save = el('button', 'reply-send', 'Save and draft again');
+    var status = el('span', 'reply-status');
+    area.rows = 14;
+    area.setAttribute('aria-label', 'Persona');
+    save.type = 'button';
+    save.disabled = true;
+    status.setAttribute('aria-live', 'polite');
+    var actions = el('div', 'reply-actions');
+    actions.append(save, status);
+    box.append(el('summary', '', 'Persona: how replies are written'), area, actions);
+    box.addEventListener('toggle', () => {
+      if (!box.open || area.value) return;
+      fetch(`/api/comments/persona?channel=${encodeURIComponent(slug)}`)
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+        .then((res) => {
+          area.value = res.text;
+          area.maxLength = res.max;
+          save.disabled = false;
+        })
+        .catch((err) => {
+          status.textContent = `Could not load it: ${errorMessage(err)}`;
+        });
+    });
+    save.addEventListener('click', () => {
+      save.disabled = true;
+      status.textContent = 'Saving…';
+      postJson('/api/comments/persona', { channel: slug, text: area.value })
+        .then(() => {
+          status.textContent = 'Saved.';
+          if (slug === active)
+            box.dispatchEvent(new CustomEvent('persona-saved', { bubbles: true }));
+        })
+        .catch((err) => {
+          status.textContent = errorMessage(err);
+        })
+        .finally(() => {
+          save.disabled = false;
+        });
+    });
+    return box;
+  }
+
   function renderComments(data, error, caps, channel) {
     var nodes = sectionNodes('comments');
     if (!data) {
@@ -249,6 +296,7 @@
       chip('tiktok', 'TikTok', tiktokComments.length, Boolean(tiktokWarning), !ttEnabled),
     );
     nodes.body.append(summary);
+    nodes.body.append(personaBox());
 
     var comments = youtubeComments
       .concat(instagramComments, tiktokComments)
@@ -313,10 +361,7 @@
         requestSeq: 0,
         sendLocked: sendLocked,
         lockedHint: sendLocked
-          ? 'YouTube replies need a ' +
-            channel.name +
-            ' token — run: npm run youtube:auth -- ' +
-            channel.slug
+          ? `YouTube replies for ${channel.name} need a sign-in first. Run: npm run comments:connect -- ${channel.slug}`
           : '',
       };
 
@@ -347,7 +392,7 @@
       var textarea = el('textarea', 'reply-input');
       textarea.rows = 3;
       textarea.placeholder = 'Reply…';
-      if (comment.platform === 'tiktok') textarea.maxLength = 150;
+      textarea.maxLength = comment.platform === 'tiktok' ? 150 : 200;
       textarea.setAttribute('aria-label', `Reply to ${comment.author || 'comment'}`);
       textarea.addEventListener('input', () => {
         state.touched = true;
@@ -429,7 +474,7 @@
             var err = res.errors?.[key];
             var text = res.suggestions?.[key];
             if (err) {
-              setStatus(state, `Suggestion failed: ${err}`, 'error');
+              setStatus(state, err, 'warning');
             } else if (text) {
               textarea.value = text;
               state.suggestion = text;
@@ -469,44 +514,54 @@
     });
     nodes.body.append(list);
 
-    cards.forEach((state) => {
-      state.requestSeq = 1;
-      setBusy(state, true);
-      setStatus(state, 'Drafting reply…');
-    });
-    var slug = active;
-    postJson('/api/comments/suggest', { channel: active })
-      .then((res) => {
-        if (slug !== active) return;
-        cards.forEach((state) => {
-          if (state.replied || state.requestSeq !== 1) return;
-          var text = res.suggestions?.[state.key];
-          var err = res.errors?.[state.key];
-          if (err) {
-            setStatus(state, `Suggestion failed: ${err}`, 'error');
-          } else if (text && !state.touched) {
-            state.textarea.value = text;
-            state.suggestion = text;
-            if (state.lockedHint) setStatus(state, state.lockedHint, 'warning');
-            else setStatus(state, '');
-          } else if (state.statusEl.textContent === 'Drafting reply…') {
-            if (state.lockedHint) setStatus(state, state.lockedHint, 'warning');
-            else setStatus(state, text ? '' : 'No suggestion. Write your own reply.');
-          }
-          setBusy(state, false);
-        });
-        updateCost(res.costTotalUsd);
-      })
-      .catch((err) => {
-        if (slug !== active) return;
-        cards.forEach((state) => {
-          if (state.replied || state.requestSeq !== 1) return;
-          if (state.statusEl.textContent === 'Drafting reply…') {
-            setStatus(state, `Suggestion failed: ${errorMessage(err)}`, 'error');
-          }
-          setBusy(state, false);
-        });
+    function draftAll(again) {
+      var waiting = cards.filter(
+        (state) => !state.replied && !state.busy && !(again && state.touched),
+      );
+      var regenerate = {};
+      var turns = new Map();
+      waiting.forEach((state) => {
+        if (again) regenerate[state.key] = '';
+        turns.set(state, ++state.requestSeq);
+        setBusy(state, true);
+        setStatus(state, 'Drafting reply…');
       });
+      var slug = active;
+      var each = (fn) => {
+        if (slug !== active) return;
+        turns.forEach((turn, state) => {
+          if (!state.replied && state.requestSeq === turn) fn(state);
+        });
+      };
+      postJson('/api/comments/suggest', { channel: slug, regenerate: regenerate })
+        .then((res) => {
+          each((state) => {
+            var text = res.suggestions?.[state.key];
+            var err = res.errors?.[state.key];
+            if (text && !state.touched) {
+              state.textarea.value = text;
+              state.suggestion = text;
+            } else if (again && !text) {
+              state.textarea.value = '';
+              state.suggestion = '';
+            }
+            if (state.lockedHint) setStatus(state, state.lockedHint, 'warning');
+            else if (err) setStatus(state, err, 'warning');
+            else setStatus(state, text ? '' : 'No suggestion. Write your own reply.');
+            setBusy(state, false);
+          });
+          if (slug === active) updateCost(res.costTotalUsd);
+        })
+        .catch((err) => {
+          each((state) => {
+            setStatus(state, `Suggestion failed: ${errorMessage(err)}`, 'error');
+            setBusy(state, false);
+          });
+        });
+    }
+
+    nodes.body.querySelector('.persona').addEventListener('persona-saved', () => draftAll(true));
+    draftAll(false);
   }
 
   function renderYoutube(data, error, caps) {

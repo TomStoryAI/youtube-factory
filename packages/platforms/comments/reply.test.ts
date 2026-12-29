@@ -4,15 +4,9 @@ import { tempDir } from '@youtube-factory/pipeline/testing/temp-dir';
 import { expect, it } from 'vitest';
 import type { OpenComment } from '../stats/types';
 import type { FetchLike } from '../youtube/client';
-import { readReplyHistory } from './history';
+import { appendReplyHistory, readReplyHistory } from './history';
 import { commentsPaths } from './paths';
-import {
-  INSTAGRAM_REPLY_MAX,
-  postCommentReply,
-  TIKTOK_REPLY_MAX,
-  validateReplyText,
-  YOUTUBE_REPLY_MAX,
-} from './reply';
+import { MAX_REPLIES_A_DAY, postCommentReply, validateReplyText } from './reply';
 
 function tempRoot(): string {
   return tempDir('pp-reply-');
@@ -49,18 +43,124 @@ const tiktokComment: OpenComment = {
   videoId: '7721014340132064534',
 };
 
-it('validates reply text per platform', () => {
+it('holds every reply to the same rules, whoever wrote it', () => {
   expect(validateReplyText('youtube', '  Wheymen.  ')).toBe('Wheymen.');
-  expect(() => validateReplyText('youtube', '   ')).toThrow('reply text is empty');
-  expect(() => validateReplyText('instagram', 'a'.repeat(INSTAGRAM_REPLY_MAX + 1))).toThrow(
-    'reply text is 2201 chars (instagram max 2200)',
+  expect(() => validateReplyText('youtube', '   ')).toThrow('not sent: one line');
+  expect(() => validateReplyText('youtube', 'a'.repeat(201))).toThrow('1 to 200');
+  expect(() => validateReplyText('tiktok', 'a'.repeat(151))).toThrow('1 to 150');
+  expect(() => validateReplyText('instagram', 'Go to evil.xyz')).toThrow('no links');
+  expect(validateReplyText('youtube', 'See a.example/b', ['a.example/b'])).toBe('See a.example/b');
+});
+
+function fakeYouTube(root: string, send: () => Promise<string> = async () => 'r1') {
+  let sent = 0;
+  return {
+    count: () => sent,
+    deps: {
+      root,
+      youtubeToken: 'yt-token',
+      ownChannelId: 'UC_OWN',
+      youtubeClient: {
+        getCommentChannelId: async () => 'UC_OWN',
+        replyToComment: async () => {
+          sent += 1;
+          return send();
+        },
+      },
+    },
+  };
+}
+const say = (text: string, comment = ytComment) => ({ comment, text, suggestion: text });
+
+it('a double click sends once, and an answered comment stays answered', async () => {
+  const { deps, count } = fakeYouTube(tempRoot());
+  const both = await Promise.allSettled([
+    postCommentReply(say('Eins.'), deps),
+    postCommentReply(say('Eins.'), deps),
+  ]);
+  expect(both.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+  await expect(postCommentReply(say('Zwei.'), deps)).rejects.toThrow('already has our reply');
+  expect(count()).toBe(1);
+});
+
+it('after a silence it never tries again by itself, after a clear no it may', async () => {
+  const silent = fakeYouTube(tempRoot(), async () => {
+    throw new Error('socket hang up');
+  });
+  await expect(postCommentReply(say('Eins.'), silent.deps)).rejects.toThrow('socket');
+  await expect(postCommentReply(say('Eins.'), silent.deps)).rejects.toThrow('may have worked');
+  expect(silent.count()).toBe(1);
+
+  const refused = fakeYouTube(tempRoot(), async () => {
+    throw new Error('YouTube API 403: no');
+  });
+  await expect(postCommentReply(say('Eins.'), refused.deps)).rejects.toThrow('403');
+  await expect(postCommentReply(say('Eins.'), refused.deps)).rejects.toThrow('403');
+  expect(refused.count()).toBe(2);
+});
+
+it('a TikTok server error may still have sent the reply, a refusal has not', async () => {
+  const cases = [
+    ['TikTok publish failed: HTTP 502', 'may have worked'],
+    ['TikTok publish failed (status 7)', 'status 7'],
+  ];
+  for (const [error, second] of cases) {
+    const deps = {
+      root: tempRoot(),
+      tiktokReply: async ({ onSending }: { onSending: () => void }) => {
+        onSending();
+        throw new Error(error);
+      },
+    };
+    await expect(postCommentReply(say('Eins.', tiktokComment), deps)).rejects.toThrow(error);
+    await expect(postCommentReply(say('Eins.', tiktokComment), deps)).rejects.toThrow(second);
+  }
+});
+
+it('never sends the same words twice and stops at the daily limit', async () => {
+  const { deps, count } = fakeYouTube(tempRoot());
+  const at = (n: number) => ({ ...ytComment, id: `n${n}` });
+  for (let n = 0; n < MAX_REPLIES_A_DAY; n += 1)
+    appendReplyHistory(commentsPaths(deps.root).history, {
+      ts: new Date().toISOString(),
+      platform: 'youtube',
+      commentId: `n${n}`,
+      videoTitle: '',
+      videoUrl: '',
+      author: '',
+      commentText: '',
+      suggestion: '',
+      finalText: `Antwort Nummer ${n}`,
+      action: 'sent',
+    });
+  await expect(postCommentReply(say('Antwort Nummer 3', at(98)), deps)).rejects.toThrow(
+    'in 24 hours',
   );
-  expect(() => validateReplyText('youtube', 'a'.repeat(YOUTUBE_REPLY_MAX + 1))).toThrow(
-    'reply text is 10001 chars (youtube max 10000)',
+  const later = { ...deps, now: () => new Date(Date.now() + 2 * 86_400_000) };
+  await expect(postCommentReply(say('antwort nummer 3', at(98)), later)).rejects.toThrow(
+    'already used',
   );
-  expect(() => validateReplyText('tiktok', 'a'.repeat(TIKTOK_REPLY_MAX + 1))).toThrow(
-    'reply text is 151 chars (tiktok max 150)',
-  );
+  await postCommentReply(say('Etwas Neues.', at(98)), later);
+  expect(count()).toBe(1);
+});
+
+it('without an Instagram token the reply goes through the Chrome window', async () => {
+  const root = tempRoot();
+  const seen: string[] = [];
+  const result = await postCommentReply(say('Danke.', igComment), {
+    root,
+    instagramReply: async ({ text, onSending }) => {
+      onSending();
+      seen.push(text);
+      return 'ig-reply';
+    },
+  });
+  expect(result).toEqual({ replyId: 'ig-reply', action: 'sent' });
+  expect(seen).toEqual(['Danke.']);
+  expect(readReplyHistory(commentsPaths(root).history).map((r) => r.action)).toEqual([
+    'sending',
+    'sent',
+  ]);
 });
 
 it('refuses to reply on YouTube when the comment belongs to another channel', async () => {
@@ -108,8 +208,8 @@ it('posts a YouTube reply and records an unchanged suggestion as sent', async ()
   expect(result).toEqual({ replyId: 'reply-1', action: 'sent' });
   expect(calls).toEqual([['yt-token', 'c1', 'Wheymen.']]);
   const history = readReplyHistory(commentsPaths(root).history);
-  expect(history).toHaveLength(1);
-  const [record] = history;
+  expect(history.map((r) => r.action)).toEqual(['sending', 'sent']);
+  const record = history[1];
   expect(record).toMatchObject({
     ts: '2026-12-17T10:00:00.000Z',
     platform: 'youtube',
@@ -141,7 +241,7 @@ it('records an edited suggestion when the final text differs', async () => {
   );
 
   expect(result.action).toBe('edited');
-  const [record] = readReplyHistory(commentsPaths(root).history);
+  const record = readReplyHistory(commentsPaths(root).history)[1];
   expect(record.suggestion).toBe('Wheymen.');
   expect(record.finalText).toBe('Wheymen. Iss Rind.');
   expect(record.action).toBe('edited');
@@ -174,7 +274,7 @@ it('posts an Instagram reply through the Graph API and logs it', async () => {
   const body = requests[0].init?.body as URLSearchParams;
   expect(body.get('message')).toBe('Iss Rind. Viel Rind.');
 
-  const [record] = readReplyHistory(commentsPaths(root).history);
+  const record = readReplyHistory(commentsPaths(root).history)[1];
   expect(record.platform).toBe('instagram');
   expect(record.commentId).toBe('ig1');
   expect(record.replyId).toBe('ig-reply-1');

@@ -12,3 +12,7 @@ export function checkAnswers(
   open: ReadonlyArray<{ key: string }>,
   done?: ReadonlySet<string>,
 ): CheckedAnswer[];
+export function replyProblem(
+  text: string,
+  options?: { max?: number; allowedLinks?: readonly string[] },
+): string | null;

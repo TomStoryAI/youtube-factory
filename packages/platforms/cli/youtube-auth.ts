@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertSharedSecretsMigrated, DEFAULT_SHARED_SECRETS_DIR } from '../channels/config';
 import { discoverChannels } from '../channels/discover';
+import type { ChannelInfo } from '../channels/types';
 import { buildAuthUrl, exchangeCode, readClientFile, saveTokenStore } from '../youtube/auth';
 import {
   channelYouTubeTokenFile,
@@ -108,6 +109,36 @@ export async function startOAuthCallback(options: OAuthCallbackOptions): Promise
   return { port, code, close };
 }
 
+/** Signs one channel in. `show` gets the address the owner has to open; only the owner can allow the access there. */
+export async function connectYouTube(
+  channel: ChannelInfo,
+  show: (url: string) => void | Promise<void>,
+): Promise<string> {
+  const slug = channel.slug;
+  const expectedId = channel.config.youtube?.channelId;
+  if (!expectedId) throw new Error(`set youtube.channelId in channel.json for ${slug} first`);
+
+  let client: ReturnType<typeof readClientFile>;
+  try {
+    client = readClientFile(findYouTubeClientFile(channel, DEFAULT_SHARED_SECRETS_DIR));
+  } catch (error) {
+    assertSharedSecretsMigrated();
+    throw error;
+  }
+  const state = randomUUID();
+  const callback = await startOAuthCallback({ state });
+  const redirectUri = `http://127.0.0.1:${callback.port}/oauth2/callback`;
+  try {
+    await show(buildAuthUrl(client, redirectUri, state));
+    const store = await exchangeCode(client, await callback.code, redirectUri);
+    const granted = await verifyGrantedChannel(fetch, store.accessToken, expectedId);
+    saveTokenStore(channelYouTubeTokenFile(channel), store);
+    return `${granted.title} (${granted.id})`;
+  } finally {
+    callback.close();
+  }
+}
+
 async function main(): Promise<void> {
   const slug = process.argv[2];
   if (!slug) {
@@ -124,37 +155,10 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const expectedId = channel.config.youtube?.channelId;
-  if (!expectedId) {
-    console.error(`set youtube.channelId in channel.json for ${slug} first`);
-    process.exit(1);
-  }
-
-  let client: ReturnType<typeof readClientFile>;
-  try {
-    client = readClientFile(findYouTubeClientFile(channel, DEFAULT_SHARED_SECRETS_DIR));
-  } catch (error) {
-    assertSharedSecretsMigrated();
-    throw error;
-  }
-  const state = randomUUID();
-  const callback = await startOAuthCallback({ state });
-  const redirectUri = `http://127.0.0.1:${callback.port}/oauth2/callback`;
-
-  console.log('Open this URL in your browser and allow access:\n');
-  console.log(buildAuthUrl(client, redirectUri, state));
-
-  try {
-    const code = await callback.code;
-    const store = await exchangeCode(client, code, redirectUri);
-    const granted = await verifyGrantedChannel(fetch, store.accessToken, expectedId);
-    const tokenFile = channelYouTubeTokenFile(channel);
-    saveTokenStore(tokenFile, store);
-    console.log(`authorized: ${granted.title} (${granted.id})`);
-    console.log(`token saved to ${tokenFile}`);
-  } finally {
-    callback.close();
-  }
+  const granted = await connectYouTube(channel, (url) => {
+    console.log(`Open this URL in your browser and allow access:\n\n${url}`);
+  });
+  console.log(`authorized: ${granted}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

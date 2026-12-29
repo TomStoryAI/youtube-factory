@@ -2,7 +2,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { CommentPlatform } from '../stats/types';
 
-export type ReplyAction = 'sent' | 'edited' | 'rejected';
+/** "sending" without a later line for the same comment means: it may or may not be out. */
+export type ReplyAction = 'sent' | 'edited' | 'rejected' | 'sending' | 'failed';
 
 export interface ReplyHistoryRecord {
   ts: string;

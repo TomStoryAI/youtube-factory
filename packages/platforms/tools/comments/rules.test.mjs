@@ -1,5 +1,20 @@
 import { expect, test } from 'vitest';
-import { checkAnswers, keyOf, MAX_ANSWERS, mayHelp } from './rules.mjs';
+import attacks from './attacks.json' with { type: 'json' };
+import { checkAnswers, keyOf, MAX_ANSWERS, mayHelp, replyProblem } from './rules.mjs';
+
+const allowedLinks = ['github.com/TomStoryAI/youtube-factory'];
+
+test.each(attacks.refused)('refused: %j', (text) => {
+  expect(replyProblem(text, { allowedLinks })).not.toBeNull();
+});
+
+test.each(attacks.fine)('fine: %j', (text) => {
+  expect(replyProblem(text, { allowedLinks })).toBeNull();
+});
+
+test('a link passes only where the channel allows it', () => {
+  expect(replyProblem('Here: github.com/TomStoryAI/youtube-factory')).toMatch(/no links/);
+});
 
 const open = [
   { key: 'a', text: 'hi' },

@@ -7,6 +7,7 @@ import {
 } from '../channels/config';
 import { loadProjectChannel } from '../channels/discover';
 import type { ChannelInfo } from '../channels/types';
+import { collectInstagramChromeComments } from '../comments/instagram-chrome';
 import { instagramTokenFile, youtubeOwnTokenFile } from '../paths';
 import { readHistory } from '../promo/history';
 import { promoPaths } from '../promo/paths';
@@ -25,6 +26,8 @@ export interface CollectDashboardOptions {
   now?: () => Date;
   getYouTubeToken?: () => Promise<string>;
   readInstagramToken?: () => string;
+  /** Without an Instagram token, comments are read in the Chrome window on this port. */
+  instagramCdpPort?: string;
   /** Default: DEFAULT_SHARED_SECRETS_DIR. */
   sharedSecretsDir?: string;
   /** Old factory secrets path used only for the migration hint. */
@@ -166,6 +169,13 @@ export async function collectDashboard(options: CollectDashboardOptions): Promis
     enabled: { youtube: caps.youtube, instagram: caps.instagram, tiktok: caps.tiktok },
     root,
     fetchImpl,
+    instagramCollector: options.instagramCdpPort
+      ? () =>
+          collectInstagramChromeComments({
+            port: String(options.instagramCdpPort),
+            account: instagramAccount,
+          })
+      : undefined,
   });
 
   const [youtubeResult, instagramResult, promoResult, tiktokResult, commentsResult] =

@@ -22,6 +22,7 @@ channels/*/content/promo/history.jsonl
 channels/*/content/comments/history.jsonl
 channels/*/content/comments/suggestions.json
 channels/*/content/comments/cost.jsonl
+channels/*/content/comments/trace.jsonl
 channels/*/content/instagram/history.jsonl
 channels/*/content/tiktok/history.jsonl
 

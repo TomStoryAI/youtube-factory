@@ -396,7 +396,6 @@ it('POST /api/comments/suggest passes all open comments to suggest and returns s
     {
       platform: 'youtube',
       id: 'c1',
-      author: 'Fan Eins',
       text: 'Spargel ist gesund!',
       videoTitle: 'Predigt 001',
     },
@@ -616,7 +615,7 @@ it('refuses YouTube replies for a channel without its own token and still allows
   );
   expect(refused.status).toBe(400);
   expect(((await refused.json()) as { error: string }).error).toBe(
-    'YouTube replies for Wissens-Walter need their own token — run: npm run youtube:auth -- walter',
+    'YouTube replies for Wissens-Walter need a sign-in first. Run: npm run comments:connect -- walter',
   );
   expect(replyCalls).toBe(0);
 

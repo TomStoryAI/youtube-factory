@@ -14,6 +14,8 @@ export interface TikTokReplyOptions {
   timeoutMs?: number;
   /** Fill the reply editor but do not submit (used for live verification). */
   dryRun?: boolean;
+  /** Runs right before the click that cannot be taken back. */
+  onSending?: () => void;
 }
 
 // Installed as a plain script string because esbuild/tsx wraps named inner
@@ -30,6 +32,7 @@ const PAGE_HELPERS = `
       document.querySelectorAll('[data-tt="components_CommentCell_FlexColumn"]')
     );
     var found = null;
+    var twice = false;
     cells.forEach(function (cell) {
       var own = function (el) {
         return el.closest('[data-tt="components_CommentCell_FlexColumn"]') === cell;
@@ -60,11 +63,14 @@ const PAGE_HELPERS = `
       var texts = textEls.map(function (el) {
         return norm(el.textContent);
       });
-      if (texts.indexOf(textNorm) !== -1) found = cell;
+      if (texts.indexOf(textNorm) === -1) return;
+      if (found && !found.contains(cell)) twice = true;
+      found = cell;
     });
     // Document order yields outer cells before nested reply cells; the last
     // match is the innermost cell and owns the right reply target.
-    return found;
+    // The same person wrote the same words twice: better no reply than one in the wrong place.
+    return twice ? null : found;
   };
   window.__ppFindOwnLeaf = function (cellEl, patternSource) {
     var matcher = new RegExp(patternSource, 'i');
@@ -266,6 +272,7 @@ export async function postTikTokReply(
       (res) => res.url().includes('/api/comment/publish/') && res.request().method() === 'POST',
       { timeout: timeoutMs },
     );
+    options.onSending?.();
     await sendButton.click();
     await sendButton.dispose();
     const response = await publishResponse;

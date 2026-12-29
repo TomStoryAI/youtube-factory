@@ -278,8 +278,8 @@ it('default suggest and reply use the requesting channel root and its own token'
     expect(reply.status).toBe(200);
     expect(await reply.json()).toEqual({ ok: true, replyId: 'reply-b1', action: 'sent' });
     const afterReplyB = readReplyHistory(commentsPaths(rootB).history);
-    expect(afterReplyB).toHaveLength(2);
-    expect(afterReplyB[1]).toMatchObject({
+    expect(afterReplyB.map((r) => r.action)).toEqual(['rejected', 'sending', 'sent']);
+    expect(afterReplyB[2]).toMatchObject({
       commentId: 'yb1',
       finalText: 'Antwort B',
       replyId: 'reply-b1',
@@ -295,4 +295,35 @@ it('default suggest and reply use the requesting channel root and its own token'
     if (previousClaude === undefined) delete process.env.CLAUDE_CLI_PATH;
     else process.env.CLAUDE_CLI_PATH = previousClaude;
   }
+});
+
+it('reads and saves the persona of the asked channel only, as plain text and not too long', async () => {
+  const rootA = tempProject('pa');
+  const rootB = tempProject('pb');
+  const at = (slug: string, projectRoot: string) =>
+    resolveChannel({ projectRoot, config: disabledConfig(slug, slug) });
+  const base = await start(
+    createDashboardServer({ pageHtml, channels: [at('pa', rootA), at('pb', rootB)] }),
+  );
+  const url = `${base}/api/comments/persona`;
+  const save = (body: unknown, headers: Record<string, string> = {}) =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+    });
+  const read = async (slug: string) =>
+    ((await (await fetch(`${url}?channel=${slug}`)).json()) as { text: string }).text;
+
+  expect(await read('pa')).toBe('');
+  expect((await save({ channel: 'pa', text: 'Dry and short.' })).status).toBe(200);
+  expect(await read('pa')).toBe('Dry and short.\n');
+  expect(await read('pb')).toBe('');
+  expect((await save({ channel: 'pa', text: ' ' })).status).toBe(400);
+  expect((await save({ channel: 'pa', text: 'x'.repeat(6001) })).status).toBe(400);
+  expect((await save({ channel: '../pa', text: 'x' })).status).toBe(404);
+  expect(
+    (await save({ channel: 'pa', text: 'x' }, { Origin: 'https://evil.example' })).status,
+  ).toBe(403);
+  expect(await read('pa')).toBe('Dry and short.\n');
 });

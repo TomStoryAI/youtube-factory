@@ -44,8 +44,8 @@ honest about what is not solved yet.
 ## 4. Cost control
 
 - **Current state:** LLM reply suggestions are metered per call and accumulated in
-  `content/comments/cost.jsonl`; the dashboard shows session and total cost. Claude runs with
-  tools disabled and a 120 s timeout. Platform reads are cached for 60 s per channel and concurrent
+  `content/comments/cost.jsonl`; the dashboard shows session and total cost. Haiku runs with
+  tools disabled, a 60 s timeout and at most 40 drafts per round. Platform reads are cached for 60 s per channel and concurrent
   refreshes for the same channel are deduplicated in flight. TikTok comment fetching is bounded
   by a concurrency cap of 4 and page limits (20 per page, 50 pages); promo posting is limited by
   `maxCommentsPerDay` and `minMinutesBetweenPosts` in `content/promo/config.json`.

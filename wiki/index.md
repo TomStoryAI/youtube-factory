@@ -47,6 +47,7 @@ Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 
 ## Release & Plattformen
 
+* [Agenten, die fremde Texte lesen](sichere-agenten.md) - Kommentar-Agent: lesen ohne Rechte, Regeln im Code, ein Klick pro Antwort
 * [Vorschaubilder für Shorts](vorschaubild.md) - Ein großes Gesicht, ein Ding, zwei Zeilen; warum YouTube Bilder ignoriert und wie `--covers` das löst
 * [Ein Go für alle Plattformen](multi-platform-release.md) - Ein „go“ gibt YouTube, Instagram und TikTok frei; Links für alle drei berichten
 * [YouTube-Videos planen](youtube-planen.md) - Vorab hochladen, YouTube startet zur festen Uhrzeit; Einstellung, Prüfung, Fallen

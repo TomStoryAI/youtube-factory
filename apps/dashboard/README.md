@@ -24,10 +24,16 @@ reads again).
 `packages/platforms/.secrets/youtube-api-key.txt` if that file exists (public data only), otherwise
 with the first channel login that works.
 
+## Replying to comments
+
+Open a channel: every open comment has a draft by Haiku. Change it if you like and press **Send**; each click sends one reply. **Persona** above the
+comments is the system prompt; "Save and draft again" shows the effect at once. `npm run comments:connect` lists which channel can reply where,
+and `npm run comments:connect -- <channel>` opens the sign-ins that are missing. For Instagram and TikTok the channel's Chrome window must be open.
+
 ## Files
 
 - `server.ts` — HTTP server, API routes (`/api/channels`, `/api/insights`, `/api/videos`, `/api/stats`,
-  `/api/comments/suggest`, `/api/comments/reply`) and request hardening.
+  `/api/comments/suggest`, `/api/comments/reply`, `/api/comments/persona`) and request hardening.
 - `cli.ts` — argument parsing, browser launch, graceful shutdown.
 - `insights.js` — the Insights page: tables and SVG charts, no library.
 - `page.html`, `page.css`, `page.js` — the dashboard UI (no bundler, strict CSP).

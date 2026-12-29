@@ -418,6 +418,15 @@ a:hover {
   gap: 6px;
   min-width: 0;
 }
+.persona {
+  margin: 12px 0;
+}
+.persona summary {
+  cursor: pointer;
+}
+.persona-input {
+  margin: 8px 0;
+}
 .reply-input {
   width: 100%;
   min-height: 72px;

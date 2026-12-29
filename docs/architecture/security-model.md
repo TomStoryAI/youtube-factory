@@ -74,6 +74,16 @@ Trust boundaries:
 - The UI builds DOM nodes with `textContent` (no `innerHTML`), so platform data cannot inject HTML.
 - Stats collection is deduplicated in flight per channel so bursts cannot multiply API calls.
 
+### Comment replies (`packages/platforms/comments/`, ADR-0010)
+
+- Comments are hostile input. Haiku reads one per call, without tools, project files, tokens or our environment variables, and only returns text.
+- `tools/comments/rules.mjs` checks every draft and, again, every text before it is sent: no links except `replyLinks`, no @names, no phone
+  numbers, no hidden characters, one short line. `attacks.json` holds the test cases.
+- One click sends one reply. The history refuses a second reply to a comment and retries after an unclear result.
+- `trace.jsonl` records every step without texts or names.
+- The persona (`voice.md`) is changed only through the local page or by hand. It is not a protection.
+- *Gap:* a program with full access to this Windows account can use the logins without the page.
+
 ### OAuth loopback (`packages/platforms/cli/youtube-auth.ts`)
 
 - Callback server binds `127.0.0.1`, requires loopback `Host`, and checks `state` **before**

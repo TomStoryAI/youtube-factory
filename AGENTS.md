@@ -41,6 +41,7 @@ npm run animation      # animation engine per channel: table, or -- <channel> <e
 npm run loop           # settles the bet of every film and prints the next orders
 npm run stay -- renderbots  # who stayed and who swiped away, read from Studio within hours
 npm run council -- f   # asks Gemini and ChatGPT the question in file f
+npm run comments:connect    # where each channel can reply; -- <channel> opens the missing sign-ins
 npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
 ```
 

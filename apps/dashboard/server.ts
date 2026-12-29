@@ -1,11 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { dirname } from 'node:path';
 import {
   type AllAnalytics,
   collectAllAnalytics,
   savedAnalytics,
 } from '@youtube-factory/platforms/analytics/all';
-import { tiktokCdpPort } from '@youtube-factory/platforms/channels/config';
+import {
+  instagramCdpPort,
+  replyLinks,
+  tiktokCdpPort,
+} from '@youtube-factory/platforms/channels/config';
 import { discoverChannels } from '@youtube-factory/platforms/channels/discover';
 import type { ChannelInfo } from '@youtube-factory/platforms/channels/types';
 import { appendReplyHistory } from '@youtube-factory/platforms/comments/history';
@@ -22,6 +27,7 @@ import {
   type SuggestResult,
   suggestComments,
 } from '@youtube-factory/platforms/comments/suggest';
+import { commentsVoiceFile } from '@youtube-factory/platforms/paths';
 import { redactSecrets } from '@youtube-factory/platforms/security/redact';
 import { type AllVideos, collectAllVideos } from '@youtube-factory/platforms/stats/all-videos';
 import { collectDashboard } from '@youtube-factory/platforms/stats/collect';
@@ -52,6 +58,7 @@ export interface DashboardServerOptions {
 
 const INSIGHTS_MAX_AGE_MS = 6 * 3_600_000;
 const MAX_BODY_BYTES = 65_536;
+const MAX_PERSONA_CHARS = 6000;
 
 class BodyError extends Error {
   readonly status: number;
@@ -247,7 +254,11 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
   const collect =
     options.collect ??
     ((channel: ChannelInfo) =>
-      collectDashboard({ channel, sharedSecretsDir: options.sharedSecretsDir }));
+      collectDashboard({
+        channel,
+        sharedSecretsDir: options.sharedSecretsDir,
+        instagramCdpPort: instagramCdpPort(channel),
+      }));
   const collectVideos =
     options.collectVideos ??
     (() => collectAllVideos({ channels, sharedSecretsDir: options.sharedSecretsDir }));
@@ -281,6 +292,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         channelName: input.channel.name,
         comments: input.comments,
         regenerateKeys: input.regenerateKeys,
+        allowedLinks: replyLinks(input.channel),
       }));
   const replyFn =
     options.reply ??
@@ -292,6 +304,9 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
           now: () => new Date(now()),
           ownChannelId: input.channel.config.youtube?.channelId,
           tiktokCdpPort: tiktokCdpPort(input.channel, process.env, channels),
+          instagramCdpPort: instagramCdpPort(input.channel),
+          instagramAccount: (input.channel.config.instagram?.account ?? '').replace(/^@/, ''),
+          allowedLinks: replyLinks(input.channel),
         },
       ));
 
@@ -430,7 +445,6 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         const sComments: SuggestionComment[] = comments.map((comment) => ({
           platform: comment.platform,
           id: comment.id,
-          author: comment.author,
           text: comment.text,
           videoTitle: comment.videoTitle,
         }));
@@ -474,7 +488,7 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     }
     if (parsed.platform === 'youtube' && !channel.capabilities.youtubeReplies) {
       sendJson(res, 400, {
-        error: `YouTube replies for ${channel.name} need their own token — run: npm run youtube:auth -- ${channel.slug}`,
+        error: `YouTube replies for ${channel.name} need a sign-in first. Run: npm run comments:connect -- ${channel.slug}`,
       });
       return;
     }
@@ -501,11 +515,55 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
     }
   }
 
+  /** The persona is an ordinary file in the repo; git keeps every version of it. */
+  async function handlePersona(req: IncomingMessage, res: ServerResponse, url: URL) {
+    let slug = url.searchParams.get('channel') ?? '';
+    let text: unknown;
+    if (req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        if (!isPlainObject(body) || !nonEmptyString(body.channel))
+          throw new BodyError(400, 'invalid request body');
+        slug = body.channel;
+        text = body.text;
+      } catch (error) {
+        if (!(error instanceof BodyError)) throw error;
+        sendJson(res, error.status, { error: error.message });
+        return;
+      }
+    }
+    const channel = bySlug.get(slug);
+    if (!channel) {
+      sendJson(res, 404, { error: `unknown channel: ${slug}` });
+      return;
+    }
+    const file = commentsVoiceFile(channel.projectRoot);
+    if (req.method === 'POST') {
+      if (typeof text !== 'string' || !text.trim() || text.length > MAX_PERSONA_CHARS) {
+        sendJson(res, 400, { error: `the persona needs 1 to ${MAX_PERSONA_CHARS} characters` });
+        return;
+      }
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, `${text.replace(/\r\n/g, '\n').trim()}\n`);
+      sendJson(res, 200, { ok: true });
+      return;
+    }
+    let saved = '';
+    try {
+      saved = readFileSync(file, 'utf8');
+    } catch {
+      // a channel without a persona starts with an empty box
+    }
+    sendJson(res, 200, { text: saved, max: MAX_PERSONA_CHARS });
+  }
+
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
     const requiresJson =
       req.method === 'POST' &&
-      (url.pathname === '/api/comments/suggest' || url.pathname === '/api/comments/reply');
+      (url.pathname === '/api/comments/suggest' ||
+        url.pathname === '/api/comments/reply' ||
+        url.pathname === '/api/comments/persona');
     if (rejectUnsafeRequest(req, res, { requireJson: requiresJson })) return;
 
     if (url.pathname === '/' || url.pathname === '/index.html') {
@@ -619,6 +677,15 @@ export function createDashboardServer(options: DashboardServerOptions = {}): Ser
         const message = redact(error instanceof Error ? error.message : String(error));
         sendJson(res, 500, { error: message });
       }
+      return;
+    }
+
+    if (url.pathname === '/api/comments/persona') {
+      if (req.method !== 'GET' && req.method !== 'POST') {
+        methodNotAllowed(res, 'GET, POST');
+        return;
+      }
+      await handlePersona(req, res, url);
       return;
     }
 

@@ -88,5 +88,5 @@ it('maps reply validation errors to HTTP 400 instead of 500', async () => {
   });
   expect(response.status).toBe(400);
   const body = (await response.json()) as { error: string };
-  expect(body.error).toContain('chars (youtube max 10000)');
+  expect(body.error).toContain('not sent: one line, 1 to 200 characters');
 });
