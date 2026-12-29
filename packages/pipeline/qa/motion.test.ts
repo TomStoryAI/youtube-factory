@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { sharedTempDir } from '../testing/temp-dir';
-import { checkMotion, reportMotion, stepOf } from './motion';
+import { checkMotion, parseChanges, reportMotion, stepOf } from './motion';
 
 const pattern = (step: number, length = 30) =>
   Array.from({ length }, (_, i) => i % step === step - 1);
@@ -40,4 +40,9 @@ it('sees through encoder noise and a cut', () => {
   expect(reportMotion(doubled)).toEqual({ moving: 2, stepped: [0, 30] });
   const smooth = Array.from({ length: 60 }, (_, i) => 1 + Math.sin(i / 4) * 0.7);
   expect(reportMotion(smooth)).toEqual({ moving: 2, stepped: [] });
+});
+
+it('reads tiny numbers the way ffmpeg writes them', () => {
+  const line = 'lavfi.signalstats.YAVG=';
+  expect(parseChanges(`${line}5.3e-06\n${line}2.25\n`)).toEqual([0.0000053, 2.25]);
 });

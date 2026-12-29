@@ -37,6 +37,7 @@ Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 ## Produktion
 
 * [Animations-Engine und 60 fps](animation-engine.md) - Engine je Kanal wechseln, eine Folge zum Testen, flüssige Bewegung, Fallen
+* [Look auswählen](look-auswahl.md) - Acht getestete Looks, welche schon wählbar sind, und erst ein Prototyp vor der Folge
 * [Sounddesign in der Factory](sound-design.md) - Hook-Sound muss witzig sein, Sound trifft die Handlung
 * [Gemini-Bilder über Nano Banana (CDP)](gemini-bilder.md) - Limit, hängender Lade-Schimmer in shotgen.mjs, manueller Download
 * [Timeline, Overlays und episode.json](timeline-und-overlays.md) - Endcard-Overlays nur in episode.json, targetDuration 55, SFX-Patches

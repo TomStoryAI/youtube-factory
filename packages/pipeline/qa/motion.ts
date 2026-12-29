@@ -48,7 +48,7 @@ export function reportMotion(changes: number[]): MotionReport {
 }
 
 export function parseChanges(output: string): number[] {
-  return [...output.matchAll(/lavfi\.signalstats\.YAVG=([\d.]+)/g)].map((match) =>
+  return [...output.matchAll(/lavfi\.signalstats\.YAVG=([\d.e+-]+)/g)].map((match) =>
     Number(match[1]),
   );
 }

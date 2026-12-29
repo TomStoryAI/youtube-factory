@@ -39,12 +39,17 @@ per Befehl, Upload-Grenze zählt wohl je Kanal.
 
 **Update** [YouTube-Videos planen](/youtube-planen.md): Das Upload-Tool wechselt im geteilten Chrome selbst auf den richtigen Kanal.
 
-
 **Update** [YouTube-Videos planen](/youtube-planen.md): langer Upload erprobt, Knopf im Menü „Erstellen“, Thumbnail vor dem Start,
 „Ähnliches Video“ erst nach dem Start.
 
 **Creation** [Geld verdienen](/geld-verdienen.md): Regeln des Partnerprogramms ab 01.02.2027, lange Murmelrennen als Produkt,
 Entscheidung je Kanal. Neuer Befehl `npm run boss`.
+
+**Update** Engines `p5` und `pixi` für [Animations-Engine und 60 fps](/animation-engine.md). Neue Folgen nehmen `p5`, `pixi`, `gsap`
+oder `three`; Blender ist dem Menschen zu schwer und bleibt nur für alte Filme.
+
+**Creation** [Look auswählen](/look-auswahl.md): Ergebnis des Tests mit acht Animations-Werkzeugen, was davon je Kanal oder
+Folge wählbar ist, und die Regel, einen neuen Look zuerst als kurzen Prototyp zu zeigen.
 
 **Creation** Engine `gsap` für [Animations-Engine und 60 fps](animation-engine.md): Filme aus Karten und Kästen in
 CSS 3D. Erster Film ist Folge 005 von Deep Build Lab; der Mensch fand sie unter drei Prototypen am schönsten und

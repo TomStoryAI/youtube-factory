@@ -11,6 +11,9 @@ export function parseJob([id, mode, times] = []) {
   return { id, mode, times: mode === 'stills' ? times.split(',').map(Number) : [] };
 }
 
+/** Length of a prototype: a film that has no timeline yet and does not say how long it is. */
+export const PROTOTYPE_SECONDS = 8;
+
 /** Folder for the pictures of a job, emptied. */
 export function freshFolder(id, mode) {
   const out = mode === 'film' ? `build/public/clips/${id}` : `build/${mode}/${id}`;

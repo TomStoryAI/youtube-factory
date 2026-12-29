@@ -11,7 +11,7 @@ import {
   missingFiles,
   saveAnimation,
 } from '../animation/config';
-import { gsapStarter, threeStarter } from '../animation/starter';
+import { STARTERS } from '../animation/starter';
 
 const USAGE = `usage:
   npm run animation                                       all channels
@@ -90,7 +90,7 @@ function change(args: string[]): void {
 
   if (episode === undefined || engine === undefined || !isEngine(engine)) return;
   for (const file of missingFiles(root, engine, episode)) {
-    const starter = { three: threeStarter, gsap: gsapStarter }[engine as string];
+    const starter = STARTERS[engine];
     if (starter) {
       mkdirSync(dirname(join(root, file)), { recursive: true });
       writeFileSync(join(root, file), starter(episode));

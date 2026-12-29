@@ -70,6 +70,17 @@ describe('the channels of this repo', () => {
     },
   );
 
+  it.each([
+    ['p5', 'tools/p5/e001.js'],
+    ['pixi', 'tools/pixi/e001.js'],
+  ] as const)('can draw one episode with %s', (id, script) => {
+    const engine = engineOf(id);
+    expect(engine.output).toBe('pictures');
+    expect(engine.filmScript?.('001')).toBe(script);
+    const job = { slug: 'x', id: '001', folder: 'episodes/001-x', args: [] };
+    expect(engine.command?.(job).slice(-3)).toEqual([id, '001', 'film']);
+  });
+
   it('has all shared programs that the engines start', () => {
     const job = { slug: 'x', id: '001', folder: 'episodes/001-x', args: [] };
     for (const id of ENGINE_IDS) {

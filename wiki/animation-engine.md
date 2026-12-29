@@ -12,7 +12,7 @@ sources:
     resource: repo:docs/architecture/decisions/0009-animation-engine-per-channel.md
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-27T07:00:00Z"
+  at: "2026-12-27T10:11:02Z"
 status: draft
 ---
 
@@ -37,13 +37,24 @@ npm run animation -- deepbuildlab three                    # dann für den ganze
 | `blender` | ein Blender-Film je Folge | `tools/blender/` |
 | `three` | ein Three.js-Film je Folge, läuft auf der Grafikkarte | `tools/three/e<id>.js` |
 | `gsap` | ein GSAP-Film je Folge: Karten und Kästen in CSS 3D, in Chrome fotografiert | `tools/gsap/e<id>.tsx` |
+| `p5` | ein p5.js-Film je Folge: leuchtende Linien, Funken, Wachsendes | `tools/p5/e<id>.js` |
+| `pixi` | ein PixiJS-Film je Folge: Schwärme aus tausenden Teilen | `tools/pixi/e<id>.js` |
 | `drawn` | ein gezeichneter Film ohne Stimme | `src/drawn/` |
 
-Danach im Kanalordner `npm run episode:animate -- <id>` und `npm run episode:build -- <id>`. Bei `three` und `gsap` geht vorher
+Danach im Kanalordner `npm run episode:animate -- <id>` und `npm run episode:build -- <id>`. Bei `three`, `gsap`, `p5` und `pixi` geht vorher
 auch `stills 0,1.5`, `draft`, `film` oder `play` hinter der Nummer; für fertige Bilder `film`.
 
-Der Wechsel macht aus alten Szenen keine neuen: Jede neue Folge braucht ihre Filmdatei. Für `three` und `gsap` legt der Befehl mit
+Der Wechsel macht aus alten Szenen keine neuen: Jede neue Folge braucht ihre Filmdatei. Für `three`, `gsap`, `p5` und `pixi` legt der Befehl mit
 `--episode` einen bewegten Anfang an.
+
+**Für neue Folgen:** `p5`, `pixi`, `gsap` oder `three`. Blender ist dem Menschen zu schwer (2026-12-27) und bleibt für alte
+Filme. Welcher Look wozu passt: [Look auswählen](/look-auswahl.md).
+
+## Filme mit p5.js und PixiJS
+
+- `p5`: `film(p, { seconds })` ruft zuerst `p.createCanvas(1080, 1920)`. Zufall nur über `p.random()`, der ist jedes Mal gleich.
+- `pixi`: `film(stage, { app, PIXI, seconds })` baut alles einmal und bewegt es danach nur noch.
+- Tausende Teile mit `blendMode = 'add'` brennen zu Weiß aus. Normal mischen oder sehr durchsichtig zeichnen.
 
 ## Filme mit GSAP
 

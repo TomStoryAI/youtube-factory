@@ -22,8 +22,7 @@ const fps = Number(query.get('fps'));
 const answer = await fetch('/episode.json');
 const episode = answer.ok ? await answer.json() : undefined;
 const module = await import(`/e${query.get('id')}.js`);
-const seconds = module.seconds ?? episode?.shots.at(-1).end;
-if (!seconds) throw new Error('the film exports no seconds and the episode has no timeline yet');
+const seconds = module.seconds ?? episode?.shots.at(-1).end ?? Number(query.get('prototype'));
 const pose = module.film(scene, camera, { episode, seconds });
 
 const half = { type: THREE.HalfFloatType };

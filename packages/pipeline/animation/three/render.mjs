@@ -14,7 +14,15 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
-import { closeLoop, freshFolder, manifestOf, parseJob, pictureName, sheet } from '../pictures.mjs';
+import {
+  closeLoop,
+  freshFolder,
+  manifestOf,
+  PROTOTYPE_SECONDS,
+  parseJob,
+  pictureName,
+  sheet,
+} from '../pictures.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const three = resolve(dirname(createRequire(import.meta.url).resolve('three')), '..');
@@ -50,7 +58,7 @@ async function main() {
     }
   });
   await new Promise((done) => server.listen(mode === 'play' ? 4391 : 0, '127.0.0.1', done));
-  const address = `http://127.0.0.1:${server.address().port}/stage/page.html?id=${id}&fps=${fps}`;
+  const address = `http://127.0.0.1:${server.address().port}/stage/page.html?id=${id}&fps=${fps}&prototype=${PROTOTYPE_SECONDS}`;
   if (mode === 'play') {
     console.log(`${address}&play`);
     return;
