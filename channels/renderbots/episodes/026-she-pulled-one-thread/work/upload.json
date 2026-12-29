@@ -1,23 +1,59 @@
 {
   "title": "She Pulled One Thread... 🧶",
   "description": "A sock. A sofa. A sheep. It should have stopped there.\n\nEverything in this film is one thread, wound row by row by a program, so it can really unravel. Look closely: something was hiding inside the car, inside the house, inside the sun and inside the moon.\n\nWhat should she pull next? The best comment gets built.\n\nThis is a 3D animation, made with code and AI tools. The sheep wants its jumper back.\n\n#cat #yarn #animation #Shorts",
-  "tags": ["cat", "yarn", "funny cat", "knitting", "crochet", "unravel", "3d animation", "satisfying", "perfect loop", "shorts"],
+  "tags": [
+    "cat",
+    "yarn",
+    "funny cat",
+    "knitting",
+    "crochet",
+    "unravel",
+    "3d animation",
+    "satisfying",
+    "perfect loop",
+    "shorts"
+  ],
   "category": "Unterhaltung",
   "language": "Englisch",
   "madeForKids": false,
   "paidPromotion": false,
   "alteredContent": true,
-  "visibility": "public",
+  "visibility": "scheduled",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
   "video": "final.mp4",
   "localizations": {
-    "es": { "title": "Tiró de un solo hilo... 🧶", "description": "Un calcetín. Un sofá. Una oveja. ¿De qué debería tirar ahora?\n\nAnimación 3D hecha con código y herramientas de IA." },
-    "pt": { "title": "Ela puxou um único fio... 🧶", "description": "Uma meia. Um sofá. Uma ovelha. O que ela deve puxar agora?\n\nAnimação 3D feita com código e ferramentas de IA." },
-    "de": { "title": "Sie zog an einem Faden... 🧶", "description": "Eine Socke. Ein Sofa. Ein Schaf. Woran soll sie als Nächstes ziehen?\n\n3D-Animation, mit Code und KI-Werkzeugen gemacht." },
-    "fr": { "title": "Elle a tiré sur un fil... 🧶", "description": "Une chaussette. Un canapé. Un mouton. Sur quoi doit-elle tirer ensuite ?\n\nAnimation 3D réalisée avec du code et des outils d’IA." },
-    "it": { "title": "Ha tirato un solo filo... 🧶", "description": "Un calzino. Un divano. Una pecora. Cosa deve tirare adesso?\n\nAnimazione 3D realizzata con codice e strumenti di IA." },
-    "hi": { "title": "उसने बस एक धागा खींचा... 🧶", "description": "एक मोज़ा। एक सोफ़ा। एक भेड़। अब वह क्या खींचे?\n\nकोड और AI टूल्स से बनाया गया 3D एनिमेशन।" },
-    "id": { "title": "Dia Menarik Satu Benang... 🧶", "description": "Kaus kaki. Sofa. Domba. Apa yang harus ditariknya berikutnya?\n\nAnimasi 3D, dibuat dengan kode dan alat AI." },
-    "ja": { "title": "一本の糸を引っぱったら… 🧶", "description": "くつ下。ソファ。ひつじ。次は何を引っぱる？\n\nコードとAIツールで作った3Dアニメーションです。" }
-  }
+    "es": {
+      "title": "Tiró de un solo hilo... 🧶",
+      "description": "Un calcetín. Un sofá. Una oveja. ¿De qué debería tirar ahora?\n\nAnimación 3D hecha con código y herramientas de IA."
+    },
+    "pt": {
+      "title": "Ela puxou um único fio... 🧶",
+      "description": "Uma meia. Um sofá. Uma ovelha. O que ela deve puxar agora?\n\nAnimação 3D feita com código e ferramentas de IA."
+    },
+    "de": {
+      "title": "Sie zog an einem Faden... 🧶",
+      "description": "Eine Socke. Ein Sofa. Ein Schaf. Woran soll sie als Nächstes ziehen?\n\n3D-Animation, mit Code und KI-Werkzeugen gemacht."
+    },
+    "fr": {
+      "title": "Elle a tiré sur un fil... 🧶",
+      "description": "Une chaussette. Un canapé. Un mouton. Sur quoi doit-elle tirer ensuite ?\n\nAnimation 3D réalisée avec du code et des outils d’IA."
+    },
+    "it": {
+      "title": "Ha tirato un solo filo... 🧶",
+      "description": "Un calzino. Un divano. Una pecora. Cosa deve tirare adesso?\n\nAnimazione 3D realizzata con codice e strumenti di IA."
+    },
+    "hi": {
+      "title": "उसने बस एक धागा खींचा... 🧶",
+      "description": "एक मोज़ा। एक सोफ़ा। एक भेड़। अब वह क्या खींचे?\n\nकोड और AI टूल्स से बनाया गया 3D एनिमेशन।"
+    },
+    "id": {
+      "title": "Dia Menarik Satu Benang... 🧶",
+      "description": "Kaus kaki. Sofa. Domba. Apa yang harus ditariknya berikutnya?\n\nAnimasi 3D, dibuat dengan kode dan alat AI."
+    },
+    "ja": {
+      "title": "一本の糸を引っぱったら… 🧶",
+      "description": "くつ下。ソファ。ひつじ。次は何を引っぱる？\n\nコードとAIツールで作った3Dアニメーションです。"
+    }
+  },
+  "publishAt": "2026-12-29T12:25:00+01:00"
 }

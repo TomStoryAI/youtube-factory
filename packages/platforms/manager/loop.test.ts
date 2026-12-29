@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import {
+  born,
   type Film,
   interchangeable,
   levers,
@@ -116,4 +117,12 @@ test('a film that could be swapped for a recent one does not go out', () => {
   expect(interchangeable(bet, [old('twist-end', 'cat')])).toMatch(/same ingredients.*"old"/);
   expect(interchangeable({ ...bet, fresh: undefined }, [])).toMatch(/fresh/);
   expect(interchangeable({ ...bet, views24h: undefined }, [])).toMatch(/views24h/);
+});
+
+test('a scheduled film is born when it goes public, not when it was uploaded', () => {
+  const upload = '2026-12-29T10:01:55Z';
+  expect(born(upload, '2026-12-31T17:00:00Z')).toBe('2026-12-31T17:00:00Z');
+  // YouTube moves its own date once the film is out; an old plan never makes a film older.
+  expect(born('2026-12-31T17:00:04Z', '2026-12-31T17:00:00Z')).toBe('2026-12-31T17:00:04Z');
+  expect(born(upload, undefined)).toBe(upload);
 });

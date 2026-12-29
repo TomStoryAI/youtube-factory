@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+**Fix** `npm run loop` zählt das Alter eines geplanten Films ab der Veröffentlichung, nicht ab dem Hochladen; wartende Filme zählen nicht.
+
+**Regel** [Ein Go für alle Plattformen](/multi-platform-release.md): Termine direkt bei YouTube und TikTok planen, nie mit wartenden Programmen.
+
 **Regel** [Geld verdienen](/geld-verdienen.md): Nie unter 20 Sekunden (`minSeconds`), und die erste Sekunde entscheidet: Warum 022 schwach lief.
 
 **Update** [Geld verdienen](/geld-verdienen.md): Drei Filme an einem Tag als Test des Menschen; was der Rat an fertigen Filmen findet.

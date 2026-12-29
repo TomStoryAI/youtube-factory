@@ -7,6 +7,7 @@ import { FACTORY_ROOT } from '../channels/config';
 import { discoverChannels } from '../channels/discover';
 import {
   type Bet,
+  born,
   type Film,
   levers,
   orders,
@@ -17,18 +18,28 @@ import {
 
 const VIEWS = join(FACTORY_ROOT, '.cache', 'loop', 'views.jsonl');
 
-function bets(root: string): Map<string, Bet | null> {
-  const out = new Map<string, Bet | null>();
+interface Release {
+  bet: Bet | null;
+  publishAt?: string;
+}
+
+function releases(root: string): Map<string, Release> {
+  const out = new Map<string, Release>();
   const dir = join(root, 'episodes');
   if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir)) {
     const work = join(dir, name, 'work');
     if (!existsSync(join(work, 'release.json'))) continue;
-    const { videoId } = JSON.parse(readFileSync(join(work, 'release.json'), 'utf8')) as {
+    const { videoId, publishAt } = JSON.parse(readFileSync(join(work, 'release.json'), 'utf8')) as {
       videoId?: string;
+      publishAt?: string;
     };
     const file = join(work, 'bet.json');
-    if (videoId) out.set(videoId, existsSync(file) ? parseBet(readFileSync(file, 'utf8')) : null);
+    if (videoId)
+      out.set(videoId, {
+        bet: existsSync(file) ? parseBet(readFileSync(file, 'utf8')) : null,
+        publishAt,
+      });
   }
   return out;
 }
@@ -50,11 +61,14 @@ function main(): void {
   );
   for (const channel of discoverChannels().channels) {
     if (skip.has(channel.slug)) continue;
-    const written = bets(channel.projectRoot);
+    const released = releases(channel.projectRoot);
     const films: Film[] = [...newest.values()]
+      .map((s) => ({ ...s, published: born(s.published, released.get(s.id)?.publishAt) }))
       .filter(
         (s) =>
           s.channel === channel.slug &&
+          // Still waiting for its hour: nobody could see it yet.
+          Date.parse(s.published) <= now &&
           now - Date.parse(s.published) < Number(values.days) * 86_400_000,
       )
       .map((s) => {
@@ -67,7 +81,7 @@ function main(): void {
           views: s.views,
           stayed: v?.engagedShare ?? null,
           watched: v?.metrics?.averageViewPercentage ?? null,
-          bet: written.get(s.id) ?? null,
+          bet: released.get(s.id)?.bet ?? null,
         };
       });
     if (!films.length) continue;

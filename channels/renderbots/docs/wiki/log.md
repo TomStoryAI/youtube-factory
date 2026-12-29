@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+**Neu** Folgen 030 [Stimmgabeln](/fork.md) (wartet auf das Ja des Menschen) und 031 [Die Katze war immer der Boss](/boss.md) gebaut.
+
+**Release** 026, 028 und 029 sind für heute 12:25, 15:25 und 18:25 bei YouTube und TikTok geplant, 027 für den 31.12. um 18 Uhr.
+
 **Neu** Folgen 028 [Der Magnet](/magnet.md) und 029 [Durch die Erde](/fall.md) gebaut. 027 [Feuerwerk](/boom.md) auf 20,4 s verlängert (nie wieder unter 20 s).
 
 **Release** 025 „ChatGPT vs Gemini“ um 09:25: https://www.youtube.com/shorts/rleWFDCUNeo, TikTok und Instagram. [Rette das Ei](/egg.md).

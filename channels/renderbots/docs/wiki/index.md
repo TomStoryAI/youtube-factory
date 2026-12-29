@@ -26,5 +26,7 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Jedes Feuerwerk ist 10-mal größer](boom.md) - Folge 027: endloser Flug durch vierzehn Zehnerpotenzen
 * [Der Magnet](magnet.md) - Folge 028: feste Küche, die Welt kracht herein, Kollision über den ganzen Film gemessen
 * [Durch die Erde](fall.md) - Folge 029: Reise mit der Kugel durch sieben Höhlen, echte Physik als Schleife
+* [Stimmgabeln](fork.md) - Folge 030: Hamster und neun Gabeln, echte Oktaven, eigene Reaktion je Ton
+* [Die Katze war immer der Boss](boss.md) - Folge 031: Zeitalter wechseln um eine stille Katze, der Knall ist der Schnitt
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

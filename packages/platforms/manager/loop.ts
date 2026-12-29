@@ -52,6 +52,11 @@ export interface Scored extends Film {
   bettor: 'won' | 'lost' | 'open' | 'none';
 }
 
+/** When a film met its first viewer: a scheduled one lies on YouTube for hours or days before that. */
+export function born(published: string, publishAt: string | undefined): string {
+  return publishAt && Date.parse(publishAt) > Date.parse(published) ? publishAt : published;
+}
+
 export function parseBet(text: string): Bet {
   const raw = JSON.parse(text) as Partial<Bet>;
   if (typeof raw.idea !== 'string' || !raw.idea.trim()) throw new Error('bet.json needs an idea');
