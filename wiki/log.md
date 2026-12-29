@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-**Ergebnis** [Geld verdienen](/geld-verdienen.md): 029 fällt durch, Zahl statt Satz hält nicht mehr Leute. Nächster Test mit festen Marken: 032.
+**Ergebnis** [Geld verdienen](/geld-verdienen.md): 029 und 030 fallen durch, Zahl statt Satz hält nicht mehr Leute. Hamster als Hauptfigur pausiert. Nächster Test mit festen Marken: 032.
 
 **Creation** [Agenten, die fremde Texte lesen](/sichere-agenten.md): Kommentar-Antworten im Dashboard für alle Kanäle und drei Plattformen.
 

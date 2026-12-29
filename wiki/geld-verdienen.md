@@ -90,7 +90,10 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   **Vor der Freigabe festgelegt:** 029 und 030 öffnen ohne Satz. Bleiben bei 029 nach zwei Stunden mindestens 62 %, hält die Vermutung; bei höchstens 58 % ist sie falsch;
   dazwischen bleibt sie offen. 030 zählt danach genauso. 031 öffnet mit Text und ist der Vergleich.
   **Ergebnis 029** (29.12.2026, gut zwei Stunden nach dem Start): unter der unteren Marke, also falsch. Text weglassen allein hält niemanden. Darum wird kein fertiger Film
-  nur wegen seines Textes umgebaut. 030 wird noch gelesen, kann die Vermutung allein aber nicht retten.
+  nur wegen seines Textes umgebaut.
+  **Ergebnis 030** (zwei Stunden nach dem Start): weit unter der unteren Marke, also ebenfalls falsch. Damit ist die Vermutung erledigt.
+- **Hamster in der Hauptrolle: Pause.** 022 und 030 ließen beide auffallend viele Leute sofort wegwischen. Zwei Filme beweisen nichts, aber der nächste Platz gehört einer
+  stärkeren Idee. Als Nebenfigur bleibt er erlaubt.
 - **Nächste Vermutung: ein kleines Ding setzt sichtbar eine Kette in Gang.** Dafür sprechen nur 018 und 024, dagegen steht 026 (auch eine Kette, aber mittelmäßig). Test ist 032,
   mit denselben Marken, vorab festgelegt: nach zwei Stunden mindestens 62 % hält, höchstens 58 % ist falsch.
 - **Verwandt heißt eine Zutat ändern.** Am 29.12. hatte jeder Film mehrere neue Zutaten zugleich; der engste Verwandte von 018 (024) lief am besten.
