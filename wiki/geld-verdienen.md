@@ -84,11 +84,15 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   Bild muss Einsatz **und** Bewegung zeigen (018: Pfote und fallender Stein ganz nah; 019: Glas an der Tischkante).
 - **Wer bleibt, entscheidet** (29.12.2026, Studio-Zahlen, zwanzig Filme). Je mehr Leute beim ersten Bild bleiben, desto mehr Views. Unter einer klaren Schwelle
   kam keiner über die Testgruppe hinaus. Die Quote steht nach zwei bis drei Stunden im Studio, die Schnittstelle liefert sie erst nach Tagen: `npm run stay -- renderbots [Folge …]`.
-- **Vermutung im Test: eine Zahl öffnet besser als ein Satz.** Dafür: 018 „5 mm“, 019 „$0“ und 024 „9 cm“ hielten mehr Leute als alle sechs 3D-Katzenfilme mit Text im
+- **Durchgefallen: eine Zahl öffnet besser als ein Satz.** Dafür: 018 „5 mm“, 019 „$0“ und 024 „9 cm“ hielten mehr Leute als alle sechs 3D-Katzenfilme mit Text im
   ersten Bild. Dagegen: Der Film mit der besten Quote überhaupt (002) öffnet mit Worten und Stimme, und auf Instagram liegt 026 mit Satz auf Platz zwei. Vielleicht wirkt
   also nicht die Zahl, sondern dass sofort sichtbar etwas auf dem Spiel steht.
   **Vor der Freigabe festgelegt:** 029 und 030 öffnen ohne Satz. Bleiben bei 029 nach zwei Stunden mindestens 62 %, hält die Vermutung; bei höchstens 58 % ist sie falsch;
   dazwischen bleibt sie offen. 030 zählt danach genauso. 031 öffnet mit Text und ist der Vergleich.
+  **Ergebnis 029** (29.12.2026, gut zwei Stunden nach dem Start): unter der unteren Marke, also falsch. Text weglassen allein hält niemanden. Darum wird kein fertiger Film
+  nur wegen seines Textes umgebaut. 030 wird noch gelesen, kann die Vermutung allein aber nicht retten.
+- **Nächste Vermutung: ein kleines Ding setzt sichtbar eine Kette in Gang.** Dafür sprechen nur 018 und 024, dagegen steht 026 (auch eine Kette, aber mittelmäßig). Test ist 032,
+  mit denselben Marken, vorab festgelegt: nach zwei Stunden mindestens 62 % hält, höchstens 58 % ist falsch.
 - **Verwandt heißt eine Zutat ändern.** Am 29.12. hatte jeder Film mehrere neue Zutaten zugleich; der engste Verwandte von 018 (024) lief am besten.
 - **Nie unter 20 Sekunden** (Mensch, 29.12.2026). Die zwei schwächsten neuen Filme waren auch die kürzesten; das kann Zufall sein, die Regel gilt trotzdem.
   `minSeconds` in `channel.json` sperrt kürzere Filme in `episode:release`. Länger heißt: eine Stufe oder Wendung mehr, nie langsamer.

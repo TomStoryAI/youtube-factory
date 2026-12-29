@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Ergebnis** [Geld verdienen](/geld-verdienen.md): 029 fällt durch, Zahl statt Satz hält nicht mehr Leute. Nächster Test mit festen Marken: 032.
+
 **Creation** [Agenten, die fremde Texte lesen](/sichere-agenten.md): Kommentar-Antworten im Dashboard für alle Kanäle und drei Plattformen.
 
 **Update** [Trend-Check](/trend-check.md): 392 Shorts über Katzen, Größe und Ketten; was sieben starke Filme im ersten Bild zeigen.
