@@ -401,11 +401,11 @@ window.draw = (t) => {
   const s = subtitle(t);
   // the words stand in the picture, in the letters of his name: worn bronze that comes out of the dark. The computer speaks in thin glowing glass
   if (s) {
-    const from = talk.find(([id]) => id === s.id)[1], end = from + Math.max(lengths[s.id] + 0.5, 1.4), u = clamp((t - from + 0.05) / 0.3) * clamp((end - t) / 0.3), his = s.who === "RHEEZ", y = H - 58, text = s.text.toUpperCase();
+    const from = talk.find(([id]) => id === s.id)[1], end = from + Math.max(lengths[s.id] + 0.5, 1.4), u = clamp((t - from + 0.05) / 0.3) * clamp((end - t) / 0.3), his = s.who === "RHEEZ", y = H - 58, mid = s.id === "r10" ? W * 0.85 : W / 2, text = s.text.toUpperCase(); // "Violence." stands beside his teeth, not on them
     out.save(); const shade = out.createLinearGradient(0, H - 200, 0, H); shade.addColorStop(0, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0," + 0.62 * u + ")"); out.fillStyle = shade; out.fillRect(0, H - 200, W, 200);
     out.textAlign = "center"; out.letterSpacing = (his ? 4 : 8) + "px"; out.font = (his ? "500 25px" : "300 24px") + ' "Bahnschrift", sans-serif'; out.globalAlpha = u;
     const bronze = out.createLinearGradient(0, y - 20, 0, y + 2); for (const [k, c] of his ? [[0, "#f6e3c2"], [0.55, "#dcb98a"], [1, "#b98a58"]] : [[0, "#fff6df"], [1, "#ffe2a6"]]) bronze.addColorStop(k, c);
-    out.fillStyle = bronze; out.shadowColor = "rgba(0,0,0,.95)"; out.shadowBlur = 15; out.fillText(text, W / 2, y); out.shadowColor = his ? "rgba(255,130,40,.45)" : "rgba(255,206,120,.9)"; out.shadowBlur = 27; out.globalAlpha = 0.55 * u; out.fillText(text, W / 2, y); out.restore();
+    out.fillStyle = bronze; out.shadowColor = "rgba(0,0,0,.95)"; out.shadowBlur = 15; out.fillText(text, mid, y); out.shadowColor = his ? "rgba(255,130,40,.45)" : "rgba(255,206,120,.9)"; out.shadowBlur = 27; out.globalAlpha = 0.55 * u; out.fillText(text, mid, y); out.restore();
   }
 };
 window.picture = async (t) => { await fetchClip(t); draw(t); const b = new Uint8Array(await (await new Promise((d) => out.canvas.toBlob(d, "image/jpeg", 0.96))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };

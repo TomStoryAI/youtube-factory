@@ -11,7 +11,7 @@ export const cuts = [
 export const at = (name) => cuts.find((c) => c.name === name).start;
 export const seconds = cuts.at(-1).end;
 /** seconds of their movement: his word is over and the railguns flare up, the slam, the rock breaks, the rails fire, the fall into his eye begins, his ship starts to wake up, the target is locked */
-export const FIST = 2.1, SLAM = 0.35, SPLIT = 0.45, FIRE = 0.08, WAKE = 0.7, LOCK = 0.5;
+export const FIST = 2.1, SLAM = 0.35, SPLIT = 0.45, FIRE = 0.08, WAKE = -0.4, LOCK = 0.5;
 /** [line, start] */
 export const talk = [["r1", at("space") + 0.8], ["r8", at("world") + 0.1], ["r9", at("ship") + 0.1], ["r11", at("close") + 0.5], ["c5", at("ask") + 0.3, 0.5, 1.6], ["r10", at("strike") + 0.12, 0.92, 1.8], ["c7", at("title") + 2.1]];
 /** claw hits: [finger, second of the claw movement], 3 is the far finger, 1 the near one */
