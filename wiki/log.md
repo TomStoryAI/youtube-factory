@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Regel** [Geld verdienen](/geld-verdienen.md): Im ersten Bild steht eine Zahl, kein Satz; die Wegwisch-Quote gibt es sofort im Studio.
+
 **Creation** [Vorschaubilder für Shorts](/vorschaubild.md): Alle Clanker-Filme haben jetzt ein eigenes Bild; Ursache, Regeln, Befehl `--covers`.
 
 **Update** [Context und Token sparen](/context-und-token-sparen.md): Messung einer Zwei-Tage-Sitzung; ein Film, eine Sitzung.

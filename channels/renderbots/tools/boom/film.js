@@ -626,9 +626,8 @@ function picture(time) {
   drawAll(time);
   const t = clock(time);
   g.drawImage(renderer.domElement, 0, 0);
-  text('EVERY FIREWORK IS', W / 2, 178, 68, '#ffffff');
-  text('10× BIGGER', W / 2, 262, 92, '#ffd23c');
-  text(label(t), W / 2, 1520, 140, '#ffffff', popped(t));
+  // Only the number: films that open with a sentence lose more people in the first second.
+  text(label(t), W / 2, 215, 150, '#ffd23c', popped(t));
 }
 
 window.seconds = LENGTH;

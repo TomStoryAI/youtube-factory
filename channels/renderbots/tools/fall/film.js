@@ -735,9 +735,7 @@ function text(words, x, y, size, fill, { pop = 0, alpha = 1 } = {}) {
 function picture(t) {
   drawAll(t);
   g.drawImage(renderer.domElement, 0, 0);
-  const title = t < 3 ? 1 - smooth(1.15, 1.3, t) : smooth(SECONDS - 0.5, SECONDS - 0.3, t);
-  text('A HOLE THROUGH', W / 2, 175, 100, '#ffffff', { alpha: title });
-  text('THE EARTH', W / 2, 295, 128, '#ffd23c', { alpha: title });
+  // Only the number: films that open with a sentence lose more people in the first second.
   const s = fallen(t);
   const landed = t > TOP - 0.35 && t < TAP + 0.25;
   if (!landed)
@@ -749,7 +747,7 @@ function picture(t) {
       '#ffd23c',
       {
         // Out of the way before the second cat comes into the picture.
-        alpha: (1 - title) * (t < 3 ? smooth(1.2, 1.35, t) : 1) * (1 - smooth(81, 83, s)),
+        alpha: 1 - smooth(81, 83, s),
       },
     );
   else

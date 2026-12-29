@@ -82,6 +82,12 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   Leute als bei jedem anderen Film wischten sofort weg: In der ersten Sekunde passierte nichts, dazu ein kleiner Satz zum Lesen. Über sechs
   Filme verglichen hatte die Rangliste nach „weggewischt“ dieselbe Reihenfolge wie die nach Views. Darum ist diese Quote die wichtigste Zahl, und das erste
   Bild muss Einsatz **und** Bewegung zeigen (018: Pfote und fallender Stein ganz nah; 019: Glas an der Tischkante).
+- **Kein Satz im ersten Bild, nur eine Zahl** (29.12.2026, Studio-Zahlen, elf Filme). Die drei Filme, bei denen die wenigsten sofort wegwischten, öffnen mit
+  einer einzigen Zahl (018 „5 mm“, 019 „$0“, 024 „9 cm“). Jeder Film mit einem Satz oder Zeilen zum Lesen verlor mehr, der Magnet (028) am meisten. Unter diesen
+  drei sind auch die zwei mit den meisten Views. Das ist ein Zusammenhang, kein Beweis: 029 und 027 gehen deshalb ohne Satz raus und prüfen es. Eine Zahl, die steigt, erklärt die Regel selbst.
+- **Die Quote steht sofort im Studio**, die Schnittstelle liefert sie erst nach Tagen: Video → Analytics → Engagement → „Zuschauerinteraktionen“. Zwei Stunden nach
+  der Freigabe dort nachsehen, nicht erst nach 24 Stunden.
+- **Verwandt heißt eine Zutat ändern.** Am 29.12. hatte jeder Film mehrere neue Zutaten zugleich; der engste Verwandte von 018 (024) lief am besten.
 - **Nie unter 20 Sekunden** (Mensch, 29.12.2026). Die zwei schwächsten neuen Filme waren auch die kürzesten; das kann Zufall sein, die Regel gilt trotzdem.
   `minSeconds` in `channel.json` sperrt kürzere Filme in `episode:release`. Länger heißt: eine Stufe oder Wendung mehr, nie langsamer.
 - **Noch offen:** Ob die 3D-Filme länger gesehen werden als die flachen. Das zeigen erst die Zahlen zur Sehdauer.

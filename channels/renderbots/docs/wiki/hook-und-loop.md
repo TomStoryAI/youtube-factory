@@ -19,6 +19,7 @@ status: draft
 Rückmeldung des Menschen zu Fassung 1 von Folge 001: Der Anfang war nicht klar, man braucht ein paar
 Sekunden, um hineinzukommen.
 
+- **Filme ohne Stimme:** kein Satz im ersten Bild, nur eine Zahl, siehe [Geld verdienen](../../../../wiki/geld-verdienen.md). Alles Weitere hier gilt für erzählte Filme.
 - **Erster Satz:** eine einfache Behauptung, dann „But...“. Beispiel: „Sculta beat Blender. But... there's
   a catch.“ Keine Zahlen, bevor die Namen bekannt sind. Das „BUT...“ erscheint genau auf dem Wort.
 - **Danach vorstellen:** je ein Satz und ein Bild, was die beiden Dinge sind. Erst dann beginnt der Test.
