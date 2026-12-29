@@ -1,0 +1,13 @@
+{
+  "from": "film:6.2",
+  "crop": [
+    160,
+    440,
+    620
+  ],
+  "words": [
+    "EVERY BOUNCE",
+    "+1 CAT"
+  ],
+  "shade": 0.45
+}

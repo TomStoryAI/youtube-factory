@@ -4,6 +4,7 @@
  *
  *   node tools/race/render.mjs <show> stills 0,12,60     build/race/<show>/still-*.jpg
  *   node tools/race/render.mjs <show> film [from] [to]   build/race/<show>/picture.mp4
+ *   node tools/race/render.mjs <show> clean 1.5,3      build/race/<show>/clean-*.jpg, the picture without its big words
  *   node tools/race/render.mjs <show> thumbnail          build/race/<show>/thumbnail.jpg
  *   node tools/race/render.mjs <show> measure            what window.measure() of the film finds, for example air between things
  *   node tools/race/render.mjs <show> play               address for watching it live
@@ -50,10 +51,10 @@ export async function draw(folder = here) {
   const [id, mode, a, b] = process.argv.slice(2);
   if (
     !/^[a-z0-9]+$/.test(id ?? '') ||
-    !['stills', 'film', 'thumbnail', 'measure', 'play'].includes(mode)
+    !['stills', 'clean', 'film', 'thumbnail', 'measure', 'play'].includes(mode)
   )
     throw new Error(
-      'usage: render.mjs <show> stills <seconds,…> | film [from] [to] | thumbnail | measure | play',
+      'usage: render.mjs <show> stills <seconds,…> | clean <seconds,…> | film [from] [to] | thumbnail | measure | play',
     );
   const out = resolve('build', 'race', id);
   const server = createServer(async (request, response) => {
@@ -101,6 +102,18 @@ export async function draw(folder = here) {
         !m.location().url.endsWith('favicon.ico') &&
         console.error(`page: ${m.text()}`),
     );
+    // Signs inside the scene stay; only words written on the finished picture are left out.
+    if (mode === 'clean')
+      await page.addInitScript(() => {
+        window.wordless = true;
+        const pen = CanvasRenderingContext2D.prototype;
+        for (const name of ['fillText', 'strokeText']) {
+          const old = pen[name];
+          pen[name] = function (...words) {
+            if (this.canvas.width !== 1080 || this.canvas.height !== 1920) old.apply(this, words);
+          };
+        }
+      });
     await page.goto(address);
     await page.waitForFunction(() => window.ready, undefined, { timeout: 60_000 });
     if (mode === 'measure') {
@@ -113,9 +126,9 @@ export async function draw(folder = here) {
       console.log(file);
       return;
     }
-    if (mode === 'stills') {
+    if (mode === 'stills' || mode === 'clean') {
       for (const t of a.split(',').map(Number)) {
-        const file = join(out, `still-${t}.jpg`);
+        const file = join(out, `${mode === 'clean' ? 'clean' : 'still'}-${t}.jpg`);
         writeFileSync(file, Buffer.from(await page.evaluate((s) => window.still(s), t), 'base64'));
         console.log(file);
       }

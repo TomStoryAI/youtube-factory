@@ -48,14 +48,15 @@ Gemini and ChatGPT advise: `npm run council -- <prompt.txt> [--file film.mp4] [-
 1. **Bet.** Before building, write `work/bet.json`: `idea`, `levers` (ingredients), `fresh` (what none of ours had) and
    `views24h` (what counts as won). Change ONE
    ingredient against the best film, otherwise the result teaches nothing. Never write a goal after the numbers are in.
-2. **Ship.** Build, council, publish at once, one film a day per channel at most. Check that it is really public.
+2. **Ship.** Build, council, cover (`wiki/vorschaubild.md`), publish at once, one film a day per channel at most. Check that it is really public.
 3. **Measure.** `npm run loop`: view curves every 30 minutes, verdict after 24 hours. Watch time comes about 3 days later with
    `npm run analytics`.
 4. **Settle.** Won: build a relative at once. Lost: write one sentence why, in the wiki. An ingredient counts as proven after
    three films, not after one.
 5. **Capitalize.** Put the next films where the loop says DOUBLE DOWN. Two lost bets in a row on one idea end it.
 
-**Start of every session on your channels:** `npm run loop`, then act on its orders. Strategy and lessons: `wiki/geld-verdienen.md`.
+**Start of every session on your channels:** `npm run loop`, then act on its orders, and `npm run episode:release -- --covers` in the
+channel folder. **One film, one session:** a long session pays for its whole history with every step (`wiki/context-und-token-sparen.md`). Strategy and lessons: `wiki/geld-verdienen.md`.
 
 ## What a ruthless manager never risks
 

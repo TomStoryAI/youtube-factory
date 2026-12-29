@@ -2,26 +2,30 @@
   "slug": "renderbots",
   "name": "Clanker Studio",
   "minSeconds": 20,
+  "covers": true,
   "handle": "@clankerstudio",
   "bio": "AI vs AI. Physics decides. The cat ruins it. Unofficial tests.",
-  "description": "AI builds it. The cat ruins it.\n\nThe cat has no interest in engineering, physics or keeping things intact. One tap, and the Empire State is gone.\n\nWhen it sleeps, ChatGPT, Gemini, Claude and other AI models get the same task: build a bridge, a tower, a marble run. A physics simulation decides who embarrasses themselves. We never touch the result, even when the biggest AI loses. Especially then.\n\nEvery film is its own 3D experiment or its own disaster, made with code and AI tools, and labelled that way. Small studio. Large damage.\n\nUnofficial: not affiliated with OpenAI, Google, Anthropic, DeepSeek, Sculta or Blender.",
+  "description": "AI builds it. The cat ruins it.\n\nOne cat, no interest in physics, engineering or keeping things intact. One tap, and the Empire State is gone. One thread, and the whole planet unravels. One bowling ball, straight through the Earth. The hamster did not ask for any of this.\n\nWhen she sleeps, ChatGPT, Gemini, Claude and other AI models get the same task: build a bridge, a tower, a shelter for an egg. A physics simulation decides who embarrasses themselves. We never touch the result, even when the biggest AI loses. Especially then.\n\nWhat should she break next? Write it in the comments, we read every single one. Subscribe before she gets to your house.\n\nTikTok: @clankerstudio\nInstagram: @aiclankerstudio\n\nEvery film is a 3D animation of its own, made with code and AI tools, and labelled that way. Small studio. Large damage.\nUnofficial: not affiliated with OpenAI, Google, Anthropic, DeepSeek, Sculta or Blender.",
   "keywords": [
     "AI vs AI",
     "ChatGPT vs Gemini vs Claude",
     "AI battle",
     "AI challenge",
     "physics simulation",
-    "marble race",
+    "satisfying simulation",
     "3D animation",
     "funny cat",
     "cat animation",
-    "domino"
+    "cat shorts",
+    "hamster",
+    "domino",
+    "marble race"
   ],
   "playlists": [
     {
       "title": "One Very Bossy Cat",
       "description": "It has no interest in engineering, physics or keeping things intact. Made with code and AI tools.",
-      "episodes": ["025", "024", "018", "022", "021", "019", "020", "014", "015", "016", "012"]
+      "episodes": ["026", "025", "024", "018", "022", "021", "019", "020", "014", "015", "016"]
     },
     {
       "title": "AI vs AI: Same Task, No Mercy",

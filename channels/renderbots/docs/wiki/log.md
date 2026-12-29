@@ -2,7 +2,11 @@
 
 ## 2026-12-29
 
+**Update** Neue Vorschaubilder für alle Filme (`tools/cover`), neues Banner, neuer Kanaltext und Links zu TikTok und Instagram. Die Filme 012 und 017 sind auf YouTube gelöscht.
+
 **Neu** Folgen 030 [Stimmgabeln](/fork.md) (wartet auf das Ja des Menschen) und 031 [Die Katze war immer der Boss](/boss.md) gebaut.
+
+**Neu gebaut** 030 [Stimmgabeln](/fork.md) nach dem Urteil des Menschen: sanft statt schrill, Aufgabe „wach bleiben“, gemessenes Schnurren. Wartet wieder auf sein Ja.
 
 **Release** 031 ist für den 30.12. um 18 Uhr bei YouTube (dANqElNrMH0) und TikTok geplant.
 

@@ -1,0 +1,14 @@
+{
+  "from": "clean:wheel:0.5",
+  "crop": [
+    0,
+    -90,
+    1080
+  ],
+  "words": [
+    "HE TRUSTS",
+    "ME"
+  ],
+  "size": 125,
+  "y": 315
+}

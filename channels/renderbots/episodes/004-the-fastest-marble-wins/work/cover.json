@@ -1,0 +1,13 @@
+{
+  "from": "live:oar2",
+  "crop": [
+    200,
+    385,
+    620
+  ],
+  "words": [
+    "0.01 SECONDS",
+    "DECIDE IT"
+  ],
+  "shade": 0.5
+}

@@ -4,13 +4,16 @@
  *   npm run episode:release -- --about      puts "description" and "keywords" of channel.json on the channel page
  *   npm run episode:release -- <id> --titles   adds the "localizations" of upload.json to a film that is up
  *   npm run episode:release -- <id> --thumbnail  puts work/thumbnail.jpg on a film that is up
+ *   npm run episode:release -- --covers     sends every new or changed work/thumbnail.jpg of the films that are public
  *   npm run episode:release -- --look       banner (assets.banner), "trailer" and the playlists as rows of the start page
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
+ * With "covers": true in channel.json a film without work/thumbnail.jpg does not go out.
  * A film shorter than "minSeconds" of channel.json does not go out.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
  */
+import { createHash } from 'node:crypto';
 import { existsSync, openAsBlob, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -22,7 +25,7 @@ import { checkMetaVisibility } from '../tools/youtube-upload/schedule.mjs';
 import { ensureToken } from '../youtube/auth';
 import { createYouTubeClient } from '../youtube/client';
 import { channelYouTubeTokenFile, verifyGrantedChannel } from '../youtube/oauth-grant';
-import { dressChannel, setThumbnail } from '../youtube/page';
+import { type CoverRecord, coverJob, dressChannel, setThumbnail } from '../youtube/page';
 import {
   fillPlaylist,
   filmSeconds,
@@ -44,6 +47,7 @@ async function main(): Promise<void> {
       playlists: { type: 'boolean' },
       look: { type: 'boolean' },
       thumbnail: { type: 'boolean' },
+      covers: { type: 'boolean' },
       check: { type: 'boolean' },
       second: { type: 'boolean' },
       force: { type: 'boolean' },
@@ -89,6 +93,42 @@ async function main(): Promise<void> {
     const image = await openAsBlob(join('episodes', folder, 'work', 'thumbnail.jpg'));
     await setThumbnail(fetch, await login(), videoId, image);
     console.log(`thumbnail set: https://www.youtube.com/shorts/${videoId}`);
+    return;
+  }
+  if (values.covers) {
+    let token = '';
+    for (const folder of readdirSync('episodes').sort()) {
+      const [image, file] = ['thumbnail.jpg', 'release.json'].map((n) =>
+        join('episodes', folder, 'work', n),
+      ) as [string, string];
+      if (!existsSync(file)) continue;
+      const record = JSON.parse(readFileSync(file, 'utf8')) as CoverRecord & {
+        videoId: string;
+        gone?: string;
+      };
+      if (record.gone) continue;
+      if (!existsSync(image)) {
+        console.log(`${folder}: NO COVER`);
+        continue;
+      }
+      const hash = createHash('sha256').update(readFileSync(image)).digest('hex').slice(0, 16);
+      const job = coverJob(record, hash, new Date());
+      if (job === 'set' && !values.check) {
+        token ||= await login();
+        try {
+          await setThumbnail(fetch, token, record.videoId, await openAsBlob(image));
+        } catch (error) {
+          // One film that is gone must not stop the others.
+          const why = error instanceof Error ? error.message : String(error);
+          console.error(`${folder}: FAILED ${redactSecrets(why)}`);
+          process.exitCode = 1;
+          continue;
+        }
+        record.cover = { hash, at: new Date().toISOString() };
+        writeFileSync(file, `${JSON.stringify(record, null, 2)}\n`);
+      }
+      console.log(`${folder}: ${job}`);
+    }
     return;
   }
   if (values.playlists || values.look) {
@@ -162,6 +202,11 @@ async function main(): Promise<void> {
     .filter((b) => b !== null);
   const twin = interchangeable(bet, latest);
   if (twin) throw new Error(`not going out: ${twin}`);
+  if (
+    (channel.config as { covers?: boolean }).covers &&
+    !existsSync(join(dir, 'work', 'thumbnail.jpg'))
+  )
+    throw new Error('not going out: no work/thumbnail.jpg, see wiki/vorschaubild.md');
   const film = await openAsBlob(join(dir, 'final.mp4'), { type: 'video/mp4' });
   // The owner's rule for a channel, "minSeconds" in channel.json.
   const { minSeconds = 0 } = channel.config as { minSeconds?: number };

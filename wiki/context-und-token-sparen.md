@@ -88,5 +88,25 @@ Menschliches Feedback vom 2026-12-20 (Originalwortlaut):
   („Shots x/17 fertig"), keine langen Wiederholungen bereits gezeigter
   Inhalte.
 
+## Messung vom 29.12.2026: eine Sitzung für alles
+
+Eine Sitzung über zwei Tage mit acht Filmen, gewichtet nach Preis:
+
+| Posten | Anteil |
+| --- | --- |
+| Verlauf bei jedem Schritt neu lesen | 50 % |
+| Verlauf in den Zwischenspeicher schreiben | 30 % |
+| Schreiben (Code, Texte, Denken) | 20 % |
+
+Im Mittel hingen 265.000 Token an jedem einzelnen Schritt, bei über 1.000 Schritten. Der Preis entsteht also durch die Länge der Sitzung,
+nicht durch die Filme. Rund 130 Ausgaben über 10.000 Zeichen waren zusammen fast die Hälfte aller gelesenen Zeichen, meist ganze
+`film.js`-Dateien.
+
+- **Ein Film, eine Sitzung.** Danach neu anfangen; Wiki, `bet.json` und `npm run loop` tragen den Stand. Größte Ersparnis.
+- **Nie ein ganzes `film.js` ausgeben.** `grep -n` nach der Stelle, dann `sed -n` mit höchstens 80 Zeilen.
+- **Mehrere Schritte in einem Aufruf** bündeln, und beim Warten auf ein Rendern nicht nachsehen: Es meldet sich selbst.
+- **Bilder als ein Kontaktbogen** statt einzeln.
+- **Rat zweimal je Film**, kurz gefragt, mit Wortgrenze.
+
 Siehe auch [Gemini-Bilder über Nano Banana (CDP)](/gemini-bilder.md) und
 [Factory-Lessons pflegen](/lessons.md).

@@ -47,6 +47,7 @@ Kanal-Analysen und Marketing-Strategie liegen in den Kanal-Wikis (siehe oben).
 
 ## Release & Plattformen
 
+* [Vorschaubilder für Shorts](vorschaubild.md) - Ein großes Gesicht, ein Ding, zwei Zeilen; warum YouTube Bilder ignoriert und wie `--covers` das löst
 * [Ein Go für alle Plattformen](multi-platform-release.md) - Ein „go“ gibt YouTube, Instagram und TikTok frei; Links für alle drei berichten
 * [YouTube-Videos planen](youtube-planen.md) - Vorab hochladen, YouTube startet zur festen Uhrzeit; Einstellung, Prüfung, Fallen
 * [Instagram-Reels planen und Konto einrichten](instagram-planen.md) - Neues Konto, Zuschnitt 9:16, Planen über die Meta Business Suite, KI-Label

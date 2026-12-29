@@ -27,6 +27,26 @@ export async function setThumbnail(
   );
 }
 
+export interface CoverRecord {
+  releasedAt: string;
+  publishAt?: string;
+  /** What --covers has sent: a hash of the picture and when. */
+  cover?: { hash: string; at: string };
+}
+
+/** YouTube drops a cover for the Shorts tab that comes while it still works on the film, so it is sent after this time. */
+const COVER_WAIT = 10 * 60_000;
+
+export function coverJob(
+  { releasedAt, publishAt, cover }: CoverRecord,
+  hash: string,
+  now: Date,
+): 'set' | 'later' | 'done' {
+  const ready = Date.parse(publishAt ?? releasedAt) + COVER_WAIT;
+  if (now.getTime() < ready) return 'later';
+  return cover?.hash === hash && Date.parse(cover.at) >= ready ? 'done' : 'set';
+}
+
 export interface Page {
   banner?: Blob;
   /** The film that people see who have not subscribed yet. */

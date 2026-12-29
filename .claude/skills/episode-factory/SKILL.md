@@ -139,6 +139,8 @@ answer (approval or change list) at **G4**.
 1. Fill `episodes/<id>-<slug>/upload.md` (title, description, captions, settings) and, for
    YouTube, `episodes/<id>-<slug>/work/upload.json` as described in the upload tool READMEs.
    Refresh the sheet with `npm run episode:upload -- <id> --force` if needed.
+   Every YouTube film needs a cover, `work/thumbnail.jpg`: rules and commands in `wiki/vorschaubild.md`. Compare it with
+   the channel's best cover at thumbnail size. After the film is public run `npm run episode:release -- --covers`.
 2. Check the account and profile in `channel.json` with `npm run channel:check -- <slug>`, and
    show dry-runs for Instagram and TikTok:
 

@@ -1,0 +1,12 @@
+{
+  "from": "film:8.4",
+  "crop": [
+    270,
+    560,
+    600
+  ],
+  "words": [
+    "WHERE IS",
+    "THE CAT?"
+  ]
+}

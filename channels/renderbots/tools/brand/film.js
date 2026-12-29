@@ -73,8 +73,9 @@ scene.add(row);
 const SHOTS = [
   {
     size: [2560, 1440],
-    from: v(-0.4, 5.4, 25),
-    look: v(-0.4, 5.05, 0),
+    // YouTube shows a computer only the middle strip, y 508 to 931: the ears have to be in it.
+    from: v(-0.4, 6.75, 25),
+    look: v(-0.4, 6.4, 0),
     open: 0.12,
     fov: 34,
     cat: { x: -5.6, at: [0.62, 0.62, 0.35], press: 0.2, look: [0.32, 0.02], lid: 0.12, tilt: 0.05 },
@@ -152,8 +153,8 @@ window.still = (n) => {
   const [c, g] = g2(W, H);
   g.drawImage(renderer.domElement, 0, 0);
   if (n === 0) {
-    words(g, 'CLANKER STUDIO', 1450, 645, 94, '#ffffff');
-    words(g, 'AI builds it. The cat ruins it.', 1450, 745, 46, '#ffd23c');
+    words(g, 'CLANKER STUDIO', 1470, 690, 94, '#ffffff');
+    words(g, 'AI builds it. The cat ruins it.', 1470, 790, 46, '#ffd23c');
   }
   if (n === 2) {
     words(g, 'ONE TAP', W / 2, 330, 150, '#ffffff');

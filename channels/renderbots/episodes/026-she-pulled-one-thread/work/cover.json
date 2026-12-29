@@ -1,0 +1,12 @@
+{
+  "from": "clean:yarn:0.6",
+  "crop": [
+    150,
+    60,
+    900
+  ],
+  "words": [
+    "DON'T",
+    "PULL IT!"
+  ]
+}

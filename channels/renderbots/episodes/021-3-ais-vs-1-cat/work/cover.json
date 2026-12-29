@@ -1,0 +1,12 @@
+{
+  "from": "clean:vase:1.6",
+  "crop": [
+    0,
+    -340,
+    1080
+  ],
+  "words": [
+    "3 AIs",
+    "VS 1 CAT"
+  ]
+}

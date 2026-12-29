@@ -1,0 +1,12 @@
+{
+  "from": "clean:fall:0.2",
+  "crop": [
+    0,
+    330,
+    715
+  ],
+  "words": [
+    "THROUGH",
+    "THE EARTH"
+  ]
+}

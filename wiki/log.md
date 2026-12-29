@@ -2,6 +2,10 @@
 
 ## 2026-12-29
 
+**Creation** [Vorschaubilder für Shorts](/vorschaubild.md): Alle Clanker-Filme haben jetzt ein eigenes Bild; Ursache, Regeln, Befehl `--covers`.
+
+**Update** [Context und Token sparen](/context-und-token-sparen.md): Messung einer Zwei-Tage-Sitzung; ein Film, eine Sitzung.
+
 **Fix** `npm run loop` zählt das Alter eines geplanten Films ab der Veröffentlichung, nicht ab dem Hochladen; wartende Filme zählen nicht.
 
 **Regel** [Ein Go für alle Plattformen](/multi-platform-release.md): Termine direkt bei YouTube und TikTok planen, nie mit wartenden Programmen.

@@ -2,20 +2,10 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { hash, house, taxi } from '/domino/city.js';
-import { FORK, METRE } from './model.mjs';
+import { hash as chance, FORK, METRE, PATTERNS, settle, THINGS } from './model.mjs';
 
 export const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-export const COLOURS = [
-  '#ff3f7f',
-  '#ff7a1c',
-  '#ffc414',
-  '#5ecb2c',
-  '#12c2b0',
-  '#1c8cff',
-  '#6f4dff',
-  '#d63df0',
-  '#ffb01e',
-];
+export const COLOURS = ['#ff7f9c', '#ffb45c', '#7ed08a', '#5cb6ff', '#9a86ff'];
 
 /** A fork of height 1 in one piece. `bend` moves both tines apart (1 = by one fork height at the tip). */
 export function fork(colour) {
@@ -171,6 +161,8 @@ function blades(places, n) {
       const b = hash(i, k + 91) * 6.283;
       const [dx, dz] = [Math.cos(b) * 0.018, Math.sin(b) * 0.018];
       const [lx, lz] = [(hash(i, k + 7) - 0.5) * 0.24, (hash(i, k + 8) - 0.5) * 0.24];
+      // Nothing grows through what stands there.
+      if (THINGS.some((o) => Math.hypot(x - o.at[0], z - o.at[2]) < o.r + 0.12)) continue;
       const at = pos.length / 3;
       pos.push(
         x - dx,
@@ -330,8 +322,8 @@ export function world(forks) {
   g.add(dome, clouds(), meadow());
   g.add(
     blades(
-      forks.map((f) => [f.spot[0] + 0.4, f.spot[2] + 0.4, 6.5]),
-      9000,
+      forks.map((f) => [f.spot[0] - 0.4, f.spot[2] + 1.6, 7.5]),
+      13000,
     ),
   );
   const m = METRE;
@@ -360,60 +352,403 @@ export function world(forks) {
   g.add(many(tree('#5fa83a'), trees[0]), many(tree('#8fbf3c'), trees[1]));
   const cab = taxi();
   cab.scale.setScalar(m);
-  cab.position.set(4.6 * m, 0, forks[8].centre[2] + 1.5 * m);
+  cab.position.set(4.6 * m, 0, forks[4].centre[2] - 5 * m);
   cab.rotation.y = 2.7;
   g.add(cab);
   return { g, dome };
 }
 
-export function pebbles(places, each) {
-  const stone = new THREE.IcosahedronGeometry(1, 2);
-  const p = stone.attributes.position;
+/** A slice of a tree: everything that shall be looked at stands on one. */
+const HIGH = 0.42;
+function slab(r) {
+  const top = paint(512, 512, (g) => {
+    g.fillStyle = '#e7c493';
+    g.fillRect(0, 0, 512, 512);
+    for (let i = 1; i < 17; i++) {
+      g.strokeStyle = `rgba(150,98,50,${0.2 + 0.25 * hash(i, 3)})`;
+      g.lineWidth = 2 + 4 * hash(i, 5);
+      g.beginPath();
+      for (let j = 0; j <= 80; j++) {
+        const a = (j / 80) * 6.2832;
+        const w = i * 15 + 4 * Math.sin(a * 3 + i * 0.3) + 3 * Math.sin(a * 5);
+        g[j ? 'lineTo' : 'moveTo'](256 + Math.cos(a) * w, 256 + Math.sin(a) * w);
+      }
+      g.stroke();
+    }
+  });
+  const bark = new THREE.MeshStandardMaterial({ color: '#8a5a34', roughness: 0.95 });
+  const side = new THREE.CylinderGeometry(r, r * 1.03, HIGH, 96, 4, true);
+  const p = side.attributes.position;
   for (let i = 0; i < p.count; i++) {
-    const a = v().fromBufferAttribute(p, i);
-    a.multiplyScalar(0.86 + 0.14 * Math.sin(a.x * 5 + a.y * 3 + a.z * 4));
-    p.setXYZ(i, a.x, a.y * 0.7, a.z);
+    const a = Math.atan2(p.getZ(i), p.getX(i));
+    const k =
+      Math.abs(p.getY(i)) > HIGH * 0.45
+        ? 1
+        : 1 + 0.012 * Math.sin(a * 37) + 0.01 * Math.sin(a * 61);
+    p.setXYZ(i, p.getX(i) * k, p.getY(i), p.getZ(i) * k);
   }
-  stone.computeVertexNormals();
-  const list = places.flatMap(([x, z, n], k) =>
+  side.computeVertexNormals();
+  const g = new THREE.Group();
+  const lid = new THREE.Mesh(
+    new THREE.CircleGeometry(r, 96).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ map: top, roughness: 0.75 }),
+  );
+  lid.position.y = HIGH / 2;
+  g.add(new THREE.Mesh(side, bark), lid);
+  g.position.y = HIGH / 2;
+  return g;
+}
+const shadows = (g) => {
+  g.traverse((o) => {
+    if (o.isMesh) o.castShadow = o.receiveShadow = true;
+  });
+  return g;
+};
+const lathe = (list, n = 128) =>
+  new THREE.LatheGeometry(
+    list.map(([x, y]) => new THREE.Vector2(x, y)),
+    n,
+  );
+
+/** A bowl of water that answers the tone: rings that run outwards, and the standing star of a singing bowl. */
+export function water() {
+  const g = new THREE.Group();
+  g.add(slab(THINGS[0].r));
+  const glaze = new THREE.MeshPhysicalMaterial({
+    color: '#fff3e2',
+    roughness: 0.3,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.1,
+    side: THREE.DoubleSide,
+  });
+  const bowl = new THREE.Mesh(
+    lathe([
+      [0.001, 0.02],
+      [0.62, 0.02],
+      [0.95, 0.12],
+      [1.2, 0.34],
+      [1.31, 0.6],
+      [1.33, 0.64],
+      [1.3, 0.665],
+      [1.255, 0.64],
+      [1.23, 0.5],
+      [1.1, 0.3],
+    ]),
+    glaze,
+  );
+  bowl.position.y = HIGH;
+  const R = 1.245;
+  const [rings, round] = [110, 200];
+  const surface = new THREE.RingGeometry(0.0001, R, round, rings).rotateX(-Math.PI / 2);
+  const wave = { value: new THREE.Vector4(0, 0, 0, 0) };
+  const look = new THREE.MeshPhysicalMaterial({
+    color: '#1593b8',
+    roughness: 0.05,
+    clearcoat: 1,
+    clearcoatRoughness: 0.02,
+    envMapIntensity: 1.5,
+  });
+  look.customProgramCacheKey = () => 'water rings';
+  look.onBeforeCompile = (s) => {
+    s.uniforms.wave = wave;
+    s.vertexShader = s.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        uniform vec4 wave; varying float vUp;
+        // x: loudness, y: seconds since the touch, z: how far the first ring has come, w: loudness of the star
+        float up(vec2 p){
+          float r = length(p) / ${R.toFixed(3)}; float a = atan(p.y, p.x);
+          float rim = 1. - smoothstep(.86, 1., r);
+          float ring = sin(r * 44. - wave.y * 11.) * smoothstep(wave.z, wave.z - .12, r) * (.45 + .55 * exp(-r * 1.6));
+          float star = cos(12. * a) * smoothstep(.12, .75, r) * cos(r * 26.) * sin(wave.y * 6.);
+          return (ring * wave.x + star * wave.w) * rim;
+        }`,
+      )
+      .replace(
+        '#include <beginnormal_vertex>',
+        `float e = .006; float h0 = up(position.xz);
+        vec3 objectNormal = normalize(vec3(h0 - up(position.xz + vec2(e, 0.)), e, h0 - up(position.xz + vec2(0., e))));`,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\ntransformed.y += h0; vUp = h0;',
+      );
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vUp;')
+      .replace(
+        '#include <color_fragment>',
+        '#include <color_fragment>\ndiffuseColor.rgb *= 1. + clamp(vUp * 16., -.55, 1.3);',
+      );
+  };
+  const top = new THREE.Mesh(surface, look);
+  top.position.y = HIGH + 0.52;
+  g.add(bowl);
+  shadows(g);
+  top.receiveShadow = true;
+  g.add(top);
+  return { g, wave, level: HIGH + 0.52, inner: R };
+}
+
+/** Coloured sand on a black plate; the colours are sorted by where the grains will end. */
+export function sand(count = 15000) {
+  const g = new THREE.Group();
+  g.add(slab(THINGS[1].r));
+  const half = 1.02;
+  const metal = new THREE.MeshPhysicalMaterial({
+    color: '#17141f',
+    roughness: 0.32,
+    metalness: 0.5,
+    clearcoat: 0.6,
+  });
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(half * 2, 0.05, half * 2, 1, 1, 1), metal);
+  plate.position.y = HIGH + 0.17;
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.15, 48), metal);
+  foot.position.y = HIGH + 0.075;
+  g.add(plate, foot);
+  shadows(g);
+  const grain = new THREE.IcosahedronGeometry(0.0105, 0);
+  const o = new THREE.InstancedMesh(
+    grain,
+    new THREE.MeshStandardMaterial({ roughness: 0.6 }),
+    count,
+  );
+  const [a, b, c] = [0, 1, 2].map(() => new Float32Array(count * 3));
+  const colour = new THREE.Color();
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < count; i++) {
+    const [x, y] = [chance(i, 1.3) * 1.9 - 0.95, chance(i, 2.7) * 1.9 - 0.95];
+    const one = settle(0, x, y);
+    const two = settle(1, ...[one[0] * 0.35 + x * 0.65, one[1] * 0.35 + y * 0.65]);
+    const wide = (k) => (chance(i, k) + chance(i, k + 1) - 1) * 0.034;
+    a.set([x, y, chance(i, 9)], i * 3);
+    b.set([one[0] + wide(3), one[1] + wide(5), chance(i, 10)], i * 3);
+    c.set([two[0] + wide(6), two[1] + wide(8), chance(i, 12) * 0.03], i * 3);
+    const r = Math.hypot(two[0], two[1]) / 1.36;
+    colour.setHSL((0.94 + r * 0.62) % 1, 0.92, 0.6);
+    o.setColorAt(i, colour);
+    o.setMatrixAt(i, m);
+  }
+  grain.setAttribute('aOne', new THREE.InstancedBufferAttribute(a, 3));
+  grain.setAttribute('aTwo', new THREE.InstancedBufferAttribute(b, 3));
+  grain.setAttribute('aThree', new THREE.InstancedBufferAttribute(c, 3));
+  const go = { value: new THREE.Vector4(0, 0, 0, 0) };
+  o.material.customProgramCacheKey = () => 'sand';
+  o.material.onBeforeCompile = (s) => {
+    s.uniforms.go = go;
+    s.vertexShader = s.vertexShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        // x and y: how far the first and the second pattern are, z: how much it dances, w: seconds
+        attribute vec3 aOne, aTwo, aThree; uniform vec4 go;`,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `vec3 transformed = position;
+        float late = aOne.z * .45;
+        float p1 = smoothstep(late, late + .55, go.x), p2 = smoothstep(late, late + .55, go.y);
+        vec2 on = mix(mix(aOne.xy, aTwo.xy, p1), aThree.xy, p2);
+        float walk = max(p1 * (1. - p1), p2 * (1. - p2)) * 4.;
+        float hop = abs(sin(go.w * (16. + 14. * aOne.z) + aTwo.z * 40.)) * (.12 * walk + .018) * go.z;
+        on += .012 * walk * go.z * vec2(sin(go.w * 31. + aOne.z * 50.), cos(go.w * 27. + aTwo.z * 50.));
+        transformed += vec3(on.x * ${half.toFixed(2)}, .008 + aThree.z * .9 + hop, on.y * ${half.toFixed(2)});`,
+      );
+  };
+  o.position.y = HIGH + 0.195;
+  o.frustumCulled = false;
+  o.receiveShadow = true;
+  g.add(o);
+  return { g, go, patterns: PATTERNS.length };
+}
+
+/** A pudding: the higher, the more it swings. */
+export function jelly() {
+  const g = new THREE.Group();
+  g.add(slab(THINGS[2].r));
+  const dish = new THREE.Mesh(
+    lathe([
+      [0.001, 0.03],
+      [0.86, 0.03],
+      [0.98, 0.1],
+      [0.985, 0.12],
+      [0.86, 0.065],
+      [0.001, 0.06],
+    ]),
+    new THREE.MeshPhysicalMaterial({
+      color: '#ffffff',
+      roughness: 0.25,
+      clearcoat: 0.8,
+      side: THREE.DoubleSide,
+    }),
+  );
+  dish.position.y = HIGH;
+  g.add(shadows(dish));
+  const body = lathe(
+    [
+      [0.001, 1.02],
+      [0.2, 1.02],
+      [0.38, 1.0],
+      [0.45, 0.94],
+      [0.49, 0.84],
+      [0.56, 0.6],
+      [0.64, 0.34],
+      [0.71, 0.12],
+      [0.73, 0.04],
+      [0.7, 0.0],
+    ]
+      .reverse()
+      .reduce((all, p, i, list) => {
+        // Many small steps, so that it can bend.
+        if (!i) return [p];
+        for (let k = 1; k <= 7; k++)
+          all.push([0, 1].map((j) => list[i - 1][j] + ((p[j] - list[i - 1][j]) * k) / 7));
+        return all;
+      }, []),
+    180,
+  );
+  const p = body.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const a = Math.atan2(p.getZ(i), p.getX(i));
+    const k = 1 + 0.055 * Math.cos(a * 12) * Math.min(1, Math.hypot(p.getX(i), p.getZ(i)) * 2.4);
+    p.setX(i, p.getX(i) * k);
+    p.setZ(i, p.getZ(i) * k);
+  }
+  body.computeVertexNormals();
+  const bend = { value: new THREE.Vector4(0, 0, 0, 0) };
+  const red = new THREE.MeshPhysicalMaterial({
+    color: '#f0234f',
+    roughness: 0.12,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    envMapIntensity: 1.3,
+    emissive: '#8a0626',
+    emissiveIntensity: 0.55,
+  });
+  const cream = new THREE.MeshPhysicalMaterial({
+    color: '#fff4dc',
+    roughness: 0.45,
+    clearcoat: 0.3,
+  });
+  const cherry = new THREE.MeshPhysicalMaterial({
+    color: '#c3001f',
+    roughness: 0.15,
+    clearcoat: 1,
+  });
+  const stalk = new THREE.MeshStandardMaterial({ color: '#4d7a25', roughness: 0.7 });
+  const swing = (m, name) => {
+    m.customProgramCacheKey = () => `jelly ${name}`;
+    m.onBeforeCompile = (s) => {
+      s.uniforms.bend = bend;
+      s.vertexShader = s.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform vec4 bend;')
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+        float up = clamp(position.y, 0., 1.6); float k = up * up;
+        transformed.xz *= 1. - bend.z * (up - .45);
+        transformed.y *= 1. + bend.z * .7;
+        transformed.x += bend.x * k + .02 * bend.w * sin(up * 9.);
+        transformed.z += bend.y * k;`,
+        );
+    };
+    return m;
+  };
+  const pudding = new THREE.Group();
+  const add = (geometry, m, name) => {
+    const o = new THREE.Mesh(geometry, swing(m, name));
+    o.castShadow = o.receiveShadow = true;
+    pudding.add(o);
+  };
+  add(body, red, 'red');
+  const swirl = mergeGeometries(
+    [
+      [0.21, 1.06, 0.09],
+      [0.15, 1.15, 0.075],
+      [0.08, 1.23, 0.06],
+    ].map(([r, y, w]) =>
+      new THREE.TorusGeometry(r, w, 24, 64).rotateX(Math.PI / 2).translate(0, y, 0),
+    ),
+  );
+  add(swirl, cream, 'cream');
+  add(new THREE.SphereGeometry(0.13, 40, 28).translate(0, 1.38, 0), cherry, 'cherry');
+  add(
+    new THREE.TubeGeometry(
+      new THREE.QuadraticBezierCurve3(v(0, 1.49, 0), v(0.02, 1.62, 0), v(0.12, 1.7, 0.02)),
+      16,
+      0.012,
+      8,
+    ),
+    stalk,
+    'stalk',
+  );
+  pudding.position.y = HIGH + 0.065;
+  g.add(pudding);
+  return { g, bend };
+}
+
+/** Blowballs: stems that stay, and seeds that let go and sail away. */
+export function dandelions(places, each = 70) {
+  const g = new THREE.Group();
+  const green = new THREE.MeshStandardMaterial({ color: '#7fa63f', roughness: 0.8 });
+  const heart = new THREE.MeshStandardMaterial({ color: '#9b7d4b', roughness: 1 });
+  const heads = places.map(([x, z, h], k) => {
+    const lean = v((hash(k, 1) - 0.5) * 0.4, 0, (hash(k, 2) - 0.5) * 0.3);
+    const head = v(x + lean.x, h, z + lean.z);
+    const stem = new THREE.Mesh(
+      new THREE.TubeGeometry(
+        new THREE.QuadraticBezierCurve3(v(x, 0, z), v(x, h * 0.6, z), head),
+        24,
+        0.03,
+        10,
+      ),
+      green,
+    );
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), heart);
+    ball.position.copy(head);
+    g.add(shadows(stem), shadows(ball));
+    return head;
+  });
+  // One seed: a thin stalk, and hairs that spread like an umbrella.
+  const parts = [new THREE.CylinderGeometry(0.0035, 0.0035, 0.3, 5).translate(0, 0.15, 0)];
+  parts.push(new THREE.SphereGeometry(0.012, 8, 6).scale(1, 2.4, 1));
+  for (let i = 0; i < 15; i++) {
+    const a = (i / 15) * 6.2832;
+    parts.push(
+      new THREE.CylinderGeometry(0.0012, 0.0028, 0.17, 4)
+        .translate(0, 0.085, 0)
+        .rotateZ(-1.08 - 0.12 * hash(i, 4))
+        .rotateY(a)
+        .translate(0, 0.3, 0),
+    );
+  }
+  const o = new THREE.InstancedMesh(
+    mergeGeometries(parts),
+    new THREE.MeshStandardMaterial({
+      color: '#ffffff',
+      roughness: 0.7,
+      emissive: '#ffffff',
+      emissiveIntensity: 0.12,
+    }),
+    heads.length * each,
+  );
+  o.castShadow = o.receiveShadow = true;
+  o.frustumCulled = false;
+  g.add(o);
+  const list = heads.flatMap((head, k) =>
     Array.from({ length: each }, (_, i) => {
-      const a = hash(i, k + 3) * 6.283;
-      const r = 1.5 + 3.2 * Math.sqrt(hash(i, k + 17));
+      // Evenly over a ball.
+      const y = 1 - (2 * (i + 0.5)) / each;
+      const r = Math.sqrt(1 - y * y);
+      const a = i * 2.39996;
       return {
-        n,
-        x: x + Math.cos(a) * r,
-        z: z + Math.sin(a) * r,
-        s: 0.07 + 0.11 * hash(i, k + 23) ** 2,
-        q: hash(i, k + 29),
+        head,
+        dir: v(Math.cos(a) * r, y, Math.sin(a) * r),
+        q: hash(i, k + 41),
+        p: hash(i, k + 59),
+        k,
       };
     }),
   );
-  const o = new THREE.InstancedMesh(
-    stone,
-    new THREE.MeshStandardMaterial({ roughness: 0.85 }),
-    list.length,
-  );
-  const c = new THREE.Color();
-  list.forEach((_s, i) => {
-    o.setColorAt(i, c.set(['#e8dcc8', '#c9b9a4', '#f3ece0', '#b9a58e'][i % 4]));
-  });
-  o.castShadow = o.receiveShadow = true;
-  o.frustumCulled = false;
-  return { o, list };
-}
-export function seeds(n) {
-  const map = paint(128, 128, (g) => {
-    g.fillStyle = '#2b2622';
-    g.fillRect(0, 0, 128, 128);
-    g.fillStyle = '#f4ead6';
-    for (let i = 0; i < 8; i++) g.fillRect(i * 16, 0, 5, 128);
-  });
-  const o = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(1, 24, 18).scale(0.09, 0.2, 0.052),
-    new THREE.MeshStandardMaterial({ map, roughness: 0.5 }),
-    n,
-  );
-  o.castShadow = o.receiveShadow = true;
-  o.frustumCulled = false;
-  return o;
+  return { g, o, list };
 }

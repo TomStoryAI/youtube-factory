@@ -1,0 +1,13 @@
+{
+  "from": "clean:egg:9.5",
+  "crop": [
+    20,
+    1000,
+    490
+  ],
+  "words": [
+    "SAVE",
+    "THE EGG!"
+  ],
+  "shade": 0.2
+}

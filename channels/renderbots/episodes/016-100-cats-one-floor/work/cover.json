@@ -1,0 +1,13 @@
+{
+  "from": "film:1",
+  "crop": [
+    180,
+    480,
+    720
+  ],
+  "words": [
+    "100 CATS",
+    "ONLY 1 STAYS"
+  ],
+  "shade": 0.45
+}

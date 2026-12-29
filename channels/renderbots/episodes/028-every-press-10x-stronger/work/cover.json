@@ -1,0 +1,14 @@
+{
+  "from": "clean:magnet:1",
+  "crop": [
+    0,
+    -170,
+    1080
+  ],
+  "words": [
+    "10X",
+    "STRONGER"
+  ],
+  "size": 125,
+  "y": 315
+}

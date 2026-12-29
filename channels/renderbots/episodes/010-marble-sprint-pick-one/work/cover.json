@@ -1,0 +1,12 @@
+{
+  "from": "film:3.2",
+  "crop": [
+    250,
+    330,
+    800
+  ],
+  "words": [
+    "PICK YOUR",
+    "COUNTRY"
+  ]
+}

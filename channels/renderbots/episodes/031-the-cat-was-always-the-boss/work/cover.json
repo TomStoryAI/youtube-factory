@@ -1,0 +1,12 @@
+{
+  "from": "clean:boss:14.3",
+  "crop": [
+    190,
+    120,
+    720
+  ],
+  "words": [
+    "WHO IS",
+    "THE BOSS?"
+  ]
+}

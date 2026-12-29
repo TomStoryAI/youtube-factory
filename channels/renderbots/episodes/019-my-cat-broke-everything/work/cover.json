@@ -1,0 +1,12 @@
+{
+  "from": "clean:table:11.6",
+  "crop": [
+    0,
+    -260,
+    1080
+  ],
+  "words": [
+    "SHE BROKE",
+    "EARTH"
+  ]
+}

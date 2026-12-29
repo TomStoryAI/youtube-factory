@@ -1,0 +1,12 @@
+{
+  "from": "clean:fork:10.3",
+  "crop": [
+    0,
+    60,
+    900
+  ],
+  "words": [
+    "STAY",
+    "AWAKE!"
+  ]
+}

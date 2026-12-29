@@ -1,0 +1,13 @@
+{
+  "from": "live:oar2",
+  "crop": [
+    200,
+    385,
+    620
+  ],
+  "words": [
+    "WHICH BRIDGE",
+    "HOLDS?"
+  ],
+  "shade": 0.35
+}

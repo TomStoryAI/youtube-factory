@@ -1,8 +1,8 @@
 ---
 type: Workflow Rule
 title: "Stimmgabeln"
-description: "Folge 030: Hamster stupst neun Stimmgabeln an, jede doppelt so groß und eine Oktave tiefer; die letzte hört man nicht."
-tags: [renderbots, three, hamster, ton, physik]
+description: "Folge 030: Hamster muss bei fünf sanften Stimmgabeln wach bleiben; Wasser, Sand, Pudding, Flaum, dann schnurrt die Katze."
+tags: [renderbots, three, hamster, ton, asmr]
 sources:
   - id: modell
     resource: repo:channels/renderbots/tools/fork/model.mjs
@@ -10,6 +10,10 @@ sources:
     resource: repo:channels/renderbots/tools/fork/film.js
   - id: ton
     resource: repo:channels/renderbots/tools/fork/sound.mjs
+  - id: schnurren
+    resource: repo:channels/renderbots/tools/fork/purr.mjs
+  - id: mensch
+    resource: chat:2026-12-29
 generated:
   by: claude-code/claude-opus-5-6
   at: "2026-12-29T10:40:00Z"
@@ -18,13 +22,16 @@ status: draft
 
 # Stimmgabeln
 
-Neun Gabeln von 4096 bis 16 Hz (5 cm bis 13 m). Danach brummt es mit 27 Hz: die Katze schnurrt hinter ihm. Bau: `node tools/fork/make.mjs`.
+„Try to stay awake“: fünf Gabeln von 512 bis 32 Hz, eine Anzeige, die fällt, und am Ende die Katze. Bau: `node tools/fork/make.mjs`.
 
-- **Größer heißt tiefer.** Eine Stahlgabel, die in jeder Richtung doppelt so groß ist, klingt genau eine Oktave tiefer; `pitch()` im Modell prüft das. Der Rat
-  wollte eine steigende Tonleiter, das wäre falsch gewesen.
-- **Jeder Ton macht etwas anderes mit ihm:** Kerne fliegen, der Bauch wackelt, das Fell geht auf, er hüpft, er rutscht. Neunmal dieselbe Reaktion war langweilig.
-- **Tiefe Töne hört kein Handy.** Dazu gehören Obertöne und ein Flattern im Takt der Gabel; das Schnurren besteht aus breiten Pulsen.
+- **Lustig und beruhigend schlägt technisch.** Fassung 2 (neun Gabeln, lange Prüftöne) lehnte der Mensch ab. Sein Befund: Die Dominos (018) liefen, weil sie
+  ein bisschen lustig waren und beruhigten. Fassung 3 behält nur Hamster und Gabeln.
+- **Nichts Schrilles.** Der höchste Ton ist 512 Hz. Jeder Ton blüht in 20 ms auf, klingt lange aus und ist je Ohr um 0,28 Hz verstimmt, dadurch atmet er.
+- **Schnurren messen, nicht raten.** Alle 37 ms ein harter Puls, 4 ms ungleich, 3 dB Sprünge, dazwischen Luft, aus und ein mit kurzer Wende. Ein gleichmäßiger
+  Takt klingt nach Maschine. `catPurr()` ist für andere Filme da, ein Test prüft den Takt.
+- **Sand, der sich ordnet:** `settle()` schiebt jedes Korn auf die Linie, die auf einer schwingenden Platte stillsteht. Die Farbe richtet sich nach dem Ziel, so
+  wird aus buntem Rauschen ein Regenbogen.
+- **Sättigung drückt das Leise platt.** Mit zu viel Pegel vor `tanh` blieben 2 LU Dynamik, mit weniger 7 LU.
+- **Der Zuschauer spielt mit:** Die Anzeige gilt ihm und dem Hamster, das Ende fragt ihn.
+- **Pfoten messen:** `render.mjs fork measure` misst die Beine der Katze gegen seinen Körper. Er rutschte erst durch ihr Bein.
 - **Langes Fell verschluckt die Augen.** Das Gesicht hat eine eigene, kürzere Haarlänge (`fur.face`).
-- **Laufwege messen:** Der gerade Weg führte durch drei Gabeln. Jetzt geht er im Bogen, ein Test prüft den Abstand.
-- **Stille darf kurz sein.** Zwei Stupser an die stumme Gabel waren einer zu viel. Beim allerersten Ton springt er jetzt vor Schreck hoch, damit in der ersten
-  Sekunde etwas geschieht.

@@ -1,0 +1,12 @@
+{
+  "from": "clean:last:11.6",
+  "crop": [
+    0,
+    -270,
+    1080
+  ],
+  "words": [
+    "LAST ONE",
+    "WINS"
+  ]
+}

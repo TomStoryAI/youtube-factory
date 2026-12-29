@@ -1,20 +1,22 @@
-/** All sound of the film, computed. The forks are the melody: every C from 4096 Hz down to the one nobody can hear. */
+/** All sound of the film, computed and soft: real fork tones, close little noises, a warm bed of chords, and a cat. */
 import { hall } from '../domino/sound.mjs';
 import { midi, noise, RATE, shape } from '../race/sound.mjs';
-import { slide, thud, wind, wood } from '../table/sound.mjs';
+import { slide, wind } from '../table/sound.mjs';
 import {
-  BOOP,
+  BUMP,
   FORKS,
   hamster,
+  LEAVE,
+  NOD,
   PAW,
   PURR,
   purr,
-  REVEAL,
-  RUMBLE,
   SECONDS,
+  SHIFT,
   smooth,
   TOUCH,
 } from './model.mjs';
+import { catPurr } from './purr.mjs';
 
 const TAU = Math.PI * 2;
 let seed = 77;
@@ -22,180 +24,272 @@ const rand = () => {
   seed = (seed * 16807) % 2147483647;
   return seed / 2147483647;
 };
-/** A steel fork: its note, and for a moment the second way it can swing, 6.27 times as high. */
-const ring = (f, seconds) =>
+/** A fork that is touched softly: it blooms, and rings for a long time. `off` detunes one ear, so the tone breathes. */
+const ring = (f, seconds, off = 0) =>
   shape(
     seconds,
     (t) =>
-      (Math.sin(TAU * f * t) * Math.exp(-t * (2.4 / seconds)) +
-        (f * 6.27 < 11000 ? 0.16 * Math.sin(TAU * f * 6.27 * t) * Math.exp(-t * 11) : 0)) *
-      Math.min(1, t * 500) *
-      Math.min(1, (seconds - t) * 12),
+      Math.sin(TAU * (f + off) * t) *
+      (1 - Math.exp(-t * 55)) *
+      Math.exp((-t * 3.4) / seconds) *
+      Math.min(1, (seconds - t) * 2),
   );
-/** Fur, cheeks and pebbles that flutter as often as the fork swings: that is how a small loudspeaker plays a low note. */
-const flutter = (f, seconds, bright) => {
+/** A finger wrapped in felt. */
+const felt = (f, seconds, dark = 0.06) => {
   let [a, b] = [0, 0];
   return shape(seconds, (t) => {
-    const hit = Math.max(0, Math.sin(TAU * f * t)) ** 3;
-    a += (noise() - a) * bright;
-    b += (a - b) * 0.05;
+    a += (noise() - a) * dark;
+    b += (a - b) * dark;
     return (
-      (a - b) *
-      hit *
-      Math.min(1, t * 30) *
-      Math.exp((-t * 3) / seconds) *
-      Math.min(1, (seconds - t) * 10)
+      (0.8 * Math.sin(TAU * f * t) * Math.exp((-t * 7) / seconds) +
+        5 * b * Math.exp((-t * 11) / seconds)) *
+      Math.min(1, t * 400)
     );
   });
 };
-const squeak = (from, to, seconds) => slide(from, to, seconds, 0.7);
+/** A drop, or a bubble: a tiny tone that slides up. */
+const drop = (f, seconds = 0.07) => {
+  let p = 0;
+  return shape(seconds, (t) => {
+    p += (f * (1 + 0.9 * (t / seconds) ** 2)) / RATE;
+    return Math.sin(TAU * p) * Math.min(1, t * 700) * Math.exp((-t * 5) / seconds);
+  });
+};
 
 export function compose(only) {
   const total = Math.round(SECONDS * RATE);
   const lane = () => [new Float32Array(total), new Float32Array(total)];
-  const [dry, send, music] = [lane(), lane(), lane()];
-  const put = (sample, at, gain, pan = 0, wet = 0.12, to = dry) => {
+  const [dry, send, bed] = [lane(), lane(), lane()];
+  const put = (sample, at, gain, pan = 0, wet = 0.15, to = dry) => {
     const from = Math.round(at * RATE);
-    for (let i = 0; i < sample.length; i++) {
-      // What still rings at the end belongs to the beginning.
-      const n = (((from + i) % total) + total) % total;
-      const [l, r] = [
-        sample[i] * gain * Math.min(1, 1 - pan),
-        sample[i] * gain * Math.min(1, 1 + pan),
-      ];
+    for (let i = 0; i < sample.length && from + i < total; i++) {
+      const n = from + i;
+      if (n < 0) continue;
+      const l = sample[i] * gain * Math.min(1, 1 - pan);
+      const r = sample[i] * gain * Math.min(1, 1 + pan);
       to[0][n] += l;
       to[1][n] += r;
       send[0][n] += r * wet;
       send[1][n] += l * wet;
     }
   };
-  const LOUD = [0.1, 0.15, 0.24, 0.34, 0.4, 0.46, 0.5, 0.5];
-  for (const f of FORKS.slice(0, 8)) {
-    const long = 1.7 + 0.1 * f.i;
-    put(ring(f.hertz, long), f.at, LOUD[f.i], 0.12, 0.35);
-    // Low ones get their octaves back a little, as wood or a room would give them.
-    if (f.i >= 5) {
-      put(ring(f.hertz * 2, long * 0.8), f.at, 0.2, 0.1, 0.2);
-      put(ring(f.hertz * 4, long * 0.5), f.at, 0.09, 0.1, 0.2);
-      put(flutter(f.hertz, 1.25, 0.3), f.at + 0.02, [0.9, 1.8, 2.5][f.i - 5], 0, 0.06);
-    }
-    put(wood(1500 - 130 * f.i, 0.05), f.at - 0.004, 0.09, 0.1, 0.05);
+  // The forks. The low ones get their octaves softly added, as a wooden table would: a phone cannot play 32 Hz.
+  const PARTS = [
+    [
+      [1, 0.17],
+      [0.5, 0.05],
+    ],
+    [
+      [1, 0.26],
+      [2, 0.03],
+    ],
+    [
+      [1, 0.36],
+      [2, 0.12],
+      [3, 0.03],
+    ],
+    [
+      [1, 0.42],
+      [2, 0.2],
+      [3, 0.09],
+      [4, 0.06],
+    ],
+    [
+      [1, 0.42],
+      [2, 0.26],
+      [3, 0.12],
+      [4, 0.12],
+      [6, 0.05],
+    ],
+  ];
+  for (const f of FORKS) {
+    PARTS[f.i].forEach(([k, gain], n) => {
+      const long = (3.9 - 0.2 * f.i) / (1 + 0.25 * n);
+      put(ring(f.hertz * k, long, 0.28), f.at, gain, -0.75, 0.22);
+      put(ring(f.hertz * k, long, -0.28), f.at, gain, 0.75, 0.22);
+    });
+    put(felt(190 - 18 * f.i, 0.12), f.at - 0.004, 0.2, 0.1, 0.1);
   }
   if (only === 'forks') return dry;
-  // The last one: a nose on steel, and then nothing.
-  put(wood(420, 0.07), TOUCH[8], 0.16, 0.1, 0.02);
-  // The first ting: he squeaks, jumps and lands.
-  put(squeak(1500, 2700, 0.12), TOUCH[0] + 0.06, 0.06, -0.1, 0.15);
-  put(wood(210, 0.08), TOUCH[0] + 0.47, 0.12, -0.1, 0.05);
-  // What he says about it.
-  put(squeak(1750, 2500, 0.09), TOUCH[0] + 0.5, 0.05, -0.1, 0.2);
-  put(squeak(1900, 2700, 0.08), TOUCH[2] + 0.55, 0.05, -0.1, 0.2);
-  put(squeak(1500, 2300, 0.1), TOUCH[5] + 0.62, 0.05, -0.1, 0.2);
-  put(squeak(1250, 1900, 0.16), 15.3, 0.055, -0.1, 0.1);
-  put(squeak(1750, 2550, 0.09), RUMBLE + 0.5, 0.05, -0.1, 0.2);
-  put(squeak(2050, 2850, 0.1), RUMBLE + 0.64, 0.05, -0.1, 0.2);
-  put(squeak(2300, 1250, 0.24), REVEAL[1] + 0.42, 0.06, 0, 0.2);
-  // Seeds pop out, one after the other, and fall into the grass.
-  for (let i = 0; i < 9; i++) {
-    const at = TOUCH[3] + 0.06 + i * 0.075;
-    put(slide(380 + 45 * i, 900 + 60 * i, 0.045), at, 0.16, i % 2 ? 0.3 : -0.3, 0.08);
-    put(wood(700 + 500 * rand(), 0.05), at + 0.75, 0.05, rand() - 0.5, 0.05);
+
+  // Water: drops, close to the ear, and a quiet swish.
+  for (let i = 0; i < 26; i++) {
+    const at = TOUCH[0] + 0.12 + 2.5 * rand() ** 1.25;
+    put(
+      drop(480 + 900 * rand(), 0.05 + 0.05 * rand()),
+      at,
+      0.05 + 0.05 * rand(),
+      1.4 * rand() - 0.7,
+      0.3,
+    );
   }
-  // 64 Hz throws him up.
-  for (let i = 0; i < 4; i++)
-    put(thud(105, 0.11, 0.5), TOUCH[6] + i * 0.4, 0.3 * Math.exp(-i * 0.35), 0, 0.05);
-  // Little feet.
-  let before = false;
-  let next = 0;
-  for (let t = 0; t < 14; t += 1 / 240) {
-    const on = hamster(t).run > 0.3;
-    if (on && (!before || t >= next)) {
-      put(thud(260 + 120 * rand(), 0.035, 1.6), t, 0.11, rand() * 0.4 - 0.2, 0.04);
-      next = t + 0.055;
+  // Sand: thousands of grains that hop, loudest while they walk.
+  for (const [at, long] of [
+    [TOUCH[1] + 0.08, 1.2],
+    [SHIFT, 1.4],
+  ]) {
+    for (const side of [-1, 1]) {
+      let [a, b, tick] = [0, 0, 0];
+      put(
+        shape(long + 0.25, (t) => {
+          const u = t / (long + 0.25);
+          if (rand() < 0.035) tick = 0.4 + 0.6 * rand();
+          tick *= 0.985;
+          a += (noise() * tick - a) * 0.55;
+          b += (a - b) * 0.12;
+          return (a - b) * Math.sin(Math.PI * u ** 0.8) ** 1.3;
+        }),
+        at,
+        0.24,
+        0.8 * side,
+        0.08,
+      );
     }
-    before = on;
   }
-  const rush = (at, seconds, gain) =>
+  // Jelly: blub, blub, blub, slower and softer.
+  for (let i = 0; i < 6; i++)
+    put(
+      drop(150 + 26 * (i % 2), 0.17),
+      TOUCH[2] + 0.12 + i * 0.217,
+      0.3 * Math.exp(-i * 0.4),
+      i % 2 ? 0.35 : -0.35,
+      0.12,
+    );
+  // He nods off, and he was not asleep at all.
+  put(slide(980, 760, 0.3, 0.6), NOD - 0.75, 0.018, -0.1, 0.25);
+  put(slide(1150, 1650, 0.11, 0.7), NOD + 0.02, 0.04, -0.1, 0.2);
+  put(felt(150, 0.1), NOD + 0.34, 0.2, -0.1, 0.05);
+  // Fluff: a breath, and the seeds sail away with a little glitter.
+  const air = (at, seconds, gain, pan = 0, bright = 0.16) =>
     put(
       wind(
         seconds,
-        (u) => 0.08 + 0.25 * Math.sin(Math.PI * u),
-        () => 0.02,
+        (u) => bright * (0.5 + 0.8 * Math.sin(Math.PI * u)),
+        () => 0.03,
         (u) => Math.sin(Math.PI * u) ** 2,
       ),
       at,
       gain,
-      0,
-      0.1,
+      pan,
+      0.2,
     );
-  rush(11.85, 1.6, 0.9);
-  rush(13.95, 0.6, 0.5);
-  rush(15.1, 0.6, 0.45);
-  rush(16.1, 0.9, 0.3);
-
-  // The purr: 27 small pulses a second, out, in, out.
+  air(TOUCH[3] + 0.05, 1.5, 0.6, -0.3);
+  air(TOUCH[3] + 0.9, 1.6, 0.45, 0.35);
+  for (let i = 0; i < 9; i++) {
+    const f = midi([84, 88, 91, 95, 96][i % 5]);
+    put(ring(f, 0.9), TOUCH[3] + 0.35 + i * 0.21, 0.013, rand() * 1.4 - 0.7, 0.8);
+  }
+  // Like a phone on a table, but the table is a meadow.
   {
+    const long = BUMP - LEAVE[4] + 0.05;
     let [a, b, c] = [0, 0, 0];
-    const long = BOOP - RUMBLE;
     put(
       shape(long, (t) => {
-        const pulse = (0.5 + 0.5 * Math.sin(TAU * PURR * t)) ** 4;
-        a += (noise() - a) * 0.13;
-        b += (a - b) * 0.13;
-        c += (b - c) * 0.008;
-        const near = 0.6 + 0.4 * smooth(REVEAL[0] - RUMBLE, REVEAL[1] - RUMBLE, t);
-        return (
-          ((b - c) * 5.5 * pulse + 0.35 * Math.sin(TAU * PURR * 2 * t) * pulse) *
-          purr(RUMBLE + t) *
-          near
-        );
+        const beat = Math.max(0, Math.sin(TAU * 32 * t)) ** 2;
+        a += (noise() - a) * 0.12;
+        b += (a - b) * 0.12;
+        c += (b - c) * 0.02;
+        const on = Math.min(1, t * 5) * Math.min(1, (long - t) * 8);
+        return ((b - c) * 2.4 * beat + 0.14 * Math.sin(TAU * 128 * t) * beat) * on;
       }),
-      RUMBLE,
-      0.8,
-      0,
+      LEAVE[4],
+      0.5,
+      0.1,
       0.08,
     );
+    air(LEAVE[4], long, 0.5, 0.1, 0.3);
   }
-  put(rushUp(), PAW, 0.3, 0.2, 0.1);
-  function rushUp() {
-    return wind(
-      BOOP - PAW,
-      (u) => 0.06 + 0.2 * u,
-      () => 0.02,
-      (u) => u ** 2 * Math.min(1, (1 - u) * 12),
-    );
+  // Into the fur.
+  put(felt(88, 0.3, 0.04), BUMP - 0.02, 0.5, 0, 0.1);
+  air(BUMP - 0.03, 0.4, 0.4, 0, 0.12);
+  // Little feet in the grass.
+  let before = false;
+  let next = 0;
+  for (let t = 0; t < TOUCH[4]; t += 1 / 240) {
+    const on = hamster(t).run > 0.3;
+    if (on && (!before || t >= next)) {
+      let [a, b] = [0, 0];
+      put(
+        shape(0.06, (x) => {
+          a += (noise() - a) * 0.3;
+          b += (a - b) * 0.06;
+          return (a - b) * Math.sin((Math.PI * x) / 0.06) ** 2;
+        }),
+        t,
+        0.2 + 0.1 * rand(),
+        rand() * 0.6 - 0.3,
+        0.05,
+      );
+      next = t + 0.082;
+    }
+    before = on;
   }
-  // Boop: he is a tuning fork too, the smallest of them all.
-  put(thud(190, 0.1, 0.4), BOOP, 0.32, 0, 0.05);
-  put(ring(4096, 1.9), BOOP + 0.01, 0.12, 0, 0.45);
-  put(ring(2048, 1.2), BOOP + 0.01, 0.05, 0, 0.35);
+  // The purr: both ears hear the same cat, one a hair later, as if she lay right beside you.
+  {
+    const long = SECONDS - PURR;
+    const cat = catPurr(long, 11);
+    const near = shape(long, (t, i) => cat[i] * purr(PURR + t));
+    put(near, PURR, 0.8, -0.25, 0.03);
+    put(near, PURR + 0.0004, 0.8, 0.25, 0.03);
+  }
+  // A paw as a blanket.
+  put(felt(70, 0.35, 0.03), PAW[1] - 0.06, 0.4, 0.1, 0.1);
+  air(PAW[0] + 0.3, 0.7, 0.25, 0.2, 0.1);
 
-  // Music on tiptoe, tuned to the forks (C = 256 Hz). Silence belongs to the last fork.
+  // The bed: slow chords, tuned to the forks (C = 256 Hz), one for every fork, always lower and rounder.
   const tuned = (m) => (midi(m) * 256) / midi(60);
-  const pluck = (m, seconds, bright) => {
-    const f = tuned(m);
-    let a = 0;
-    return shape(seconds, (t) => {
-      const saw = 2 * ((f * t) % 1) - 1 + 0.6 * Math.sin(TAU * f * t);
-      a += (saw - a) * (0.03 + bright * Math.exp(-t * 26));
-      return a * Math.min(1, t * 900) * Math.exp(-t * 10) * Math.min(1, (seconds - t) * 50);
+  const chord = (list, at, seconds, gain) =>
+    list.forEach((m, j) => {
+      for (const side of [-1, 1]) {
+        const f = tuned(m) * (1 + side * 0.0012);
+        put(
+          shape(seconds, (t) => {
+            const swell = Math.min(1, t / 0.9) ** 1.5 * Math.min(1, (seconds - t) / 1.4);
+            return (
+              (Math.sin(TAU * f * t + j) +
+                0.22 * Math.sin(TAU * 2 * f * t) +
+                0.07 * Math.sin(TAU * 3 * f * t)) *
+              swell *
+              (0.85 + 0.15 * Math.sin(TAU * 0.31 * t + j * 1.7))
+            );
+          }),
+          at,
+          gain / list.length,
+          side * (0.3 + 0.12 * j),
+          0.25,
+          bed,
+        );
+      }
     });
-  };
-  const beat = 0.2;
-  const BASS = [48, 0, 55, 0, 52, 0, 55, 0, 53, 0, 57, 0, 55, 0, 59, 0];
-  const TUNE = [0, 76, 0, 79, 0, 0, 77, 76, 0, 81, 0, 79, 0, 0, 74, 71];
-  for (let k = 0; k * beat < 13.3; k++) {
-    const at = k * beat;
-    if (BASS[k % 16]) put(pluck(BASS[k % 16], 0.36, 0.16), at, 0.4, -0.15, 0.12, music);
-    if (TUNE[k % 16]) put(pluck(TUNE[k % 16], 0.24, 0.3), at, 0.2, 0.2, 0.2, music);
+  const BED = [
+    [48, 55, 64, 67, 74],
+    [45, 52, 60, 67, 71],
+    [41, 53, 60, 64, 69],
+    [43, 50, 59, 62, 69],
+    [48, 52, 55, 62, 67],
+  ];
+  TOUCH.forEach((at, i) => {
+    chord(BED[i], at - 0.3, (TOUCH[i + 1] ?? 20) - at + 1.6, 0.17);
+  });
+  chord([36, 48, 55, 64, 67], 19.2, SECONDS - 19.2, 0.17);
+  // A music box that gets slower and slower, like he does.
+  const TUNE = [76, 79, 84, 83, 79, 76, 74, 76, 81, 79, 76, 72, 74, 79, 76, 74, 72, 67, 72, 76];
+  let at = 0.9;
+  for (let i = 0; i < TUNE.length; i++) {
+    put(ring(tuned(TUNE[i]), 1.5), at, 0.035, i % 2 ? 0.4 : -0.4, 0.5, bed);
+    put(ring(tuned(TUNE[i] + 12), 0.6), at, 0.008, i % 2 ? 0.4 : -0.4, 0.4, bed);
+    at += 0.62 + 0.032 * i;
   }
   const wet = send.map(hall);
-  // The music bows to every fork.
-  const duck = (t) =>
-    TOUCH.reduce((s, at) => (t >= at ? Math.max(s, Math.exp(-(t - at) * 1.6)) : s), 0);
   return dry.map((side, s) =>
-    side.map((x, i) =>
-      Math.tanh((x + music[s][i] * 0.5 * (1 - 0.72 * duck(i / RATE)) + wet[s][i] * 0.6) * 0.95),
-    ),
+    side.map((x, i) => {
+      const t = i / RATE;
+      const end = 1 - smooth(SECONDS - 0.3, SECONDS, t);
+      return (
+        Math.tanh(
+          (x + bed[s][i] * (1 - 0.45 * smooth(PURR, PURR + 1, t)) + wet[s][i] * 0.5) * 0.62,
+        ) * end
+      );
+    }),
   );
 }

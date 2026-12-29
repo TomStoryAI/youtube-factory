@@ -1,0 +1,12 @@
+{
+  "from": "clean:boom:5.36",
+  "crop": [
+    0,
+    -60,
+    1080
+  ],
+  "words": [
+    "EVERY ONE",
+    "10X BIGGER"
+  ]
+}

@@ -138,8 +138,9 @@ Eingebaut und erlaubt, weil beides über die offizielle Schnittstelle läuft:
   Playlists als Reihen der Startseite. Ohne Startseite landet ein Besucher im Tab „Videos“, also bei den schwächsten langen Filmen.
   Die Startseite muss in Studio unter „Anpassen“, „Tab Übersicht“ einmal eingeschaltet werden (bei Clanker Studio seit 28.12.2026 an).
   Das Profilbild kann nur Studio: `node ../../packages/platforms/tools/channel/youtube-profile.mjs --avatar`.
-- **Vorschaubild:** `work/thumbnail.jpg` (höchstens 2 MB), dann `npm run episode:release -- <id> --thumbnail`. Es gilt für Suche und
-  Vorschläge. Im Shorts-Tab zeigte YouTube danach zunächst weiter ein eigenes Bild aus dem Film (28.12.2026).
+- **Vorschaubild:** `npm run episode:release -- --covers` setzt alle neuen Bilder, sobald YouTube sie übernimmt. Regeln und Ursache der
+  fehlenden Bilder: [Vorschaubilder für Shorts](/vorschaubild.md).
+- **Banner:** Am Computer zeigt YouTube nur den mittleren Streifen (Zeile 508 bis 931 von 1440). Der ganze Kopf muss hinein.
 - **Kanaltext und Suchwörter:** `description` und `keywords` in `channel.json`, dann `npm run episode:release -- --about`.
 - **Ähnliches Video** am Short setzt der Mensch in Studio (Inhalte, Short öffnen, „Ähnliches Video“); die Schnittstelle kann es nicht.
 - **Jeder Clanker-Film geht auf YouTube, TikTok und Instagram** (Anweisung des Menschen, 28.12.2026). Reihenfolge und Regeln:

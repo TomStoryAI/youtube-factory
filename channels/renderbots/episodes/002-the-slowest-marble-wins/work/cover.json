@@ -1,0 +1,13 @@
+{
+  "from": "live:oar2",
+  "crop": [
+    60,
+    385,
+    620
+  ],
+  "words": [
+    "THE SLOWEST",
+    "WINS"
+  ],
+  "shade": 0.35
+}

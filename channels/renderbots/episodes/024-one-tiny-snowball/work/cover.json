@@ -1,0 +1,12 @@
+{
+  "from": "clean:snow:12.7",
+  "crop": [
+    60,
+    60,
+    960
+  ],
+  "words": [
+    "IT CAME",
+    "BACK"
+  ]
+}

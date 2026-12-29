@@ -1,0 +1,12 @@
+{
+  "from": "live:oar1",
+  "crop": [
+    200,
+    385,
+    620
+  ],
+  "words": [
+    "NONE",
+    "SURVIVED"
+  ]
+}

@@ -21,5 +21,5 @@ if (process.argv[2] !== 'sound') {
     { stdio: 'inherit' },
   );
   if (status !== 0) throw new Error('render failed');
-  finish(out, -19);
+  finish(out, -21);
 }

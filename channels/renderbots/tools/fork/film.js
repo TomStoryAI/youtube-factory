@@ -1,30 +1,34 @@
-/** Film 030: a hamster and nine tuning forks, each twice as big. The last one is too low to hear, and still something hums. */
+/** Film 030: a hamster tries to stay awake. Five soft forks, each one octave lower, and then the cat purrs. */
 import * as THREE from 'three';
 import { lens, stage } from '/last/lens.js';
 import { recorder } from '/race/encode.js';
+import { duck } from '/snow/props.js';
 import { sittingCat } from '/table/cat.js';
 import { makeHamster } from '/wheel/hamster.js';
 import {
-  BOOP,
+  awake,
+  BLOWBALLS,
+  BUMP,
   bent,
   CAT,
   CATPLACE,
   camera,
   clamp,
   FORKS,
-  hash,
+  LEAVE,
   lerp,
+  NOD,
   PAW,
-  PURR,
   purr,
-  REVEAL,
-  RUMBLE,
   SECONDS,
+  SHIFT,
   smooth,
+  THINGS,
   TOUCH,
+  tone,
   hamster as walk,
 } from './model.mjs';
-import { COLOURS, fork, pebbles, ripple, seeds, v, world } from './props.js';
+import { COLOURS, dandelions, fork, jelly, ripple, sand, v, water, world } from './props.js';
 
 const [W, H] = [1080, 1920];
 const TAU = Math.PI * 2;
@@ -92,31 +96,23 @@ const fur = ripple(hamster.holder);
 all.add(hamster.holder);
 const cat = sittingCat(SECONDS);
 cat.holder.scale.setScalar(CAT);
+cat.holder.position.set(...CATPLACE);
 all.add(cat.holder);
 
-const stones = pebbles(
-  [5, 6, 7, 8].map((n) => [FORKS[n].spot[0], FORKS[n].spot[2], n]),
-  46,
-);
-all.add(stones.o);
-const SEEDS = 9;
-const food = seeds(SEEDS);
-all.add(food);
+const bowl = water();
+const plate = sand();
+const pudding = jelly();
+[bowl, plate, pudding].forEach((o, i) => {
+  o.g.position.set(...THINGS[i].at);
+  all.add(o.g);
+});
+const boat = duck();
+boat.scale.setScalar(0.3);
+bowl.g.add(boat);
+const blow = dandelions(BLOWBALLS);
+all.add(blow.g);
 const helper = new THREE.Object3D();
-
-/** How strongly a fork shakes him now: which one, how long ago, how much. */
-function shaken(t) {
-  let n = 0;
-  TOUCH.forEach((at, i) => {
-    if (t >= at) n = i;
-  });
-  const d = t - TOUCH[n];
-  const k =
-    d < 0 || n === 8
-      ? 0
-      : Math.min(1, d * 40) * Math.exp(-d * (2.6 - 0.12 * n)) * (1 - smooth(0.8, 1.15, d));
-  return { n, d, k };
-}
+const UP = v(0, 1, 0);
 
 function place(t) {
   const c = camera(t);
@@ -129,176 +125,176 @@ function place(t) {
   row.forEach((o, i) => {
     o.morphTargetInfluences[0] = bent(FORKS[i], t);
   });
-
   const h = walk(t);
-  const { n, d, k } = shaken(t);
+  const n = h.i;
+  const d = t - TOUCH[n];
+  const k = tone(n, t);
   const hum = purr(t);
-  const rung = t >= BOOP ? Math.exp(-(t - BOOP) * 1.1) * Math.min(1, (t - BOOP) * 60) : 0;
-  const f = FORKS[n].hertz;
-  const low = n / 7;
-  // Rings in the coat: short and quick for the high ones, long and slow for the low ones.
-  const amp = lerp(0.006, 0.05, low ** 1.3);
+  const tired = 1 - awake(t);
+  const buzz = (m, q) => Math.sin(TAU * q * t + m * 2.1);
+
+  // Water: rings run outwards, then the star of a singing bowl stands in them.
+  const w = Math.max(0, t - TOUCH[0]);
+  bowl.wave.value.set(0.02 * tone(0, t), w, w * 0.8, 0.026 * smooth(0.5, 1.5, w) * tone(0, t));
+  boat.position.set(
+    -0.5 + 0.03 * Math.sin(w * 1.3),
+    bowl.level - 0.045 + 0.02 * tone(0, t) * Math.sin(w * 7),
+    0.3 + 0.03 * Math.cos(w * 1.1),
+  );
+  boat.rotation.set(
+    0.07 * tone(0, t) * Math.sin(w * 6),
+    0.5 + 0.5 * w * 0.5,
+    0.06 * tone(0, t) * Math.sin(w * 7 + 1),
+  );
+  // Sand: grain by grain into the first pattern, then into the second.
+  plate.go.value.set(clamp((t - TOUCH[1] - 0.08) / 1.15), clamp((t - SHIFT) / 1.35), tone(1, t), t);
+  // Jelly: swings slower than it sounds, or nobody could see it.
+  const j = t - TOUCH[2];
+  const swing = j < 0 ? 0 : Math.min(1, j * 14) * Math.exp(-j * 0.75);
+  pudding.bend.value.set(
+    0.24 * swing * Math.sin(j * TAU * 2.3),
+    0.12 * swing * Math.sin(j * TAU * 2.3 + 1.3),
+    0.12 * swing * Math.sin(j * TAU * 4.6 + 0.6),
+    swing * Math.sin(j * 60),
+  );
+
+  // Fluff: every hair stands up softly and lies down again.
+  const e = t - TOUCH[3];
+  const fluffy =
+    n === 3 && e > 0
+      ? smooth(0, 0.35, e) *
+        (1 + 0.06 * Math.sin(e * 9) * Math.exp(-e)) *
+        (1 - smooth(1.75, 2.45, e))
+      : 0;
   fur.wave.value.set(
-    k * amp + hum * 0.03 + rung * 0.014,
-    lerp(60, 9, low ** 0.6),
-    (k ? f * d : PURR * t) * TAU,
+    k * lerp(0.004, 0.016, n / 4) + hum * 0.007,
+    lerp(46, 12, n / 4),
+    (hum ? 27 * t : (FORKS[n].hertz / 2 ** Math.max(0, 5 - n)) * Math.max(0, d)) * TAU,
     0,
   );
-  // At 128 Hz every hair stands on end.
-  const fluffy =
-    n === 5
-      ? (smooth(0, 0.1, d) + 0.25 * Math.sin(d * 34) * Math.exp(-d * 7)) * (1 - smooth(1.2, 1.5, d))
-      : 0;
-  const proud =
-    smooth(RUMBLE + 0.3, RUMBLE + 0.9, t) * (1 - smooth(REVEAL[1] + 0.05, REVEAL[1] + 0.2, t));
-  fur.hair.value = 1 + 3.6 * fluffy + 0.5 * proud;
-  fur.face.value = 1 + 0.9 * fluffy + 0.3 * proud;
+  fur.hair.value = 1 + 2.3 * fluffy;
+  fur.face.value = 1 + 0.8 * fluffy;
 
-  const buzz = (m, q) => Math.sin(TAU * q * t + m * 2.1);
-  // 256 Hz: his belly is a jelly. 64 Hz: the ground throws him up. 32 Hz: he slides away like a phone on a table.
-  const jelly =
-    n === 4 ? 0.2 * Math.exp(-d * 2.2) * Math.sin(d * TAU * 5) * (1 - smooth(0.8, 1.0, d)) : 0;
-  // The very first ting makes him jump.
-  const fright = n === 0 && d > 0.05 && d < 0.47;
-  const leap = n === 6 ? (d % 0.4) / 0.4 : fright ? (d - 0.05) / 0.42 : 0;
-  const high = n === 6 && d < 1.2 ? 1.5 - 0.5 * Math.floor(d / 0.4) : fright ? 0.85 : 0;
-  const hop = 4 * high * leap * (1 - leap);
-  const squash = high
-    ? 0.16 * Math.max(0, 1 - Math.min(leap, 1 - leap) * 7) - 0.07 * Math.sin(leap * Math.PI)
-    : 0;
-  const slip = n === 7 ? smooth(0.05, 0.95, d) * (1 - smooth(1.25, 1.6, d)) : 0;
-  const shake = (n >= 3 ? k * lerp(0.012, 0.11, (n - 3) / 4) : k * 0.006) + hum * 0.045;
-  const q = n === 7 ? 32 : n === 6 ? 64 : 47;
+  // His head sinks, he sleeps, he jerks up as if nothing had happened.
+  const nod = smooth(NOD - 1.05, NOD - 0.12, t) * (1 - smooth(NOD - 0.02, NOD + 0.08, t));
+  const start = t > NOD && t < NOD + 0.34 ? (t - NOD) / 0.34 : 0;
+  const wide = smooth(NOD, NOD + 0.06, t) * (1 - smooth(NOD + 0.75, NOD + 1.0, t));
+  const wobble = n === 2 && j > 0 ? 0.085 * swing * Math.sin(j * TAU * 2.3 - 0.5) : 0;
+
+  const melt = n === 4 ? smooth(TOUCH[4] + 0.15, LEAVE[4] + 0.1, t) : 0;
+  const slide = h.slide ?? 0;
+  const bump = t > BUMP ? Math.exp(-(t - BUMP) * 5) * Math.sin((t - BUMP) * 17) : 0;
+  const shake = slide * 0.022 + hum * 0.007 + (n >= 2 ? k * 0.006 : 0);
   hamster.holder.position.set(
-    h.at[0] - slip * 0.5 + shake * buzz(1, q) + rung * 0.05 * buzz(1, 173),
-    hop + shake * 0.6 * Math.abs(buzz(2, q)),
-    h.at[2] + slip * 0.8 + shake * 0.5 * buzz(3, q),
+    h.at[0] + shake * buzz(1, 32),
+    4 * 0.32 * start * (1 - start) + shake * 0.5 * Math.abs(buzz(2, 32)),
+    h.at[2] + shake * 0.5 * buzz(3, 32) - 0.06 * bump,
   );
-  hamster.holder.rotation.y = h.yaw + (n === 7 ? -slip * TAU + k * 0.2 * buzz(5, 9) : 0);
-  hamster.holder.rotation.z = high
-    ? 0.22 * Math.sin(leap * TAU) * (Math.floor(d / 0.4) % 2 ? -1 : 1)
-    : 0;
+  hamster.holder.rotation.set(0, h.yaw, wobble * 1.3);
   const press = h.lean ?? 0;
-  const thin = 1 + rung * 0.06 * buzz(4, 173);
+  const breath = 0.018 * melt * Math.sin((t - BUMP) * TAU * 0.42);
   hamster.holder.scale.set(
-    SIZE * (1 + 0.07 * shake * 8 * buzz(6, q) + 0.13 * fluffy + 0.6 * squash - 0.7 * jelly) * thin,
-    (SIZE * (1 - 0.05 * press + 0.1 * fluffy - squash + jelly)) / thin,
-    SIZE * (1 + 0.1 * fluffy + 0.6 * squash - 0.7 * jelly),
+    SIZE * (1 + 0.1 * fluffy + 0.1 * melt - wobble * 0.5 + 0.05 * bump),
+    SIZE * (1 - 0.04 * press + 0.08 * fluffy - 0.17 * melt + wobble * 0.7 + breath - 0.04 * bump),
+    SIZE * (1 + 0.08 * fluffy + 0.07 * melt - 0.06 * bump),
   );
-  const blink = (at) => 1 - Math.min(1, Math.abs(t - at) / 0.07);
-  const seen = smooth(REVEAL[1] + 0.05, REVEAL[1] + 0.35, t);
-  const wonder = smooth(15.05, 15.3, t) * (1 - smooth(15.75, 15.95, t));
+  const blink = (at, long = 0.09) => 1 - Math.min(1, Math.abs(t - at) / long);
+  const sleepy = clamp(tired * 0.95) * (press > 0 ? 0.6 : 1);
   const shut = Math.max(
-    0.9 * clamp(press * 1.5 - 0.5) * (t > 1 && t < 13 ? 1 : 0),
-    n === 2 ? 0.85 * smooth(0.1, 0.2, d) * (1 - smooth(0.6, 0.75, d)) : 0,
-    proud > 0.5 ? 1 : 0,
-    blink(15.6),
-    blink(REVEAL[1] + 0.75),
-    blink(BOOP),
-    smooth(BOOP + 0.75, BOOP + 0.85, t),
+    sleepy * (1 - wide),
+    nod > 0.55 ? 1 : nod * 1.2,
+    clamp(press * 1.6 - 0.7),
+    fluffy > 0.5 ? 1 : 0,
+    melt > 0.6 ? 1 : 0,
+    blink(2.4, 0.16),
+    blink(5.9, 0.2),
+    blink(NOD + 0.5, 0.06),
   );
-  // Between two touches he looks at us, then up at the next one.
-  const after = h.run ? 0 : smooth(0.15, 0.4, d) * (n < 8 ? 1 : 0);
-  let turn = [lerp(-0.1, -0.62, after) * (h.run ? 0.2 : 1), lerp(-0.12 * press, 0.06, after)];
-  if (n === 8) {
-    const up = smooth(13.8, 14.1, t) * (1 - smooth(14.8, 15.1, t));
-    turn = [lerp(-0.25, -0.75, wonder), 0.55 * up + 0.05 * wonder];
-    const front = smooth(15.75, 16.2, t);
-    turn = [lerp(turn[0], -0.15, front), lerp(turn[1], 0.12, front)];
-    turn = [
-      lerp(turn[0], -0.85, seen * (1 - smooth(18.9, 19.1, t))),
-      lerp(turn[1], 0.34, seen * (1 - smooth(18.9, 19.1, t))),
-    ];
-    const small = smooth(18.95, 19.15, t);
-    turn = [lerp(turn[0], -0.1, small), lerp(turn[1], 0.02, small)];
-  }
+  // He watches the thing, the head a little heavier every time.
+  const see = h.run || press > 0.4 ? 0 : smooth(0.25, 0.7, d);
+  const front = n < 3 ? see : 0;
+  const turn = [
+    lerp(-0.12, 0.08 + 0.1 * Math.sin(t * 1.1), front) * (n === 3 ? 0.4 : 1),
+    lerp(-0.05 - 0.1 * press, -0.27 + 0.1 * tired, front) -
+      0.42 * nod +
+      0.42 * wide -
+      0.16 * melt +
+      0.12 * fluffy,
+  ];
   hamster.pose({
-    stride: t * 7.5,
-    run: h.run,
+    stride: t * lerp(6.6, 4.8, tired),
+    run: h.run * 0.92,
     turn,
     tilt:
-      0.16 * wonder * Math.sin((t - 15.05) * 6) +
-      0.09 * proud * Math.sin(t * 9) +
-      k * low * 0.08 * buzz(7, 21),
-    shut,
-    puff:
-      (n === 2 ? 1.6 * k * (0.7 + buzz(8, 13)) : 0) +
-      0.9 * fluffy +
-      hum * 0.4 * buzz(9, 27) +
-      0.5 * proud,
+      front * 0.13 * Math.sin(t * 1.9) +
+      0.16 * nod -
+      wobble * 0.9 +
+      0.1 * melt * smooth(BUMP, BUMP + 0.8, t),
+    shut: clamp(shut),
+    puff: 0.5 * fluffy + 0.25 * melt + (n === 2 ? 3.2 * wobble : 0) + 0.12 * hum * buzz(9, 27),
   });
 
-  // Sunflower seeds jump out of his cheeks at 512 Hz.
-  for (let i = 0; i < SEEDS; i++) {
-    const born = TOUCH[3] + 0.06 + i * 0.075;
-    const e = t - born;
-    const s = FORKS[3];
-    const side = i % 2 ? 1 : -1;
-    const a = s.yaw - 0.45 + side * (0.35 + 0.5 * hash(i, 2));
-    const go = [
-      Math.sin(a) * (1.6 + 1.6 * hash(i, 3)),
-      4.2 + 2.4 * hash(i, 4),
-      Math.cos(a) * (1.8 + 1.6 * hash(i, 3)),
-    ];
-    const from = [s.spot[0] + s.n[0] * 1.35, 1.12, s.spot[2] + s.n[1] * 1.35];
-    const land = (go[1] + Math.sqrt(go[1] ** 2 + 2 * 15 * (from[1] - 0.12))) / 15;
-    const u = clamp(e, 0, land);
+  // Blowballs: the tone comes, and the seeds let go one after the other.
+  blow.list.forEach((s, i) => {
+    const off = TOUCH[3] + 0.12 + 1.5 * s.q ** 1.3 + 0.12 * s.k;
+    const u = Math.max(0, t - off);
+    const free = s.p > 0.16 ? u : 0;
+    const go = 1 - Math.exp(-free * 1.6);
+    const dir = s.dir;
     helper.position.set(
-      from[0] + go[0] * u,
-      from[1] + go[1] * u - 7.5 * u * u,
-      from[2] + go[2] * u,
+      s.head.x +
+        dir.x * (0.06 + 0.5 * go) -
+        0.34 * free * go +
+        0.16 * Math.sin(free * 1.7 + s.p * 6) * go,
+      s.head.y + dir.y * (0.06 + 0.3 * go) + 0.62 * free * go * (0.7 + 0.6 * s.p),
+      s.head.z +
+        dir.z * (0.06 + 0.5 * go) -
+        0.3 * free * go +
+        0.14 * Math.cos(free * 1.4 + s.q * 6) * go,
     );
-    const w = u * (9 + 8 * hash(i, 5));
-    helper.rotation.set(e > land ? Math.PI / 2 : w, 0.4 * i, w * 0.6);
-    helper.scale.setScalar(e > 0 ? 1 : 0);
+    helper.quaternion.setFromUnitVectors(
+      UP,
+      dir
+        .clone()
+        .lerp(v(0.35 * Math.sin(free * 1.3 + s.p * 9), 1, 0.3 * Math.cos(free + s.q * 9)), go)
+        .normalize(),
+    );
+    helper.scale.setScalar(t > TOUCH[3] + 5 ? 0 : 0.82);
     helper.updateMatrix();
-    food.setMatrixAt(i, helper.matrix);
-  }
-  food.instanceMatrix.needsUpdate = true;
-  // Pebbles dance when it gets low.
-  stones.list.forEach((s, i) => {
-    const mine = s.n === 8 ? hum : n === s.n ? k : 0;
-    const beat = s.n === 6 ? 3.1 : s.n === 5 ? 4.2 : 3.6;
-    const jump = mine * (0.25 + 0.5 * s.q) * Math.abs(Math.sin((t * beat + s.q * 3) * Math.PI));
-    helper.position.set(s.x, s.s * 0.4 + jump, s.z);
-    helper.rotation.set(mine * 3 * Math.sin(t * 9 + i), s.q * 6, 0);
-    helper.scale.setScalar(s.s);
-    helper.updateMatrix();
-    stones.o.setMatrixAt(i, helper.matrix);
+    blow.o.setMatrixAt(i, helper.matrix);
   });
-  stones.o.instanceMatrix.needsUpdate = true;
+  blow.o.instanceMatrix.needsUpdate = true;
 
-  // The cat slips in behind him while he is busy being proud.
-  cat.holder.visible = t > 16.1;
-  const come = smooth(16.15, 16.95, t);
-  cat.holder.position.set(CATPLACE[0] - 16 * (1 - come), 0, CATPLACE[2]);
-  const reach = smooth(PAW, BOOP - 0.18, t);
-  const tap = smooth(BOOP - 0.18, BOOP, t) - 0.85 * smooth(BOOP + 0.06, BOOP + 0.4, t);
-  const at = [0.24, 0.08, 0.02].map((x, i) =>
-    lerp(lerp(x, [-0.22, 0.95, 0.18][i], reach), [-0.32, 0.53, 0.2][i], clamp(tap)),
-  );
+  // The cat: she only looks down, then puts her paw over him.
+  const lay = smooth(PAW[0], PAW[1], t);
+  const arc = 4 * lay * (1 - lay);
   cat.pose({
-    at,
-    press: clamp(tap),
-    look: [0.0, lerp(-0.2, -0.36, smooth(REVEAL[1], REVEAL[1] + 0.4, t))],
-    tilt: 0.05 * Math.sin(t * 1.4),
-    lid: lerp(0.44, 0.26, smooth(18.8, 19.2, t)) + 0.4 * blink(19.4),
-    sly: 0.18,
+    // Up beside him, over, and down.
+    at: [
+      lerp(0.24, -0.13, smooth(0.3, 0.85, lay)),
+      lerp(0.08, 0.514, smooth(0, 0.55, lay)) + 0.22 * arc,
+      lerp(0.04, 0.0, lay) + 0.03 * arc,
+    ],
+    press: lay * 0.9,
+    look: [
+      lerp(0.05, -0.08, smooth(BUMP, BUMP + 0.9, t)),
+      lerp(-0.02, -0.42, smooth(BUMP + 0.1, BUMP + 1.0, t)),
+    ],
+    tilt: 0.05 * Math.sin(t * 0.9) - 0.06 * smooth(19, 20, t),
+    // Never quite shut: her lids are half balls and would look like oranges.
+    lid: lerp(0.42, 0.5, smooth(20.1, 21.4, t)),
+    sly: 0.06,
     t,
-    bob: hum * 0.006 * buzz(3, PURR),
+    bob: hum * 0.0018 * buzz(3, 27),
   });
 
-  const jolt = (n >= 6 ? k * 0.02 : 0) + hum * 0.012;
-  const from = v(...c.off).add(v(jolt * buzz(1, 21), jolt * buzz(2, 26), 0));
-  const look = v(...c.look).add(v(jolt * buzz(3, 23), jolt * buzz(4, 19), 0));
-  const wide = c.zoom > 3 || (t > 13.95 && t < 15.4);
+  const jolt = hum * 0.0015;
+  const low = c.off[1] > 2.9;
   return {
-    from,
-    look,
-    focus: v(0, 1, 0.3 * z),
-    open: wide
-      ? 0.004
-      : lerp(0.07, 0.16, smooth(15.6, 16.2, t) * (1 - smooth(REVEAL[0], REVEAL[1], t))),
+    from: v(...c.off).add(v(jolt * buzz(1, 21), jolt * buzz(2, 26), 0)),
+    look: v(...c.look),
+    focus: v(0, 0.8 * z, (low ? 1.6 : 0.7) * z),
+    open: c.zoom > 1.35 ? 0.02 : 0.06,
     fov: c.fov,
   };
 }
@@ -339,52 +335,110 @@ function text(words, x, y, size, fill, { pop = 0, alpha = 1, turn = 0 } = {}) {
   g.fillText(words, 0, 0);
   g.restore();
 }
-const pop = (t, at) => 0.3 * Math.exp(-Math.max(0, t - at) * 10);
+const pop = (t, at) => 0.16 * Math.exp(-Math.max(0, t - at) * 7);
+const fade = (a, b, t) => smooth(a, a + 0.25, t) * (1 - smooth(b - 0.25, b, t));
+
+/** The meter: from green to a sleepy violet. */
+function meter(t) {
+  if (window.wordless) return;
+  const left = awake(t);
+  const [x, y, w, h] = [190, 372, 700, 62];
+  const c = new THREE.Color().setHSL(lerp(0.72, 0.34, left), 0.75, 0.58);
+  g.save();
+  g.lineJoin = 'round';
+  g.fillStyle = 'rgba(27,20,32,.78)';
+  g.beginPath();
+  g.roundRect(x - 12, y - 12, w + 24, h + 24, 43);
+  g.fill();
+  g.fillStyle = `#${c.getHexString(THREE.LinearSRGBColorSpace)}`;
+  if (left > 0.012) {
+    g.beginPath();
+    g.roundRect(x, y, Math.max(h, w * left), h, 31);
+    g.fill();
+  }
+  g.fillStyle = '#ffffff';
+  g.textBaseline = 'middle';
+  g.font = '900 40px "Arial Black", Arial';
+  g.textAlign = 'left';
+  g.fillText('AWAKE', x + 28, y + h / 2 + 3);
+  g.textAlign = 'right';
+  g.fillText(`${Math.round(left * 100)} %`, x + w - 26, y + h / 2 + 3);
+  g.restore();
+}
+
 function picture(t) {
   drawAll(t);
   g.drawImage(renderer.domElement, 0, 0);
-  const title = 1 - smooth(1.4, 1.58, t);
-  text('EVERY FORK IS', W / 2, 160, 88, '#ffffff', { alpha: title });
-  text('2X BIGGER', W / 2, 268, 124, '#ffd23c', { alpha: title });
-  let n = 0;
+  const title = 1 - smooth(1.9, 2.15, t);
+  text('TRY TO', W / 2, 150, 92, '#ffffff', { alpha: title });
+  text('STAY AWAKE', W / 2, 262, 132, '#ffe08a', { alpha: title });
   TOUCH.forEach((at, i) => {
-    if (t >= at) n = i;
+    const from = i ? at : 2.15;
+    const to = i < 4 ? LEAVE[i] + 0.2 : BUMP;
+    if (t < from || t > to) return;
+    text(`${FORKS[i].hertz} HZ`, W / 2, 226, 150, COLOURS[i], {
+      pop: pop(t, from),
+      alpha: fade(from - 0.2, to, t),
+    });
   });
-  const d = t - TOUCH[n];
-  const wobble = Math.sin(t * 160) * 0.02 * Math.exp(-Math.max(0, d) * 3);
-  if (n > 0 && t < RUMBLE + 0.35)
-    text(`${FORKS[n].hertz} HZ`, W / 2, 250, 156, COLOURS[n], {
-      pop: pop(t, TOUCH[n]),
-      turn: wobble,
+  if (t > 18.1)
+    text('CAT: 27 HZ', W / 2, 226, 138, '#ffb45c', { pop: pop(t, 18.1), alpha: fade(18, 21.1, t) });
+  if (t > 21.1) text('ARE YOU STILL', W / 2, 150, 84, '#ffffff', { alpha: smooth(21.1, 21.35, t) });
+  if (t > 21.1)
+    text('AWAKE?', W / 2, 258, 140, '#ffe08a', {
+      alpha: smooth(21.1, 21.35, t),
+      pop: pop(t, 21.1),
     });
-  if (t > 14.35 && t < 15.3) {
-    text('TOO LOW', W / 2, 1290, 124, '#ffffff', { pop: pop(t, 14.35) });
-    text('TO HEAR', W / 2, 1420, 124, '#ffffff', { pop: pop(t, 14.35) });
-  }
-  if (t > RUMBLE + 0.5 && t < REVEAL[1])
-    text('27 HZ ???', W / 2, 250, 150, '#ffffff', {
-      pop: pop(t, RUMBLE + 0.5),
-      turn: 0.014 * Math.sin(t * 150),
-    });
-  if (t >= REVEAL[1] && t < PAW + 0.1)
-    text('PURRRRR', W / 2, 170, 170, '#ff8a1c', {
-      pop: pop(t, REVEAL[1]),
-      turn: 0.022 * Math.sin(t * 150),
-    });
-  if (t > BOOP) {
-    text('4096 HZ', W / 2, 250, 156, COLOURS[0], {
-      pop: pop(t, BOOP),
-      turn: Math.sin(t * 160) * 0.02 * Math.exp(-(t - BOOP) * 3),
+  meter(t);
+  // Zzz, on the clock of his breath.
+  for (let i = 0; i < 5; i++) {
+    const u = (t - (18.3 + i * 0.95)) / 2.1;
+    if (u <= 0 || u >= 1) continue;
+    text('Z', 800 + 110 * u + 26 * Math.sin(u * 7 + i), 1290 - 420 * u, 70 + 80 * u, '#c9bbff', {
+      alpha: Math.min(1, u * 5) * (1 - u) ** 0.7,
+      turn: 0.25 * Math.sin(u * 5 + i),
     });
   }
 }
 
+/** How far the cat's legs stay away from him while he glides in and sleeps: 0 = they touch his skin, in units. */
+window.measure = () => {
+  const p = v();
+  const q = v();
+  const out = {};
+  for (let t = 15.7; t < SECONDS; t += 0.05) {
+    place(t);
+    all.updateMatrixWorld(true);
+    const parts = [hamster.holder.children[0], hamster.holder.children[1]];
+    const size = [v(0.43, 0.4, 0.5), v(0.45, 0.41, 0.42)];
+    [cat.sitsOn, cat.strikes].forEach((leg, l) => {
+      let low = 9;
+      leg.traverse((o) => {
+        if (!o.isMesh || o.isInstancedMesh) return;
+        const at = o.geometry.attributes.position;
+        for (let i = 0; i < at.count; i += 5) {
+          p.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld);
+          parts.forEach((part, n) => {
+            q.copy(p);
+            part.worldToLocal(q);
+            const long = q.length();
+            low = Math.min(low, (long - long / q.divide(size[n]).length()) * SIZE);
+          });
+        }
+      });
+      const name = ['standing leg', 'other paw'][l];
+      if (!out[name] || low < out[name][0])
+        out[name] = [Number(low.toFixed(3)), Number(t.toFixed(2))];
+    });
+  }
+  return out;
+};
 window.seconds = SECONDS;
 window.piece = 240;
 window.still = (t) => {
   picture(t);
   return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
-window.thumbnail = () => window.still(18.6);
+window.thumbnail = () => window.still(20.95);
 recorder(canvas, picture);
 window.ready = true;
