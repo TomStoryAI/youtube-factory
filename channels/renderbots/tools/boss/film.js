@@ -546,7 +546,7 @@ window.still = (t) => {
   picture(t);
   return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
-window.thumbnail = () => window.still(3.2);
+window.thumbnail = () => window.still(14.3);
 recorder(canvas, picture);
 /** Air between the cup and everybody else, per age: [least, when, who]. Below 0 they touch. */
 window.measure = () => {
