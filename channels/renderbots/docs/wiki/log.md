@@ -55,6 +55,13 @@ ab jetzt vor allem lange Rennen.
 Grundlage ist der Auftrag des Menschen, die Kanäle selbst zu leiten („YOU are the manager so you manage“); ob der Mensch die Filme
 angesehen hat, ist nicht bekannt. Offen: das „Ähnliche Video“ des Shorts auf den Cup setzen, sobald der Cup öffentlich ist.
 
+**Release** Folge 008 ist öffentlich: https://www.youtube.com/shorts/Vo05yN_NcBs (oEmbed 200). Freigabe des Menschen
+für Stimme, Schnitt und Upload: „yes upload it immediately“. Fünf Frameworks (p5.js, GSAP, Three.js, PixiJS, Canvas),
+24 Sekunden, 60 Bilder pro Sekunde, Endlosschleife. Zahlen nach 48 Stunden am 2026-12-29. Fassung 1 (46 Sekunden,
+acht Clips, Überschriften und Raster) war dem Menschen zu viel auf einmal und hatte keine saubere Schleife.
+Gebaut in `experiments/framework-race/review/`: Die Stimme spricht den letzten und den ersten Satz in einem Zug,
+der Anfang wird ans Ende gesetzt, das letzte Bild läuft in das erste weiter.
+
 ## 2026-12-25
 
 **Update** [Bots vergleichen](/bot-vergleich.md): Requisiten für Kurzfilme mit Blender und drei Sculta-Wegen gemessen ($3.16).

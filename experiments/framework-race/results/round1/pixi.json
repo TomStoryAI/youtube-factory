@@ -1,0 +1,12 @@
+{
+  "id": "pixi",
+  "frames": 600,
+  "bundleMs": 626,
+  "setupMs": 1544,
+  "renderMs": 79766,
+  "msPerFrame": 132.9,
+  "liveFps": 39,
+  "bundleKb": 442,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 36.1
+}

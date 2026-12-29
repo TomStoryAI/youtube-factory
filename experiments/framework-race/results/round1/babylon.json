@@ -1,0 +1,12 @@
+{
+  "id": "babylon",
+  "frames": 600,
+  "bundleMs": 2351,
+  "setupMs": 9845,
+  "renderMs": 87869,
+  "msPerFrame": 146.4,
+  "liveFps": 21,
+  "bundleKb": 7506,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 25.3
+}

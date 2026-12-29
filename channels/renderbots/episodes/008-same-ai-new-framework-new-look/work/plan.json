@@ -1,0 +1,14 @@
+{
+  "id": "008",
+  "title": "Same AI, New Framework, New Look",
+  "slug": "same-ai-new-framework-new-look",
+  "sourceScript": "episodes/008-same-ai-new-framework-new-look/script.md",
+  "script": "episodes/008-same-ai-new-framework-new-look/spoken.md",
+  "targetDuration": 24,
+  "shots": [],
+  "audio": {
+    "vo": "episodes/008-same-ai-new-framework-new-look/work/audio/vo/raw.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/008-same-ai-new-framework-new-look/work/audio/sfx"
+  }
+}

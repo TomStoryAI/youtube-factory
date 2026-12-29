@@ -1,0 +1,10 @@
+import { bundle } from '@remotion/bundler';
+import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
+import { resolve } from 'node:path';
+const [exe, ...times] = process.argv.slice(2);
+const serveUrl = await bundle({ entryPoint: resolve('review/index.tsx'), publicDir: resolve('build/review/public'), symlinkPublicDir: true, outDir: resolve('build/review/bundle') });
+const puppeteerInstance = await openBrowser('chrome', { browserExecutable: resolve(exe) });
+const composition = await selectComposition({ serveUrl, id: 'review', puppeteerInstance });
+for (const [i, t] of times.entries()) await renderStill({ serveUrl, composition, puppeteerInstance, frame: Math.round(t * 60), scale: 0.3, imageFormat: 'jpeg', output: resolve(`build/review/still-${String(i).padStart(2, '0')}.jpg`) });
+await puppeteerInstance.close({ silent: true });
+console.log(composition.durationInFrames);

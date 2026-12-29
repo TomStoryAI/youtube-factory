@@ -1,0 +1,12 @@
+{
+  "id": "p5",
+  "frames": 600,
+  "bundleMs": 274,
+  "setupMs": 4211,
+  "renderMs": 72780,
+  "msPerFrame": 121.3,
+  "liveFps": 88,
+  "bundleKb": 1449,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 40.1
+}

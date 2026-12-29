@@ -1,0 +1,12 @@
+{
+  "id": "glsl",
+  "frames": 600,
+  "bundleMs": 81,
+  "setupMs": 11209,
+  "renderMs": 99284,
+  "msPerFrame": 165.5,
+  "liveFps": 127,
+  "bundleKb": 21,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 21.9
+}

@@ -1,0 +1,12 @@
+{
+  "id": "remotion",
+  "frames": 600,
+  "bundleMs": 5459,
+  "setupMs": 1234,
+  "renderMs": 88549,
+  "msPerFrame": 147.6,
+  "liveFps": null,
+  "bundleKb": 20251,
+  "capture": "remotion renderer",
+  "mp4Mb": 16.2
+}

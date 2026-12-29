@@ -1,0 +1,12 @@
+{
+  "id": "three",
+  "frames": 600,
+  "bundleMs": 476,
+  "setupMs": 927,
+  "renderMs": 112063,
+  "msPerFrame": 186.8,
+  "liveFps": 1,
+  "bundleKb": 631,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 46.2
+}

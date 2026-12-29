@@ -1,0 +1,12 @@
+{
+  "id": "gsap",
+  "frames": 600,
+  "bundleMs": 113,
+  "setupMs": 538,
+  "renderMs": 114446,
+  "msPerFrame": 190.7,
+  "liveFps": 26,
+  "bundleKb": 134,
+  "capture": "page screenshot",
+  "mp4Mb": 16.9
+}

@@ -1,0 +1,12 @@
+{
+  "id": "canvas",
+  "frames": 600,
+  "bundleMs": 89,
+  "setupMs": 292,
+  "renderMs": 133204,
+  "msPerFrame": 222,
+  "liveFps": 48,
+  "bundleKb": 24,
+  "capture": "canvas.toBlob",
+  "mp4Mb": 40.7
+}

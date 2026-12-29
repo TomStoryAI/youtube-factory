@@ -10,7 +10,9 @@ moving. Around them flat, loud number scenes in the same colours.
   means we animated and lit it in Blender. Say so when it matters.
 - **Everything loops.** Clips repeat after one second, 60 pictures. The last shot runs into picture -1 of the first.
 - **Numbers to scale.** Bars and areas come from `src/data/eNNN.ts`, never drawn by feel.
-- No logos of the tested tools, no neon, no purple AI gradients.
+- No logos of the tested tools, no purple AI gradients in our own headlines and boards. Glow and neon colours are
+  welcome when they are part of what the AI made (human, 2026-12-27).
+- 2D worlds are welcome too when the AI built them from code (human, 2026-12-27).
 
 ## Colours and type
 
