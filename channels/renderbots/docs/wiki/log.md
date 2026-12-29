@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Neu** Folge 032 [Schlafende Katzen als Dominosteine](/nap.md) gebaut.
+
 **Update** 029 und 027 öffnen nur noch mit ihrer Zahl statt mit einem Satz; neu hochgeladen, die alten Fassungen sind privat (kjXWkiqGZ08, mKKUnV988eo).
 
 **Release** 030 für den 29.12. um 21:25 Uhr bei YouTube (wgCcWzAeuoA) und TikTok geplant, auf Instagram ist sie schon.

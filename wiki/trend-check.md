@@ -45,3 +45,18 @@ eine Empfehlung geben. Davor kommen die [eigenen Zahlen](eigene-zahlen.md). **Da
 - Es ziehen kurze Clips (18–30 s) mit einem absurden Bild, das man ohne Ton in einer Sekunde versteht,
   und einem Thema, das jeder kennt. Allgemeine Fragen („alle springen gleichzeitig“) bleiben um 1.200 Views.
 - Zahlen: `channels/stupidwhatif/docs/wiki/what-hits.md`.
+
+## Stand 2026-12-29: 3D-Shorts mit Katzen, Größe und Ketten
+
+Stichprobe: 392 Shorts aus 45 Tagen, dazu die Bilder von sieben starken Filmen angesehen. Zahlen sind öffentlich, der Bericht bleibt lokal.
+
+- **Das Thema hebt den Boden, nicht die Garantie:** Der mittlere Film liegt bei 1.300 Views, der mittlere Film mit „Domino“ im Titel bei 15.000. Auch der
+  stärkste Domino-Kanal (6.000 Abos, bester Film 8,7 Mio.) hat Filme mit wenigen tausend. Eine sichere Wette gibt es bei Shorts nicht.
+- **Die Titelfrage trägt eine ganze Reihe:** „When does a star become a saw?“ 73 Mio., sechs weitere Filme desselben Kanals mit ähnlicher Frage ab 1 Mio.; „Can 222 Dominoes Topple a
+  50-Meter Giant?“ 8,7 Mio. Eine Frage, die man mit Ja, Nein oder einer Zahl beantworten kann.
+- **Erstes Bild:** Bei allen sieben ist sofort zu sehen, wem was passiert. Drei (zwei Dominoketten, Stern und Säge) zeigen Anfang und Ziel zusammen. Drei haben gar keinen
+  Text, die anderen vier nur wenige Wörter.
+- **Die Idee allein reicht nicht:** „Pull one loose thread“ (2,8 Mio. in zwei Tagen) ist dieselbe Idee wie unsere Folge 026. Dort zeigt schon das erste Bild eine Hand am
+  Faden des eigenen Ärmels: Man versteht sofort, wem es schadet.
+- **Katzen und eine bekannte Melodie:** „5 Cats Play Ode to Joy (one of them will NOT)“ 4,4 Mio. Eine von vielen macht nicht mit.
+- **Kopien drücken schnell:** Wachsende Dominoketten bis zum Hochhaus oder Mond hatten in dieser Woche ein Dutzend Kanäle. Nur mit einer eigenen Zutat bauen.

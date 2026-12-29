@@ -28,5 +28,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Durch die Erde](fall.md) - Folge 029: Reise mit der Kugel durch sieben Höhlen, echte Physik als Schleife
 * [Stimmgabeln](fork.md) - Folge 030: Hämmerchen, fünf sanfte Gabeln, echtes Schnurren, Schleife mit Grund
 * [Die Katze war immer der Boss](boss.md) - Folge 031: Zeitalter wechseln um eine stille Katze, der Knall ist der Schnitt
+* [Schlafende Katzen als Dominosteine](nap.md) - Folge 032: Reihe aus Katzen, Wiegenlied im Takt der Stöße, Schleife durch das Fell
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

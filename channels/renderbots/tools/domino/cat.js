@@ -62,7 +62,10 @@ export function furry(
         vec3 g = vRoot * dense; float hair = 0.;
         vec3 c0 = floor(g);
         for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){
-          vec3 c = c0 + vec3(x,y,z); float a = h31(c), b = h31(c+17.3), d = h31(c+41.7);
+          vec3 c = c0 + vec3(x,y,z);
+          // Too far away for any hair of this cell, whatever its root and length are.
+          if (length(max(max(c - g, g - c - 1.), 0.)) >= .62*(1. - vShell)) continue;
+          float a = h31(c), b = h31(c+17.3), d = h31(c+41.7);
           float top = .45 + .55*h31(c+7.7);
           float r = .62*(1. - vShell/top);
           if (r > 0. && distance(g, c + vec3(a,b,d)) < r) hair = max(hair, .88 + .24*a);
@@ -145,8 +148,10 @@ export const wet = (more) => {
   return m;
 };
 
-/** The head looks along +z of its own group; its middle is the origin. */
-export function head() {
+/** The head looks along +z of its own group; its middle is the origin. `fine`: how many times finer its hair is, for a giant. `rough`: a lighter one for the background. */
+export function head(fine = 1, rough = false) {
+  const n = rough ? 0.4 : 1;
+  const layers = rough ? 9 : 22;
   const group = new THREE.Group();
   const face = (p) => {
     const muzzle = 1 - mix(0.011, 0.02, Math.hypot(p.x, (p.y + 0.011) * 1.1, (p.z - 0.036) * 0.7));
@@ -164,7 +169,7 @@ export function head() {
       .lerp(WHITE, Math.max(muzzle, blaze * 0.9, mix(0.02, 0.034, -p.y)));
   };
   // One closed shape: a round skull with cheeks, a short muzzle and hollows for the eyes.
-  const skull = new THREE.SphereGeometry(1, 128, 96);
+  const skull = new THREE.SphereGeometry(1, Math.round(128 * n), Math.round(96 * n));
   const at = skull.attributes.position;
   for (let i = 0; i < at.count; i++) {
     const p = v().fromBufferAttribute(at, i);
@@ -179,7 +184,7 @@ export function head() {
     at.setXYZ(i, p.x * 0.043, p.y * 0.036, p.z * 0.036);
   }
   skull.computeVertexNormals();
-  group.add(furry(skull, face, { long: 0.0042, dense: 1500 }));
+  group.add(furry(skull, face, { long: 0.0042 / fine, dense: 1500 * fine, layers }));
   const eyes = [];
   const map = eyeTexture();
   for (const side of [-1, 1]) {
@@ -231,7 +236,7 @@ export function head() {
           pink,
           p.z > 0.0004 && Math.abs(p.x) < 0.0085 * (1 - p.y / 0.03) ? 0.85 : 0,
         ),
-      { long: 0.0026, dense: 1900, layers: 14 },
+      { long: 0.0026 / fine, dense: 1900 * fine, layers: 14 },
     );
     ear.position.set(side * 0.0265, 0.0225, 0.002);
     ear.rotation.set(0.12, side * 0.35, -side * 0.42);

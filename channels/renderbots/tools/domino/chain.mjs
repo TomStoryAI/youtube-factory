@@ -25,24 +25,27 @@ export const bisect = (low, high, good) => {
   return a;
 };
 /** Room between the top edge of a leaning block and the back of the next one; all in the first one's height. */
-const room = (angle, next) => {
+const slab = (angle, next) => {
   const x = Math.sin(angle) - PITCH;
   const y = Math.cos(angle);
   return -x * Math.cos(next) + y * Math.sin(next) - THICK * GROW;
 };
 
-/** hits[i] is the moment domino i is pushed; hits[count + 1] is when the last one lies flat. `stubborn` nearly stays up. */
-export function chain({ count, hits, stubborn }) {
+/**
+ * hits[i] is the moment domino i is pushed; hits[count + 1] is when the last one lies flat. `stubborn` nearly stays up.
+ * Other shapes bring their own `room`, the angle `touch` at which one reaches the next, and `end`, where the last one stops.
+ */
+export function chain({ count, hits, stubborn, room = slab, touch = TOUCH, end = Math.PI / 2 }) {
   /** Angle of a domino that has not reached the next one yet. */
   function falling(i, t) {
     const u = (t - hits[i]) / (hits[i + 1] - hits[i]);
-    if (i === count) return Math.min(1, 0.16 * u + 0.84 * u ** 2.3) * (Math.PI / 2);
-    if (i !== stubborn) return TOUCH * (0.3 * u + 0.7 * u * u);
+    if (i === count) return Math.min(1, 0.16 * u + 0.84 * u ** 2.3) * end;
+    if (i !== stubborn) return touch * (0.3 * u + 0.7 * u * u);
     // It leans to its balance point (8.5 degrees), hangs there, sinks back a little, and goes after all.
     const s = u * 2;
     const lean =
       0.142 * smooth(0, 0.4, s) - 0.045 * smooth(0.4, 0.85, s) + 0.05 * smooth(0.85, 1.35, s);
-    return lean + (TOUCH - 0.147) * Math.max(0, (s - 1.3) / 0.7) ** 2;
+    return lean + (touch - 0.147) * Math.max(0, (s - 1.3) / 0.7) ** 2;
   }
   /** Rocking back, the stubborn one comes to rest on its pusher, which therefore never moves back itself. */
   function pushed(i, angle, t) {

@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Update** [Trend-Check](/trend-check.md): 392 Shorts über Katzen, Größe und Ketten; was sieben starke Filme im ersten Bild zeigen.
+
 **Test** [Geld verdienen](/geld-verdienen.md): Zahl statt Satz im ersten Bild ist nur eine Vermutung; Marken für 029 und 030 stehen vorab fest. Neu: `npm run stay`.
 
 **Creation** [Vorschaubilder für Shorts](/vorschaubild.md): Alle Clanker-Filme haben jetzt ein eigenes Bild; Ursache, Regeln, Befehl `--covers`.
