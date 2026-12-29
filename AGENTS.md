@@ -39,6 +39,7 @@ npm run test           # hook tests + vitest in every workspace
 npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
 npm run animation      # animation engine per channel: table, or -- <channel> <engine> to change it
 npm run loop           # settles the bet of every film and prints the next orders
+npm run stay -- renderbots  # who stayed and who swiped away, read from Studio within hours
 npm run council -- f   # asks Gemini and ChatGPT the question in file f
 npm run dashboard      # local dashboard on http://127.0.0.1:4317 (flags after --)
 ```

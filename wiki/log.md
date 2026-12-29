@@ -2,7 +2,7 @@
 
 ## 2026-12-29
 
-**Regel** [Geld verdienen](/geld-verdienen.md): Im ersten Bild steht eine Zahl, kein Satz; die Wegwisch-Quote gibt es sofort im Studio.
+**Test** [Geld verdienen](/geld-verdienen.md): Zahl statt Satz im ersten Bild ist nur eine Vermutung; Marken für 029 und 030 stehen vorab fest. Neu: `npm run stay`.
 
 **Creation** [Vorschaubilder für Shorts](/vorschaubild.md): Alle Clanker-Filme haben jetzt ein eigenes Bild; Ursache, Regeln, Befehl `--covers`.
 

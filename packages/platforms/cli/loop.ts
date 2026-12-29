@@ -17,11 +17,26 @@ import {
 } from '../manager/loop';
 
 const VIEWS = join(FACTORY_ROOT, '.cache', 'loop', 'views.jsonl');
+const STAY = join(FACTORY_ROOT, '.cache', 'loop', 'stay.jsonl');
+
+/** Newest stay rate per film that `npm run stay` read in Studio. */
+function stayRates(): Map<string, number> {
+  if (!existsSync(STAY)) return new Map();
+  const rows = readFileSync(STAY, 'utf8').split('\n').filter(Boolean);
+  return new Map(
+    rows
+      .map((line) => JSON.parse(line) as { id: string; stayed: number })
+      .map((r) => [r.id, r.stayed]),
+  );
+}
 
 interface Release {
   bet: Bet | null;
   publishAt?: string;
 }
+
+/** Uploads that a newer version took the place of; they are private and nobody can see them. */
+const replaced = new Set<string>();
 
 function releases(root: string): Map<string, Release> {
   const out = new Map<string, Release>();
@@ -30,10 +45,16 @@ function releases(root: string): Map<string, Release> {
   for (const name of readdirSync(dir)) {
     const work = join(dir, name, 'work');
     if (!existsSync(join(work, 'release.json'))) continue;
-    const { videoId, publishAt } = JSON.parse(readFileSync(join(work, 'release.json'), 'utf8')) as {
+    const {
+      videoId,
+      publishAt,
+      replaces = [],
+    } = JSON.parse(readFileSync(join(work, 'release.json'), 'utf8')) as {
       videoId?: string;
       publishAt?: string;
+      replaces?: string[];
     };
+    for (const id of replaces) replaced.add(id);
     const file = join(work, 'bet.json');
     if (videoId)
       out.set(videoId, {
@@ -53,6 +74,7 @@ function main(): void {
   const snapshots = readSnapshots(VIEWS);
   const newest = new Map(snapshots.map((s) => [s.id, s]));
   const saved = savedAnalytics();
+  const stayed = stayRates();
   const details = new Map(
     (saved?.channels ?? []).flatMap((c) => c.videos.map((v) => [v.videoId, v] as const)),
   );
@@ -67,6 +89,7 @@ function main(): void {
       .filter(
         (s) =>
           s.channel === channel.slug &&
+          !replaced.has(s.id) &&
           // Still waiting for its hour: nobody could see it yet.
           Date.parse(s.published) <= now &&
           now - Date.parse(s.published) < Number(values.days) * 86_400_000,
@@ -79,7 +102,7 @@ function main(): void {
           channel: s.channel,
           published: s.published,
           views: s.views,
-          stayed: v?.engagedShare ?? null,
+          stayed: stayed.get(s.id) ?? null,
           watched: v?.metrics?.averageViewPercentage ?? null,
           bet: released.get(s.id)?.bet ?? null,
         };
