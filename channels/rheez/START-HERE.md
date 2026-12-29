@@ -1,0 +1,45 @@
+# Start here: Rheez on another computer
+
+For Claude on the desktop computer. Read this first, then `episodes/000-trailer/trailer.md` and `episodes/000-trailer/real-video.md`.
+Written 2026-12-29, when the work moved from the laptop.
+
+## The job now
+
+Render the trailer as lifelike film with **Wan 2.2 image-to-video on this computer**, free of charge. Start with one test shot and show it to the human.
+
+1. Look at the machine: `nvidia-smi`, memory, free disk space. The laptop had 8 GB on the graphics card and 16 GB of memory. The size of the files below
+   was picked for that. With more memory on the card take larger versions (Q5, Q6, Q8 or fp8) and a larger picture.
+2. Show the human the exact downloads (file, source, size) and wait for a yes. They said they want to try Wan here; the files are not downloaded yet.
+3. Set up ComfyUI in its own folder outside this repo.
+4. Test shot: `episodes/000-trailer/preview/assets/real-calm.jpg`, prompt in `real-video.md`. Compare it with the clip Gemini made from the same picture (in the Gemini account of the human).
+   Second test: `real-raise.jpg`, his shout.
+5. If the human likes it: the short war shots first (`real-armada`, `real-skim`, `real-clash`, `real-panic`), then the rest.
+
+| Download | GB | From |
+|---|---|---|
+| ComfyUI_windows_portable_nvidia.7z (v0.50.0) | 1.97 | github.com/Comfy-Org/ComfyUI |
+| ComfyUI-GGUF (small add-on) | 0 | github.com/city96/ComfyUI-GGUF |
+| Wan2.2-I2V-A14B HighNoise Q4_K_S and LowNoise Q4_K_S | 8.75 each | huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF |
+| Wan2.1_VAE.safetensors | 0.25 | same place, folder VAE |
+| umt5-xxl-encoder-Q4_K_M.gguf | 3.66 | huggingface.co/city96/umt5-xxl-encoder-gguf |
+| the two wan2.2_i2v_A14b 4step LoRAs (high, low) | 0.63 and 0.74 | huggingface.co/lightx2v/Wan2.2-Distill-Loras |
+
+## Where things are
+
+- `trailers/`: all saved trailers, the highest number is the newest.
+- `episodes/000-trailer/preview/`: `trailer-film.mjs` is the cut list with all times, `trailer.html` draws, `trailer-sound.mjs` makes the sound, `assets/` has the pictures and voices.
+- Drawing needs the youtube-factory repo around this folder (`channels/rheez`) with `npm install` in the root of the repo, Node 22 or newer and Chrome. For Wan alone the pictures are enough.
+- Then, inside `episodes/000-trailer`: `node preview/trailer-sound.mjs`, then `node preview/render.mjs film trailer`.
+
+## Rules of the human
+
+- Realistic, like Hollywood, no slop. No spending without a clear yes. Never create voices without a clear yes. Rheez speaks very deep, slow and heavy.
+- Change exactly what they name in the last version and leave the rest. Never restructure on your own.
+- Rheez: low, hunched, sand coloured reptile scales on the arms, messy mane, horn plates, broken fang, orange eyes, scratched bronze armour.
+- The war is morally grey and without Rheez himself: only his ship and once his hand. No humans, no blue aliens, no churches, no medieval things.
+  Warships like Wing Commander: rough, two big, four small, fighter jets.
+- Total calm while he says "Violence.", the beat hits after it. Never music that sounds like Halo.
+- His voice is chosen: `episodes/000-trailer/voice.md`. The trailer sound still has to switch to it.
+- The repo is public: never commit films, raw pictures, voices, tokens or private data. Commit and push only when asked.
+- YouTube name still open: @rheez is taken; free on 2026-12-29: @thedeepgoeson, @theghostofveeman, @violenceisnotadestination, @rheezsaga.
+- Use simple English.

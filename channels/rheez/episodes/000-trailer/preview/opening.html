@@ -1,0 +1,260 @@
+<!doctype html><meta charset="utf-8"><title>Rheez opening</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style><canvas id="out" width="1280" height="720"></canvas>
+<script type="module">
+import { CLAMPS, CROSS, FIRE, FPS, GRAZE, IN, OPEN, OUT, cuts, power, talk, taps } from "/opening-film.mjs";
+const { lengths, lines } = await (await fetch("/talk.json")).json();
+const W = 1280, H = 720, BAR = 88, gl = Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+const out = document.querySelector("#out").getContext("2d");
+const HEAD = `#version 300 es
+precision highp float;
+in vec2 v; out vec4 o;
+uniform sampler2D img, soft, map, plate;
+uniform float t, k, seed, lid; uniform vec4 a, b, e;
+const vec2 R = vec2(1.7778, 1.);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(hash(i),hash(i+vec2(1,0)),q.x),mix(hash(i+vec2(0,1)),hash(i+1.),q.x),q.y);}
+float fbm(vec2 p){float s=0.,m=.5;for(int i=0;i<4;i++){s+=m*noise(p);p=p*2.03+7.1;m*=.5;}return s;}
+vec3 I(vec2 p){return texture(img,p).rgb;}
+vec2 near(){return e.xy+(v-.5)/e.z;}
+/* the camera: looks at point c, zoomed in */
+vec2 view(vec2 c, float zoom){return c+(v-.5)/zoom;}
+vec2 turn(vec2 p, vec2 c, float an){vec2 d=(p-c)*R;return c+vec2(d.x*cos(an)-d.y*sin(an),d.x*sin(an)+d.y*cos(an))/R;}
+vec3 lens(vec2 p, float blur){return mix(I(p),texture(soft,p).rgb,clamp(blur,0.,1.));}
+vec3 dust(vec2 p, float n, float s, vec3 c){vec3 r=vec3(0);for(float i=0.;i<3.;i++){vec2 q=p*R*(n+i*3.)+vec2(t*s*(1.+i*.4),t*s*.6+i*9.);vec2 g=floor(q);float h=hash(g+i*17.);vec2 d=fract(q)-.5-(vec2(hash(g+3.),hash(g+5.))-.5)*.7;r+=c*step(.8,h)*smoothstep(.07,.0,length(d))*(.4+.6*sin(t*1.3+h*40.));}return r;}
+vec3 finish(vec3 c){c=max(c,0.);float top=max(c.r,max(c.g,c.b));c=mix(c,vec3(top),smoothstep(1.,2.6,top)*.75);c=min(c,1.);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.92);c=mix(c,c*c*(3.-2.*c),.35);vec2 d=(v-.5)*vec2(1.1,1.);c*=1.-dot(d,d)*.9;c+=(hash(v*vec2(913.,517.)+seed)-.5)*.034*(1.-l*.6);return c;}
+float D(vec2 p){return texture(map,p).r;}
+/* zoom about a point, then shift near things more than far things */
+vec2 cam(vec2 p, vec2 c, float zoom, vec2 move){p=c+(p-c)/zoom;vec2 q=p;for(int i=0;i<6;i++)q=p-move*(D(q)-.35);return q;}
+float amber(vec3 c){return smoothstep(.22,.5,c.r-c.b)*smoothstep(.62,.92,c.r);}
+float blue(vec3 c){return smoothstep(.1,.34,c.b-c.r)*smoothstep(.35,.7,c.b);}
+float red(vec3 c){return smoothstep(.2,.5,c.r-max(c.g,c.b));}
+float seg(vec2 p, vec2 s, vec2 e){p*=R;s*=R;e*=R;vec2 d=e-s;float h=clamp(dot(p-s,d)/dot(d,d),0.,1.);return length(p-s-d*h);}
+float along(vec2 p, vec2 s, vec2 e){p*=R;s*=R;e*=R;vec2 d=e-s;return dot(p-s,d)/dot(d,d);}
+vec3 stars(vec2 p, vec2 c, float speed){vec3 r=vec3(0);vec2 d=(p-c)*R;float l=length(d),an=atan(d.y,d.x);
+ for(float i=0.;i<3.;i++){vec2 q=p*R*(22.+i*17.);vec2 g=floor(q);float h=hash(g+i*31.);vec2 e=fract(q)-.5-(vec2(hash(g+1.),hash(g+2.))-.5)*.8;r+=vec3(.8,.9,1.)*step(.9,h)*smoothstep(.09-.02*i,.0,length(e))*(h-.88)*8.;}
+ r*=1.-smoothstep(0.,.3,speed);
+ for(float i=0.;i<3.;i++){float n=130.+i*90.;float g=floor(an*n/6.2832);float h=hash(vec2(g,i));float z=fract(h*7.+k*(.6+h)*(.8+i*.4));float w=z*z*1.6;float line=smoothstep(w,w-.02,l)*smoothstep(w-.02-.45*speed*z,w,l);float side=abs(fract(an*n/6.2832)-.5);r+=vec3(.65,.82,1.)*step(.62,h)*line*smoothstep(.45,.1,side)*speed*smoothstep(.04,.25,l);}
+ return r;}
+/* smooth line through nine heights, for the edges of the eyelid */
+float line9(float h[9], float x){float q=clamp(x,0.,1.)*8.;int i=int(min(floor(q),7.));float f=q-float(i);float p0=h[max(i-1,0)],p1=h[i],p2=h[i+1],p3=h[min(i+2,8)];return .5*((2.*p1)+(-p0+p2)*f+(2.*p0-5.*p1+4.*p2-p3)*f*f+(-p0+3.*p1-3.*p2+p3)*f*f*f);}
+`;
+// three fingers, each turning around its own knuckle; b: how far each one is lifted
+const HAND = `
+vec2 fing(vec2 p, vec2 k, float an){return turn(p,k,-an);}
+float on(float m){return smoothstep(.0,.5,m);}
+vec3 hand(vec2 p, float blur){
+  vec3 c=lens(p,blur);vec3 m0=smoothstep(.5,1.,texture(map,p).rgb);
+  float gone=max(max(m0.r*smoothstep(.14,.2,length((p-vec2(.45,.47))*R)),m0.g*smoothstep(.14,.2,length((p-vec2(.35,.41))*R))),m0.b*smoothstep(.14,.2,length((p-vec2(.30,.38))*R)));
+  vec3 below=texture(soft,p+vec2(-.035,.085)).rgb*.13;c=mix(c,below,gone);
+  vec2 s=fing(p,vec2(.30,.38),b.z);c=mix(c,lens(s,blur),on(texture(map,s).b));
+  s=fing(p,vec2(.35,.41),b.y);c=mix(c,lens(s,blur),on(texture(map,s).g));
+  s=fing(p,vec2(.45,.47),b.x);c=mix(c,lens(s,blur),on(texture(map,s).r));return c;}
+`;
+const EYE = `
+    const float U[9]=float[9](.475,.425,.388,.372,.370,.382,.412,.468,.600);const float L[9]=float[9](.487,.575,.628,.664,.677,.675,.668,.662,.645);
+    void main(){vec2 p=view(a.xy,a.z);p.y+=e.x*.004;float x=(p.x-.335)/.33;float in1=smoothstep(-.02,.03,x)*smoothstep(1.02,.97,x);float up=line9(U,x),lo=line9(L,x),cur=mix(up,lo,lid);
+    p.y-=(1.-lid)*0.;float brow=smoothstep(.40,.22,p.y)*smoothstep(.06,.2,p.y);vec2 q=p;q.y-=lid*.012*brow;
+    vec3 c=lens(q,smoothstep(.34,.6,length((p-vec2(.5,.5))*R))*.9);
+    if(in1>0.&&p.y>up-.004&&p.y<lo+.01){
+      // the ball of the eye: looks around, pupil opens and closes
+      vec2 m=vec2(.501,.507),d=(p-m-b.xy)*R;float r=length(d),ir=.150;float old=.049,now=old*b.z;float r2=r<now?r*old/now:mix(old,ir,(r-now)/(ir-now));if(r>=ir)r2=r;vec2 s=m+b.xy*smoothstep(.36,.2,r)*0.+normalize(d+1e-5)*r2/R;
+      if(r>ir)s=mix(m+d/R,p,smoothstep(ir,ir+.09,r));vec3 ball=I(clamp(s,vec2(.33,up*.0+.3),vec2(.68,.7)));
+      float iris=smoothstep(ir+.004,ir-.02,r)*smoothstep(now*.95,now*1.2,r);ball+=vec3(1.,.42,.08)*iris*b.w*(.25+dot(ball,vec3(.5)));ball*=mix(.35,1.,smoothstep(cur-.01,cur+.075,p.y));
+      vec2 w=d/ir;w*=1.+.22*dot(w,w);float ln=w.y+.34*w.x-.12*w.x*w.x,l1=abs(ln+.34),l2=abs(ln+.12),go=smoothstep(e.z,e.z-.25,w.x*.5+.5)*e.y*smoothstep(ir*1.05,ir*.85,r);
+      ball+=(vec3(1.,.42,.1)*(exp(-l1*l1*520.)+exp(-l2*l2*520.))*.6+vec3(1.,.9,.7)*(exp(-l1*l1*9000.)+exp(-l2*l2*9000.)))*go*1.25;
+      // closed skin: the lower lid mirrored, so that it has real folds and a wet edge
+      float h=(cur-p.y);vec3 skin=texture(soft,vec2(p.x,lo+.012+h*.62)).rgb*.35+I(vec2(p.x+.004*sin(p.y*40.),lo+.012+h*.62))*.65;float round_=sin(clamp((p.y-up)/max(cur-up,.001),0.,1.)*3.1416);skin=mix(vec3(dot(skin,vec3(.33))),skin,.55);skin*=mix(.28,.86,round_)*vec3(.98,.9,.82);skin=mix(I(vec2(p.x,up-.012)),skin,smoothstep(.0,.045,p.y-up));
+      skin=mix(skin,vec3(.03,.024,.024),smoothstep(.016,.002,h)*.8);skin+=vec3(.35,.45,.6)*smoothstep(.02,.012,h)*smoothstep(.004,.010,h)*noise(p*vec2(120.,40.))*.35;
+      float closed=smoothstep(-.002,.002,h);vec3 z=mix(ball,skin,closed);c=mix(c,z,in1*smoothstep(up-.004,up+.004,p.y)*smoothstep(lo+.01,lo-.002,p.y));}
+    float near=exp(-length((p-vec2(.5,.5))*R)*2.6);c*=mix(vec3(.30,.35,.44),vec3(1.12,1.,.9),a.w*(.35+.75*near));c+=c*vec3(1.,.45,.15)*e.y*.45*near;o=vec4(finish(c*1.08),1);}`;
+const SHADERS = {
+  planet: `void main(){vec2 v=near();
+    vec2 p=(v-vec2(.6,.2))/a.x+vec2(.6,.2);p.x+=a.x*.02-.02;vec3 c=texture(plate,p).rgb;
+    vec2 m=vec2(.36,.55),s=m+(v-m-a.yz)/a.w;float only=step(0.,s.x)*step(s.x,1.)*step(0.,s.y)*step(s.y,1.);float h=texture(map,s).r*only;
+    vec2 sh=m+(v-m-a.yz-vec2(.05,.14))/a.w;c*=1.-.35*smoothstep(.0,1.,textureLod(map,sh,4.5).r)*step(0.,sh.x)*step(sh.x,1.)*step(0.,sh.y)*step(sh.y,1.);
+    c=mix(c,vec3(.008,.012,.02)+stars(v+.3,vec2(.5),0.),k);vec3 i=I(s)*mix(vec3(1.),vec3(.62,.68,.8),k);i+=vec3(.25,.6,1.)*blue(i)*b.x;i+=vec3(1.,.5,.12)*k*.6*smoothstep(.06,.2,I(s).r-I(s).b)*smoothstep(.06,.03,length((s-vec2(.219,.582))*R));i+=vec3(.2,.5,1.)*texture(soft,s).b*.12*b.x*blue(texture(soft,s).rgb*1.6);
+    c=mix(c,i,h);
+    vec2 n1=vec2(.4,.447),n2=vec2(.456,.497);for(int n=0;n<2;n++){vec2 d=(s-(n==0?n1:n2))*R;d=vec2(d.x*.94+d.y*-.34,d.x*.34+d.y*.94);float fl=smoothstep(.16,.0,d.x)*step(-.005,d.x)*smoothstep(.016*(1.-d.x*4.),.0,abs(d.y+ (noise(vec2(d.x*30.-t*22.,float(n)))-.5)*.006));c+=vec3(1.,.55,.2)*fl*b.y+vec3(1.,.5,.2)*b.y*.25*exp(-length(d)*28.);}
+    c+=vec3(1.,.5,.3)*.05*(1.-k)*smoothstep(.5,0.,abs(p.y-.2-abs(p.x-.8)*.25));
+    o=vec4(finish(c),1);}`,
+  // a: look x, look y, zoom, light; b: fingers; e: focus, wrist
+  claws: `${HAND}void main(){vec2 p=view(a.xy,a.z);p.y+=e.y*.004*smoothstep(.2,.7,p.x);float far=smoothstep(.62,.35,p.y+p.x*.25);vec3 c=hand(p,e.x+far*.25);
+    float edge=smoothstep(.2,.75,texture(soft,p).b*3.2-texture(soft,p).r*1.6);float sweep=smoothstep(.55,.0,abs(p.x+p.y*.35-mix(-.1,.62,a.w)));
+    float key=smoothstep(.1,1.,a.w);c*=mix(vec3(.10,.13,.18),vec3(1.05,1.,.95),key*.75+sweep*.3*a.w)+vec3(.25,.35,.5)*edge*.5;c+=dust(p,9.,.1,vec3(.3,.34,.4))*.35*a.w;o=vec4(finish(c*1.1),1);}`,
+  // the railgun from below; b: how full, flicker, heat, blue
+  charge: `void main(){vec2 p=view(a.xy,a.z);vec3 c=lens(p,a.w*smoothstep(.25,.6,length((p-a.xy)*R)));vec2 s1=vec2(.287,.727),e1=vec2(.876,.238);
+    float w=along(p,s1,e1),d=seg(p,s1,e1),wide=mix(.020,.050,clamp(w,0.,1.));float on=smoothstep(b.x+.015,b.x-.03,w)*smoothstep(-.03,.02,w);float lum=dot(c,vec3(.33));
+    float dark=smoothstep(.15,.05,dot(lens(p,.8),vec3(.33)));float run=.75+.25*noise(vec2(w*26.-t*9.,t*5.));
+    float core=exp(-pow(d/(wide*.55),2.)),glow=exp(-d*d/(wide*wide*3.2));float hot=b.x>.01?1.:0.;
+    c=c*mix(.62,1.,min(1.,b.x*1.2));c+=c*vec3(1.,.46,.14)*on*exp(-d*8.)*3.6*b.y;c+=(vec3(1.,.36,.07)*glow*.55+vec3(1.,.82,.5)*core*.7)*on*mix(.08,1.,dark)*run*b.y;
+    float front=exp(-abs(w-b.x)*34.)*exp(-d*13.)*b.z;c+=vec3(1.,.62,.26)*front*.9;c+=vec3(1.,.4,.1)*.10*on*exp(-d*4.)*b.y;
+    c+=vec3(.25,.6,1.)*blue(c)*b.w;c+=dust(p,8.,.07,vec3(1.,.5,.2))*.25*b.x;o=vec4(finish(c*1.15),1);}`,
+  // the view along both guns; b: how full, beams, flash, scar on the rock; k: seconds since the shot
+  sight: `
+    vec3 gun(vec2 p, vec3 c, vec2 s1, vec2 e1, inout float near){float w=along(p,s1,e1),d=seg(p,s1,e1),wide=mix(.060,.016,clamp(w,0.,1.));float lum=dot(c,vec3(.33));float on=smoothstep(-.02,.05,w)*smoothstep(1.02,.99,w)*smoothstep(b.x+.02,b.x-.05,w);
+      near+=exp(-d*7.)*on;return (vec3(1.,.36,.07)*exp(-d*d/(wide*wide))*.8+vec3(1.,.8,.48)*exp(-d*d/(wide*wide*.16)))*on*mix(.07,1.,smoothstep(.16,.04,lum))*(.8+.2*noise(vec2(w*20.-t*8.,t*6.)));}
+    vec3 beam(vec2 p, vec2 s1, vec2 e1){float w=clamp(along(p,s1,e1),0.,1.),d=seg(p,s1,e1),wide=mix(.0125,.0022,sqrt(w));return (vec3(1.,.38,.08)*exp(-d/(wide*2.6))*.9+vec3(1.,.9,.72)*smoothstep(wide,wide*.35,d)*1.5)*smoothstep(1.,.72,along(p,s1,e1));}
+    void main(){vec2 p=view(a.xy,a.z);p+=a.w*vec2(noise(vec2(t*40.,1.))-.5,noise(vec2(t*37.,7.))-.5)*.006;
+    vec2 rk=vec2(.5,.507);float inrock=smoothstep(.082,.072,length((p-rk)*R));vec2 q=mix(p,turn(p,rk,k*.10),inrock);vec3 c=I(q);
+    float near=0.;vec3 g=gun(p,c,vec2(.02,.79),vec2(.367,.577),near)+gun(p,c,vec2(.98,.79),vec2(.633,.577),near);
+    c*=mix(.72,1.,min(1.,b.x+b.z));c+=c*vec3(1.,.46,.14)*near*mix(3.6,1.3,min(1.,b.z*2.))*b.x;c+=g*min(1.,b.x*1.6);
+    vec2 h1=vec2(.4775,.468),far1=vec2(.545,.420);c+=c*vec3(1.,.55,.22)*b.z*(.55+1.6*smoothstep(.45,.1,p.y));
+    float body=smoothstep(.074,.060,length((p-rk)*R*vec2(1.,1.05)));
+    c+=(beam(p,vec2(.367,.573),far1)+beam(p,vec2(.633,.573),vec2(.455,.592)))*b.y;c+=vec3(1.,.55,.2)*b.y*(exp(-length((p-vec2(.367,.573))*R)*26.)+exp(-length((p-vec2(.633,.573))*R)*26.))*1.4;
+    c+=vec3(1.,.55,.2)*exp(-length((p-h1)*R)*60.)*b.w*1.6;c+=vec3(1.,.42,.1)*body*exp(-length((p-h1)*R)*32.)*b.w*.8;
+    for(float i=0.;i<14.;i++){float an=-2.6+hash(vec2(i,3.))*2.4;vec2 x=h1*R+vec2(cos(an),sin(an))*(1.-exp(-k*1.4))*(.03+.10*hash(vec2(i,8.)));c+=vec3(1.,.6,.28)*smoothstep(.0028,.0,length(p*R-x))*step(.001,k)*max(0.,1.-k*(.35+.4*hash(vec2(i,9.))))*1.3;}
+    o=vec4(finish(c*1.12),1);}`,
+  // the rock; b: beam reach, beam light, scar, -; k: seconds since the hit
+  rock: `void main(){vec2 p=view(a.xy,a.z);vec2 m=vec2(.5,.51);float in1=smoothstep(.46,.44,length((p-m)*R*vec2(1.,1.08)));vec2 q=mix(p,turn(p,m,-k*.022),in1);vec3 c=I(q);float lum=dot(c,vec3(.33));
+    vec2 s1=vec2(-.15,.372),h1=vec2(.462,.206),e1=vec2(1.15,.02),s2=vec2(-.15,1.06),e2=vec2(1.15,.70);
+    float r1=smoothstep(b.x,b.x-.05,along(p,s1,e1)),r2=smoothstep(b.x,b.x-.05,along(p,s2,e2)),d1=seg(p,s1,e1),d2=seg(p,s2,e2);float fl=.94+.06*sin(t*70.);
+    float solid=smoothstep(.02,.07,texture(soft,q).r);
+    c+=c*vec3(1.,.5,.18)*b.y*fl*(r1*exp(-d1*6.)*1.9+r2*exp(-d2*8.)*1.3);
+    vec2 scar=turn(vec2(.462,.212),m,k*.022);vec2 x=(q-vec2(.462,.212))*R;float sd=length(x*vec2(.42,1.));float melt=exp(-sd*34.)*solid;c+=(vec3(1.,.40,.08)*melt*2.2+vec3(1.,.85,.5)*exp(-sd*95.)*solid*1.6)*b.z*(.75+.4*noise(q*vec2(90.,60.)));c+=c*vec3(1.,.45,.15)*exp(-length(x)*7.)*b.z*3.;
+    c+=(vec3(1.,.38,.08)*exp(-d1*52.)*.9+vec3(1.,.92,.75)*smoothstep(.0085,.003,d1)*1.6)*r1*b.y*fl+(vec3(1.,.38,.08)*exp(-d2*52.)*.9+vec3(1.,.92,.75)*smoothstep(.0085,.003,d2)*1.6)*r2*b.y*fl;
+    c+=vec3(1.,.62,.3)*exp(-length((p-h1)*R)*15.)*b.y*r1*1.1;
+    for(float i=0.;i<70.;i++){float u=hash(vec2(i,3.)),sp=hash(vec2(i,8.)),an=-.35-u*2.1;float life=max(0.,k-u*.35);vec2 o1=h1*R+vec2(cos(an),sin(an))*life*(.05+.30*sp)+vec2(life*.05,0.);float big=mix(.0014,.0080,pow(hash(vec2(i,5.)),3.));vec2 z=p*R-o1;z=vec2(z.x*cos(k*3.*u)-z.y*sin(k*3.*u),z.x*sin(k*3.*u)+z.y*cos(k*3.*u));float chip=smoothstep(big,big*.5,max(max(dot(z,vec2(.9,.44)),dot(z,vec2(-.5+u,.95))),max(dot(z,vec2(-.85,-.2-u*.5)),dot(z,vec2(.3-sp*.8,-1.7)))))*step(.001,life);vec3 col=mix(vec3(1.,.62,.28)*1.5,vec3(.34,.31,.28)*(.35+.9*smoothstep(-big,big,-z.x-z.y)),smoothstep(.2,1.4,life+sp*.5));c=mix(c,col,chip);}
+    float puff=smoothstep(.02+k*.09,.0,length((p-h1-vec2(.02*k,-.05*k))*R*vec2(.7,1.2)))*fbm(p*R*9.+vec2(-k*.2,k*.3));c+=vec3(.42,.36,.31)*puff*.55*smoothstep(0.,.2,k)*exp(-k*.8);
+    o=vec4(finish(c*1.15),1);}`,
+  // b: smoke spread, smoke strength, lip, light
+  breath: `void main(){vec2 p=view(a.xy,a.z);
+    vec2 n=(p-vec2(.475,.30))*R;p-=n/R*e.x*.10*smoothstep(.13,.02,length(n));vec2 k=(p-vec2(.60,.49))*R;p.y+=b.z*.020*smoothstep(.2,.03,length(k*vec2(.7,1.3)))*smoothstep(.60,.54,p.y);
+    // lower jaw drops a little around the corner of the mouth
+    float fall=smoothstep(.60,.655,p.y-.05*smoothstep(.5,.72,p.x))*smoothstep(.77,.62,p.x);p=mix(p,turn(p,vec2(.76,.60),e.y*.05),fall);
+    p.x+=(noise(p*vec2(8.,26.)+vec2(t*.6,0.))-.5)*.004*smoothstep(.8,.95,p.x);
+    vec3 c=lens(p,smoothstep(.62,.95,p.x)*.9);float nose=p.y<.27?mix(.47,.383,p.y/.27):p.y<.5?mix(.383,.42,(p.y-.27)/.23):p.y<.62?.43:.44;float air=smoothstep(nose+.004,nose-.022,p.x);
+    float lum=dot(c,vec3(.33));c=mix(c,vec3(.006,.008,.011)+max(vec3(0.),c-.34)*1.3,air);
+    c*=mix(vec3(.16,.21,.3),vec3(1.),b.w);
+    vec2 from=vec2(.42,.36);vec2 q=(p-from)*R;q.x=-q.x;float grow=.16+b.x*.95;vec2 w=vec2(fbm(p*vec2(7.,9.)/grow+vec2(t*.5,t*.12)),fbm(p*vec2(7.,9.)/grow+vec2(5.,-t*.25)))-.47;
+    vec2 g=from+(p-from+vec2(.10*b.x*b.x,-.03*b.x)*step(1.,b.x)*0.+w*vec2(.05,.09)*(.4+b.x))/grow;float edge=g.y<.27?.36:g.y<.5?mix(.36,.39,(g.y-.27)/.23):.40;
+    float real=max(0.,dot(texture(img,g).rgb,vec3(.33))-.035)*smoothstep(edge+.01,edge-.03,g.x)*smoothstep(.0,.05,g.x)*smoothstep(.1,.16,g.y)*smoothstep(.73,.62,g.y);
+    float puff=smoothstep(.0,.05,q.x)*smoothstep(.16*grow+.03,.0,abs(q.y-.02)+q.x*.12)*smoothstep(.34*grow,.0,q.x)*fbm(p*22.+vec2(t*3.,0.))*.30;
+    c+=vec3(.72,.85,1.)*(real*1.9+puff)*b.y*air;o=vec4(finish(c*1.1),1);}`,
+  // b: look x, look y, pupil, glow
+  eye: EYE,
+  mirror: EYE,
+  // a.w: key light; b: four groups of threads; e: breath, jaw, eyes, fade
+  face: `void main(){vec2 p=view(a.xy,a.z);vec2 ch=vec2(.5,.95);float low=smoothstep(.55,.95,p.y);p.y+=e.x*.010*low;p.x=mix(p.x,.5+(p.x-.5)/(1.+e.x*.014),low);p.y+=e.x*.0035*(1.-low);
+    float hair=smoothstep(.10,.17,length((p-vec2(.5,.46))*R*vec2(1.,.8)))*smoothstep(.44,.3,length((p-vec2(.5,.42))*R*vec2(1.,.8)));p.x+=(noise(p*vec2(10.,24.)+vec2(t*.45,t*.2))-.5)*.0045*hair;p.y+=(noise(p*vec2(20.,12.)+vec2(9.,t*.4))-.5)*.003*hair;
+    float fall=smoothstep(.695,.72,p.y)*smoothstep(.09,.05,abs(p.x-.5))*smoothstep(.93,.8,p.y);vec2 q=p;q.y-=e.y*.014*fall;
+    vec3 c=I(q);
+    vec2 e1=(p-vec2(.4405,.4345))*R/vec2(.031,.021),e2=(p-vec2(.5605,.4355))*R/vec2(.033,.021);
+    c=mix(c,I(p+vec2(-.004,-.036))*.5,smoothstep(1.,.82,length(e1))*smoothstep(.14,-.06,e1.y-(-1.+2.1*lid)));c=mix(c,I(p+vec2(.004,-.036))*.5,smoothstep(1.,.82,length(e2))*smoothstep(.14,-.06,e2.y-(-1.+2.1*lid)));
+    float lum=dot(c,vec3(.33));float wire=smoothstep(.16,.36,c.r-c.b)*smoothstep(.62,.85,c.r)*smoothstep(.17,.24,length((p-vec2(.5,.52))*R))*smoothstep(.49,.46,p.y);
+    float g1=smoothstep(.29,.25,p.x),g2=smoothstep(.25,.27,p.x)*smoothstep(.36,.33,p.x),g3=smoothstep(.33,.36,p.x)*smoothstep(.5,.48,p.x),g4=smoothstep(.55,.58,p.x);float on=g1*b.x+g2*b.y+g3*b.z+g4*b.w;
+    vec3 warm=vec3(1.,.5,.18)*lum*(b.x*1.2*exp(-length((p-vec2(.2,.28))*R)*5.)+b.y*1.1*exp(-length((p-vec2(.29,.32))*R)*5.)+b.z*1.1*exp(-length((p-vec2(.395,.33))*R)*5.)+b.w*1.2*exp(-length((p-vec2(.625,.35))*R)*5.));
+    vec3 rim=vec3(.35,.5,.75)*lum*smoothstep(.55,.2,p.x)*.45;
+    float gk=k;vec3 kl=c*(vec3(1.02,.96,.88)*a.w*(.16+.74*smoothstep(.55,.05,length((p-vec2(.5,.48))*R))))*smoothstep(1.05,.62,p.y);
+    vec3 r=c*.018+c*vec3(1.15,.62,.30)*gk*(.18+.95*smoothstep(.62,.08,length((p-vec2(.47,.56))*R)))+rim*(.35+.65*b.x)+warm*.55+kl;r=mix(r,c*(.05+on*1.5),wire);r+=vec3(1.,.45,.12)*texture(soft,p).r*wire*.6*on;
+    float eye=max(smoothstep(1.,.7,length(e1)),smoothstep(1.,.7,length(e2)))*smoothstep(-.06,.14,min(length(e1)<1.?e1.y:9.,length(e2)<1.?e2.y:9.)-(-1.+2.1*lid));
+    float amber=smoothstep(.08,.25,c.r-c.b);r=mix(r,c*(.25+e.z*1.35)+vec3(1.,.4,.06)*amber*e.z*.35,eye*max(e.z,.0));
+    r+=dust(p,7.,.08,vec3(.5,.32,.16))*.3*(b.x+b.w)*.5;o=vec4(finish(r*1.12*e.w),1);}`,
+};
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const vert = compile(gl.VERTEX_SHADER, `#version 300 es
+out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`);
+const programs = {};
+for (const [name, src] of Object.entries(SHADERS)) {
+  const p = gl.createProgram(); gl.attachShader(p, vert);
+  try { gl.attachShader(p, compile(gl.FRAGMENT_SHADER, HEAD + src)); } catch (e) { throw new Error(`${name}: ${e.message}`); }
+  gl.linkProgram(p); programs[name] = { p, u: (n) => gl.getUniformLocation(p, n) };
+}
+const picture = async (file) => { const i = new Image(); i.src = `/assets/${file}.jpg`; await i.decode(); return i; };
+const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+const texture = (source) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); return x; };
+const blurred = (img, px) => { const c = sheet(960, 540), x = c.getContext("2d"); x.filter = `blur(${px}px)`; x.drawImage(img, 0, 0, 960, 540); return c; };
+// the outline of every finger in percent of the picture
+const FINGERS = [
+  ["#f00", [[25.5, 81.5], [26, 76], [27.6, 70], [30, 64.4], [31.3, 60], [34, 54.5], [36.5, 50], [39.2, 46], [41.8, 42], [45, 40.5], [49, 44], [49.5, 50], [47.8, 55], [46.4, 58.8], [44, 63], [41, 69], [39.8, 73], [37.4, 77.2], [34.5, 79.8], [31, 80.2], [29, 79.6], [27, 81.6]]],
+  ["#0f0", [[14.9, 74.8], [15.6, 70], [17.8, 64], [20.3, 58], [21, 55.4], [23.8, 50], [27.8, 45], [30.4, 39], [33.6, 34], [37.5, 33.5], [40, 40], [39.4, 46], [36.5, 50], [34, 54.5], [31.3, 60], [29.6, 63], [28.4, 66], [26.8, 70.4], [24, 74.3], [20.6, 73.6], [18.6, 71.4], [16.6, 74.4]]],
+  ["#00f", [[12.3, 67], [13, 61.6], [15.7, 56], [18, 52], [19.8, 48], [23.2, 43], [26.8, 37.6], [29.4, 34.2], [33, 33.6], [33.6, 34], [30.4, 39], [27.8, 45], [23.8, 50], [21, 55.4], [20.3, 58], [18.4, 62.6], [17, 65.4], [15.4, 63.6], [13.8, 66.8]]],
+];
+const masks = () => { const c = sheet(1920, 1080), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 1080); x.globalCompositeOperation = "lighter"; x.filter = "blur(2.5px)"; for (const [colour, points] of FINGERS) { x.fillStyle = colour; x.beginPath(); points.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a * 19.2, b * 10.8)); x.closePath(); x.fill(); } return c; };
+const depth = (base, ovals, px = 26) => { const c = sheet(960, 540), x = c.getContext("2d"); x.fillStyle = `rgb(${base * 255},0,0)`; x.fillRect(0, 0, 960, 540); x.filter = `blur(${px}px)`; for (const [cx, cy, w, h, d] of ovals) { x.fillStyle = `rgb(${d * 255},0,0)`; x.beginPath(); x.ellipse(cx * 960, cy * 540, w * 960, h * 540, 0, 0, 7); x.fill(); } return c; };
+const cutout = (shapes, px, w = 1920) => { const c = sheet(w, w * 0.5625), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.filter = `blur(${px}px)`; x.fillStyle = "#f00"; for (const s of shapes) { x.beginPath(); s.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"]((a / 100) * c.width, (b / 100) * c.height)); x.closePath(); x.fill(); } return c; };
+const SHIP = [[[18, 43], [18.6, 41.2], [21.3, 40.4], [22, 42.2], [25.5, 45], [30.5, 45.6], [36, 44.6], [39.6, 43.4], [40, 45.8], [41.5, 46.2], [42.5, 48.4], [45.3, 47.4], [45.8, 48.6], [45.7, 51.2], [44.9, 53.5], [45.6, 57], [48.8, 60.8], [56.5, 64.2], [55.2, 66], [51, 67.5], [48.8, 67], [48.6, 68.6], [47, 68.8], [44.6, 71], [43, 71], [43.2, 69.4], [41, 69], [39.3, 68.8], [39.5, 67.2], [41.2, 65.6], [36.6, 64.8], [34, 67.4], [28, 72.4], [26.3, 72.3], [26.3, 70], [29.8, 67], [25, 68], [21.2, 67.4], [22.2, 65.8], [17.6, 67.8], [17.6, 65.6], [20, 64], [17, 63.6], [17, 61], [19.4, 58], [19.2, 55.4], [21, 53.2], [18.8, 53], [19.4, 50.6], [17, 50.4], [17.2, 48.8], [19.4, 48]]];
+const planetPlate = (img) => {
+    // the same planet without the ship: ground from the right half covers the hole
+    const c = sheet(1920, 1080), x = c.getContext("2d"), m = sheet(1920, 1080), y = m.getContext("2d"); x.drawImage(img, 0, 0);
+    y.filter = "blur(26px)"; y.beginPath(); y.ellipse(700, 610, 440, 215, 0.12, 0, 7); y.fill(); y.filter = "none"; y.globalCompositeOperation = "source-in"; y.drawImage(img, -740, 60, 1920, 1080); x.drawImage(m, 0, 0); return c; };
+const files = { claws: "real-paw", mirror: "real-eye", charge: "real-gun", sight: "real-sight", rock: "real-rock", breath: "real-muzzle", eye: "real-eye", face: "real-face" }, loaded = {}, handMap = texture(masks());
+for (const f of new Set(Object.values(files))) { const img = await picture(f); loaded[f] = [texture(img), texture(blurred(img, 5)), handMap]; }
+
+const outside = { planet: ["real-ship", () => cutout(SHIP, 2.2), planetPlate] };
+for (const [name, [file, map, plate]] of Object.entries(outside)) { const img = await picture(file); files[name] = name; loaded[name] = [texture(img), texture(blurred(img, 9)), texture(map()), texture(plate ? plate(img) : sheet(2, 2))]; }
+
+/* ---------- the title: letters cut out of the bronze of his ship ---------- */
+const LETTERS = [[[[0, 1], [0, 0], [0.72, 0], [0.72, 0.5], [0.12, 0.5]], [[0.34, 0.5], [0.76, 1]]], [[[0, 0], [0, 1]], [[0.72, 0], [0.72, 1]], [[0, 0.5], [0.72, 0.5]]], [[[0.7, 0], [0, 0], [0, 1], [0.7, 1]], [[0, 0.5], [0.58, 0.5]]], [[[0.7, 0], [0, 0], [0, 1], [0.7, 1]], [[0, 0.5], [0.58, 0.5]]], [[[0, 0], [0.72, 0], [0, 1], [0.74, 1]]]];
+const bronze = await picture("shot-02"), word = sheet(1280, 720);
+{ const x = word.getContext("2d"), h = 128, gap = 158, left = 640 - (gap * 4 + 0.72 * h) / 2; x.lineWidth = 25; x.lineJoin = "miter"; x.miterLimit = 3; x.lineCap = "square"; x.strokeStyle = "#fff";
+  LETTERS.forEach((l, i) => { for (const line of l) { x.beginPath(); line.forEach(([a, b], n) => x[n ? "lineTo" : "moveTo"](left + i * gap + a * h, 360 - h / 2 + b * h)); x.stroke(); } });
+  x.globalCompositeOperation = "source-in"; x.fillStyle = "#94704c"; x.fillRect(0, 0, 1280, 720); x.globalCompositeOperation = "source-atop"; x.globalAlpha = 0.4; x.filter = "contrast(1.1) brightness(2.1) saturate(.8)"; x.drawImage(bronze, 860, 150, 320, 180, 0, 0, 1280, 720); x.filter = "none"; x.globalAlpha = 1;
+  const g = x.createLinearGradient(0, 290, 0, 430); g.addColorStop(0, "rgba(255,226,180,.5)"); g.addColorStop(0.35, "rgba(190,130,80,.15)"); g.addColorStop(1, "rgba(0,0,0,.4)"); x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
+  x.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = (i * 397) % 1280, b = 290 + ((i * 61) % 140); x.strokeStyle = i % 2 ? "rgba(255,235,205,.35)" : "rgba(0,0,0,.45)"; x.beginPath(); x.moveTo(a, b); x.lineTo(a + 40 + (i % 7) * 14, b - 22 + (i % 5) * 9); x.stroke(); } }
+// one vein of blue light runs through the metal, only inside the letters
+const vein = sheet(1280, 720);
+const SHOT = { far: "planet", wing: "planet", clawsNear: "claws", clawTip: "claws", chargeNear: "charge", muzzle: "charge", fire: "sight", after: "sight", hit: "rock" }, LENGTH = { claws: 4, clawsNear: 4, clawTip: 4, eye: 3, face: 9 };
+const title = (x) => {
+  const z = 1 + x * 0.018, y = vein.getContext("2d"), end = 200 + 900 * (1 - (1 - Math.min(1, x / 0.9)) ** 3);
+  y.globalCompositeOperation = "source-over"; y.clearRect(0, 0, 1280, 720); y.drawImage(word, 0, 0); y.globalCompositeOperation = "source-atop";
+  for (const [w, c] of [[8, "rgba(0,0,0,.75)"], [22, "rgba(50,140,255,.28)"], [5, "rgba(90,180,255,.9)"], [2, "#d8efff"]]) { y.lineWidth = w; y.strokeStyle = c; y.beginPath(); for (let q = 200; q <= (w === 8 ? 1100 : end); q += 10) y.lineTo(q, 398 - (q - 200) * 0.045 + Math.sin(q * 0.021) * 5); y.stroke(); }
+  out.save(); out.translate(W / 2, H / 2); out.scale(z, z); out.translate(-W / 2, -H / 2); out.drawImage(vein, 0, 0); out.restore();
+};
+
+/* ---------- what moves, second by second ---------- */
+const mix = (a, b, x) => a + (b - a) * x, clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, step = (a, b, x) => ease((x - a) / (b - a)), heavy = (x) => 1 - (1 - clamp(x)) ** 3;
+// a claw rises slowly and falls fast
+const lift = (n, x) => { let v = 0; for (const [f, hit] of taps) if (f === n) { const k = x - hit; if (k < 0 && k > -0.42) v = Math.max(v, ease((k + 0.42) / 0.3) * (1 - ease((k + 0.075) / 0.075))); if (k >= 0 && k < 0.16) v = Math.max(v, 0.07 * Math.sin((k / 0.16) * Math.PI)); } return v; };
+const breathing = (x, every = 3.6) => { const k = (x % every) / every; return k < 0.42 ? ease(k / 0.42) : 1 - ease((k - 0.42) / 0.5); };
+const blink = (x, m, w = 0.13) => Math.max(0, 1 - Math.abs(x - m) / w) ** 0.6;
+const wander = (x) => [0.5 + 0.09 * Math.sin(x * 2.6 + 2.2) + 0.12, 0.33 + 0.05 * Math.sin(x * 3.7)];
+/** what the gun looks like at second t of the film: how full, flicker, spark at the clamp that just filled, blue */
+const gunLight = (t) => { const last = CLAMPS.filter((c) => t >= c).at(-1); return [power(t) * 1.02, 0.86 + 0.14 * Math.sin(t * 31) * Math.sin(t * 13), last === undefined ? 0 : Math.exp(-(t - last) * 3.2), 0.2 + 0.25 * Math.sin(t * 1.6) ** 2]; };
+/** the same light on his face: a jump with every clamp */
+const glowOnHim = (t) => 0.62 * power(t) + 0.3 * Math.max(0, ...CLAMPS.map((c) => (t < c ? 0 : Math.exp(-(t - c) * 2.6))));
+const eyeball = (x, n) => [mix(0.5, 0.497, n), 0.49];
+const move = {
+  // the camera stands still here, only the claws move
+  claws: (x, n) => ({ a: [0.30, 0.60, mix(2, 2.06, n), 1], b: [lift(1, x) * 0.12, lift(2, x) * 0.105, lift(3, x) * 0.1], e: [0, 0] }),
+  clawsNear: (x, n) => ({ ...move.claws(x, n), a: [0.245, 0.665, 2.55, 1] }),
+  clawTip: (x, n) => ({ ...move.claws(x, n), a: [0.31, 0.70, 2.9, 1] }),
+  planet: (x, n) => ({ a: [mix(1.05, 1.09, n), mix(0.07, -0.045, n), mix(0.085, -0.03, n), mix(0.92, 1.1, n)], b: [0.3 + 0.35 * Math.sin(x * 1.6 + 0.6) ** 2, 0.8 + 0.15 * Math.sin(x * 31)], e: [0.5, 0.5, 1] }),
+  clawsNear: (x, n) => ({ ...move.claws(x, n), a: [mix(0.235, 0.25, n), 0.665, mix(2.5, 2.75, n), 1] }),
+  clawTip: (x, n) => ({ ...move.claws(x, n), a: [mix(0.31, 0.305, n), 0.70, mix(2.7, 3.1, n), 1] }),
+  far: (x, n) => ({ ...move.planet(x, 0.2 + n * 0.3), a: [1.05, mix(0.17, 0.12, n), mix(0.0, -0.035, n), 0.6], e: [0.5, 0.5, 1] }),
+  wing: (x, n) => ({ ...move.planet(x + 1, 0.5), e: [mix(0.475, 0.45, n), mix(0.585, 0.57, n), 2.3] }),
+  charge: (x, n, t) => ({ a: [mix(0.46, 0.52, n), mix(0.56, 0.5, n), mix(1.05, 1.16, n), 0.3], b: gunLight(t) }),
+  chargeNear: (x, n, t) => ({ a: [mix(0.6, 0.66, n), mix(0.47, 0.42, n), mix(1.75, 1.85, n), 0.7], b: gunLight(t) }),
+  muzzle: (x, n, t) => ({ a: [mix(0.79, 0.8, n), mix(0.32, 0.31, n), mix(2.3, 2.5, n), 0.8], b: gunLight(t) }),
+  sight: (x, n, t) => ({ a: [0.5, 0.515, mix(1.06, 1.14, n), 0], b: [power(t), 0, 0, 0] }),
+  fire: (x, n) => { const o = Math.max(0, x - FIRE), on = x < FIRE ? 0 : 1; return { a: [0.5, 0.515, mix(1.3, 1.34, n), on * Math.exp(-o * 5)], b: [1.05, on * (0.93 + 0.07 * Math.sin(x * 70)), on * (0.55 + 0.7 * Math.exp(-o * 7)), on * step(0.02, 0.1, o)], k: o * 0.7 }; },
+  hit: (x, n) => { const o = Math.max(0, x - GRAZE); return { a: [mix(0.5, 0.492, n), mix(0.425, 0.40, n), mix(1.02, 1.12, n), 0], b: [clamp((x - GRAZE + 0.1) / 0.14) * 1.1, step(GRAZE - 0.1, GRAZE - 0.06, x) * (1 - step(1.35, 1.55, x)), step(0, 0.15, o) * Math.exp(-Math.max(0, o - 1) * 0.75)], k: o }; },
+  after: (x, n) => ({ a: [0.5, 0.515, mix(1.16, 1.2, n), 0], b: [0.75 * Math.exp(-x * 0.9), 0, 0, 0.75 * Math.exp(-x * 1.3)], k: 1.6 + x }),
+  breath: (x, n) => { const o = Math.max(0, x - OUT); return { a: [mix(0.46, 0.425, n), mix(0.44, 0.42, n), mix(1.32, 1.15, ease(n)), 0], b: [1.15 * heavy(o / 3.2), step(0, 0.3, o) * (1 - step(1.6, 3, o)), step(IN, OUT - 0.2, x) * (1 - step(OUT + 1.4, OUT + 2.3, x)), step(0, 0.7, x) * 0.75 + 0.25], e: [step(IN, OUT - 0.3, x) * (1 - step(OUT - 0.1, OUT + 0.2, x)) + step(OUT, OUT + 0.25, x) * (1 - step(OUT + 1, OUT + 1.8, x)) * 0.6, step(OUT - 0.2, OUT + 0.3, x) * (1 - step(OUT + 1.3, OUT + 2.3, x))] }; },
+  eye: (x, n) => {
+    const open = heavy((x - OPEN) / 0.5), look = step(OPEN + 1.2, OPEN + 1.32, x), flutter = 0.05 * step(0.3, 0.42, x) * (1 - step(0.47, 0.6, x));
+    return { a: [...eyeball(x, n), mix(1.35, 1.6, ease(n)), mix(0.5, 1, step(OPEN, OPEN + 0.5, x))], b: [mix(0.012, -0.004, look), mix(0.004, -0.002, look), mix(1.55, 0.95, heavy((x - OPEN - 0.2) / 1)) + 0.03 * Math.sin(x * 5), step(OPEN, OPEN + 0.9, x) * 0.6], e: [breathing(x)], lid: Math.min(1, 1 - flutter - open * 0.985) };
+  },
+  mirror: (x, n) => { const on = step(CROSS, CROSS + 0.05, x) * (1 - step(0.95, 1.5, x)); return { a: [0.499, 0.495, mix(1.85, 1.95, n), 0.62], b: [0, 0, mix(1.25, 0.42, heavy((x - CROSS) / 0.4)) + 0.02 * Math.sin(x * 7), 0.4], e: [breathing(x + 1), on * (0.92 + 0.08 * Math.sin(x * 60)), clamp((x - CROSS) / 0.16) * 1.4], lid: 0.015 }; },
+  face: (x, n, t) => ({ a: [0.5, mix(0.475, 0.465, n), mix(1.5, 1.04, heavy(x / 8)), step(3.6, 5.2, x) * 0.42], b: [0.16, 0.16, 0.16, 0.16].map((v) => v * step(0.3, 1.8, x)), e: [breathing(x + 1.2, 4), 0, step(0, 0.3, x), 1], k: glowOnHim(t) * step(0.25, 1.6, x), lid: 0.06 + 0.94 * blink(x, 6.9, 0.2) }),
+};
+const subtitle = (t) => { for (const [id, s] of talk) if (t >= s - 0.05 && t < s + Math.max(lengths[id] + 0.5, 1.4)) return lines.find((l) => l.id === id); };
+window.draw = (t) => {
+  const c = cuts.find((q) => t < q.end) ?? cuts.at(-1), x = t - c.start + c.from;
+  out.fillStyle = "#000"; out.fillRect(0, 0, W, H);
+  if (move[c.move]) {
+    const { p, u } = programs[SHOT[c.move] ?? c.move], m = move[c.move](x, x / (LENGTH[c.move] ?? c.end - c.start), t);
+    gl.useProgram(p); gl.viewport(0, 0, W, H);
+    ["img", "soft", "map", "plate"].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, loaded[files[SHOT[c.move] ?? c.move]][i] ?? null); gl.uniform1i(u(n), i); });
+    for (const k of ["a", "b", "e"]) gl.uniform4f(u(k), ...[0, 1, 2, 3].map((i) => m[k]?.[i] ?? 0));
+    for (const [n, value] of Object.entries({ t: x, k: m.k ?? 0, lid: m.lid ?? 0, seed: (Math.round(t * FPS) % 97) * 0.37 })) gl.uniform1f(u(n), value);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); out.drawImage(gl.canvas, 0, 0);
+  }
+  if (c.name === "title") title(x);
+  out.fillStyle = "#000"; out.fillRect(0, 0, W, BAR); out.fillRect(0, H - BAR, W, BAR);
+  const s = subtitle(t);
+  if (s) { out.textAlign = "center"; out.font = `${s.who === "RHEEZ" ? "" : "italic "}27px "Segoe UI"`; out.fillStyle = "#e9e3da"; out.fillText(s.text, W / 2, H - 36); }
+};
+window.picture = async (t) => { draw(t); const b = new Uint8Array(await (await new Promise((d) => out.canvas.toBlob(d, "image/jpeg", 0.96))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
+window.ready = true;
+</script>

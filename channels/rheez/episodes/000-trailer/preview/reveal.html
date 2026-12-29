@@ -1,0 +1,179 @@
+<!doctype html><meta charset="utf-8"><title>Rheez reveal</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style><canvas id="out" width="1280" height="720"></canvas>
+<script type="module">
+import { FPS, LIGHTS, OPEN, SNAP, cuts, talk, taps } from "/reveal-film.mjs";
+const { lengths, lines } = await (await fetch("/talk.json")).json();
+const W = 1280, H = 720, BAR = 88, gl = Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+const out = document.querySelector("#out").getContext("2d");
+const HEAD = `#version 300 es
+precision highp float;
+in vec2 v; out vec4 o;
+uniform sampler2D img, soft, map;
+uniform float t, seed, lid; uniform vec4 a, b, e;
+const vec2 R = vec2(1.7778, 1.);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(hash(i),hash(i+vec2(1,0)),q.x),mix(hash(i+vec2(0,1)),hash(i+1.),q.x),q.y);}
+float fbm(vec2 p){float s=0.,m=.5;for(int i=0;i<4;i++){s+=m*noise(p);p=p*2.03+7.1;m*=.5;}return s;}
+vec3 I(vec2 p){return texture(img,p).rgb;}
+/* the camera: looks at point c, zoomed in */
+vec2 view(vec2 c, float zoom){return c+(v-.5)/zoom;}
+vec2 turn(vec2 p, vec2 c, float an){vec2 d=(p-c)*R;return c+vec2(d.x*cos(an)-d.y*sin(an),d.x*sin(an)+d.y*cos(an))/R;}
+vec3 lens(vec2 p, float blur){return mix(I(p),texture(soft,p).rgb,clamp(blur,0.,1.));}
+vec3 dust(vec2 p, float n, float s, vec3 c){vec3 r=vec3(0);for(float i=0.;i<3.;i++){vec2 q=p*R*(n+i*3.)+vec2(t*s*(1.+i*.4),t*s*.6+i*9.);vec2 g=floor(q);float h=hash(g+i*17.);vec2 d=fract(q)-.5-(vec2(hash(g+3.),hash(g+5.))-.5)*.7;r+=c*step(.8,h)*smoothstep(.07,.0,length(d))*(.4+.6*sin(t*1.3+h*40.));}return r;}
+vec3 finish(vec3 c){c=max(c,0.);float top=max(c.r,max(c.g,c.b));c=mix(c,vec3(top),smoothstep(1.,2.6,top)*.75);c=min(c,1.);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.92);c=mix(c,c*c*(3.-2.*c),.35);vec2 d=(v-.5)*vec2(1.1,1.);c*=1.-dot(d,d)*.9;c+=(hash(v*vec2(913.,517.)+seed)-.5)*.034*(1.-l*.6);return c;}
+/* smooth line through nine heights, for the edges of the eyelid */
+float line9(float h[9], float x){float q=clamp(x,0.,1.)*8.;int i=int(min(floor(q),7.));float f=q-float(i);float p0=h[max(i-1,0)],p1=h[i],p2=h[i+1],p3=h[min(i+2,8)];return .5*((2.*p1)+(-p0+p2)*f+(2.*p0-5.*p1+4.*p2-p3)*f*f+(-p0+3.*p1-3.*p2+p3)*f*f*f);}
+`;
+// three fingers, each turning around its own knuckle; b: how far each one is lifted
+const HAND = `
+vec2 fing(vec2 p, vec2 k, float an){return turn(p,k,-an);}
+float on(float m){return smoothstep(.0,.5,m);}
+vec3 hand(vec2 p, float blur){
+  vec3 c=lens(p,blur);vec3 m0=smoothstep(.5,1.,texture(map,p).rgb);
+  float gone=max(max(m0.r*smoothstep(.14,.2,length((p-vec2(.45,.47))*R)),m0.g*smoothstep(.14,.2,length((p-vec2(.35,.41))*R))),m0.b*smoothstep(.14,.2,length((p-vec2(.30,.38))*R)));
+  vec3 below=texture(soft,p+vec2(-.035,.085)).rgb*.13;c=mix(c,below,gone);
+  vec2 s=fing(p,vec2(.30,.38),b.z);c=mix(c,lens(s,blur),on(texture(map,s).b));
+  s=fing(p,vec2(.35,.41),b.y);c=mix(c,lens(s,blur),on(texture(map,s).g));
+  s=fing(p,vec2(.45,.47),b.x);c=mix(c,lens(s,blur),on(texture(map,s).r));return c;}
+`;
+const SHADERS = {
+  // a: look x, look y, zoom, light; b: fingers; e: focus, wrist
+  claws: `${HAND}void main(){vec2 p=view(a.xy,a.z);p.y+=e.y*.004*smoothstep(.2,.7,p.x);float far=smoothstep(.62,.35,p.y+p.x*.25);vec3 c=hand(p,e.x+far*.25);
+    float edge=smoothstep(.2,.75,texture(soft,p).b*3.2-texture(soft,p).r*1.6);float sweep=smoothstep(.55,.0,abs(p.x+p.y*.35-mix(-.1,.62,a.w)));
+    float key=smoothstep(.1,1.,a.w);c*=mix(vec3(.10,.13,.18),vec3(1.05,1.,.95),key*.75+sweep*.3*a.w)+vec3(.25,.35,.5)*edge*.5;c+=dust(p,9.,.1,vec3(.3,.34,.4))*.35*a.w;o=vec4(finish(c*1.1),1);}`,
+  scales: `${HAND}void main(){vec2 p=view(a.xy,a.z);
+    // sinews tighten under the skin when the fist closes
+    vec2 d=(p-vec2(.62,.40))*R;p-=normalize(d+1e-4)/R*e.y*.010*smoothstep(.22,.0,length(d*vec2(.6,1.3)));p.y-=e.y*.006*smoothstep(.85,.5,p.x)*smoothstep(.2,.4,p.y);
+    vec3 c=hand(p,smoothstep(.10,.34,abs(p.x-e.x))*.85);float band=exp(-pow((p.x+(p.y-.4)*.5-mix(.42,.98,a.w))*5.5,2.));
+    c*=vec3(.34,.38,.44)+vec3(1.15,1.02,.86)*band;float metal=smoothstep(.78,.86,p.x+(.5-p.y)*-.12);c+=vec3(1.,.8,.55)*pow(max(0.,dot(c,vec3(.34))),2.)*metal*band*1.4;c+=dust(p,9.,.1,vec3(.3,.34,.4))*.3;o=vec4(finish(c*1.12),1);}`,
+  // e: breath
+  armour: `void main(){vec2 p=view(a.xy,a.z);vec2 h=vec2(.24,.74);float near=smoothstep(.34,.1,length((p-h)*R));p=h+(p-h)/(1.+e.x*.022*near);p.y+=e.x*.012*near;
+    vec2 q=p;q.x+=(noise(p*vec2(38.,9.)+vec2(0.,t*.7))-.5)*.0035*smoothstep(.29,.36,p.x);vec3 c=lens(q,smoothstep(.12,.34,abs(p.x-.22))*.8);
+    float band=exp(-pow((p.x*.9+p.y*.6-mix(.45,.82,a.w))*6.,2.));c*=vec3(.32,.36,.44)+vec3(.85,.72,.58)*band;c+=vec3(1.,.8,.55)*pow(dot(c,vec3(.34)),3.)*band*.7;c*=mix(1.,.35,smoothstep(.8,.95,p.y));o=vec4(finish(c*1.2),1);}`,
+  // b: tip x, tip y, glow, flash; e: skin twitch, thread shown
+  thread: `
+    vec2 bez(float k, vec2 tip){vec2 s=vec2(1.08,-.12),c1=vec2(.86,.42+.05*sin(t*1.3)),c2=tip+vec2(.12,-.17+.04*sin(t*2.1));float u=1.-k;return u*u*u*s+3.*u*u*k*c1+3.*u*k*k*c2+k*k*k*tip;}
+    void main(){vec2 p=view(a.xy,a.z);vec2 h=vec2(.503,.503);vec2 d=(p-h)*R;float l=length(d);
+    p-=normalize(d+1e-4)/R*e.x*.010*smoothstep(.21,.26,l)*smoothstep(.5,.28,l);p.x+=(noise(p*vec2(9.,22.)+vec2(t*.5,0.))-.5)*.004*smoothstep(.28,.5,l);
+    vec3 c=lens(p,smoothstep(.4,.95,l)*.9);float lum=dot(c,vec3(.33));c*=mix(vec3(.42,.47,.56),vec3(.8),b.z*.6);
+    float ring=smoothstep(.235,.215,l),hole=smoothstep(.105,.09,l);
+    float dist=9.,m=9.;vec2 last=bez(0.,b.xy);for(int i=1;i<=40;i++){vec2 n=bez(float(i)/40.,b.xy);vec2 x=(p-last)*R,y=(n-last)*R;float q=clamp(dot(x,y)/max(dot(y,y),1e-6),0.,1.);dist=min(dist,length(x-y*q));last=n;}
+    float tip=length((p-b.xy)*R);float run=.8+.2*sin(t*24.+p.x*40.);
+    c+=vec3(1.,.55,.2)*lum*e.y*(1.1*exp(-tip*7.)+.5*exp(-dist*12.));
+    c+=(vec3(1.,.45,.12)*exp(-dist*75.)*.75*run+vec3(1.,.86,.62)*smoothstep(.0055,.002,dist)*1.4)*e.y+vec3(1.,.8,.5)*exp(-tip*60.)*e.y*(1.-b.z)*1.3;
+    c+=vec3(1.,.5,.16)*lum*b.z*(1.15*ring+.85*exp(-max(l-.22,0.)*9.));c+=vec3(1.,.36,.07)*hole*b.z*(.10*(.6+noise(p*60.))+.85*exp(-l*22.));
+    c+=vec3(1.,.65,.35)*b.w*(exp(-l*11.)*.9+lum*.7);
+    for(float i=0.;i<18.;i++){float an=hash(vec2(i,2.))*6.28,sp=hash(vec2(i,5.));vec2 q=vec2(cos(an),sin(an))*e.z*(.12+.4*sp)+vec2(0.,e.z*e.z*.25);c+=vec3(1.,.65,.3)*smoothstep(.0035,.0,length(d-q))*max(0.,1.-e.z*1.5)*step(.001,e.z)*2.;}
+    o=vec4(finish(c),1);}`,
+  // b: smoke spread, smoke strength, lip, light
+  breath: `void main(){vec2 p=view(a.xy,a.z);
+    vec2 n=(p-vec2(.475,.30))*R;p-=n/R*e.x*.10*smoothstep(.13,.02,length(n));vec2 k=(p-vec2(.60,.49))*R;p.y+=b.z*.020*smoothstep(.2,.03,length(k*vec2(.7,1.3)))*smoothstep(.60,.54,p.y);
+    // lower jaw drops a little around the corner of the mouth
+    float fall=smoothstep(.60,.655,p.y-.05*smoothstep(.5,.72,p.x))*smoothstep(.77,.62,p.x);p=mix(p,turn(p,vec2(.76,.60),e.y*.05),fall);
+    p.x+=(noise(p*vec2(8.,26.)+vec2(t*.6,0.))-.5)*.004*smoothstep(.8,.95,p.x);
+    vec3 c=lens(p,smoothstep(.62,.95,p.x)*.9);float nose=p.y<.27?mix(.47,.383,p.y/.27):p.y<.5?mix(.383,.42,(p.y-.27)/.23):p.y<.62?.43:.44;float air=smoothstep(nose+.004,nose-.022,p.x);
+    float lum=dot(c,vec3(.33));c=mix(c,vec3(.006,.008,.011)+max(vec3(0.),c-.34)*1.3,air);
+    c*=mix(vec3(.16,.21,.3),vec3(1.),b.w);
+    vec2 from=vec2(.42,.36);vec2 q=(p-from)*R;q.x=-q.x;float grow=.16+b.x*.95;vec2 w=vec2(fbm(p*vec2(7.,9.)/grow+vec2(t*.5,t*.12)),fbm(p*vec2(7.,9.)/grow+vec2(5.,-t*.25)))-.47;
+    vec2 g=from+(p-from+vec2(.10*b.x*b.x,-.03*b.x)*step(1.,b.x)*0.+w*vec2(.05,.09)*(.4+b.x))/grow;float edge=g.y<.27?.36:g.y<.5?mix(.36,.39,(g.y-.27)/.23):.40;
+    float real=max(0.,dot(texture(img,g).rgb,vec3(.33))-.035)*smoothstep(edge+.01,edge-.03,g.x)*smoothstep(.0,.05,g.x)*smoothstep(.1,.16,g.y)*smoothstep(.73,.62,g.y);
+    float puff=smoothstep(.0,.05,q.x)*smoothstep(.16*grow+.03,.0,abs(q.y-.02)+q.x*.12)*smoothstep(.34*grow,.0,q.x)*fbm(p*22.+vec2(t*3.,0.))*.30;
+    c+=vec3(.72,.85,1.)*(real*1.9+puff)*b.y*air;o=vec4(finish(c*1.1),1);}`,
+  // b: look x, look y, pupil, glow
+  eye: `
+    const float U[9]=float[9](.475,.425,.388,.372,.370,.382,.412,.468,.600);const float L[9]=float[9](.487,.575,.628,.664,.677,.675,.668,.662,.645);
+    void main(){vec2 p=view(a.xy,a.z);p.y+=e.x*.004;float x=(p.x-.335)/.33;float in1=smoothstep(-.02,.03,x)*smoothstep(1.02,.97,x);float up=line9(U,x),lo=line9(L,x),cur=mix(up,lo,lid);
+    p.y-=(1.-lid)*0.;float brow=smoothstep(.40,.22,p.y)*smoothstep(.06,.2,p.y);vec2 q=p;q.y-=lid*.012*brow;
+    vec3 c=lens(q,smoothstep(.34,.6,length((p-vec2(.5,.5))*R))*.9);
+    if(in1>0.&&p.y>up-.004&&p.y<lo+.01){
+      // the ball of the eye: looks around, pupil opens and closes
+      vec2 m=vec2(.501,.507),d=(p-m-b.xy)*R;float r=length(d),ir=.150;float old=.049,now=old*b.z;float r2=r<now?r*old/now:mix(old,ir,(r-now)/(ir-now));if(r>=ir)r2=r;vec2 s=m+b.xy*smoothstep(.36,.2,r)*0.+normalize(d+1e-5)*r2/R;
+      if(r>ir)s=mix(m+d/R,p,smoothstep(ir,ir+.09,r));vec3 ball=I(clamp(s,vec2(.33,up*.0+.3),vec2(.68,.7)));
+      float iris=smoothstep(ir+.004,ir-.02,r)*smoothstep(now*.95,now*1.2,r);ball+=vec3(1.,.42,.08)*iris*b.w*(.25+dot(ball,vec3(.5)));ball*=mix(.35,1.,smoothstep(cur-.01,cur+.075,p.y));
+      // closed skin: the lower lid mirrored, so that it has real folds and a wet edge
+      float h=(cur-p.y);vec3 skin=texture(soft,vec2(p.x,lo+.012+h*.62)).rgb*.35+I(vec2(p.x+.004*sin(p.y*40.),lo+.012+h*.62))*.65;float round_=sin(clamp((p.y-up)/max(cur-up,.001),0.,1.)*3.1416);skin=mix(vec3(dot(skin,vec3(.33))),skin,.55);skin*=mix(.28,.86,round_)*vec3(.98,.9,.82);skin=mix(I(vec2(p.x,up-.012)),skin,smoothstep(.0,.045,p.y-up));
+      skin=mix(skin,vec3(.03,.024,.024),smoothstep(.016,.002,h)*.8);skin+=vec3(.35,.45,.6)*smoothstep(.02,.012,h)*smoothstep(.004,.010,h)*noise(p*vec2(120.,40.))*.35;
+      float closed=smoothstep(-.002,.002,h);vec3 z=mix(ball,skin,closed);c=mix(c,z,in1*smoothstep(up-.004,up+.004,p.y)*smoothstep(lo+.01,lo-.002,p.y));}
+    float near=exp(-length((p-vec2(.5,.5))*R)*2.6);c*=mix(vec3(.30,.35,.44),vec3(1.12,1.,.9),a.w*(.35+.75*near));o=vec4(finish(c*1.08),1);}`,
+  // a.w: key light; b: four groups of threads; e: breath, jaw, eyes, fade
+  face: `void main(){vec2 p=view(a.xy,a.z);vec2 ch=vec2(.5,.95);float low=smoothstep(.55,.95,p.y);p.y+=e.x*.010*low;p.x=mix(p.x,.5+(p.x-.5)/(1.+e.x*.014),low);p.y+=e.x*.0035*(1.-low);
+    float hair=smoothstep(.10,.17,length((p-vec2(.5,.46))*R*vec2(1.,.8)))*smoothstep(.44,.3,length((p-vec2(.5,.42))*R*vec2(1.,.8)));p.x+=(noise(p*vec2(10.,24.)+vec2(t*.45,t*.2))-.5)*.0045*hair;p.y+=(noise(p*vec2(20.,12.)+vec2(9.,t*.4))-.5)*.003*hair;
+    float fall=smoothstep(.695,.72,p.y)*smoothstep(.09,.05,abs(p.x-.5))*smoothstep(.93,.8,p.y);vec2 q=p;q.y-=e.y*.014*fall;
+    vec3 c=I(q);
+    vec2 e1=(p-vec2(.4405,.4345))*R/vec2(.031,.021),e2=(p-vec2(.5605,.4355))*R/vec2(.033,.021);
+    c=mix(c,I(p+vec2(-.004,-.036))*.5,smoothstep(1.,.82,length(e1))*smoothstep(.14,-.06,e1.y-(-1.+2.1*lid)));c=mix(c,I(p+vec2(.004,-.036))*.5,smoothstep(1.,.82,length(e2))*smoothstep(.14,-.06,e2.y-(-1.+2.1*lid)));
+    float lum=dot(c,vec3(.33));float wire=smoothstep(.16,.36,c.r-c.b)*smoothstep(.62,.85,c.r)*smoothstep(.17,.24,length((p-vec2(.5,.52))*R))*smoothstep(.49,.46,p.y);
+    float g1=smoothstep(.29,.25,p.x),g2=smoothstep(.25,.27,p.x)*smoothstep(.36,.33,p.x),g3=smoothstep(.33,.36,p.x)*smoothstep(.5,.48,p.x),g4=smoothstep(.55,.58,p.x);float on=g1*b.x+g2*b.y+g3*b.z+g4*b.w;
+    vec3 warm=vec3(1.,.5,.18)*lum*(b.x*1.2*exp(-length((p-vec2(.2,.28))*R)*5.)+b.y*1.1*exp(-length((p-vec2(.29,.32))*R)*5.)+b.z*1.1*exp(-length((p-vec2(.395,.33))*R)*5.)+b.w*1.2*exp(-length((p-vec2(.625,.35))*R)*5.));
+    vec3 rim=vec3(.35,.5,.75)*lum*smoothstep(.55,.2,p.x)*.45;
+    vec3 k=c*(vec3(1.02,.96,.88)*a.w*(.16+.74*smoothstep(.55,.05,length((p-vec2(.5,.48))*R))))*smoothstep(1.05,.62,p.y);
+    vec3 r=c*.018+rim*(.35+.65*b.x)+warm*.55+k;r=mix(r,c*(.05+on*1.5),wire);r+=vec3(1.,.45,.12)*texture(soft,p).r*wire*.6*on;
+    float eye=max(smoothstep(1.,.7,length(e1)),smoothstep(1.,.7,length(e2)))*smoothstep(-.06,.14,min(length(e1)<1.?e1.y:9.,length(e2)<1.?e2.y:9.)-(-1.+2.1*lid));
+    float amber=smoothstep(.08,.25,c.r-c.b);r=mix(r,c*(.25+e.z*1.35)+vec3(1.,.4,.06)*amber*e.z*.35,eye*max(e.z,.0));
+    r+=dust(p,7.,.08,vec3(.5,.32,.16))*.3*(b.x+b.w)*.5;o=vec4(finish(r*1.12*e.w),1);}`,
+};
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const vert = compile(gl.VERTEX_SHADER, `#version 300 es
+out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`);
+const programs = {};
+for (const [name, src] of Object.entries(SHADERS)) {
+  const p = gl.createProgram(); gl.attachShader(p, vert);
+  try { gl.attachShader(p, compile(gl.FRAGMENT_SHADER, HEAD + src)); } catch (e) { throw new Error(`${name}: ${e.message}`); }
+  gl.linkProgram(p); programs[name] = { p, u: (n) => gl.getUniformLocation(p, n) };
+}
+const picture = async (file) => { const i = new Image(); i.src = `/assets/${file}.jpg`; await i.decode(); return i; };
+const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+const texture = (source) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); return x; };
+const blurred = (img, px) => { const c = sheet(960, 540), x = c.getContext("2d"); x.filter = `blur(${px}px)`; x.drawImage(img, 0, 0, 960, 540); return c; };
+// the outline of every finger in percent of the picture
+const FINGERS = [
+  ["#f00", [[25.5, 81.5], [26, 76], [27.6, 70], [30, 64.4], [31.3, 60], [34, 54.5], [36.5, 50], [39.2, 46], [41.8, 42], [45, 40.5], [49, 44], [49.5, 50], [47.8, 55], [46.4, 58.8], [44, 63], [41, 69], [39.8, 73], [37.4, 77.2], [34.5, 79.8], [31, 80.2], [29, 79.6], [27, 81.6]]],
+  ["#0f0", [[14.9, 74.8], [15.6, 70], [17.8, 64], [20.3, 58], [21, 55.4], [23.8, 50], [27.8, 45], [30.4, 39], [33.6, 34], [37.5, 33.5], [40, 40], [39.4, 46], [36.5, 50], [34, 54.5], [31.3, 60], [29.6, 63], [28.4, 66], [26.8, 70.4], [24, 74.3], [20.6, 73.6], [18.6, 71.4], [16.6, 74.4]]],
+  ["#00f", [[12.3, 67], [13, 61.6], [15.7, 56], [18, 52], [19.8, 48], [23.2, 43], [26.8, 37.6], [29.4, 34.2], [33, 33.6], [33.6, 34], [30.4, 39], [27.8, 45], [23.8, 50], [21, 55.4], [20.3, 58], [18.4, 62.6], [17, 65.4], [15.4, 63.6], [13.8, 66.8]]],
+];
+const masks = () => { const c = sheet(1920, 1080), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 1080); x.globalCompositeOperation = "lighter"; x.filter = "blur(2.5px)"; for (const [colour, points] of FINGERS) { x.fillStyle = colour; x.beginPath(); points.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a * 19.2, b * 10.8)); x.closePath(); x.fill(); } return c; };
+const files = { claws: "real-paw", scales: "real-paw", armour: "real-face", thread: "real-socket", breath: "real-muzzle", eye: "real-eye", face: "real-face" }, loaded = {}, handMap = texture(masks());
+for (const f of new Set(Object.values(files))) { const img = await picture(f); loaded[f] = [texture(img), texture(blurred(img, 5)), handMap]; }
+
+/* ---------- what moves, second by second ---------- */
+const mix = (a, b, x) => a + (b - a) * x, clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, step = (a, b, x) => ease((x - a) / (b - a)), heavy = (x) => 1 - (1 - clamp(x)) ** 3;
+// a claw rises slowly and falls fast
+const lift = (n, x) => { let v = 0; for (const [f, hit] of taps) if (f === n) { const k = x - hit; if (k < 0 && k > -0.42) v = Math.max(v, ease((k + 0.42) / 0.3) * (1 - ease((k + 0.075) / 0.075))); if (k >= 0 && k < 0.16) v = Math.max(v, 0.07 * Math.sin((k / 0.16) * Math.PI)); } return v; };
+const breathing = (x, every = 3.6) => { const k = (x % every) / every; return k < 0.42 ? ease(k / 0.42) : 1 - ease((k - 0.42) / 0.5); };
+const blink = (x, m, w = 0.13) => Math.max(0, 1 - Math.abs(x - m) / w) ** 0.6;
+const wander = (x) => [0.5 + 0.09 * Math.sin(x * 2.6 + 2.2) + 0.12, 0.27 + 0.07 * Math.sin(x * 3.7)];
+const move = {
+  claws: (x, n) => { const dig = step(6.1, 7, x); return { a: [mix(0.27, 0.315, n), mix(0.62, 0.585, n), mix(2.15, 1.95, n), step(0.2, 2.6, x)], b: [lift(1, x) * 0.105 - dig * 0.02, lift(2, x) * 0.095 - dig * 0.016, lift(3, x) * 0.085 - dig * 0.012], e: [mix(1, 0, step(0.3, 1.5, x)), dig] }; },
+  scales: (x, n) => ({ a: [mix(0.5, 0.79, ease(n) * 0.6 + n * 0.4), mix(0.44, 0.35, n), 2.1, n], b: [0, 0, 0], e: [mix(0.5, 0.8, ease(n)), step(0.5, 1.2, x) * (1 - step(2.4, 3.6, x))] }),
+  armour: (x, n) => ({ a: [mix(0.2, 0.262, n), mix(0.755, 0.70, n), mix(2.45, 2.25, n), n], e: [breathing(x + 0.3)] }),
+  thread: (x, n) => {
+    const w = wander(x), came = heavy((x - 0.5) / 1.5), shot = clamp((x - (SNAP - 0.16)) / 0.16) ** 2, back = step(SNAP - 0.5, SNAP - 0.18, x) * 0.05;
+    const tip = [mix(mix(1.1, w[0], came) + back, 0.503, shot), mix(mix(-0.1, w[1], came) - back, 0.503, shot)], hit = x - SNAP;
+    return { a: [mix(0.54, 0.51, n), mix(0.47, 0.49, n), mix(1.12, 1.34, ease(n)), 0], b: [...tip, hit < 0 ? 0 : 0.72 + 0.28 * Math.cos(hit * 5) * Math.exp(-hit * 1.2), hit < 0 ? 0 : Math.exp(-hit * 9)], e: [hit < 0 ? 0 : Math.exp(-hit * 5) * Math.cos(hit * 16), step(0.4, 0.8, x), Math.max(0, hit)] };
+  },
+  breath: (x, n) => { const o = Math.max(0, x - 1.7); return { a: [mix(0.46, 0.425, n), mix(0.44, 0.42, n), mix(1.3, 1.14, ease(n)), 0], b: [1.15 * heavy(o / 3.4), step(0, 0.35, o) * (1 - step(1.8, 3.7, o)), step(0.4, 1.4, x) * (1 - step(3.2, 4.6, x)), step(0, 1.6, x) * 0.95 + 0.05], e: [step(0.3, 1.3, x) * (1 - step(1.6, 2, x)) + step(1.7, 1.95, x) * (1 - step(2.6, 3.4, x)) * 0.6, step(1.5, 2, x) * (1 - step(3, 4.4, x))] }; },
+  eye: (x, n) => {
+    const flutter = 0.05 * step(OPEN - 0.75, OPEN - 0.6, x) * (1 - step(OPEN - 0.55, OPEN - 0.4, x)), open = heavy((x - OPEN) / 0.55), look = step(OPEN + 1.35, OPEN + 1.47, x);
+    return { a: [mix(0.5, 0.497, n), mix(0.485, 0.5, n), mix(1.25, 1.62, ease(n)), mix(0.45, 1, step(OPEN, OPEN + 0.6, x))], b: [mix(0.012, -0.012, look), mix(0.004, -0.003, look), mix(1.55, 0.82, heavy((x - OPEN - 0.25) / 1.1)) + 0.03 * Math.sin(x * 5), step(OPEN, OPEN + 1.2, x) * 0.6], e: [breathing(x)], lid: Math.min(1, 1 - flutter - open * 0.985) };
+  },
+  face: (x, n) => ({ a: [0.5, mix(0.475, 0.465, n), mix(1.5, 1.02, heavy(x / 8.5)), step(2.5, 5, x) * 0.95], b: LIGHTS.map((l) => step(l, l + 0.12, x) * (0.86 + 0.14 * Math.sin(x * 9 + l * 7)) + Math.exp(-Math.max(0, x - l) * 7) * (x > l ? 0.8 : 0)), e: [breathing(x + 1.2, 4), step(7.7, 8.2, x) * (1 - step(8.9, 9.6, x)), step(0.05, 0.5, x), x > 9.75 ? 0 : 1], lid: 0.06 + 0.94 * Math.max(blink(x, 3.6), blink(x, 7.35, 0.24)) }),
+};
+const subtitle = (t) => { for (const [id, s] of talk) if (t >= s - 0.05 && t < cuts.find((q) => s < q.end).end && t < s + Math.max(lengths[id] + 0.5, 1.4)) return lines.find((l) => l.id === id); };
+window.draw = (t) => {
+  const c = cuts.find((q) => t < q.end) ?? cuts.at(-1), x = t - c.start;
+  out.fillStyle = "#000"; out.fillRect(0, 0, W, H);
+  if (move[c.name]) {
+    const { p, u } = programs[c.name], m = move[c.name](x, x / (c.end - c.start));
+    gl.useProgram(p); gl.viewport(0, 0, W, H);
+    ["img", "soft", "map"].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, loaded[files[c.name]][i]); gl.uniform1i(u(n), i); });
+    for (const k of ["a", "b", "e"]) gl.uniform4f(u(k), ...[0, 1, 2, 3].map((i) => m[k]?.[i] ?? 0));
+    for (const [n, value] of Object.entries({ t: x, lid: m.lid ?? 0, seed: (Math.round(t * FPS) % 97) * 0.37 })) gl.uniform1f(u(n), value);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); out.drawImage(gl.canvas, 0, 0);
+  }
+  out.fillStyle = "#000"; out.fillRect(0, 0, W, BAR); out.fillRect(0, H - BAR, W, BAR);
+  const s = subtitle(t);
+  if (s) { out.textAlign = "center"; out.font = 'italic 27px "Segoe UI"'; out.fillStyle = "#e9e3da"; out.fillText(s.text, W / 2, H - 36); }
+};
+window.picture = async (t) => { draw(t); const b = new Uint8Array(await (await new Promise((d) => out.canvas.toBlob(d, "image/jpeg", 0.96))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
+window.ready = true;
+</script>

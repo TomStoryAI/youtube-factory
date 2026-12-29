@@ -1,0 +1,22 @@
+[
+ {"id":"r1","who":"RHEEZ","rate":-1,"text":"They say the deep goes on forever."},
+ {"id":"r2","who":"RHEEZ","rate":1,"text":"I have looked. It is still too small to run away in."},
+ {"id":"c1","who":"COMPUTER","rate":1,"text":"Eleven days you left me. I counted rivets."},
+ {"id":"r3","who":"RHEEZ","rate":-2,"text":"Home is quiet."},
+ {"id":"r4","who":"RHEEZ","rate":-2,"text":"War is honest."},
+ {"id":"r5","who":"RHEEZ","rate":1,"text":"It takes what it wants, and it never says sorry."},
+ {"id":"c2","who":"COMPUTER","rate":-1,"text":"You stopped sharpening."},
+ {"id":"r6","who":"RHEEZ","rate":-2,"text":"They are sharp."},
+ {"id":"b1","who":"BLUE SIDE","rate":-1,"text":"It is everything we have."},
+ {"id":"d1","who":"RED SIDE","rate":4,"text":"Forty thousand. Now."},
+ {"id":"r7","who":"RHEEZ","rate":-4,"text":"I know."},
+ {"id":"c3","who":"COMPUTER","rate":0,"text":"I have not said a word since you came aboard."},
+ {"id":"c4","who":"COMPUTER","rate":-1,"text":"You did not notice."},
+ {"id":"c5","who":"COMPUTER","rate":-1,"text":"Destination?"},
+ {"id":"c6","who":"COMPUTER","rate":-1,"text":"That is not a destination. That is a rock."},
+ {"id":"c7","who":"COMPUTER","rate":-2,"text":"Violence is not a destination."},
+ {"id":"r8","who":"RHEEZ","rate":2,"text":"Millions of light years, drowned in total darkness."},
+ {"id":"r9","who":"RHEEZ","rate":2,"text":"I have looked. And it is still too small to get lost in."},
+ {"id":"r10","who":"RHEEZ","rate":-1,"text":"Violence."},
+ {"id":"r11","who":"RHEEZ","rate":-2,"text":"I have to look even deeper."}
+]

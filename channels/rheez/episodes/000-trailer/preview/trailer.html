@@ -1,0 +1,413 @@
+<!doctype html><meta charset="utf-8"><title>Rheez trailer</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style><canvas id="out" width="1920" height="1080"></canvas>
+<script type="module">
+import { CLAMPS, FALL, FAST, FIRE, FIST, FPS, BLAST, LOCK, SLAM, SPLIT, WAKE, cuts, power, talk, taps } from "/trailer-film.mjs";
+const { mouths, lengths, lines } = await (await fetch("/talk.json")).json();
+const W = 1280, H = 720, gl = Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
+const out = document.querySelector("#out").getContext("2d"); out.setTransform(1.5, 0, 0, 1.5, 0, 0); out.imageSmoothingQuality = "high"; // drawn in 1280x720 units, 1920x1080 real points
+const HEAD = `#version 300 es
+precision highp float;
+in vec2 v; out vec4 o;
+uniform sampler2D img, soft, map, plate;
+uniform float t, k, seed, lid; uniform vec4 a, b, e;
+const vec2 R = vec2(1.7778, 1.);
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),q=fract(p);q=q*q*(3.-2.*q);return mix(mix(hash(i),hash(i+vec2(1,0)),q.x),mix(hash(i+vec2(0,1)),hash(i+1.),q.x),q.y);}
+float fbm(vec2 p){float s=0.,m=.5;for(int i=0;i<4;i++){s+=m*noise(p);p=p*2.03+7.1;m*=.5;}return s;}
+vec3 I(vec2 p){return texture(img,p).rgb;}
+vec2 near(){return e.xy+(v-.5)/e.z;}
+/* the camera: looks at point c, zoomed in */
+vec2 view(vec2 c, float zoom){return c+(v-.5)/zoom;}
+vec2 turn(vec2 p, vec2 c, float an){vec2 d=(p-c)*R;return c+vec2(d.x*cos(an)-d.y*sin(an),d.x*sin(an)+d.y*cos(an))/R;}
+vec3 lens(vec2 p, float blur){return mix(I(p),texture(soft,p).rgb,clamp(blur,0.,1.));}
+vec3 dust(vec2 p, float n, float s, vec3 c){vec3 r=vec3(0);for(float i=0.;i<3.;i++){vec2 q=p*R*(n+i*3.)+vec2(t*s*(1.+i*.4),t*s*.6+i*9.);vec2 g=floor(q);float h=hash(g+i*17.);vec2 d=fract(q)-.5-(vec2(hash(g+3.),hash(g+5.))-.5)*.7;r+=c*step(.8,h)*smoothstep(.07,.0,length(d))*(.4+.6*sin(t*1.3+h*40.));}return r;}
+vec3 finish(vec3 c){c=max(c,0.);float top=max(c.r,max(c.g,c.b));c=mix(c,vec3(top),smoothstep(1.,2.6,top)*.75);c=min(c,1.);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.92);c=mix(c,c*c*(3.-2.*c),.35);vec2 d=(v-.5)*vec2(1.1,1.);c*=1.-dot(d,d)*.9;c+=(hash(v*vec2(913.,517.)+seed)-.5)*.034*(1.-l*.6);return c;}
+float D(vec2 p){return texture(map,p).r;}
+/* zoom about a point, then shift near things more than far things */
+vec2 cam(vec2 p, vec2 c, float zoom, vec2 move){p=c+(p-c)/zoom;vec2 q=p;for(int i=0;i<6;i++)q=p-move*(D(q)-.35);return q;}
+float amber(vec3 c){return smoothstep(.22,.5,c.r-c.b)*smoothstep(.62,.92,c.r);}
+float blue(vec3 c){return smoothstep(.1,.34,c.b-c.r)*smoothstep(.35,.7,c.b);}
+float red(vec3 c){return smoothstep(.2,.5,c.r-max(c.g,c.b));}
+float seg(vec2 p, vec2 s, vec2 e){p*=R;s*=R;e*=R;vec2 d=e-s;float h=clamp(dot(p-s,d)/dot(d,d),0.,1.);return length(p-s-d*h);}
+float along(vec2 p, vec2 s, vec2 e){p*=R;s*=R;e*=R;vec2 d=e-s;return dot(p-s,d)/dot(d,d);}
+vec3 stars(vec2 p, vec2 c, float speed){vec3 r=vec3(0);vec2 d=(p-c)*R;float l=length(d),an=atan(d.y,d.x);
+ for(float i=0.;i<3.;i++){vec2 q=p*R*(22.+i*17.);vec2 g=floor(q);float h=hash(g+i*31.);vec2 e=fract(q)-.5-(vec2(hash(g+1.),hash(g+2.))-.5)*.8;r+=vec3(.8,.9,1.)*step(.9,h)*smoothstep(.09-.02*i,.0,length(e))*(h-.88)*8.;}
+ r*=1.-smoothstep(0.,.3,speed);
+ for(float i=0.;i<3.;i++){float n=130.+i*90.;float g=floor(an*n/6.2832);float h=hash(vec2(g,i));float z=fract(h*7.+k*(.6+h)*(.8+i*.4));float w=z*z*1.6;float line=smoothstep(w,w-.02,l)*smoothstep(w-.02-.45*speed*z,w,l);float side=abs(fract(an*n/6.2832)-.5);r+=vec3(.65,.82,1.)*step(.62,h)*line*smoothstep(.45,.1,side)*speed*smoothstep(.04,.25,l);}
+ return r;}
+/* the camera moves into the picture: near things grow faster than far things */
+vec2 dolly(vec2 p, vec2 c, float zoom, float deep){vec2 q=c+(p-c)/zoom;for(int i=0;i<6;i++)q=c+(p-c)/(zoom+deep*D(q));return q;}
+vec3 sparks(vec2 p, vec2 from, float n, float age, float speed, float up){vec3 r=vec3(0);for(float i=0.;i<n;i++){float u=hash(vec2(i,3.)),sp=hash(vec2(i,8.)),an=u*6.283;float l=age-sp*.12;if(l<0.)continue;vec2 d=vec2(cos(an),sin(an))*speed*(.25+sp);vec2 x=from*R+d*(1.-exp(-l*2.6))/2.6+vec2(0.,up*l*l);vec2 z=p*R-x,dir=normalize(d*exp(-l*2.6)+vec2(0.,up*2.*l)+1e-4);float a1=dot(z,dir),b1=dot(z,vec2(-dir.y,dir.x));r+=vec3(1.,.58,.22)*smoothstep(.0022,.0004,abs(b1))*smoothstep(.022,.0,abs(a1))*max(0.,1.-l*(.9+u));}return r*2.2;}
+vec3 embers(vec2 p, float n, float s){vec3 r=vec3(0);for(float i=0.;i<n;i++){float h=hash(vec2(i,1.)),g=hash(vec2(i,6.));vec2 x=vec2(fract(h*7.+t*s*(.3+g)+.04*sin(t*3.+i)),fract(g*5.-t*s*(.5+h)*.8));float big=mix(.0012,.0045,h*g);r+=vec3(1.,.5,.18)*smoothstep(big,big*.2,length((p-x)*R*vec2(1.,.6)))*(.5+.5*sin(t*9.+i*4.));}return r*1.3;}
+/* smooth line through nine heights, for the edges of the eyelid */
+float line9(float h[9], float x){float q=clamp(x,0.,1.)*8.;int i=int(min(floor(q),7.));float f=q-float(i);float p0=h[max(i-1,0)],p1=h[i],p2=h[i+1],p3=h[min(i+2,8)];return .5*((2.*p1)+(-p0+p2)*f+(2.*p0-5.*p1+4.*p2-p3)*f*f+(-p0+3.*p1-3.*p2+p3)*f*f*f);}
+`;
+// three fingers, each turning around its own knuckle; b: how far each one is lifted
+const HAND = `
+vec2 fing(vec2 p, vec2 k, float an){return turn(p,k,-an);}
+float on(float m){return smoothstep(.0,.5,m);}
+vec3 hand(vec2 p, float blur){
+  vec3 c=lens(p,blur);vec3 m0=smoothstep(.5,1.,texture(map,p).rgb);
+  float gone=max(max(m0.r*smoothstep(.14,.2,length((p-vec2(.45,.47))*R)),m0.g*smoothstep(.14,.2,length((p-vec2(.35,.41))*R))),m0.b*smoothstep(.14,.2,length((p-vec2(.30,.38))*R)));
+  vec3 below=texture(soft,p+vec2(-.035,.085)).rgb*.13;c=mix(c,below,gone);
+  vec2 s=fing(p,vec2(.30,.38),b.z);c=mix(c,lens(s,blur),on(texture(map,s).b));
+  s=fing(p,vec2(.35,.41),b.y);c=mix(c,lens(s,blur),on(texture(map,s).g));
+  s=fing(p,vec2(.45,.47),b.x);c=mix(c,lens(s,blur),on(texture(map,s).r));return c;}
+`;
+const SHADERS = {
+  // the railgun from below; b: how full, flicker, spark at the last clamp, blue; k: the shot
+  charge: `void main(){vec2 p=view(a.xy,a.z);vec3 c=lens(p,a.w*smoothstep(.25,.6,length((p-a.xy)*R)));vec2 s1=vec2(.287,.727),e1=vec2(.876,.238);
+    float w=along(p,s1,e1),d=seg(p,s1,e1),wide=mix(.020,.050,clamp(w,0.,1.));float on=smoothstep(b.x+.015,b.x-.03,w)*smoothstep(-.03,.02,w);float lum=dot(c,vec3(.33));
+    float dark=smoothstep(.15,.05,dot(lens(p,.8),vec3(.33)));float run=.75+.25*noise(vec2(w*26.-t*9.,t*5.));
+    float core=exp(-pow(d/(wide*.55),2.)),glow=exp(-d*d/(wide*wide*3.2));float hot=b.x>.01?1.:0.;
+    c=c*mix(.62,1.,min(1.,b.x*1.2));c+=c*vec3(1.,.46,.14)*on*exp(-d*8.)*3.6*b.y;c+=(vec3(1.,.36,.07)*glow*.55+vec3(1.,.82,.5)*core*.7)*on*mix(.08,1.,dark)*run*b.y;
+    float front=exp(-abs(w-b.x)*34.)*exp(-d*13.)*b.z;c+=vec3(1.,.62,.26)*front*.9;c+=vec3(1.,.4,.1)*.10*on*exp(-d*4.)*b.y;
+    c+=vec3(.25,.6,1.)*blue(c)*b.w;c+=dust(p,8.,.07,vec3(1.,.5,.2))*.25*b.x;vec2 mz=vec2(.884,.232);float away=length((p-mz)*R);if(k>0.){vec2 e2=mz+(e1-s1)*1.6;float bd=seg(p,mz,e2);c=mix(c,c*.62,k);c+=(vec3(1.,.33,.06)*exp(-bd*21.)*.75+vec3(1.,.55,.18)*exp(-bd*60.)*.6+vec3(1.,.95,.84)*smoothstep(.019,.009,bd)*1.5)*k;c+=vec3(1.,.60,.26)*exp(-away*19.)*k*.8;c+=c*vec3(1.,.5,.18)*k*exp(-away*2.6)*.7;c+=sparks(p,mz,60.,t,2.2,.2)*k;}
+    c+=vec3(1.,.62,.28)*exp(-away*11.)*max(0.,b.x-.86)*7.*b.y*(1.-.88*k);o=vec4(finish(c*1.15),1);}`,
+  space: `void main(){vec2 p=view(a.xy,a.z);vec3 c=I(p);float st=smoothstep(.10,.35,dot(c,vec3(.33)));c+=c*st*(.9*noise(p*R*180.+t*1.6)-.25)*1.4;c+=stars(p*.86+.03,vec2(.5),0.)*.35;c=c*1.25*b.x;vec2 d=(v-.5)*vec2(1.1,1.);o=vec4(finish(c),1);}`,
+  // three pictures of him inside each other: the whole cockpit, his face, one eye. a: where in his face, how near; b: speed, computer light, voice, daylight
+  dive: `
+    const vec2 E1=vec2(.4405,.4345),EF=vec2(.4755,.4278),EM=vec2(.501,.507);
+    vec3 look(vec2 q,float z){vec2 pf=E1+(q-E1);vec2 pr=EF+(pf-E1)*.4671,pm=EM+(pf-E1)/.106;
+      // he breathes, his mane moves a little, the old lamp behind him flickers
+      if(b.z>0.&&e.z<=0.){vec2 h=(pr-vec2(.5,.47))*R;pr.x+=(noise(pr*vec2(16.,34.)+vec2(t*.7,t*.25))-.5)*.0022*smoothstep(.10,.15,length(h))*smoothstep(.27,.19,length(h))*smoothstep(.62,.5,pr.y);pr.y+=b.z*.0045*smoothstep(.40,.12,length((pr-vec2(.5,.5))*R))*smoothstep(.74,.60,pr.y);}
+      vec3 far=textureLod(map,pr,0.).rgb;if(b.z>0.&&e.z<=0.)far+=vec3(1.,.72,.40)*exp(-length((pr-vec2(.427,.298))*R)*13.)*.20*(.6+.4*noise(vec2(t*7.,2.)));
+      vec2 n=(pr-vec2(.8045,.502))*R;float wall=smoothstep(.235,.19,abs(n.x))*smoothstep(.30,.26,abs(n.y)),band=smoothstep(.0205,.0165,abs(n.y)/sqrt(max(.02,1.-pow(n.x/.190,2.))))*smoothstep(.188,.18,abs(n.x));
+      if(b.y>0.){float groove=max(0.,dot(textureLod(map,pr,3.2).rgb-far,vec3(.33)))*9.;float run=.55+.45*sin(abs(n.y)*70.-t*6.);far+=vec3(1.,.90,.74)*groove*wall*(1.-band)*b.y*(.35+b.z*1.2)*run*exp(-abs(n.y)*7.)*1.6;
+        float w=sin(n.x*95.+t*13.)*.5+sin(n.x*171.-t*19.)*.3+sin(n.x*47.+t*7.)*.4;float ln=abs(n.y-w*.0125*(b.z+.05)*smoothstep(.19,.0,abs(n.x)));far+=(vec3(1.,.95,.86)*smoothstep(.0028,.0006,ln)*1.3+vec3(1.,.86,.66)*exp(-ln*130.)*.6)*smoothstep(.185,.13,abs(n.x))*b.y;far+=far*vec3(1.,.92,.78)*wall*b.y*(.9+b.z)*exp(-abs(n.y)*6.)+vec3(1.,.9,.7)*b.y*.018*exp(-length(n)*5.);}
+      vec3 c=far;float near=smoothstep(.95,1.7,z)*smoothstep(.0,.05,min(min(pf.x,1.-pf.x),min(pf.y,1.-pf.y)));if(near>0.)c=mix(c,textureLod(img,pf,0.).rgb,near);
+      float m=smoothstep(2.,4.6,z)*smoothstep(.50,.30,length((pm-.5)*vec2(1.,1.12)));if(m>0.){vec3 y=textureLod(plate,clamp(pm,0.,1.),0.).rgb;c=mix(c,y,m);}return c;}
+    void main(){vec2 q0=a.xy+(v-.5)/a.z;vec3 c=vec3(0);if(b.x>.002){for(float i=0.;i<9.;i++){float f=1.+b.x*((i+hash(v*77.+i))/9.-.5);c+=look(E1+(q0-E1)*f,a.z);}c/=9.;}else c=look(q0,a.z);
+      float lum=dot(c,vec3(.33));float key=exp(-length((v-vec2(.5,.5)))*1.1);vec3 lit=c*vec3(1.05,1.,.93)*(.35+1.0*key);c=mix(c*vec3(.30,.36,.46),lit,b.w);
+      // the pupil swallows everything
+      float pr2=length((q0-E1)*R)/.106;vec3 lamps=vec3(0),fur=vec3(0),shine=vec3(0);if(e.z>0.){float gone=1.-smoothstep(.12,.45,b.x);
+        const vec4 L[14]=vec4[14](vec4(.085,.30,.040,0.),vec4(.150,.62,.030,1.),vec4(.225,.40,.017,0.),vec4(.060,.55,.022,2.),vec4(.265,.70,.024,0.),vec4(.195,.215,.020,1.),vec4(.915,.36,.043,0.),vec4(.845,.66,.028,0.),vec4(.775,.27,.018,1.),vec4(.950,.60,.024,2.),vec4(.735,.72,.021,0.),vec4(.865,.205,.022,0.),vec4(.385,.215,.012,0.),vec4(.630,.775,.013,1.));
+        for(int i=0;i<14;i++){float n=float(i),on=smoothstep(0.,.10,t-.62-.075*mod(n*5.,14.));on*=(.86+.14*sin(t*(1.3+.4*mod(n,3.))+n*2.))*(1.-.7*step(.5,hash(vec2(n,floor(t*24.))))*step(t-.62-.075*mod(n*5.,14.),.22));
+          vec2 at=.5+(L[i].xy-.5)*pow(a.z/8.5,.55);float rad=L[i].z*pow(a.z/8.5,.55),d=length((v-at)*R);vec3 tint=L[i].w<.5?vec3(1.,.56,.20):L[i].w<1.5?vec3(.42,.66,1.):vec3(1.,.20,.10);
+          float g=d/(rad*2.4);lamps+=tint*(exp(-g*g)*.34+exp(-d*7.)*.05)*smoothstep(.20,.34,abs(L[i].x-.5))*on*gone;/* the same lights, mirrored small in the wet of his eye */vec2 mir=(q0-E1)*R/.106,sp=vec2((n-6.5)*.021,-.085-.018*sin(n*2.3)+.55*(n-6.5)*(n-6.5)*.0016);float me=length((mir-sp)*vec2(1.,.75));shine+=tint*(smoothstep(.0085,.004,me)*.9+exp(-me*90.)*.28)*on*gone;fur+=tint*exp(-d*3.4)*on*gone;}
+        fur*=c*.36;float iris=smoothstep(.235,.15,pr2);vec2 lp=(q0-E1)*R/.106;float open1=.205*b.y*sqrt(max(0.,1.-pow(lp.x/.30,2.)));float seen=smoothstep(open1+.012,open1-.02,abs(lp.y));vec3 dark=c*vec3(1.35,.85,.5)*iris*b.z*1.35*seen;c=mix(c,dark,e.z)+fur*(1.-seen*iris)+shine*seen*b.y;}c*=smoothstep(.030,.050,pr2)*e.x+1.-e.x;c+=dust(q0,6.*min(a.z,3.),.06,vec3(.5,.42,.32))*.22*step(a.z,4.);c+=lamps*1.5*smoothstep(.17,.25,length((v-.5)*R));o=vec4(finish(c*1.18*e.y),1);}`,
+  // the computer: a crystal set into the bronze of the ship. b: voice, light, how far the light has run along the traces
+  mind: `void main(){vec2 p=view(a.xy,a.z);vec2 n=(p-vec2(.5,.5))*R;vec3 c=I(p);float half1=.0535*sqrt(max(.0,1.-pow(n.x/.80,2.)))+.0005,band=smoothstep(half1+.002,half1-.003,abs(n.y))*smoothstep(.80,.78,abs(n.x));
+    float groove=max(0.,dot(textureLod(img,p,4.).rgb,vec3(.33))-dot(c,vec3(.33))-.012)*smoothstep(.062,.075,abs(n.y));float line=smoothstep(.02,.10,groove);
+    float reach=length(n*vec2(.75,1.));float on=smoothstep(b.z,b.z-.10,reach);float run=pow(.5+.5*sin(reach*46.-t*9.+noise(p*14.)*5.),3.);
+    vec3 warm=vec3(1.,.84,.60);vec3 res=c*(.30+.10*b.y)*vec3(.92,.96,1.05);
+    res+=c*warm*(b.y*.55+b.x*1.3)*exp(-max(0.,abs(n.y)-.05)*5.5)*smoothstep(.95,.3,abs(n.x));
+    res+=warm*line*on*(.16+b.x*.75+run*(.30+b.x*.9))*1.15;res+=warm*max(0.,textureLod(img,p,5.).r-c.r)*on*b.x*.6;
+    res=mix(res,c*.35+vec3(.004,.005,.007),band);
+    float shape=pow(smoothstep(.76,.0,abs(n.x)),.8);float w=0.;w+=sin(n.x*31.+t*12.)*.42+sin(n.x*57.-t*19.)*.30+sin(n.x*103.+t*27.)*.20+(noise(vec2(n.x*40.,t*14.))-.5)*.7;
+    for(float i=0.;i<3.;i++){float ln=abs(n.y-w*(.046-.012*i)*(b.x+.018)*shape*(i==1.?-.75:1.));float s1=i==0.?1.:.33;float slope=1.+b.x*2.2*shape;res+=(vec3(1.,.97,.90)*smoothstep(.0042*slope,.0010,ln)*1.5+vec3(1.,.82,.56)*exp(-ln*(62.-26.*b.x))*.75)*s1*b.y*smoothstep(.79,.60,abs(n.x))*(.55+.45*band);}
+    res+=warm*(b.x*.10+b.y*.02)*exp(-abs(n.y)*7.);res+=dust(p,7.,.05,vec3(.6,.5,.36))*.28;o=vec4(finish(res*1.15),1);}`,
+  planet: `void main(){vec2 v=near();
+    vec2 p=(v-vec2(.6,.2))/a.x+vec2(.6,.2);p.x+=a.x*.02-.02;vec3 c=texture(plate,p).rgb;
+    vec2 m=vec2(.36,.55),s=m+(v-m-a.yz)/a.w;float only=step(0.,s.x)*step(s.x,1.)*step(0.,s.y)*step(s.y,1.);float h=texture(map,s).r*only*(1.-b.w);
+    vec2 sh=m+(v-m-a.yz-vec2(.05,.14))/a.w;c*=1.-.35*smoothstep(.0,1.,textureLod(map,sh,4.5).r)*(1.-b.w)*step(0.,sh.x)*step(sh.x,1.)*step(0.,sh.y)*step(sh.y,1.);
+    c=mix(c,vec3(.008,.012,.02)+stars(v+.3,vec2(.5),0.),k);vec3 i=I(s)*mix(vec3(1.),vec3(.62,.68,.8),k);i+=vec3(.25,.6,1.)*blue(i)*b.x;i+=vec3(1.,.5,.12)*k*.6*smoothstep(.06,.2,I(s).r-I(s).b)*smoothstep(.06,.03,length((s-vec2(.219,.582))*R));i+=vec3(.2,.5,1.)*texture(soft,s).b*.12*b.x*blue(texture(soft,s).rgb*1.6);
+    c=mix(c,i,h);
+    if(lid>0.){float g1=seg(s,vec2(.266,.714),vec2(.352,.660)),g2=seg(s,vec2(.178,.668),vec2(.212,.650));c+=(vec3(1.,.42,.10)*(exp(-g1*60.)+exp(-g2*70.))*.9+vec3(1.,.86,.6)*(exp(-g1*260.)+exp(-g2*300.)))*lid+c*vec3(1.,.5,.2)*exp(-g1*12.)*lid*1.5;}
+    vec2 n1=vec2(.4,.447),n2=vec2(.456,.497);for(int n=0;n<2;n++){vec2 d=(s-(n==0?n1:n2))*R;d=vec2(d.x*.94+d.y*-.34,d.x*.34+d.y*.94);float fl=smoothstep(.16,.0,d.x)*step(-.005,d.x)*smoothstep(.016*(1.-d.x*4.),.0,abs(d.y+ (noise(vec2(d.x*30.-t*22.,float(n)))-.5)*.006));c+=vec3(1.,.55,.2)*fl*b.y+vec3(1.,.5,.2)*b.y*.25*exp(-length(d)*28.);}
+    c+=vec3(1.,.5,.3)*.05*(1.-k)*smoothstep(.5,0.,abs(p.y-.2-abs(p.x-.8)*.25));
+    o=vec4(finish(c),1);}`,
+  // a: look x, look y, zoom, light; b: fingers; e: focus, wrist
+  claws: `${HAND}void main(){vec2 p=view(a.xy,a.z);p.y+=e.y*.004*smoothstep(.2,.7,p.x);float far=smoothstep(.62,.35,p.y+p.x*.25);vec3 c=hand(p,e.x+far*.25);
+    float edge=smoothstep(.2,.75,texture(soft,p).b*3.2-texture(soft,p).r*1.6);float sweep=smoothstep(.55,.0,abs(p.x+p.y*.35-mix(-.1,.62,a.w)));
+    float key=smoothstep(.1,1.,a.w);c*=mix(vec3(.10,.13,.18),vec3(1.05,1.,.95),key*.75+sweep*.3*a.w)+vec3(.25,.35,.5)*edge*.5;c+=dust(p,9.,.1,vec3(.3,.34,.4))*.35*a.w;o=vec4(finish(c*1.1),1);}`,
+  // the view along both guns; b: how full, beams, flash, scar on the rock; k: seconds since the shot
+  sight: `
+    vec3 gun(vec2 p, vec3 c, vec2 s1, vec2 e1, inout float near){float w=along(p,s1,e1),d=seg(p,s1,e1),wide=mix(.060,.016,clamp(w,0.,1.));float lum=dot(c,vec3(.33));float on=smoothstep(-.02,.05,w)*smoothstep(1.02,.99,w)*smoothstep(b.x+.02,b.x-.05,w);
+      near+=exp(-d*7.)*on;return (vec3(1.,.36,.07)*exp(-d*d/(wide*wide))*.8+vec3(1.,.8,.48)*exp(-d*d/(wide*wide*.16)))*on*mix(.07,1.,smoothstep(.16,.04,lum))*(.8+.2*noise(vec2(w*20.-t*8.,t*6.)));}
+    vec3 beam(vec2 p, vec2 s1, vec2 e1){float w=clamp(along(p,s1,e1),0.,1.),d=seg(p,s1,e1),wide=mix(.0125,.0022,sqrt(w));return (vec3(1.,.38,.08)*exp(-d/(wide*2.6))*.9+vec3(1.,.9,.72)*smoothstep(wide,wide*.35,d)*1.5)*smoothstep(1.04,1.,along(p,s1,e1));}
+    void main(){vec2 p=view(a.xy,a.z);p+=a.w*vec2(noise(vec2(t*40.,1.))-.5,noise(vec2(t*37.,7.))-.5)*.006;
+    vec2 rk=vec2(.5,.507);float inrock=smoothstep(.082,.072,length((p-rk)*R));vec2 q=mix(p,turn(p,rk,k*.10),inrock);vec3 c=I(q);
+    float near=0.;vec3 g=gun(p,c,vec2(.02,.79),vec2(.367,.577),near)+gun(p,c,vec2(.98,.79),vec2(.633,.577),near);
+    c*=mix(.72,1.,min(1.,b.x+b.z));c+=c*vec3(1.,.46,.14)*near*mix(3.6,1.3,min(1.,b.z*2.))*b.x;c+=g*min(1.,b.x*1.6);
+    vec2 h1=vec2(.488,.492),far1=vec2(.484,.488);c+=c*vec3(1.,.55,.22)*b.z*(.55+1.6*smoothstep(.45,.1,p.y));
+    float body=smoothstep(.074,.060,length((p-rk)*R*vec2(1.,1.05)));
+    c+=(beam(p,vec2(.367,.573),far1)+beam(p,vec2(.633,.573),vec2(.517,.528)))*b.y;c+=vec3(1.,.55,.2)*b.y*(exp(-length((p-vec2(.367,.573))*R)*26.)+exp(-length((p-vec2(.633,.573))*R)*26.))*1.4;
+    c+=vec3(1.,.55,.2)*exp(-length((p-h1)*R)*60.)*b.w*1.6;c+=vec3(1.,.42,.1)*body*exp(-length((p-h1)*R)*32.)*b.w*.8;
+    for(float i=0.;i<14.;i++){float an=-2.6+hash(vec2(i,3.))*2.4;vec2 x=h1*R+vec2(cos(an),sin(an))*(1.-exp(-k*1.4))*(.03+.10*hash(vec2(i,8.)));c+=vec3(1.,.6,.28)*smoothstep(.0028,.0,length(p*R-x))*step(.001,k)*max(0.,1.-k*(.35+.4*hash(vec2(i,9.))))*1.3;}
+    o=vec4(finish(c*1.12),1);}`,
+  // full front; b: strike 0 or 1, seconds since, trembling, ring light
+  strike: `void main(){vec2 p=view(a.xy,a.z);p+=a.w*vec2(noise(vec2(t*41.,1.))-.5,noise(vec2(t*37.,7.))-.5)*.022;
+    float hair=smoothstep(.13,.18,length((p-vec2(.5,.45))*R*vec2(1.,.8)))*smoothstep(.42,.28,length((p-vec2(.5,.38))*R*vec2(1.,.8)));p.x+=(noise(p*vec2(10.,24.)+vec2(t*.9,t*.3))-.5)*.005*hair;p.y+=e.x*.004;
+    float jx=smoothstep(.090,.045,abs(p.x-.5));p.y+=e.w*jx*(.047*smoothstep(.535,.605,p.y)*smoothstep(.755,.63,p.y));
+    float arm=smoothstep(.36,.27,p.x)*smoothstep(.92,.6,p.y);vec3 c;
+    if(b.x<.5){vec2 q=p;q+=arm*vec2(noise(vec2(t*19.,3.))-.5,noise(vec2(t*23.,5.))-.5)*.007*b.z;q.y+=arm*e.y*.035;c=I(q);if(e.z>0.){vec3 s=vec3(0);for(float i=0.;i<9.;i++){float k1=i/8.;s+=I(vec2(q.x-arm*e.z*.05*k1,q.y-arm*e.z*.30*k1));}c=mix(c,s/9.,arm*step(.01,e.z));}
+      float rg=smoothstep(.30,.0,length((p-vec2(.5,.833))*R*vec2(.8,1.6)));c=c*vec3(.62,.66,.74)*(1.+.95*exp(-pow(length((p-vec2(.5,.47))*R)*2.6,2.)))+c*vec3(1.,.55,.2)*rg*b.w*1.3;c+=vec3(1.,.5,.15)*texture(soft,p).r*rg*b.w*.25;}
+    else{c=texture(plate,p).rgb;vec2 f=vec2(.383,.74);float l=length((p-f)*R);float k1=exp(-b.y*3.);c=c*vec3(.70,.70,.74)+c*vec3(1.,.55,.2)*(exp(-l*2.6)*(.9+1.5*k1))+vec3(1.,.62,.28)*exp(-l*15.)*(.15+.45*k1);c+=sparks(p,f,60.,b.y,1.5,.22);c+=vec3(1.,.75,.45)*.35*exp(-b.y*16.);}
+    c+=dust(p,7.,.09,vec3(.5,.32,.16))*.35;o=vec4(finish(c*1.12),1);}`,
+  // very close: img is sad, plate is angry, both at the same place. b: anger of the brow, the eyes, the nose, the mouth; e: breath, trembling, fire in the eyes
+  mood: `float spot(vec2 p, vec2 c, vec2 s){vec2 d=(p-c)/s;return exp(-dot(d,d));}
+    void main(){vec2 p=view(a.xy,a.z);p+=e.y*vec2(noise(vec2(t*33.,1.))-.5,noise(vec2(t*29.,7.))-.5)*.006;p.y+=e.x*.0035;
+    float mw=(p.x-.503)/.088,drop=.050*e.w*pow(max(0.,1.-mw*mw),.8),gap=0.;if(drop>.0004){float y0=.803+.012*pow(abs(p.x-.503)/.085,2.);gap=smoothstep(y0-.002,y0+.007,p.y)*smoothstep(y0+drop+.004,y0+drop-.010,p.y);p.y-=drop*clamp((p.y-y0)/(drop*1.12),0.,1.)*smoothstep(1.06,.90,p.y);}float head=length((p-vec2(.5,.45))*R*vec2(1.,.8)),hair=smoothstep(.26,.36,head)*smoothstep(.75,.5,head);p.x+=(noise(p*vec2(9.,22.)+vec2(t*.5,t*.2))-.5)*.0045*hair;
+    float sad=1.-b.x,l1=spot(p,vec2(.413,.405),vec2(.034,.022))+spot(p,vec2(.588,.405),vec2(.034,.022));
+    // sad: the inner brow goes up, the outer brow and the lids hang, the corners of the mouth fall
+    p.y+=sad*(.019*(spot(p,vec2(.462,.375),vec2(.030,.055))+spot(p,vec2(.540,.375),vec2(.030,.055)))-.007*(spot(p,vec2(.375,.40),vec2(.030,.05))+spot(p,vec2(.626,.40),vec2(.030,.05)))-.0125*l1-.011*(spot(p,vec2(.428,.795),vec2(.022,.03))+spot(p,vec2(.585,.795),vec2(.022,.03))));
+    // angry: the brow is pressed down and together
+    p.y-=b.x*.006*(spot(p,vec2(.455,.36),vec2(.05,.06))+spot(p,vec2(.545,.36),vec2(.05,.06)));
+    float brow=smoothstep(.43,.39,p.y),mouth=smoothstep(.66,.72,p.y),eyes=max(spot(p,vec2(.4125,.43),vec2(.045,.035)),spot(p,vec2(.589,.43),vec2(.045,.035)));
+    float m=mix(mix(b.z,b.x,brow),b.w,mouth);m=mix(m,b.y,eyes);vec3 c=mix(I(p),texture(plate,p).rgb,clamp(m,0.,1.));
+    c=mix(c,vec3(.040,.013,.010)*(1.+1.5*spot(p,vec2(.503,.803),vec2(.05,.02))),.94*gap*smoothstep(.0,.012,drop));
+    // cold starlight on a tired face, then something burns below him
+    vec3 cold=c*vec3(.62,.74,.94)*(.55+.75*exp(-length((p-vec2(.40,.42))*R)*1.9)),warm=c*vec3(1.12,.86,.66)*(.42+.95*exp(-length((p-vec2(.52,.74))*R)*1.7));c=mix(cold,warm,b.x*.85);
+    float iris=max(smoothstep(.030,.012,length((p-vec2(.4155,.434))*R)),smoothstep(.030,.012,length((p-vec2(.589,.434))*R)))*smoothstep(.10,.35,c.r-c.b);c+=c*vec3(1.,.55,.22)*iris*(.45+e.z*1.5);
+    c+=dust(p,6.,.04,vec3(.45,.42,.38))*.22;o=vec4(finish(c*1.12),1);}`,
+  // b: shake, beam, sparks age, -
+  // his cockpit, dark and awake. b: how far the light has come from his hands, the target, breathing, light on the rings; e: his two hands; k: the asteroid in the picture
+  wake: `void main(){vec2 p=dolly(v,a.xy,a.z,a.w);float body=D(p);vec2 rk=k<.5?vec2(.5,.188):vec2(.28,.402);float rr=k<.5?.118:.205;
+    p.x+=(noise(p*vec2(9.,20.)+vec2(t*.8,t*.3))-.5)*.0045*smoothstep(.3,.7,body);p.y+=b.z*.0035*smoothstep(.2,.7,body);
+    vec3 c=I(p),l=texture(plate,p).rgb;vec2 h1=(p-e.xy)*R,h2=(p-e.zw)*R;float far=min(length(h1),length(h2));float n=hash(floor(p*vec2(30.,17.)));
+    float on=smoothstep(b.x+.02,b.x-.16,far+n*.0);on*=mix(1.,.45+.55*step(.35,noise(vec2(t*26.,n*9.))),smoothstep(.0,.25,.30-(b.x-far))*step(b.x,2.));
+    float aim=smoothstep(rr,rr-.012,length((p-rk)*R));float a1=atan(h1.y,h1.x),a2=atan(h2.y,h2.x);float run=1.+b.w*(max(0.,sin(a1*2.-t*9.))*smoothstep(.22,.10,length(h1))+max(0.,sin(a2*2.+t*9.))*smoothstep(.22,.10,length(h2)))*1.3;
+    vec3 d=l-c;c+=d*mix(on,b.y,aim)*mix(run,1.,aim);c+=max(d,0.)*mix(on,b.y,aim)*.35*(.8+.2*sin(t*3.+p.x*20.));c+=max(texture(plate,p,3.5).rgb-texture(img,p,3.5).rgb,0.)*mix(on,b.y,aim)*.5;
+    c+=dust(p,7.,.05,vec3(.5,.4,.3))*.22*on;o=vec4(finish(c*1.22),1);}`,
+  // a picture of the war: the camera moves in, hot things burn and flicker. b: shake, fire, embers, smoke; e: where a light flashes, how strong
+  scene: `void main(){vec2 p=dolly(v+b.x*vec2(noise(vec2(t*39.,1.))-.5,noise(vec2(t*43.,7.))-.5)*.022,a.xy,a.z,a.w);
+    float heat=smoothstep(.30,.75,texture(soft,p).r-texture(soft,p).b*.6);vec2 q=p+heat*(vec2(noise(p*vec2(30.,18.)+vec2(0.,t*5.)),noise(p*vec2(22.,26.)+vec2(9.,t*6.)))-.5)*.007;vec3 c=I(q);
+    float hot=smoothstep(.34,.80,c.r-c.b*.75);c+=c*hot*(noise(vec2(t*8.,floor(p.x*9.)))*1.3+noise(p*8.+t*4.)-.75)*b.y;
+    float sm=fbm(p*R*2.8+vec2(t*.5,t*.12)),far=1.-smoothstep(.3,.7,D(p));c+=vec3(.20,.085,.05)*smoothstep(.45,.78,sm)*b.w*far;
+    float l=length((p-e.xy)*R);c+=vec3(1.,.58,.24)*(exp(-l*9.)+.35*exp(-l*3.))*e.z+c*vec3(1.,.6,.3)*e.z*1.2*exp(-l*2.4);
+    if(k>0.)for(float i=0.;i<26.;i++){float h=hash(vec2(i,2.)),g=hash(vec2(i,7.)),z=fract(t*(1.1+h)+g*5.);bool r=h>.5;vec2 s1=vec2(.36+.07*g,.22+.42*hash(vec2(i,4.))),e1=vec2(.60+.10*hash(vec2(i,5.)),.20+.40*hash(vec2(i,9.)));if(r){vec2 w=s1;s1=e1;e1=w;}vec2 x=mix(s1,e1,z),y=mix(s1,e1,min(1.,z+.09));float d=seg(p,x,y);vec3 col=r?vec3(1.,.55,.18):vec3(1.,.16,.08);float al=smoothstep(0.,.05,z)*smoothstep(1.,.93,z);c+=(col*exp(-d*170.)*.9+vec3(1.,.85,.7)*smoothstep(.0022,.0008,d))*al;}
+    c+=embers(v,46.,.5)*b.z;o=vec4(finish(c*1.08),1);}`,
+  // his ship flies over us: its belly is a real surface with height, seen from below. a: tilt of the camera, where the engines are, how high above us, shake; b: how high the planet stands, light in the guns, how close the engines are; k: seconds
+  over: `const float LEN=4.;vec2 tex(vec3 q){return vec2(.5+q.x/(LEN*1.7778),1.-(q.z-a.y)/LEN);}
+    void main(){vec2 s=(v-.5)*R;s+=a.w*vec2(noise(vec2(t*31.,1.))-.5,noise(vec2(t*27.,7.))-.5)*.016;float ca=cos(a.x),sa=sin(a.x);vec3 d=normalize(vec3(s.x,-s.y*ca+sa,ca+s.y*sa));
+      float h0=v.y-b.x;vec2 bg=vec2(v.x*.82+.12,.175+h0*.82);float lx=(bg.x-.9)*(bg.x-.9),limb=bg.y-.155-.27*lx-.17*lx*lx;vec3 c=bg.y>.004?max(textureLod(plate,bg,0.).rgb-.035*(1.-smoothstep(.10,.22,bg.y)),0.)*vec3(.80,.76,.74)*smoothstep(.004,.10,bg.y):vec3(0.);c+=stars(vec2(v.x,h0)*.9+.31,vec2(.5),0.)*.9*smoothstep(.02,-.06,h0+.10*(1.-v.x));c+=vec3(1.,.36,.16)*(limb<0.?exp(limb*26.):exp(-limb*9.))*.17+vec3(1.,.66,.46)*exp(-abs(limb)*95.)*.20;vec2 way=vec2(.5,.5+tan(a.x));c+=stars(v,way,.55)*vec3(1.,.80,.62)*.10*smoothstep(.02,-.03,limb);
+      if(d.y>.02){float top=a.z,low=a.z-.20;vec2 g0=tex(d*top/d.y),gx=dFdx(g0)*.55,gy=dFdy(g0)*.55;if(length(gx)+length(gy)>.4){gx=vec2(0.);gy=vec2(0.);}float hit=0.,side=0.;vec2 q=vec2(0.);float hh=0.;
+        for(int i=0;i<=80;i++){float y=mix(low,top,float(i)/80.);vec3 w=d*y/d.y;q=tex(w);if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)continue;vec2 m=textureLod(map,q,0.).rg;hh=m.r;if(m.g>.5&&y>=top-m.r*.20){hit=1.;side=smoothstep(.006,.020,y-top+m.r*.20);break;}}
+        float dist=top/d.y;if(hit>.5){vec3 b1=textureGrad(img,q,gx,gy).rgb;float rel=textureLod(map,q+vec2(.004,0.),0.).r-textureLod(map,q-vec2(.004,0.),0.).r;b1=mix(b1,textureLod(img,q,4.).rgb*.55,side);vec3 lit=b1*1.15*(1.-.5*clamp(rel*3.,-.25,1.));lit*=1.-.35*smoothstep(.45,.9,dot(lit,vec3(.33)));lit+=b1*vec3(1.,.42,.22)*.55*smoothstep(.2,2.4,dist);lit+=b1*vec3(1.,.5,.2)*2.2*smoothstep(.70,1.,q.y);
+          // the red planet shines on it from below, sunlight wanders over the plates, the guns are awake
+          lit*=.82;lit+=b1*vec3(1.,.34,.16)*.38*smoothstep(.3,1.6,dist)*(.6+.4*noise(q*6.+t*.2));lit+=b1*vec3(1.,.88,.72)*.55*exp(-pow((q.y+q.x*.25-mix(-.1,1.35,fract(t/7.25)))*7.,2.));
+          float gx1=min(abs(q.x-.4586),abs(q.x-.5417)),rail=smoothstep(.016,.004,gx1)*smoothstep(.10,.13,q.y)*smoothstep(.505,.48,q.y);float runs=pow(.5+.5*sin(q.y*30.+t*7.),6.);lit+=(vec3(1.,.36,.08)*.10+vec3(1.,.62,.28)*runs*.42)*rail*b.y;lit+=b1*vec3(1.,.42,.14)*b.y*.8*exp(-gx1*34.)*smoothstep(.06,.14,q.y)*smoothstep(.58,.48,q.y);
+          c=lit;}
+        // the two engines burn behind it
+        vec3 w=d*(top-.07)/d.y;vec2 f=tex(w);for(int n=0;n<2;n++){float fx=(f.x-(n==0?.4357:.5631))*1.7778,fy=f.y-.945;float len1=.16+.03*noise(vec2(t*19.,float(n)));float fl=exp(-fx*fx*(1700.-900.*clamp(fy/len1,0.,1.)))*smoothstep(-.012,.004,fy)*exp(-max(fy,0.)/len1*2.6);c+=(vec3(1.,.42,.12)*1.5+vec3(1.,.85,.6)*1.6*exp(-max(fy,0.)*26.))*fl;c+=vec3(1.,.45,.15)*.30*exp(-length(vec2(fx,fy))*15.);
+            // hot gas behind the engines, torn by the speed
+            float gas=fbm(vec2(fx*26.+float(n)*5.,fy*7.-t*5.));c+=mix(vec3(.55,.16,.05),vec3(1.,.55,.24),gas)*exp(-fx*fx*(220.-120.*clamp(fy,0.,1.)))*smoothstep(.0,.06,fy)*exp(-max(fy,0.)*3.4)*gas*1.1;}
+          // cold gas leaks out of four valves
+          for(int n=0;n<4;n++){vec2 at1=vec2(n<2?.386:.612,(n==0||n==2)?.50:.71);vec2 z=vec2((f.x-at1.x)*1.7778,f.y-at1.y);float g1=fbm(vec2(z.x*30.+float(n)*7.,z.y*11.-t*3.4));float blow=smoothstep(.2,.7,noise(vec2(t*.8+float(n)*3.,4.)));c+=vec3(.80,.74,.70)*smoothstep(-.005,.03,z.y)*exp(-max(z.y,0.)*6.)*exp(-z.x*z.x/(.0002+z.y*z.y*.10+.0004))*g1*blow*1.3;}}
+      // the engines pass over our heads: their light floods the lens, sparks fall out of them
+      c+=vec3(1.,.50,.20)*b.z*(.28*exp(-v.y*3.2)+.10);c+=vec3(1.,.62,.34)*b.z*exp(-abs(v.y-.20)*60.)*.38*exp(-abs(v.x-.5)*1.6);if(k>0.)c+=sparks(v,vec2(.40,.10),46.,k,1.5,.30)+sparks(v,vec2(.60,.10),46.,k*1.07,1.5,.30);
+      c+=dust(v,7.,.02,vec3(.5,.35,.25))*.12;o=vec4(finish(c*1.12),1);}`,
+  // his whole ship from the side. a: look, zoom; b: how far the ship is shifted against the planet, light of the engines
+  whole: `void main(){vec2 p=cam(view(a.xy,a.z),vec2(.5),1.,vec2(b.x,b.z));vec3 c=I(p);float st=(1.-smoothstep(.1,.5,D(p)))*step(p.y,.80);c+=stars(view(a.xy,a.z)*.8+.07,vec2(.5),0.)*.30*st;
+    vec2 n1=(p-vec2(.880,.447))*R,n2=(p-vec2(.822,.352))*R;float fl=.75+.25*noise(vec2(t*13.,3.));c+=vec3(1.,.52,.2)*(exp(-length(n1*vec2(n1.x>0.?.55:2.4,1.7))*15.)*.8+exp(-length(n2*vec2(n2.x>0.?.55:2.4,1.7))*19.)*.4)*b.y*fl;
+    float sweep=exp(-pow((p.x+p.y*.3-b.w)*4.2,2.));c*=1.+.40*sweep*smoothstep(.3,.7,D(p));o=vec4(finish(c*1.16),1);}`,
+  battle: `void main(){vec2 p=dolly(v+b.x*vec2(noise(vec2(t*39.,1.))-.5,noise(vec2(t*43.,7.))-.5)*.02,a.xy,a.z,a.w);float hair=smoothstep(.14,.2,length((p-vec2(.5,.45))*R))*smoothstep(.42,.3,length((p-vec2(.5,.36))*R));p.x+=(noise(p*vec2(10.,24.)+vec2(t*3.,t))-.5)*.008*hair;vec3 c=I(p);
+    float sm=fbm(p*R*2.6+vec2(t*.9,-t*.35)),sm2=fbm(p*R*6.+vec2(t*1.7,t*.2)+9.);float back=1.-smoothstep(.25,.6,D(p));c+=vec3(.42,.07,.03)*smoothstep(.42,.75,sm)*(.25+.75*back)*.8;c=mix(c,vec3(.20,.055,.035)*(.6+sm2),smoothstep(.55,.95,p.y+sm2*.35)*.45*(1.-smoothstep(.5,.8,D(p))));
+    float d=seg(p,vec2(.848,.523),vec2(1.3,.47));c+=(vec3(1.,.42,.1)*exp(-d*17.)*1.1+vec3(1.,.9,.7)*exp(-d*85.))*b.y;c+=c*vec3(1.,.45,.15)*b.y*exp(-length((p-vec2(.84,.52))*R)*3.2)*1.6;
+    c+=embers(v,60.,.55);o=vec4(finish(c*1.05),1);}`,
+  // b: shake, shove, age of the hit, -
+  slam: `void main(){vec2 u=v+b.x*vec2(noise(vec2(t*39.,1.))-.5,noise(vec2(t*43.,7.))-.5)*.03;vec2 p=a.xy+(u-a.xy)/a.z;for(int i=0;i<5;i++){vec2 q=a.xy+(u-a.xy)/a.z;p=q-vec2(b.y,0.)*D(p);}
+    float hair=smoothstep(.42,.30,length((p-vec2(.27,.36))*R))*smoothstep(.47,.38,p.x);p.x+=(noise(p*vec2(12.,26.)+vec2(-t*4.,t))-.5)*.010*hair;vec3 c=I(p);float lamp=length((p-vec2(.597,.215))*R);c+=vec3(1.,.08,.04)*exp(-lamp*4.)*.35*(.5+.5*sin(t*9.));
+    c+=c*vec3(1.,.6,.3)*exp(-length((p-vec2(.87,.43))*R)*3.)*exp(-b.z*5.)*3.*step(0.,b.z);c+=vec3(1.,.8,.5)*exp(-length((p-vec2(.87,.43))*R)*11.)*exp(-b.z*7.)*step(0.,b.z)*1.4;if(b.z>0.)c+=sparks(p,vec2(.87,.43),70.,b.z,1.7,.35);
+    for(float i=0.;i<3.;i++){vec2 q=u*R*vec2(34.+i*14.,2.2)+vec2(i*7.+u.y*3.,-t*(9.+i*3.));float h=hash(floor(q)+i*13.);c+=vec3(.5,.58,.7)*step(.86,h)*smoothstep(.5,.0,abs(fract(q.x)-.5)*2.2)*smoothstep(0.,.3,fract(q.y))*smoothstep(1.,.5,fract(q.y))*.13;}
+    o=vec4(finish(c*1.1),1);}`,
+  // b: explosions, flash, candles
+  rich: `void main(){vec2 p=dolly(v,a.xy,a.z,a.w);vec3 c=I(p);float hot=smoothstep(.25,.6,c.r-c.b*.8);float win=smoothstep(.17,.22,p.x)*smoothstep(.95,.92,p.x)*smoothstep(.13,.2,p.y)*smoothstep(.74,.68,p.y);
+    float fl=noise(vec2(t*7.,floor(p.x*7.)))*1.4;c+=c*hot*win*(fl-.35)*1.3*b.x;c*=1.+ (1.-win)*hot*(noise(vec2(t*9.,p.x*4.))-.5)*.5;
+    vec2 x1=vec2(.838,.345),x2=vec2(.665,.232);c+=vec3(1.,.55,.22)*(exp(-length((p-x1)*R)*7.)*b.y*1.2+exp(-length((p-x2)*R)*12.)*b.z*1.1)*win;c+=c*vec3(1.,.6,.3)*(b.y+b.z*.5)*1.1*(1.-win*.5)*smoothstep(.0,.6,p.x);if(b.w>0.)c+=sparks(p,x1,40.,b.w,.55,0.)*win*.8;o=vec4(finish(c*1.08),1);}`,
+  // the rock explodes; b: beam light, heat of the cracks, how far the pieces are, age of the explosion
+  broken: `float cutx(float y){return .500+.050*(noise(vec2(y*5.3,2.))-.5)*2.+.016*(noise(vec2(y*17.,7.))-.5)*2.+.0045*(noise(vec2(y*70.,4.))-.5)*2.+(y-.5)*-.16;}
+    float cuty(float x,float s){return (s>0.?.565:.455)+.055*(noise(vec2(x*6.,9.+s))-.5)*2.+.018*(noise(vec2(x*21.,5.))-.5)*2.+.005*(noise(vec2(x*80.,3.))-.5)*2.+(x-.5)*.25*s;}
+    vec3 piece(vec2 q, float sx, float sy, out float m1){float dx=(q.x-cutx(q.y))*sx*1.7778,dy=(q.y-cuty(q.x,sx))*sy;float e1=min(dx,dy);float in1=smoothstep(1.06,1.02,length((q-vec2(.4988,.511))/vec2(.226,.319)));m1=in1*smoothstep(-.002,.002,e1);vec3 c=I(q);e1=max(e1,0.);
+      float cr=pow(1.-abs(noise(q*vec2(26.,30.))*2.-1.),14.)*exp(-e1*7.);c+=c*vec3(1.,.5,.18)*(exp(-e1*8.)*b.y*2.6+1.1*b.y*b.y*exp(-b.w*2.6));c+=(vec3(1.,.40,.09)*exp(-e1*34.)*1.7+vec3(1.,.85,.5)*exp(-e1*150.)+vec3(1.,.45,.12)*cr*1.3)*b.y;return c;}
+    void main(){vec2 p=view(a.xy,a.z);p+=a.w*vec2(noise(vec2(t*41.,1.))-.5,noise(vec2(t*37.,7.))-.5)*.035;vec2 m=vec2(.4988,.511);float g=b.z,on=step(.001,b.w);
+      vec3 c=stars(p*.9+.05,vec2(.5),0.)*.5+vec3(.003);float l=length((p-m)*R),an=atan((p-m).y,(p-m).x*1.7778);
+      // the fire behind the pieces
+      float grow=1.-exp(-b.w*2.2);vec2 out1=(p-m)*R/(.30+grow*.95);vec2 curl=vec2(fbm(out1*5.+vec2(0.,b.w*.35)),fbm(out1*5.+vec2(7.,-b.w*.3)))-.47;
+      float n1=fbm(out1*6.5+curl*2.4+3.),n2=fbm(out1*17.+curl*4.),big=.08+.60*grow;float fire=smoothstep(big,big*.25,l+(n1-.47)*.75+(n2-.47)*.22)*on;float heat=(1.15-l/max(big,.01)*.75)*(.35+n1*1.5)*exp(-b.w*.95)+(n2-.47)*.5;
+      vec3 smoke=vec3(.085,.062,.052)*(.4+n2*1.3);vec3 flame=mix(smoke,vec3(.62,.12,.02),smoothstep(.16,.34,heat));flame=mix(flame,vec3(1.,.42,.08),smoothstep(.32,.55,heat));flame=mix(flame,vec3(1.35,1.05,.66),smoothstep(.55,.95,heat));c=mix(c,flame,fire*mix(.96,.0,smoothstep(1.,3.,b.w)));
+      float rays=pow(noise(vec2(an*7.,2.))*noise(vec2(an*19.,6.)),1.2);c+=vec3(1.,.6,.3)*rays*exp(-l*2.2)*2.2*exp(-b.w*3.2)*on;float ring=abs(l-b.w*1.05-.12);c+=vec3(1.,.72,.45)*exp(-ring*70.)*.55*exp(-b.w*2.2)*on;
+      for(int k1=0;k1<4;k1++){float sx=k1<2?-1.:1.,sy=(k1==0||k1==2)?-1.:1.;float h=hash(vec2(float(k1),4.));vec2 dir=vec2(sx*(.75+.35*h),sy*(.55+.5*hash(vec2(float(k1),7.))));vec2 q=turn(p-dir*g,m+vec2(sx*.10,sy*.13),sx*sy*g*(1.6+2.2*h));float mk;vec3 A=piece(q,sx,sy,mk);c=mix(c,A,mk);}
+      for(float i=0.;i<2.;i++){vec2 s1=vec2(-.15,.60+i*.21),e1=vec2(.315+i*.02,.415+i*.17);float d=seg(p,s1,e1);c+=(vec3(1.,.38,.08)*exp(-d*48.)*.9+vec3(1.,.92,.75)*smoothstep(.009,.003,d)*1.6+vec3(1.,.6,.28)*exp(-length((p-e1)*R)*16.)*1.3)*b.x*(.94+.06*sin(t*70.));c+=c*vec3(1.,.5,.2)*exp(-length((p-e1)*R)*5.)*b.x*.38;}
+      if(b.w>0.){for(float i=0.;i<190.;i++){float u=hash(vec2(i,3.)),sp=hash(vec2(i,8.)),w1=hash(vec2(i,12.));float a1=u*6.283;vec2 x=m*R+vec2(cos(a1),sin(a1))*(.04+.22*w1+(1.-exp(-b.w*1.1))*(.12+1.35*sp*sp));float sz=mix(.0016,.021,pow(hash(vec2(i,5.)),5.));vec2 z=p*R-x;if(dot(z,z)>sz*sz*9.)continue;float k1=b.w*(w1-.5)*7.;z=vec2(z.x*cos(k1)-z.y*sin(k1),z.x*sin(k1)+z.y*cos(k1));float a2=atan(z.y,z.x);float f1=length(z*vec2(1.,1.+u*.7))*(.80+.55*noise(vec2(a2*1.3+i*3.,i))+.22*noise(vec2(a2*4.+i,i*2.)));vec3 stone=I(vec2(.40,.42)+vec2(u,w1)*.12+z*2.2);vec3 col=mix(vec3(1.,.50,.16)*1.3+stone,stone*(.35+1.1*smoothstep(-sz,sz,-(p*R-x).x-(p*R-x).y*.6)),smoothstep(.2,1.3,b.w+sp*.3));c=mix(c,col,smoothstep(sz,sz*.75,f1));}
+        c+=sparks(p,m,90.,b.w,2.1,0.);c+=vec3(1.,.88,.70)*2.6*exp(-b.w*22.);}
+      o=vec4(finish(c*1.12),1);}`,
+};
+const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const vert = compile(gl.VERTEX_SHADER, `#version 300 es
+out vec2 v;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`);
+const programs = {};
+for (const [name, src] of Object.entries(SHADERS)) {
+  const p = gl.createProgram(); gl.attachShader(p, vert);
+  try { gl.attachShader(p, compile(gl.FRAGMENT_SHADER, HEAD + src)); } catch (e) { throw new Error(`${name}: ${e.message}`); }
+  gl.linkProgram(p); programs[name] = { p, u: (n) => gl.getUniformLocation(p, n) };
+}
+const picture = async (file) => { const i = new Image(); i.src = `/assets/${file}.jpg`; await i.decode(); return i; };
+const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
+const texture = (source) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, gl.MIRRORED_REPEAT); return x; };
+const blurred = (img, px) => { const c = sheet(960, 540), x = c.getContext("2d"); x.filter = `blur(${px}px)`; x.drawImage(img, 0, 0, 960, 540); return c; };
+// the outline of every finger in percent of the picture
+const FINGERS = [
+  ["#f00", [[25.5, 81.5], [26, 76], [27.6, 70], [30, 64.4], [31.3, 60], [34, 54.5], [36.5, 50], [39.2, 46], [41.8, 42], [45, 40.5], [49, 44], [49.5, 50], [47.8, 55], [46.4, 58.8], [44, 63], [41, 69], [39.8, 73], [37.4, 77.2], [34.5, 79.8], [31, 80.2], [29, 79.6], [27, 81.6]]],
+  ["#0f0", [[14.9, 74.8], [15.6, 70], [17.8, 64], [20.3, 58], [21, 55.4], [23.8, 50], [27.8, 45], [30.4, 39], [33.6, 34], [37.5, 33.5], [40, 40], [39.4, 46], [36.5, 50], [34, 54.5], [31.3, 60], [29.6, 63], [28.4, 66], [26.8, 70.4], [24, 74.3], [20.6, 73.6], [18.6, 71.4], [16.6, 74.4]]],
+  ["#00f", [[12.3, 67], [13, 61.6], [15.7, 56], [18, 52], [19.8, 48], [23.2, 43], [26.8, 37.6], [29.4, 34.2], [33, 33.6], [33.6, 34], [30.4, 39], [27.8, 45], [23.8, 50], [21, 55.4], [20.3, 58], [18.4, 62.6], [17, 65.4], [15.4, 63.6], [13.8, 66.8]]],
+];
+const masks = () => { const c = sheet(1920, 1080), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1920, 1080); x.globalCompositeOperation = "lighter"; x.filter = "blur(2.5px)"; for (const [colour, points] of FINGERS) { x.fillStyle = colour; x.beginPath(); points.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"](a * 19.2, b * 10.8)); x.closePath(); x.fill(); } return c; };
+const depth = (base, ovals, px = 26) => { const c = sheet(960, 540), x = c.getContext("2d"); x.fillStyle = `rgb(${base * 255},0,0)`; x.fillRect(0, 0, 960, 540); x.filter = `blur(${px}px)`; for (const [cx, cy, w, h, d] of ovals) { x.fillStyle = `rgb(${d * 255},0,0)`; x.beginPath(); x.ellipse(cx * 960, cy * 540, w * 960, h * 540, 0, 0, 7); x.fill(); } return c; };
+const cutout = (shapes, px, w = 1920) => { const c = sheet(w, w * 0.5625), x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); x.filter = `blur(${px}px)`; x.fillStyle = "#f00"; for (const s of shapes) { x.beginPath(); s.forEach(([a, b], i) => x[i ? "lineTo" : "moveTo"]((a / 100) * c.width, (b / 100) * c.height)); x.closePath(); x.fill(); } return c; };
+const SHIP = [[[18, 43], [18.6, 41.2], [21.3, 40.4], [22, 42.2], [25.5, 45], [30.5, 45.6], [36, 44.6], [39.6, 43.4], [40, 45.8], [41.5, 46.2], [42.5, 48.4], [45.3, 47.4], [45.8, 48.6], [45.7, 51.2], [44.9, 53.5], [45.6, 57], [48.8, 60.8], [56.5, 64.2], [55.2, 66], [51, 67.5], [48.8, 67], [48.6, 68.6], [47, 68.8], [44.6, 71], [43, 71], [43.2, 69.4], [41, 69], [39.3, 68.8], [39.5, 67.2], [41.2, 65.6], [36.6, 64.8], [34, 67.4], [28, 72.4], [26.3, 72.3], [26.3, 70], [29.8, 67], [25, 68], [21.2, 67.4], [22.2, 65.8], [17.6, 67.8], [17.6, 65.6], [20, 64], [17, 63.6], [17, 61], [19.4, 58], [19.2, 55.4], [21, 53.2], [18.8, 53], [19.4, 50.6], [17, 50.4], [17.2, 48.8], [19.4, 48]]];
+const planetPlate = (img) => {
+    // the same planet without the ship: ground from the right half covers the hole
+    const c = sheet(1920, 1080), x = c.getContext("2d"), m = sheet(1920, 1080), y = m.getContext("2d"); x.drawImage(img, 0, 0);
+    y.filter = "blur(26px)"; y.beginPath(); y.ellipse(700, 610, 440, 215, 0.12, 0, 7); y.fill(); y.filter = "none"; y.globalCompositeOperation = "source-in"; y.drawImage(img, -740, 60, 1920, 1080); x.drawImage(m, 0, 0); return c; };
+/** the belly of his ship. red: how far a part hangs down, green: where the ship is */
+const belly = (img) => {
+  const w = 960, h = 540, c = sheet(w, h), x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+  const d = x.getImageData(0, 0, w, h), space = new Uint8Array(w * h), todo = [];
+  const see = (i) => { if (!space[i] && Math.max(d.data[i * 4], d.data[i * 4 + 1], d.data[i * 4 + 2]) < 17) { space[i] = 1; todo.push(i); } };
+  for (let i = 0; i < w; i++) see(i); for (let j = 0; j < h; j++) { see(j * w); see(j * w + w - 1); }
+  while (todo.length) { const i = todo.pop(), a = i % w; if (a > 0) see(i - 1); if (a < w - 1) see(i + 1); if (i >= w) see(i - w); if (i < w * (h - 1)) see(i + w); }
+  const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([a, b]) => [a / 16.8, b / 9.45]), tip = (x0, y0, x1, y1) => [[(x0 + x1) / 2, y0], [x1, y0 + 60], [x1, y1], [x0, y1], [x0, y0 + 60]].map(([a, b]) => [a / 16.8, b / 9.45]);
+  const parts = [[0.18, 9, [[[812, 75], [860, 75], [912, 560], [870, 865], [812, 865], [762, 560]].map(([a, b]) => [a / 16.8, b / 9.45])]], [0.45, 5, [tip(684, 592, 780, 890), tip(902, 592, 998, 890)]], [0.75, 1.5, [tip(403, 358, 441, 577), tip(494, 346, 531, 566), tip(1149, 346, 1185, 566), tip(1240, 358, 1278, 577)]], [0.8, 1.5, [box(738, 290, 802, 478), box(880, 290, 942, 478)]], [0.72, 1.2, [box(751, 98, 790, 292), box(891, 98, 929, 292)]]];
+  const m = sheet(w, h), y = m.getContext("2d", { willReadFrequently: true }); y.fillStyle = "#000"; y.fillRect(0, 0, w, h); y.globalCompositeOperation = "lighten"; for (const [up, soft, shapes] of parts) { y.filter = `blur(${soft}px)`; y.fillStyle = `rgb(${up * 255},0,0)`; for (const s of shapes) { y.beginPath(); s.forEach(([a, b], i) => y[i ? "lineTo" : "moveTo"]((a / 100) * w, (b / 100) * h)); y.closePath(); y.fill(); } }
+  const e = y.getImageData(0, 0, w, h); for (let i = 0; i < w * h; i++) e.data[i * 4 + 1] = space[i] || Math.floor(i / w) > 508 ? 0 : 255; y.globalCompositeOperation = "source-over"; y.filter = "none"; y.putImageData(e, 0, 0); return m; };
+const files = { claws: "real-paw", charge: "real-gun", sight: "real-sight" }, loaded = {}, handMap = texture(masks());
+for (const f of new Set(Object.values(files))) { const img = await picture(f); loaded[f] = [texture(img), texture(blurred(img, 5)), handMap]; }
+
+const outside = { planet: ["real-ship", () => cutout(SHIP, 2.2), planetPlate], space: ["real-space"], mind: ["real-mind"], broken: ["real-rock"],
+  strike: ["real-raise", null, "real-fist"], mood: ["real-sad", null, "real-angry"],
+  battle: ["real-charge", () => depth(0.08, [[0.5, 1.02, 0.6, 0.18, 0.35], [0.48, 0.55, 0.22, 0.34, 0.55], [0.5, 0.42, 0.14, 0.3, 0.8], [0.34, 0.85, 0.09, 0.14, 1], [0.76, 0.62, 0.12, 0.14, 0.85]], 24)],
+  over: ["real-belly", (img) => belly(img), await (async () => { const p = planetPlate(await picture("real-ship")); return () => p; })()],
+  whole: ["real-whole", () => depth(0.02, [[0.3, 0.45, 0.2, 0.15, 1], [0.52, 0.48, 0.24, 0.2, 1], [0.7, 0.48, 0.2, 0.18, 1]], 20)],
+  field: ["real-field", () => depth(0.10, [[0.5, 1.0, 0.8, 0.36, 0.6], [0.53, 0.68, 0.13, 0.2, 1], [0.68, 0.6, 0.08, 0.32, 1]], 28)],
+  board: ["real-board", () => depth(0.06, [[0.3, 0.6, 0.17, 0.5, 1], [0.54, 0.6, 0.13, 0.5, 1], [0.08, 0.5, 0.12, 0.6, 0.6]], 26)],
+  money: ["real-money", () => depth(0.05, [[0.14, 0.55, 0.12, 0.5, 0.55], [0.4, 0.22, 0.17, 0.16, 0.9], [0.55, 0.68, 0.22, 0.2, 1], [0.86, 0.62, 0.16, 0.2, 0.9]], 20)],
+  armada: ["real-armada", () => depth(0.05, [[0.8, 1.1, 0.9, 0.3, 0.2], [0.27, 0.23, 0.2, 0.13, 0.4], [0.18, 0.6, 0.14, 0.13, 0.55], [0.6, 0.5, 0.3, 0.26, 1], [0.87, 0.73, 0.1, 0.2, 0.8], [0.154, 0.87, 0.05, 0.06, 0.9]], 26)],
+  panic: ["real-panic", () => depth(0.10, [[0.5, 1.0, 0.8, 0.32, 0.7], [0.33, 0.52, 0.2, 0.14, 1], [0.7, 0.3, 0.24, 0.16, 0.5]], 30)],
+  skim: ["real-skim", () => depth(0.10, [[0.5, 0.8, 0.8, 0.4, 0.5], [0.42, 0.55, 0.24, 0.26, 1]], 30)],
+  clash: ["real-clash", () => depth(0.05, [[0.2, 0.44, 0.24, 0.24, 0.8], [0.8, 0.44, 0.24, 0.24, 0.8], [0.14, 0.77, 0.14, 0.16, 0.9], [0.88, 0.77, 0.13, 0.16, 0.9], [0.5, 0.79, 0.14, 0.13, 1]], 24)],
+  soldier: ["real-soldier", () => depth(0.06, [[0.42, 0.65, 0.16, 0.5, 0.9], [0.5, 0.95, 0.7, 0.2, 0.5]], 30)],
+  back: ["real-back", () => depth(0.02, [[0.5, 0.75, 0.14, 0.42, 1], [0.5, 0.95, 0.3, 0.3, 0.9], [0.17, 0.85, 0.1, 0.2, 0.7], [0.83, 0.85, 0.1, 0.2, 0.7]], 22), "real-back-on"],
+  dial: ["real-side", () => depth(0.05, [[0.65, 0.55, 0.14, 0.35, 1], [0.7, 0.85, 0.14, 0.4, 1]], 26), "real-side-on"],
+  side: ["real-side", () => depth(0.05, [[0.65, 0.55, 0.14, 0.35, 1], [0.7, 0.85, 0.14, 0.4, 1]], 26), "real-side-on"],
+  slam: ["real-slam", () => depth(0.05, [[0.22, 0.6, 0.22, 0.5, 0.9], [0.38, 0.38, 0.12, 0.25, 1], [0.58, 0.6, 0.16, 0.16, 1], [0.8, 0.6, 0.13, 0.5, 0.55]], 24)],
+  rich: ["real-rich", () => depth(0.08, [[0.22, 0.7, 0.1, 0.42, 0.75], [0.44, 0.65, 0.12, 0.46, 1], [0.64, 0.62, 0.07, 0.3, 0.6], [0.94, 0.68, 0.05, 0.35, 0.7]], 14)],
+};
+for (const [name, [file, map, plate]] of Object.entries(outside)) { const img = await picture(file); files[name] = name; loaded[name] = [texture(img), texture(blurred(img, 9)), map ? texture(map(img)) : handMap, texture(typeof plate === "string" ? await picture(plate) : plate ? plate(img) : sheet(2, 2))]; }
+
+{ // his cockpit, his face and his eye for the fall into the pupil
+  const [far, face, eye] = await Promise.all(["real-calm", "real-face", "real-eye"].map(picture)); files.dive = "dive"; loaded.dive = [texture(face), handMap, texture(far), texture(eye)]; }
+/* ---------- the title: letters cut out of the bronze of his ship ---------- */
+const LETTERS = [[[[0, 1], [0, 0], [0.72, 0], [0.72, 0.5], [0.12, 0.5]], [[0.34, 0.5], [0.76, 1]]], [[[0, 0], [0, 1]], [[0.72, 0], [0.72, 1]], [[0, 0.5], [0.72, 0.5]]], [[[0.7, 0], [0, 0], [0, 1], [0.7, 1]], [[0, 0.5], [0.58, 0.5]]], [[[0.7, 0], [0, 0], [0, 1], [0.7, 1]], [[0, 0.5], [0.58, 0.5]]], [[[0, 0], [0.72, 0], [0, 1], [0.74, 1]]]];
+const bronze = await picture("shot-02"), word = sheet(1280, 720);
+{ const x = word.getContext("2d"), h = 128, gap = 158, left = 640 - (gap * 4 + 0.72 * h) / 2; x.lineWidth = 25; x.lineJoin = "miter"; x.miterLimit = 3; x.lineCap = "square"; x.strokeStyle = "#fff";
+  LETTERS.forEach((l, i) => { for (const line of l) { x.beginPath(); line.forEach(([a, b], n) => x[n ? "lineTo" : "moveTo"](left + i * gap + a * h, 360 - h / 2 + b * h)); x.stroke(); } });
+  x.globalCompositeOperation = "source-in"; x.fillStyle = "#94704c"; x.fillRect(0, 0, 1280, 720); x.globalCompositeOperation = "source-atop"; x.globalAlpha = 0.4; x.filter = "contrast(1.1) brightness(2.1) saturate(.8)"; x.drawImage(bronze, 860, 150, 320, 180, 0, 0, 1280, 720); x.filter = "none"; x.globalAlpha = 1;
+  const g = x.createLinearGradient(0, 290, 0, 430); g.addColorStop(0, "rgba(255,226,180,.5)"); g.addColorStop(0.35, "rgba(190,130,80,.15)"); g.addColorStop(1, "rgba(0,0,0,.4)"); x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
+  x.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = (i * 397) % 1280, b = 290 + ((i * 61) % 140); x.strokeStyle = i % 2 ? "rgba(255,235,205,.35)" : "rgba(0,0,0,.45)"; x.beginPath(); x.moveTo(a, b); x.lineTo(a + 40 + (i % 7) * 14, b - 22 + (i % 5) * 9); x.stroke(); } }
+// one vein of blue light runs through the metal, only inside the letters
+const vein = sheet(1280, 720);
+const SHOT = { money: "scene", field: "scene", board: "scene", panic: "scene", skim: "scene", armada: "scene", clash: "scene", soldier: "scene", dial: "wake", side: "wake", back: "wake", bare: "planet", gun: "charge", clawTip: "claws", into: "dive", calm: "dive", clawsNear: "claws", fire: "sight", break: "broken" }, LENGTH = { mood: 6, slam: 1.5, rich: 3, claws: 4, clawsNear: 4, clawTip: 4 };
+const title = (x, voice) => {
+  const z = 1 + x * 0.018, y = vein.getContext("2d"), end = 200 + 900 * (1 - (1 - Math.min(1, x / 0.9)) ** 3);
+  y.globalCompositeOperation = "source-over"; y.clearRect(0, 0, 1280, 720); y.drawImage(word, 0, 0); y.globalCompositeOperation = "source-atop";
+  for (const [w, c] of [[8, "rgba(0,0,0,.75)"], [22 + voice * 34, `rgba(60,150,255,${0.2 + voice * 0.12})`], [14 + voice * 8, `rgba(60,150,255,${0.12 + voice * 0.2})`], [5 + voice * 3, "rgba(90,180,255,.9)"], [2 + voice * 3, "#d8efff"]]) { y.lineWidth = w; y.strokeStyle = c; y.beginPath(); for (let q = 200; q <= (w === 8 ? 1100 : end); q += 10) y.lineTo(q, 398 - (q - 200) * 0.045 + Math.sin(q * 0.021) * 5); y.stroke(); }
+  out.save(); out.translate(W / 2, H / 2); out.scale(z, z); out.translate(-W / 2, -H / 2); out.drawImage(vein, 0, 0);
+  const on = step(1.5, 2.1, x) * (1 - step(4.5, 5.3, x)); // the computer's line under his name, it moves when he talks
+  if (on > 0) for (const [w, c, h] of [[16, "rgba(255,205,140,.10)", 1], [7, "rgba(255,215,160,.22)", 1], [2, "#fff4e0", 1], [1.2, "rgba(255,225,180,.45)", -0.7]]) { out.globalAlpha = on; out.lineWidth = w; out.strokeStyle = c; out.beginPath(); for (let q = -400; q <= 400; q += 3) { const u = q / 400, k = (1 - u * u) ** 1.6, y0 = Math.sin(q * 0.043 + x * 12) * 0.42 + Math.sin(q * 0.079 - x * 19) * 0.3 + Math.sin(q * 0.143 + x * 27) * 0.2; out.lineTo(W / 2 + q * mix(0.15, 1, on), 505 + y0 * k * (voice * 40 + 0.8) * h); } out.stroke(); }
+  out.globalAlpha = 1; out.restore();
+};
+
+/* ---------- what moves, second by second ---------- */
+const mix = (a, b, x) => a + (b - a) * x, clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, step = (a, b, x) => ease((x - a) / (b - a)), heavy = (x) => 1 - (1 - clamp(x)) ** 3;
+// a claw rises slowly and falls fast
+const lift = (n, x) => { let v = 0; for (const [f, hit] of taps) if (f === n) { const k = x - hit; if (k < 0 && k > -0.42) v = Math.max(v, ease((k + 0.42) / 0.3) * (1 - ease((k + 0.075) / 0.075))); if (k >= 0 && k < 0.16) v = Math.max(v, 0.07 * Math.sin((k / 0.16) * Math.PI)); } return v; };
+const breathing = (x, every = 3.6) => { const k = (x % every) / every; return k < 0.42 ? ease(k / 0.42) : 1 - ease((k - 0.42) / 0.5); };
+const wander = (x) => [0.5 + 0.09 * Math.sin(x * 2.6 + 2.2) + 0.12, 0.33 + 0.05 * Math.sin(x * 3.7)];
+/** how loud somebody speaks at second t of the film */
+const voiceAt = (t) => Math.max(0, ...talk.filter(([id]) => id[0] === "c").map(([id, s]) => { const i = (t - s) * FPS, k = Math.floor(i), m = mouths[id]; return i < 0 || i > m.length ? 0 : (m[k] ?? 0) * (1 - i + k) + (m[k + 1] ?? 0) * (i - k); }));
+/** how far Rheez opens his mouth at second t */
+const jawAt = (t) => Math.max(0, ...talk.filter(([id]) => id === "r10").map(([id, s]) => { const i = (t - s) * FPS, k = Math.floor(i), m = mouths[id]; return i < 0 || i > m.length ? 0 : (m[k] ?? 0) * (1 - i + k) + (m[k + 1] ?? 0) * (i - k); }));
+const boom = (x, from) => (x < from ? 0 : Math.exp(-(x - from) * 5));
+const eyeball = (x, n) => [mix(0.5, 0.497, n), 0.49];
+/** the fall: x seconds after it begins, near is how many times closer than his whole face */
+const eyeAt = [0.4405, 0.4345];
+const move = {
+  space: (x, n) => ({ a: [mix(0.50, 0.515, n), mix(0.5, 0.485, n), mix(1.05, 1.17, n)], b: [1.25] }),
+  clawTip: (x, n) => ({ ...move.claws(x, n), a: [0.31, 0.70, 2.9, 1] }),
+  bare: (x, n) => ({ ...move.planet(x, 0.5), a: [mix(1.0, 1.07, n), 0, 0, 1], b: [0, 0, 0, 1], e: [0.52, mix(0.40, 0.42, n), 1.16] }),
+  // darkness, then one eye opens. Only the eye, nothing else of him. We fall into the pupil
+  into: (x, n) => { const slow = clamp(x / FALL), fall = Math.max(0, x - FALL), z = mix(8.5, 11.5, slow) * Math.exp(fall ** 1.6 * 2.35), c = ease(fall / 0.75); return { a: [...eyeAt, z], b: [Math.min(0.42, fall * 0.42), 0, 0, 0.86], e: [step(0.75, 1.2, fall), 1 - step(1.32, 1.44, fall), 1], blade: [0.02 + 0.98 * step(0.5, 1.15, x), step(0.3, 0.7, x) * (0.9 + 0.1 * Math.sin(x * 5))] }; },
+  // backwards out of his eye, until we see him from the front in his quiet, sleeping ship
+  calm: (x, n) => { const u = clamp(x / 2.1), f = 1 - (1 - u) ** 2.6, c = step(0.5, 1.9, x), z = Math.exp(mix(Math.log(110), Math.log(0.525), f)) * (1 - 0.045 * step(1.9, 5, x)); return { a: [mix(eyeAt[0], 0.4925, c), mix(eyeAt[1], 0.578, c), z], b: [Math.max(0, 0.45 * (1 - u) ** 1.4 - 0.02), 0, 0.02 + breathing(x + 1.4, 3.4), mix(0.86, 0.66, c)], e: [1 - step(0.15, 0.5, x), step(0, 0.12, x)] }; },
+  // we lie on our back in space: the belly of his ship slides over us, the engines pass, it flies away towards the planet
+  over: (x, n) => { const go = x / 7.25, z = mix(-3.6, 4.6, go * 0.8 + go * go * 0.2), near = Math.exp(-((x - 3.1) ** 2) / 2.4); return { a: [mix(0.46, 0.15, step(1.4, 6.6, x)), z, mix(0.60, 0.66, n), 0.9 * near], b: [mix(0.60, 0.65, ease(n)), 0.55 + 0.25 * Math.sin(x * 1.7), Math.exp(-((x - 3.75) ** 2) / 0.22)], k: Math.max(0, x - 3.55) }; },
+  // the whole ship, nose to engines, and we take our time
+  whole: (x, n) => ({ a: [mix(0.495, 0.505, n), 0.535, mix(1.0, 1.11, ease(n) * 0.4 + n * 0.6)], b: [mix(0.022, -0.022, n), 0.9, 0.004 * Math.sin(x * 0.9), mix(-0.1, 1.2, n)] }),
+  // two armies in the red dust, a soldier drags his friend out of it
+  field: (x, n) => ({ a: [mix(0.56, 0.62, n), 0.52, mix(1.03, 1.16, n), mix(0, 0.10, n)], b: [0.55 + 0.5 * Math.max(boom(x, 0.2), boom(x, 0.8)), 0.45, 0.6, 0.25], e: [0.75, 0.13, 0.05 + 0.35 * boom(x, 0.2)] }),
+  // two enemies, one rifle
+  board: (x, n) => ({ a: [mix(0.47, 0.44, n), mix(0.40, 0.36, n), mix(1.12, 1.24, n) + 0.05 * boom(x, SLAM), 0.05 * n], b: [0.4 + 0.9 * boom(x, SLAM), 0.5, 0.8, 0.3], e: [0.68, 0.45, 0.04 + 0.35 * Math.max(boom(x % 0.42, 0), 0)] }),
+  // one single shot: the light races up the rails and in the same moment it fires
+  gun: (x, n) => { const o = x - BLAST, on = o < 0 ? 0 : 1, c = ease(x / 0.75), last = CLAMPS.map((q) => q / FAST).filter((q) => x >= q).at(-1) ?? 0; return { a: [mix(0.5, 0.735, c), mix(0.53, 0.32, c), mix(1.12, 1.7, c) + 0.12 * on * Math.exp(-o * 6), 0.3], b: [power(x * FAST) * 1.02, 0.95 - 0.45 * on + 0.10 * Math.sin(x * 70), on ? 0 : Math.exp(-(x - last) * 6), 0.4], k: on * (0.9 + 0.1 * Math.sin(x * 80)), blur: 0.05 * on, burn: 0.5 * on * Math.exp(-o * 26), shake: on * Math.exp(-o * 3) }; },
+  mind: (x, n, t) => ({ a: [0.5, 0.5, mix(1.06, 1.16, n)], b: [voiceAt(t), 0.8, 0.14 + 1.05 * heavy((x - 0.35) / 1.3)] }),
+  // calm: almost nothing moves. First only starlight, then the computer lights up and turns to him
+  strike: (x, n, t) => { const o = x - FIST, hit = o >= 0, shut = 0.92 * (1 - Math.min(1, jawAt(t) * 1.15)) * (1 - step(FIST - 0.12, FIST, x)); return { blur: 0.4 * Math.max(0, (o - 0.4) / 0.2) ** 1.5, a: [hit ? 0.485 : 0.5, hit ? 0.545 : 0.535, hit ? 1.2 + 0.05 * Math.exp(-o * 3) + o * 0.03 : mix(1.17, 1.46, ease(x / FIST)), hit ? boom(x, FIST) : 0.10 * jawAt(t)], b: [hit ? 1 : 0, Math.max(0, o), 0.4 + x, 0.8 + 0.3 * Math.sin(x * 9)], e: [breathing(x, 2), step(FIST - 0.7, FIST - 0.12, x), clamp((o + 0.125) / 0.125), shut] }; },
+  // sad for a long moment, then the anger climbs through his face: brow, eyes, nose, and last the teeth
+  mood: (x, n, t) => ({ a: [0.5, mix(0.545, 0.62, step(1.5, 6, x)), mix(1.14, 1.33, ease(clamp(n)) * 0.5 + clamp(n) * 0.5) + 0.03 * Math.max(0, x - 6)], b: [step(1.8, 4.6, x), step(2.3, 4.7, x), step(2.6, 5.1, x), step(3.5, 5.5, x)], e: [breathing(x + 0.6, mix(3.6, 2.9, n)), (0.9 - 0.55 * step(5.8, 6.3, x)) * step(4.2, 6, x) ** 2, step(2.6, 5.6, x), jawAt(t)] }),
+  money: (x, n) => ({ a: [0.5, 0.62, 1.02, mix(0.02, 0.24, n)], b: [0.1, 0.9, 0.25, 0.3], e: [0.75, 0.45, 0.12 + 0.1 * Math.sin(x * 21)] }),
+  armada: (x, n) => ({ a: [0.36, 0.60, mix(1.0, 1.03, n), mix(0.0, 0.16, n)], b: [0.12, 0.5, 0, 0], e: [0.4, 0.62, 0] }),
+  // Rheez fires into the cruiser over the heads of the people
+  panic: (x, n) => ({ a: [mix(0.42, 0.50, n), mix(0.60, 0.55, n), mix(1.06, 1.24, n), 0.02 * n], b: [0.55 + 0.6 * Math.max(boom(x, 0.25), boom(x, 0.85)), 1.0, 0.8, 0.35], e: [0.547, 0.335, 0.25 + 1.0 * Math.max(boom(x, 0.25), boom(x, 0.85))] }),
+  skim: (x, n) => ({ blur: 0.03 * n, a: [mix(0.52, 0.42, n), mix(0.44, 0.55, n), mix(1.05, 1.42, n ** 1.3), 0.12 * n], b: [0.9, 1.2, 0.5, 0], e: [0.587, 0.25, 0.1 + 0.6 * boom(x, 0.3)] }),
+  clash: (x, n) => ({ k: 1, a: [0.5, mix(0.59, 0.57, n), mix(1.0, 1.05, n), mix(0.0, 0.14, n)], b: [0.35 + 0.6 * Math.max(boom(x, 0.25), boom(x, 1.0)), 1.1, 0.35, 0], e: [0.53, 0.30, 0.15 + 0.7 * Math.max(boom(x, 0.25), boom(x, 1.0))] }),
+  // the enemy has somebody he protects. The orange light that grows on him comes from Rheez's guns
+  soldier: (x, n) => ({ a: [0.50, mix(0.365, 0.33, n), mix(1.12, 1.25, n), 0.02 * n], b: [0.05, 0.8, 0.5, 0.3], e: [0.60, 0.42, 0.03 + 0.30 * ease(x / 1.0) ** 2] }),
+  // what he looks at: his target, then backwards through the glass until we are behind him. Then his ship wakes up, starting at his claws
+  back: (x, n) => { const u = 1 - (1 - clamp(x / 1.7)) ** 3, on = Math.max(0, x - WAKE); return { k: 0, a: [0.5, 0.188 + (0.5 - mix(0.5, 0.293, u)) / Math.exp(mix(Math.log(6), 0, u)), Math.exp(mix(Math.log(6), 0, u)) * (1 + 0.05 * step(1.5, 3.5, x)), mix(0.35, 0.02, u) + 0.05 * step(1.5, 3.5, x)], b: [on * 0.52, step(WAKE + 1.35, WAKE + 1.5, x), breathing(x, 3), step(WAKE + 0.3, WAKE + 1, x) * 0.6], e: [0.16, 0.735, 0.835, 0.735] }; },
+  dial: (x, n) => ({ k: 1, a: [mix(0.30, 0.345, n), mix(0.665, 0.645, n), mix(2.0, 1.75, n), 0], b: [3, 0, breathing(x, 3), 1], e: [0.243, 0.70, 0.395, 0.645] }),
+  side: (x, n) => ({ k: 1, a: [mix(0.42, 0.46, n), 0.475, mix(1.16, 1.07, n), 0.05 * n], b: [3, step(LOCK, LOCK + 0.1, x) * (x < LOCK + 0.35 ? 0.6 + 0.4 * Math.sin(x * 60) : 1), breathing(x, 2.4), 0.5], e: [0.243, 0.70, 0.395, 0.645] }),
+  battle: (x, n) => ({ a: [0.56, 0.16, mix(1.01, 1.04, n), mix(0.02, 0.24, ease(n) * 0.5 + n * 0.5)], b: [0.5 + 0.5 * boom(x % 0.5, 0), Math.sin(x * 44) > -0.3 ? 0.45 + 0.2 * Math.sin(x * 90) : 0.05] }),
+  slam: (x) => { const o = x - SLAM; return { a: [mix(0.46, 0.5, clamp(x)), 0.47, mix(1.06, 1.12, x / 1.5) + 0.04 * boom(x, SLAM), 0], b: [boom(x, SLAM), mix(-0.055, 0.018, clamp(x / SLAM) ** 3) - 0.01 * step(0, 0.7, o), o] }; },
+  rich: (x, n) => ({ a: [0.6, 0.45, 1.02, mix(0.0, 0.14, n)], b: [1, 0.9 * boom(x, 0.8), 0.9 * boom(x, 2.2), Math.max(0, x - 0.8)] }),
+  break: (x, n) => { const o = Math.max(0, x - SPLIT); return { a: [0.5, 0.5, mix(1.0, 1.05, n), boom(x, SPLIT) + 0.25 * (x < SPLIT ? step(0.1, SPLIT, x) : Math.exp(-o * 1.4))], b: [step(0.04, 0.08, x) * (1 - step(SPLIT, SPLIT + 0.06, x)), step(0.08, SPLIT, x) * Math.exp(-o * 0.7), 0.03 * step(0, 0.05, o) + 0.36 * (1 - Math.exp(-o * 0.8)), o] }; },
+  // the camera stands still here, only the claws move
+  claws: (x, n) => ({ a: [0.30, 0.60, mix(2, 2.06, n), 1], b: [lift(1, x) * 0.12, lift(2, x) * 0.105, lift(3, x) * 0.1], e: [0, 0] }),
+  clawsNear: (x, n) => ({ ...move.claws(x, n), a: [0.245, 0.665, 2.55, 1] }),
+  planet: (x, n) => ({ a: [mix(1.05, 1.09, n), mix(0.07, -0.045, n), mix(0.085, -0.03, n), mix(0.92, 1.1, n)], b: [0.3 + 0.35 * Math.sin(x * 1.6 + 0.6) ** 2, 0.8 + 0.15 * Math.sin(x * 31)], e: [0.5, 0.5, 1] }),
+  clawsNear: (x, n) => ({ ...move.claws(x, n), a: [mix(0.235, 0.25, n), 0.665, mix(2.5, 2.75, n), 1] }),
+  clawTip: (x, n) => ({ ...move.claws(x, n), a: [mix(0.31, 0.305, n), 0.70, mix(2.7, 3.1, n), 1] }),
+  fire: (x, n) => { const o = Math.max(0, x - FIRE), on = x < FIRE ? 0 : 1; return { a: [0.5, 0.515, mix(1.3, 1.34, n), on * Math.exp(-o * 5)], b: [1.05, on * (0.93 + 0.07 * Math.sin(x * 70)), on * (0.55 + 0.7 * Math.exp(-o * 7)), on * step(0.02, 0.1, o)], k: o * 0.7 }; },
+};
+/** clips from a video model: [cut, second of the cut it starts at, pictures, pictures a second, pictures]. They replace what we draw */
+const clips = await (await fetch("/clips.json")).json(), kept = new Map();
+const pictureOf = (c, i) => `/clips/${c.name}/${String(i + 1).padStart(5, "0")}.${c.type}`;
+/** which clip shows second t, and which of its pictures */
+const clipAt = (t) => { const c = cuts.find((q) => t < q.end) ?? cuts.at(-1), x = t - c.start, q = clips.find((k) => k.cut === c.name && x >= k.from - 1e-4 && x < k.from + k.count / k.fps); if (!q) return; const f = (x - q.from) * q.fps + 1e-3, i = Math.floor(f); return { q, i, rest: f - i }; };
+const fetchClip = async (t) => { const s = clipAt(t); if (!s) return; for (const i of [s.i, Math.min(s.i + 1, s.q.count - 1)]) { const url = pictureOf(s.q, i); if (!kept.has(url)) { kept.set(url, await createImageBitmap(await (await fetch(url)).blob())); if (kept.size > 6) { const [old, b] = kept.entries().next().value; kept.delete(old); b.close(); } } } };
+const subtitle = (t) => { for (const [id, s] of talk) if (t >= s - 0.05 && t < s + Math.max(lengths[id] + 0.5, 1.4)) return lines.find((l) => l.id === id); };
+const seedOf = (t) => Math.abs(Math.sin(t * 913.7)) * 0.9;
+window.draw = (t) => {
+  const c = cuts.find((q) => t < q.end) ?? cuts.at(-1), x = t - c.start + c.from;
+  out.fillStyle = "#000"; out.fillRect(0, 0, W, H);
+  if (move[c.move]) {
+    const { p, u } = programs[SHOT[c.move] ?? c.move], m = move[c.move](x, x / (LENGTH[c.move] ?? c.end - c.start), t);
+    gl.useProgram(p); gl.viewport(0, 0, W, H);
+    ["img", "soft", "map", "plate"].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, (loaded[c.move] ?? loaded[files[SHOT[c.move] ?? c.move]])[i] ?? null); gl.uniform1i(u(n), i); });
+    for (const k of ["a", "b", "e"]) gl.uniform4f(u(k), ...[0, 1, 2, 3].map((i) => (k === "b" && m.blade?.[i - 1]) || (m[k]?.[i] ?? 0)));
+    for (const [n, value] of Object.entries({ t: x, k: m.k ?? 0, lid: m.lid ?? 0, seed: (Math.round(t * FPS) % 97) * 0.37 })) gl.uniform1f(u(n), value);
+    gl.drawArrays(gl.TRIANGLES, 0, 3); out.drawImage(gl.canvas, 0, 0);
+    if (m.shake) out.drawImage(gl.canvas, Math.sin(t * 171) * 14 * m.shake - 10, Math.cos(t * 143) * 11 * m.shake - 8, W + 20, H + 16);
+    // speed: the picture drawn over itself, each time a little larger
+    if (m.blur > 0.004) { for (let i = 1; i <= 14; i++) { const z = 1 + (m.blur * (i - (seedOf(t) % 1))) / 14; out.globalAlpha = 1 / (i + 1); out.drawImage(gl.canvas, (W - W * z) / 2, (H - H * z) / 2, W * z, H * z); } out.globalAlpha = 1; }
+    // the glow of the gun swallows the picture
+    if (m.burn > 0.004) { const g = out.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 200 + 900 * m.burn); g.addColorStop(0, `rgba(255,240,214,${m.burn})`); g.addColorStop(0.35, `rgba(255,178,84,${m.burn * 0.96})`); g.addColorStop(1, `rgba(150,52,8,${m.burn * 0.85})`); out.fillStyle = g; out.fillRect(0, 0, W, H); }
+  }
+  if (c.name === "title") title(x, voiceAt(t));
+  const real = clipAt(t);
+  if (real) { const show = (i, alpha) => { const p = kept.get(pictureOf(real.q, i)); if (p) { out.globalAlpha = alpha; const z = Math.max(W / p.width, H / p.height); out.drawImage(p, (W - p.width * z) / 2, (H - p.height * z) / 2, p.width * z, p.height * z); } }; show(real.i, 1); if (real.rest > 0.05 && real.i + 1 < real.q.count) show(real.i + 1, real.rest); out.globalAlpha = 1; }
+  if (window.clean) return;
+  const s = subtitle(t);
+  // the words stand in the picture, in the letters of his name: worn bronze that comes out of the dark. The computer speaks in thin glowing glass
+  if (s) {
+    const from = talk.find(([id]) => id === s.id)[1], end = from + Math.max(lengths[s.id] + 0.5, 1.4), u = clamp((t - from + 0.05) / 0.3) * clamp((end - t) / 0.3), his = s.who === "RHEEZ", y = H - 58, text = s.text.toUpperCase();
+    out.save(); const shade = out.createLinearGradient(0, H - 200, 0, H); shade.addColorStop(0, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0," + 0.62 * u + ")"); out.fillStyle = shade; out.fillRect(0, H - 200, W, 200);
+    out.textAlign = "center"; out.letterSpacing = (his ? 4 : 8) + "px"; out.font = (his ? "500 25px" : "300 24px") + ' "Bahnschrift", sans-serif'; out.globalAlpha = u;
+    const bronze = out.createLinearGradient(0, y - 20, 0, y + 2); for (const [k, c] of his ? [[0, "#f6e3c2"], [0.55, "#dcb98a"], [1, "#b98a58"]] : [[0, "#fff6df"], [1, "#ffe2a6"]]) bronze.addColorStop(k, c);
+    out.fillStyle = bronze; out.shadowColor = "rgba(0,0,0,.95)"; out.shadowBlur = 15; out.fillText(text, W / 2, y); out.shadowColor = his ? "rgba(255,130,40,.45)" : "rgba(255,206,120,.9)"; out.shadowBlur = 27; out.globalAlpha = 0.55 * u; out.fillText(text, W / 2, y); out.restore();
+  }
+};
+window.picture = async (t) => { await fetchClip(t); draw(t); const b = new Uint8Array(await (await new Promise((d) => out.canvas.toBlob(d, "image/jpeg", 0.96))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); };
+window.ready = true;
+</script>

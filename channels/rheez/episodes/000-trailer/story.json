@@ -1,0 +1,16 @@
+{
+  "title": "Rheez, episode 1",
+  "workingTitle": true,
+  "message": "Rheez sells himself to every war so he does not have to hear how quiet it is without Veeman.",
+  "format": "16:9, about 5 minutes",
+  "rule": "All shots and all talk live in script.md. The pictures tell the story, slowly, without big reveals. Nobody explains the ship, the weapons, the blue lines, the friendship or the word garanin (brother in Veeman's language). What happened to Veeman stays open in this episode. There is no fleet.",
+  "colours": "Rheez and his people: bronze and amber. Veeman: soft blue light. War memories: red.",
+  "style": "Cinematic film still for a serious space opera, painted concept art, 16:9 wide frame, strong clear silhouettes, dramatic light, worn and used technology, film grain. No text, no letters, no logos, no borders.",
+  "looks": {
+    "rheez": "Rheez, a battle-worn warrior of an original leonine race, chosen by the human from ten prototypes (number 3, with more hair): low hunched stance with the knuckles on the ground, sand-coloured scales on the body, worn horn plates on the brow, a full messy sand-brown mane with only the plate tips showing, soft beard and cheek fur, one broken fang, expressive orange eyes, scaled tail with a hair tuft, scratched bronze armour. Normally he looks rough and hostile. When he sighs, everything sinks and you feel for him. Head implants: small worn bronze sockets set between the horn plates at his temples and down the back of his skull. When he sits in the ship, fine threads of amber light connect to them by themselves and the sockets glow. Outside the cockpit they are dark.",
+    "veeman": "Veeman, a peaceful water creature with no human shape at all: a wide, soft, ray-like body with long trailing ribbons, floating inside a sphere of water held by a thin worn bronze ring. No face, no arms, no legs. He speaks with slow blue pulses of light that run through his body.",
+    "ship": "The Vespula-1, a small one-person craft of the lion race: very flat and wide, sweeping curved bronze plates layered like a mane, dark hull, low cockpit at the front, slightly raised spine with the tiny hold, two rail guns under the belly, two rockets under each wing. Fine lines of soft blue light run along the plate edges and through the hull. Veeman built them in, so this ship stands out from the standard ships of the lion race. Never explained.",
+    "cockpit": "No handles, sticks, dials or buttons. The cockpit is a bare curved bronze shell with one seat. All controls are virtual: thin amber light shapes that float around his open hands and follow his thoughts.",
+    "computer": "The ship's computer has no body, only a voice: a quirky, easily offended, funny companion. Dry, never silly."
+  }
+}
