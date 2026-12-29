@@ -1,0 +1,347 @@
+{
+  "id": "008",
+  "title": "7 New Channels in 5 Days. One Survived.",
+  "slug": "7-new-channels-in-5-days-one-survived",
+  "sourceScript": "episodes/008-7-new-channels-in-5-days-one-survived/script.md",
+  "script": "episodes/008-7-new-channels-in-5-days-one-survived/spoken.md",
+  "targetDuration": 32.6,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "7 channels, 5 days. One survived",
+      "scriptLine": "My agents built seven YouTube channels in five days. One survived.",
+      "keywords": [
+        "survived"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "7 channels, 5 days.",
+            "One survived"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.86
+    },
+    {
+      "id": "02",
+      "beat": "More channels, more hits?",
+      "scriptLine": "We thought: more channels, more hits.",
+      "keywords": [
+        "hits"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "More channels,",
+            "more hits?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.11
+    },
+    {
+      "id": "03",
+      "beat": "One command. Done",
+      "scriptLine": "And building was the easy part. One engine, one command, done.",
+      "keywords": [
+        "done"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One command.",
+            "Done"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.86
+    },
+    {
+      "id": "04",
+      "beat": "7 channels are not 7 hits",
+      "scriptLine": "But seven channels didn't mean seven hits.",
+      "keywords": [
+        "hits"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "7 channels",
+            "are not 7 hits"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.46,
+      "sfx": [
+        {
+          "cue": "channels-sink",
+          "at": "+1.15",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "beat": "Back to two",
+      "scriptLine": "So we went back to two.",
+      "keywords": [
+        "two"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Back",
+            "to two"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.11
+    },
+    {
+      "id": "06",
+      "beat": "This channel: I approve",
+      "scriptLine": "This one is about quality. I approve every script, every voice, every cut.",
+      "keywords": [
+        "cut"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "This channel:",
+            "I approve"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.56,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+2.78",
+          "gainDb": -18
+        },
+        {
+          "cue": "stamp",
+          "at": "+3.66",
+          "gainDb": -18
+        },
+        {
+          "cue": "stamp",
+          "at": "+4.54",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "The other one: the agent decides",
+      "scriptLine": "On the other one, the agent is the boss. It picks the ideas, builds the films, and publishes them.",
+      "keywords": [
+        "them"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The other one:",
+            "the agent decides"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6.67
+    },
+    {
+      "id": "08",
+      "beat": "Who's the boss? You or the agent",
+      "scriptLine": "So before you scale, decide who's the boss: you, or the agent?",
+      "keywords": [
+        "agent"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Who's the boss?",
+            "You or the agent"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.21
+    },
+    {
+      "id": "09",
+      "beat": "7 channels, 5 days. One survived",
+      "scriptLine": "That's what I learned when",
+      "keywords": [
+        "when"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "7 channels, 5 days.",
+            "One survived"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.75
+    }
+  ],
+  "audio": {
+    "vo": "episodes/008-7-new-channels-in-5-days-one-survived/work/audio/vo/raw.mp3",
+    "music": "episodes/008-7-new-channels-in-5-days-one-survived/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/008-7-new-channels-in-5-days-one-survived/work/audio/sfx"
+  }
+}

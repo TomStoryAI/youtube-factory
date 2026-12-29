@@ -1,0 +1,727 @@
+[
+  {
+    "text": "It passed every test.",
+    "startMs": 140,
+    "endMs": 1640,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 140,
+        "endMs": 160
+      },
+      {
+        "text": "passed",
+        "startMs": 360,
+        "endMs": 560
+      },
+      {
+        "text": "every",
+        "startMs": 640,
+        "endMs": 960
+      },
+      {
+        "text": "test.",
+        "startMs": 1040,
+        "endMs": 1640
+      }
+    ]
+  },
+  {
+    "text": "Nobody watched.",
+    "startMs": 1840,
+    "endMs": 2960,
+    "tokens": [
+      {
+        "text": "Nobody",
+        "startMs": 1840,
+        "endMs": 2240
+      },
+      {
+        "text": "watched.",
+        "startMs": 2400,
+        "endMs": 2960
+      }
+    ]
+  },
+  {
+    "text": "Twelve episodes.",
+    "startMs": 3040,
+    "endMs": 4320,
+    "tokens": [
+      {
+        "text": "Twelve",
+        "startMs": 3040,
+        "endMs": 3360
+      },
+      {
+        "text": "episodes.",
+        "startMs": 3440,
+        "endMs": 4320
+      }
+    ]
+  },
+  {
+    "text": "The best one got",
+    "startMs": 4400,
+    "endMs": 5200,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 4400,
+        "endMs": 4560
+      },
+      {
+        "text": "best",
+        "startMs": 4680,
+        "endMs": 4800
+      },
+      {
+        "text": "one",
+        "startMs": 4880,
+        "endMs": 5040
+      },
+      {
+        "text": "got",
+        "startMs": 5120,
+        "endMs": 5200
+      }
+    ]
+  },
+  {
+    "text": "a hundred ninety-nine",
+    "startMs": 5280,
+    "endMs": 6240,
+    "tokens": [
+      {
+        "text": "a",
+        "startMs": 5280,
+        "endMs": 5360
+      },
+      {
+        "text": "hundred",
+        "startMs": 5440,
+        "endMs": 5680
+      },
+      {
+        "text": "ninety-nine",
+        "startMs": 5840,
+        "endMs": 6240
+      }
+    ]
+  },
+  {
+    "text": "views.",
+    "startMs": 6400,
+    "endMs": 7120,
+    "tokens": [
+      {
+        "text": "views.",
+        "startMs": 6400,
+        "endMs": 7120
+      }
+    ]
+  },
+  {
+    "text": "And we did",
+    "startMs": 7200,
+    "endMs": 7680,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 7200,
+        "endMs": 7280
+      },
+      {
+        "text": "we",
+        "startMs": 7360,
+        "endMs": 7440
+      },
+      {
+        "text": "did",
+        "startMs": 7560,
+        "endMs": 7680
+      }
+    ]
+  },
+  {
+    "text": "everything right:",
+    "startMs": 7760,
+    "endMs": 8880,
+    "tokens": [
+      {
+        "text": "everything",
+        "startMs": 7760,
+        "endMs": 8240
+      },
+      {
+        "text": "right:",
+        "startMs": 8320,
+        "endMs": 8880
+      }
+    ]
+  },
+  {
+    "text": "specs, plans,",
+    "startMs": 9120,
+    "endMs": 10240,
+    "tokens": [
+      {
+        "text": "specs,",
+        "startMs": 9120,
+        "endMs": 9600
+      },
+      {
+        "text": "plans,",
+        "startMs": 9840,
+        "endMs": 10240
+      }
+    ]
+  },
+  {
+    "text": "hundreds of tests.",
+    "startMs": 10280,
+    "endMs": 11760,
+    "tokens": [
+      {
+        "text": "hundreds",
+        "startMs": 10280,
+        "endMs": 10640
+      },
+      {
+        "text": "of",
+        "startMs": 10720,
+        "endMs": 10800
+      },
+      {
+        "text": "tests.",
+        "startMs": 11040,
+        "endMs": 11760
+      }
+    ]
+  },
+  {
+    "text": "Then I opened",
+    "startMs": 11840,
+    "endMs": 12560,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 11840,
+        "endMs": 12160
+      },
+      {
+        "text": "I",
+        "startMs": 12320,
+        "endMs": 12400
+      },
+      {
+        "text": "opened",
+        "startMs": 12480,
+        "endMs": 12560
+      }
+    ]
+  },
+  {
+    "text": "the very first spec.",
+    "startMs": 12640,
+    "endMs": 14320,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 12640,
+        "endMs": 12800
+      },
+      {
+        "text": "very",
+        "startMs": 12960,
+        "endMs": 13120
+      },
+      {
+        "text": "first",
+        "startMs": 13240,
+        "endMs": 13360
+      },
+      {
+        "text": "spec.",
+        "startMs": 13440,
+        "endMs": 14320
+      }
+    ]
+  },
+  {
+    "text": "Under non-goals,",
+    "startMs": 14480,
+    "endMs": 15360,
+    "tokens": [
+      {
+        "text": "Under",
+        "startMs": 14480,
+        "endMs": 14640
+      },
+      {
+        "text": "non-goals,",
+        "startMs": 14720,
+        "endMs": 15360
+      }
+    ]
+  },
+  {
+    "text": "it says:",
+    "startMs": 15440,
+    "endMs": 16160,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 15440,
+        "endMs": 15520
+      },
+      {
+        "text": "says:",
+        "startMs": 15640,
+        "endMs": 16160
+      }
+    ]
+  },
+  {
+    "text": "audience growth.",
+    "startMs": 16240,
+    "endMs": 17440,
+    "tokens": [
+      {
+        "text": "audience",
+        "startMs": 16240,
+        "endMs": 16560
+      },
+      {
+        "text": "growth.",
+        "startMs": 16640,
+        "endMs": 17440
+      }
+    ]
+  },
+  {
+    "text": "My agents built",
+    "startMs": 17520,
+    "endMs": 18240,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 17520,
+        "endMs": 17600
+      },
+      {
+        "text": "agents",
+        "startMs": 17800,
+        "endMs": 18000
+      },
+      {
+        "text": "built",
+        "startMs": 18120,
+        "endMs": 18240
+      }
+    ]
+  },
+  {
+    "text": "exactly what",
+    "startMs": 18400,
+    "endMs": 19040,
+    "tokens": [
+      {
+        "text": "exactly",
+        "startMs": 18400,
+        "endMs": 18880
+      },
+      {
+        "text": "what",
+        "startMs": 18960,
+        "endMs": 19040
+      }
+    ]
+  },
+  {
+    "text": "I asked for.",
+    "startMs": 19080,
+    "endMs": 20000,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 19080,
+        "endMs": 19120
+      },
+      {
+        "text": "asked",
+        "startMs": 19200,
+        "endMs": 19440
+      },
+      {
+        "text": "for.",
+        "startMs": 19560,
+        "endMs": 20000
+      }
+    ]
+  },
+  {
+    "text": "We tested everything,",
+    "startMs": 20040,
+    "endMs": 21440,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 20040,
+        "endMs": 20080
+      },
+      {
+        "text": "tested",
+        "startMs": 20320,
+        "endMs": 20560
+      },
+      {
+        "text": "everything,",
+        "startMs": 20880,
+        "endMs": 21440
+      }
+    ]
+  },
+  {
+    "text": "except whether",
+    "startMs": 21720,
+    "endMs": 22240,
+    "tokens": [
+      {
+        "text": "except",
+        "startMs": 21720,
+        "endMs": 22000
+      },
+      {
+        "text": "whether",
+        "startMs": 22080,
+        "endMs": 22240
+      }
+    ]
+  },
+  {
+    "text": "a stranger",
+    "startMs": 22320,
+    "endMs": 22800,
+    "tokens": [
+      {
+        "text": "a",
+        "startMs": 22320,
+        "endMs": 22400
+      },
+      {
+        "text": "stranger",
+        "startMs": 22480,
+        "endMs": 22800
+      }
+    ]
+  },
+  {
+    "text": "keeps watching.",
+    "startMs": 22880,
+    "endMs": 24080,
+    "tokens": [
+      {
+        "text": "keeps",
+        "startMs": 22880,
+        "endMs": 23040
+      },
+      {
+        "text": "watching.",
+        "startMs": 23120,
+        "endMs": 24080
+      }
+    ]
+  },
+  {
+    "text": "So I had another AI",
+    "startMs": 24240,
+    "endMs": 25440,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 24240,
+        "endMs": 24400
+      },
+      {
+        "text": "I",
+        "startMs": 24560,
+        "endMs": 24587
+      },
+      {
+        "text": "had",
+        "startMs": 24613,
+        "endMs": 24640
+      },
+      {
+        "text": "another",
+        "startMs": 24720,
+        "endMs": 25040
+      },
+      {
+        "text": "AI",
+        "startMs": 25120,
+        "endMs": 25440
+      }
+    ]
+  },
+  {
+    "text": "tear our films apart.",
+    "startMs": 25520,
+    "endMs": 26880,
+    "tokens": [
+      {
+        "text": "tear",
+        "startMs": 25520,
+        "endMs": 25680
+      },
+      {
+        "text": "our",
+        "startMs": 25760,
+        "endMs": 25840
+      },
+      {
+        "text": "films",
+        "startMs": 25960,
+        "endMs": 26080
+      },
+      {
+        "text": "apart.",
+        "startMs": 26160,
+        "endMs": 26880
+      }
+    ]
+  },
+  {
+    "text": "The next one got",
+    "startMs": 26920,
+    "endMs": 27680,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 26920,
+        "endMs": 26960
+      },
+      {
+        "text": "next",
+        "startMs": 27040,
+        "endMs": 27200
+      },
+      {
+        "text": "one",
+        "startMs": 27280,
+        "endMs": 27440
+      },
+      {
+        "text": "got",
+        "startMs": 27520,
+        "endMs": 27680
+      }
+    ]
+  },
+  {
+    "text": "almost forty thousand",
+    "startMs": 27840,
+    "endMs": 28800,
+    "tokens": [
+      {
+        "text": "almost",
+        "startMs": 27840,
+        "endMs": 28000
+      },
+      {
+        "text": "forty",
+        "startMs": 28160,
+        "endMs": 28400
+      },
+      {
+        "text": "thousand",
+        "startMs": 28480,
+        "endMs": 28800
+      }
+    ]
+  },
+  {
+    "text": "views.",
+    "startMs": 29000,
+    "endMs": 29680,
+    "tokens": [
+      {
+        "text": "views.",
+        "startMs": 29000,
+        "endMs": 29680
+      }
+    ]
+  },
+  {
+    "text": "So before you",
+    "startMs": 29800,
+    "endMs": 30480,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 29800,
+        "endMs": 29920
+      },
+      {
+        "text": "before",
+        "startMs": 30000,
+        "endMs": 30320
+      },
+      {
+        "text": "you",
+        "startMs": 30400,
+        "endMs": 30480
+      }
+    ]
+  },
+  {
+    "text": "write the spec,",
+    "startMs": 30560,
+    "endMs": 31440,
+    "tokens": [
+      {
+        "text": "write",
+        "startMs": 30560,
+        "endMs": 30640
+      },
+      {
+        "text": "the",
+        "startMs": 30720,
+        "endMs": 30800
+      },
+      {
+        "text": "spec,",
+        "startMs": 30960,
+        "endMs": 31440
+      }
+    ]
+  },
+  {
+    "text": "write down",
+    "startMs": 31560,
+    "endMs": 32000,
+    "tokens": [
+      {
+        "text": "write",
+        "startMs": 31560,
+        "endMs": 31680
+      },
+      {
+        "text": "down",
+        "startMs": 31840,
+        "endMs": 32000
+      }
+    ]
+  },
+  {
+    "text": "who has to care.",
+    "startMs": 32120,
+    "endMs": 33333,
+    "tokens": [
+      {
+        "text": "who",
+        "startMs": 32120,
+        "endMs": 32240
+      },
+      {
+        "text": "has",
+        "startMs": 32320,
+        "endMs": 32480
+      },
+      {
+        "text": "to",
+        "startMs": 32560,
+        "endMs": 32640
+      },
+      {
+        "text": "care.",
+        "startMs": 32960,
+        "endMs": 33333
+      }
+    ]
+  },
+  {
+    "text": "And ask them",
+    "startMs": 33387,
+    "endMs": 33840,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 33387,
+        "endMs": 33440
+      },
+      {
+        "text": "ask",
+        "startMs": 33520,
+        "endMs": 33680
+      },
+      {
+        "text": "them",
+        "startMs": 33760,
+        "endMs": 33840
+      }
+    ]
+  },
+  {
+    "text": "in week one.",
+    "startMs": 33880,
+    "endMs": 34880,
+    "tokens": [
+      {
+        "text": "in",
+        "startMs": 33880,
+        "endMs": 33920
+      },
+      {
+        "text": "week",
+        "startMs": 34000,
+        "endMs": 34160
+      },
+      {
+        "text": "one.",
+        "startMs": 34240,
+        "endMs": 34880
+      }
+    ]
+  },
+  {
+    "text": "Because my factory",
+    "startMs": 34960,
+    "endMs": 35840,
+    "tokens": [
+      {
+        "text": "Because",
+        "startMs": 34960,
+        "endMs": 35040
+      },
+      {
+        "text": "my",
+        "startMs": 35160,
+        "endMs": 35280
+      },
+      {
+        "text": "factory",
+        "startMs": 35560,
+        "endMs": 35840
+      }
+    ]
+  },
+  {
+    "text": "was perfect.",
+    "startMs": 35960,
+    "endMs": 36880,
+    "tokens": [
+      {
+        "text": "was",
+        "startMs": 35960,
+        "endMs": 36080
+      },
+      {
+        "text": "perfect.",
+        "startMs": 36160,
+        "endMs": 36880
+      }
+    ]
+  }
+]

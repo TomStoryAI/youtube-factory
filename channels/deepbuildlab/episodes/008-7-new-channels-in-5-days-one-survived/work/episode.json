@@ -1,0 +1,353 @@
+{
+  "id": "008",
+  "title": "7 New Channels in 5 Days. One Survived.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 5.04,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "7 channels, 5 days.",
+            "One survived"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      }
+    },
+    {
+      "id": "02",
+      "start": 5.04,
+      "end": 7.68,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "More channels,",
+            "more hits?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "03",
+      "start": 7.68,
+      "end": 12,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "One command.",
+            "Done"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "start": 12,
+      "end": 14.92,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "7 channels",
+            "are not 7 hits"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/sfx/channels-sink.mp3",
+          "at": 13.15,
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "start": 14.92,
+      "end": 16.48,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Back",
+            "to two"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 16.48,
+      "end": 21.6,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "This channel:",
+            "I approve"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/sfx/stamp.mp3",
+          "at": 19.26,
+          "gainDb": -18
+        },
+        {
+          "file": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/sfx/stamp.mp3",
+          "at": 20.14,
+          "gainDb": -18
+        },
+        {
+          "file": "public/episodes/008-7-new-channels-in-5-days-one-survived/work/audio/sfx/stamp.mp3",
+          "at": 21.02,
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 21.6,
+      "end": 27.147,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "The other one:",
+            "the agent decides"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 27.147,
+      "end": 31.28,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Who's the boss?",
+            "You or the agent"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 31.28,
+      "end": 31.8,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "7 channels, 5 days.",
+            "One survived"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09-loop",
+      "start": 31.8,
+      "end": 32.6,
+      "loopBack": true,
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "7 channels, 5 days.",
+            "One survived"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        },
+        "frozenFrame": 0
+      },
+      "motion": {
+        "type": "static"
+      }
+    }
+  ],
+  "captionsFile": "episodes/008-7-new-channels-in-5-days-one-survived/work/captions.json"
+}

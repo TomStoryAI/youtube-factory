@@ -1,0 +1,344 @@
+{
+  "id": "009",
+  "title": "It Passed Every Test. Nobody Watched.",
+  "slug": "it-passed-every-test-nobody-watched",
+  "sourceScript": "episodes/009-it-passed-every-test-nobody-watched/script.md",
+  "script": "episodes/009-it-passed-every-test-nobody-watched/spoken.md",
+  "targetDuration": 37,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Every test: passed. Nobody watched",
+      "scriptLine": "It passed every test. Nobody watched.",
+      "keywords": [
+        "watched"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Every test: passed.",
+            "Nobody watched"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.11
+    },
+    {
+      "id": "02",
+      "beat": "12 episodes. Best: 199 views",
+      "scriptLine": "Twelve episodes. The best one got a hundred ninety-nine views.",
+      "keywords": [
+        "views"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "12 episodes.",
+            "Best: 199 views"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.51
+    },
+    {
+      "id": "03",
+      "beat": "Specs. Plans. Hundreds of tests",
+      "scriptLine": "And we did everything right: specs, plans, hundreds of tests.",
+      "keywords": [
+        "tests"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Specs. Plans.",
+            "Hundreds of tests"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.51
+    },
+    {
+      "id": "04",
+      "beat": "Non-goals: audience growth",
+      "scriptLine": "Then I opened the very first spec. Under \"non-goals\", it says: audience growth.",
+      "keywords": [
+        "growth"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Non-goals:",
+            "audience growth"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.56
+    },
+    {
+      "id": "05",
+      "beat": "Exactly as specified",
+      "scriptLine": "My agents built exactly what I asked for.",
+      "keywords": [
+        "for"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Exactly",
+            "as specified"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.81,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+1.10",
+          "gainDb": -18
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "beat": "Not tested: a stranger",
+      "scriptLine": "We tested everything, except whether a stranger keeps watching.",
+      "keywords": [
+        "watching"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Not tested:",
+            "a stranger"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.16,
+      "sfx": [
+        {
+          "cue": "tiles-drop",
+          "at": "+1.91",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "Harsh critic. Then: 39,000",
+      "scriptLine": "So I had another AI tear our films apart. The next one got almost forty thousand views.",
+      "keywords": [
+        "views"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Harsh critic.",
+            "Then: 39,000"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.96,
+      "sfx": [
+        {
+          "cue": "tower-rises",
+          "at": "+3.36",
+          "gainDb": -20
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "beat": "Who has to care?",
+      "scriptLine": "So before you write the spec, write down who has to care. And ask them in week one.",
+      "keywords": [
+        "one"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Who has",
+            "to care?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6.32
+    },
+    {
+      "id": "09",
+      "beat": "Every test: passed. Nobody watched",
+      "scriptLine": "Because my factory was perfect.",
+      "keywords": [
+        "perfect"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Every test: passed.",
+            "Nobody watched"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.75
+    }
+  ],
+  "audio": {
+    "vo": "episodes/009-it-passed-every-test-nobody-watched/work/audio/vo/raw.mp3",
+    "music": "episodes/009-it-passed-every-test-nobody-watched/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/009-it-passed-every-test-nobody-watched/work/audio/sfx"
+  }
+}

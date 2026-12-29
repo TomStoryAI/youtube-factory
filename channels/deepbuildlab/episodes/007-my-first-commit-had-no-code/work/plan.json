@@ -1,0 +1,323 @@
+{
+  "id": "007",
+  "title": "My First Commit Had No Code",
+  "slug": "my-first-commit-had-no-code",
+  "sourceScript": "episodes/007-my-first-commit-had-no-code/script.md",
+  "script": "episodes/007-my-first-commit-had-no-code/spoken.md",
+  "targetDuration": 33.99,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "My first commit: no code",
+      "scriptLine": "My first commit had no code.",
+      "keywords": [
+        "code"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "My first commit:",
+            "no code"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.11
+    },
+    {
+      "id": "02",
+      "beat": "15 cards and a beep",
+      "scriptLine": "Then came the worst video I ever made. Fifteen colored cards and a beep.",
+      "keywords": [
+        "beep"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "15 cards",
+            "and a beep"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.91
+    },
+    {
+      "id": "03",
+      "beat": "Everything ran. Nothing was real",
+      "scriptLine": "Fake on purpose. Everything ran, before anything was real.",
+      "keywords": [
+        "real"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Everything ran.",
+            "Nothing was real"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.16
+    },
+    {
+      "id": "04",
+      "beat": "The plan: 675 lines",
+      "scriptLine": "The plan came first. Six hundred seventy-five lines.",
+      "keywords": [
+        "lines"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The plan:",
+            "675 lines"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.81
+    },
+    {
+      "id": "05",
+      "beat": "\"Without any human assets\"",
+      "scriptLine": "One line changed everything: it has to run without any human assets.",
+      "keywords": [
+        "assets"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "\"Without any",
+            "human assets\""
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.21
+    },
+    {
+      "id": "06",
+      "beat": "Agent builds. I make pictures",
+      "scriptLine": "So the agent didn't wait for me. It built the factory while I made the pictures.",
+      "keywords": [
+        "pictures"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Agent builds.",
+            "I make pictures"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.61
+    },
+    {
+      "id": "07",
+      "beat": "Same morning: the real one",
+      "scriptLine": "That same morning, the first real cut came out.",
+      "keywords": [
+        "out"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Same morning:",
+            "the real one"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.16
+    },
+    {
+      "id": "08",
+      "beat": "Copy this prompt",
+      "scriptLine": "So ask your agent: what can you finish without me? Put a fake there, and run it end to end.",
+      "keywords": [
+        "end"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Copy this",
+            "prompt"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 7.02
+    },
+    {
+      "id": "09",
+      "beat": "My first commit: no code",
+      "scriptLine": "That's why",
+      "keywords": [
+        "why"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "My first commit:",
+            "no code"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1
+    }
+  ],
+  "audio": {
+    "vo": "episodes/007-my-first-commit-had-no-code/work/audio/vo/raw.mp3",
+    "music": "episodes/007-my-first-commit-had-no-code/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/007-my-first-commit-had-no-code/work/audio/sfx"
+  }
+}

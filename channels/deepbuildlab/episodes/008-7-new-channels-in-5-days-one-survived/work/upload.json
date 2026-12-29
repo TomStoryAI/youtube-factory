@@ -1,0 +1,26 @@
+{
+  "title": "7 New Channels in 5 Days. One Survived.",
+  "description": "Between December 23 and 27 my agents built seven new YouTube channels in one repo. One shared engine, one command per channel. We thought more channels would mean more hits.\n\nThey didn't. So we went back to two:\n\nDeep Build Lab, this one, is about quality. I approve every script, every voice and every cut.\nClanker Studio is an automated workflow. The agent picks the ideas, builds the films and publishes them. Accounts, contracts and money stay with me.\n\nCopy this question: before you scale, decide for every project who is the boss, you or the agent.\n\nThe rules the agent works by: https://github.com/TomStoryAI/youtube-factory/blob/main/.claude/rules/manager.md\n\nThe whole factory, open source: https://github.com/TomStoryAI/youtube-factory\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#AgenticEngineering #ClaudeCode #Shorts",
+  "tags": [
+    "agentic engineering",
+    "Claude Code",
+    "AI agents",
+    "agentic coding",
+    "AI automation",
+    "AI coding",
+    "YouTube automation",
+    "open source",
+    "developer tools",
+    "software engineering",
+    "build in public",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

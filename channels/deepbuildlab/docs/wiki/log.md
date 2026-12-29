@@ -1,5 +1,27 @@
 # Log
 
+## 2026-12-29
+
+**Release** Folge 008 „7 New Channels in 5 Days. One Survived.“ öffentlich, Stimme Marcus, vom Menschen freigegeben („THAT one is perfect“):
+[YouTube](https://www.youtube.com/shorts/mJHx3fUyJA4), [Instagram](https://www.instagram.com/deepbuildlab/reel/Dhh7upyvdGr/). TikTok hat der Mensch
+vorerst zurückgestellt. Gelerntes aus dem Bau: Untertitelseiten am Satzende trennen, und eine zu leise Stimme vor der Mischung komprimieren.
+
+**Feedback** 007 ist dem Menschen doch unklar und nennt GitHub nicht. Neue Fassung in `episodes/007-my-first-commit-had-no-code/script-v2.md`, wartet
+auf G1.
+
+**Release** Folge 009 „It Passed Every Test. Nobody Watched.“ öffentlich, Stimme Marcus, vom Menschen freigegeben:
+[YouTube](https://www.youtube.com/shorts/TlRikgOhHHY), [Instagram](https://www.instagram.com/deepbuildlab/reel/Dhh-b2evK2d/). Die zwölf Aufrufzahlen im
+Film wurden am Tag der Veröffentlichung noch einmal auf YouTube geprüft.
+
+**Update** 007 vom Menschen gelobt („007 is great“), 008 nach seiner Vorgabe neu geschrieben: sieben Kanäle gebaut, zurück auf zwei (Deep Build Lab
+mit Freigaben, Clanker Studio unter dem Agenten). Die Bilder aller drei Filme sind gebaut (`tools/gsap/e007.tsx` bis `e009.tsx`), noch ohne Stimme und Sounds.
+
+**Decision** Neue Ausrichtung vom Menschen: Folgen über die Factory selbst, für die Zuschauer von Matt Pocock. Zuerst Aufbau, dann Bau, was half
+und was nicht. Format: [Factory story](format-factory-story.md).
+
+**Creation** Skripte 007 bis 009 in diesem Format; die erste Fassung (drei KI-Pannen) liegt in `docs/ideas/caught/`. Sie warten auf G1; Stimme, Bild
+und Upload sind nicht begonnen. Der Link zur Factory steht in Beschreibung und angepinntem Kommentar.
+
 ## 2026-12-27
 
 **Produktion** Folge 006 „We Fixed Our Clunky Animation“ angelegt (Ordner heißt noch nach dem ersten Arbeitstitel): Skript,

@@ -1,0 +1,57 @@
+---
+type: Workflow Rule
+title: "Format: Factory story"
+description: Deep Build Lab erzählt, wie die Factory entsteht. Zielgruppe, Aufbau einer Folge, Quellen und Regeln; ab Folge 007.
+tags: [deepbuildlab, format, hook, script, agentic-engineering]
+sources:
+  - id: feedback
+    resource: chat:2026-12-29
+  - id: ep007
+    resource: repo:channels/deepbuildlab/episodes/007-my-first-commit-had-no-code/script.md
+generated:
+  by: claude-code/claude-opus-5-6
+  at: "2026-12-29T07:59:40Z"
+status: draft
+---
+
+# Format: Factory story
+
+The owner, 2026-12-29: "it should be meta shit about the factory. how we set it up first and then build it. A channel that will attract
+viewers from matt pocock. [...] Where are we doing agentic engineering where is it helping us. Where didnt it help?"
+
+- **Viewers:** working developers who already know specs, tracer bullets, feedback loops and skills. Never explain these words to them.
+  Show what happened when we did it.
+- **Subject:** the factory itself. Setting it up, building it, what helped, what did not. Failures count as much as wins.
+- **Proof:** the original line from a commit, spec, ADR or wiki page stands in the picture, and the link stands in the description.
+
+| Seconds | What happens |
+|---|---|
+| 0 to 3 | A contradiction in one line, the picture already moves |
+| 3 to 9 | Something visibly happens or breaks. No setup, no explanation |
+| 9 to 22 | The turn, with an original line from the repo |
+| 22 to 32 | One prompt, rule or question to copy, large enough for a screenshot |
+| End | Half a sentence that runs into the first line |
+
+Event first: a test that is explained before anything happens loses the viewers.
+
+## Rules
+
+- Commit times are not working times. Say "the same morning", not "in 13 minutes".
+- Say "agent" for the early weeks: DeepSeek and Claude both worked on the code.
+- Name what we do not know in `script.md` and in the description. "After that" is not "because of that".
+- Viewers do not know our channels. Say "our first show", not its name.
+
+## Building the film
+
+- `tools/gsap/factory.tsx` is the stage: water, divers, slabs, headlines. Orange diver = the human, green = the agent, coral = the critic.
+- All moments hang on the spoken lines (`s[3]`, `cue(3, 'audience')`). Without a voice they come from `plan.json`, afterwards from
+  `episode.json`: record, run `episode:animate` again, and the film follows. Until then draft captions are drawn into the picture.
+- `node tools/gsap/pictures.mjs` first: it collects the real pictures. `ffmpeg -ss 0` on a still picture gives an empty file without an error.
+- Two moves of the same thing must not overlap in time, otherwise the later one wins without a warning and a moment is missing in the film.
+
+## Council, 2026-12-29
+
+Taken: do not explain tracer bullets, show the ugly artefact at second 3, show the line from the spec.
+Rejected: "900 Green Tests. 199 Views.", because the repo had about 640 tests when that show ended.
+
+The first version of 007 to 009 (three AI mishaps) is parked in `docs/ideas/caught/`.

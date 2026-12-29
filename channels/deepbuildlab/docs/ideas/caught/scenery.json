@@ -1,0 +1,27 @@
+{
+  "measured": "2026-12-29",
+  "most": 15,
+  "held": {
+    "chatgpt-3": {
+      "without": 7,
+      "wallOnly": 7,
+      "floorOnly": 7,
+      "floorAndWall": 7,
+      "claudesFloorAndWall": 15
+    },
+    "gemini-3": {
+      "without": 7,
+      "floorOnly": 7,
+      "wallOnly": 8,
+      "floorAndWall": 8,
+      "claudesFloorAndWall": 11
+    },
+    "opus-1": {
+      "without": 7,
+      "floorOnly": 7,
+      "wallOnly": 11,
+      "floorAndWall": 15,
+      "claudesFloorAndWall": 15
+    }
+  }
+}

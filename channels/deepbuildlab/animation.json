@@ -4,6 +4,9 @@
   "poses": 60,
   "episodes": {
     "005": "gsap",
-    "006": "gsap"
+    "006": "gsap",
+    "007": "gsap",
+    "008": "gsap",
+    "009": "gsap"
   }
 }
