@@ -15,6 +15,8 @@ import {
   camera,
   clamp,
   FORKS,
+  HAMMER,
+  hammer,
   LEAVE,
   lerp,
   NOD,
@@ -22,13 +24,26 @@ import {
   purr,
   SECONDS,
   SHIFT,
+  SIZE,
   smooth,
   THINGS,
   TOUCH,
   tone,
+  WAKE,
   hamster as walk,
 } from './model.mjs';
-import { COLOURS, dandelions, fork, jelly, ripple, sand, v, water, world } from './props.js';
+import {
+  COLOURS,
+  dandelions,
+  fork,
+  jelly,
+  mallet,
+  ripple,
+  sand,
+  v,
+  water,
+  world,
+} from './props.js';
 
 const [W, H] = [1080, 1920];
 const TAU = Math.PI * 2;
@@ -90,10 +105,11 @@ const row = FORKS.map((f, i) => {
   return o;
 });
 
-const SIZE = 2.08;
 const hamster = makeHamster();
 const fur = ripple(hamster.holder);
 all.add(hamster.holder);
+const tool = mallet(HAMMER);
+hamster.holder.add(tool);
 const cat = sittingCat(SECONDS);
 cat.holder.scale.setScalar(CAT);
 cat.holder.position.set(...CATPLACE);
@@ -115,6 +131,12 @@ const helper = new THREE.Object3D();
 const UP = v(0, 1, 0);
 
 function place(t) {
+  // Behind the camera everything goes back to its place, so that the film can start again.
+  const r = t > 20 ? t - SECONDS : t;
+  const woken = smooth(WAKE, WAKE + 0.07, t);
+  // First her paw flies up, then he.
+  const risen = smooth(WAKE + 0.07, WAKE + 0.26, t);
+  const over = smooth(WAKE + 0.35, SECONDS - 0.25, t);
   const c = camera(t);
   const z = 1 / c.zoom;
   all.scale.setScalar(z);
@@ -123,7 +145,7 @@ function place(t) {
   scene.fog.far = 9000 * z;
   heaven.scale.setScalar(11000);
   row.forEach((o, i) => {
-    o.morphTargetInfluences[0] = bent(FORKS[i], t);
+    o.morphTargetInfluences[0] = bent(FORKS[i], i < 3 ? r : t);
   });
   const h = walk(t);
   const n = h.i;
@@ -134,8 +156,8 @@ function place(t) {
   const buzz = (m, q) => Math.sin(TAU * q * t + m * 2.1);
 
   // Water: rings run outwards, then the star of a singing bowl stands in them.
-  const w = Math.max(0, t - TOUCH[0]);
-  bowl.wave.value.set(0.02 * tone(0, t), w, w * 0.8, 0.026 * smooth(0.5, 1.5, w) * tone(0, t));
+  const w = Math.max(0, r - TOUCH[0]);
+  bowl.wave.value.set(0.02 * tone(0, r), w, w * 0.8, 0.026 * smooth(0.5, 1.5, w) * tone(0, r));
   boat.position.set(
     -0.5 + 0.03 * Math.sin(w * 1.3),
     bowl.level - 0.045 + 0.02 * tone(0, t) * Math.sin(w * 7),
@@ -147,9 +169,9 @@ function place(t) {
     0.06 * tone(0, t) * Math.sin(w * 7 + 1),
   );
   // Sand: grain by grain into the first pattern, then into the second.
-  plate.go.value.set(clamp((t - TOUCH[1] - 0.08) / 1.15), clamp((t - SHIFT) / 1.35), tone(1, t), t);
+  plate.go.value.set(clamp((r - TOUCH[1] - 0.08) / 1.15), clamp((r - SHIFT) / 1.35), tone(1, r), t);
   // Jelly: swings slower than it sounds, or nobody could see it.
-  const j = t - TOUCH[2];
+  const j = r - TOUCH[2];
   const swing = j < 0 ? 0 : Math.min(1, j * 14) * Math.exp(-j * 0.75);
   pudding.bend.value.set(
     0.24 * swing * Math.sin(j * TAU * 2.3),
@@ -181,7 +203,8 @@ function place(t) {
   const wide = smooth(NOD, NOD + 0.06, t) * (1 - smooth(NOD + 0.75, NOD + 1.0, t));
   const wobble = n === 2 && j > 0 ? 0.085 * swing * Math.sin(j * TAU * 2.3 - 0.5) : 0;
 
-  const melt = n === 4 ? smooth(TOUCH[4] + 0.15, LEAVE[4] + 0.1, t) : 0;
+  const melt = n === 4 ? smooth(TOUCH[4] + 0.15, LEAVE[4] + 0.1, t) * (1 - risen) : 0;
+  const alert = risen * (1 - over);
   const slide = h.slide ?? 0;
   const bump = t > BUMP ? Math.exp(-(t - BUMP) * 5) * Math.sin((t - BUMP) * 17) : 0;
   const shake = slide * 0.022 + hum * 0.007 + (n >= 2 ? k * 0.006 : 0);
@@ -195,7 +218,15 @@ function place(t) {
   const breath = 0.018 * melt * Math.sin((t - BUMP) * TAU * 0.42);
   hamster.holder.scale.set(
     SIZE * (1 + 0.1 * fluffy + 0.1 * melt - wobble * 0.5 + 0.05 * bump),
-    SIZE * (1 - 0.04 * press + 0.08 * fluffy - 0.17 * melt + wobble * 0.7 + breath - 0.04 * bump),
+    SIZE *
+      (1 +
+        0.07 * alert -
+        0.04 * press +
+        0.08 * fluffy -
+        0.17 * melt +
+        wobble * 0.7 +
+        breath -
+        0.04 * bump),
     SIZE * (1 + 0.08 * fluffy + 0.07 * melt - 0.06 * bump),
   );
   const blink = (at, long = 0.09) => 1 - Math.min(1, Math.abs(t - at) / long);
@@ -205,7 +236,7 @@ function place(t) {
     nod > 0.55 ? 1 : nod * 1.2,
     clamp(press * 1.6 - 0.7),
     fluffy > 0.5 ? 1 : 0,
-    melt > 0.6 ? 1 : 0,
+    melt > 0.6 && t < WAKE ? 1 : 0,
     blink(2.4, 0.16),
     blink(5.9, 0.2),
     blink(NOD + 0.5, 0.06),
@@ -218,11 +249,24 @@ function place(t) {
     lerp(-0.05 - 0.1 * press, -0.27 + 0.1 * tired, front) -
       0.42 * nod +
       0.42 * wide -
+      0.12 * alert -
       0.16 * melt +
       0.12 * fluffy,
   ];
+  const arm = hammer(t);
+  const bob = h.run * 0.03 * Math.abs(Math.sin(t * 20));
+  const paw = [arm.paw[0], arm.paw[1] + bob, arm.paw[2]];
+  tool.position.set(...paw);
+  {
+    const up = v(...arm.up);
+    const face = v(...arm.face);
+    tool.quaternion.setFromRotationMatrix(
+      new THREE.Matrix4().makeBasis(v().crossVectors(up, face), up, face),
+    );
+  }
   hamster.pose({
-    stride: t * lerp(6.6, 4.8, tired),
+    hand: paw,
+    stride: t > WAKE ? (t - SECONDS) * 7.4 : t * lerp(6.6, 4.8, tired),
     run: h.run * 0.92,
     turn,
     tilt:
@@ -237,7 +281,7 @@ function place(t) {
   // Blowballs: the tone comes, and the seeds let go one after the other.
   blow.list.forEach((s, i) => {
     const off = TOUCH[3] + 0.12 + 1.5 * s.q ** 1.3 + 0.12 * s.k;
-    const u = Math.max(0, t - off);
+    const u = Math.max(0, r - off);
     const free = s.p > 0.16 ? u : 0;
     const go = 1 - Math.exp(-free * 1.6);
     const dir = s.dir;
@@ -259,14 +303,15 @@ function place(t) {
         .lerp(v(0.35 * Math.sin(free * 1.3 + s.p * 9), 1, 0.3 * Math.cos(free + s.q * 9)), go)
         .normalize(),
     );
-    helper.scale.setScalar(t > TOUCH[3] + 5 ? 0 : 0.82);
+    helper.scale.setScalar(r > TOUCH[3] + 5 ? 0 : 0.82);
     helper.updateMatrix();
     blow.o.setMatrixAt(i, helper.matrix);
   });
   blow.o.instanceMatrix.needsUpdate = true;
 
   // The cat: she only looks down, then puts her paw over him.
-  const lay = smooth(PAW[0], PAW[1], t);
+  // When he shoots up, it flies back.
+  const lay = smooth(PAW[0], PAW[1], t) * (1 - smooth(WAKE - 0.1, WAKE + 0.34, t));
   const arc = 4 * lay * (1 - lay);
   cat.pose({
     // Up beside him, over, and down.
@@ -277,12 +322,12 @@ function place(t) {
     ],
     press: lay * 0.9,
     look: [
-      lerp(0.05, -0.08, smooth(BUMP, BUMP + 0.9, t)),
-      lerp(-0.02, -0.42, smooth(BUMP + 0.1, BUMP + 1.0, t)),
+      lerp(0.05, -0.08, smooth(BUMP, BUMP + 0.9, t) * (1 - over)),
+      lerp(-0.02, -0.42, smooth(BUMP + 0.1, BUMP + 1.0, t) * (1 - over)),
     ],
-    tilt: 0.05 * Math.sin(t * 0.9) - 0.06 * smooth(19, 20, t),
+    tilt: 0.05 * Math.sin((t * TAU * 3) / SECONDS) - 0.06 * smooth(19, 20, t) * (1 - over),
     // Never quite shut: her lids are half balls and would look like oranges.
-    lid: lerp(0.42, 0.5, smooth(20.1, 21.4, t)),
+    lid: lerp(0.42, 0.5, smooth(20.1, 21.4, t) * (1 - woken)),
     sly: 0.06,
     t,
     bob: hum * 0.0018 * buzz(3, 27),
@@ -316,89 +361,39 @@ canvas.width = W;
 canvas.height = H;
 document.body.append(canvas);
 const g = canvas.getContext('2d');
-function text(words, x, y, size, fill, { pop = 0, alpha = 1, turn = 0 } = {}) {
-  if (alpha <= 0 || !words) return;
-  g.save();
-  g.globalAlpha = alpha;
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.lineJoin = 'round';
-  g.font = `900 ${size}px "Arial Black", Arial`;
-  g.translate(x, y);
-  g.rotate(turn);
-  const fit = Math.min(1 + pop, 1000 / g.measureText(words).width);
-  g.scale(fit, fit);
-  g.lineWidth = size * 0.17;
-  g.strokeStyle = '#1b1420';
-  g.strokeText(words, 0, 0);
-  g.fillStyle = fill;
-  g.fillText(words, 0, 0);
-  g.restore();
-}
-const pop = (t, at) => 0.16 * Math.exp(-Math.max(0, t - at) * 7);
-const fade = (a, b, t) => smooth(a, a + 0.25, t) * (1 - smooth(b - 0.25, b, t));
-
 /** The meter: from green to a sleepy violet. */
 function meter(t) {
   if (window.wordless) return;
   const left = awake(t);
-  const [x, y, w, h] = [190, 372, 700, 62];
+  const [x, y, w, h] = [130, 230, 820, 88];
   const c = new THREE.Color().setHSL(lerp(0.72, 0.34, left), 0.75, 0.58);
   g.save();
   g.lineJoin = 'round';
   g.fillStyle = 'rgba(27,20,32,.78)';
   g.beginPath();
-  g.roundRect(x - 12, y - 12, w + 24, h + 24, 43);
+  g.roundRect(x - 12, y - 12, w + 24, h + 24, 56);
   g.fill();
   g.fillStyle = `#${c.getHexString(THREE.LinearSRGBColorSpace)}`;
   if (left > 0.012) {
     g.beginPath();
-    g.roundRect(x, y, Math.max(h, w * left), h, 31);
+    g.roundRect(x, y, Math.max(h, w * left), h, 44);
     g.fill();
   }
   g.fillStyle = '#ffffff';
   g.textBaseline = 'middle';
-  g.font = '900 40px "Arial Black", Arial';
+  g.font = '900 56px "Arial Black", Arial';
   g.textAlign = 'left';
-  g.fillText('AWAKE', x + 28, y + h / 2 + 3);
+  g.fillText('AWAKE', x + 36, y + h / 2 + 4);
   g.textAlign = 'right';
-  g.fillText(`${Math.round(left * 100)} %`, x + w - 26, y + h / 2 + 3);
+  g.fillText(`${Math.round(left * 100)} %`, x + w - 34, y + h / 2 + 4);
   g.restore();
 }
 
 function picture(t) {
   drawAll(t);
   g.drawImage(renderer.domElement, 0, 0);
-  const title = 1 - smooth(1.9, 2.15, t);
-  text('TRY TO', W / 2, 150, 92, '#ffffff', { alpha: title });
-  text('STAY AWAKE', W / 2, 262, 132, '#ffe08a', { alpha: title });
-  TOUCH.forEach((at, i) => {
-    const from = i ? at : 2.15;
-    const to = i < 4 ? LEAVE[i] + 0.2 : BUMP;
-    if (t < from || t > to) return;
-    text(`${FORKS[i].hertz} HZ`, W / 2, 226, 150, COLOURS[i], {
-      pop: pop(t, from),
-      alpha: fade(from - 0.2, to, t),
-    });
-  });
-  if (t > 18.1)
-    text('CAT: 27 HZ', W / 2, 226, 138, '#ffb45c', { pop: pop(t, 18.1), alpha: fade(18, 21.1, t) });
-  if (t > 21.1) text('ARE YOU STILL', W / 2, 150, 84, '#ffffff', { alpha: smooth(21.1, 21.35, t) });
-  if (t > 21.1)
-    text('AWAKE?', W / 2, 258, 140, '#ffe08a', {
-      alpha: smooth(21.1, 21.35, t),
-      pop: pop(t, 21.1),
-    });
+  // No words: the picture and the bar tell it all.
   meter(t);
-  // Zzz, on the clock of his breath.
-  for (let i = 0; i < 5; i++) {
-    const u = (t - (18.3 + i * 0.95)) / 2.1;
-    if (u <= 0 || u >= 1) continue;
-    text('Z', 800 + 110 * u + 26 * Math.sin(u * 7 + i), 1290 - 420 * u, 70 + 80 * u, '#c9bbff', {
-      alpha: Math.min(1, u * 5) * (1 - u) ** 0.7,
-      turn: 0.25 * Math.sin(u * 5 + i),
-    });
-  }
 }
 
 /** How far the cat's legs stay away from him while he glides in and sleeps: 0 = they touch his skin, in units. */
@@ -406,18 +401,23 @@ window.measure = () => {
   const p = v();
   const q = v();
   const out = {};
-  for (let t = 15.7; t < SECONDS; t += 0.05) {
+  for (let t = 15.7; t < WAKE + 1; t += 0.05) {
     place(t);
     all.updateMatrixWorld(true);
     const parts = [hamster.holder.children[0], hamster.holder.children[1]];
     const size = [v(0.43, 0.4, 0.5), v(0.45, 0.41, 0.42)];
+    const [from, to] = [0, HAMMER.long].map((y) => tool.localToWorld(v(0, y, 0)));
+    const stick = new THREE.Line3(from, to);
     [cat.sitsOn, cat.strikes].forEach((leg, l) => {
       let low = 9;
+      let wood = 9;
       leg.traverse((o) => {
         if (!o.isMesh || o.isInstancedMesh) return;
         const at = o.geometry.attributes.position;
         for (let i = 0; i < at.count; i += 5) {
           p.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld);
+          stick.closestPointToPoint(p, true, q);
+          wood = Math.min(wood, q.distanceTo(p) / all.scale.x - HAMMER.thick * SIZE);
           parts.forEach((part, n) => {
             q.copy(p);
             part.worldToLocal(q);
@@ -427,6 +427,9 @@ window.measure = () => {
         }
       });
       const name = ['standing leg', 'other paw'][l];
+      const other = `${name}, hammer`;
+      if (!out[other] || wood < out[other][0])
+        out[other] = [Number(wood.toFixed(3)), Number(t.toFixed(2))];
       if (!out[name] || low < out[name][0])
         out[name] = [Number(low.toFixed(3)), Number(t.toFixed(2))];
     });

@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Update** [Stimmgabeln](/fork.md): Hammer statt Nase, keine Wörter, echtes Schnurren, echte Schleife.
+
 **Update** Neue Vorschaubilder für alle Filme (`tools/cover`), neues Banner, neuer Kanaltext und Links zu TikTok und Instagram. Die Filme 012 und 017 sind auf YouTube gelöscht.
 
 **Neu** Folgen 030 [Stimmgabeln](/fork.md) (wartet auf das Ja des Menschen) und 031 [Die Katze war immer der Boss](/boss.md) gebaut.

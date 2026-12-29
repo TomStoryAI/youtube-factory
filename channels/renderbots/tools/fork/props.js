@@ -752,3 +752,38 @@ export function dandelions(places, each = 70) {
   );
   return { g, o, list };
 }
+
+/** His hammer: the handle starts in the paw and goes up, the head lies along z. A toy of wood with soft ends. */
+export function mallet({ long, half, thick }) {
+  const g = new THREE.Group();
+  const add = (geometry, color, more = {}) => {
+    const m = new THREE.Mesh(
+      geometry,
+      new THREE.MeshPhysicalMaterial({ color, roughness: 0.45, clearcoat: 0.4, ...more }),
+    );
+    m.castShadow = m.receiveShadow = true;
+    g.add(m);
+    return m;
+  };
+  add(new THREE.CylinderGeometry(0.021, 0.026, long + 0.16, 24), '#d9a066').position.y =
+    long / 2 - 0.05;
+  // A barrel with round edges, turned from one outline.
+  const edge = 0.022;
+  const outline = [[0, -half]];
+  for (let i = 0; i <= 8; i++) {
+    const a = (i / 8) * (Math.PI / 2);
+    outline.push([thick - edge + edge * Math.sin(a), -half + edge - edge * Math.cos(a)]);
+  }
+  for (const [r, y] of [...outline].reverse()) outline.push([r, -y]);
+  const barrel = new THREE.LatheGeometry(
+    outline.map(([r, y]) => new THREE.Vector2(r, y)),
+    48,
+  ).rotateX(Math.PI / 2);
+  add(barrel, '#e8433f').position.y = long;
+  for (const side of [-1, 1])
+    add(
+      new THREE.CylinderGeometry(thick + 0.004, thick + 0.004, 0.03, 48).rotateX(Math.PI / 2),
+      '#fff2d8',
+    ).position.set(0, long, side * (half - 0.045));
+  return g;
+}

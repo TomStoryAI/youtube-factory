@@ -1,8 +1,9 @@
-/** All sound of the film, computed and soft: real fork tones, close little noises, a warm bed of chords, and a cat. */
+/** All sound of the film, computed and soft: real fork tones, close little noises, a warm bed of chords. Only the cat is real. */
 import { hall } from '../domino/sound.mjs';
 import { midi, noise, RATE, shape } from '../race/sound.mjs';
 import { slide, wind } from '../table/sound.mjs';
 import {
+  BACK,
   BUMP,
   FORKS,
   hamster,
@@ -13,10 +14,9 @@ import {
   purr,
   SECONDS,
   SHIFT,
-  smooth,
   TOUCH,
+  WAKE,
 } from './model.mjs';
-import { catPurr } from './purr.mjs';
 
 const TAU = Math.PI * 2;
 let seed = 77;
@@ -56,15 +56,16 @@ const drop = (f, seconds = 0.07) => {
   });
 };
 
-export function compose(only) {
+/** cat: the recording of a real purr; without it she is silent. */
+export function compose(only, cat) {
   const total = Math.round(SECONDS * RATE);
   const lane = () => [new Float32Array(total), new Float32Array(total)];
   const [dry, send, bed] = [lane(), lane(), lane()];
   const put = (sample, at, gain, pan = 0, wet = 0.15, to = dry) => {
     const from = Math.round(at * RATE);
-    for (let i = 0; i < sample.length && from + i < total; i++) {
-      const n = from + i;
-      if (n < 0) continue;
+    // The film is a circle: what rings on after the end is heard at the beginning.
+    for (let i = 0; i < sample.length; i++) {
+      const n = (from + i + total) % total;
       const l = sample[i] * gain * Math.min(1, 1 - pan);
       const r = sample[i] * gain * Math.min(1, 1 + pan);
       to[0][n] += l;
@@ -108,7 +109,9 @@ export function compose(only) {
       put(ring(f.hertz * k, long, 0.28), f.at, gain, -0.75, 0.22);
       put(ring(f.hertz * k, long, -0.28), f.at, gain, 0.75, 0.22);
     });
-    put(felt(190 - 18 * f.i, 0.12), f.at - 0.004, 0.2, 0.1, 0.1);
+    // The hammer: soft wood, never a clang.
+    put(felt(190 - 18 * f.i, 0.12), f.at - 0.004, 0.24, 0.1, 0.1);
+    put(felt(620 - 70 * f.i, 0.05, 0.14), f.at - 0.002, 0.13, 0.05, 0.12);
   }
   if (only === 'forks') return dry;
 
@@ -205,7 +208,7 @@ export function compose(only) {
   // Little feet in the grass.
   let before = false;
   let next = 0;
-  for (let t = 0; t < TOUCH[4]; t += 1 / 240) {
+  for (let t = 0; t < SECONDS; t += 1 / 240) {
     const on = hamster(t).run > 0.3;
     if (on && (!before || t >= next)) {
       let [a, b] = [0, 0];
@@ -225,12 +228,11 @@ export function compose(only) {
     before = on;
   }
   // The purr: both ears hear the same cat, one a hair later, as if she lay right beside you.
-  {
-    const long = SECONDS - PURR;
-    const cat = catPurr(long, 11);
-    const near = shape(long, (t, i) => cat[i] * purr(PURR + t));
-    put(near, PURR, 0.8, -0.25, 0.03);
-    put(near, PURR + 0.0004, 0.8, 0.25, 0.03);
+  if (cat) {
+    const long = WAKE + 0.25 - PURR;
+    const near = shape(long, (t, i) => (cat[i] ?? 0) * purr(PURR + t));
+    put(near, PURR, 1, -0.25, 0.03);
+    put(near, PURR + 0.0004, 1, 0.25, 0.03);
   }
   // A paw as a blanket.
   put(felt(70, 0.35, 0.03), PAW[1] - 0.06, 0.4, 0.1, 0.1);
@@ -271,7 +273,16 @@ export function compose(only) {
   TOUCH.forEach((at, i) => {
     chord(BED[i], at - 0.3, (TOUCH[i + 1] ?? 20) - at + 1.6, 0.17);
   });
-  chord([36, 48, 55, 64, 67], 19.2, SECONDS - 19.2, 0.17);
+  chord([36, 48, 55, 64, 67], 19.2, WAKE + 1 - 19.2, 0.17);
+  // Yes! And home: the forks once more, upwards, and the next one is the first tone of the film.
+  put(slide(700, 1250, 0.14, 0.7), WAKE + 0.01, 0.05, 0, 0.25);
+  put(felt(150, 0.12), WAKE + 0.02, 0.25, 0, 0.1);
+  chord([43, 50, 59, 62, 67], WAKE + 0.1, SECONDS - WAKE + 1.1, 0.15);
+  [43, 48, 55, 60, 64, 67].forEach((m, i) => {
+    const at = BACK + 0.12 + i * 0.235;
+    put(ring(tuned(m), 1.6), at, 0.13 - 0.012 * i, i % 2 ? 0.45 : -0.45, 0.35, bed);
+    put(ring(tuned(m + 12), 1.1), at, 0.04, i % 2 ? 0.45 : -0.45, 0.35, bed);
+  });
   // A music box that gets slower and slower, like he does.
   const TUNE = [76, 79, 84, 83, 79, 76, 74, 76, 81, 79, 76, 72, 74, 79, 76, 74, 72, 67, 72, 76];
   let at = 0.9;
@@ -280,16 +291,16 @@ export function compose(only) {
     put(ring(tuned(TUNE[i] + 12), 0.6), at, 0.008, i % 2 ? 0.4 : -0.4, 0.4, bed);
     at += 0.62 + 0.032 * i;
   }
-  const wet = send.map(hall);
+  const wet = send.map((x) => {
+    const twice = new Float32Array(total * 2);
+    twice.set(x);
+    twice.set(x, total);
+    return hall(twice).subarray(total);
+  });
   return dry.map((side, s) =>
     side.map((x, i) => {
       const t = i / RATE;
-      const end = 1 - smooth(SECONDS - 0.3, SECONDS, t);
-      return (
-        Math.tanh(
-          (x + bed[s][i] * (1 - 0.45 * smooth(PURR, PURR + 1, t)) + wet[s][i] * 0.5) * 0.62,
-        ) * end
-      );
+      return Math.tanh((x + bed[s][i] * (1 - 0.6 * purr(t)) + wet[s][i] * 0.5) * 0.62);
     }),
   );
 }

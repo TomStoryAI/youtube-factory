@@ -2,7 +2,7 @@
  * Try to stay awake: a hamster and five soft tuning forks, every one twice as big, so one octave lower, and every tone does
  * something that calms down. One unit is 4 cm; the hamster is two units high. Times, places and sizes, no drawing.
  */
-export const SECONDS = 23;
+export const SECONDS = 24;
 export const METRE = 25;
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -31,6 +31,9 @@ export const BUMP = 17.5;
 export const PURR = 17.75;
 /** Her paw comes down on him like a blanket. */
 export const PAW = [20.1, 21.0];
+/** Is he still awake? Yes! He shoots up and runs all the way back to the first fork: the end is the beginning. */
+export const WAKE = 22.3;
+export const BACK = 22.62;
 
 const YAW = [66, 68, 70, 74, 80].map((x) => (x * Math.PI) / 180);
 /** From his middle to the tip of his nose. */
@@ -67,7 +70,7 @@ export const THINGS = [
   { name: 'jelly', r: 1.05 },
 ].map((o, i) => ({
   ...o,
-  at: [FORKS[i].spot[0] + [-0.3, -0.24, 0.72][i], 0, FORKS[i].spot[2] + 2.95],
+  at: [FORKS[i].spot[0] + [-0.52, -0.46, 0.5][i], 0, FORKS[i].spot[2] + 2.95],
 }));
 
 export const BLOWBALLS = [
@@ -117,7 +120,9 @@ export function awake(t) {
     [BUMP, 0.08],
     [19.6, 0.01],
     [20.3, 0],
-    [SECONDS, 0],
+    [WAKE, 0],
+    [WAKE + 0.42, 1],
+    [SECONDS, 1],
   ];
   let n = 0;
   while (n < STEPS.length - 2 && t >= STEPS[n + 1][0]) n++;
@@ -125,7 +130,9 @@ export function awake(t) {
   return lerp(a[1], b[1], smooth(a[0], b[0], t));
 }
 
-const OFF = 0.34;
+/** How far he stands from the fork, and how much of it is left when the hammer hits. */
+const OFF = 0.6;
+export const GAP = OFF / 2;
 const lean = (t, at) => smooth(at - 0.24, at, t) * (1 - smooth(at + 0.06, at + 0.36, t));
 const turnTo = (a, b, k) => {
   let d = (b - a) % (Math.PI * 2);
@@ -137,8 +144,40 @@ const turnTo = (a, b, k) => {
 const FRONT = 0.16;
 const back = (f, k) => [f.spot[0] - f.n[0] * OFF * (1 - k), 0, f.spot[2] - f.n[1] * OFF * (1 - k)];
 
+/** The way home. He arrives a moment after the film has started again. */
+function home(t) {
+  const end = SECONDS + TOUCH[0] - 0.26;
+  const u = clamp((t - BACK) / (end - BACK));
+  const k = u * u * (3 - 2 * u);
+  const f = FORKS[0];
+  const b = back(f, 0);
+  // Straight out between her paws, then left of everything that stands in the meadow.
+  const p1 = [REST[0] - 3, REST[2] + 20];
+  const p2 = [b[0] - 9, b[2] - 12];
+  const on = (x) =>
+    [0, 1].map(
+      (j) =>
+        (1 - x) ** 3 * REST[j * 2] +
+        3 * x * (1 - x) ** 2 * p1[j] +
+        3 * x * x * (1 - x) * p2[j] +
+        x ** 3 * b[j * 2],
+    );
+  const [p, q] = [on(clamp(k - 0.01)), on(clamp(k + 0.01))];
+  const way = Math.atan2(q[0] - p[0], q[1] - p[1]);
+  const [x, z] = on(k);
+  return {
+    i: t < SECONDS ? 4 : 0,
+    at: [x, 0, z],
+    yaw: turnTo(turnTo(0.05, way, smooth(0, 0.2, t - BACK)), f.yaw, smooth(end - 0.2, end, t)),
+    run: smooth(0, 0.12, t - BACK) * (1 - smooth(end - 0.12, end, t)),
+    lean: 0,
+  };
+}
+
 /** Where he is, which way he looks, how fast he runs (0 to 1). */
 export function hamster(t) {
+  if (t >= BACK) return home(t);
+  if (t < TOUCH[0] - 0.26) return home(t + SECONDS);
   let i = 0;
   while (i < 4 && t >= LEAVE[i]) i++;
   const f = FORKS[i];
@@ -183,7 +222,7 @@ export function hamster(t) {
       (1 - k) ** 3 * a[j] + 3 * k * (1 - k) ** 2 * p + 3 * k * k * (1 - k) * q + k ** 3 * REST[j];
     return {
       i,
-      at: [on(0, a[0] - 0.3, REST[0]), 0, on(2, a[2] + 5.4, REST[2] + 5)],
+      at: [on(0, a[0] + 0.9, REST[0]), 0, on(2, a[2] + 7.4, REST[2] + 6)],
       yaw: lerp(FRONT, 0.05 - Math.PI * 2, smooth(0, 1, k)),
       run: 0,
       lean: 0,
@@ -192,10 +231,69 @@ export function hamster(t) {
   }
   return {
     i,
-    at: back(f, lean(t, f.at)),
+    at: back(f, 0.5 * lean(t, f.at)),
     yaw: turnTo(f.yaw, FRONT, smooth(f.at + 0.15, f.at + 0.65, t)),
     run: 0,
     lean: lean(t, f.at),
+  };
+}
+
+/** How big he is; the hammer is measured in his own units, x to his left, z to the front. */
+export const SIZE = 2.08;
+/** From the paw to the middle of the head, half the length of the head, its radius. */
+export const HAMMER = { long: 0.5, half: 0.11, thick: 0.085 };
+const unit = (a) => a.map((x) => x / Math.hypot(...a));
+const pose = (paw, up) => ({ paw, up: unit(up) });
+const SHOULDER = pose([-0.42, 0.3, 0.42], [-0.35, 0.93, -0.1]);
+const WIND = pose([-0.4, 0.62, 0.3], [-0.2, 0.75, -0.63]);
+const ASLEEP = pose([-0.34, 0.12, 0.44], [0.42, 0.05, 0.89]);
+/** Around his cheek, on the way down and up. */
+const ASIDE = pose([-0.5, 0.2, 0.5], [-0.42, 0.42, 0.8]);
+/** The face of the head looks to the front, as far as the handle lets it. */
+const facing = (up) => unit([0, 0, 1].map((x, j) => x - up[2] * up[j]));
+/** Over his head and onto the steel in front of his nose. */
+const HIT = (() => {
+  const up = unit([0.32, 0.31, 0.255]);
+  const face = facing(up);
+  const tip = [0, 0.9, (REACH + GAP) / SIZE];
+  return pose(
+    tip.map((x, j) => x - face[j] * HAMMER.half - up[j] * HAMMER.long),
+    up,
+  );
+})();
+const SWINGS = [
+  [0, SHOULDER],
+  ...TOUCH.flatMap((at) => [
+    [at - (at < 1 ? 0.28 : 0.42), SHOULDER],
+    [at - 0.13, WIND],
+    [at, HIT],
+    [at + 0.05, HIT],
+    [at + 0.55, SHOULDER],
+  ]),
+  [BUMP + 0.3, SHOULDER],
+  [BUMP + 0.95, ASIDE],
+  [BUMP + 1.5, ASLEEP],
+  [WAKE - 0.02, ASLEEP],
+  [WAKE + 0.1, ASIDE],
+  [WAKE + 0.26, SHOULDER],
+  [SECONDS + 1, SHOULDER],
+];
+/** Where his paw is, where the handle points, where the face of the hammer looks. */
+export function hammer(t) {
+  let n = 0;
+  while (n < SWINGS.length - 2 && t >= SWINGS[n + 1][0]) n++;
+  const [[a, p], [b, q]] = [SWINGS[n], SWINGS[n + 1]];
+  const u = clamp((t - a) / (b - a));
+  // It is fastest when it hits.
+  const k = q === HIT ? u * u : u * u * (3 - 2 * u);
+  const up = unit(p.up.map((x, j) => lerp(x, q.up[j], k)));
+  const paw = p.paw.map((x, j) => lerp(x, q.paw[j], k));
+  const face = facing(up);
+  return {
+    paw,
+    up,
+    face,
+    tip: paw.map((x, j) => x + up[j] * HAMMER.long + face[j] * HAMMER.half),
   };
 }
 
@@ -204,8 +302,8 @@ const DOWN = { off: [-0.35, 5.2, 8.6], look: [0.02, 0.8, 1.3], fov: 47 };
 const RUN = { off: [-1.7, 1.5, 8.2], look: [0.5, 2.0, 0], fov: 52 };
 const key = (at, zoom, more = DOWN) => ({ at, zoom, ...more });
 const KEYS = [
-  key(0, 0.88, { off: [-0.5, 3.6, 8.6], look: [0.55, 1.25, 1.0], fov: 47 }),
-  key(0.5, 0.88, { off: [-0.5, 3.6, 8.6], look: [0.55, 1.25, 1.0], fov: 47 }),
+  key(0, 0.88, { off: [-0.1, 3.6, 8.9], look: [0.85, 1.3, 0.9], fov: 47 }),
+  key(0.5, 0.88, { off: [-0.1, 3.6, 8.9], look: [0.85, 1.3, 0.9], fov: 47 }),
   key(1.3, 0.8),
   key(2.9, 0.76),
   key(3.55, 1.25, RUN),
@@ -225,7 +323,11 @@ const KEYS = [
   key(BUMP, 1.12, { off: [-0.3, 2.5, 8.4], look: [0, 1.7, 0], fov: 48 }),
   key(18.7, 1.3, { off: [-0.2, 2.3, 8.6], look: [-0.15, 2.9, -0.6], fov: 50 }),
   key(20.4, 1.27, { off: [-0.2, 2.3, 8.6], look: [-0.15, 2.9, -0.6], fov: 50 }),
-  key(SECONDS, 1.2, { off: [-0.2, 2.3, 8.6], look: [-0.15, 2.95, -0.6], fov: 50 }),
+  key(WAKE, 1.21, { off: [-0.2, 2.3, 8.6], look: [-0.15, 2.95, -0.6], fov: 50 }),
+  key(BACK, 1.1, { off: [-0.3, 2.2, 8.6], look: [0, 2.3, 0], fov: 50 }),
+  key(23.3, 1.9, { off: [-0.9, 2.3, 8.4], look: [0.1, 2.2, 0], fov: 52 }),
+  // The last picture is the first one.
+  key(SECONDS, 0.88, { off: [-0.1, 3.6, 8.9], look: [0.85, 1.3, 0.9], fov: 47 }),
 ];
 export function camera(t) {
   let n = 0;
@@ -242,8 +344,8 @@ export function camera(t) {
   };
 }
 
-/** Loudness of the purr; it ends with the picture, so that the film can start again. */
-export const purr = (t) => smooth(PURR, PURR + 0.9, t) * (1 - smooth(SECONDS - 0.35, SECONDS, t));
+/** Loudness of the purr; it stops when he shoots up. */
+export const purr = (t) => smooth(PURR, PURR + 0.25, t) * (1 - smooth(WAKE - 0.03, WAKE + 0.2, t));
 
 /** A point of the plate where the metal stands still: the sand walks there and stays. */
 export const still = (n, m, x, y) =>

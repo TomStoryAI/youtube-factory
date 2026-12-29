@@ -8,18 +8,22 @@ import {
   camera,
   FORK,
   FORKS,
+  GAP,
+  hammer,
   hamster,
   PATTERNS,
   PURR,
   purr,
   REACH,
   SECONDS,
+  SIZE,
   settle,
   still,
   THINGS,
   TOUCH,
+  WAKE,
 } from './model.mjs';
-import { catPurr, REAL } from './purr.mjs';
+import { level } from './purr.mjs';
 import { compose } from './sound.mjs';
 
 test('every fork is twice as big and an octave lower, and none is shrill', () => {
@@ -30,11 +34,19 @@ test('every fork is twice as big and an octave lower, and none is shrill', () =>
   expect(SECONDS).toBeGreaterThanOrEqual(20);
 });
 
-test('his nose touches the steel, and he runs through nothing, and neither does the camera', () => {
+test('the hammer hits the steel, and he runs through nothing, and neither does the camera', () => {
   for (const f of FORKS) {
     const h = hamster(f.at);
-    const nose = [h.at[0] + Math.sin(h.yaw) * REACH, h.at[2] + Math.cos(h.yaw) * REACH];
-    expect(Math.hypot(nose[0] - f.centre[0], nose[1] - f.centre[2])).toBeCloseTo(f.r, 6);
+    // From his own space into the meadow.
+    const [x, y, z] = hammer(f.at).tip.map((a) => a * SIZE);
+    const tip = [
+      h.at[0] + x * Math.cos(h.yaw) + z * Math.sin(h.yaw),
+      h.at[2] - x * Math.sin(h.yaw) + z * Math.cos(h.yaw),
+    ];
+    expect(Math.hypot(tip[0] - f.centre[0], tip[1] - f.centre[2])).toBeCloseTo(f.r, 6);
+    expect(y).toBeLessThan(f.high);
+    for (let t = f.at - 0.4; t < f.at + 0.6; t += 0.01)
+      expect(hammer(t).tip[2], `fork ${f.i}`).toBeLessThan((REACH + GAP) / SIZE + 1e-9);
   }
   for (let t = 0; t < SECONDS; t += 1 / 120) {
     const h = hamster(t);
@@ -77,13 +89,47 @@ test('he never jumps from place to place', () => {
   }
 });
 
-test('the meter only helps him once, and ends at nothing', () => {
+test('the meter only helps him once, falls to nothing, and is full again for the next round', () => {
   let up = 0;
-  for (let t = 0; t < SECONDS; t += 0.01) if (awake(t + 0.01) > awake(t) + 1e-9) up += 0.01;
+  for (let t = 0; t < WAKE; t += 0.01) if (awake(t + 0.01) > awake(t) + 1e-9) up += 0.01;
   expect(up).toBeLessThan(0.3);
-  expect(awake(0)).toBe(1);
-  expect(awake(SECONDS - 0.1)).toBe(0);
+  expect(awake(WAKE - 0.1)).toBe(0);
+  expect(awake(SECONDS - 0.1)).toBe(awake(0));
 });
+
+test('the last picture runs into the first one', () => {
+  const step = 1 / 60;
+  const [a, b, c] = [SECONDS - step, 0, step].map((t) => ({ h: hamster(t), c: camera(t) }));
+  const turn = (x, y) => Math.abs(Math.atan2(Math.sin(x - y), Math.cos(x - y)));
+  for (const [p, q] of [
+    [a, b],
+    [b, c],
+  ]) {
+    expect(Math.hypot(p.h.at[0] - q.h.at[0], p.h.at[2] - q.h.at[2])).toBeLessThan(0.2);
+    expect(turn(p.h.yaw, q.h.yaw)).toBeLessThan(0.12);
+    expect(Math.abs(p.c.zoom - q.c.zoom)).toBeLessThan(0.01);
+    p.c.off.forEach((x, i) => {
+      expect(Math.abs(x - q.c.off[i])).toBeLessThan(0.02);
+    });
+  }
+});
+
+test('the sound runs in a circle: no step and no hole where the film starts again', () => {
+  for (const x of compose()) {
+    const near = (n) => Math.abs(x[(n + x.length) % x.length] - x[(n - 1 + x.length) % x.length]);
+    let most = 0;
+    for (let n = 1; n < 4800; n++) most = Math.max(most, near(-n));
+    expect(near(0)).toBeLessThan(most * 1.05);
+    const loud = (from) => {
+      let s = 0;
+      for (let n = 0; n < 9600; n++) s += x[(from + n + x.length) % x.length] ** 2;
+      return Math.sqrt(s / 9600);
+    };
+    const ratio = loud(-9600) / loud(0);
+    expect(ratio).toBeGreaterThan(0.4);
+    expect(ratio).toBeLessThan(2.5);
+  }
+}, 60000);
 
 test('the sand comes to rest where the plate stands still', () => {
   PATTERNS.forEach(([n, m], p) => {
@@ -96,33 +142,18 @@ test('the sand comes to rest where the plate stands still', () => {
   });
 });
 
-test('the purr has the beat of a real cat: about 27 a second, never even', () => {
-  const x = catPurr(5);
-  let [a, b] = [0, 0];
-  const env = [];
-  for (let i = 0; i < x.length; i++) {
-    a += (x[i] - a) * 0.3;
-    b += (a - b) * 0.02;
-    if (i % 48 === 0) env.push(0);
-    env[env.length - 1] += Math.abs(a - b) / 48;
-  }
-  const soft = env.map(
-    (_, i) => env.slice(Math.max(0, i - 3), i + 4).reduce((s, v) => s + v, 0) / 7,
-  );
-  const peaks = [];
-  for (let i = 12; i < soft.length - 12; i++)
-    if (soft[i] === Math.max(...soft.slice(i - 12, i + 13)) && i - (peaks.at(-1) ?? -99) > 22)
-      peaks.push(i);
-  const gaps = peaks
-    .slice(1)
-    .map((p, i) => p - peaks[i])
-    .filter((g) => g < 55);
-  const mean = gaps.reduce((s, g) => s + g, 0) / gaps.length;
-  const stray = Math.sqrt(gaps.reduce((s, g) => s + (g - mean) ** 2, 0) / gaps.length);
-  expect(Math.abs(mean - REAL.gap)).toBeLessThan(1.5);
-  expect(stray).toBeGreaterThan(2);
-  expect(stray).toBeLessThan(6);
-}, 30000);
+test('the purr keeps its beat, only the quiet breath comes up', () => {
+  const x = Float32Array.from({ length: RATE * 4 }, (_, i) => {
+    const s = i / RATE;
+    return (s % 2 < 1 ? 0.1 : 0.01) * Math.max(0, Math.sin(Math.PI * 54 * s)) * Math.sin(4500 * s);
+  });
+  const y = level(x);
+  const power = (z, at) =>
+    Math.sqrt(z.slice(at * RATE, (at + 0.5) * RATE).reduce((s, v) => s + v * v, 0) / (RATE / 2));
+  expect(power(x, 2.3) / power(x, 3.4)).toBeGreaterThan(9);
+  expect(power(y, 2.3) / power(y, 3.4)).toBeLessThan(4.5);
+  expect(y.reduce((m, v) => Math.max(m, v), 0)).toBeLessThan(0.6);
+});
 
 test('the forks are heard when they are touched, and they come softly', () => {
   const [l] = compose('forks');

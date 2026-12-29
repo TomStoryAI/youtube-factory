@@ -7,9 +7,9 @@ YouTube: `work/upload.json`, sent with `npm run episode:release -- 030`, only af
 ## TikTok
 
 **Caption:**
-> Try to stay awake for 5 tuning forks. How far did you get? 💤 3D animation, made with code and AI tools. #hamster #asmr #cat #satisfying #sleep
+> He only has to stay awake. One tiny hammer, five forks. 🔨💤 3D animation, made with code and AI tools. #hamster #cat #satisfying #sleep
 
 ## Instagram Reel
 
 **Caption:**
-> Try to stay awake for 5 tuning forks. How far did you get? 💤 3D animation, made with code and AI tools. #hamster #asmr #cat #satisfying #sleep
+> He only has to stay awake. One tiny hammer, five forks. 🔨💤 3D animation, made with code and AI tools. #hamster #cat #satisfying #sleep

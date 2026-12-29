@@ -6,11 +6,12 @@ import { join } from 'node:path';
 import { finish } from '../race/make.mjs';
 import { wav } from '../race/sound.mjs';
 import { SECONDS } from './model.mjs';
+import { realPurr } from './purr.mjs';
 import { compose } from './sound.mjs';
 
 const out = join('build', 'race', 'fork');
 mkdirSync(out, { recursive: true });
-wav(join(out, 'sound.wav'), compose());
+wav(join(out, 'sound.wav'), compose(undefined, realPurr()));
 console.log(`sound: ${SECONDS.toFixed(2)} s`);
 if (process.argv[2] !== 'sound') {
   // The stage only reads which film it is; everything else is in model.mjs.
