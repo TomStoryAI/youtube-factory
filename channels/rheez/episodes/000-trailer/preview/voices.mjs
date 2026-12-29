@@ -1,5 +1,5 @@
 // Turns the plain Windows voice into the voices of the film. voice(id) gives { data, seconds } at 48000 Hz.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 export const RATE = 48000;
 const here = import.meta.dirname;
@@ -48,7 +48,17 @@ const take = (id) => {
   const loud = level(whole, 0.3), body2 = low(loud, 420), hard = loud.map((v, i) => { const t = i / RATE, edge = v - body2[i]; return Math.tanh(v * 3.2 + edge * 3.5) * (0.84 + 0.16 * Math.sin(2 * Math.PI * 29 * t + 2 * Math.sin(t * 9))); });
   return level(mix([low(hard, 6200), 1], [chest, 0.7], [low(hard, 3000), 0.3, 900], [low(hard, 2200), 0.2, 2600]), 0.24);
 };
+/** the chosen voice of Rheez (voice.md): [first second, last second]. The sound stays as it was chosen, only the quiet words come a little closer */
+const CHOSEN = { r1: [0.18, 3.5], r8: [0.3, 4.75], r9: [0.3, 5.22], r11: [0.24, 3.25], r10: [0.34, 1.75] };
+const chosen = (id) => {
+  const file = path.join(here, "assets/rheez-voice", `${id}.wav`); if (!CHOSEN[id] || !existsSync(file)) return;
+  const [from, to] = CHOSEN[id], b = readFileSync(file), at = b.indexOf("data") + 8, x = Float32Array.from({ length: Math.floor((to - from) * RATE) }, (_, i) => { const p = at + 2 * (Math.floor(from * RATE) + i); return p + 1 < b.length ? b.readInt16LE(p) / 32768 : 0; });
+  for (let i = 0; i < 960; i++) { x[i] *= i / 960; x[x.length - 1 - i] *= i / 960; }
+  const top = Math.sqrt(x.reduce((e, v) => e + v * v, 0) / x.length); let e = top;
+  return level(x.map((v) => { e += (Math.abs(v) * 1.25 - e) * 0.00035; return v * (top / Math.max(top * 0.3, e)) ** 0.4; }), 0.2);
+};
 export function voice(id) {
+  const real = chosen(id); if (real) return { data: real, seconds: real.length / RATE };
   if (TAKES[id]) { const y = take(id); return { data: y, seconds: y.length / RATE }; }
   const line = lines.find((l) => l.id === id), x = load(id);
   let y;

@@ -39,7 +39,7 @@ Render the trailer as lifelike film with **Wan 2.2 image-to-video on this comput
 - The war is morally grey and without Rheez himself: only his ship and once his hand. No humans, no blue aliens, no churches, no medieval things.
   Warships like Wing Commander: rough, two big, four small, fighter jets.
 - Total calm while he says "Violence.", the beat hits after it. Never music that sounds like Halo.
-- His voice is chosen: `episodes/000-trailer/voice.md`. The trailer sound still has to switch to it.
+- His voice is chosen: `episodes/000-trailer/voice.md`. The trailer uses it since trailer 14.
 - The repo is public: never commit films, raw pictures, voices, tokens or private data. Commit and push only when asked.
 - YouTube name still open: @rheez is taken; free on 2026-12-29: @thedeepgoeson, @theghostofveeman, @violenceisnotadestination, @rheezsaga.
 - Use simple English.

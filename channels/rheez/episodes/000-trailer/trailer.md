@@ -19,7 +19,7 @@ RHEEZ: I have looked. And it is still too small to get lost in.
 
 RHEEZ: I have to look even deeper.
 
-+ The voice of this line is only a placeholder.
++ All his lines now have the chosen voice (voice.md).
 
 > Swoosh: we fall into the pupil, and now the music starts.
 
