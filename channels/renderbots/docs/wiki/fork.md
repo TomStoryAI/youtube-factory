@@ -30,6 +30,8 @@ Fünf Gabeln von 512 bis 32 Hz, eine Anzeige, die fällt, und am Ende die Katze.
 - **Schnurren nicht berechnen.** Zwei berechnete Fassungen fand der Mensch schlecht, auch die nach Messungen gebaute. Jetzt schnurrt eine echte Katze
   (gemeinfrei, Quelle in `purr.mjs`, Datei nur lokal unter `.cache/sounds`). Nur das leise Einatmen wird angehoben. Für Tiere immer zuerst eine freie
   Aufnahme suchen; Herunterladen braucht ein Ja des Menschen.
+- **Vor dem Schnurren darf nichts im Takt brummen.** Unter der Rutschpartie lag ein 32-Hz-Brummen wie von einem Handy, direkt vor der echten Katze. Gemini hörte
+  deshalb ein künstliches Schnurren. Jetzt ist dort nur Gras.
 - **Die Schleife braucht einen Grund.** Fassung 3 endete auf dem schlafenden Hamster, das war keine. Jetzt schreckt er hoch, rennt an allen Gabeln vorbei zurück und
   schlägt die erste. Alles hinter der Kamera stellt sich dabei zurück (`r` in `film.js`), und der Ton läuft im Kreis: Was am Ende klingt, klingt am Anfang aus.
   Ein Test vergleicht letztes und erstes Bild, ein anderer die Naht im Ton.

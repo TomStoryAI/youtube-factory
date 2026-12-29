@@ -96,16 +96,14 @@ export function compose(only, cat) {
       [4, 0.06],
     ],
     [
-      [1, 0.42],
-      [2, 0.26],
-      [3, 0.12],
-      [4, 0.12],
-      [6, 0.05],
+      [1, 0.36],
+      [2, 0.3],
+      [4, 0.16],
     ],
   ];
   for (const f of FORKS) {
     PARTS[f.i].forEach(([k, gain], n) => {
-      const long = (3.9 - 0.2 * f.i) / (1 + 0.25 * n);
+      const long = (f.i === 4 ? 2.5 : 3.9 - 0.2 * f.i) / (1 + 0.25 * n);
       put(ring(f.hertz * k, long, 0.28), f.at, gain, -0.75, 0.22);
       put(ring(f.hertz * k, long, -0.28), f.at, gain, 0.75, 0.22);
     });
@@ -182,25 +180,11 @@ export function compose(only, cat) {
     const f = midi([84, 88, 91, 95, 96][i % 5]);
     put(ring(f, 0.9), TOUCH[3] + 0.35 + i * 0.21, 0.013, rand() * 1.4 - 0.7, 0.8);
   }
-  // Like a phone on a table, but the table is a meadow.
+  // He slides through the grass. Nothing may hum in pulses here: before the real cat it sounds like a fake one.
   {
     const long = BUMP - LEAVE[4] + 0.05;
-    let [a, b, c] = [0, 0, 0];
-    put(
-      shape(long, (t) => {
-        const beat = Math.max(0, Math.sin(TAU * 32 * t)) ** 2;
-        a += (noise() - a) * 0.12;
-        b += (a - b) * 0.12;
-        c += (b - c) * 0.02;
-        const on = Math.min(1, t * 5) * Math.min(1, (long - t) * 8);
-        return ((b - c) * 2.4 * beat + 0.14 * Math.sin(TAU * 128 * t) * beat) * on;
-      }),
-      LEAVE[4],
-      0.5,
-      0.1,
-      0.08,
-    );
-    air(LEAVE[4], long, 0.5, 0.1, 0.3);
+    air(LEAVE[4], long, 0.55, 0.1, 0.3);
+    put(slide(262, 131, long, 1.2), LEAVE[4], 0.05, 0.1, 0.3);
   }
   // Into the fur.
   put(felt(88, 0.3, 0.04), BUMP - 0.02, 0.5, 0, 0.1);
@@ -300,7 +284,7 @@ export function compose(only, cat) {
   return dry.map((side, s) =>
     side.map((x, i) => {
       const t = i / RATE;
-      return Math.tanh((x + bed[s][i] * (1 - 0.6 * purr(t)) + wet[s][i] * 0.5) * 0.62);
+      return Math.tanh((x + bed[s][i] * (1 - 0.7 * purr(t)) + wet[s][i] * 0.5) * 0.62);
     }),
   );
 }

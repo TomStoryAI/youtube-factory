@@ -13,4 +13,7 @@ The word for this kind of sound video that starts with A stays out of titles, te
 **True:** each tone is exactly an octave below the last one. The sand rests on the nodal lines of a square plate. The purr is a real cat, public domain, source
 in `tools/fork/purr.mjs`.
 
+**Council on the finished film (Gemini; ChatGPT cannot see films):** taken: the purr sounded synthetic, because a pulsing 32 Hz hum lay right before it; the hum is
+gone. Rejected: a cut in the loop (it judged single stills; his steps shrink evenly across the seam) and a bar that never rises (he jerks awake, that is the joke).
+
 **The owner reviews this film before any release.** Build in `channels/renderbots`: `node tools/fork/make.mjs`, then copy `build/race/fork/final.mp4` here.
