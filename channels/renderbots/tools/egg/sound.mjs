@@ -15,7 +15,9 @@ import {
   PIANO,
   PUSH,
   ROUNDS,
+  SAFE,
   SECONDS,
+  TAXI,
 } from './model.mjs';
 
 const TAU = Math.PI * 2;
@@ -123,6 +125,25 @@ const LANDS = {
     ],
     [thud(46, 0.6, 1.5), 0.85],
   ],
+  taxi: () => [
+    [
+      // Sheet metal.
+      partials(
+        0.9,
+        [
+          [96, 0.7],
+          [153, 0.5, 1.2],
+          [337, 0.4, 1.5],
+          [881, 0.25, 2.2],
+          [1490, 0.15, 2.8],
+        ],
+        6,
+      ),
+      0.42,
+    ],
+    [thud(42, 0.6, 1.5), 0.85],
+    [puff(0.3, 0.6), 0.35],
+  ],
 };
 
 /** only: 'hits' leaves out everything but the blows, so that a test can look at them alone. */
@@ -174,7 +195,11 @@ export function compose(tests, only) {
     }
     if (n.body === 0) continue;
     // Bricks knock like bricks, a thing that lands again sounds like itself, only softer.
-    const strong = clamp(n.hard / 70, 0.1, 1);
+    // Under the taxi whole towers fall: that is louder than one brick that slips.
+    const strong =
+      n.name === 'taxi'
+        ? clamp(n.hard / (n.body < 0 ? 16 : 14), 0.4, 1.3)
+        : clamp(n.hard / 70, 0.1, 1);
     if (n.body < 0) {
       for (const [sample, gain] of LANDS[n.name]())
         put(sample, n.at, gain * 0.55 * strong, pan(n.x), 0.1, hits);
@@ -195,7 +220,7 @@ export function compose(tests, only) {
   for (const [name, at] of drops)
     for (const [column, { id, x }] of AIS.entries()) {
       if (name !== 'melon' && !tests[id].rounds.some((r) => r.name === name)) continue;
-      const k = Object.keys(LANDS).indexOf(name) / 7;
+      const k = Object.keys(LANDS).indexOf(name) / 8;
       put(
         thud(190 - 110 * k, 0.12, 0.7),
         at - (at > END ? 0.14 : 0.005),
@@ -254,7 +279,7 @@ export function compose(tests, only) {
         Math.min(1, (1 - t) * 5)
       );
     }),
-    PIANO.at + 0.95,
+    PIANO.at + 1.3,
     0.3,
     0,
     0.05,
@@ -272,12 +297,37 @@ export function compose(tests, only) {
         ],
         9,
       ),
-      PIANO.at + 1.72 + i * 0.09,
+      SAFE - 0.03 + i * 0.09,
       0.2,
       0.2,
       0.25,
     );
-  put(slide(620, 330, 0.34, 1.6), PIANO.at + 2.62, 0.08, 0, 0.15);
+  put(slide(620, 330, 0.34, 1.6), SAFE + 0.8, 0.08, 0, 0.15);
+  const crash = noises(tests).find((n) => n.lost && n.name === 'taxi');
+  // The tower creaks under it, faster and faster, until it gives way.
+  const blow = TAXI.at + PUSH + LATER + 0.42;
+  for (let i = 0; i < 26; i++) {
+    const u = (i / 26) ** 0.62;
+    put(
+      wood(150 + 210 * u + 30 * (i % 3), 0.07),
+      blow + (crash.at - 0.08 - blow) * u,
+      0.1 + 0.2 * u,
+      0.35,
+      0.2,
+    );
+  }
+  // The horn of the taxi does not survive either.
+  put(
+    shape(0.95, (t) => {
+      const f = 392 * (1 - 0.32 * clamp((t - 0.45) / 0.5) ** 2);
+      const tone = (k) => Math.tanh(2.2 * Math.sin(TAU * f * k * t));
+      return (tone(1) + 0.8 * tone(1.26)) * 0.4 * Math.min(1, t * 60) * (1 - t / 0.95) ** 0.7;
+    }),
+    crash.at + 0.55,
+    0.13,
+    0.2,
+    0.2,
+  );
 
   // Music: plucked, on tiptoe, one step higher with every round. It holds its breath when an egg is lost.
   const pluck = (m, seconds, bright) => {
@@ -294,12 +344,14 @@ export function compose(tests, only) {
     .map((n) => n.at);
   const BASS = [40, 47, 43, 47, 45, 52, 47, 46];
   const TUNE = [64, 0, 67, 71, 0, 72, 71, 67, 69, 0, 72, 76, 0, 75, 71, 0];
-  const steps = Math.round(SECONDS / 0.142);
+  const steps = 16 * Math.round(SECONDS / 0.142 / 16);
   for (let k = 0; k < steps; k++) {
     const at = (k * SECONDS) / steps;
     if (at > 0.02 && at < BUILD[0]) continue;
     if (quiet.some((q) => at > q - 0.02 && at < q + 0.75)) continue;
-    if (at > PIANO.at + PUSH && at < END + 0.1) continue;
+    if (at > PIANO.at + PUSH && at < SAFE + 0.2) continue;
+    // When the cat has seen who won, nobody plays any more.
+    if (at > TAXI.at - 0.6 && at < END + 0.1) continue;
     const up = at > END ? 0 : ROUNDS.filter((r) => at >= r.at).length;
     const full = clamp((up - 1) / 6);
     if (k % 2 === 0) put(pluck(BASS[(k / 2) % 8] + up, 0.3, 0.22), at, 0.7, -0.1, 0.1, music);

@@ -2,7 +2,7 @@
 
 YouTube: `work/upload.json`, sent with `npm run episode:release -- 025 --second`.
 
-**Pinned comment (by hand):** The cat has asked for a recount. 🥚
+**Pinned comment (by hand):** The taxi was not in the rules. 🚕
 
 ## TikTok
 

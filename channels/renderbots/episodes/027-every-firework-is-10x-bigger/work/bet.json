@@ -1,6 +1,13 @@
 {
-  "idea": "Every firework is ten times bigger than the last, from a sparkler to one round the whole Earth, and the Earth is the spark on the cat's sparkler",
-  "levers": ["cat", "lit-3d", "scale-ladder", "endless-zoom", "season", "perfect-loop"],
-  "fresh": "One unbroken flight through nine powers of ten that ends exactly where it began, made for one night of the year",
+  "idea": "Every firework is ten times bigger than the last, from a sparkler to one of 3 billion km, and the solar system is the spark on the cat's sparkler",
+  "levers": [
+    "cat",
+    "lit-3d",
+    "scale-ladder",
+    "endless-zoom",
+    "season",
+    "perfect-loop"
+  ],
+  "fresh": "One unbroken flight through fourteen powers of ten that ends exactly where it began, made for one night of the year",
   "views24h": 5000
 }

@@ -4,25 +4,32 @@ import { recorder } from '/race/encode.js';
 import { duck } from '/snow/props.js';
 import { sittingCat } from '/table/cat.js';
 import { LAND } from '/table/earth.js';
+import { makeHamster } from '/wheel/hamster.js';
+import { makeWheel } from '/wheel/wheel.js';
 import {
   BAA,
   bobbin,
   CAT,
+  CHEESE,
   camera,
   catY,
   clamp,
+  EEP,
   FALL,
+  FLEE,
   hash,
   LAMP,
   LANDS,
   left,
   lerp,
+  MOON,
   night,
   OH,
   onPlanet,
   PLACES,
   PULLS,
   pulled,
+  pullOf,
   QUACK,
   R,
   REWIND,
@@ -233,6 +240,33 @@ const knits = {
     }
     return p.y < 0.35 ? col('#8a5a86') : col('#7fc4e8');
   }),
+  // It drives to the left.
+  car: knit('car', (p, n, piece) => {
+    const side = Math.abs(n.z) > 0.6;
+    if (piece === 1) {
+      const x = p.x - 0.25;
+      if (p.y > 2.2 && p.y < 2.95 && (side ? Math.abs(x) < 1.25 && Math.abs(x) > 0.1 : p.y < 2.9))
+        return col('#bfeaf5');
+      return col('#8a4fd0');
+    }
+    if (n.x < -0.5 && Math.abs(Math.abs(p.z) - 0.75) < 0.24 && Math.abs(p.y - 1.4) < 0.24)
+      return col('#ffe066');
+    if (n.x > 0.5 && Math.abs(Math.abs(p.z) - 0.75) < 0.24 && Math.abs(p.y - 1.4) < 0.2) return RED;
+    return p.y > 1.12 && p.y < 1.32 ? CREAM : col('#9c5fe0');
+  }),
+  moon: knit('moon', (p) => {
+    const q = p.clone().divideScalar(MOON.r);
+    for (const [x, y, z, s] of [
+      [-0.45, 0.35, 0.8, 0.26],
+      [0.3, -0.1, 0.95, 0.2],
+      [-0.15, -0.55, 0.8, 0.24],
+      [0.55, 0.5, 0.65, 0.17],
+      [0.1, 0.62, 0.78, 0.12],
+      [-0.7, -0.2, 0.68, 0.14],
+    ])
+      if (Math.hypot(q.x - x, q.y - y, q.z - z) < s) return col('#b9b4a6');
+    return col('#efeadb');
+  }),
   sun: knit('sun', (p) => {
     const q = p.clone().divideScalar(SUN.r);
     // It smiles at us; soon it will not.
@@ -309,7 +343,10 @@ knits.sun.mesh.rotation.set(0.12, -0.2, 0);
 knits.sun.mesh.material.emissive.set('#ff9a00');
 knits.sun.mesh.material.emissiveIntensity = 0.45;
 knits.sun.mesh.castShadow = false;
-scene.add(knits.earth.mesh, knits.sun.mesh);
+knits.moon.mesh.material.emissive.set('#aab4d8');
+knits.moon.mesh.material.emissiveIntensity = 0.28;
+knits.moon.mesh.castShadow = false;
+scene.add(knits.earth.mesh, knits.sun.mesh, knits.moon.mesh);
 
 const std = (color, more = {}) =>
   new THREE.MeshPhysicalMaterial({ color, roughness: 0.6, ...more });
@@ -417,6 +454,96 @@ const bird = duck();
 }
 stands(bath, PLACES.house, 0.25);
 
+// ---- The car: four tyres, and its engine.
+const car = new THREE.Group();
+const tyres = [];
+car.add(knits.car.mesh);
+{
+  const black = std('#25252b', { roughness: 0.8 });
+  const cap = std('#fff3dc', { roughness: 0.4 });
+  const outline = [
+    [0.3, -0.2],
+    [0.55, -0.21],
+    [0.62, -0.13],
+    [0.62, 0.13],
+    [0.55, 0.21],
+    [0.3, 0.2],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  for (const x of [-1.65, 1.65])
+    for (const side of [-1, 1]) {
+      // It tips over its lower outer edge.
+      const edge = new THREE.Group();
+      edge.position.set(x, 0, side * 1.31);
+      const tyre = new THREE.Group();
+      tyre.position.set(0, 0.62, -side * 0.21);
+      tyre.rotation.x = Math.PI / 2;
+      tyre.add(
+        mesh(new THREE.LatheGeometry(outline, 56), black),
+        mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.34, 40), cap),
+      );
+      edge.add(tyre);
+      car.add(edge);
+      tyres.push({ edge, side });
+    }
+}
+stands(car, PLACES.car);
+const RIM = 1.12;
+const engine = new THREE.Group();
+const [hoop, hamster] = [makeWheel().turning, makeHamster()];
+hoop.scale.setScalar(RIM);
+hoop.position.y = 1.09 * RIM;
+hamster.holder.scale.setScalar(0.967 * RIM);
+hamster.holder.rotation.y = -Math.PI / 2;
+hamster.holder.position.y = 1.09 * RIM - 0.985 * RIM;
+engine.add(hoop, hamster.holder);
+for (const o of engine.children) o.home = o.position.y;
+stands(engine, PLACES.car);
+// He runs round the planet.
+const orbit = new THREE.Group();
+orbit.position.y = -R;
+engine.position.y += R;
+orbit.add(engine);
+scene.add(orbit);
+
+// ---- What the moon is made of.
+const cheese = new THREE.Group();
+{
+  const s = new THREE.Shape();
+  s.moveTo(0, 0);
+  s.absarc(0, 0, 1.85, 0.95, 0.95 + TAU - 0.95, false);
+  s.lineTo(0, 0);
+  for (const [x, y, r] of [
+    [-0.95, 0.55, 0.36],
+    [-0.35, -0.95, 0.42],
+    [0.75, -0.6, 0.25],
+    [-1.15, -0.45, 0.2],
+    [-0.15, 1.15, 0.24],
+    [0.25, -1.45, 0.16],
+  ]) {
+    const hole = new THREE.Path();
+    hole.absarc(x, y, r, 0, TAU, true);
+    s.holes.push(hole);
+  }
+  const g = new THREE.ExtrudeGeometry(s, {
+    depth: 0.75,
+    curveSegments: 64,
+    bevelSize: 0.07,
+    bevelThickness: 0.07,
+    bevelSegments: 5,
+  }).translate(0, 0, -0.375);
+  const o = mesh(
+    g,
+    std('#ffc93a', {
+      roughness: 0.45,
+      clearcoat: 0.3,
+      emissive: '#ff9d1c',
+      emissiveIntensity: 0.16,
+    }),
+  );
+  cheese.add(o);
+}
+scene.add(cheese);
+
 // ---- What was inside the sun.
 const bulb = new THREE.Group();
 const glass = new THREE.MeshPhysicalMaterial({
@@ -513,8 +640,10 @@ const COLOURS = {
   sock: ['#e23b46', '#fff3dc'],
   sofa: ['#f2a71b', '#ffc64a'],
   sheep: ['#fff3dc', '#efe2c8'],
+  car: ['#9c5fe0', '#fff3dc'],
   house: ['#7fc4e8', '#d2442f'],
   sun: ['#ffcb1f', '#ffb000'],
+  moon: ['#efeadb', '#cfc9b8'],
   earth: ['#5fbf45', '#2a7fd8'],
   tail: ['#e8862e', '#a8480f'],
 };
@@ -642,19 +771,21 @@ function place(t) {
   // The cat on its sofa, on the ground, in space.
   const y = catY(t);
   cat.holder.position.set(0.34 * CAT, y, 2.2);
-  const float = during(t, 10.2, 11, REWIND, REWIND + 0.2);
-  cat.holder.rotation.z = 0.05 * float * Math.sin((t - 10.2) * 1.5);
+  const float = during(t, 14.7, 15.5, REWIND, REWIND + 0.2);
+  cat.holder.rotation.z = 0.05 * float * Math.sin((t - 14.7) * 1.5);
   const now = pulled(t);
   const s = back ? 0 : stroke(t);
   const bump = Math.exp(-Math.max(0, t - LANDS) * 9) * (t > LANDS && t < LANDS + 1 ? 1 : 0);
-  const slack = during(t, 11.05, 11.2, TAUT - 0.12, TAUT);
+  const slack = during(t, 15.55, 15.7, TAUT - 0.12, TAUT);
   const yank = t > TAUT ? Math.exp(-(t - TAUT) * 10) * Math.sin((t - TAUT) * 60) : 0;
   const WHERE = {
     sock: [-0.32, -0.42],
     sofa: [-0.15, -0.3],
     sheep: [0.5, -0.1],
+    car: [-0.55, -0.12],
     house: [-0.45, -0.05],
     sun: [0.35, 0.28],
+    moon: [-0.35, 0.3],
     earth: [0.1, -0.5],
     tail: [0, -0.2],
   };
@@ -670,17 +801,21 @@ function place(t) {
   // At us after the fall; at the sheep; along the thread; at what is left of the tail.
   turnTo(during(t, LANDS, LANDS + 0.08, 3.62, 3.75), 0, 0.05);
   turnTo(during(t, BAA - 0.05, BAA + 0.1, 5.35, 5.5), 0.6, 0.02);
-  turnTo(during(t, 11.1, 11.4, TAUT, TAUT + 0.1), 0.25, -0.25);
+  turnTo(during(t, EEP + 0.1, EEP + 0.25, 8.1, 8.3), -0.75, -0.05);
+  turnTo(during(t, CHEESE + 0.15, CHEESE + 0.3, 13.45, 13.6), 0, 0.05);
+  turnTo(during(t, 15.6, 15.9, TAUT, TAUT + 0.1), 0.25, -0.25);
   turnTo(during(t, TAUT + 0.02, TAUT + 0.12, OH + 0.35, OH + 0.5), -0.55, -0.2);
   turnTo(during(t, OH + 0.35, OH + 0.5, REWIND, SECONDS - 0.1), 0, 0.02);
   if (back) turnTo(smooth(REWIND, SECONDS - 0.1, t), ...WHERE.sock);
   let lid = 0.36;
   lid = lerp(lid, 0.05, during(t, FALL, FALL + 0.05, 3.62, 3.75));
   lid = lerp(lid, 0.5, during(t, BAA + 0.1, BAA + 0.25, 5.4, 5.6));
-  lid = lerp(lid, 0.12, during(t, 9.2, 9.4, 11, 11.2));
+  lid = lerp(lid, 0.12, during(t, 13.7, 13.9, 15.5, 15.7));
+  lid = lerp(lid, 0.05, during(t, EEP + 0.1, EEP + 0.2, 8.1, 8.3));
+  lid = lerp(lid, 0.55, during(t, CHEESE + 0.2, CHEESE + 0.35, 13.45, 13.6));
   lid = lerp(lid, 0.0, during(t, OH - 0.02, OH + 0.04, REWIND, SECONDS - 0.08));
   // The paw reaches for the thread and brings it in, up on the way out, low on the way back.
-  const out = [0.08, 0.84 + 0.05 * Math.sin((t * TAU * 21) / SECONDS), 0.34];
+  const out = [0.08, 0.84 + 0.05 * Math.sin((t * TAU * 28) / SECONDS), 0.34];
   const inn = [0.5, 0.42, 0.26];
   const at = out.map((x, j) => lerp(x, inn[j], s));
   at[2] += 0.16 * Math.sin(Math.PI * s);
@@ -688,7 +823,7 @@ function place(t) {
     at,
     press: 0.5 * s,
     look,
-    tilt: 0.05 * Math.sin(t * (TAU / SECONDS) * 4) + 0.16 * during(t, 11.3, 11.6, TAUT, TAUT + 0.1),
+    tilt: 0.05 * Math.sin(t * (TAU / SECONDS) * 5) + 0.16 * during(t, 15.8, 16.1, TAUT, TAUT + 0.1),
     lid,
     bob: -0.07 * bump,
     t,
@@ -697,9 +832,55 @@ function place(t) {
   cat.holder.updateMatrixWorld(true);
   paw.set(at[0], at[1] - 0.03, at[2] + 0.1).applyMatrix4(cat.holder.matrixWorld);
 
+  // The moon rises when it is dark; what it is made of hangs in the same place.
+  const [mx, my, mz] = MOON.at;
+  knits.moon.mesh.position.set(mx, lerp(MOON.low, my, smooth(0.15, 1, n)), mz);
+  knits.moon.mesh.rotation.set(0.1, 0.12, 0.1);
   // Everything that is knitted, as far as it still is.
   for (const p of PULLS) ends[p.id].copy(knits[p.id].show(left(p.id, t)));
   nude.visible = left('sheep', t) < 0.9999;
+  if (n < 0.02) knits.moon.mesh.visible = false;
+  cheese.visible = left('moon', t) < 0.75;
+  cheese.position.copy(knits.moon.mesh.position);
+  const drift = back ? 0 : Math.max(0, t - CHEESE);
+  cheese.rotation.set(
+    0.12,
+    -0.42 + 0.35 * Math.sin(drift * 1.6),
+    0.12 + 0.05 * Math.sin(drift * 2),
+  );
+  // Without the car the tyres fall over, and the engine looks at us.
+  const gone = pullOf('car').to - 0.04;
+  for (const [k, { edge, side }] of tyres.entries()) {
+    const d = Math.max(0, t - gone - 0.03 * k);
+    const falls = back ? 1 - smooth(REWIND, REWIND + 0.3, t) : clamp(d / 0.36) ** 2;
+    const hop = back
+      ? 0
+      : 0.07 *
+        Math.exp(-Math.max(0, d - 0.36) * 9) *
+        Math.abs(Math.sin(Math.max(0, d - 0.36) * 22));
+    edge.rotation.x = side * (falls * (Math.PI / 2) - hop);
+  }
+  engine.visible = !back && left('car', t) < 0.8 && t < FLEE + 1.3;
+  if (engine.visible) {
+    const d = Math.max(0, t - FLEE);
+    const way = 0.5 * 17 * d * d;
+    orbit.rotation.z = way / R;
+    // It hangs in the car and drops out when there is no car any more.
+    engine.children.forEach((o) => {
+      o.position.y = o.home + Math.max(0, 0.62 - 26 * Math.max(0, t - gone) ** 2);
+    });
+    hoop.rotation.z = way / (1.09 * RIM);
+    const seen = smooth(EEP - 0.06, EEP + 0.04, t) * (1 - smooth(FLEE - 0.12, FLEE, t));
+    const runs = smooth(FLEE - 0.16, FLEE + 0.05, t);
+    const jump =
+      t > EEP ? 0.16 * Math.max(0, Math.sin(Math.min(1, (t - EEP) / 0.22) * Math.PI)) : 0;
+    hamster.holder.position.y += jump;
+    hamster.pose({
+      stride: t < FLEE - 0.16 ? 0 : (t - FLEE + 0.16) * 7,
+      run: runs,
+      turn: [1.15 * seen, 0.05 * seen],
+    });
+  }
   bath.visible = left('house', t) < 0.75;
   bath.duck.scale.setScalar(
     bath.duck.size * (1 + 0.16 * Math.exp(-Math.abs(t - QUACK - 0.06) * 14)),
@@ -719,13 +900,13 @@ function place(t) {
     o.scale.setScalar(1 - 0.35 * cold);
   }
   // Without ground they all drift a little.
-  const lost = during(t, 10.2, 11, REWIND, REWIND + 0.15);
+  const lost = during(t, 14.7, 15.5, REWIND, REWIND + 0.15);
   sheep.rotation.copy(sheep.turned);
-  sheep.rotation.z += 0.12 * lost * Math.sin((t - 10.2) * 1.2);
+  sheep.rotation.z += 0.12 * lost * Math.sin((t - 14.7) * 1.2);
   bath.position
     .copy(bath.home)
-    .addScaledVector(v(0, 1, 0), 0.5 * lost * Math.sin((t - 10.2) * 1.4));
-  bulb.rotation.z = 0.05 * Math.sin(t * 2.3) * smooth(7.6, 8, t);
+    .addScaledVector(v(0, 1, 0), 0.5 * lost * Math.sin((t - 14.7) * 1.4));
+  bulb.rotation.z = 0.05 * Math.sin(t * 2.3) * smooth(10.2, 10.6, t);
 
   // The ball of yarn.
   const b = bobbin(t);
@@ -751,16 +932,16 @@ function place(t) {
   const from = mixA.copy(ends[now.id]).lerp(ends.sock, home);
   if (i > 0 && !back) {
     const before = PULLS[i - 1].id;
-    const start = now.id === 'tail' ? 11.05 : now.at - 0.35;
+    const start = now.id === 'tail' ? 15.55 : now.at - 0.35;
     const until = now.id === 'tail' ? TAUT - 0.1 : now.at - 0.05;
     const k = smooth(start, until, t);
     // The end of the last thing is already the beginning of the next one.
     from.copy(ends[before]).lerp(ends[now.id], k);
     from.y += 1.6 * Math.sin(Math.PI * k) * (now.id === 'earth' ? 0 : 1);
   }
-  if (now.id === 'tail' && t < 11.05) from.copy(ends.earth);
+  if (now.id === 'tail' && t < 15.55) from.copy(ends.earth);
   const thick =
-    lerp(0.05, 0.065, smooth(2, 9, t) * (1 - home)) *
+    lerp(0.05, 0.065, smooth(2, 13.5, t) * (1 - home)) *
     (camera(t).wide > 24 ? 1 + (camera(t).wide - 24) / 18 : 1);
   const far = from.distanceTo(paw);
   const bend = mixB
@@ -768,8 +949,8 @@ function place(t) {
     .lerp(paw, 0.5)
     .add(
       v(
-        0.02 * far * Math.sin((t * TAU * 71) / SECONDS),
-        0.05 * far * (0.6 - s) + 0.04 * far * Math.sin((t * TAU * 99) / SECONDS),
+        0.02 * far * Math.sin((t * TAU * 95) / SECONDS),
+        0.05 * far * (0.6 - s) + 0.04 * far * Math.sin((t * TAU * 132) / SECONDS),
         0.12 * far,
       ),
     );

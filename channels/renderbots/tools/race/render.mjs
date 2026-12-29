@@ -5,6 +5,7 @@
  *   node tools/race/render.mjs <show> stills 0,12,60     build/race/<show>/still-*.jpg
  *   node tools/race/render.mjs <show> film [from] [to]   build/race/<show>/picture.mp4
  *   node tools/race/render.mjs <show> thumbnail          build/race/<show>/thumbnail.jpg
+ *   node tools/race/render.mjs <show> measure            what window.measure() of the film finds, for example air between things
  *   node tools/race/render.mjs <show> play               address for watching it live
  */
 import { spawnSync } from 'node:child_process';
@@ -26,7 +27,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 /** Only the scripts of the film's folder, of this folder, of the domino, table and last films and Three.js can be read. */
 export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const [, name, inside] = /^\/(three|race|domino|table|last|snow)\/(.*)$/.exec(path) ?? [];
+  const [, name, inside] = /^\/(three|race|domino|table|last|snow|wheel)\/(.*)$/.exec(path) ?? [];
   const root =
     {
       three,
@@ -35,6 +36,7 @@ export function fileFor(url, folder = here) {
       table: resolve(here, '..', 'table'),
       last: resolve(here, '..', 'last'),
       snow: resolve(here, '..', 'snow'),
+      wheel: resolve(here, '..', 'wheel'),
     }[name] ?? folder;
   const rest = name ? inside : path.slice(1);
   const file = resolve(root, rest);
@@ -46,9 +48,12 @@ const made = (file) => statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
 /** Runs the command line for the film.js of a folder. */
 export async function draw(folder = here) {
   const [id, mode, a, b] = process.argv.slice(2);
-  if (!/^[a-z0-9]+$/.test(id ?? '') || !['stills', 'film', 'thumbnail', 'play'].includes(mode))
+  if (
+    !/^[a-z0-9]+$/.test(id ?? '') ||
+    !['stills', 'film', 'thumbnail', 'measure', 'play'].includes(mode)
+  )
     throw new Error(
-      'usage: render.mjs <show> stills <seconds,…> | film [from] [to] | thumbnail | play',
+      'usage: render.mjs <show> stills <seconds,…> | film [from] [to] | thumbnail | measure | play',
     );
   const out = resolve('build', 'race', id);
   const server = createServer(async (request, response) => {
@@ -98,6 +103,10 @@ export async function draw(folder = here) {
     );
     await page.goto(address);
     await page.waitForFunction(() => window.ready, undefined, { timeout: 60_000 });
+    if (mode === 'measure') {
+      console.log(JSON.stringify(await page.evaluate(() => window.measure()), null, 1));
+      return;
+    }
     if (mode === 'thumbnail') {
       const file = join(out, 'thumbnail.jpg');
       writeFileSync(file, Buffer.from(await page.evaluate(() => window.thumbnail()), 'base64'));

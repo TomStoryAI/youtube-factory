@@ -1,7 +1,7 @@
 /** What the cat pushes off the shelf. Middle at the origin, y up, one unit is 10 cm, never bigger than in the test. */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { hash } from '/domino/city.js';
+import { taxi as cab, hash } from '/domino/city.js';
 
 const std = (color, more = {}) =>
   new THREE.MeshPhysicalMaterial({ color, roughness: 0.5, ...more });
@@ -262,4 +262,14 @@ function piano() {
   }
   return group(...parts);
 }
-export const MAKE = { yarn, mug, cactus, melon, tv, anvil, washer, piano };
+/** The taxi of the domino film, as big as its box in the test. */
+function taxi() {
+  const car = cab();
+  const size = new THREE.Box3().setFromObject(car);
+  const [middle, wide] = [size.getCenter(new THREE.Vector3()), size.getSize(new THREE.Vector3())];
+  const k = Math.min(4.7 / wide.x, 1.62 / wide.y, 1.76 / wide.z);
+  car.scale.set(4.7 / wide.x, k, 1.76 / wide.z);
+  car.position.copy(middle).multiply(car.scale).negate();
+  return group(car);
+}
+export const MAKE = { yarn, mug, cactus, melon, tv, anvil, washer, piano, taxi };

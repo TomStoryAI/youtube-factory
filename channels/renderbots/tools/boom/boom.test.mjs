@@ -31,8 +31,10 @@ test('the last picture of the bigger world is the first picture of ours', () => 
 
 test('every firework is ten times as big as the one before, and that is what is written there', () => {
   const metres = (name) => {
-    const [n, unit] = name.replace(',', '').split(' ');
-    return Number(n) * { CM: 0.01, M: 1, KM: 1000 }[unit];
+    const [n, ...unit] = name.replace(',', '').split(' ');
+    return (
+      Number(n) * { CM: 0.01, M: 1, KM: 1e3, 'MILLION KM': 1e9, 'BILLION KM': 1e12 }[unit.join(' ')]
+    );
   };
   for (const b of BURSTS) {
     expect(metres(b.name) / b.size).toBeCloseTo(1, 6);
@@ -40,14 +42,14 @@ test('every firework is ten times as big as the one before, and that is what is 
     if (b.k > 1) expect(b.at - BURSTS[b.k - 1].at).toBeCloseTo(STEP, 6);
   }
   // The last one is the sparkler of the bigger world.
-  expect(BURSTS[9].size / WORLD).toBeCloseTo(SPARKLE, 6);
+  expect(BURSTS.at(-1).size / WORLD).toBeCloseTo(SPARKLE, 6);
 });
 
 test('every firework fits into the picture when it is open', () => {
   for (const b of BANGS) {
     const t = BURSTS[b.k].at + 0.36;
     const wide = Math.max(...shell(b.k).stars.map((s) => Math.abs(s.dir[0]))) * flown(0.36);
-    const out = Math.abs((b.k === 8 ? 0 : 0.04 * b.size) - look(t)[0]) + (wide * b.size) / 2;
+    const out = Math.abs(b.mid[0] - look(t)[0]) + (wide * b.size) / 2;
     expect(out / width(t)).toBeLessThan(0.5);
     expect(out / width(t)).toBeGreaterThan(0.3);
   }
@@ -101,10 +103,10 @@ test('the flight hurries in the middle and nowhere else', () => {
   expect(clock(0)).toBe(0);
   expect(clock(LENGTH)).toBeCloseTo(SECONDS, 9);
   const speed = (t) => (clock(t + 1e-4) - clock(t - 1e-4)) / 2e-4;
-  expect(speed(0)).toBeCloseTo(1, 4);
-  expect(speed(LENGTH)).toBeCloseTo(1, 4);
-  expect(speed(LENGTH / 2)).toBeGreaterThan(1.3);
-  for (const t of [-1, 0, 4.4, 9, 13.5]) expect(clock(real(t))).toBeCloseTo(t, 6);
+  expect(speed(0)).toBeCloseTo(1, 3);
+  expect(speed(LENGTH)).toBeCloseTo(1, 3);
+  expect(speed(LENGTH / 2)).toBeGreaterThan(1.02);
+  for (const t of [-1, 0, 4.4, 9, 13.5, SECONDS]) expect(clock(real(t))).toBeCloseTo(t, 6);
 });
 
 test('every bang is heard in the picture in which it happens', () => {

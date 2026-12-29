@@ -4,7 +4,10 @@ import { midi, noise, RATE, shape } from '../race/sound.mjs';
 import { partials, slide, thud, wind, wood } from '../table/sound.mjs';
 import {
   BAA,
+  CHEESE,
   clamp,
+  EEP,
+  FLEE,
   LAMP,
   LANDS,
   left,
@@ -77,11 +80,13 @@ const pop = (f) => slide(f, f * 2.4, 0.07);
 
 /** Moments at which something must be heard exactly in its picture. */
 export const HITS = [
-  ...PULLS.slice(0, 5).map((p) => p.to),
+  ...PULLS.slice(0, 7).map((p) => p.to),
   LANDS,
   BAA,
+  EEP,
   QUACK,
   LAMP,
+  CHEESE,
   pullOf('earth').to,
   TAUT,
   OH,
@@ -108,7 +113,7 @@ export function compose(only) {
   };
 
   // The end of every thing slips out: pop.
-  const POPS = { sock: 520, sofa: 330, sheep: 440, house: 240, sun: 620 };
+  const POPS = { sock: 520, sofa: 330, sheep: 440, car: 300, house: 240, sun: 620, moon: 560 };
   for (const [id, f] of Object.entries(POPS)) put(pop(f), pullOf(id).to, 0.26, 0, 0.15, hits);
   // She sits on the ground now.
   put(thud(88, 0.24, 0.8), LANDS, 0.6, 0, 0.06, hits);
@@ -129,6 +134,15 @@ export function compose(only) {
     0.08,
     hits,
   );
+  // Four tyres fall flat.
+  for (let k = 0; k < 4; k++)
+    put(thud(120 - 8 * k, 0.16, 0.9), pullOf('car').to + 0.32 + 0.03 * k, 0.3, -0.3, 0.08, hits);
+  // Eep!
+  put(slide(1500, 2700, 0.09), EEP, 0.2, -0.3, 0.12, hits);
+  put(slide(2500, 1900, 0.07), EEP + 0.1, 0.13, -0.3, 0.12, hits);
+  // Cheese: two notes that shrug.
+  put(bell(1319, 0.5, 8), CHEESE, 0.26, -0.2, 0.2, hits);
+  put(bell(988, 0.6, 7), CHEESE + 0.16, 0.24, -0.2, 0.2, hits);
   // The rubber duck has been found.
   put(slide(820, 1350, 0.09), QUACK, 0.22, -0.3, 0.12, hits);
   put(slide(1300, 760, 0.11), QUACK + 0.09, 0.15, -0.3, 0.12, hits);
@@ -159,8 +173,28 @@ export function compose(only) {
   if (only === 'hits') return hits;
 
   // A tick for every turn that comes off; many of them are a purr, and it gets higher.
-  const TURNS = { sock: 26, sofa: 44, sheep: 34, house: 46, sun: 40, earth: 110, tail: 34 };
-  const LOW = { sock: 900, sofa: 520, sheep: 700, house: 420, sun: 800, earth: 260, tail: 1000 };
+  const TURNS = {
+    sock: 26,
+    sofa: 44,
+    sheep: 34,
+    car: 42,
+    house: 46,
+    sun: 40,
+    moon: 40,
+    earth: 110,
+    tail: 34,
+  };
+  const LOW = {
+    sock: 900,
+    sofa: 520,
+    sheep: 700,
+    car: 560,
+    house: 420,
+    sun: 800,
+    moon: 740,
+    earth: 260,
+    tail: 1000,
+  };
   for (const p of PULLS) {
     const n = TURNS[p.id];
     for (let i = 1; i < n; i++) {
@@ -189,6 +223,17 @@ export function compose(only) {
   for (const [i, [a, b]] of STROKES.entries())
     put(twang(196 * 2 ** ((i % 5) / 12), 0.22, 16), a + (b - a) * 0.12, 0.13, 0.12, 0.1);
 
+  // The engine runs away: little feet and a rattle that goes to the left.
+  for (let i = 0; i < 22; i++) {
+    const u = (i / 22) ** 0.7;
+    put(
+      wood(1250 + 260 * (i % 3) + 500 * u, 0.035),
+      FLEE - 0.1 + 0.95 * u,
+      0.15 * (1 - 0.8 * u),
+      -0.3 - 0.5 * u,
+      0.1,
+    );
+  }
   // The lamp hums.
   put(
     shape(1.2, (t) => Math.tanh(2 * Math.sin(TAU * 100 * t)) * Math.min(1, t * 20) * (1 - t / 1.2)),
@@ -264,9 +309,9 @@ export function compose(only) {
     [67, 71, 74, 79, 77, 74, 71, 67],
   ];
   let at = 0;
-  for (let s = 0; at < 8.42; s++) {
+  for (let s = 0; at < 11.02; s++) {
     const bar = Math.floor(s / 8) % 4;
-    const fast = clamp(at / 8.4);
+    const fast = clamp(at / 11);
     const day = left('sun', at);
     if (s % 4 === 0) put(pluck(BASS[bar], 0.42, 0.2), at, 0.62, -0.12, 0.1, music);
     if (s % 4 === 2) put(pluck(BASS[bar] + 7, 0.3, 0.2), at, 0.42, -0.12, 0.1, music);

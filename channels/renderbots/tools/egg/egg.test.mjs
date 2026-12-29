@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { faults, THINGS } from '../arena/egg.mjs';
+import { EXTRA, faults, THINGS } from '../arena/egg.mjs';
 import { RATE } from '../race/sound.mjs';
 import {
   AIS,
@@ -40,13 +40,15 @@ test('the film shows the best try of each AI, played by the rules', () => {
     if (!there) continue;
     expect(tests[id].bricks).toEqual(best.bricks);
     expect(tests[id].held).toBe(best.held);
-    expect(lossOf(tests[id])).toBe(best.held === THINGS.length ? -1 : best.held);
+    expect(lossOf(tests[id])).toBe(best.held);
   }
 });
 
 test('things have the weight the test gave them, and every round is on screen in its order', () => {
-  expect(ROUNDS.map((r) => r.name)).toEqual(THINGS.map(([n]) => n));
+  expect(ROUNDS.map((r) => r.name)).toEqual([...THINGS, EXTRA].map(([n]) => n));
   for (const [name, , , kg] of THINGS) expect(LABEL[name][1]).toBe(`${kg} kg`);
+  expect(LABEL.taxi[1]).toBe('1,500 kg');
+  expect(SECONDS).toBeGreaterThanOrEqual(20);
 });
 
 describe.skipIf(!there)('the recording', () => {
@@ -66,7 +68,7 @@ describe.skipIf(!there)('the recording', () => {
   });
 
   test('nothing passes through anything: bricks, egg, things and shelf', () => {
-    const size = Object.fromEntries(THINGS.map(([n, , s]) => [n, s]));
+    const size = Object.fromEntries([...THINGS, EXTRA].map(([n, , s]) => [n, s]));
     const corners = ([x, , z, qx, qy, qz, qw], w, h) =>
       [
         [-1, -1],
@@ -99,7 +101,7 @@ describe.skipIf(!there)('the recording', () => {
       const { bricks, pictures, rounds } = tests[id];
       for (const r of rounds) {
         // One unit is 10 cm. Only a falling piano may press things together for a moment.
-        const near = r.name === 'piano' ? 0.16 : 0.06;
+        const near = r.name === 'taxi' || r.name === 'piano' ? 0.16 : 0.06;
         for (let f = r.from; f < r.to; f += 3) {
           const now = pictures[f];
           const solid = bricks.map(([, , how], k) =>
@@ -112,7 +114,7 @@ describe.skipIf(!there)('the recording', () => {
               if (flat[i] && flat[j]) expect(depth(solid[i], solid[j])).toBeLessThan(near);
           if (
             now.thing &&
-            ['tv', 'anvil', 'washer', 'piano'].includes(r.name) &&
+            ['tv', 'anvil', 'washer', 'piano', 'taxi'].includes(r.name) &&
             Math.abs(now.thing[3]) < 0.1
           ) {
             const [w, h] = size[r.name];
@@ -124,8 +126,62 @@ describe.skipIf(!there)('the recording', () => {
       }
     }
     // It falls in front of the shelf, and stands on it only just behind the edge.
-    for (const [, , [, , deep]] of THINGS) expect(deep / 2).toBeLessThan(-EDGE);
+    for (const [, , [, , deep]] of [...THINGS, EXTRA]) expect(deep / 2).toBeLessThan(-EDGE);
     expect(STANDS).toBeLessThan(EDGE);
+  });
+
+  test('the taxi and both towers never pass through each other or the tables', () => {
+    const box = ([x, y, z, a, b, c, w], [W, H, D], dx = 0) => ({
+      at: [x + dx, y, z],
+      half: [W / 2, D / 2, H / 2],
+      axes: [
+        [1 - 2 * (b * b + c * c), 2 * (a * b + c * w), 2 * (a * c - b * w)],
+        [2 * (a * b - c * w), 1 - 2 * (a * a + c * c), 2 * (b * c + a * w)],
+        [2 * (a * c + b * w), 2 * (b * c - a * w), 1 - 2 * (a * a + b * b)],
+      ],
+    });
+    const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+    const cross = (p, q) => [
+      p[1] * q[2] - p[2] * q[1],
+      p[2] * q[0] - p[0] * q[2],
+      p[0] * q[1] - p[1] * q[0],
+    ];
+    /** How deep two boxes are in each other, in all three dimensions. */
+    const inside = (p, q) => {
+      const way = p.at.map((v, i) => q.at[i] - v);
+      const axes = [...p.axes, ...q.axes];
+      for (const u of p.axes)
+        for (const o of q.axes) {
+          const n = cross(u, o);
+          const long = Math.hypot(...n);
+          if (long > 1e-3) axes.push(n.map((e) => e / long));
+        }
+      let least = 1e9;
+      for (const n of axes) {
+        const reach = [p, q].reduce(
+          (sum, b) => sum + b.half.reduce((s, h, i) => s + h * Math.abs(dot(n, b.axes[i])), 0),
+          0,
+        );
+        least = Math.min(least, reach - Math.abs(dot(n, way)));
+      }
+      return least;
+    };
+    const [left, right] = AIS.map(({ id }) => tests[id]);
+    const gap = AIS[0].x - AIS[1].x;
+    const size = (how) => (how === 'up' ? [1, 2, 2] : [2, 1, 2]);
+    const from = right.rounds.at(-1).from;
+    const tables = [0, gap].map((x) => box([x, 0, -0.2, 0, 0, 0, 1], [6, 0.4, 3]));
+    for (let k = 0; k < left.wreck.to - left.wreck.from; k += 2) {
+      const [a, b] = [right.pictures[from + k], left.pictures[left.wreck.from + k]];
+      const all = [
+        box(a.thing, EXTRA[2]),
+        ...right.bricks.map(([, , how], i) => box(a.bodies[i + 1], size(how))),
+        ...left.bricks.map(([, , how], i) => box(b.bodies[i + 1], size(how), gap)),
+        ...tables,
+      ];
+      for (let i = 0; i < all.length; i++)
+        for (let j = i + 1; j < all.length; j++) expect(inside(all[i], all[j])).toBeLessThan(0.18);
+    }
   });
 
   test('the end is the beginning', () => {

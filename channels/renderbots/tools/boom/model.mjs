@@ -5,11 +5,11 @@ export { clamp, hash, lerp, smooth };
 
 /** The camera flies out so that the picture gets ten times wider in this time, from the first to the last picture. */
 export const STEP = 1.5;
-/** Nine times ten: then the whole world is a spark on the sparkler, and the film starts anew. */
-export const STEPS = 9;
+/** Fourteen times ten: then the solar system is a spark on the sparkler, and the film starts anew. */
+export const STEPS = 14;
 export const SECONDS = STEP * STEPS;
-/** The flight gets faster in the middle. clock() turns the time of the film into the time of the flight, real() turns it back. */
-export const LENGTH = 11.5;
+/** The flight gets a little faster in the middle. clock() turns the time of the film into the time of the flight, real() turns it back. */
+export const LENGTH = 20.4;
 const HASTE = 2 * (SECONDS / LENGTH - 1);
 export const clock = (t) =>
   t * (1 + HASTE / 2) - ((HASTE * LENGTH) / (4 * Math.PI)) * Math.sin((2 * Math.PI * t) / LENGTH);
@@ -34,6 +34,10 @@ export const HAND = [0.62, 1.02, 0.12];
 export const TIP = [0.98, 2.02, 0.2];
 export const tip = TIP.map((x) => x * CAT);
 export const EARTH = 6_371_000;
+/** The middle of the earth, and the sun: behind it, a little to the right. The moon is so near the way of the camera that it whizzes past. */
+export const GLOBE = [0, -EARTH, 0];
+export const SUN = [0.17, 0.2, -0.965].map((x, i) => x * 1.496e11 + GLOBE[i]);
+export const MOON = [-1.25e7, -1.9e7, 3.63e8];
 /** The burning ball of the sparkler. */
 export const SPARKLE = 0.3;
 
@@ -48,6 +52,11 @@ const names = [
   '3,000 KM',
   '30,000 KM',
   '300,000 KM',
+  '3 MILLION KM',
+  '30 MILLION KM',
+  '300 MILLION KM',
+  '3 BILLION KM',
+  '30 BILLION KM',
 ];
 /** at: when it goes off; size: across, metres; high: where its middle is. The last one is the sparkler itself. */
 export const BURSTS = names.map((name, k) => {
@@ -57,7 +66,16 @@ export const BURSTS = names.map((name, k) => {
     name,
     size,
     at: k ? STEP * Math.log10((0.75 * size) / WIDE) : 0,
-    high: k === 8 ? -EARTH : 0.74 * size,
+    high: 0.74 * size,
+    // Over the ground, then round the earth, at last round the sun.
+    mid:
+      k < 8
+        ? [0.04 * size, 0.74 * size, -0.1 * size]
+        : k < 12
+          ? GLOBE
+          : k < 13
+            ? SUN
+            : [SUN[0], SUN[1] + 0.33 * size, SUN[2]],
   };
 });
 /** A rocket climbs so long before it goes off. */
@@ -75,34 +93,36 @@ export function look(t) {
   const w = width(t);
   // First the cat, then the place where the rockets start, then the middle of the earth.
   const start = 1 - smooth(0.1, 2.4, t);
-  const end = smooth(10.1, SECONDS - 0.25, t);
+  const end = smooth(SECONDS - 3.4, SECONDS - 0.25, t);
   const down = smooth(9.9, 11.2, t);
-  const rest = [0, 0.5];
+  const over = smooth(16.1, 17.1, t);
+  const rest = [0, 0.5 * (1 - smooth(10.1, 12.6, t))];
   const first = FIRST.map((x) => x / WIDE);
   const last = [0, 1].map((i) => (FIRST[i] - tip[i]) / WIDE);
   const mid = [0, 1].map((i) => lerp(lerp(rest[i], first[i], start), last[i], end));
   // The last picture is the first one, seen from the tip of the sparkler.
-  return [mid[0] * w, mid[1] * w - EARTH * down, 0];
+  const to = GLOBE.map((x, i) => lerp(x * down, SUN[i], over));
+  return [mid[0] * w + to[0], mid[1] * w + to[1], to[2]];
 }
-/** The same place in the big world, in which our earth is the tip of the sparkler. */
+/** The same place in the big world, in which our solar system is the tip of the sparkler. */
 export function bigger(t) {
   const [x, y, z] = look(t);
   return {
     w: width(t) / WORLD,
-    look: [x / WORLD + tip[0], (y + EARTH) / WORLD + tip[1], z / WORLD + tip[2] * 0],
+    look: [(x - SUN[0]) / WORLD + tip[0], (y - SUN[1]) / WORLD + tip[1], (z - SUN[2]) / WORLD],
   };
 }
 /** 1 on the ground, 0 in space; at the end we are back on the ground of the bigger world. */
 export const air = (t) => 1 - smooth(8.2, 10, t) + smooth(SECONDS - 1.15, SECONDS - 0.3, t);
 
-/** The size is written there as soon as the rocket flies; nothing while the earth turns into a spark; at last the truth. */
+/** The size is written there as soon as the rocket flies; nothing while the solar system turns into a spark; at last the truth. */
 export const LABELS = [
-  ...BURSTS.slice(0, 9).map(({ k, name, at }) => ({
+  ...BURSTS.slice(0, STEPS).map(({ k, name, at }) => ({
     name,
     from: k > 1 && k < 8 ? at - CLIMB : at,
   })),
-  { name: '', from: 12.3 },
-  { name: names[0], from: 12.85 },
+  { name: '', from: SECONDS - 1.05 },
+  { name: names[0], from: SECONDS - 0.6 },
 ];
 const now = (t) => LABELS.findLast((l) => t >= l.from) ?? LABELS[0];
 export const label = (t) => now(t).name;
@@ -131,6 +151,24 @@ export function crowd() {
       size,
       when,
       Math.floor(5 * hash(i, 36)),
+    ]);
+  }
+  // Out there somebody celebrates too, all around the way of the camera.
+  for (let i = 0; i < 230; i++) {
+    const when = 10.9 + 8 * ((i + 0.6 * hash(i, 41)) / 230);
+    const w = width(when + 0.2);
+    const [x, y, z] = look(when + 0.2);
+    const near = 1.5 * hash(i, 42) - 0.9;
+    const wide = (2.35 - near) / 2.35;
+    const a = hash(i, 43) * Math.PI * 2;
+    const far = 0.24 + 0.5 * hash(i, 44);
+    list.push([
+      x + w * wide * far * 0.75 * Math.cos(a),
+      y + w * wide * far * 1.15 * Math.sin(a),
+      z + w * near,
+      w * wide * (0.035 + 0.07 * hash(i, 45) ** 2),
+      when,
+      Math.floor(5 * hash(i, 46)),
     ]);
   }
   return list;
@@ -315,6 +353,116 @@ const YEAR = () => {
     [line(at(seven, 3), 58), 1],
   ];
 };
+const FISH = () => {
+  // What she thinks of when she sees the sea of stars.
+  const parts = [
+    [
+      line(
+        [
+          [-0.5, 0],
+          [0.62, 0],
+        ],
+        44,
+      ),
+      0,
+    ],
+  ];
+  for (const [x, h] of [
+    [-0.3, 0.3],
+    [-0.1, 0.4],
+    [0.1, 0.4],
+    [0.3, 0.32],
+    [0.48, 0.2],
+  ])
+    parts.push([
+      line(
+        [
+          [x - 0.08, h],
+          [x, 0],
+          [x - 0.08, -h],
+        ],
+        26,
+      ),
+      0,
+    ]);
+  parts.push([
+    line(
+      [
+        [-0.42, 0.36],
+        [-0.72, 0.3],
+        [-0.97, 0],
+        [-0.72, -0.3],
+        [-0.42, -0.36],
+      ],
+      60,
+      true,
+    ),
+    1,
+  ]);
+  parts.push([ring(-0.7, 0.08, 0.07, 0.07, 16), 2]);
+  parts.push([
+    line(
+      [
+        [0.62, 0],
+        [0.97, 0.38],
+        [0.85, 0],
+        [0.97, -0.38],
+      ],
+      56,
+      true,
+    ),
+    1,
+  ]);
+  return parts;
+};
+const EYES = () =>
+  [-1, 1].flatMap((s) => {
+    const x = 0.5 * s;
+    const lid = Array.from({ length: 25 }, (_, i) => {
+      const q = (i / 24) * Math.PI;
+      return [x - 0.42 * Math.cos(q), 0.34 * Math.sin(q) - 0.12 * s * Math.cos(q)];
+    });
+    const low = lid.map(([a, b]) => [a, -b - 0.24 * s * -((a - x) / 0.42)]).reverse();
+    return [
+      [line([...lid, ...low], 120, true), 0],
+      [ring(x, 0, 0.24, 0.27, 56), 1],
+      [ring(x, 0, 0.055, 0.22, 34), 2],
+    ];
+  });
+const MEOW = () => {
+  const L = {
+    M: [
+      [0, 0],
+      [0, 1],
+      [0.38, 0.4],
+      [0.76, 1],
+      [0.76, 0],
+    ],
+    E: [
+      [0.56, 1],
+      [0, 1],
+      [0, 0.5],
+      [0.48, 0.5],
+      [0, 0.5],
+      [0, 0],
+      [0.56, 0],
+    ],
+    W: [
+      [0, 1],
+      [0.2, 0],
+      [0.42, 0.62],
+      [0.64, 0],
+      [0.84, 1],
+    ],
+  };
+  const at = (p, x) => p.map(([a, b]) => [x + a * 0.55, (b - 0.5) * 0.72]);
+  return [
+    [line(at(L.M, -0.96), 84), 0],
+    [line(at(L.E, -0.43), 78), 1],
+    [ring(0.18, 0, 0.21, 0.36, 72), 2],
+    [line(at(L.W, 0.49), 88), 3],
+  ];
+};
 const drawn = (parts) =>
   parts.flatMap(([points, colour]) =>
     points.map(([x, y]) => ({ dir: [x, y, 0], colour, sharp: 1 })),
@@ -374,6 +522,45 @@ export function shell(k) {
       stars: many(520, 0, (i) => 0.55 + 0.5 * hash(i, 8)).map((s, i) => ({ ...s, colour: i % 3 })),
       tint: ['#ffcf5a', '#ff5a6e', '#58b6ff'],
       tail: 0.16,
+      fall: 0,
+    },
+    9: { stars: drawn(FISH()), tint: ['#8fe3ff', '#4d9bff', '#ffffff'], tail: 0.04, fall: 0 },
+    10: {
+      stars: [0, 1, 2].flatMap((r) =>
+        Array.from({ length: 150 }, (_, i) => {
+          // A ball of wool, wound three ways.
+          const q = (i / 150) * Math.PI * 2;
+          const [c, s] = [Math.cos(q), Math.sin(q)];
+          const lean = (r * Math.PI) / 3;
+          return {
+            dir: [
+              0.95 * (c * Math.cos(lean) - 0.34 * s * Math.sin(lean)),
+              0.95 * (c * Math.sin(lean) + 0.34 * s * Math.cos(lean)),
+              0.9 * s,
+            ],
+            colour: r,
+            sharp: 1,
+          };
+        }),
+      ),
+      tint: ['#ff5a4d', '#ffb03c', '#ff6fae'],
+      tail: 0.12,
+      fall: 0,
+    },
+    11: { stars: drawn(EYES()), tint: ['#ffffff', '#58ff7e', '#ffe14d'], tail: 0.04, fall: 0 },
+    12: {
+      stars: many(560, 0, (i) => (i % 3 ? 0.95 : 0.5) + 0.08 * hash(i, 12)).map((s, i) => ({
+        ...s,
+        colour: i % 3,
+      })),
+      tint: ['#ff7a2e', '#ffd23c', '#ffef9a'],
+      tail: 0.24,
+      fall: 0,
+    },
+    13: {
+      stars: drawn(MEOW()),
+      tint: ['#ff5a7d', '#ffd23c', '#5fe8ff', '#8dff7a'],
+      tail: 0.04,
       fall: 0,
     },
   };

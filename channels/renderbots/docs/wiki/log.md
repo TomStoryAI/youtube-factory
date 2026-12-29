@@ -2,6 +2,11 @@
 
 ## 2026-12-29
 
+**Neu** Folgen 028 [Der Magnet](/magnet.md) und 029 [Durch die Erde](/fall.md) gebaut. 027 [Feuerwerk](/boom.md) auf 20,4 s verlängert (nie wieder unter 20 s).
+
+**Release** 025 „ChatGPT vs Gemini“ um 09:25: https://www.youtube.com/shorts/rleWFDCUNeo, TikTok und Instagram. [Rette das Ei](/egg.md).
+Der Mensch will heute fünf Filme, drei Stunden auseinander.
+
 **Update** Folge 027 „Every Firework Is 10x Bigger“ ist fertig gebaut und wartet auf den 31.12. um 18 Uhr. Der Rat sah zwei Fassungen;
 danach kürzer, volle Mitte, hörbare Knalle auch ohne Bass. Bauweise: [Feuerwerk](/boom.md).
 

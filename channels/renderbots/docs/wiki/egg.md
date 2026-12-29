@@ -26,4 +26,5 @@ Aufgabe und Prüfung: `tools/arena/egg.md`, `tools/arena/egg.mjs`.
 - **Nie mehrere Prozesse in dieselbe Logdatei schreiben lassen.** Unter Windows gehen Zeilen verloren. Eine Datei je Prozess.
 - **Rat zum fertigen Film:** Runden kürzer, jeder Aufprall schwerer als der davor, am Ende den Gewinner nennen. „Nichts biegt sich unter der
   Waschmaschine“ blieb so, denn das ist das echte Ergebnis.
+- **Das erste Bild muss schon fallen.** Vor dem Release hingen die Melonen im ersten Bild noch. Jetzt sind beide schon unterwegs.
 - Claude fehlt in diesem Duell, weil auf dem Rechner das Kommandozeilen-Programm nicht installiert ist.

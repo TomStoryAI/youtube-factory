@@ -2,7 +2,7 @@
 import { hall } from '../domino/sound.mjs';
 import { midi, noise, RATE, shape } from '../race/sound.mjs';
 import { partials, slide, thud, wind, wood } from '../table/sound.mjs';
-import { BURSTS, CLIMB, LENGTH, real, STEP, smooth } from './model.mjs';
+import { BURSTS, CLIMB, LENGTH, MOON, real, STEP, STEPS, smooth, WIDE } from './model.mjs';
 
 let seed = 77;
 const rand = () => {
@@ -25,7 +25,7 @@ export const BANGS = BURSTS.slice(1, -1).map((b) => ({
   at: real(b.at),
   climb: real(b.at) - real(b.at - CLIMB),
 }));
-/** One chord for every firework: C, a, F, G and home again. */
+/** One chord for every firework: C, a, F, G and home again, then the same once more from higher up. */
 const CHORDS = [
   [48, 64, 67, 72],
   [45, 64, 69, 72],
@@ -36,6 +36,11 @@ const CHORDS = [
   [41, 69, 72, 77],
   [43, 71, 74, 79],
   [48, 72, 76, 79],
+  [45, 72, 76, 81],
+  [41, 69, 77, 81],
+  [43, 71, 79, 83],
+  [45, 72, 76, 84],
+  [48, 76, 79, 84],
 ];
 
 export function compose(only) {
@@ -57,7 +62,9 @@ export function compose(only) {
     }
   };
 
-  for (const { k, at, climb } of BANGS) {
+  for (const { k: n, at, climb } of BANGS) {
+    // Out in space it cannot get any lower: a phone would play nothing.
+    const k = Math.min(n, 8);
     const big = (k - 1) / 7;
     // The bang: from a pop to something you feel in your belly.
     put(
@@ -144,7 +151,7 @@ export function compose(only) {
   if (only === 'hits') return hits;
 
   // The sparkler: a fizz made of very many very small cracks, there at the beginning and at the end.
-  const spark = real(BURSTS[9].at);
+  const spark = real(BURSTS.at(-1).at);
   const from = spark - 0.12;
   const long = LENGTH - from + 2.4;
   let [a, b] = [0, 0];
@@ -161,7 +168,20 @@ export function compose(only) {
     0.18,
     0.1,
   );
-  // The world is a spark: one soft chime.
+  // The moon whizzes past.
+  put(
+    wind(
+      0.7,
+      (u) => 0.08 + 0.4 * Math.sin(Math.PI * u) ** 2,
+      () => 0.03,
+      (u) => Math.sin(Math.PI * u) ** 3,
+    ),
+    real(STEP * Math.log10(MOON[2] / 2.35 / WIDE)) - 0.3,
+    0.6,
+    -0.3,
+    0.25,
+  );
+  // The solar system is a spark: one soft chime.
   put(bell(midi(84), 1.6, 3), spark, 0.2, 0.2, 0.4);
   put(bell(midi(91), 1.6, 3.4), spark + 0.12, 0.13, -0.2, 0.4);
 
@@ -179,11 +199,11 @@ export function compose(only) {
     // The music hurries with the flight.
     const at = real(BURSTS[1].at + (i - 1) * STEP);
     const step = real(BURSTS[1].at + i * STEP) - at;
-    const far = i / 8;
+    const far = i / (STEPS - 1);
     // Bells run up into the next bang.
     for (let j = 0; j < 8; j++) {
       const m = chord[1 + ((j + (j > 3 ? 1 : 0)) % 3)] + (j > 3 ? 12 : 0);
-      const soft = i === 8 && j > 4 ? 0.4 : 1;
+      const soft = i === STEPS - 1 && j > 4 ? 0.4 : 1;
       put(
         bell(midi(m), 0.6, 6),
         at + (j * step) / 8,
@@ -205,7 +225,7 @@ export function compose(only) {
           music,
         );
     // A drum on every half step, from the third firework on.
-    if (i > 2 && i < 9)
+    if (i > 2)
       for (let j = 0; j < 4; j++)
         put(
           thud(j % 2 ? 90 : 58, 0.16, 0.25),

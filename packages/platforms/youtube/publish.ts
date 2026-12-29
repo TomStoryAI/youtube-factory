@@ -268,3 +268,14 @@ export async function setDescription(
   );
   return String(channel.description ?? '');
 }
+
+/** How long an MP4 is, in seconds, read from its header (mvhd). */
+export function filmSeconds(bytes: Uint8Array): number {
+  const file = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const at = file.indexOf('mvhd');
+  if (at < 0) throw new Error('final.mp4 has no mvhd header, so its length is unknown');
+  const long = file.readUInt8(at + 4) === 1;
+  const scale = file.readUInt32BE(at + (long ? 24 : 16));
+  const units = long ? Number(file.readBigUInt64BE(at + 28)) : file.readUInt32BE(at + 20);
+  return units / scale;
+}

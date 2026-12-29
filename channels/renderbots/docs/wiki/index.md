@@ -23,6 +23,8 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Schneeball um die Welt](snow.md) - Folge 024: ein Ball durch alle Größen, Berührung ausgerechnet statt gesetzt
 * [Rette das Ei](egg.md) - Folge 025: KI-Duell mit hartem Löser, Durchdringung messen
 * [Ein Faden](yarn.md) - Folge 026: Welt aus echtem Garn, die sich aufribbeln lässt
-* [Jedes Feuerwerk ist 10-mal größer](boom.md) - Folge 027: endloser Flug durch neun Zehnerpotenzen
+* [Jedes Feuerwerk ist 10-mal größer](boom.md) - Folge 027: endloser Flug durch vierzehn Zehnerpotenzen
+* [Der Magnet](magnet.md) - Folge 028: feste Küche, die Welt kracht herein, Kollision über den ganzen Film gemessen
+* [Durch die Erde](fall.md) - Folge 029: Reise mit der Kugel durch sieben Höhlen, echte Physik als Schleife
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

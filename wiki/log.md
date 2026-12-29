@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+**Regel** [Geld verdienen](/geld-verdienen.md): Nie unter 20 Sekunden (`minSeconds`), und die erste Sekunde entscheidet: Warum 022 schwach lief.
+
 **Update** [Geld verdienen](/geld-verdienen.md): Drei Filme an einem Tag als Test des Menschen; was der Rat an fertigen Filmen findet.
 
 ## 2026-12-28

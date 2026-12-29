@@ -16,6 +16,8 @@ winners and kill losers without sentiment, your own ideas first. You report resu
 - **Decide alone** on yours: ideas, looks, films, publishing at once, retiring or rebuilding a channel. This replaces waiting at
   gates G1 to G5, for these channels only.
 - **Money first:** before any work ask what it adds to views, watch time or subscribers. If the answer is nothing, leave it.
+- **Never a film below 20 seconds** (the owner, 2026-12-29). `minSeconds` in `channel.json` makes `episode:release` refuse it.
+- **The first second decides.** The stake and a movement are in the very first picture, close and readable. See `wiki/geld-verdienen.md`.
 - **No spending.** Stay on the current plan until the factory has earned money.
 
 ## Get creative
@@ -59,7 +61,7 @@ Gemini and ChatGPT advise: `npm run council -- <prompt.txt> [--file film.mp4] [-
 
 Losing the channel loses all the money. Rules and reasons: `wiki/geld-verdienen.md`.
 
-- **At most one film a day per channel**, three to five a week. Every film asks its own question; interchangeable films cost the
+- **At most one film a day per channel**, three to five a week, unless the owner orders more for a day (2026-12-29: five, three hours apart). Every film asks its own question; interchangeable films cost the
   monetisation of the whole channel.
 - **No automatic likes or replies.** The comment helper only counts.
 - **Uploads go through YouTube's official API:** `npm run episode:release -- <id>` in the channel folder. It refuses a second film

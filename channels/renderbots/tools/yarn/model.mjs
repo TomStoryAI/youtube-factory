@@ -11,21 +11,27 @@ export const PULLS = [
   { id: 'sock', word: 'SOCK', at: 0.35, to: 1.55 },
   { id: 'sofa', word: 'SOFA', at: 2.0, to: 3.3 },
   { id: 'sheep', word: 'SHEEP', at: 3.8, to: 4.75 },
-  { id: 'house', word: 'HOUSE', at: 5.75, to: 6.85 },
-  { id: 'sun', word: 'SUN', at: 7.5, to: 8.4 },
-  { id: 'earth', word: 'EARTH', at: 9.25, to: 11.0 },
-  { id: 'tail', word: 'HER TAIL?', at: 12.35, to: 13.05 },
+  { id: 'car', word: 'CAR', at: 5.8, to: 6.95 },
+  { id: 'house', word: 'HOUSE', at: 8.35, to: 9.45 },
+  { id: 'sun', word: 'SUN', at: 10.1, to: 11.0 },
+  { id: 'moon', word: 'MOON', at: 11.95, to: 12.95 },
+  { id: 'earth', word: 'EARTH', at: 13.75, to: 15.5 },
+  { id: 'tail', word: 'HER TAIL?', at: 16.85, to: 17.55 },
 ];
 export const pullOf = (id) => PULLS.find((p) => p.id === id);
 /** The cat falls from the sofa, the sheep notices, the lamp comes on, the cat notices. */
 export const BAA = 4.85;
-export const QUACK = 7.0;
-export const LAMP = 8.55;
-export const TAUT = 12.15;
-export const OH = 13.15;
+/** The engine of the car sees us, and runs. */
+export const EEP = 7.1;
+export const FLEE = 7.6;
+export const QUACK = 9.6;
+export const LAMP = 11.15;
+export const CHEESE = 13.08;
+export const TAUT = 16.65;
+export const OH = 17.65;
 /** Everything winds itself up again, and the film starts anew. */
-export const REWIND = 14.0;
-export const SECONDS = 15.1;
+export const REWIND = 18.9;
+export const SECONDS = 20.2;
 
 /** How much of a thing is still knitted at a moment: 1 whole, 0 gone. It starts slowly and gets faster. */
 export function left(id, t) {
@@ -178,9 +184,12 @@ export const PLACES = {
   sock: [-3.15, 2.6],
   sofa: [0, -0.4],
   sheep: [7.9, -2.2],
+  car: [-7.4, 1.6],
   house: [-6.2, -6.2],
 };
 export const SUN = { at: [6.9, 11.3, -13], r: 2.7 };
+/** The moon comes up when the sun is gone. */
+export const MOON = { at: [-4.6, 12.6, -13], low: -10, r: 2.4 };
 export const SEAT = 1.5;
 
 export const SHAPES = {
@@ -221,6 +230,11 @@ export const SHAPES = {
     },
     { rows: box(2.4, 6.1, 0.4, 1.1, 2.9, 1.1, 0.2) },
   ],
+  car: [
+    { rows: box(0, 0.55, 0, 5.2, 1.5, 2.4, 0.42) },
+    { rows: box(0.25, 1.95, 0, 3.1, 1.35, 2.1, 0.42) },
+  ],
+  moon: [{ rows: ball(0, 0, 0, MOON.r, MOON.r, MOON.r, 40) }],
   sun: [{ rows: ball(0, 0, 0, SUN.r, SUN.r, SUN.r, 40) }],
   earth: [{ rows: ball(0, 0, 0, R, R, R, 120) }],
   // The same way as the tail in table/cat.js.
@@ -246,7 +260,9 @@ export const YARN = {
   sofa: { yarn: 0.13, ring: 110 },
   sheep: { yarn: 0.15, ring: 80 },
   house: { yarn: 0.17, ring: 130 },
+  car: { yarn: 0.13, ring: 100 },
   sun: { yarn: 0.17, ring: 90 },
+  moon: { yarn: 0.16, ring: 90 },
   earth: { yarn: 0.29, ring: 260 },
   tail: { yarn: 0.022, ring: 30 },
 };
@@ -281,12 +297,12 @@ export const catY = (t) => {
   if (t < FALL) return SEAT;
   if (t < LANDS) return sinks(t);
   // Weightless, when there is no ground any more.
-  return 0.12 * smooth(10, 11, t) * Math.sin((t - 10) * 1.9);
+  return 0.12 * smooth(14.5, 15.5, t) * Math.sin((t - 14.5) * 1.9);
 };
 
 /** Every pull of the paw: [begins, ends]; it gets faster with everything it undoes. */
 export const STROKES = PULLS.flatMap((p, i) => {
-  const n = [3, 4, 3, 4, 4, 8, 2][i];
+  const n = [3, 4, 3, 4, 4, 4, 4, 8, 2][i];
   const from = p.at - 0.14;
   const every = (p.to - from) / n;
   return Array.from({ length: n }, (_, k) => [from + k * every, from + (k + 1) * every]);
@@ -305,8 +321,10 @@ export function bobbin(t) {
     sock: 0.55,
     sofa: 0.85,
     sheep: 1.05,
+    car: 1.23,
     house: 1.4,
     sun: 1.6,
+    moon: 1.75,
     earth: 4.1,
     tail: 4.13,
   };
@@ -323,11 +341,13 @@ export const VIEWS = [
   { to: 1.75, look: [-0.35, 3.5, 0], wide: 9.4, up: 1.6 },
   { from: 2.15, to: 3.45, look: [-0.2, 3.4, 0], wide: 11.6, up: 2.2 },
   { from: 3.85, to: 5.2, look: [3.4, 3.1, 0], wide: 13.4, up: 2.4 },
-  { from: 5.8, to: 7.25, look: [-1.6, 4.4, -1], wide: 18.2, up: 3 },
-  { from: 7.7, to: 8.85, look: [1.6, 7, -2], wide: 20.5, up: 1.5 },
-  { from: 9.6, to: 11.0, look: [0, -9.5, 0], wide: 49, up: 4 },
-  { from: 11.7, to: 12.4, look: [-0.1, 2.5, 0], wide: 10.4, up: 1.4 },
-  { from: 12.9, to: REWIND, look: [-0.5, 2.5, 0], wide: 8.6, up: 1.3 },
+  { from: 5.75, to: 8.05, look: [-4.4, 3.1, 0], wide: 15, up: 2.4 },
+  { from: 8.45, to: 9.85, look: [-1.6, 4.4, -1], wide: 18.2, up: 3 },
+  { from: 10.3, to: 11.5, look: [1.6, 7, -2], wide: 20.5, up: 1.5 },
+  { from: 11.9, to: 13.5, look: [-1.2, 7.4, -2], wide: 19.5, up: 1.5 },
+  { from: 14.1, to: 15.5, look: [0, -9.5, 0], wide: 49, up: 4 },
+  { from: 16.2, to: 16.9, look: [-0.1, 2.5, 0], wide: 10.4, up: 1.4 },
+  { from: 17.4, to: REWIND, look: [-0.5, 2.5, 0], wide: 8.6, up: 1.3 },
   { from: SECONDS, to: SECONDS + 1, look: [-0.35, 3.5, 0], wide: 9.4, up: 1.6 },
 ];
 export function camera(t) {

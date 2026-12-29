@@ -7,6 +7,7 @@
  *   npm run episode:release -- --look       banner (assets.banner), "trailer" and the playlists as rows of the start page
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
+ * A film shorter than "minSeconds" of channel.json does not go out.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
  */
@@ -24,6 +25,7 @@ import { channelYouTubeTokenFile, verifyGrantedChannel } from '../youtube/oauth-
 import { dressChannel, setThumbnail } from '../youtube/page';
 import {
   fillPlaylist,
+  filmSeconds,
   type Playlist,
   setDescription,
   tooSoon,
@@ -161,7 +163,16 @@ async function main(): Promise<void> {
   const twin = interchangeable(bet, latest);
   if (twin) throw new Error(`not going out: ${twin}`);
   const film = await openAsBlob(join(dir, 'final.mp4'), { type: 'video/mp4' });
-  console.log(`${meta.title} (${(film.size / 1e6).toFixed(1)} MB), ${meta.visibility}`);
+  // The owner's rule for a channel, "minSeconds" in channel.json.
+  const { minSeconds = 0 } = channel.config as { minSeconds?: number };
+  const seconds = filmSeconds(new Uint8Array(await film.arrayBuffer()));
+  if (seconds < minSeconds)
+    throw new Error(
+      `not going out: ${seconds.toFixed(1)} s long, ${slug} releases nothing below ${minSeconds} s`,
+    );
+  console.log(
+    `${meta.title} (${seconds.toFixed(1)} s, ${(film.size / 1e6).toFixed(1)} MB), ${meta.visibility}`,
+  );
   if (values.check) return;
 
   const token = await login();

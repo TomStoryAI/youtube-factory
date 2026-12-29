@@ -78,6 +78,12 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   passiert, nicht danach; in jeder Pause bewegt sich etwas; die Mitte läuft schneller als Anfang und Ende.
 - **Ganzer Film als Kontaktbogen** (vier Bilder je Sekunde) vor jeder Freigabe. So fiel in 027 ein Geisterbaum im Weltall auf, den kein
   Einzelbild gezeigt hatte.
+- **Warum 022 (Hamster) schwach lief** (29.12.2026, Studio-Zahlen): nicht die Mitte. Wer blieb, sah den Film mehr als einmal. Aber deutlich mehr
+  Leute als bei jedem anderen Film wischten sofort weg: In der ersten Sekunde passierte nichts, dazu ein kleiner Satz zum Lesen. Über sechs
+  Filme verglichen hatte die Rangliste nach „weggewischt“ dieselbe Reihenfolge wie die nach Views. Darum ist diese Quote die wichtigste Zahl, und das erste
+  Bild muss Einsatz **und** Bewegung zeigen (018: Pfote und fallender Stein ganz nah; 019: Glas an der Tischkante).
+- **Nie unter 20 Sekunden** (Mensch, 29.12.2026). Die zwei schwächsten neuen Filme waren auch die kürzesten; das kann Zufall sein, die Regel gilt trotzdem.
+  `minSeconds` in `channel.json` sperrt kürzere Filme in `episode:release`. Länger heißt: eine Stufe oder Wendung mehr, nie langsamer.
 - **Noch offen:** Ob die 3D-Filme länger gesehen werden als die flachen. Das zeigen erst die Zahlen zur Sehdauer.
 
 ## Nicht entmonetarisiert werden
@@ -87,7 +93,7 @@ Prüfer ablehnen. Nicht wegen KI, sondern wegen des Eindrucks von Massenware. Pr
 Videos, Titel und die Kanalbeschreibung.
 
 - **Ein Film je Tag und Kanal, höchstens.** Zwölf Uploads in 16 Stunden sehen nach Fließband aus. Ziel sind 3 bis 5 je Woche.
-  **Ausnahme vom 29.12.2026:** Auf Anweisung des Menschen drei Filme an einem Tag im Abstand von drei Stunden (`--second`). Das ist ein Test:
+  **Ausnahme vom 29.12.2026:** Auf Anweisung des Menschen fünf Filme an einem Tag im Abstand von etwa drei Stunden (`--second`). Das ist ein Test:
   Nimmt einer dem anderen Views weg, steht das hier. Bis dahin gilt sonst die Regel.
 - **Jeder Film ein eigener Versuch** mit eigener Frage und eigenem Ausgang. YouTube erlaubt Serien mit festen Figuren, aber keine
   austauschbaren Filme. „Such dir eine Farbe oder ein Land aus“ endet deshalb ganz.

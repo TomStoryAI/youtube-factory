@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import {
   fillPlaylist,
+  filmSeconds,
   setDescription,
   tooSoon,
   translate,
@@ -197,4 +198,19 @@ test('a film without a language gets one, and its own texts go back in', async (
     snippet: { ...snippet, defaultLanguage: 'en', defaultAudioLanguage: 'en' },
     localizations: { es },
   });
+});
+
+test('the length of a film comes from its own header', () => {
+  const short = Buffer.alloc(40);
+  short.write('mvhd', 4);
+  short.writeUInt32BE(1000, 20);
+  short.writeUInt32BE(20_350, 24);
+  expect(filmSeconds(short)).toBe(20.35);
+  const long = Buffer.alloc(60);
+  long.write('mvhd', 4);
+  long.writeUInt8(1, 8);
+  long.writeUInt32BE(600, 28);
+  long.writeBigUInt64BE(9_000n, 32);
+  expect(filmSeconds(long)).toBe(15);
+  expect(() => filmSeconds(Buffer.alloc(8))).toThrow('length');
 });

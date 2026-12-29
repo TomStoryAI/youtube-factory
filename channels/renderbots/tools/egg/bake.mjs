@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { faults, ready, run, THINGS } from '../arena/egg.mjs';
+import { faults, finale, ready, run, THINGS } from '../arena/egg.mjs';
 import { AIS, EPISODE, SECONDS } from './model.mjs';
 
 const dir = join(EPISODE, 'work', 'designs');
@@ -51,6 +51,25 @@ if (only) {
     best.best = true;
     show.tests[id] = { bricks: best.bricks, ...best.r };
   }
+  // The test is over, and one egg is still whole. The cat does not accept that.
+  const [loser, winner] = AIS.map(({ id }) => ({ ...show.tests[id], test: show.tests[id] }));
+  if (winner.broken !== null)
+    throw new Error('the film is made for an egg on the right that survives');
+  const end = finale(
+    { bricks: winner.bricks, last: winner.pictures.at(-1) },
+    { bricks: loser.bricks, last: loser.pictures.at(-1) },
+    AIS[1].x - AIS[0].x,
+  );
+  const [from, there] = [winner.pictures.length, loser.pictures.length];
+  winner.test.pictures = [...winner.pictures, ...end.mine];
+  winner.test.broken = end.broken === null ? null : from + end.broken;
+  winner.test.rounds = [
+    ...winner.rounds,
+    { name: end.name, from, to: from + end.mine.length, lost: end.broken !== null },
+  ];
+  // What happens to the bricks of the neighbour meanwhile.
+  loser.test.pictures = [...loser.pictures, ...end.theirs];
+  loser.test.wreck = { from: there, to: there + end.theirs.length };
   const list = tries.map(({ r, ...t }) => ({
     ...t,
     rounds: r?.rounds.map(({ name, newtons, x, lost }) => ({ name, newtons, x, lost })),

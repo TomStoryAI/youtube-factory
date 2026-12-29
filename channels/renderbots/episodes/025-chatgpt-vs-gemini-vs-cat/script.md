@@ -1,8 +1,12 @@
 # ChatGPT vs Gemini vs Cat: Save the Egg! 🥚
 
-9:16, 15.1 s, no voice. Two eggs without protection, two melons already in the air: both eggs are gone in the first second. ChatGPT and Gemini
+9:16, 20.75 s, no voice. Two eggs without protection, two melons already in the air: both eggs are gone in the first second. ChatGPT and Gemini
 get ten bricks each. The cat pushes eight things off her shelf, each one heavier. Both hold until the piano. Gemini's pyramid gives way,
-ChatGPT's tower stands: SAFE. The cat stares, narrows her eyes and pushes the melons again.
+ChatGPT's tower stands: SAFE, CHATGPT WINS. The cat stares, narrows her eyes and fetches a taxi of 1,500 kg.
+
+**The taxi is not part of the test.** The AIs only knew the eight things; the result (8 to 7) stands before the taxi comes. It falls in a
+simulation of its own in which both tables stand in one world (`finale` in `tools/arena/egg.mjs`), so the tower really lands on Gemini's bricks.
+Washer, piano and taxi are shown in slow motion around the blow; picture and sound use the same clock.
 
 **Council on the idea:** both advisers chose it. Taken: the melon comes first, one to two seconds per round, the last crack is shown, the result
 is not forced. **Rejected:** fewer rounds, because the row of things is the fun.

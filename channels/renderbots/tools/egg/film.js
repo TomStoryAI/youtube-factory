@@ -22,14 +22,16 @@ import {
   LATER,
   lerp,
   lossOf,
+  momentOf,
   NEW,
-  PIANO,
   PUSH,
   ROUNDS,
+  SAFE,
   SECONDS,
   STANDS,
   sceneAt,
   smooth,
+  TAXI,
   TIDY,
 } from './model.mjs';
 import { MAKE } from './things.js';
@@ -287,8 +289,6 @@ function makeMess(salt) {
 const crust = shellMaterial.clone();
 crust.side = THREE.DoubleSide;
 
-/** When it is clear that an egg has survived the piano. */
-const SAFE = PIANO.at + 1.75;
 const DUST = new THREE.MeshStandardMaterial({
   color: '#e9dcc8',
   roughness: 1,
@@ -353,6 +353,7 @@ const SIZE = {
   anvil: 1.8,
   washer: 4,
   piano: 4,
+  taxi: 1.62,
 };
 const DEEP = {
   yarn: 1.4,
@@ -363,6 +364,7 @@ const DEEP = {
   anvil: 1.4,
   washer: 3.6,
   piano: 2.4,
+  taxi: 1.76,
 };
 const WIDE = {
   yarn: 1.4,
@@ -373,6 +375,7 @@ const WIDE = {
   anvil: 2.6,
   washer: 3.6,
   piano: 4.8,
+  taxi: 4.7,
 };
 const HEAVY = {
   yarn: 0,
@@ -383,6 +386,7 @@ const HEAVY = {
   anvil: 0.7,
   washer: 0.95,
   piano: 1,
+  taxi: 1,
 };
 
 /** The words on the wall, behind everything that falls. */
@@ -511,15 +515,16 @@ const columns = AIS.map((ai, column) => {
         0.12 + 0.5 * heavy,
         falling ? 0.45 + 0.55 * heavy : 0,
         (s.bare && t < 0.3) || t > AGAIN - PUSH ? 1 : 0,
-      ) * (saved && t < AGAIN - PUSH - 0.3 ? 1 - smooth(SAFE, SAFE + 0.2, t) : 1);
+      ) * (saved && t < TAXI.at - 0.5 ? 1 - smooth(SAFE, SAFE + 0.2, t) : 1);
     const up = falling
       ? lerp(0.62, 0.45, clamp(s.tau / 0.5))
       : 0.3 + 0.25 * Math.sin(t * 3 + column);
     egg.feel(clamp(scared), [0.25 * Math.sin(t * 2.2 + column * 2) * (falling ? 0 : 1), up], t);
     if (falling || heavy > 0.5) egg.all.position.x += 0.018 * scared * Math.sin(t * 95 + column);
-    const since = broken ? (s.bare ? (s.f - test.broken) / FPS : t - lostAt[column]) : -1;
+    const since = broken ? (s.f - test.broken) / FPS : -1;
     const crash = test.pictures[test.broken ?? 0].bodies[0];
-    const wiped = s.bare ? smooth(BARE.to - 0.18, BARE.to - 0.02, t) : swept;
+    // At the end the first round comes again: nothing of it has been wiped away yet.
+    const wiped = s.bare ? (t > END ? 0 : smooth(BARE.to - 0.18, BARE.to - 0.02, t)) : swept;
     const whereItBroke = { x: ai.x + crash[0], z: -crash[1], centre: ai.x };
     mess(t >= END + 0.25 && t < AGAIN - PUSH ? -1 : since, whereItBroke, wiped);
 
@@ -529,13 +534,13 @@ const columns = AIS.map((ai, column) => {
       o.visible = false;
       const [high, _deep] = [SIZE[name], DEEP[name]];
       const y = DROP.y + high / 2;
-      if (name === s.name && a.thing && t < END + 0.2) {
+      if (name === s.name && a.thing && (t < END + 0.2 || s.bare)) {
         o.visible = true;
         if (s.push < 1) {
           o.position.set(ai.x + DROP.x, y, lerp(STANDS, 0, s.push ** 2));
           o.quaternion.identity();
         } else put(o, b.thing ? between(a.thing, b.thing, s.f - i) : a.thing, ai.x);
-        const goes = name === 'piano' ? swept : s.bare ? wiped : s.tidy;
+        const goes = name === 'taxi' ? swept : s.bare ? wiped : s.tidy;
         o.scale.setScalar(1 - goes);
         if (goes > 0) o.position.y -= (goes * high) / 2;
         o.visible = goes < 1;
@@ -580,8 +585,7 @@ const lostAt = AIS.map(({ id }, column) => {
   const test = tests[id];
   if (lossOf(test) < 0) return Number.POSITIVE_INFINITY;
   const r = test.rounds[lossOf(test)];
-  const round = ROUNDS.find((q) => q.name === r.name);
-  return round.at + PUSH + LATER * column + (test.broken - r.from) / FPS;
+  return momentOf(test, r.name, test.broken, column);
 });
 window.lostAt = lostAt;
 
@@ -622,11 +626,15 @@ function place(t) {
   const proud = Math.max(
     ...lostAt
       .filter(Number.isFinite)
-      .map((x) => during(t, x + 0.12, x + 0.3, SAFE - 0.35, SAFE - 0.1)),
+      .map((x) =>
+        x > TAXI.at
+          ? during(t, x + 0.25, x + 0.45, END + 0.1, END + 0.3)
+          : during(t, x + 0.12, x + 0.3, SAFE - 0.35, SAFE - 0.1),
+      ),
   );
   // Then it sees the other egg.
-  const shock = during(t, SAFE + 0.75, SAFE + 0.85, END + 0.45, END + 0.65);
-  const angry = during(t, END + 0.45, END + 0.65, SECONDS - 0.4, SECONDS);
+  const shock = during(t, SAFE + 0.75, SAFE + 0.85, TAXI.at - 0.55, TAXI.at - 0.35);
+  const angry = during(t, TAXI.at - 0.55, TAXI.at - 0.35, TAXI.at + 1.3, TAXI.at + 1.6);
   cat.pose({
     at: [0, 0, 0],
     press: 0,
@@ -643,8 +651,10 @@ function place(t) {
   // The words on the wall.
   if (t < BARE.to || t > AGAIN - PUSH) board(['SAVE', 'THE EGG!'], 0);
   else if (t < BUILD[1]) board(['10 BRICKS', 'EACH'], 0.18 * Math.exp(-(t - BUILD[0]) * 10));
-  else if (t < END) board(LABEL[now.name], 0.18 * Math.exp(-(t - now.at) * 10));
-  else board(['CHATGPT', 'WINS'], 0.25 * Math.exp(-(t - END) * 9));
+  else if (t >= END) board(['CHATGPT', 'WINS'], 0.25 * Math.exp(-(t - END) * 9));
+  else if (t > SAFE + 0.7 && t < TAXI.at)
+    board(['CHATGPT', 'WINS'], 0.25 * Math.exp(-(t - SAFE - 0.7) * 9));
+  else board(LABEL[now.name], 0.18 * Math.exp(-(t - now.at) * 10));
 
   // The camera sinks with the thing, and goes close when an egg is lost.
   const falls = Math.max(
@@ -655,11 +665,10 @@ function place(t) {
     smooth(AGAIN, SECONDS, t),
   );
   // First the egg that is lost, then the one that is not.
-  const near = lostAt.map((x) =>
-    Number.isFinite(x)
-      ? during(t, x - 0.02, x + 0.3, SAFE - 0.35, SAFE - 0.05)
-      : during(t, SAFE - 0.35, SAFE - 0.05, SAFE + 0.6, SAFE + 0.8),
-  );
+  const near = [
+    during(t, lostAt[0] - 0.02, lostAt[0] + 0.3, SAFE - 0.35, SAFE - 0.05),
+    during(t, SAFE - 0.35, SAFE - 0.05, SAFE + 0.6, SAFE + 0.8),
+  ];
   const shake = Math.max(left.shake, right.shake) * 0.3;
   const y = 9.9 - 1.2 * falls;
   const wide = 14.3;
@@ -725,17 +734,17 @@ function picture(t) {
   for (const [column, ai] of AIS.entries()) {
     const [x, y] = onScreen(view, v(ai.x, -1.02, 1.44));
     const since = t - lostAt[column];
-    const held = lossOf(tests[ai.id]);
-    const over = Math.min(SAFE - 0.3, END);
-    const words = t > END && t < AGAIN - PUSH ? (held < 0 ? 'ALL 8!' : `${held} OF 8`) : ai.name;
+    const held = tests[ai.id].held;
+    const over = column ? END : SAFE - 0.3;
+    const words = t > END && t < AGAIN - PUSH ? (held === 8 ? 'ALL 8!' : `${held} OF 8`) : ai.name;
     text(words, x, y, unit * 0.86, '#ffffff', { edge: 'rgba(0,0,0,.35)' });
-    if (held < 0 && t > SAFE - 0.05 && t < SAFE + 0.75) {
+    if (held === 8 && t > SAFE - 0.05 && t < SAFE + 0.75) {
       const [ox, oy] = onScreen(view, v(ai.x, 3.35, 1.1));
       text('SAFE!', ox, oy, unit * 1.25, '#43f08f', { pop: popped(t - SAFE + 0.05) });
     }
     if (since > 0.12 && t < over) {
       const [ox, oy] = onScreen(view, v(ai.x, 7.4, 0));
-      text('OUT!', ox, oy, unit * 1.5, '#ff4b3e', {
+      text(column ? 'OOPS.' : 'OUT!', ox, oy, unit * 1.5, '#ff4b3e', {
         pop: popped(since - 0.12),
         alpha: 1 - smooth(over - 0.1, over, t),
       });

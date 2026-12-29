@@ -18,6 +18,7 @@ export const LABEL = {
   anvil: ['ANVIL', '40 kg'],
   washer: ['WASHER', '70 kg'],
   piano: ['PIANO', '250 kg'],
+  taxi: ['TAXI', '1,500 kg'],
 };
 /** Lowest point of a thing on the shelf, and how fast it falls. */
 export const DROP = { x: 0.2, y: 15 };
@@ -32,17 +33,18 @@ export const LATER = 0.07;
 /** At the end of a round the thing goes away and everything has come to rest. */
 export const TIDY = 0.14;
 /** The first second: two eggs without any protection, and the melon is already in the air. */
-export const BARE = { at: -0.5, to: 1.3 };
+export const BARE = { at: -0.3, to: 1.3 };
 export const BUILD = [1.3, 2.9];
 const LONG = {
-  yarn: 1.1,
-  mug: 1.0,
-  cactus: 1.0,
-  melon: 1.05,
-  tv: 1.1,
-  anvil: 1.15,
-  washer: 1.35,
-  piano: 3.1,
+  yarn: 1.15,
+  mug: 1.05,
+  cactus: 1.05,
+  melon: 1.1,
+  tv: 1.15,
+  anvil: 1.25,
+  washer: 1.75,
+  piano: 4.3,
+  taxi: 3.7,
 };
 export const ROUNDS = [];
 {
@@ -52,12 +54,31 @@ export const ROUNDS = [];
     at += long;
   }
 }
-export const PIANO = ROUNDS.at(-1);
-export const END = PIANO.to;
+export const [PIANO, TAXI] = ROUNDS.slice(-2);
+export const END = TAXI.to;
+/** When it is clear that an egg has survived the piano. */
+export const SAFE = PIANO.at + 2.35;
 export const SECONDS = END + 1.35;
 /** Two new eggs land, and the first melon is already on its way: the film starts again. */
 export const NEW = END + 0.25;
 export const AGAIN = SECONDS + BARE.at;
+
+/** Slow motion where it is decided: so many seconds longer than in the test. The picture and the sound use the same clock. */
+const SLOW = { washer: 0.35, piano: 0.7, taxi: 0.8 };
+/** Seconds of the test since the push, as seconds of the film, and back. */
+export const slowed = (name, s) => s + (SLOW[name] ?? 0) * smooth(0.36, 0.78, s);
+export function real(name, t) {
+  if (!SLOW[name] || t <= 0) return t;
+  let [a, b] = [0, t];
+  for (let i = 0; i < 40; i++) {
+    const m = (a + b) / 2;
+    if (slowed(name, m) < t) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
+}
+/** So many pictures of a round have the thing in them; then it is taken away. */
+const THERE = 156;
 
 /** The round in which the egg is lost, or -1 if it never is. */
 export const lossOf = (test) => test.rounds.findIndex((r) => r.lost);
@@ -82,15 +103,21 @@ export function sceneAt(tests, t, column) {
   const now = ROUNDS.findLast((r) => t >= r.at);
   const r = roundOf(test, now.name);
   if (!r) {
-    // This AI is out, the cat only plays with the other one.
+    // This AI is out, the cat only plays with the other one. But a tower may fall over to it.
     const last = test.rounds[lossOf(test)];
+    if (now.name === 'taxi') {
+      const tau = real(now.name, t - now.at - PUSH - LATER);
+      const f = clamp(test.wreck.from + tau * FPS, test.wreck.from, test.wreck.to - 1);
+      return { test, f, tidy: 0, tau: -1, out: true };
+    }
     return { test, f: last.to - 1, tidy: 0, tau: -1, out: true };
   }
-  const tau = t - now.at - PUSH - LATER * column;
+  const seen = t - now.at - PUSH - LATER * column;
+  const tau = real(now.name, seen);
   return {
     test,
     name: now.name,
-    f: clamp(r.from + tau * FPS, r.from, r.to - 1),
+    f: clamp(r.from + tau * FPS, r.from, r.from + THERE - 1),
     push: clamp((tau + PUSH) / PUSH),
     tidy: smooth(now.to - TIDY, now.to, t),
     after: r.to - 1,
@@ -101,7 +128,7 @@ export function sceneAt(tests, t, column) {
 export const momentOf = (test, name, f, column) => {
   const r = roundOf(test, name);
   const at = test.pictures.bare ? 0 : ROUNDS.find((x) => x.name === name).at + PUSH;
-  return at + LATER * column + (f - r.from) / FPS;
+  return at + LATER * column + slowed(name, (f - r.from) / FPS);
 };
 
 /** The body between two recorded pictures: straight line, shortest turn. */
@@ -151,10 +178,30 @@ export function noises(tests) {
     for (const [column, { id, x }] of AIS.entries()) {
       const test = now.bare ? tests.bare : tests[id];
       const r = roundOf(test, now.name);
+      if (!r && now.name === 'taxi') {
+        const zero = now.at + PUSH + LATER;
+        const end = test.wreck.from + Math.floor(real(now.name, now.to - zero) * FPS);
+        for (const [f, hard, body, where] of bumps(
+          test.pictures,
+          test.wreck.from,
+          Math.min(end, test.wreck.to),
+        ))
+          out.push({
+            at: zero + slowed(now.name, (f - test.wreck.from) / FPS),
+            hard,
+            body,
+            x: x + where,
+            name: now.name,
+            column,
+          });
+      }
       if (!r) continue;
       const zero = now.at + PUSH + LATER * column;
-      const end = Math.min(r.to, r.from + Math.floor((now.to - TIDY - zero) * FPS));
-      const at = (f) => zero + (f - r.from) / FPS;
+      const end = Math.min(
+        r.to,
+        r.from + Math.floor(real(now.bare ? '' : now.name, now.to - TIDY - zero) * FPS),
+      );
+      const at = (f) => zero + slowed(now.bare ? '' : now.name, (f - r.from) / FPS);
       const first = touchOf(test, r);
       out.push({
         at: at(first),

@@ -23,8 +23,11 @@ import {
   label,
   lerp,
   look,
+  MOON,
   popped,
+  real,
   SECONDS,
+  SUN,
   smooth,
   TIP,
   TOWER,
@@ -377,6 +380,72 @@ const ember = std('#2a1208', { roughness: 1, emissive: '#ff5a14', emissiveIntens
 const fizz = sparkler();
 scene.add(her, fizz.group);
 
+// ---- What lies out there: the moon whizzes past, the sun has been burning all the time, the planets run round it.
+const crater = std('#c9ccd6', { roughness: 0.95 });
+crater.onBeforeCompile = (s) => {
+  s.vertexShader = s.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vC;')
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\nvC=position;');
+  s.fragmentShader = s.fragmentShader
+    .replace('#include <common>', `#include <common>\nvarying vec3 vC; ${SKY}`)
+    .replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      { vec2 p=vC.xy*2.6+vC.z*1.7; float sea=smoothstep(.42,.62,fbm(p*.8+3.)); float rim=0.;
+        for(int k=0;k<3;k++){ vec2 q=p*(1.3+1.7*float(k)), i=floor(q), o=.3+.4*vec2(h(i),h(i+5.)); float d=length(fract(q)-o)/(.12+.16*h(i+9.));
+          rim+=(smoothstep(.75,1.,d)*(1.-smoothstep(1.,1.3,d))*.35-(1.-smoothstep(.7,.95,d))*.22); }
+        diffuseColor.rgb*=mix(1.,.55,sea)+rim; }`,
+    )
+    .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*.42;');
+};
+const lune = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), crater);
+const glare = new THREE.Mesh(
+  new THREE.PlaneGeometry(2, 2),
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader:
+      'varying vec2 v; void main(){ v=position.xy; vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.); p.xy+=position.xy*length(modelViewMatrix[0].xyz); gl_Position=projectionMatrix*p; }',
+    fragmentShader:
+      'varying vec2 v; void main(){ float r=length(v), a=atan(v.y,v.x); float ray=.6+.4*sin(a*6.)*sin(a*10.+1.); float e=max(0.,1.-r); vec3 c=vec3(1.,.95,.8)*pow(max(0.,1.-r*4.2),1.2)*4.+vec3(1.,.62,.2)*(pow(e,4.)*.9+pow(e,2.2)*.22*ray); gl_FragColor=vec4(c,1.); }',
+  }),
+);
+scene.add(lune, glare);
+const AU = 1.496e11;
+const planets = [
+  [0.39, 0.6, '#b9a48c', 0.05],
+  [0.72, 2.4, '#ffd9a0', 0.075],
+  [1, 4.62, '#5aa8ff', 0.08],
+  [1.52, 3.5, '#ff6a3c', 0.065],
+  [5.2, 0.85, '#e8b487', 0.17],
+  [9.58, 2.75, '#f4d79a', 0.15],
+].map(([far, turn, colour, size]) => {
+  const o = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 40, 28),
+    std(colour, { emissive: colour, emissiveIntensity: 0.35, roughness: 0.7 }),
+  );
+  if (far > 9)
+    o.add(
+      new THREE.Mesh(
+        new THREE.RingGeometry(1.35, 2.1, 60).rotateX(-1.15).rotateY(0.3),
+        std('#e9cf9d', { side: THREE.DoubleSide, emissive: '#e9cf9d', emissiveIntensity: 0.3 }),
+      ),
+    );
+  const path = new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(
+      Array.from({ length: 240 }, (_, i) =>
+        v(Math.cos((i / 240) * TAU), 0, Math.sin((i / 240) * TAU)),
+      ),
+    ),
+    new THREE.LineBasicMaterial({ color: '#a9c4ff', transparent: true, opacity: 0.55 }),
+  );
+  scene.add(o, path);
+  return { far, turn, size, o, path };
+});
+/** The paths of the planets lie in one plane, seen from above at an angle. */
+const LEAN = 0.95;
+
 const party = festival(crowd());
 scene.add(party);
 const shells = BURSTS.slice(1, -1).map((b) => {
@@ -400,11 +469,43 @@ function place(t) {
   };
   uniforms.air.value = clamp(air(t));
   here.lay(w, eye);
-  here.mesh.visible = w < 4e9;
+  here.mesh.visible = w < 6e9;
   there.mesh.visible = t > SECONDS - 2.2;
   if (there.mesh.visible) there.lay(big.w, big.look);
   put(halo, [0, -EARTH, 0], EARTH);
-  halo.visible = w > 2e5;
+  halo.visible = w > 2e5 && w < 2e10;
+  {
+    // Too far away for the numbers of the graphics card: nearer and smaller looks the same.
+    const far = (o, p, size, least = 0) => {
+      put(o, p, size);
+      const long = o.position.length();
+      const s = Math.min(1, 4000 / long);
+      o.position.multiplyScalar(s);
+      o.scale.setScalar(Math.max(size * k * s, least * s));
+    };
+    const out = smooth(9.3, 10.6, t) * (1 - smooth(SECONDS - 1.6, SECONDS - 0.7, t));
+    far(glare, SUN, 6.96e8 * 4);
+    const long = glare.position.length();
+    // As big as a star that hurts the eyes, whatever the distance.
+    glare.scale.setScalar((0.045 * Math.hypot(long, 23.5) + 0.6) * out + 1e-6);
+    glare.visible = out > 0;
+    // Twice as big as it is, or nobody would see it.
+    far(lune, MOON, 2 * 1.737e6);
+    lune.rotation.y = t * 0.8;
+    lune.visible = w > 1.5e8 && w < 3e9;
+    const seen = smooth(15.9, 16.8, t) * (1 - smooth(SECONDS - 1.7, SECONDS - 1, t));
+    for (const { far: r, turn: a0, size, o, path } of planets) {
+      o.visible = path.visible = seen > 0.01 && (r > 4 ? t > 17 : t < 19.6);
+      if (!o.visible) continue;
+      const a = a0 + t * (0.5 / Math.sqrt(r));
+      const [x, z] = [Math.cos(a) * r * AU, Math.sin(a) * r * AU];
+      put(o, [SUN[0] + x, SUN[1] - z * Math.sin(LEAN), SUN[2] + z * Math.cos(LEAN)], 1);
+      o.scale.setScalar(1.35 * size * seen);
+      put(path, SUN, r * AU);
+      path.rotation.x = LEAN;
+      path.material.opacity = 0.95 * seen;
+    }
+  }
   // The cat: small in our world, and as big as the universe in the other one.
   const mine = late ? big : { w, look: eye };
   const own = VIEW / mine.w;
@@ -424,12 +525,14 @@ function place(t) {
   her.position.set(-mine.look[0] * own, -mine.look[1] * own, -mine.look[2] * own);
   fizz.group.position.set(...tip.map((x, i) => (x - mine.look[i]) * own));
   fizz.group.scale.setScalar(own);
-  const power = late ? smooth(BURSTS[9].at - 0.12, BURSTS[9].at + 0.3, t) : 1 - smooth(3, 3.6, t);
+  const power = late
+    ? smooth(BURSTS.at(-1).at - 0.12, BURSTS.at(-1).at + 0.3, t)
+    : 1 - smooth(3, 3.6, t);
   const core = late ? smooth(SECONDS - 1.05, SECONDS - 0.35, t) : power;
   fizz.show(t, power, core);
-  ember.emissiveIntensity = 1.6 + 0.5 * Math.sin((t * TAU * 61) / SECONDS);
+  ember.emissiveIntensity = 1.6 + 0.5 * Math.sin((t * TAU * 95) / SECONDS);
   const flicker =
-    0.85 + 0.15 * Math.sin((t * TAU * 160) / SECONDS) * Math.sin((t * TAU * 97) / SECONDS);
+    0.85 + 0.15 * Math.sin((t * TAU * 249) / SECONDS) * Math.sin((t * TAU * 151) / SECONDS);
   spark.position.copy(fizz.group.position);
   spark.intensity = 0.9 * flicker * (late ? core : power) * (CAT * own) ** 2 * 1.1;
 
@@ -439,7 +542,7 @@ function place(t) {
     at: [HAND[0], HAND[1], HAND[2] - 0.02],
     press: 0.35,
     look: [lerp(0.36, 0.1, up), lerp(0.14, 0.34, up)],
-    tilt: 0.06 * Math.sin((t / SECONDS) * TAU * 3) + 0.05,
+    tilt: 0.06 * Math.sin((t / SECONDS) * TAU * 5) + 0.05,
     lid: lerp(0.2, 0.02, up),
     bob: -0.05 * during(T, 0.67, 0.72, 0.78, 1),
     t,
@@ -447,18 +550,14 @@ function place(t) {
 
   put(party, [0, 0, 0], 1);
   party.show(t);
-  party.visible = t > 2 && t < 11.3;
+  party.visible = t > 2 && t < 19.8;
 
   // Fireworks.
   let strong = 0;
   burst.color.set(0, 0, 0);
   for (const s of shells) {
     const a = t - s.at;
-    put(
-      s.group,
-      [s.k === 8 ? 0 : 0.04 * s.size, s.high, s.k === 8 ? 0 : -0.1 * s.size],
-      s.size / 2,
-    );
+    put(s.group, s.mid, s.size / 2);
     s.show(a);
     const f = flash(a);
     burst.color.add(s.tint.clone().lerp(new THREE.Color('#fff'), 0.35).multiplyScalar(f));
@@ -466,7 +565,7 @@ function place(t) {
     put(s.rocket, [0.04 * s.size, 0, -0.1 * s.size], s.high);
     // One from the left, one from the right.
     if (s.k % 2) s.rocket.scale.x *= -1;
-    s.rocket.show(s.k === 8 ? 0 : 1 + a / CLIMB);
+    s.rocket.show(s.k >= 8 ? 0 : 1 + a / CLIMB);
   }
   burst.intensity = lerp(2.6, 1.3, smooth(1500, 12000, w));
   uniforms.lit.value.copy(burst.color);
@@ -538,6 +637,6 @@ window.still = (t) => {
   picture(t);
   return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
 };
-window.thumbnail = () => window.still(4);
+window.thumbnail = () => window.still(real(BURSTS[4].at + 0.3));
 recorder(canvas, picture);
 window.ready = true;
