@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-29
+
+**Update** [Geld verdienen](/geld-verdienen.md): Drei Filme an einem Tag als Test des Menschen; was der Rat an fertigen Filmen findet.
+
 ## 2026-12-28
 
 **Regel** Jeder neue Clanker-Film geht auf YouTube, TikTok und Instagram: [Geld verdienen](/geld-verdienen.md), [TikTok-Release](/tiktok-release.md).

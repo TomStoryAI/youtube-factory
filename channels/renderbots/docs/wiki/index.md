@@ -20,5 +20,9 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Rennen „Der Letzte gewinnt“](last.md) - Folge 020: Kamera mit Licht als eigenes Teil, Brett mit fünf Bahnen, Silvesteruhr
 * [Rette die Vase](vase.md) - Folge 021: KI-Duell gegen die Katze, Test mit Rapier, drei Streifen im Hochformat, Ton aus dem Test
 * [Hamsterrad](wheel.md) - Folge 022: Hamster als zweite Figur, eine Uhr für Bild und Ton, Stille als Pointe, saubere Fellfarbe
+* [Schneeball um die Welt](snow.md) - Folge 024: ein Ball durch alle Größen, Berührung ausgerechnet statt gesetzt
+* [Rette das Ei](egg.md) - Folge 025: KI-Duell mit hartem Löser, Durchdringung messen
+* [Ein Faden](yarn.md) - Folge 026: Welt aus echtem Garn, die sich aufribbeln lässt
+* [Jedes Feuerwerk ist 10-mal größer](boom.md) - Folge 027: endloser Flug durch neun Zehnerpotenzen
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

@@ -13,6 +13,33 @@ const PLACE = v(-0.34, 0, -0.92);
 /** The elbow goes outwards; the further the paw crosses the chest, the more it goes to the front. */
 const elbowSide = (x) => v(0.8 - 0.6 * near(0.2, -0.5, x), 0.3, 0.55 + 0.75 * near(0.2, -0.5, x));
 
+/** A tail: a tube whose end is round instead of cut off. */
+function roundTip(curve, r) {
+  const [rings, round] = [80, 20];
+  const g = new THREE.TubeGeometry(curve, rings, r, round);
+  const [at, normal] = [g.attributes.position, g.attributes.normal];
+  const long = curve.getLength();
+  const [p, n] = [v(), v()];
+  for (let i = 0; i <= rings; i++) {
+    const left = ((1 - i / rings) * long) / (r * 1.3);
+    if (left >= 1) continue;
+    const thin = Math.sqrt(Math.max(0, 1 - (1 - left) ** 2));
+    const middle = curve.getPointAt(i / rings);
+    const way = curve.getTangentAt(i / rings);
+    for (let j = 0; j <= round; j++) {
+      const k = i * (round + 1) + j;
+      p.fromBufferAttribute(at, k).sub(middle).multiplyScalar(thin).add(middle);
+      n.fromBufferAttribute(normal, k)
+        .multiplyScalar(thin)
+        .addScaledVector(way, 1 - left)
+        .normalize();
+      at.setXYZ(k, p.x, p.y, p.z);
+      normal.setXYZ(k, n.x, n.y, n.z);
+    }
+  }
+  return g;
+}
+
 /** `seconds`: length of the film, for breaths that fit into it. */
 export function sittingCat(seconds = SECONDS) {
   // Whole breaths fit into the film, so that it can start again.
@@ -51,11 +78,13 @@ export function sittingCat(seconds = SECONDS) {
     root: 0.7,
   });
   sole.position.set(-0.17, 0.09, 0.43);
-  all.add(leg.group, sole);
+  const sitsOn = new THREE.Group();
+  sitsOn.add(leg.group, sole);
+  all.add(sitsOn);
   const tail = new THREE.Group();
   tail.add(
     furry(
-      new THREE.TubeGeometry(
+      roundTip(
         new THREE.CatmullRomCurve3([
           v(0, 0, 0),
           v(-0.35, 0.02, 0.05),
@@ -63,9 +92,7 @@ export function sittingCat(seconds = SECONDS) {
           v(-0.42, 0.72, -0.06),
           v(-0.6, 1.02, 0),
         ]),
-        60,
         0.095,
-        20,
       ),
       (p) => stripes(p).lerp(WHITE, near(0.86, 0.96, p.y)),
       { long: 0.06, dense: 90, layers: 16 },
@@ -97,7 +124,9 @@ export function sittingCat(seconds = SECONDS) {
   const { paw } = makeCat();
   const arm = foreleg();
   const holder = new THREE.Group();
-  holder.add(all, paw, arm.group);
+  const strikes = new THREE.Group();
+  strikes.add(paw, arm.group);
+  holder.add(all, strikes);
   // Inside the chest, so that the leg grows out of the body.
   const shoulder = v(PLACE.x + 0.25, 0.82, PLACE.z + 0.09);
   const thick = 25;
@@ -124,5 +153,5 @@ export function sittingCat(seconds = SECONDS) {
       l.rotation.set(-1.15 + 2.5 * lid, 0, (i ? 1 : -1) * sly, 'ZXY');
     });
   }
-  return { holder, pose, eyes };
+  return { holder, pose, eyes, sitsOn, strikes, tail };
 }

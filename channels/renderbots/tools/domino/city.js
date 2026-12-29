@@ -156,7 +156,7 @@ const wheels = (list, r, w) =>
     ),
     std('#17181b', { roughness: 0.8 }),
   );
-function taxi() {
+export function taxi() {
   const paint = std('#f7b90f', { roughness: 0.25, metalness: 0.1 });
   const shape = new THREE.Shape();
   [
@@ -308,7 +308,7 @@ export function house(tint) {
     mesh(box(0.9, 2.4, 0.9, 2.4, 6.6, 1), std('#a35341')),
   );
 }
-function church() {
+export function church() {
   const stone = std('#e9dcc3');
   const slate = std('#4f6476', { flatShading: true });
   const roof = new THREE.CylinderGeometry(6.6, 6.6, 20, 3, 1)
@@ -378,7 +378,7 @@ export function facade(color = '#ffffff') {
   return material;
 }
 
-function empire() {
+export function empire() {
   const tiers = [
     [130, 57, 0, 26],
     [104, 50, 26, 60],

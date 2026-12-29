@@ -1,0 +1,543 @@
+import * as THREE from 'three';
+import { church, empire, house, NIGHT } from '/domino/city.js';
+import { lens, stage } from '/last/lens.js';
+import { recorder } from '/race/encode.js';
+import { block, DOZEN, TINT } from '/snow/props.js';
+import { sittingCat } from '/table/cat.js';
+import { earthMap } from '/table/earth.js';
+import { festival, firework, rocket, sparkler } from './fire.js';
+import {
+  air,
+  BURSTS,
+  bigger,
+  CABINS,
+  CAT,
+  CLIMB,
+  clamp,
+  clock,
+  crowd,
+  EARTH,
+  flash,
+  HAND,
+  LENGTH,
+  label,
+  lerp,
+  look,
+  popped,
+  SECONDS,
+  smooth,
+  TIP,
+  TOWER,
+  tip,
+  town,
+  trees,
+  width,
+} from './model.mjs';
+
+const [W, H] = [1080, 1920];
+/** The picture is always so wide in the units of the scene; the world shrinks instead of the camera flying. */
+const VIEW = 10;
+const TAU = Math.PI * 2;
+const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const during = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
+const renderer = stage(W, H);
+const scene = new THREE.Scene();
+NIGHT.value = 1;
+
+const SKY = `
+  float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+  float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+  float fbm(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.; a*=.5; } return s; }`;
+const uniforms = {
+  air: { value: 1 },
+  still: { value: new THREE.Matrix4() },
+  lit: { value: new THREE.Color(0, 0, 0) },
+};
+const sky = new THREE.Mesh(
+  new THREE.SphereGeometry(300, 48, 32),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    depthTest: false,
+    uniforms,
+    vertexShader:
+      'varying vec3 d; uniform mat4 still; void main(){ d=position; gl_Position=projectionMatrix*vec4(mat3(still)*position,1.); }',
+    fragmentShader: `varying vec3 d; uniform float air; uniform vec3 lit; ${SKY}
+      void main(){ vec3 e=normalize(d); vec2 p=e.xy/max(.2,abs(e.z));
+        vec3 ground=mix(vec3(.105,.085,.20),vec3(.012,.022,.085),smoothstep(-.06,.42,e.y))+lit*(.022+.07*exp(-max(0.,e.y)*5.));
+        float band=exp(-pow((p.y*.8+p.x*.9-.1)*2.2,2.));
+        vec3 space=vec3(.004,.007,.024)+band*.32*(vec3(.30,.10,.42)*pow(fbm(p*3.+4.),2.)*1.5+vec3(.05,.22,.42)*pow(fbm(p*2.+19.),2.)*1.3);
+        vec3 c=mix(space,ground,air);
+        for(int k=0;k<3;k++){ float z=26.+float(k)*24.; vec2 q=p*z, i=floor(q); float r=h(i+float(k)*31.); vec2 o=vec2(h(i+3.),h(i+9.))*.7+.15;
+          c+=smoothstep(.88,1.,r)*exp(-dot(fract(q)-o,fract(q)-o)*(200.+600.*h(i+5.)))*mix(vec3(1.,.8,.6),vec3(.7,.85,1.),h(i+13.))*2.*mix(1.,.55*smoothstep(-.02,.2,e.y),air); }
+        gl_FragColor=vec4(min(c,vec3(.68)),1.); }`,
+  }),
+);
+sky.frustumCulled = false;
+sky.renderOrder = -10;
+scene.add(sky);
+{
+  const s = new THREE.Scene();
+  s.background = new THREE.Color('#2c3560');
+  for (const [x, y, z, w, h, c, k] of [
+    [-6, 6, 4, 5, 4, '#ffd9a8', 5],
+    [7, 3, 3, 2, 6, '#9fc0ff', 4],
+    [0, 8, -5, 9, 3, '#c08bff', 2],
+  ]) {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({
+        color: new THREE.Color(c).multiplyScalar(k),
+        side: THREE.DoubleSide,
+      }),
+    );
+    m.position.set(x, y, z);
+    m.lookAt(0, 0, 0);
+    s.add(m);
+  }
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(s, 0.02).texture;
+  scene.environmentIntensity = 0.42;
+}
+const moon = new THREE.DirectionalLight('#a9c0ff', 0.75);
+const burst = new THREE.DirectionalLight('#ffffff', 0);
+const spark = new THREE.PointLight('#ffb765', 0, 0, 2);
+for (const light of [moon, burst]) {
+  light.castShadow = true;
+  light.shadow.mapSize.set(2048, 2048);
+  light.shadow.bias = -0.0008;
+  light.shadow.normalBias = 0.05;
+}
+const middle = v(0, -3, -3);
+const from = v(0.1, 1, 0.45);
+const lights = [
+  { light: moon, dir: v(-0.6, 0.7, 0.5), wide: 0.12, centre: middle, reach: 18 },
+  { light: burst, dir: from, wide: 0.2, centre: middle, reach: 18 },
+];
+scene.add(spark);
+
+// ---- The ground: snow, then streets, then the lights of a continent, then the ball it all lies on.
+const earthPicture = earthMap();
+const FINE = [110, 128];
+function ground(big) {
+  const [rings, parts] = FINE;
+  const count = (rings + 1) * (parts + 1);
+  const g = new THREE.BufferGeometry();
+  const at = new THREE.BufferAttribute(new Float32Array(count * 3), 3);
+  const normal = new THREE.BufferAttribute(new Float32Array(count * 3), 3);
+  const flat = new THREE.BufferAttribute(new Float32Array(count * 2), 2);
+  g.setAttribute('position', at);
+  g.setAttribute('normal', normal);
+  g.setAttribute('flat2', flat);
+  const index = [];
+  for (let i = 0; i < rings; i++)
+    for (let j = 0; j < parts; j++) {
+      const q = i * (parts + 1) + j;
+      index.push(q, q + parts + 1, q + 1, q + 1, q + parts + 1, q + parts + 2);
+    }
+  g.setIndex(index);
+  const own = { size: { value: 1 }, air: uniforms.air, map2: { value: earthPicture.map } };
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.85, transparent: true });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, own);
+    s.vertexShader = s.vertexShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute vec2 flat2; varying vec2 vF; varying vec3 vN3;',
+      )
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvF=flat2; vN3=normal;');
+    s.fragmentShader = s.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+        varying vec2 vF; varying vec3 vN3; uniform float size, air; uniform sampler2D map2; vec3 lamps; ${SKY}
+        /** Lamps on a grid as wide as m metres; far away they run together. */
+        float lamp(vec2 p, float m, float few){ vec2 q=p/m, i=floor(q), f=fract(q); float w=max(fwidth(q.x),fwidth(q.y));
+          vec2 o=.25+.5*vec2(h(i),h(i+7.)); float on=step(few,h(i+13.)); float r=max(.09,w*.8);
+          return mix(on*exp(-dot(f-o,f-o)/(r*r))*min(1.,.0081/(r*r)*3.), (1.-few)*.05, smoothstep(.5,1.2,w)); }`,
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+        { vec2 p=vF*size; float s=log(size)/2.302585; float d=length(vF);
+          // The same snow at every size.
+          float a=floor(s), u=fract(s); vec2 e=vF*pow(10.,u);
+          float grain=mix(fbm(e*5.),fbm(e*.5),u);
+          vec3 snow=vec3(.72,.79,.93)*(.72+.42*grain);
+          float city=smoothstep(2.3,3.1,s);
+          float land=1.; vec3 far=vec3(.2);
+          { vec3 N=normalize(vN3); vec3 up=vec3(${geo().up}), no=vec3(${geo().north}), ea=vec3(${geo().east});
+            vec3 q=up*N.y-no*N.z+ea*N.x; vec2 ll=vec2(atan(q.z,q.x)/6.2831853+.5,asin(clamp(q.y,-1.,1.))/3.14159265+.5);
+            far=texture2D(map2,ll).rgb; land=smoothstep(.0,.05,far.r-far.b*.62+.02); }
+          float wide=smoothstep(5.2,6.2,s);
+          vec3 town=mix(vec3(.05,.07,.15),vec3(.22,.27,.42),mix(smoothstep(.45,.62,fbm(p/900.)),.4,smoothstep(4.,4.6,s)));
+          diffuseColor.rgb=mix(mix(snow,town,city),far*.5,wide);
+          land=mix(1.,land,wide);
+          // Lamps: streets, then towns, then whole countries.
+          float close=smoothstep(2.4,3.,s)*(1.-smoothstep(4.4,5.2,s));
+          float crowd=smoothstep(.38,.7,fbm(p/7000.+3.));
+          float street=0.; { vec2 q=(p+vec2(fbm(p/1700.),fbm(p/1700.+40.))*1500.*smoothstep(2.9,3.5,s))/vec2(270.,80.); vec2 f=abs(fract(q)-.5); vec2 w=fwidth(q); vec2 l=smoothstep(.5-.03-w,vec2(.5),f); street=max(l.x*min(1.,.05/w.x),l.y*min(1.,.05/w.y)); }
+          lamps=vec3(1.,.62,.26)*close*(street*.22*(1.-smoothstep(3.7,4.3,s))+lamp(p,60.,.3)*1.2)*mix(1.,crowd,smoothstep(3.6,4.4,s));
+          float mid=smoothstep(3.6,4.3,s)*(1.-smoothstep(5.6,6.4,s));
+          float many=pow(smoothstep(.36,.78,fbm(p/60000.+9.)),1.5);
+          lamps+=vec3(1.,.66,.3)*mid*(lamp(p,900.,.55)*2.2+lamp(p,350.,.6)*.8)*(.06+many);
+          float all=smoothstep(4.9,5.6,s); float coast=pow(smoothstep(.42,.75,fbm(vN3.xz*26.+vN3.y*9.)),1.6);
+          lamps+=vec3(1.,.7,.34)*all*land*(lamp(p,14000.,.6)*2.4+lamp(p,45000.,.55)*2.4)*(.05+coast)*smoothstep(.0,.25,vN3.y+.3);
+          diffuseColor.a=${big ? 'air*air*exp(-pow(d/9.,2.))' : 'mix(1.,exp(-pow(d/15.,2.)),air)'}; }`,
+      )
+      .replace(
+        '#include <emissivemap_fragment>',
+        `totalEmissiveRadiance+=lamps*${big ? '0.' : '1.'};
+        { float rim=pow(1.-clamp(dot(normalize(vViewPosition),normalize(vNormal)),0.,1.),3.); totalEmissiveRadiance+=vec3(.16,.42,1.)*rim*(1.-air)*.9; }`,
+      );
+  };
+  // Two grounds, two programs: without a name of its own the second one would get the first one's.
+  m.customProgramCacheKey = () => `ground ${big}`;
+  const o = new THREE.Mesh(g, m);
+  o.receiveShadow = true;
+  o.frustumCulled = false;
+  o.renderOrder = -5;
+  scene.add(o);
+  let before = 0;
+  return {
+    mesh: o,
+    lay(w, eye) {
+      o.position.set((-eye[0] / w) * VIEW, (-eye[1] / w) * VIEW, (-eye[2] / w) * VIEW);
+      if (w === before) return;
+      before = w;
+      own.size.value = w;
+      const round = EARTH / w;
+      const [near, far] = [0.01, Math.min(60, Math.PI * round)];
+      for (let i = 0; i <= rings; i++) {
+        const r = i ? near * (far / near) ** ((i - 1) / (rings - 1)) : 0;
+        const q = r / round;
+        // For small angles the difference of two big numbers would be noise.
+        const down = -2 * round * Math.sin(q / 2) ** 2;
+        const out = round * Math.sin(q);
+        for (let j = 0; j <= parts; j++) {
+          const a = (j / parts) * TAU;
+          const [x, z] = [Math.sin(a), Math.cos(a)];
+          const k = i * (parts + 1) + j;
+          at.setXYZ(k, out * x * VIEW, down * VIEW, out * z * VIEW);
+          normal.setXYZ(k, Math.sin(q) * x, Math.cos(q), Math.sin(q) * z);
+          flat.setXY(k, r * x, r * z);
+        }
+      }
+      at.needsUpdate = normal.needsUpdate = flat.needsUpdate = true;
+    },
+  };
+}
+/** The cat sits in New York. */
+function geo() {
+  const [la, lo] = [(40.7 * Math.PI) / 180, (-74 * Math.PI) / 180];
+  const f = (l) => l.map((x) => x.toFixed(6)).join(',');
+  return {
+    up: f([Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]),
+    north: f([-Math.sin(la) * Math.cos(lo), Math.cos(la), -Math.sin(la) * Math.sin(lo)]),
+    east: f([-Math.sin(lo), 0, Math.cos(lo)]),
+  };
+}
+const here = ground(false);
+const there = ground(true);
+// The thin blue air around the ball.
+const halo = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.6, 2.6),
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms,
+    vertexShader:
+      'varying vec2 v; void main(){ v=position.xy; vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.); p.xy+=position.xy*length(modelViewMatrix[0].xyz); gl_Position=projectionMatrix*p; }',
+    fragmentShader:
+      'varying vec2 v; uniform float air; void main(){ float r=length(v); gl_FragColor=vec4(vec3(.18,.45,1.)*exp(-max(0.,r-1.)*26.)*step(.96,r)*.75*(1.-air),1.); }',
+  }),
+);
+halo.renderOrder = -6;
+scene.add(halo);
+
+// ---- What stands on it, in metres.
+const std = (color, more = {}) =>
+  new THREE.MeshPhysicalMaterial({ color, roughness: 0.6, ...more });
+const village = new THREE.Group();
+const towers = new THREE.Group();
+const night = (o) => {
+  // Somebody is at home.
+  o.traverse((x) => {
+    if (x.material?.metalness === 0.4 && x.material.color.getHexString() === '26384a') {
+      x.material.emissive = new THREE.Color('#ffb454');
+      x.material.emissiveIntensity = 1.1;
+    }
+  });
+  return o;
+};
+CABINS.forEach(([x, z, turn], i) => {
+  const o = night(house(['#c8574a', '#e8d6b0', '#6f93b8', '#d9a55a', '#b9c4cf'][i]));
+  o.position.set(x, 0, z);
+  o.rotation.y = turn;
+  const cap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.02, 6.75, 3.5, 4, 1)
+      .rotateY(Math.PI / 4)
+      .scale(1.05, 1, 0.9)
+      .translate(0, 7.55, 0),
+    std('#eef4ff', { flatShading: true }),
+  );
+  cap.castShadow = cap.receiveShadow = true;
+  o.add(cap);
+  village.add(o);
+});
+{
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const c = new THREE.Color();
+  const put = (o) => {
+    o.castShadow = o.receiveShadow = true;
+    o.frustumCulled = false;
+    return o;
+  };
+  const list = trees();
+  const pine = DOZEN.pine;
+  pine.updateMatrixWorld(true);
+  const size = new THREE.Box3().setFromObject(pine);
+  const tall = size.max.y - size.min.y;
+  pine.traverse((part) => {
+    if (!part.isMesh) return;
+    const o = put(new THREE.InstancedMesh(part.geometry, part.material, list.length));
+    list.forEach(([x, z, h], i) => {
+      m.compose(v(x, 0, z), q, v(1, 1, 1).multiplyScalar(h / tall)).multiply(part.matrixWorld);
+      o.setMatrixAt(i, m);
+    });
+    village.add(o);
+  });
+  const blocks = town();
+  const walls = block();
+  const o = put(new THREE.InstancedMesh(walls.geometry, walls.material, blocks.length));
+  blocks.forEach(([x, z, w, d, h, tint], i) => {
+    o.setMatrixAt(i, m.compose(v(x, 0, z), q, v(w, h, d)));
+    o.setColorAt(i, c.set(TINT[tint]).multiplyScalar(0.5));
+  });
+  towers.add(o);
+  const high = empire();
+  high.position.set(TOWER[0], 0, TOWER[1]);
+  high.rotation.y = 0.35;
+  towers.add(high);
+  const tower = night(church());
+  tower.position.set(64, 0, -78);
+  tower.rotation.y = -0.6;
+  village.add(tower);
+}
+scene.add(village, towers);
+
+// ---- The cat with its sparkler, in its own units.
+const cat = sittingCat(SECONDS);
+const her = new THREE.Group();
+her.add(cat.holder);
+const steel = std('#8d939c', { metalness: 1, roughness: 0.35 });
+const burnt = std('#6a625a', { roughness: 0.95 });
+// Burnt powder is full of lumps, and it glows only where it still burns.
+const crust = (m) => {
+  m.onBeforeCompile = (s) => {
+    s.vertexShader = s.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vC;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvC=position*90.;');
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vC; float lump; ${SKY}`)
+      .replace(
+        '#include <color_fragment>',
+        '#include <color_fragment>\nlump=fbm(vC.xy+vC.z*.7)*.6+fbm(vC.zy*2.3+5.)*.4; diffuseColor.rgb*=.35+1.3*lump;',
+      )
+      .replace(
+        '#include <emissivemap_fragment>',
+        'totalEmissiveRadiance*=pow(smoothstep(.25,.75,lump),1.5)*vec3(1.,.55+.6*lump,1.);',
+      );
+  };
+  return m;
+};
+const ember = std('#2a1208', { roughness: 1, emissive: '#ff5a14', emissiveIntensity: 1 });
+{
+  crust(burnt);
+  crust(ember);
+  const [a, b] = [v(...HAND), v(...TIP)];
+  const way = b.clone().sub(a);
+  const long = way.length();
+  way.normalize();
+  const rod = (r, from2, to, m) => {
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, to - from2, 20), m);
+    o.position.copy(a).addScaledVector(way, (from2 + to) / 2);
+    o.quaternion.setFromUnitVectors(v(0, 1, 0), way);
+    o.castShadow = o.receiveShadow = true;
+    her.add(o);
+  };
+  rod(0.011, -0.4, long * 0.45, steel);
+  rod(0.019, long * 0.42, long - 0.09, burnt);
+  rod(0.019, long - 0.09, long - 0.04, ember);
+  const end = new THREE.Mesh(new THREE.SphereGeometry(0.019, 32, 20), ember);
+  end.position.copy(a).addScaledVector(way, long - 0.04);
+  her.add(end);
+}
+const fizz = sparkler();
+scene.add(her, fizz.group);
+
+const party = festival(crowd());
+scene.add(party);
+const shells = BURSTS.slice(1, -1).map((b) => {
+  const f = firework(b.k);
+  const r = rocket();
+  scene.add(f.group, r);
+  return { ...b, ...f, rocket: r };
+});
+
+const SAMPLES = 24;
+let turn = 0;
+function place(t) {
+  const w = width(t);
+  const eye = look(t);
+  const big = bigger(t);
+  const late = t > SECONDS / 2;
+  const k = VIEW / w;
+  const put = (o, [x, y, z], scale) => {
+    o.position.set((x - eye[0]) * k, (y - eye[1]) * k, (z - eye[2]) * k);
+    o.scale.setScalar(scale * k);
+  };
+  uniforms.air.value = clamp(air(t));
+  here.lay(w, eye);
+  here.mesh.visible = w < 4e9;
+  there.mesh.visible = t > SECONDS - 2.2;
+  if (there.mesh.visible) there.lay(big.w, big.look);
+  put(halo, [0, -EARTH, 0], EARTH);
+  halo.visible = w > 2e5;
+  // The cat: small in our world, and as big as the universe in the other one.
+  const mine = late ? big : { w, look: eye };
+  const own = VIEW / mine.w;
+  const T = late ? t - SECONDS : t;
+  // The bigger world has the same trees and houses. They fade in: every picture is made of many, and they are in some of them.
+  turn = (turn + 11) % SAMPLES;
+  for (const o of [village, towers]) {
+    const seen = late
+      ? smooth(SECONDS - 1.15, SECONDS - 0.3, t) ** 2
+      : 1 - (o === village ? smooth(900, 2500, w) : smooth(3500, 9000, w));
+    o.position.set(-mine.look[0] * own, -mine.look[1] * own, -mine.look[2] * own);
+    o.scale.setScalar(own);
+    o.visible = (turn + 0.5) / SAMPLES < seen;
+  }
+  her.visible = late ? t > SECONDS - 3 : w < 400;
+  her.scale.setScalar(CAT * own);
+  her.position.set(-mine.look[0] * own, -mine.look[1] * own, -mine.look[2] * own);
+  fizz.group.position.set(...tip.map((x, i) => (x - mine.look[i]) * own));
+  fizz.group.scale.setScalar(own);
+  const power = late ? smooth(BURSTS[9].at - 0.12, BURSTS[9].at + 0.3, t) : 1 - smooth(3, 3.6, t);
+  const core = late ? smooth(SECONDS - 1.05, SECONDS - 0.35, t) : power;
+  fizz.show(t, power, core);
+  ember.emissiveIntensity = 1.6 + 0.5 * Math.sin((t * TAU * 61) / SECONDS);
+  const flicker =
+    0.85 + 0.15 * Math.sin((t * TAU * 160) / SECONDS) * Math.sin((t * TAU * 97) / SECONDS);
+  spark.position.copy(fizz.group.position);
+  spark.intensity = 0.9 * flicker * (late ? core : power) * (CAT * own) ** 2 * 1.1;
+
+  // What she sees: the spark, then up, up, up.
+  const up = late ? 0 : during(T, 0.62, 0.78, 2.6, 3.2);
+  cat.pose({
+    at: [HAND[0], HAND[1], HAND[2] - 0.02],
+    press: 0.35,
+    look: [lerp(0.36, 0.1, up), lerp(0.14, 0.34, up)],
+    tilt: 0.06 * Math.sin((t / SECONDS) * TAU * 3) + 0.05,
+    lid: lerp(0.2, 0.02, up),
+    bob: -0.05 * during(T, 0.67, 0.72, 0.78, 1),
+    t,
+  });
+
+  put(party, [0, 0, 0], 1);
+  party.show(t);
+  party.visible = t > 2 && t < 11.3;
+
+  // Fireworks.
+  let strong = 0;
+  burst.color.set(0, 0, 0);
+  for (const s of shells) {
+    const a = t - s.at;
+    put(
+      s.group,
+      [s.k === 8 ? 0 : 0.04 * s.size, s.high, s.k === 8 ? 0 : -0.1 * s.size],
+      s.size / 2,
+    );
+    s.show(a);
+    const f = flash(a);
+    burst.color.add(s.tint.clone().lerp(new THREE.Color('#fff'), 0.35).multiplyScalar(f));
+    strong = Math.max(strong, f);
+    put(s.rocket, [0.04 * s.size, 0, -0.1 * s.size], s.high);
+    // One from the left, one from the right.
+    if (s.k % 2) s.rocket.scale.x *= -1;
+    s.rocket.show(s.k === 8 ? 0 : 1 + a / CLIMB);
+  }
+  burst.intensity = lerp(2.6, 1.3, smooth(1500, 12000, w));
+  uniforms.lit.value.copy(burst.color);
+  // The bigger the place, the darker its night: then the lamps can be seen.
+  const dim = 1 - 0.6 * during(t, 3.9, 4.9, 9, 10);
+  moon.intensity = lerp(0.75, 1.1, 1 - uniforms.air.value) * dim;
+  scene.environmentIntensity = 0.42 * dim;
+
+  const away = VIEW * 2.35;
+  const c = v(0, -0.12 * VIEW, away);
+  uniforms.still.value.lookAt(c, v(), v(0, 1, 0)).invert();
+  // A small shake with every bang.
+  const shake = strong ** 3 * 0.05;
+  const target = v(Math.sin(t * 91) * shake, Math.cos(t * 83) * shake, 0);
+  return {
+    from: c,
+    look: target,
+    focus: v(0, 0, 0.3),
+    fov: (2 * Math.atan(H / W / 2 / 2.35) * 180) / Math.PI,
+    open: 0.05 * (1 - smooth(1.5, 4, t) + smooth(SECONDS - 1, SECONDS - 0.2, t)),
+  };
+}
+const drawAll = lens({
+  renderer,
+  scene,
+  W,
+  H,
+  SECONDS: LENGTH,
+  SAMPLES,
+  lights,
+  place: (t) => place(clock(t)),
+  near: 0.5,
+  far: 200000,
+  soft: 0.5,
+});
+const canvas = document.createElement('canvas');
+canvas.width = W;
+canvas.height = H;
+document.body.append(canvas);
+const g = canvas.getContext('2d');
+function text(words, x, y, size, fill, pop = 0) {
+  g.save();
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.font = `900 ${size}px "Arial Black", Arial`;
+  g.translate(x, y);
+  const fit = Math.min(1 + pop, 1010 / g.measureText(words).width);
+  g.scale(fit, fit);
+  g.lineWidth = size * 0.17;
+  g.strokeStyle = '#0d1330';
+  g.strokeText(words, 0, 0);
+  g.fillStyle = fill;
+  g.fillText(words, 0, 0);
+  g.restore();
+}
+function picture(time) {
+  drawAll(time);
+  const t = clock(time);
+  g.drawImage(renderer.domElement, 0, 0);
+  text('EVERY FIREWORK IS', W / 2, 178, 68, '#ffffff');
+  text('10× BIGGER', W / 2, 262, 92, '#ffd23c');
+  text(label(t), W / 2, 1520, 140, '#ffffff', popped(t));
+}
+
+window.seconds = LENGTH;
+window.piece = 240;
+window.still = (t) => {
+  picture(t);
+  return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
+};
+window.thumbnail = () => window.still(4);
+recorder(canvas, picture);
+window.ready = true;

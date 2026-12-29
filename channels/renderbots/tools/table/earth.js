@@ -1,7 +1,7 @@
 /** A map of the world drawn by hand from rough coastlines: longitude, latitude. */
 import * as THREE from 'three';
 
-const LAND = [
+export const LAND = [
   // North America, Central America
   [
     -168, 66, -156, 71, -128, 70, -110, 68, -95, 72, -82, 70, -80, 64, -93, 60, -92, 57, -82, 55,

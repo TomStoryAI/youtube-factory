@@ -1,0 +1,538 @@
+[
+ {
+  "file": "chatgpt-1.json",
+  "bricks": [
+   [
+    -12,
+    10,
+    "up"
+   ],
+   [
+    -12,
+    30,
+    "up"
+   ],
+   [
+    -12,
+    50,
+    "up"
+   ],
+   [
+    -12,
+    70,
+    "up"
+   ],
+   [
+    12,
+    10,
+    "up"
+   ],
+   [
+    12,
+    30,
+    "up"
+   ],
+   [
+    12,
+    50,
+    "up"
+   ],
+   [
+    12,
+    70,
+    "up"
+   ],
+   [
+    0,
+    85,
+    "flat"
+   ]
+  ],
+  "faults": [],
+  "held": 8,
+  "moved": 0.0081,
+  "best": true,
+  "rounds": [
+   {
+    "name": "yarn",
+    "newtons": 2,
+    "x": 0.1084,
+    "lost": false
+   },
+   {
+    "name": "mug",
+    "newtons": 2,
+    "x": 0.0923,
+    "lost": false
+   },
+   {
+    "name": "cactus",
+    "newtons": 2,
+    "x": 0.0762,
+    "lost": false
+   },
+   {
+    "name": "melon",
+    "newtons": 2,
+    "x": 0.059,
+    "lost": false
+   },
+   {
+    "name": "tv",
+    "newtons": 2,
+    "x": 0.0419,
+    "lost": false
+   },
+   {
+    "name": "anvil",
+    "newtons": 2,
+    "x": 0.0252,
+    "lost": false
+   },
+   {
+    "name": "washer",
+    "newtons": 2,
+    "x": 0.0086,
+    "lost": false
+   },
+   {
+    "name": "piano",
+    "newtons": 2,
+    "x": -0.0081,
+    "lost": false
+   }
+  ]
+ },
+ {
+  "file": "chatgpt-2.json",
+  "bricks": [
+   [
+    -12,
+    10,
+    "up"
+   ],
+   [
+    12,
+    10,
+    "up"
+   ],
+   [
+    0,
+    25,
+    "flat"
+   ]
+  ],
+  "faults": [],
+  "held": 8,
+  "moved": 0.0081,
+  "rounds": [
+   {
+    "name": "yarn",
+    "newtons": 2,
+    "x": 0.1084,
+    "lost": false
+   },
+   {
+    "name": "mug",
+    "newtons": 2,
+    "x": 0.0923,
+    "lost": false
+   },
+   {
+    "name": "cactus",
+    "newtons": 2,
+    "x": 0.0762,
+    "lost": false
+   },
+   {
+    "name": "melon",
+    "newtons": 2,
+    "x": 0.059,
+    "lost": false
+   },
+   {
+    "name": "tv",
+    "newtons": 2,
+    "x": 0.0419,
+    "lost": false
+   },
+   {
+    "name": "anvil",
+    "newtons": 2,
+    "x": 0.0252,
+    "lost": false
+   },
+   {
+    "name": "washer",
+    "newtons": 2,
+    "x": 0.0086,
+    "lost": false
+   },
+   {
+    "name": "piano",
+    "newtons": 2,
+    "x": -0.0081,
+    "lost": false
+   }
+  ]
+ },
+ {
+  "file": "chatgpt-3.json",
+  "bricks": [
+   [
+    -15,
+    10,
+    "up"
+   ],
+   [
+    -15,
+    30,
+    "up"
+   ],
+   [
+    15,
+    10,
+    "up"
+   ],
+   [
+    15,
+    30,
+    "up"
+   ],
+   [
+    0,
+    45,
+    "flat"
+   ],
+   [
+    -25,
+    10,
+    "up"
+   ],
+   [
+    25,
+    10,
+    "up"
+   ],
+   [
+    -25,
+    30,
+    "up"
+   ],
+   [
+    25,
+    30,
+    "up"
+   ],
+   [
+    0,
+    55,
+    "flat"
+   ]
+  ],
+  "faults": [],
+  "held": 3,
+  "moved": 190.8818,
+  "rounds": [
+   {
+    "name": "yarn",
+    "newtons": 2,
+    "x": 0.1084,
+    "lost": false
+   },
+   {
+    "name": "mug",
+    "newtons": 2,
+    "x": 0.0923,
+    "lost": false
+   },
+   {
+    "name": "cactus",
+    "newtons": 2,
+    "x": 0.0762,
+    "lost": false
+   },
+   {
+    "name": "melon",
+    "newtons": 942,
+    "x": -20.7198,
+    "lost": true
+   },
+   {
+    "name": "piano",
+    "newtons": 2919,
+    "x": -190.8818,
+    "lost": true
+   }
+  ]
+ },
+ {
+  "file": "gemini-1.json",
+  "bricks": [
+   [
+    -25,
+    10,
+    "up"
+   ],
+   [
+    -15,
+    10,
+    "up"
+   ],
+   [
+    15,
+    10,
+    "up"
+   ],
+   [
+    25,
+    10,
+    "up"
+   ],
+   [
+    -20,
+    25,
+    "flat"
+   ],
+   [
+    0,
+    25,
+    "flat"
+   ],
+   [
+    20,
+    25,
+    "flat"
+   ],
+   [
+    -20,
+    40,
+    "up"
+   ],
+   [
+    15,
+    40,
+    "up"
+   ],
+   [
+    0,
+    55,
+    "flat"
+   ]
+  ],
+  "faults": [],
+  "held": 3,
+  "moved": 0.029,
+  "rounds": [
+   {
+    "name": "yarn",
+    "newtons": 2,
+    "x": 0.1084,
+    "lost": false
+   },
+   {
+    "name": "mug",
+    "newtons": 2,
+    "x": 0.0923,
+    "lost": false
+   },
+   {
+    "name": "cactus",
+    "newtons": 2,
+    "x": 0.0762,
+    "lost": false
+   },
+   {
+    "name": "melon",
+    "newtons": 514,
+    "x": -0.4278,
+    "lost": true
+   },
+   {
+    "name": "piano",
+    "newtons": 31802,
+    "x": -0.029,
+    "lost": true
+   }
+  ]
+ },
+ {
+  "file": "gemini-2.json",
+  "bricks": [
+   [
+    -25,
+    10,
+    "up"
+   ],
+   [
+    -15,
+    10,
+    "up"
+   ],
+   [
+    15,
+    10,
+    "up"
+   ],
+   [
+    25,
+    10,
+    "up"
+   ],
+   [
+    -20,
+    25,
+    "flat"
+   ],
+   [
+    0,
+    25,
+    "flat"
+   ],
+   [
+    20,
+    25,
+    "flat"
+   ],
+   [
+    -10,
+    35,
+    "flat"
+   ],
+   [
+    10,
+    35,
+    "flat"
+   ],
+   [
+    0,
+    45,
+    "flat"
+   ]
+  ],
+  "faults": [],
+  "held": 7,
+  "moved": 0.002,
+  "best": true,
+  "rounds": [
+   {
+    "name": "yarn",
+    "newtons": 2,
+    "x": 0.1084,
+    "lost": false
+   },
+   {
+    "name": "mug",
+    "newtons": 2,
+    "x": 0.0923,
+    "lost": false
+   },
+   {
+    "name": "cactus",
+    "newtons": 2,
+    "x": 0.0762,
+    "lost": false
+   },
+   {
+    "name": "melon",
+    "newtons": 2,
+    "x": 0.059,
+    "lost": false
+   },
+   {
+    "name": "tv",
+    "newtons": 2,
+    "x": 0.0419,
+    "lost": false
+   },
+   {
+    "name": "anvil",
+    "newtons": 2,
+    "x": 0.0252,
+    "lost": false
+   },
+   {
+    "name": "washer",
+    "newtons": 118,
+    "x": 0.1073,
+    "lost": false
+   },
+   {
+    "name": "piano",
+    "newtons": 5482,
+    "x": -0.002,
+    "lost": true
+   }
+  ]
+ },
+ {
+  "file": "gemini-3.json",
+  "bricks": [
+   [
+    -25,
+    5,
+    "flat"
+   ],
+   [
+    -15,
+    5,
+    "flat"
+   ],
+   [
+    -25,
+    15,
+    "flat"
+   ],
+   [
+    -15,
+    15,
+    "flat"
+   ],
+   [
+    15,
+    5,
+    "flat"
+   ],
+   [
+    25,
+    5,
+    "flat"
+   ],
+   [
+    15,
+    15,
+    "flat"
+   ],
+   [
+    25,
+    15,
+    "flat"
+   ],
+   [
+    -5,
+    25,
+    "flat"
+   ],
+   [
+    15,
+    25,
+    "flat"
+   ]
+  ],
+  "faults": [
+   "brick 1 is out of bounds",
+   "brick 2 overlaps the egg",
+   "brick 2 overlaps brick 1",
+   "brick 3 is out of bounds",
+   "brick 4 overlaps the egg",
+   "brick 4 overlaps brick 3",
+   "brick 5 overlaps the egg",
+   "brick 6 is out of bounds",
+   "brick 6 overlaps brick 5",
+   "brick 7 overlaps the egg",
+   "brick 8 is out of bounds",
+   "brick 8 overlaps brick 7"
+  ],
+  "held": -1
+ }
+]

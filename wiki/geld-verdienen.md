@@ -73,6 +73,11 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   nicht: Vor dem Glauben prüfen, ob ein Berater den Film wirklich gesehen hat.
 - **Geschmack des Menschen:** Ton weich statt laut, lieber mehr Stufen in einer Steigerung, Körperteile müssen echt aussehen (Arme!),
   Bewegungen in natürlicher Richtung. Einen Schnitt zeigen, bevor er öffentlich wird, wenn er da ist.
+- **Was der Rat an fertigen Filmen findet, sind fast immer Längen und Unlesbares**, nicht Ideen (29.12.2026, Folgen 024 bis 027): Ein Rückspulen
+  von 0,5 s sah niemand, ein Beweis „nichts verbiegt sich“ langweilte, die Mitte wiederholte sich. Darum: Die Beschriftung kommt, bevor es
+  passiert, nicht danach; in jeder Pause bewegt sich etwas; die Mitte läuft schneller als Anfang und Ende.
+- **Ganzer Film als Kontaktbogen** (vier Bilder je Sekunde) vor jeder Freigabe. So fiel in 027 ein Geisterbaum im Weltall auf, den kein
+  Einzelbild gezeigt hatte.
 - **Noch offen:** Ob die 3D-Filme länger gesehen werden als die flachen. Das zeigen erst die Zahlen zur Sehdauer.
 
 ## Nicht entmonetarisiert werden
@@ -82,6 +87,8 @@ Prüfer ablehnen. Nicht wegen KI, sondern wegen des Eindrucks von Massenware. Pr
 Videos, Titel und die Kanalbeschreibung.
 
 - **Ein Film je Tag und Kanal, höchstens.** Zwölf Uploads in 16 Stunden sehen nach Fließband aus. Ziel sind 3 bis 5 je Woche.
+  **Ausnahme vom 29.12.2026:** Auf Anweisung des Menschen drei Filme an einem Tag im Abstand von drei Stunden (`--second`). Das ist ein Test:
+  Nimmt einer dem anderen Views weg, steht das hier. Bis dahin gilt sonst die Regel.
 - **Jeder Film ein eigener Versuch** mit eigener Frage und eigenem Ausgang. YouTube erlaubt Serien mit festen Figuren, aber keine
   austauschbaren Filme. „Such dir eine Farbe oder ein Land aus“ endet deshalb ganz.
 - **Kein Automat für Likes und Antworten.** YouTube verbietet Interaktionen durch „automatic systems“. Der Kommentar-Helfer zählt nur

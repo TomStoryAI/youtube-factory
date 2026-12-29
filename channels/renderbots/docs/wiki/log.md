@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-29
+
+**Update** Folge 027 „Every Firework Is 10x Bigger“ ist fertig gebaut und wartet auf den 31.12. um 18 Uhr. Der Rat sah zwei Fassungen;
+danach kürzer, volle Mitte, hörbare Knalle auch ohne Bass. Bauweise: [Feuerwerk](/boom.md).
+
+**Release** 024 „One Tiny Snowball. It Came Back for the Cat.“ ist öffentlich: https://www.youtube.com/shorts/AvfCQqmqfio (oEmbed 200), dazu
+TikTok (https://www.tiktok.com/@clankerstudio/video/7724601364852083990) und Instagram (https://www.instagram.com/aiclankerstudio/reel/DhhYWArxkx2/).
+Der Mensch will heute drei Filme im Abstand von drei Stunden. Bauweise: [Schneeball](/snow.md).
+
 ## 2026-12-28
 
 **Release** 022 „5 Cat Taps. 50,000 km/h. One Tiny Paw.“ ist öffentlich: https://www.youtube.com/shorts/SVyFYj3q02w (oEmbed 200), Vorschaubild
