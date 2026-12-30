@@ -40,6 +40,7 @@ npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
 npm run animation      # animation engine per channel: table, or -- <channel> <engine> to change it
 npm run viral -- renderbots 034 go  # the film pipeline: does the next of 13 steps (skill: viral-film)
 npm run better -- renderbots  # are we getting better, and do our forecasts beat a guess
+npm run formula -- renderbots  # the number we optimise (stay x watched), what it promises, how far it holds
 npm run jury -- renderbots 034  # Gemini ranks two-second openings blind among films we have numbers for
 npm run lab -- renderbots   # which measured properties of our films go together with people staying
 npm run rivals -- renderbots  # films that ran far above their own channel's normal

@@ -2,6 +2,10 @@
 
 ## 2026-12-30
 
+**Creation** [Die Formel](/formel.md): Bleiben mal Gesehen sagt Aufrufe besser vorher als der Durchschnitt; blinde Tests brauchen vier Runden und 10 Punkte Abstand.
+
+**Ergebnis** [Film-Pipeline](/film-pipeline.md): zwei Tore vor 100.000 Aufrufen, ehrliche Chancen je Film, und was auf kleinen Kanälen durchbricht.
+
 **Update** [Film-Pipeline](/film-pipeline.md): Maßstab 100.000 Aufrufe je Short; Entwürfe eines Anfangs blind gegeneinander testen; die Jury fragt nach einer Absage erneut.
 
 **Ergebnis** [Film-Pipeline](/film-pipeline.md): Besserwerden ist nicht belegt. Neu: Vorhersage vor jeder Freigabe, `npm run better` und die blinde Jury vor dem Bau.

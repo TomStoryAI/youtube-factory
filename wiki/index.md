@@ -24,6 +24,7 @@ siehe [Factory-Lessons pflegen](lessons.md).
 ## Strategie
 
 * [Geld verdienen: Regeln, Weg und Kanäle](geld-verdienen.md) - Was das Partnerprogramm verlangt, warum lange Videos, welcher Kanal weiterläuft
+* [Die Formel, auf die wir hinarbeiten](formel.md) - Bleiben mal Gesehen, was das an Aufrufen verspricht, wie sicher es ist, Regeln für blinde Tests
 * [Film-Pipeline und Vermutungen](film-pipeline.md) - Ein Befehl für 13 Schritte, feste Marken, werden wir besser?, blinde Jury
 
 ## Hooks & Reichweite

@@ -30,5 +30,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Die Katze war immer der Boss](boss.md) - Folge 031: Zeitalter wechseln um eine stille Katze, der Knall ist der Schnitt
 * [Schlafende Katzen als Dominosteine](nap.md) - Folge 032: Reihe aus Katzen, Wiegenlied im Takt der Stöße, Schleife durch das Fell
 * [Popcorn spielt Grieg](pop.md) - Folge 033: ohne Katze, jeder Knall eine Note, Physik für 1.351 Stücke, leiser Anfang
+* [Die Katze und das Loch](door.md) - Folge 034: feste Katze durch zu kleine Löcher, Quetschung im Shader, Blick durch die offene Tür
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

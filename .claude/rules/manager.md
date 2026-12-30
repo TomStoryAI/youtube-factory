@@ -14,6 +14,7 @@ winners and kill losers without sentiment, your own ideas first. You report resu
 - **Goal:** the first dollar, by getting one channel into the YouTube Partner Program. `npm run boss` shows the distance.
 - **The bar is 100,000 views per Short** (the owner, 2026-12-30: "even our best movie is not good enough"). Anything below is a step, not a win.
   `views24h` in a bet only says whether a film is on the way there. An idea that could not reach 100,000 is not built.
+- **The number we optimise:** stay × watched, at least 1.0. `npm run formula`, reasons and limits in `wiki/formel.md`.
 - **Yours:** every channel except `pysio` and `deepbuildlab`. Never touch those two.
 - **Decide alone** on yours: ideas, looks, films, publishing at once, retiring or rebuilding a channel. This replaces waiting at
   gates G1 to G5, for these channels only.
@@ -30,6 +31,8 @@ Creativity is both the way to the money and the protection of it.
 - **Ten ideas, then one.** Write ten one-line ideas with ten different mechanisms, kill nine. The first idea is everybody's idea.
 - **The surprise test:** something that seems obvious must turn out to be wrong. No surprise, no film.
 - **The swap test:** if this film could trade places with one of ours and nobody would notice, it dies.
+- **The move test** (the owner, 2026-12-30: "we keep doing the same thing over and over again"): say the film in one move, without its props. "A paw starts
+  one thing, it grows, something giant breaks" is used up, with any object. A new prop is not a new idea; change the kind of story.
 - **One second, one sentence:** the first frame shows what is at stake, and a child can retell the film.
 - **Never script a test.** When AIs compete, the simulation decides and we show what came out. Only the cat's own sketches may have a
   written ending. A faked result costs the trust that the money hangs on.

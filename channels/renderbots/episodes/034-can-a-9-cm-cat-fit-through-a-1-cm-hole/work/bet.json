@@ -1,0 +1,25 @@
+{
+  "idea": "A solid cat squeezes through holes that are far too small, one after another, and refuses the one opening that is big enough: the open door",
+  "levers": [
+    "cat",
+    "lit-3d",
+    "one-shot",
+    "one-test",
+    "stubborn-hero",
+    "perfect-loop"
+  ],
+  "fresh": "Nothing starts, grows or breaks: one place, one body with constant volume, one question per hole, and the answer to the easiest one is no",
+  "views24h": 22000,
+  "theory": "one-test",
+  "forecast": 57,
+  "expected": {
+    "stay": 57,
+    "watched": 105,
+    "views": 3400,
+    "between": [
+      1500,
+      7500
+    ],
+    "from": "npm run formula, before the release; views when the film is a day old"
+  }
+}

@@ -47,12 +47,22 @@ Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und
 - **Sie findet Verlierer, keine Gewinner.** Ihr unteres Drittel hielt klar weniger Leute, oberes und mittleres Drittel gleich viele. Darum sperrt die Pipeline nur das untere Drittel, und zwar
   **bevor** der Film gebaut wird: `work/opening.mp4`, zwei Sekunden mit Ton.
 - **Vorbehalt:** Einige Filme kannte Gemini aus früheren Beratungen. Der saubere Test sind neue Filme; der erste Spruch über jeden zählt.
-- Mehrmals fragen bringt wenig: Beide Läufe sind sich sehr einig, der Fehler steckt im Urteil und nicht im Zufall.
+- Mehrmals fragen macht die Jury ruhiger, aber nicht klüger. Wie viele Runden ein Vergleich braucht: [Die Formel](/formel.md).
 - **Entwürfe gegeneinander:** Zwei Sekunden je Entwurf bauen, alle zusammen mit der jetzigen Fassung zeigen, die Regel für den Sieger **vorher** festlegen. Bei 027 kam derselbe Entwurf
   in drei Runden auf Platz eins. Der Vorsprung schwankte aber stark (8, 9 und 3 Plätze), und die dritte Runde war zu schwach zum Zählen (Rangverbindung 0,34).
 - Gemini lehnt manchmal ohne Zahl ab („I'm having a hard time“). Das sagt nichts über den Film; `jury` fragt bis zu dreimal.
 
 **Der Maßstab** (Mensch, 30.12.2026): 100.000 Aufrufe je Short. Der Rat schätzt jetzt für jede Idee die Chance darauf. Kein Film von uns war bisher dort.
+
+**Zwei Tore vor den 100.000** (30.12.2026, 519 Shorts fremder Kanäle unter 1.000 Abos, Flops mitgezählt, eher zu freundlich, weil die Kanäle über starke Filme gefunden wurden):
+
+- Die Filme häufen sich bei 1.000 bis 2.000 Aufrufen (27 %) und noch einmal bei 22.000 bis 46.000 (18 %). Über 22.000 kommen 26 %, über 46.000 noch 7 %, über 100.000 nur 2,5 %.
+  Wer über 22.000 kommt, schafft in 10 % der Fälle 100.000; auf Kanälen mit 1.000 bis 10.000 Abos in 33 %.
+- Likes je 1.000 Aufrufe sind bei steckengebliebenen und durchgebrochenen Filmen gleich (3,5 und 3,6). Sie erklären es nicht.
+- **Keine Idee hat 50 %.** Gemini, ChatGPT und der Manager kommen einzeln auf 5 bis 8 % für die beste. Ehrlich ist die Rechnung über viele **verschiedene** Filme: bei 5 % sind es 14 für eine
+  Chance von 50 %, bei 10 % sieben. Wer den Rat so lange fragt, bis er 50 % sagt, hat nur den Rat überredet.
+- **Was auf kleinen Kanälen durchbricht:** ein Ding, eine Prüfung, eine Frage, die man durch Zuschauen beantwortet, ohne Ortswechsel. Unsere Filme waren kleine Geschichten mit vielen Orten.
+- „Perfect fit“ sieht mit 49 % glänzend aus, aber alle Treffer gehören einem Kanal; ein kleiner schaffte bei sieben Versuchen keinen. Trefferquoten immer auch je Kanal zählen.
 
 **Von anderen lernen heißt messen, nicht nachbauen:** `rivals` sucht Filme weit über dem Normalwert des eigenen Kanals. Daraus nehmen wir die Frage, die Zuschauer hält, nie Bild, Figur oder Ablauf.
 Ein echter Vergleich zweier Anfänge an Fremden fehlt: YouTube testet nur Titel und Bilder langer Videos, Test-Reels bei Instagram brauchen je nach Quelle 200 bis 1.000 Follower.

@@ -1,0 +1,28 @@
+{
+  "taken": [
+    "The open door leads back into the tiny hole of the first picture, so the film is a circle (ChatGPT)",
+    "She stays a solid cat with shoulders and paws, no melting (both)",
+    "One locked shot, one object, one question (both)",
+    "First cut: the 2 cm hole looked like the 4 cm one, so smaller holes now keep her thin for longer and her behind swells more (Gemini)",
+    "First cut: second hole 0.3 s shorter, her look at us in the open door 0.3 s longer (Gemini)"
+  ],
+  "rejected": [
+    "10 to 18 seconds: the owner allows nothing below 20",
+    "Four split pictures at once: too small on a phone",
+    "The word liquid: crowded format",
+    "She passes through the wall and the ring: looked at in full size and measured, no point of her is wider than the hole inside the wall",
+    "Louder and brighter sound: the owner wants it soft",
+    "Second cut: no pause at the door, after the first cut was blamed for having none",
+    "ChatGPT did not see either cut (picture limit), so only one adviser judged the film"
+  ],
+  "idea": {
+    "at": "2026-12-30T12:18:56.891Z"
+  },
+  "film": {
+    "at": "2026-12-30T13:50:17.843Z",
+    "seen": [
+      "1fe71356b6ecfb69",
+      "9919012effa37737"
+    ]
+  }
+}

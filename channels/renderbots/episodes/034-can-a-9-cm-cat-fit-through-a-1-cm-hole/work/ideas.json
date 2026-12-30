@@ -1,0 +1,86 @@
+{
+  "ideas": [
+    {
+      "name": "Don't wake the baby",
+      "mechanism": "silence as the stake: a small house robot must catch every falling thing without a sound",
+      "first": "A plate is already falling next to a sleeping baby; a robot hand catches it one centimetre above the floor.",
+      "surprise": "The baby was awake all along: it throws the things for fun, and grins at us when the robot turns away.",
+      "like": "held breath, gentle comedy, very quiet sounds",
+      "stake": "The sleeping baby right beside the falling plate"
+    },
+    {
+      "name": "Can the goldfish reach the sea?",
+      "mechanism": "an escape story with one small hero and a goal, a new way of travelling in every scene",
+      "first": "A goldfish hangs in mid-air between his bowl and the kitchen sink.",
+      "surprise": "The sea is far too big for him: he comes home, and he has brought a whale.",
+      "like": "a character you root for",
+      "stake": "The fish has no water around him"
+    },
+    {
+      "name": "She is home in 20 seconds",
+      "mechanism": "order out of chaos: a wrecked room is put back together against the clock",
+      "first": "The room is already a ruin, the key turns in the lock, and a dog and a robot stare at the door.",
+      "surprise": "Everything is perfectly tidy when she comes in, only all of it stands on the ceiling.",
+      "like": "the opposite of destruction, a race",
+      "stake": "They will be caught as soon as the door opens"
+    },
+    {
+      "name": "Will the suitcase close?",
+      "mechanism": "perfect fitting: a whole flat folds and clicks into one small suitcase",
+      "first": "A piano folds flat like paper and clicks into a corner of a suitcase, while the train is already whistling.",
+      "surprise": "It closes. On the platform it opens by itself into the flat, and the traveller lives there now.",
+      "like": "satisfying packing sounds",
+      "stake": "The train is leaving and half the flat is still standing around"
+    },
+    {
+      "name": "What is it building?",
+      "mechanism": "a guessing game: robot arms assemble something, and every part changes what you think it is",
+      "first": "Two robot arms press a glowing eye into something big that is not finished.",
+      "surprise": "The terrifying machine is finished: it holds an umbrella over a snail.",
+      "like": "guess before the end",
+      "stake": "You do not know whether it is dangerous"
+    },
+    {
+      "name": "Which one is the robot?",
+      "mechanism": "spot the difference: ten cats look at you, one of them is a machine, and the clues come one by one",
+      "first": "Ten cats stare at you; one blinks a moment too late.",
+      "surprise": "Nine switch off. Only one was real, and it is the one everybody suspected.",
+      "like": "the viewer plays, watches again",
+      "stake": "One of them is not a cat, and it has seen you"
+    },
+    {
+      "name": "What your vacuum does at 3 a.m.",
+      "mechanism": "a secret life: an everyday thing behaves differently when nobody looks",
+      "first": "The light goes out, and the robot vacuum slowly opens two eyes.",
+      "surprise": "Every night it cleans the grave-quiet street for one old lamp post it is in love with, and is back before the alarm.",
+      "like": "a thing from your own home with a secret",
+      "stake": "It sneaks out of the front door"
+    },
+    {
+      "name": "His shadow has other plans",
+      "mechanism": "two layers: the shadow does the opposite of its owner",
+      "first": "A man stands still at a wall, and his shadow lifts his hat.",
+      "surprise": "The shadow was right: it pulls him aside a moment before the piano lands.",
+      "like": "magic you see at once",
+      "stake": "The shadow is walking away from him"
+    },
+    {
+      "name": "One room, five pairs of eyes",
+      "mechanism": "the same three seconds seen by a fly, a dog, a baby, a robot and a cat",
+      "first": "A slice of cake falls, and time stops one hand above the carpet.",
+      "surprise": "Only the cat sees who is really standing behind the camera.",
+      "like": "the same moment again and again, always different",
+      "stake": "The cake in the air"
+    },
+    {
+      "name": "Why won't she use the door?",
+      "mechanism": "one solid cat, one test: does she get through this hole? The holes get stranger, the shot never changes",
+      "first": "Half the cat already sticks out of a round hole that is far too small for her, and she looks at us.",
+      "surprise": "The last hole is a wide open door. She sits down in front of it, refuses, and squeezes through the tiny hole of the first picture again.",
+      "like": "cat truth, geometry, perfect loop",
+      "stake": "She is stuck, or is she?"
+    }
+  ],
+  "pick": "Why won't she use the door?",
+  "why": "Two debates with market numbers on 2026-12-30: Gemini, ChatGPT and the manager all put it first. Films that break out on tiny channels are one object, one test, one question; small cats in front of odd openings are the closest example. Honest odds for 100,000 views are 5 to 8 percent, for 22,000 views 30 to 42 percent; nobody defends 50. The suitcase fell to about 1 percent: it is a story, not a test. The cat stays solid, because liquid cats are a crowded format."
+}

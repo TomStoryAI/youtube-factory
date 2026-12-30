@@ -2,6 +2,10 @@
 
 ## 2026-12-30
 
+**Neu** Folge 034 [Die Katze und das Loch](/door.md): ganzer Film ohne Wan, auf die [Formel](https://github.com/TomStoryAI/youtube-factory/blob/main/wiki/formel.md) hin gebaut, Vorhersage vor der Veröffentlichung.
+
+**Neu** [Die Katze und das Loch](/door.md): drei Anfänge für Folge 034 gebaut, blinder Test vor dem Film.
+
 **Update** 027 [Jedes Feuerwerk ist 10-mal größer](/boom.md) hat einen neuen Anfang (Katze zündet eine Rakete vor der zehnmal so großen), 22 s lang; neu hochgeladen (GVaNNBm968A), die Fassung davor bleibt privat (jnMHSkcWvQQ).
 
 **Neu** Folge 033 [Popcorn spielt Grieg](/pop.md) gebaut und auf YouTube veröffentlicht (MXHU9kuCbz8), als Test des leisen Anfangs.

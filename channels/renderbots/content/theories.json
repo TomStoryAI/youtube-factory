@@ -62,5 +62,11 @@
         "final": false
       }
     ]
+  },
+  {
+    "id": "one-test",
+    "claim": "One object, one test, one question that watching answers, without any change of place, keeps more people than a story.",
+    "from": "Shorts of channels below 3,000 subscribers that passed 100,000 views, read on 2026-12-30: speed for a loop, softness from 0 to 100 %, gates that shut. Seen afterwards, so only a guess.",
+    "tests": []
   }
 ]

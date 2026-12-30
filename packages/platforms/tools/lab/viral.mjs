@@ -378,6 +378,7 @@ async function go(p, stage, state, second) {
     judgeAll(channel, root);
     must(npm(['lab', '--', channel, '--sheet']));
     must(npm(['better', '--', channel]));
+    must(npm(['formula', '--', channel]));
     must(npm(['loop']));
   } else if (stage === 'scout') {
     must(npm(['trends', '--', channel, '--days', '30', '--top', '25']));
