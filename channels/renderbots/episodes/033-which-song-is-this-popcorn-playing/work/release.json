@@ -5,5 +5,9 @@
   "title": "Which Song Is This Popcorn Playing? 🍿",
   "visibility": "public",
   "channelId": "UCVMo2gqfmk0GSqnB_TKU8YA",
-  "releasedAt": "2026-12-30T06:24:55.348Z"
+  "releasedAt": "2026-12-30T06:24:55.348Z",
+  "cover": {
+    "hash": "e972ecc7db8d56bc",
+    "at": "2026-12-30T06:35:46.577Z"
+  }
 }

@@ -73,11 +73,11 @@ export async function launchChrome({ port, profileDir, url = 'about:blank', head
   console.log(`[chrome] profile ${profileDir} | CDP ${cdpHttp(port)}`);
   const child = spawn(chrome, args, { detached: true, stdio: 'ignore' });
   child.unref();
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
     await sleep(500);
     if (await cdpAlive(port)) return { launched: true, port, profileDir };
   }
-  throw new Error(`Chrome did not open CDP port ${port} within 20 s`);
+  throw new Error(`Chrome did not open CDP port ${port} within 60 s`);
 }
 
 /** Connects Playwright to a running CDP Chrome and returns { browser, context }. */

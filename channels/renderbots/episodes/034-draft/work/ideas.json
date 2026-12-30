@@ -1,0 +1,86 @@
+{
+  "ideas": [
+    {
+      "name": "How many ducklings stop an elephant?",
+      "mechanism": "tug of war with real forces, one more helper each round",
+      "first": "An elephant already drags one tiny yellow duckling through the mud on a rope.",
+      "surprise": "Hundreds of ducklings lose, until they stop pulling and all sit down: friction wins, not strength.",
+      "like": "small beats giant",
+      "stake": "The duckling is about to be dragged into the mud"
+    },
+    {
+      "name": "Which song is this rain playing?",
+      "mechanism": "falling drops hit pots, and every hit is the next note",
+      "first": "One drop falls into a silent tin pot in a dark attic.",
+      "surprise": "The tune is the leak's plan: the last chord brings the bathtub through the ceiling.",
+      "like": "sequel of the popcorn film",
+      "stake": "Nothing yet: one drop"
+    },
+    {
+      "name": "Who broke the living room?",
+      "mechanism": "time runs backwards from the disaster to its cause",
+      "first": "A wrecked room, a vase already un-shattering towards the camera.",
+      "surprise": "Everything points to the dog; the cause is one snowflake through the open window.",
+      "like": "mystery told in reverse",
+      "stake": "The vase, but it is already broken"
+    },
+    {
+      "name": "Will it pop?",
+      "mechanism": "one soap bubble grows and swallows bigger things without bursting",
+      "first": "A fresh bubble touches the tip of a cactus and does not burst.",
+      "surprise": "It takes in a car, a tower and a storm, and bursts on a baby's giggle.",
+      "like": "fragile tension",
+      "stake": "The bubble at the cactus"
+    },
+    {
+      "name": "The shaken world",
+      "mechanism": "a snow globe in a snow globe: what happens inside happens outside",
+      "first": "A hand grips a snow globe, and the room around it already trembles.",
+      "surprise": "The hand that shakes our room belongs to the tiny figure inside.",
+      "like": "endless loop",
+      "stake": "The room of the person who shakes"
+    },
+    {
+      "name": "One more mouse",
+      "mechanism": "a lift with a weight limit and passengers that get lighter",
+      "first": "Lift doors are closing on a hippo, the needle stands one hair under the limit.",
+      "surprise": "The mouse is fine; the crumb it carries is too much.",
+      "like": "threshold",
+      "stake": "The hippo and the cable"
+    },
+    {
+      "name": "Through every floor",
+      "mechanism": "a bowling ball falls through an apartment house, every flat another small story",
+      "first": "A ceiling cracks right above a man's soup.",
+      "surprise": "Every neighbour uses the hole: at the end it is a slide.",
+      "like": "cross-section",
+      "stake": "The soup and the man under the crack"
+    },
+    {
+      "name": "Unzip the night",
+      "mechanism": "a zip in the landscape opens one world and shows the next",
+      "first": "A zip slider runs through the night sky, daylight falls out.",
+      "surprise": "The last zip opens the bag in which the first world was packed.",
+      "like": "transformation",
+      "stake": "Nothing: a zip"
+    },
+    {
+      "name": "What tips the tower?",
+      "mechanism": "balance: ever heavier things are stacked on one egg",
+      "first": "The cat already has her paw on the one egg that carries a chair, a piano, a car and an elephant.",
+      "surprise": "She pulls the egg out and nothing falls. She puts it back, proud, and it hatches: the chick takes one step.",
+      "like": "stacking",
+      "stake": "Everything stands on one egg, and she is pulling at it"
+    },
+    {
+      "name": "The longest marble run fits in a teacup",
+      "mechanism": "every curve of the run is half as big as the one before",
+      "first": "A marble the size of a house rolls straight at a village.",
+      "surprise": "It shrinks with the track and lands as sugar in the cup of the person who watched it.",
+      "like": "shrinking chain",
+      "stake": "The village in front of the marble"
+    }
+  ],
+  "pick": "What tips the tower?",
+  "why": "Our five best 3D films all open with a paw on one thing whose damage you can guess; the popcorn film opened without anybody and without a stake and lost its test. ChatGPT put the tower second of ten because an egg under a piano is a contradiction you see at once. The rain film is a relative of a loser, and in the lift the stake is a needle that has to be read."
+}

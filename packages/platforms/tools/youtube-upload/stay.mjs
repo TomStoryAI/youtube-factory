@@ -51,10 +51,10 @@ async function main() {
   if (!/^[a-z0-9-]+$/.test(channel ?? ''))
     throw new Error('usage: npm run stay -- <channel> [episode …]');
   const root = join(ROOT, 'channels', channel);
-  const { cdpAlive, cdpHttp } = await import('../channel/browser.mjs');
+  const { cdpHttp, launchChrome } = await import('../channel/browser.mjs');
   const port = 9233;
   if (channel !== 'renderbots') throw new Error('only renderbots is signed in to Studio here');
-  if (!(await cdpAlive(port))) throw new Error(`the Chrome of ${channel} is not running`);
+  await launchChrome({ port, profileDir: join(ROOT, '.chrome-profiles', channel) });
   const { chromium } = await import('playwright-core');
   const context = (await chromium.connectOverCDP(cdpHttp(port))).contexts()[0];
   const films = released(root, wanted);

@@ -16,7 +16,14 @@ const t = (...results) => ({
   id: 'x',
   tests: results.map((result, i) => ({ episode: String(i), result, final: true })),
 });
-const idea = (n) => ({ name: `n${n}`, mechanism: `m${n}`, first: 'a', surprise: 'b', like: 'c' });
+const idea = (n) => ({
+  name: `n${n}`,
+  mechanism: `m${n}`,
+  first: 'a',
+  stake: 's',
+  surprise: 'b',
+  like: 'c',
+});
 
 describe('theories', () => {
   it('are judged by marks that were fixed before', () => {
@@ -50,6 +57,9 @@ describe('gates', () => {
       'two ideas share a mechanism',
     );
     expect(ideaFaults({ ideas: ideas.slice(3) })[0]).toMatch('ten ideas');
+    expect(ideaFaults({ ideas: [...ideas.slice(1), { ...idea(0), stake: '' }] })).toEqual([
+      'idea 10 has no "stake"',
+    ]);
     expect(pickFaults({ ideas, pick: 'n3', why: 'x'.repeat(40) })).toEqual([]);
     expect(pickFaults({ ideas, pick: 'no', why: '' })).toHaveLength(1);
   });

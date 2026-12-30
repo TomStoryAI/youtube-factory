@@ -178,7 +178,7 @@ export function look(p) {
   put(
     'idea',
     bet && !ideas ? [] : ideaFaults(ideas),
-    `write ${file('ideas.json')}: { "ideas": [10 × { name, mechanism, first, surprise, like }] }`,
+    `write ${file('ideas.json')}: { "ideas": [10 × { name, mechanism, first, stake, surprise, like }] }`,
   );
   put(
     'pick',
@@ -267,7 +267,7 @@ FILMS THAT RAN FAR ABOVE THEIR OWN CHANNEL'S NORMAL IN THE LAST 90 DAYS (public 
 ${market.map((f) => `- ${Math.round(f.times)}x, ${f.views} views, ${f.seconds} s: ${f.title.replace(/#\S+/g, '').trim().slice(0, 90)}`).join('\n')}
 
 IDEAS:
-${ideas.map((i, n) => `${n + 1}) ${i.name}. Mechanism: ${i.mechanism}. First second: ${i.first} Surprise: ${i.surprise}`).join('\n')}
+${ideas.map((i, n) => `${n + 1}) ${i.name}. Mechanism: ${i.mechanism}. First second: ${i.first} At stake in the first picture: ${i.stake} Surprise: ${i.surprise}`).join('\n')}
 
 Answer in this order, at most 350 words:
 1. The best three, each with honest odds in percent for: ${HOLDS} % stay, more than 5,000 views, more than 40,000 views.
@@ -364,7 +364,7 @@ async function go(p, stage, state, second) {
   if (stage === 'learn') {
     must(npm(['stay', '--', channel]));
     judgeAll(channel, root);
-    must(npm(['lab', '--', channel]));
+    must(npm(['lab', '--', channel, '--sheet']));
     must(npm(['loop']));
   } else if (stage === 'scout') {
     must(npm(['trends', '--', channel, '--days', '30', '--top', '25']));

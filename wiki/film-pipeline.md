@@ -12,7 +12,7 @@ sources:
     resource: repo:packages/platforms/tools/lab/rules.mjs
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T06:27:02Z"
+  at: "2026-12-30T09:14:44Z"
 status: draft
 ---
 
@@ -36,11 +36,23 @@ jedem Film einen sauberen Test.
 `npm run lab -- renderbots` misst jeden Film (Ton, Bild, Bewegung, Schnitte) und vergleicht mit der Bleibequote. 17 Filme, 22 Eigenschaften.
 
 - **Ton ist die stärkste Spur, aber nicht bewiesen:** Filme, die leise anfangen und dann wachsen, hielten mehr Leute. Eine so starke Verbindung findet man unter 22
-  Eigenschaften auch bei reinem Zufall in etwa drei von zehn Fällen. Darum testet Folge 033 genau das.
+  Eigenschaften auch bei reinem Zufall in etwa drei von zehn Fällen. Darum testete Folge 033 genau das (Ergebnis unten).
 - **Schwächere Spuren:** ein ruhiges, helles erstes Bild.
 - **Ohne Verbindung:** Bewegung in der ersten Sekunde, Farbe, Zahl der Schnitte, Tonhöhe. Unser zweitbester Film bewegt sich am Anfang kaum. Darum ist Bewegung in der Messung nur
   ein Hinweis und keine Sperre.
 - **Unser Lautmachen hat die Spannung eingeebnet:** `loudnorm` hebt leise Stellen an. Mit `finish(out, loud, { range: true })` bleibt der Unterschied erhalten.
+
+## Ergebnis der ersten Folge aus der Pipeline
+
+033 (Popcorn, leiser Anfang) liegt nach gut zwei Stunden klar unter der unteren Marke. Das Urteil folgt nach 24 Stunden, die Richtung ist deutlich.
+
+- **Ton allein hält niemanden.** Mit 033 wird die Spur „leise anfangen, dann wachsen“ schwächer. Sie bleibt ein Mittel, ist aber kein Grund für einen Film.
+- **Der eigentliche Fehler: kein Einsatz im ersten Bild.** 033 zeigt ein Korn auf grauem Grund; dass ein Haus auf dem Spiel steht, sieht man nach 13 Sekunden. Unsere eigene Regel war
+  bekannt, aber nichts sperrte den Verstoß. Jetzt braucht jede Idee ein Feld `stake`: Wer kann im ersten Bild was verlieren?
+- **Die Berater lagen richtig.** Beide gaben dem Film wenig Chancen und nannten Sekunde zwei als Ausstieg. Ich habe nur die Pfanne heller gemacht. Sagen beide „kein Grund zu
+  bleiben“, ist die Idee das Problem und nicht das Licht.
+- **Erste Bilder nebeneinander legen:** `npm run lab -- renderbots --sheet`, bester Film links. Bei den fünf besten 3D-Filmen liegt im ersten Bild schon eine Pfote an einem Ding, und man ahnt den
+  Schaden. Das ist im Nachhinein gesehen, also nur eine Vermutung (`culprit-first`), und 022, 028 und 029 sprechen eher dagegen. Test ist Folge 034.
 
 ## Was der Markt zeigt
 

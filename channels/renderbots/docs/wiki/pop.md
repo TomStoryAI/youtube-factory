@@ -12,13 +12,14 @@ sources:
     resource: repo:channels/renderbots/tools/pop/bake.mjs
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T06:27:02Z"
+  at: "2026-12-30T09:14:44Z"
 status: draft
 ---
 
 # Popcorn spielt Grieg
 
-Folge 033, die erste ohne Katze. Die Melodie ist „In der Halle des Bergkönigs“ von 1875 und gemeinfrei. Getestet wird der [leise Anfang](../../../../wiki/film-pipeline.md).
+Folge 033, die erste ohne Katze. Die Melodie ist „In der Halle des Bergkönigs“ von 1875 und gemeinfrei. Getestet wird der [leise Anfang](../../../../wiki/film-pipeline.md); die erste
+Messung sagt: durchgefallen. Technik übernehmen, den Einstieg nicht: Im ersten Bild steht nichts auf dem Spiel.
 
 - **Die Noten sind die Uhr:** Bild, Physik und Ton lesen dieselbe Liste in `model.mjs`. Jeder Knall ist eine Note, das Haus schwillt mit jeder Note der letzten Strophe.
 - **Knall mit Körper:** vorn ein Knacken von wenigen Tausendstelsekunden, dahinter ein gestimmter Ton. Die ersten Noten haben eine Oktave darunter, sonst klingen sie dünn.

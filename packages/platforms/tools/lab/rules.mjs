@@ -37,13 +37,16 @@ export function noteTest(theory, episode, verdict) {
   return true;
 }
 
-/** Ten ideas with ten mechanisms, then one. Says what is missing. */
+/**
+ * Ten ideas with ten mechanisms, then one. Says what is missing.
+ * "stake": who can lose what, visible in the very first picture. Film 033 showed its stake after 13 seconds and lost.
+ */
 export function ideaFaults(sheet) {
   const bad = [];
   const ideas = sheet?.ideas ?? [];
   if (ideas.length < 10) bad.push(`ten ideas, not ${ideas.length}`);
   for (const [i, idea] of ideas.entries())
-    for (const key of ['name', 'mechanism', 'first', 'surprise', 'like'])
+    for (const key of ['name', 'mechanism', 'first', 'stake', 'surprise', 'like'])
       if (!String(idea[key] ?? '').trim()) bad.push(`idea ${i + 1} has no "${key}"`);
   const kinds = ideas.map((i) => String(i.mechanism).trim().toLowerCase());
   if (new Set(kinds).size < kinds.length) bad.push('two ideas share a mechanism');

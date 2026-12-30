@@ -61,7 +61,7 @@ describe('the pipeline', () => {
   });
   it('asks the same question for the same facts', () => {
     const facts = {
-      ideas: [{ name: 'n', mechanism: 'm', first: 'f', surprise: 's' }],
+      ideas: [{ name: 'n', mechanism: 'm', first: 'f', stake: 'z', surprise: 's' }],
       theories: [{ claim: 'c', tests: [] }],
       market: [{ times: 12.3, views: 5, seconds: 20, title: 'A film #tag' }],
     };

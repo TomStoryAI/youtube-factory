@@ -9,6 +9,7 @@
  * `alone`, and `among all`, which counts how often shuffled films give ANY property such a strong pattern.
  * Only `among all` below 5 % is a finding; everything else is a hint for the next bet.
  */
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -132,10 +133,31 @@ export async function films(channel) {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** The first picture and the ones after 0.4 and 1 second of every film, best film left: what numbers cannot hold. */
+function firstPictures(channel, sorted) {
+  const out = join(CACHE, 'first.jpg');
+  const inputs = sorted.flatMap((f) => [
+    '-t',
+    '1.2',
+    '-i',
+    join(ROOT, 'channels', channel, 'episodes', f.name, 'final.mp4'),
+  ]);
+  const cells = sorted.map(
+    (_, i) => `[${i}:v]select='eq(n,0)+eq(n,24)+eq(n,60)',scale=150:267,setsar=1,tile=1x3[c${i}]`,
+  );
+  const row = `${sorted.map((_, i) => `[c${i}]`).join('')}hstack=inputs=${sorted.length}`;
+  const { status } = spawnSync('ffmpeg', [
+    ...['-v', 'error', '-nostdin', '-y', ...inputs],
+    ...['-filter_complex', [...cells, row].join(';'), '-frames:v', '1', out],
+  ]);
+  if (status !== 0) throw new Error('no sheet of the first pictures');
+  console.log(`\nfirst pictures, best film left (look at them!): ${out}`);
+}
+
 async function main() {
   const [channel, ...flags] = process.argv.slice(2);
   if (!/^[a-z0-9-]+$/.test(channel ?? ''))
-    throw new Error('usage: npm run lab -- <channel> [--watched]');
+    throw new Error('usage: npm run lab -- <channel> [--watched] [--sheet]');
   const what = flags.includes('--watched') ? 'watched' : 'stayed';
   const all = (await films(channel)).filter((f) => Number.isFinite(f[what]));
   if (all.length < 8) throw new Error(`only ${all.length} measured films: too few to compare`);
@@ -150,6 +172,11 @@ async function main() {
       `${t.r.toFixed(2).padStart(6)} ${(100 * t.alone).toFixed(1).padStart(5)}% ${(100 * t.among).toFixed(0).padStart(9)}%  ${t.name}${t.among < 0.05 ? '   <- FINDING' : t.alone < 0.05 ? '   <- hint' : ''}`,
     );
   const show = table.slice(0, 5).map((t) => t.name);
+  if (flags.includes('--sheet'))
+    firstPictures(
+      channel,
+      [...all].sort((a, b) => b[what] - a[what]),
+    );
   console.log(`\n${what.padStart(7)}  ${show.join(' | ')}`);
   for (const f of [...all].sort((a, b) => b[what] - a[what]))
     console.log(

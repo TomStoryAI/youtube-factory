@@ -1,9 +1,21 @@
 [
   {
+    "id": "culprit-first",
+    "claim": "Somebody already has a paw on one thing in the very first picture, and you can guess the damage: that keeps more people.",
+    "from": "Seen on 2026-12-30 when all first pictures lay side by side, best film first: true for our five best 3D films. Seen afterwards, so only a guess; 022, 028 and 029 come close to it and were weaker.",
+    "tests": []
+  },
+  {
     "id": "quiet-start",
     "claim": "A film whose first second is clearly quieter than the rest, and which grows, keeps more people.",
     "from": "Strongest of 22 measured properties in 17 films on 2026-12-30, but it may be luck. The owner's idea.",
-    "tests": []
+    "tests": [
+      {
+        "episode": "033",
+        "result": "wrong",
+        "final": false
+      }
+    ]
   },
   {
     "id": "visible-chain",
@@ -22,8 +34,16 @@
     "claim": "Opening with a number instead of a sentence keeps more people.",
     "from": "018, 019 and 024 opened with a number.",
     "tests": [
-      { "episode": "029", "result": "wrong", "final": false },
-      { "episode": "030", "result": "wrong", "final": false }
+      {
+        "episode": "029",
+        "result": "wrong",
+        "final": false
+      },
+      {
+        "episode": "030",
+        "result": "wrong",
+        "final": false
+      }
     ]
   },
   {
@@ -31,8 +51,16 @@
     "claim": "The hamster in the leading part keeps more people.",
     "from": "The owner's idea; 022 was weak.",
     "tests": [
-      { "episode": "022", "result": "wrong", "final": true },
-      { "episode": "030", "result": "wrong", "final": false }
+      {
+        "episode": "022",
+        "result": "wrong",
+        "final": true
+      },
+      {
+        "episode": "030",
+        "result": "wrong",
+        "final": false
+      }
     ]
   }
 ]

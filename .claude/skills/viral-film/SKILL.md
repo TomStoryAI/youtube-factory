@@ -19,7 +19,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 |---|---|---|
 | learn | machine | own stay rates are read, theories judged, properties ranked (`stay`, `lab`, `loop`) |
 | scout | machine | fresh trends, and films far above their own channel's normal (`trends`, `rivals`) |
-| idea | you | `ideas.json`: ten ideas with ten mechanisms, each with first second and surprise |
+| idea | you | `ideas.json`: ten ideas with ten mechanisms, each with first second, `stake` in the first picture and surprise |
 | pick | council, then you | both advisers attacked them; `pick` and `why` are written |
 | bet | you | `bet.json`: `idea`, `levers`, `fresh`, `views24h`, `theory` (an id from `content/theories.json`) |
 | build | you | test-first in `tools/<film>/`; the result is `final.mp4` |
@@ -33,6 +33,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 ## What the machine cannot do
 
 - **See.** Before `check`, look at a contact sheet of the whole film and measure collisions in the film's own test.
+- **Compare first pictures.** `learn` prints a sheet with the first second of every film, best one left. Look at it before you write ideas.
 - **Promise.** No stage makes a film go viral. The pipeline makes every film a clean test, so that the next one is better.
 - **Judge late.** Marks are fixed in `packages/platforms/tools/lab/rules.mjs` before any film goes out. Never move them for a film.
 
