@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+**Look** Neue Hauptfigur: ein Roboter für den Agenten, der Taucher in Weiß ist der Mensch ([Format](format-factory-story.md)). Skripte und stumme Vorschauen für 010 und 011, warten auf das Ja des Menschen.
+
 ## 2026-12-29
 
 **Release** Folge 008 „7 New Channels in 5 Days. One Survived.“ öffentlich, Stimme Marcus, vom Menschen freigegeben („THAT one is perfect“):

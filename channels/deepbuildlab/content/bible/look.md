@@ -9,9 +9,12 @@ sich da auch mal was bewegt“.
 
 ## Figur
 
-- Tiefseetaucher mit orangem Anzug, weißem Helm, rundem Visier, gelbem Tank und gelben Flossen.
+- **Seit Folge 010 ist die Hauptfigur ein Roboter** (Mensch, 2026-12-30: „more robotic agentlike“): `src/render/scenes/story/Robot.tsx`, gleiche Posen und Maße wie der
+  Taucher. Bildschirm als Gesicht, Antenne, Greifer, Schraube auf dem Rücken. Eigene Figur, kein Maskottchen oder Logo von Anthropic.
+- **Wer ist wer:** Roboter in Orange = der Agent. Taucher in Weiß = der Mensch. In 007 bis 009 war der orange Taucher noch der Mensch.
+- Bis Folge 009: Tiefseetaucher mit orangem Anzug, weißem Helm, rundem Visier, gelbem Tank und gelben Flossen.
 - Gesicht nur aus Augen und Mund im Visier: `calm`, `strain`, `happy`. Kein Text auf der Figur.
-- Eine einzige Quelle: `src/render/scenes/story/Diver.tsx`. Posen über Props, nie neu zeichnen.
+- Quelle des Tauchers: `src/render/scenes/story/Diver.tsx`. Posen über Props, nie neu zeichnen.
 - Avatar und Banner nutzen dieselbe Figur (`src/render/ChannelArt.tsx`).
 
 ## Palette

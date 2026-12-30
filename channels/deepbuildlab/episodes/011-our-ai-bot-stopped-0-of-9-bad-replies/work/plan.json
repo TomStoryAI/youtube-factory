@@ -1,0 +1,325 @@
+{
+  "id": "011",
+  "title": "Our AI Bot Stopped 0 of 9 Bad Replies",
+  "slug": "our-ai-bot-stopped-0-of-9-bad-replies",
+  "sourceScript": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/script.md",
+  "script": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/spoken.md",
+  "targetDuration": 33.83,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "9 bad replies. 0 stopped",
+      "scriptLine": "We tested nine bad replies on our AI bot. It stopped none.",
+      "keywords": [
+        "none"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "9 bad replies.",
+            "0 stopped"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.36
+    },
+    {
+      "id": "02",
+      "beat": "All ready to go out",
+      "scriptLine": "Links, a phone number, an advert. All ready to go out.",
+      "keywords": [
+        "ready"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "All ready",
+            "to go out"
+          ],
+          "source": "Test run, nothing was posted",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "03",
+      "beat": "The rules were never used",
+      "scriptLine": "We had safety rules. But the send button never used them.",
+      "keywords": [
+        "never"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The rules",
+            "were never used"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "04",
+      "beat": "Assume it is already tricked",
+      "scriptLine": "So now we build as if the AI is already tricked.",
+      "keywords": [
+        "tricked"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Assume it is",
+            "already tricked"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "05",
+      "beat": "It can only write text",
+      "scriptLine": "It reads one comment. It has no tools, no files, no logins.",
+      "keywords": [
+        "logins"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "It can only",
+            "write text"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.36
+    },
+    {
+      "id": "06",
+      "beat": "2 checks, 1 human click",
+      "scriptLine": "Code checks its text twice. Then a human clicks send.",
+      "keywords": [
+        "human"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "2 checks,",
+            "1 human click"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.66
+    },
+    {
+      "id": "07",
+      "beat": "6 attacks. 0 drafts",
+      "scriptLine": "Then we sent six attacks. None of them got a draft.",
+      "keywords": [
+        "None"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "6 attacks.",
+            "0 drafts"
+          ],
+          "source": "Our test with Haiku, Dec 29",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "08",
+      "beat": "Test the button, not the rule",
+      "scriptLine": "So test the button people click, not the rule you wrote.",
+      "keywords": [
+        "button"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Test the button,",
+            "not the rule"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "09",
+      "beat": "9 bad replies. 0 stopped",
+      "scriptLine": "I know that since",
+      "keywords": [
+        "since"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "9 bad replies.",
+            "0 stopped"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.4
+    }
+  ],
+  "audio": {
+    "vo": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/vo/raw.mp3",
+    "music": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/sfx"
+  }
+}

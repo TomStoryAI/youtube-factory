@@ -1,5 +1,5 @@
 /**
- * The stage of the factory stories (films 007 to 009): water, divers, a turning world of solid slabs, headlines.
+ * The stage of the factory stories (films 007 to 011): water, divers, a turning world of solid slabs, headlines.
  * All moments hang on the starts of the spoken lines. Before the voice exists they come from the plan, afterwards
  * from episode.json, so a film follows the recording without any change.
  */
@@ -8,6 +8,7 @@ import { gsap } from 'gsap';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { Diver } from '../../src/render/scenes/story/Diver';
+import { Robot } from '../../src/render/scenes/story/Robot';
 import { PALETTE as P } from '../../src/render/theme';
 import {
   DISPLAY,
@@ -154,7 +155,11 @@ export function stage(
 
   const divers = [];
   /** A diver lives flat in the world; its pose is a plain object that the timeline moves. */
-  const diver = (pose, spans, { suit = P.orange, extra = undefined, parent = world } = {}) => {
+  const diver = (
+    pose,
+    spans,
+    { suit = P.orange, extra = undefined, parent = world, figure: Figure = Diver } = {},
+  ) => {
     const box = seen(
       el(parent, 'left:-400px;top:-400px;width:800px;height:800px;pointer-events:none'),
       ...spans,
@@ -172,7 +177,7 @@ export function stage(
       flushSync(() =>
         page.render(
           <svg viewBox="-400 -400 800 800" width="800" height="800" overflow="visible" aria-hidden>
-            <Diver {...{ scale, tilt, armFront, armBack, kick, mood, flip, suit }} x={0} y={0} />
+            <Figure {...{ scale, tilt, armFront, armBack, kick, mood, flip, suit }} x={0} y={0} />
             {extra?.(p)}
           </svg>,
         ),
@@ -180,6 +185,9 @@ export function stage(
     });
     return p;
   };
+  /** Since film 010: the robot is the agent, the diver in white is the human. */
+  const robot = (pose, spans, more = {}) => diver(pose, spans, { figure: Robot, ...more });
+  const human = (pose, spans, more = {}) => diver(pose, spans, { suit: P.foam, ...more });
   /** Rings that run outwards, for a landing or a sound. */
   const rings = (t, { x = 0, y = 0, z = 60, color = P.sun, count = 3, size = 4 } = {}) => {
     for (let i = 0; i < count; i++) {
@@ -258,5 +266,22 @@ export function stage(
     const page = t > 0 && pages.find((x) => t >= x.from && t < x.to);
     if (page) draftCaption(c, page.text);
   };
-  return { L, s, end, cue, tl, world, seen, group, go, put, diver, rings, extras, pose };
+  return {
+    L,
+    s,
+    end,
+    cue,
+    tl,
+    world,
+    seen,
+    group,
+    go,
+    put,
+    diver,
+    robot,
+    human,
+    rings,
+    extras,
+    pose,
+  };
 }

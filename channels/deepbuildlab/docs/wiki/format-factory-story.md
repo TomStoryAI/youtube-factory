@@ -43,7 +43,8 @@ Event first: a test that is explained before anything happens loses the viewers.
 
 ## Building the film
 
-- `tools/gsap/factory.tsx` is the stage: water, divers, slabs, headlines. Orange diver = the human, green = the agent, coral = the critic.
+- `tools/gsap/factory.tsx` is the stage: water, divers, slabs, headlines. Since 010: `robot()` in orange = the agent,
+  `human()` = the diver in white. Until 009: orange diver = the human, green = the agent, coral = the critic.
 - All moments hang on the spoken lines (`s[3]`, `cue(3, 'audience')`). Without a voice they come from `plan.json`, afterwards from
   `episode.json`: record, run `episode:animate` again, and the film follows. Until then draft captions are drawn into the picture.
 - `node tools/gsap/pictures.mjs` first: it collects the real pictures. `ffmpeg -ss 0` on a still picture gives an empty file without an error.

@@ -1,7 +1,7 @@
 import type React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { DISPLAY_FONT, MONO_FONT } from './fonts';
-import { Diver } from './scenes/story/Diver';
+import { Robot } from './scenes/story/Robot';
 import { PALETTE } from './theme';
 
 /** Channel avatar, 1080×1080. YouTube crops it to a circle. */
@@ -13,7 +13,7 @@ export const Avatar: React.FC = () => (
       <circle cx={830} cy={250} r={34} fill={PALETTE.foam} opacity={0.35} />
       <circle cx={890} cy={360} r={18} fill={PALETTE.foam} opacity={0.35} />
       <circle cx={210} cy={330} r={22} fill={PALETTE.foam} opacity={0.35} />
-      <Diver x={530} y={470} scale={3} armFront={60} armBack={-35} mood="happy" kick={0} />
+      <Robot x={530} y={500} scale={3} armFront={60} armBack={-35} mood="happy" kick={0} />
     </svg>
   </AbsoluteFill>
 );
@@ -41,7 +41,7 @@ export const Banner: React.FC<{ tagline?: string }> = ({
         fill={PALETTE.abyss}
         opacity={0.65}
       />
-      <Diver x={1490} y={540} scale={1.05} tilt={-8} armFront={120} armBack={-30} mood="happy" />
+      <Robot x={1490} y={540} scale={1.05} tilt={-8} armFront={120} armBack={-30} mood="happy" />
     </svg>
     <div style={{ position: 'absolute', left: 420, top: 452, color: PALETTE.foam }}>
       <div

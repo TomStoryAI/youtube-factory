@@ -1,0 +1,292 @@
+{
+  "id": "010",
+  "title": "We Had 1 Comment. Claude Designed 4 Programs.",
+  "slug": "we-had-1-comment-claude-designed-4-programs",
+  "sourceScript": "episodes/010-we-had-1-comment-claude-designed-4-programs/script.md",
+  "script": "episodes/010-we-had-1-comment-claude-designed-4-programs/spoken.md",
+  "targetDuration": 29.47,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "1 comment. 4 programs",
+      "scriptLine": "We had one comment to answer. Claude designed four programs and a database.",
+      "keywords": [
+        "database"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1 comment.",
+            "4 programs"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.71
+    },
+    {
+      "id": "02",
+      "beat": "Docker too? \"Yes\"",
+      "scriptLine": "I asked: should we run all of that in Docker? Claude said yes.",
+      "keywords": [
+        "yes"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Docker too?",
+            "\"Yes\""
+          ],
+          "source": "Our real chat, Dec 29",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.71
+    },
+    {
+      "id": "03",
+      "beat": "Stop agreeing",
+      "scriptLine": "So I typed: stop agreeing with me.",
+      "keywords": [
+        "agreeing"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Stop",
+            "agreeing"
+          ],
+          "source": "Our real chat, Dec 29",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.61
+    },
+    {
+      "id": "04",
+      "beat": "Claude: \"I overbuilt this\"",
+      "scriptLine": "And Claude answered: I overbuilt this.",
+      "keywords": [
+        "overbuilt"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Claude:",
+            "\"I overbuilt this\""
+          ],
+          "source": "Our real chat, Dec 29",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.26
+    },
+    {
+      "id": "05",
+      "beat": "We already had the page",
+      "scriptLine": "We already had a page with a send button. It just needed repairs.",
+      "keywords": [
+        "repairs"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "We already",
+            "had the page"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.71
+    },
+    {
+      "id": "06",
+      "beat": "\"Should we?\" invites a yes",
+      "scriptLine": "My question was the problem. \"Should we\" invites a yes.",
+      "keywords": [
+        "yes"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "\"Should we?\"",
+            "invites a yes"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.66
+    },
+    {
+      "id": "07",
+      "beat": "Ask this instead",
+      "scriptLine": "Ask this instead: what's the easiest secure version, and what do we already have?",
+      "keywords": [
+        "already"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Ask this",
+            "instead"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.06
+    },
+    {
+      "id": "08",
+      "beat": "1 comment. 4 programs",
+      "scriptLine": "I ask that now, because",
+      "keywords": [
+        "because"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1 comment.",
+            "4 programs"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.75
+    }
+  ],
+  "audio": {
+    "vo": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/vo/raw.mp3",
+    "music": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/sfx"
+  }
+}
