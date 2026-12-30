@@ -47,7 +47,17 @@ try {
   await page.keyboard.insertText(prompt);
   if (files.length) {
     await page.locator('input[type=file][accept="image/*"]').first().setInputFiles(files);
-    await page.waitForTimeout(6000);
+    // The free plan takes only a few pictures and then drops them without a word. Without the picture there is no advice.
+    const attached = page.locator(
+      'form:has(.ProseMirror) img, form:has(.ProseMirror) [role=group]',
+    );
+    await attached
+      .first()
+      .waitFor({ state: 'visible', timeout: 15000 })
+      .catch(() => {
+        throw new Error('ChatGPT took no picture: the limit of the free plan is used up for now');
+      });
+    await page.waitForTimeout(3000);
   }
   // The send button stays grey until every file has arrived.
   await page.locator('button[aria-label="Senden"]:not([disabled])').click({ timeout: 60000 });

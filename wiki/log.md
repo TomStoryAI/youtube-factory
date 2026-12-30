@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+**Ergebnis** [Film-Pipeline](/film-pipeline.md): Besserwerden ist nicht belegt. Neu: Vorhersage vor jeder Freigabe, `npm run better` und die blinde Jury vor dem Bau.
+
 **Ergebnis** [Film-Pipeline](/film-pipeline.md): Folge 033 fällt in der ersten Messung durch. Neu: Pflichtfeld `stake` und die ersten Bilder aller Filme auf einem Blatt.
 
 **Creation** [Film-Pipeline und Vermutungen](/film-pipeline.md): `npm run viral`, `lab` und `rivals`; Ton ist die stärkste, noch unbewiesene Spur. Folge 033 testet sie.

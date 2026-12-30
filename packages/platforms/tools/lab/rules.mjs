@@ -65,11 +65,29 @@ export function betFaults(bet, theories) {
   const bad = [];
   if (!bet?.fresh) bad.push('"fresh": what none of ours had');
   if (!(bet?.views24h > 0)) bad.push('"views24h": what counts as won');
+  if (!(bet?.forecast >= 10 && bet.forecast <= 90))
+    bad.push('"forecast": how many percent will stay? Written before the release, never changed');
   const theory = theories.find((t) => t.id === bet?.theory);
   if (!theory) bad.push(`"theory": one of ${theories.map((t) => t.id).join(', ')}`);
   else if (standing(theory) === 'dead')
     bad.push(`"${theory.id}" was wrong twice: test another one`);
   return bad;
+}
+
+/** Below this link on films we know, the blind jury is asked again. */
+export const WEAK = 0.35;
+
+/**
+ * The jury has to rank the known films well enough, and the new opening above the bottom third of them. Not higher: it finds
+ * losers, but its best third held no more people than its middle one (2026-12-30).
+ */
+export function openingFaults(jury, hash) {
+  if (!hash) return ['no work/opening.mp4: the first two seconds, before the rest is built'];
+  if (jury?.opening !== hash) return ['the blind jury has not seen this opening'];
+  if (jury.link < WEAK) return ['the jury was too weak on the films we know: ask again'];
+  if (jury.beaten * 3 < jury.of)
+    return [`better than only ${jury.beaten} of ${jury.of} openings: change it or drop the idea`];
+  return [];
 }
 
 /** [name of the fact, lowest, highest, hard?, why] */
@@ -130,6 +148,7 @@ export const STAGES = [
   'idea',
   'pick',
   'bet',
+  'opening',
   'build',
   'check',
   'council',

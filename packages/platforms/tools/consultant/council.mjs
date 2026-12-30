@@ -20,6 +20,8 @@ export function reason(name, stderr) {
     return `${name} is signed out; the owner has to run: codex login`;
   if (/signed out in the shared Chrome/.test(stderr))
     return `${name} is signed out; the owner has to sign in at chatgpt.com in the factory's Chrome`;
+  if (/took no picture/.test(stderr))
+    return `${name} has NOT seen the film (picture limit of the free plan, try again in 20 minutes)`;
   return `${name} gave no answer: ${/^(?:Error|ERROR):? (.{1,160})/m.exec(stderr)?.[1] ?? 'unknown reason'}`;
 }
 

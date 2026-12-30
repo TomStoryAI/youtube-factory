@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The film pipeline: twelve stages, always in the same order, each with a check that a machine can answer.
+ * The film pipeline: thirteen stages, always in the same order, each with a check that a machine can answer.
  *
  *   npm run viral -- renderbots             theories, films to judge, and the newest episode's checklist
  *   npm run viral -- renderbots 034         checklist of one episode and the next step
@@ -8,7 +8,7 @@
  *
  * `go --second` lets a second film out within 20 hours, only when the owner ordered it.
  *
- * learn → scout → idea → pick → bet → build → check → council → cover → release → spread → judge
+ * learn → scout → idea → pick → bet → opening → build → check → council → cover → release → spread → judge
  * The machine measures, asks the advisers, refuses and remembers. Ideas, the film and the decision are the manager's.
  * The state is in the episode: work/ideas.json, bet.json, council.json, facts.json, release.json; theories in content/theories.json.
  * Private numbers are only printed, never written into the repo.
@@ -39,9 +39,11 @@ import {
   judge,
   next,
   noteTest,
+  openingFaults,
   pickFaults,
   STAGES,
   standing,
+  WEAK,
   WRONG,
 } from './rules.mjs';
 
@@ -190,7 +192,17 @@ export function look(p) {
   put(
     'bet',
     betFaults(bet, theories),
-    `write ${file('bet.json')}: idea, levers, fresh, views24h, theory`,
+    `write ${file('bet.json')}: idea, levers, fresh, views24h, theory, forecast`,
+  );
+  const opening = file('opening.mp4');
+  const drawn = existsSync(opening) ? hashOf(opening) : undefined;
+  const jury = read(file('jury.json'));
+  put(
+    'opening',
+    release?.videoId ? [] : openingFaults(jury, drawn),
+    drawn && (jury?.opening !== drawn || jury.link < WEAK)
+      ? 'go'
+      : `make a new ${opening}: two seconds with sound that show who can lose what`,
   );
   put(
     'build',
@@ -365,6 +377,7 @@ async function go(p, stage, state, second) {
     must(npm(['stay', '--', channel]));
     judgeAll(channel, root);
     must(npm(['lab', '--', channel, '--sheet']));
+    must(npm(['better', '--', channel]));
     must(npm(['loop']));
   } else if (stage === 'scout') {
     must(npm(['trends', '--', channel, '--days', '30', '--top', '25']));
@@ -376,6 +389,8 @@ async function go(p, stage, state, second) {
       'idea',
       ideaQuestion({ ideas: state.ideas.ideas, theories: state.theories, market }),
     );
+  } else if (stage === 'opening') {
+    must(npm(['jury', '--', channel, '--file', join(work, 'opening.mp4'), '--save', p.name]));
   } else if (stage === 'check') {
     const got = await measure(state.film);
     write(join(work, 'facts.json'), { film: state.hash, facts: got });

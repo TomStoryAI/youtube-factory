@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { middle, outliers, seconds } from '../../cli/rivals.ts';
 import { next } from './rules.mjs';
-import { filmQuestion, ideaQuestion, look, paths } from './viral.mjs';
+import { filmQuestion, hashOf, ideaQuestion, look, paths } from './viral.mjs';
 
 const folders = [];
 afterEach(() => {
@@ -32,7 +32,19 @@ function episode() {
 describe('the pipeline', () => {
   it('does not go on to the council before the film itself is measured', () => {
     const { p, put } = episode();
-    put('work/bet.json', { idea: 'i', levers: ['a'], fresh: 'f', views24h: 1, theory: 'x' });
+    put('work/bet.json', {
+      idea: 'i',
+      levers: ['a'],
+      fresh: 'f',
+      views24h: 1,
+      theory: 'x',
+      forecast: 50,
+    });
+    expect(next(look(p).stages)).toBe('opening');
+    put('work/opening.mp4', 'two seconds');
+    expect(look(p).stages.opening.faults).toEqual(['the blind jury has not seen this opening']);
+    const opening = hashOf(join(p.work, 'opening.mp4'));
+    put('work/jury.json', { opening, beaten: 14, of: 18, link: 0.5 });
     expect(next(look(p).stages)).toBe('build');
     put('final.mp4', 'one');
     expect(next(look(p).stages)).toBe('check');
@@ -41,7 +53,7 @@ describe('the pipeline', () => {
   });
   it('asks for a bet on a theory of the ledger', () => {
     const { p, put } = episode();
-    put('work/bet.json', { idea: 'i', levers: ['a'], fresh: 'f', views24h: 1 });
+    put('work/bet.json', { idea: 'i', levers: ['a'], fresh: 'f', views24h: 1, forecast: 50 });
     expect(look(p).stages.bet.faults[0]).toMatch('one of x');
   });
   it('spreads only to platforms that the channel has, and judges from the public hour', () => {

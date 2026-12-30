@@ -7,6 +7,7 @@ import {
   judge,
   next,
   noteTest,
+  openingFaults,
   pickFaults,
   standing,
 } from './rules.mjs';
@@ -64,7 +65,8 @@ describe('gates', () => {
     expect(pickFaults({ ideas, pick: 'no', why: '' })).toHaveLength(1);
   });
   it('refuse a bet on a dead theory', () => {
-    const bet = { fresh: 'a', views24h: 5000, theory: 'x' };
+    const bet = { fresh: 'a', views24h: 5000, theory: 'x', forecast: 55 };
+    expect(betFaults({ ...bet, forecast: undefined }, [t('holds')])[0]).toMatch('forecast');
     expect(betFaults(bet, [t('holds')])).toEqual([]);
     expect(betFaults(bet, [t('wrong', 'wrong')])[0]).toMatch('wrong twice');
   });
@@ -118,5 +120,18 @@ describe('the lab', () => {
     expect(table[0].name).toBe('real');
     expect(table[0].among).toBeLessThan(0.05);
     expect(table[1].among).toBeGreaterThan(0.05);
+  });
+});
+
+describe('the opening before the film', () => {
+  const jury = { opening: 'h', beaten: 6, of: 18, link: 0.5 };
+  it('goes on only with an opening above our bottom third', () => {
+    expect(openingFaults(jury, 'h')).toEqual([]);
+    expect(openingFaults({ ...jury, beaten: 5 }, 'h')[0]).toMatch('5 of 18');
+  });
+  it('does not trust a weak jury, another version or a missing opening', () => {
+    expect(openingFaults({ ...jury, link: 0.2 }, 'h')[0]).toMatch('too weak');
+    expect(openingFaults(jury, 'other')[0]).toMatch('not seen');
+    expect(openingFaults(undefined, undefined)[0]).toMatch('no work/opening.mp4');
   });
 });

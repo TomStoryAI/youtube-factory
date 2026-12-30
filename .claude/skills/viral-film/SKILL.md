@@ -1,6 +1,6 @@
 ---
 name: viral-film
-description: Use on Clanker Studio (channels/renderbots) and other channels of the manager whenever a new film is wanted ("make a banger", "next video", "pump out a film") or when asked which films worked and which theories hold. Runs the fixed twelve-stage pipeline from our own numbers and the market to idea, council, build, checks, release on three platforms and the verdict on the theory.
+description: Use on Clanker Studio (channels/renderbots) and other channels of the manager whenever a new film is wanted ("make a banger", "next video", "pump out a film") or when asked which films worked and which theories hold. Runs the fixed thirteen-stage pipeline from our own numbers and the market to idea, council, build, checks, release on three platforms and the verdict on the theory.
 ---
 
 # Viral film
@@ -21,14 +21,15 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 | scout | machine | fresh trends, and films far above their own channel's normal (`trends`, `rivals`) |
 | idea | you | `ideas.json`: ten ideas with ten mechanisms, each with first second, `stake` in the first picture and surprise |
 | pick | council, then you | both advisers attacked them; `pick` and `why` are written |
-| bet | you | `bet.json`: `idea`, `levers`, `fresh`, `views24h`, `theory` (an id from `content/theories.json`) |
+| bet | you | `bet.json`: `idea`, `levers`, `fresh`, `views24h`, `theory` (an id from `content/theories.json`), `forecast` (percent that will stay) |
+| opening | you, then the blind jury | `work/opening.mp4`, two seconds with sound, is not in the bottom third of our openings |
 | build | you | test-first in `tools/<film>/`; the result is `final.mp4` |
 | check | machine | size, length, loudness, treble, loop, first second; hard limits stop, hints warn |
 | council | council, then you | they saw this very file; `taken` and `rejected` with reasons are in `council.json` |
 | cover | machine | `thumbnail.jpg` from `cover.json`; look at it |
 | release | machine | public on YouTube (`upload.json`, `upload.md`); a second film within 20 hours needs `--second` and the owner's order |
 | spread | machine | TikTok and Instagram |
-| judge | machine | first reading after 2 hours, the one that counts after 24 |
+| judge | machine | first reading after 2 hours, the one that counts after 24; `better` says whether we improve |
 
 ## What the machine cannot do
 

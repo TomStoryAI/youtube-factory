@@ -1,7 +1,7 @@
 ---
 type: Workflow Rule
 title: Film-Pipeline und Vermutungen
-description: Zwölf feste Schritte von den eigenen Zahlen bis zum Urteil, ein Befehl dafür, und wie eine Vermutung lebt und stirbt.
+description: Dreizehn feste Schritte von den eigenen Zahlen bis zum Urteil, ein Befehl dafür, und wie eine Vermutung lebt und stirbt.
 tags: [factory, pipeline, analyse, sound, council]
 sources:
   - id: auftrag
@@ -20,7 +20,7 @@ status: draft
 
 Auftrag des Menschen: ein fester Ablauf, der ständig gute Filme liefert und am Ende sagt, welche Vermutung stimmt. Skill: `viral-film`.
 
-`npm run viral -- renderbots [Folge] [go]`: lernen → Markt → Ideen → Wahl → Wette → Bau → Messung → Rat → Bild → Freigabe → TikTok und Instagram → Urteil.
+`npm run viral -- renderbots [Folge] [go]`: lernen → Markt → Ideen → Wahl → Wette → Anfang → Bau → Messung → Rat → Bild → Freigabe → TikTok und Instagram → Urteil.
 Die Maschine misst, fragt die Berater, sperrt und merkt sich alles. Ideen, Bau und Entscheidung bleiben beim Manager. **Kein Ablauf garantiert Views**; er macht aus
 jedem Film einen sauberen Test.
 
@@ -30,6 +30,28 @@ jedem Film einen sauberen Test.
 - **Marken, vorher fest:** Mindestens 62 % bleiben: hält. Höchstens 58 %: falsch. Dazwischen offen.
 - **Zwei Stunden sind ein Hinweis, 24 Stunden das Urteil.** Die Quote von Folge 026 wanderte zwischen der neunten Stunde und dem nächsten Morgen um mehrere Punkte.
 - **Zweimal falsch: tot**, die Pipeline nimmt keine Wette mehr darauf an. **Dreimal gehalten: belegt.** Alles andere bleibt Vermutung.
+
+## Werden wir besser?
+
+Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und bisher ist es nicht belegt.** `npm run better -- renderbots` prüft es nach jedem Film neu:
+
+- **Filme:** Halten die neuesten fünf mehr Leute als die fünf davor, und wie oft macht das der Zufall?
+- **Wissen:** Vor jeder Freigabe steht im `bet.json` ein `forecast` (Bleibequote in Prozent). Wir wissen erst etwas, wenn unsere Vorhersagen über mindestens acht Filme
+  näher liegen als „so wie unser Durchschnitt“. Die Jury wird genauso gemessen. Vorhersagen nie nachträglich ändern.
+- **Messen:** Unsere Filme streuen so stark, dass man für eine einzelne Eigenschaft rund 25 Filme mit und 25 ohne braucht. „Katze hilft“ oder „Ton hilft“ ist aus 18 Filmen nicht zu lesen.
+  Aus den Messwerten von `lab` vorhergesagt, lagen wir sogar weiter daneben als mit dem Durchschnitt.
+
+**Die blinde Jury** (`npm run jury -- renderbots 034` oder `--file anfang.mp4`): Gemini sieht zwei Sekunden aus allen Filmen, nur mit Buchstaben, neu gemischt, und schätzt, wie viele bleiben.
+
+- Zwei Läufe über 18 Filme mit bekannter Quote: Rangverbindung 0,59 und 0,50, durch Zufall in höchstens 2 von 100 Fällen. Das ist das Einzige, was bisher besser war als Raten.
+- **Sie findet Verlierer, keine Gewinner.** Ihr unteres Drittel hielt klar weniger Leute, oberes und mittleres Drittel gleich viele. Darum sperrt die Pipeline nur das untere Drittel, und zwar
+  **bevor** der Film gebaut wird: `work/opening.mp4`, zwei Sekunden mit Ton.
+- **Vorbehalt:** Einige Filme kannte Gemini aus früheren Beratungen. Der saubere Test sind neue Filme; der erste Spruch über jeden zählt.
+- Mehrmals fragen bringt wenig: Beide Läufe sind sich sehr einig, der Fehler steckt im Urteil und nicht im Zufall.
+
+**Von anderen lernen heißt messen, nicht nachbauen:** `rivals` sucht Filme weit über dem Normalwert des eigenen Kanals. Daraus nehmen wir die Frage, die Zuschauer hält, nie Bild, Figur oder Ablauf.
+Ein echter Vergleich zweier Anfänge an Fremden fehlt: YouTube testet nur Titel und Bilder langer Videos, Test-Reels bei Instagram brauchen je nach Quelle 200 bis 1.000 Follower.
+Fast gleiche Fassungen auf YouTube hochzuladen gefährdet die Monetarisierung.
 
 ## Was die Analyse vom 30.12.2026 zeigt
 
@@ -63,5 +85,5 @@ jedem Film einen sauberen Test.
 
 ## Grenzen der Berater
 
-Gemini sieht und hört den Film, ChatGPT nur Text. Beide finden bei jeder Fassung etwas. Übernommen wird, was man selbst sieht oder messen kann. Wer den Film nach dem Rat ändert, misst neu
+Gemini sieht und hört den Film. ChatGPT bekommt 24 Bilder, aber der kostenlose Zugang nimmt nur wenige und lässt sie danach **wortlos** weg; der Rat meldet das jetzt. Beide finden bei jeder Fassung etwas. Übernommen wird, was man selbst sieht oder messen kann. Wer den Film nach dem Rat ändert, misst neu
 und zeigt ihn noch einmal; die Pipeline vergleicht dafür die Datei.

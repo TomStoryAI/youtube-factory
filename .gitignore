@@ -30,6 +30,9 @@ channels/*/content/tiktok/history.jsonl
 channels/*/episodes/*/work/audio/music/*.mp3
 channels/*/episodes/*/work/audio/sfx/*.mp3
 
+# first two seconds for the blind jury (the pipeline makes them again)
+channels/*/episodes/*/work/opening.mp4
+
 # unlicensed web reference images, raw art and prototypes (stay local)
 channels/*/content/bible/references/
 channels/pysio/episodes/*/work/art/lookdev/raw/

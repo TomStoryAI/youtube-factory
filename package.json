@@ -25,6 +25,8 @@
     "loop": "npm run --silent loop -w @youtube-factory/platforms -- --skip pysio,deepbuildlab",
     "stay": "node packages/platforms/tools/youtube-upload/stay.mjs",
     "viral": "node packages/platforms/tools/lab/viral.mjs",
+    "jury": "node packages/platforms/tools/lab/jury.mjs",
+    "better": "node packages/platforms/tools/lab/progress.mjs",
     "lab": "node packages/platforms/tools/lab/theories.mjs",
     "council": "node packages/platforms/tools/consultant/council.mjs",
     "comments:connect": "npm run --silent comments:connect -w @youtube-factory/platforms --",

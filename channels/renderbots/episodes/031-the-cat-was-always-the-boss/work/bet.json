@@ -1,6 +1,14 @@
 {
   "idea": "The cat was the boss in every century; today a man believes that he is, asks his AI agent, and the agent asks the cat",
-  "levers": ["cat", "lit-3d", "history", "running-gag", "ai-twist", "perfect-loop"],
+  "levers": [
+    "cat",
+    "lit-3d",
+    "history",
+    "running-gag",
+    "ai-twist",
+    "perfect-loop"
+  ],
   "fresh": "The cat stays still and time moves: seven ages change around her, and the last one is inside the machine",
-  "views24h": 5000
+  "views24h": 5000,
+  "forecast": 55
 }
