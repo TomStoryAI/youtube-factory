@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Feedback** Der Mensch will einen stärkeren Hook, und der Rotor des Roboters soll sich immer drehen. 010 öffnet jetzt mit einem Knopf, den der Roboter nicht
+drücken kann, statt mit einem Schaubild. Bild und Untertitel bleiben über Pixel 1560 und weg vom rechten Rand ([Format](format-factory-story.md)).
+
 **Decision** Der Mensch verwirft die Entwürfe 010 und 011 („Whats the message?“): Sie erzählten von unseren Fehlern. Neu ist ein Film über die Pipeline des
 Support-Bots: billig, in Teile zerlegt, ein Mensch klickt, KI nur für einen Schritt. 011 ist gestrichen. Regel im [Format](format-factory-story.md).
 

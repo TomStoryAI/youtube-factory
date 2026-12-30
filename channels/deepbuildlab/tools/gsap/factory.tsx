@@ -132,10 +132,11 @@ export function stage(
   }
 
   const eye = el(root, `${full}perspective:2100px;perspective-origin:540px 960px`);
-  const sway = el(eye, 'left:540px;top:1040px;width:0;height:0;transform-style:preserve-3d');
+  // Below pixel 1560 and at the right edge the apps lay their own text and buttons over the film.
+  const sway = el(eye, 'left:540px;top:960px;width:0;height:0;transform-style:preserve-3d');
   const world = el(sway, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
   drift.push((t) => {
-    sway.style.transform = `rotateY(${4.5 * Math.sin((t / L) * TAU * 5)}deg) rotateX(${2 * Math.sin((t / L) * TAU * 3)}deg)`;
+    sway.style.transform = `rotateY(${4.5 * Math.sin((t / L) * TAU * 5)}deg) rotateX(${2 * Math.sin((t / L) * TAU * 3)}deg) scale3d(0.85, 0.85, 0.85)`;
   });
   tl.to(deeper, { opacity: 0.8, duration: L * 0.45, ease: soft }, PRE).to(
     deeper,

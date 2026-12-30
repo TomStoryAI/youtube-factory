@@ -24,7 +24,6 @@ export const Robot: React.FC<DiverProps> = ({
   const frame = useCurrentFrame();
   const bob = Math.sin(frame / 11) * 7;
   const step = Math.sin(frame / 3.4) * 20 * kick;
-  const blade = Math.cos(frame / 2.1);
   const side = suit === P.orange ? P.rust : P.abyss;
   const alarm = mood === 'strain';
 
@@ -38,11 +37,7 @@ export const Robot: React.FC<DiverProps> = ({
       <Foot x={58} angle={-step} color={side} />
       <Hand x={-134} angle={-Math.abs(armBack)} color={side} />
 
-      {/* small rotor */}
-      <rect x={-9} y={-104} width={18} height={44} rx={6} fill={P.abyss} />
-      <ellipse cx={-34 * blade} cy={-106} rx={6 + 34 * Math.abs(blade)} ry={9} fill={P.shallow} />
-      <ellipse cx={34 * blade} cy={-106} rx={6 + 34 * Math.abs(blade)} ry={9} fill={P.foam} />
-      <circle cy={-106} r={12} fill={alarm ? P.coral : P.sun} />
+      <Rotor turn={frame * 0.29} hub={alarm ? P.coral : P.sun} />
 
       {/* the helmet is the body */}
       <rect x={-46} y={-76} width={92} height={30} rx={12} fill={P.sun} />
@@ -75,6 +70,34 @@ export const Robot: React.FC<DiverProps> = ({
       ))}
 
       <Hand x={134} angle={armFront} color={suit} />
+    </g>
+  );
+};
+
+/**
+ * The rotor never stops (the owner, 2026-12-30). Three blades on a tilted circle: at every moment at least two are long, so it is
+ * seen turning in each picture. The dark edge keeps it visible on yellow and white.
+ */
+const Rotor: React.FC<{ turn: number; hub: string }> = ({ turn, hub }) => {
+  const blades = [0, 1, 2]
+    .map((i) => turn + (i * Math.PI * 2) / 3)
+    .map((angle) => ({ x: Math.cos(angle) * 88, y: Math.sin(angle) * 25 }));
+  const draw = (front: boolean) =>
+    blades.map(({ x, y }, i) =>
+      y >= 0 === front ? (
+        <g key={['a', 'b', 'c'][i]} strokeLinecap="round">
+          <line x2={x} y2={y} stroke={P.abyss} strokeWidth={31} />
+          <line x2={x} y2={y} stroke={i ? P.foam : P.shallow} strokeWidth={19} />
+        </g>
+      ) : null,
+    );
+  return (
+    <g transform="translate(0 -122)">
+      <ellipse rx={100} ry={33} fill={P.foam} opacity={0.22} />
+      {draw(false)}
+      <rect x={-10} y={0} width={20} height={62} rx={6} fill={P.abyss} />
+      {draw(true)}
+      <circle r={15} fill={hub} stroke={P.abyss} strokeWidth={6} />
     </g>
   );
 };

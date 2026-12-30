@@ -1,12 +1,12 @@
-# Our Support Bot: 2,000 Comments for Less Than $1 — Deep Build Lab Upload Sheet
+# Our AI Bot Answers Comments. It Can't Press Send. — Deep Build Lab Upload Sheet
 
 ## Title
 
-Our Support Bot: 2,000 Comments for Less Than $1
+Our AI Bot Answers Comments. It Can't Press Send.
 
 ## Description
 
-How our support bot for YouTube, TikTok and Instagram comments works. Four parts, and only one of them is AI:
+Our AI bot answers the comments on YouTube, TikTok and Instagram. But it cannot press send. Four parts, and only one of them is AI:
 
 1. Collect: code reads the open comments.
 2. Write: a small model gets one comment and drafts one reply. No tools, no logins.
@@ -14,8 +14,6 @@ How our support bot for YouTube, TikTok and Instagram comments works. Four parts
 4. Send: a human reads it and clicks send.
 
 The cost: twelve test comments took $0.0041 at API prices, so 2,000 would be about $0.68. That is the model only.
-
-Use AI for one step, not for all of them.
 
 The design, written down: https://github.com/TomStoryAI/youtube-factory/blob/main/docs/superpowers/specs/2026-12-29-secure-comment-agent-design.md
 
@@ -29,17 +27,17 @@ Unofficial. Not affiliated with Anthropic.
 
 ## Pinned comment
 
-Which step of your pipeline really needs AI? Ours is open source: https://github.com/TomStoryAI/youtube-factory
+Which step would you never let an AI do alone? The bot is open source: https://github.com/TomStoryAI/youtube-factory
 
 ## Instagram Reel
 
 **Caption:**
-> Our support bot for YouTube, TikTok and Instagram comments: four parts, only one is AI. A human clicks send. Open source: github.com/TomStoryAI/youtube-factory. Made with AI tools. #agenticengineering #claudecode #aicoding #buildinpublic
+> Our AI bot answers our comments. But it can't press send. Four parts, only one is AI. Which step would you never give to an AI? Open source: TomStoryAI/youtube-factory on GitHub. Made with AI tools. #agenticengineering #claudecode #aicoding #buildinpublic
 
 ## TikTok
 
 **Caption:**
-> Our support bot for YouTube, TikTok and Instagram comments: four parts, only one is AI. A human clicks send. Open source on GitHub: TomStoryAI/youtube-factory. #agenticengineering #claudecode #aicoding #buildinpublic
+> Our AI bot can't press send. On purpose. Which step would you never give to an AI? Open source on GitHub: TomStoryAI/youtube-factory #aiagents #claudecode #aicoding #buildinpublic
 
 ## Settings
 
@@ -50,4 +48,4 @@ Which step of your pipeline really needs AI? Ours is open source: https://github
 | Audience | Not made for kids |
 | Altered / synthetic content disclosure | Yes |
 | Visibility | Not uploaded yet |
-| Cover frame | 0:02 |
+| Cover frame | 0:01, the glass is down |

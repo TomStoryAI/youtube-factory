@@ -1,12 +1,12 @@
 {
-  "idea": "Our support bot as one running machine: four parts, one of them AI",
+  "idea": "The robot reaches for a huge SEND button and a glass stops it; then we show the four parts behind it",
   "theory": "say-what-we-build",
   "levers": [
     "factory-story",
     "say-what-we-build",
     "perfect-loop",
-    "running-machine"
+    "forbidden-button"
   ],
-  "fresh": "The first film that explains one thing we built from the inside, as a single machine that never stops",
+  "fresh": "The first film that opens with a physical stake: the hero wants something and is stopped in the first second",
   "views24h": 2000
 }

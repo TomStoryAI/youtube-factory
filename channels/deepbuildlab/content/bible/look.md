@@ -88,3 +88,5 @@ im Code, gehören aber zum alten Look und kommen nicht in neue Folgen.
 - Logos oder offizielle Anmutung von DeepSeek, Claude oder Anthropic.
 - Erfundene Zahlen, erfundene Screens, private Pfade, Namen oder Tokens.
 - Generierte Bilder mit Text.
+
+The rotor on the robot's helmet always turns, in every scene and mood (the owner, 2026-12-30). Three blades with a dark edge, so it is seen on any colour.

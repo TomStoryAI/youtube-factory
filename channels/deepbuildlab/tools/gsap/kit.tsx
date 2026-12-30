@@ -66,7 +66,7 @@ export function headlines(c, t, list) {
       c.beginPath();
       c.arc(85, 165, 9, 0, 7);
       c.fill();
-      c.font = `700 29px ${MONO}`;
+      c.font = `700 36px ${MONO}`;
       c.fillStyle = P.foam;
       c.textBaseline = 'middle';
       c.fillText(h.source, 108, 167);
@@ -112,9 +112,9 @@ export function draftCaption(c, text) {
   const wide = c.measureText(words).width + 56;
   c.fillStyle = P.abyss;
   c.beginPath();
-  c.roundRect((W - wide) / 2, 1682, wide, 88, 26);
+  c.roundRect((W - wide) / 2, 1472, wide, 88, 26);
   c.fill();
   c.fillStyle = P.foam;
   c.textBaseline = 'middle';
-  c.fillText(words, (W - wide) / 2 + 28, 1729);
+  c.fillText(words, (W - wide) / 2 + 28, 1519);
 }

@@ -33,7 +33,7 @@ export const CaptionOverlay: React.FC<{ pages: CaptionPage[] }> = ({ pages }) =>
       <div
         style={{
           position: 'absolute',
-          bottom: 150,
+          bottom: 360,
           left: '8%',
           width: '84%',
           display: 'flex',

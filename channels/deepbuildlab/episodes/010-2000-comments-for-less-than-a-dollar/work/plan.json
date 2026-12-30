@@ -1,17 +1,192 @@
 {
   "id": "010",
-  "title": "Our Support Bot: 2,000 Comments for Less Than $1",
+  "title": "Our AI Bot Answers Comments. It Can't Press Send.",
   "slug": "2000-comments-for-less-than-a-dollar",
   "sourceScript": "episodes/010-2000-comments-for-less-than-a-dollar/script.md",
   "script": "episodes/010-2000-comments-for-less-than-a-dollar/spoken.md",
-  "targetDuration": 28.32,
+  "targetDuration": 26.07,
   "shots": [
     {
       "id": "01",
-      "beat": "2,000 comments for less than $1",
-      "scriptLine": "Our support bot can handle two thousand comments for less than a dollar.",
+      "beat": "Our AI bot can't press send",
+      "scriptLine": "This AI bot answers our comments. But it can't press send.",
       "keywords": [
-        "thousand"
+        "send"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Our AI bot",
+            "can't press send"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "02",
+      "beat": "1. Collect Plain code",
+      "scriptLine": "Code collects them from YouTube, TikTok and Instagram.",
+      "keywords": [
+        "YouTube"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1. Collect",
+            "Plain code"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: stats/comments.ts"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.96
+    },
+    {
+      "id": "03",
+      "beat": "2. Write The only AI",
+      "scriptLine": "A small AI gets one comment and drafts one reply. No tools, no logins.",
+      "keywords": [
+        "drafts"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "2. Write",
+            "The only AI"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/haiku.ts"
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.06
+    },
+    {
+      "id": "04",
+      "beat": "3. Check Plain code",
+      "scriptLine": "Code checks the draft. Links, phone numbers, hidden text: blocked.",
+      "keywords": [
+        "blocked"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "3. Check",
+            "Plain code"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/rules.mjs"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.66
+    },
+    {
+      "id": "05",
+      "beat": "4. Send Only a human",
+      "scriptLine": "Then a human reads it and clicks send.",
+      "keywords": [
+        "human"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "4. Send",
+            "Only a human"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/reply.ts"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.96
+    },
+    {
+      "id": "06",
+      "beat": "2,000 comments for less than $1",
+      "scriptLine": "Two thousand comments cost less than a dollar.",
+      "keywords": [
+        "dollar"
       ],
       "source": "scene",
       "scene": {
@@ -34,52 +209,16 @@
             "2,000 comments",
             "for less than $1"
           ],
-          "source": "Measured: 12 comments, $0.0041",
-          "highlightIndex": 1,
-          "opening": true
-        }
-      },
-      "motion": "static",
-      "durationHint": 4.71
-    },
-    {
-      "id": "02",
-      "beat": "Plugs into all three",
-      "scriptLine": "It plugs into YouTube, TikTok and Instagram.",
-      "keywords": [
-        "TikTok"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "Plugs into",
-            "all three"
-          ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.61
+      "durationHint": 2.96
     },
     {
-      "id": "03",
+      "id": "07",
       "beat": "Four parts Only one is AI",
-      "scriptLine": "Four parts. Only one is AI.",
+      "scriptLine": "Because only one of the four parts is AI.",
       "keywords": [
         "one"
       ],
@@ -108,181 +247,11 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.26
-    },
-    {
-      "id": "04",
-      "beat": "1. Collect Plain code",
-      "scriptLine": "Code collects the open comments.",
-      "keywords": [
-        "collects"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "1. Collect",
-            "Plain code"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 1.9
-    },
-    {
-      "id": "05",
-      "beat": "2. Write The only AI",
-      "scriptLine": "A small model gets one comment and drafts one reply. No tools, no logins.",
-      "keywords": [
-        "drafts"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "2. Write",
-            "The only AI"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 5.06
-    },
-    {
-      "id": "06",
-      "beat": "3. Check Plain code",
-      "scriptLine": "Then code checks the draft. Links, phone numbers, hidden text: blocked.",
-      "keywords": [
-        "blocked"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "3. Check",
-            "Plain code"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 4.01
-    },
-    {
-      "id": "07",
-      "beat": "4. Send A human",
-      "scriptLine": "A human reads it and clicks send.",
-      "keywords": [
-        "human"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "4. Send",
-            "A human"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 2.61
+      "durationHint": 3.31
     },
     {
       "id": "08",
-      "beat": "Use AI for one step",
-      "scriptLine": "So use AI for one step, not for all of them.",
-      "keywords": [
-        "one"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "Use AI for",
-            "one step"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 4.01
-    },
-    {
-      "id": "09",
-      "beat": "2,000 comments for less than $1",
+      "beat": "Our AI bot can't press send",
       "scriptLine": "That's how",
       "keywords": [
         "how"
@@ -305,10 +274,9 @@
             }
           ],
           "lines": [
-            "2,000 comments",
-            "for less than $1"
+            "Our AI bot",
+            "can't press send"
           ],
-          "source": "Measured: 12 comments, $0.0041",
           "highlightIndex": 1
         }
       },
