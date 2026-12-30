@@ -27,7 +27,10 @@ const kept = new Map();
 /** a recording, all equally loud, with the place where the tone really begins */
 function record(file) {
   if (kept.has(file)) return kept.get(file);
-  const { out, rate } = wav(path.join(ROOT, file)); let top = 0; for (const c of out) for (const v of c) top = Math.max(top, Math.abs(v));
+  let { out, rate } = wav(path.resolve(ROOT, file)); let top = 0;
+  // recorded finer than we need: every two values become one
+  while (rate >= 88200) { out = out.map((c) => { const h = new Float32Array(c.length >> 1); for (let i = 0; i < h.length; i++) h[i] = (c[2 * i] + c[2 * i + 1]) / 2; return h; }); rate /= 2; }
+  for (const c of out) for (const v of c) top = Math.max(top, Math.abs(v));
   let from = 0; while (from < out[0].length && Math.max(Math.abs(out[0][from]), Math.abs(out[1][from])) < top * 0.06) from++;
   const r = { out, rate, top, from: Math.max(0, from - Math.floor(rate * 0.004)) }; kept.set(file, r); return r;
 }
@@ -35,9 +38,9 @@ const lists = {};
 const notes = (who) => (lists[who] ??= readdirSync(path.join(ROOT, PLAYERS[who][0])).filter((f) => f.endsWith(".wav")).flatMap((f) => { const m = f.match(/_([A-G]#?)(\d)_v(\d)/); return m ? [{ file: `${PLAYERS[who][0]}/${f}`, note: 12 * (Number(m[2]) + 2) + NOTE[m[1]], loud: Number(m[3]) }] : []; }));
 export function orchestra({ put, dry, wet }) {
   let turn = 0;
-  /** one recording: t is where the tone begins. speed below 1 is deeper and longer */
-  function sample(file, t, { gain = 1, speed = 1, len = 99, a = 0.002, r = 0.08, pan = 0, far = 0.5, skip = 0, dark = 0 } = {}) {
-    const { out, rate, top, from } = record(file), step = (rate / RATE) * speed, n = Math.min(Math.floor(len * RATE), Math.floor((out[0].length - from - skip * rate - 2) / step)), start = Math.round(t * RATE), c = dark ? 1 - Math.exp((-2 * Math.PI * dark) / RATE) : 1, low = [0, 0];
+  /** one recording: t is where the tone begins. cue: start at this second of the recording instead. speed below 1 is deeper and longer */
+  function sample(file, t, { gain = 1, speed = 1, len = 99, a = 0.002, r = 0.08, pan = 0, far = 0.5, skip = 0, dark = 0, cue } = {}) {
+    const { out, rate, top, from: begins } = record(file), from = cue === undefined ? begins : Math.floor(cue * rate), step = (rate / RATE) * speed, n = Math.min(Math.floor(len * RATE), Math.floor((out[0].length - from - skip * rate - 2) / step)), start = Math.round(t * RATE), c = dark ? 1 - Math.exp((-2 * Math.PI * dark) / RATE) : 1, low = [0, 0];
     for (let i = 0; i < n; i++) {
       const p = from + skip * rate + i * step, k = Math.floor(p), f = p - k, x = i / RATE, e = Math.min(1, x / a) * Math.min(1, (n - i) / RATE / r) * (gain / top);
       for (const s of [0, 1]) { low[s] += c * ((out[s][k] * (1 - f) + out[s][k + 1] * f) * e - low[s]); const side = Math.max(-1, Math.min(1, pan + (s ? 0.7 : -0.7))); put(dry, start + i, low[s] * (1 - far), side); put(wet, start + i, low[s] * far * 1.6, side); }

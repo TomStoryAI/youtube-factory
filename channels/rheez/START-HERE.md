@@ -47,3 +47,7 @@ Render the trailer as lifelike film with **Wan 2.2 image-to-video on this comput
 - Use simple English.
 - **Wan clips stutter:** nearly every Wan clip steps short, long, short, long. Measure it with `pace.py <clip>`, then `smooth()` in `jobs60.py` evens it out. Do this for every new clip.
 - `cut.py` runs on the graphics card about thirteen times faster than on the processor. Use `CPU=1` only while Wan is filming.
+- Trailer 17 is cut on the beat: `BEAT`, `SHOTS` and `HITS` in `trailer-film.mjs` are read by the sound and copied by the pictures (`battle17.py`, `gun17.py`). In `C:/Programmierung/wan`: `bolts.py` lays moving lasers, flashes and sparks over any clip, `out17.py` makes the zoom out of his eye with the tear, `taps17.py` the claws, `jobs17.py` the cut lists, `steady.py` takes small hops out of a clip.
+- Never let the picture model paint lasers: they stand still. Ask for ships without shots and draw the shots with `bolts.py`.
+- If a ship in a Wan clip flies backwards, play the clip backwards.
+- Sound of the war: recordings of the Sonniss GDC 2026 bundle in `C:/Programmierung/wan/download-sonniss/sounds`. Free inside a finished film, but the files must never go into this repo or be passed on.

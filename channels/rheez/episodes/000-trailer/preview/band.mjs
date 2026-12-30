@@ -50,14 +50,14 @@ function bell(start, note, gain, len = 3, pan = 0) { for (let i = 0, from = Math
 function air(start, len, from, to, gain, a, r, bus = room) {
   for (const side of [-0.6, 0.6]) { let l = 0, b = 0; for (let i = 0, k = Math.floor(start * RATE), n = Math.floor(len * RATE); i < n; i++) { const t = i / RATE, f = from + (to - from) * (t / len), g = 2 * Math.sin((Math.PI * f) / RATE); l += g * b; b += g * (rnd() - l - 0.9 * b); put(bus, k + i, b * gain * env(t, len, a, r), side); } }
 }
-/** music(t): how loud the music is. limit: loud places are held down softly and early instead of being cut off */
-function finish({ name, cuts, talk, quiet = () => false, voicesOnly, music = () => 1, limit = false }) {
 // a big hall
 const hall = (x, shift) => {
-  const y = new Float32Array(N), combs = [1687, 1931, 2153, 2347, 2767, 3109].map((d) => ({ b: new Float32Array(Math.round((d + shift) * 1.6)), i: 0, l: 0 })), alls = [347, 113, 53].map((d) => ({ b: new Float32Array(Math.round((d + shift / 4) * 1.6)), i: 0 }));
-  for (let i = 0; i < N; i++) { let o = 0; for (const q of combs) { const v = q.b[q.i]; q.l += 0.45 * (v - q.l); q.b[q.i] = x[i] + q.l * 0.86; q.i = (q.i + 1) % q.b.length; o += v; } o /= 6; for (const q of alls) { const v = q.b[q.i], w = o + v * 0.6; q.b[q.i] = w; q.i = (q.i + 1) % q.b.length; o = v - 0.6 * w; } y[i] = o; }
+  const y = new Float32Array(x.length), combs = [1687, 1931, 2153, 2347, 2767, 3109].map((d) => ({ b: new Float32Array(Math.round((d + shift) * 1.6)), i: 0, l: 0 })), alls = [347, 113, 53].map((d) => ({ b: new Float32Array(Math.round((d + shift / 4) * 1.6)), i: 0 }));
+  for (let i = 0; i < x.length; i++) { let o = 0; for (const q of combs) { const v = q.b[q.i]; q.l += 0.45 * (v - q.l); q.b[q.i] = x[i] + q.l * 0.86; q.i = (q.i + 1) % q.b.length; o += v; } o /= 6; for (const q of alls) { const v = q.b[q.i], w = o + v * 0.6; q.b[q.i] = w; q.i = (q.i + 1) % q.b.length; o = v - 0.6 * w; } y[i] = o; }
   return y;
 };
+/** music(t): how loud the music is. limit: loud places are held down softly and early instead of being cut off */
+function finish({ name, cuts, talk, quiet = () => false, voicesOnly, music = () => 1, limit = false }) {
 const halls = [hall(wet[0], 0), hall(wet[1], 41)];
 const speech = new Float32Array(N), duck = new Float32Array(N).fill(1);
 // a line may say how far the music steps back for it and how loud it is
@@ -65,19 +65,21 @@ for (const [id, t, back = 0.5, loud = 1] of talk) { const { data } = voice(id), 
 let d = 1; const out = [new Float32Array(N), new Float32Array(N)];
 let gate = 1; const dull = [0, 0], open = limit ? 0.75 : 0; // open: brings the bow hair, the brass and the metal forward
 for (let i = 0; i < N; i++) { const t = i / RATE; d += (duck[i] - d) * 0.0002; gate += ((quiet(t) ? 0 : 1) - gate) * 0.004; if (quiet(t) && gate < 1e-4) gate = 0; for (const k of [0, 1]) { const m = dry[k][i] * 0.9 + wet[k][i] * 0.55 + halls[k][i] * 0.75; dull[k] += 0.28 * (m - dull[k]); out[k][i] = (m + open * (m - dull[k])) * 1.3 * d * gate * music(t) + room[k][i] * gate + speech[i] * 0.95; } }
+const squeeze = new Float32Array(N).fill(1);
 if (limit) {
   // looks 6 thousandths of a second ahead, comes back slowly: no crackle, no pumping
   const AHEAD = 288, TOP = 0.8, need = new Float32Array(N); for (let i = 0; i < N; i++) need[i] = Math.min(1, TOP / Math.max(1e-6, Math.abs(out[0][i]), Math.abs(out[1][i])));
   const low = new Float32Array(N), q = []; for (let i = N - 1, h = 0; i >= 0; i--) { while (q.length > h && need[q.at(-1)] >= need[i]) q.pop(); q.push(i); while (q[h] > i + AHEAD) h++; low[i] = need[q[h]]; if (h > 9999) { q.splice(0, h); h = 0; } }
   let g = 1; const back = 1 - Math.exp(-1 / (0.16 * RATE)), gain = new Float32Array(N); for (let i = 0; i < N; i++) { g = low[i] < g ? low[i] : g + (low[i] - g) * back; gain[i] = g; }
-  let sum = 0; for (let i = 0; i < N; i++) { sum += gain[i] - (i >= AHEAD ? gain[i - AHEAD] : 1 * (i < AHEAD ? 0 : 0)); const v = sum / Math.min(i + 1, AHEAD); for (const k of [0, 1]) out[k][i] *= Math.min(v, need[i] * 1.12); }
+  let sum = 0; for (let i = 0; i < N; i++) { sum += gain[i] - (i >= AHEAD ? gain[i - AHEAD] : 1 * (i < AHEAD ? 0 : 0)); const v = sum / Math.min(i + 1, AHEAD); squeeze[i] = Math.min(v, need[i] * 1.12); for (const k of [0, 1]) out[k][i] *= Math.min(v, need[i] * 1.12); }
 }
 const wav = Buffer.alloc(44 + N * 4); wav.write("RIFF", 0); wav.writeUInt32LE(36 + N * 4, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22); wav.writeUInt32LE(RATE, 24); wav.writeUInt32LE(RATE * 4, 28); wav.writeUInt16LE(4, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(N * 4, 40);
 for (let i = 0; i < N; i++) for (const k of [0, 1]) wav.writeInt16LE(Math.round((limit ? Math.max(-0.97, Math.min(0.97, out[k][i] * 1.16)) : Math.tanh(out[k][i] * 1.15) * 0.93) * 32767 * Math.min(1, (N - i) / 9600)), 44 + i * 4 + k * 2);
 mkdirSync(path.join(import.meta.dirname, "out"), { recursive: true }); writeFileSync(path.join(import.meta.dirname, `out/${name}`), wav);
 const db = (a, z, x = out[0]) => { let e = 0; for (let i = Math.floor(a * RATE); i < Math.floor(z * RATE); i++) e += x[i] ** 2; return (10 * Math.log10(e / ((z - a) * RATE) + 1e-12)).toFixed(0); };
-for (const q of cuts) console.log(q.name.padEnd(8), "all", db(q.start, q.end).padStart(5), "dB | voice", db(q.start, q.end, speech).padStart(5)); let peak = 0; for (const v of out[0]) peak = Math.max(peak, Math.abs(v)); console.log("peak", peak.toFixed(2));
+const held = (a, z) => { let s = 0, k = 0; for (let i = Math.floor(a * RATE); i < Math.floor(z * RATE); i += 16) { s += squeeze[i]; k++; } return (20 * Math.log10(s / k)).toFixed(1); };
+for (const q of cuts) console.log(q.name.padEnd(8), "held down", held(q.start, q.end).padStart(5), "dB |", "all", db(q.start, q.end).padStart(5), "dB | voice", db(q.start, q.end, speech).padStart(5)); let peak = 0; for (const v of out[0]) peak = Math.max(peak, Math.abs(v)); console.log("peak", peak.toFixed(2));
 if (voicesOnly) { const w = Buffer.from(wav); for (let i = 0; i < N; i++) for (const k of [0, 1]) w.writeInt16LE(Math.round(Math.tanh(speech[i]) * 30000), 44 + i * 4 + k * 2); writeFileSync(voicesOnly, w); }
 }
-return { N, T, rnd, put, env, choir, saw, drum, bell, air, dry, wet, room, finish, OH, AH };
+return { N, T, rnd, hall, put, env, choir, saw, drum, bell, air, dry, wet, room, finish, OH, AH };
 }
