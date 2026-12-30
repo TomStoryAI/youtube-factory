@@ -1,17 +1,17 @@
 {
-  "id": "011",
-  "title": "Our AI Bot Stopped 0 of 9 Bad Replies",
-  "slug": "our-ai-bot-stopped-0-of-9-bad-replies",
-  "sourceScript": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/script.md",
-  "script": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/spoken.md",
-  "targetDuration": 33.83,
+  "id": "010",
+  "title": "You Don't Need an AI Agent for Everything",
+  "slug": "you-dont-need-an-ai-agent-for-everything",
+  "sourceScript": "episodes/010-you-dont-need-an-ai-agent-for-everything/script.md",
+  "script": "episodes/010-you-dont-need-an-ai-agent-for-everything/spoken.md",
+  "targetDuration": 29.27,
   "shots": [
     {
       "id": "01",
-      "beat": "9 bad replies. 0 stopped",
-      "scriptLine": "We tested nine bad replies on our AI bot. It stopped none.",
+      "beat": "AI agent answers YouTube comments",
+      "scriptLine": "We built an AI agent that answers YouTube comments.",
       "keywords": [
-        "none"
+        "agent"
       ],
       "source": "scene",
       "scene": {
@@ -31,22 +31,22 @@
             }
           ],
           "lines": [
-            "9 bad replies.",
-            "0 stopped"
+            "AI agent answers",
+            "YouTube comments"
           ],
           "highlightIndex": 1,
           "opening": true
         }
       },
       "motion": "static",
-      "durationHint": 4.36
+      "durationHint": 3.31
     },
     {
       "id": "02",
-      "beat": "All ready to go out",
-      "scriptLine": "Links, a phone number, an advert. All ready to go out.",
+      "beat": "Not everything needs an agent",
+      "scriptLine": "But you don't need an agent for everything.",
       "keywords": [
-        "ready"
+        "everything"
       ],
       "source": "scene",
       "scene": {
@@ -66,22 +66,21 @@
             }
           ],
           "lines": [
-            "All ready",
-            "to go out"
+            "Not everything",
+            "needs an agent"
           ],
-          "source": "Test run, nothing was posted",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.01
+      "durationHint": 2.96
     },
     {
       "id": "03",
-      "beat": "The rules were never used",
-      "scriptLine": "We had safety rules. But the send button never used them.",
+      "beat": "4 programs for 1 comment",
+      "scriptLine": "Claude's first plan: four programs and a database. For one open comment.",
       "keywords": [
-        "never"
+        "four"
       ],
       "source": "scene",
       "scene": {
@@ -101,21 +100,21 @@
             }
           ],
           "lines": [
-            "The rules",
-            "were never used"
+            "4 programs",
+            "for 1 comment"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.01
+      "durationHint": 4.36
     },
     {
       "id": "04",
-      "beat": "Assume it is already tricked",
-      "scriptLine": "So now we build as if the AI is already tricked.",
+      "beat": "Docker too? \"Yes\"",
+      "scriptLine": "I asked about adding Docker. Claude said yes.",
       "keywords": [
-        "tricked"
+        "yes"
       ],
       "source": "scene",
       "scene": {
@@ -135,21 +134,22 @@
             }
           ],
           "lines": [
-            "Assume it is",
-            "already tricked"
+            "Docker too?",
+            "\"Yes\""
           ],
+          "source": "Our real chat, Dec 29",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.01
+      "durationHint": 2.96
     },
     {
       "id": "05",
-      "beat": "It can only write text",
-      "scriptLine": "It reads one comment. It has no tools, no files, no logins.",
+      "beat": "Stop agreeing with me",
+      "scriptLine": "So I typed: stop agreeing with me. Claude answered: I overbuilt this.",
       "keywords": [
-        "logins"
+        "agreeing"
       ],
       "source": "scene",
       "scene": {
@@ -169,9 +169,10 @@
             }
           ],
           "lines": [
-            "It can only",
-            "write text"
+            "Stop agreeing",
+            "with me"
           ],
+          "source": "Our real chat, Dec 29",
           "highlightIndex": 1
         }
       },
@@ -180,8 +181,8 @@
     },
     {
       "id": "06",
-      "beat": "2 checks, 1 human click",
-      "scriptLine": "Code checks its text twice. Then a human clicks send.",
+      "beat": "AI writes. A human sends",
+      "scriptLine": "Now the AI writes a reply, and a human clicks send. On a page we already had.",
       "keywords": [
         "human"
       ],
@@ -203,21 +204,21 @@
             }
           ],
           "lines": [
-            "2 checks,",
-            "1 human click"
+            "AI writes.",
+            "A human sends"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 3.66
+      "durationHint": 6.11
     },
     {
       "id": "07",
-      "beat": "6 attacks. 0 drafts",
-      "scriptLine": "Then we sent six attacks. None of them got a draft.",
+      "beat": "What do we already have?",
+      "scriptLine": "Before you build an agent, ask: what do we already have?",
       "keywords": [
-        "None"
+        "already"
       ],
       "source": "scene",
       "scene": {
@@ -237,10 +238,9 @@
             }
           ],
           "lines": [
-            "6 attacks.",
-            "0 drafts"
+            "What do we",
+            "already have?"
           ],
-          "source": "Our test with Haiku, Dec 29",
           "highlightIndex": 1
         }
       },
@@ -249,10 +249,10 @@
     },
     {
       "id": "08",
-      "beat": "Test the button, not the rule",
-      "scriptLine": "So test the button people click, not the rule you wrote.",
+      "beat": "AI agent answers YouTube comments",
+      "scriptLine": "And that's how",
       "keywords": [
-        "button"
+        "how"
       ],
       "source": "scene",
       "scene": {
@@ -272,54 +272,20 @@
             }
           ],
           "lines": [
-            "Test the button,",
-            "not the rule"
+            "AI agent answers",
+            "YouTube comments"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.01
-    },
-    {
-      "id": "09",
-      "beat": "9 bad replies. 0 stopped",
-      "scriptLine": "I know that since",
-      "keywords": [
-        "since"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "9 bad replies.",
-            "0 stopped"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 1.4
+      "durationHint": 1.2
     }
   ],
   "audio": {
-    "vo": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/vo/raw.mp3",
-    "music": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/music/lab-pulse.mp3",
+    "vo": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/vo/raw.mp3",
+    "music": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/music/lab-pulse.mp3",
     "musicGainDb": -18,
-    "sfxDir": "episodes/011-our-ai-bot-stopped-0-of-9-bad-replies/work/audio/sfx"
+    "sfxDir": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/sfx"
   }
 }

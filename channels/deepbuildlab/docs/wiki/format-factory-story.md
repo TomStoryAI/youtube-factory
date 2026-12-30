@@ -19,6 +19,8 @@ status: draft
 The owner, 2026-12-29: "it should be meta shit about the factory. how we set it up first and then build it. A channel that will attract
 viewers from matt pocock. [...] Where are we doing agentic engineering where is it helping us. Where didnt it help?"
 
+- **First line = what we build** (the owner, 2026-12-30): in words a stranger knows, with the thing at work in the first picture. Numbers come after that.
+  Second line: the turn. Each film names one guess from `content/theories.json`.
 - **Viewers:** working developers who already know specs, tracer bullets, feedback loops and skills. Never explain these words to them.
   Show what happened when we did it.
 - **Subject:** the factory itself. Setting it up, building it, what helped, what did not. Failures count as much as wins.

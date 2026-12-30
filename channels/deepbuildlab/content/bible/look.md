@@ -10,7 +10,8 @@ sich da auch mal was bewegt“.
 ## Figur
 
 - **Seit Folge 010 ist die Hauptfigur ein Roboter** (Mensch, 2026-12-30: „more robotic agentlike“): `src/render/scenes/story/Robot.tsx`, gleiche Posen und Maße wie der
-  Taucher. Bildschirm als Gesicht, Antenne, Greifer, Schraube auf dem Rücken. Eigene Figur, kein Maskottchen oder Logo von Anthropic.
+  Taucher. Seit der zweiten Fassung (Mensch, 2026-12-30) ist der **Helm der ganze Körper**: Bildschirm als Gesicht, Füße direkt aus dem Helm, kleiner Rotor oben,
+  kurze Paddelhände ohne Finger. Eigene Figur, kein Maskottchen oder Logo von Anthropic.
 - **Wer ist wer:** Roboter in Orange = der Agent. Taucher in Weiß = der Mensch. In 007 bis 009 war der orange Taucher noch der Mensch.
 - Bis Folge 009: Tiefseetaucher mit orangem Anzug, weißem Helm, rundem Visier, gelbem Tank und gelben Flossen.
 - Gesicht nur aus Augen und Mund im Visier: `calm`, `strain`, `happy`. Kein Text auf der Figur.

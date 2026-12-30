@@ -1,12 +1,12 @@
-# Our AI Bot Stopped 0 of 9 Bad Replies — Deep Build Lab Upload Sheet
+# We Attacked Our Own AI Agent — Deep Build Lab Upload Sheet
 
 ## Title
 
-Our AI Bot Stopped 0 of 9 Bad Replies
+We Attacked Our Own AI Agent
 
 ## Description
 
-We ran nine bad replies through our own reply tool: links, a phone number, an advert. It stopped none of them. It was a test, nothing was posted.
+We built an AI agent that answers our YouTube comments. Then we attacked it: nine bad replies went into our send code, with links, a phone number and an advert. It blocked none. It was a test, nothing was posted.
 
 We did have safety rules. They only belonged to a helper that was switched off, and even there they caught 3 of 9. The Send button never called them.
 
@@ -31,12 +31,12 @@ Which of your safety checks have you never seen fail on purpose? The factory is 
 ## Instagram Reel
 
 **Caption:**
-> We tested 9 bad replies on our AI bot. It stopped none. The rules existed, the Send button never used them. Open source: github.com/TomStoryAI/youtube-factory. Made with AI tools. #agenticengineering #claudecode #aicoding #buildinpublic
+> This AI agent answers our YouTube comments. So we attacked it. It blocked 0 of 9 bad replies. Open source: github.com/TomStoryAI/youtube-factory. Made with AI tools. #agenticengineering #claudecode #aicoding #buildinpublic
 
 ## TikTok
 
 **Caption:**
-> We tested 9 bad replies on our AI bot. It stopped none. The rules existed, the Send button never used them. Open source on GitHub: TomStoryAI/youtube-factory. #agenticengineering #claudecode #aicoding #buildinpublic
+> This AI agent answers our YouTube comments. So we attacked it. It blocked 0 of 9 bad replies. Open source on GitHub: TomStoryAI/youtube-factory. #agenticengineering #claudecode #aicoding #buildinpublic
 
 ## Settings
 

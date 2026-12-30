@@ -1,17 +1,17 @@
 {
-  "id": "010",
-  "title": "We Had 1 Comment. Claude Designed 4 Programs.",
-  "slug": "we-had-1-comment-claude-designed-4-programs",
-  "sourceScript": "episodes/010-we-had-1-comment-claude-designed-4-programs/script.md",
-  "script": "episodes/010-we-had-1-comment-claude-designed-4-programs/spoken.md",
-  "targetDuration": 29.47,
+  "id": "011",
+  "title": "We Attacked Our Own AI Agent",
+  "slug": "we-attacked-our-own-ai-agent",
+  "sourceScript": "episodes/011-we-attacked-our-own-ai-agent/script.md",
+  "script": "episodes/011-we-attacked-our-own-ai-agent/spoken.md",
+  "targetDuration": 33.62,
   "shots": [
     {
       "id": "01",
-      "beat": "1 comment. 4 programs",
-      "scriptLine": "We had one comment to answer. Claude designed four programs and a database.",
+      "beat": "We attacked our own AI agent",
+      "scriptLine": "This AI agent answers our YouTube comments. So we attacked it.",
       "keywords": [
-        "database"
+        "attacked"
       ],
       "source": "scene",
       "scene": {
@@ -31,22 +31,22 @@
             }
           ],
           "lines": [
-            "1 comment.",
-            "4 programs"
+            "We attacked",
+            "our own AI agent"
           ],
           "highlightIndex": 1,
           "opening": true
         }
       },
       "motion": "static",
-      "durationHint": 4.71
+      "durationHint": 4.01
     },
     {
       "id": "02",
-      "beat": "Docker too? \"Yes\"",
-      "scriptLine": "I asked: should we run all of that in Docker? Claude said yes.",
+      "beat": "9 bad replies as a test",
+      "scriptLine": "We pushed nine bad replies into our send code. Links, a phone number, an advert.",
       "keywords": [
-        "yes"
+        "nine"
       ],
       "source": "scene",
       "scene": {
@@ -66,22 +66,22 @@
             }
           ],
           "lines": [
-            "Docker too?",
-            "\"Yes\""
+            "9 bad replies",
+            "as a test"
           ],
-          "source": "Our real chat, Dec 29",
+          "source": "Test run, nothing was posted",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.71
+      "durationHint": 5.41
     },
     {
       "id": "03",
-      "beat": "Stop agreeing",
-      "scriptLine": "So I typed: stop agreeing with me.",
+      "beat": "Blocked: 0 of 9",
+      "scriptLine": "It blocked none of them.",
       "keywords": [
-        "agreeing"
+        "none"
       ],
       "source": "scene",
       "scene": {
@@ -101,22 +101,22 @@
             }
           ],
           "lines": [
-            "Stop",
-            "agreeing"
+            "Blocked:",
+            "0 of 9"
           ],
-          "source": "Our real chat, Dec 29",
+          "source": "Test run, nothing was posted",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.61
+      "durationHint": 1.9
     },
     {
       "id": "04",
-      "beat": "Claude: \"I overbuilt this\"",
-      "scriptLine": "And Claude answered: I overbuilt this.",
+      "beat": "The rules were never used",
+      "scriptLine": "We had safety rules. Our send code never called them.",
       "keywords": [
-        "overbuilt"
+        "never"
       ],
       "source": "scene",
       "scene": {
@@ -136,22 +136,21 @@
             }
           ],
           "lines": [
-            "Claude:",
-            "\"I overbuilt this\""
+            "The rules",
+            "were never used"
           ],
-          "source": "Our real chat, Dec 29",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.26
+      "durationHint": 3.66
     },
     {
       "id": "05",
-      "beat": "We already had the page",
-      "scriptLine": "We already had a page with a send button. It just needed repairs.",
+      "beat": "It can only write text",
+      "scriptLine": "So now the AI gets one comment. No tools, no files, no logins.",
       "keywords": [
-        "repairs"
+        "logins"
       ],
       "source": "scene",
       "scene": {
@@ -171,8 +170,8 @@
             }
           ],
           "lines": [
-            "We already",
-            "had the page"
+            "It can only",
+            "write text"
           ],
           "highlightIndex": 1
         }
@@ -182,10 +181,10 @@
     },
     {
       "id": "06",
-      "beat": "\"Should we?\" invites a yes",
-      "scriptLine": "My question was the problem. \"Should we\" invites a yes.",
+      "beat": "2 checks, 1 human click",
+      "scriptLine": "Code checks every reply twice. Then a human clicks send.",
       "keywords": [
-        "yes"
+        "human"
       ],
       "source": "scene",
       "scene": {
@@ -205,8 +204,8 @@
             }
           ],
           "lines": [
-            "\"Should we?\"",
-            "invites a yes"
+            "2 checks,",
+            "1 human click"
           ],
           "highlightIndex": 1
         }
@@ -216,10 +215,10 @@
     },
     {
       "id": "07",
-      "beat": "Ask this instead",
-      "scriptLine": "Ask this instead: what's the easiest secure version, and what do we already have?",
+      "beat": "6 tricks. 0 bad replies",
+      "scriptLine": "Then we tried to trick it six times. No bad reply came out.",
       "keywords": [
-        "already"
+        "No"
       ],
       "source": "scene",
       "scene": {
@@ -239,19 +238,54 @@
             }
           ],
           "lines": [
-            "Ask this",
-            "instead"
+            "6 tricks.",
+            "0 bad replies"
+          ],
+          "source": "Our test with Haiku, Dec 29",
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.71
+    },
+    {
+      "id": "08",
+      "beat": "Test the button, not the rule",
+      "scriptLine": "So test the button people click, not the rule you wrote.",
+      "keywords": [
+        "button"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Test the button,",
+            "not the rule"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 5.06
+      "durationHint": 4.01
     },
     {
-      "id": "08",
-      "beat": "1 comment. 4 programs",
-      "scriptLine": "I ask that now, because",
+      "id": "09",
+      "beat": "We attacked our own AI agent",
+      "scriptLine": "And that matters, because",
       "keywords": [
         "because"
       ],
@@ -273,20 +307,20 @@
             }
           ],
           "lines": [
-            "1 comment.",
-            "4 programs"
+            "We attacked",
+            "our own AI agent"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 1.75
+      "durationHint": 1.55
     }
   ],
   "audio": {
-    "vo": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/vo/raw.mp3",
-    "music": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/music/lab-pulse.mp3",
+    "vo": "episodes/011-we-attacked-our-own-ai-agent/work/audio/vo/raw.mp3",
+    "music": "episodes/011-we-attacked-our-own-ai-agent/work/audio/music/lab-pulse.mp3",
     "musicGainDb": -18,
-    "sfxDir": "episodes/010-we-had-1-comment-claude-designed-4-programs/work/audio/sfx"
+    "sfxDir": "episodes/011-we-attacked-our-own-ai-agent/work/audio/sfx"
   }
 }

@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Feedback** Die ersten Fassungen von 010 und 011 öffneten mit Zahlen; niemand verstand, was wir bauen. Regel im [Format](format-factory-story.md): Der erste
+Satz nennt das Ding, das wir bauen, das erste Bild zeigt es bei der Arbeit. Als Vermutung `say-what-we-build` in `content/theories.json`.
+
 **Look** Neue Hauptfigur: ein Roboter für den Agenten, der Taucher in Weiß ist der Mensch ([Format](format-factory-story.md)). Skripte und stumme Vorschauen für 010 und 011, warten auf das Ja des Menschen.
 
 ## 2026-12-29

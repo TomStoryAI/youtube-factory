@@ -48,6 +48,10 @@ export const head = (color, high, words, right = '') =>
 export const tick = (size, color = P.foam) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="display:block"><path d="M5 12.5l4.6 4.7L19 7.4" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
+/** A viewer's comment as on YouTube, invented on purpose: no real viewer is ever shown. */
+export const remark = (name, words, color: string = P.lagoon) =>
+  `<div style="position:absolute;left:40px;top:40px;width:104px;height:104px;border-radius:50%;background:${color}"></div>${text(40, 60, 54, name[1].toUpperCase(), { color: P.foam, css: 'width:104px;text-align:center' })}${text(176, 34, 36, name, { css: 'opacity:.6' })}${text(176, 84, 58, words)}`;
+
 export function stage(
   root,
   plan,
