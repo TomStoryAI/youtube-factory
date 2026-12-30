@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Release** Folge 010 „Our AI Bot Answers Comments. It Can't Press Send.“ öffentlich, Schnitt und Upload vom Menschen freigegeben („get this to all the platforms now its a good
+video“): [YouTube](https://www.youtube.com/shorts/ssdon7kY2Tw), [Instagram](https://www.instagram.com/deepbuildlab/reel/Dhk18pbPrP9/). TikTok wartet auf die Anmeldung.
+
 **Produktion** 010: Stimme Marcus mit Freigabe aufgenommen (230 Credits), vier selbst erzeugte Sounds, Schnitt wartet auf G4. Nach einem abgebrochenen Rendern kann
 der Bilderordner in `build/` blockiert sein; `episode:animate` dann kurz neu starten.
 

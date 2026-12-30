@@ -53,5 +53,5 @@ Which comment would you write to trick it? The bot is open source: https://githu
 | Language | English |
 | Audience | Not made for kids |
 | Altered / synthetic content disclosure | Yes |
-| Visibility | Not uploaded yet |
+| Visibility | Public on YouTube and Instagram since 2026-12-30 |
 | Cover frame | 0:01, the glass is down |

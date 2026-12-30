@@ -1,6 +1,6 @@
 # Our AI Bot Answers Comments. It Can't Press Send.
 
-**Episode 010** · 9:16 · 28.8 s · English · Deep Build Lab · script approved by the owner on 2026-12-30 ("yes that works"), voice Marcus, recorded on 2026-12-30 with the owner's yes, cut waits for the owner
+**Episode 010** · 9:16 · 28.8 s · English · Deep Build Lab · script approved by the owner on 2026-12-30 ("yes that works"), voice Marcus, recorded on 2026-12-30 with the owner's yes, cut approved and published on 2026-12-30
 
 **The concept:** assume the AI gets tricked, and build so that it does not matter. **The rule to copy:** an AI that reads strangers never gets the send button.
 
