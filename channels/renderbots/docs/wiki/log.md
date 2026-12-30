@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+**Neu** Folge 033 [Popcorn spielt Grieg](/pop.md) gebaut und auf YouTube veröffentlicht (MXHU9kuCbz8), als Test des leisen Anfangs.
+
 ## 2026-12-29
 
 **Neu** Folge 032 [Schlafende Katzen als Dominosteine](/nap.md) gebaut.

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "quiet-start",
+    "claim": "A film whose first second is clearly quieter than the rest, and which grows, keeps more people.",
+    "from": "Strongest of 22 measured properties in 17 films on 2026-12-30, but it may be luck. The owner's idea.",
+    "tests": []
+  },
+  {
+    "id": "visible-chain",
+    "claim": "A small thing that visibly sets a chain in motion keeps more people.",
+    "from": "018 and 024 were our best 3D films; 026 is a chain too and was only average.",
+    "tests": []
+  },
+  {
+    "id": "known-tune",
+    "claim": "A tune that everybody knows, played by the things in the picture, keeps more people.",
+    "from": "1,314 Shorts of 46 channels: films with a song in the title run far above their channel more often (13 % against 8 %).",
+    "tests": []
+  },
+  {
+    "id": "number-first",
+    "claim": "Opening with a number instead of a sentence keeps more people.",
+    "from": "018, 019 and 024 opened with a number.",
+    "tests": [
+      { "episode": "029", "result": "wrong", "final": false },
+      { "episode": "030", "result": "wrong", "final": false }
+    ]
+  },
+  {
+    "id": "hamster-lead",
+    "claim": "The hamster in the leading part keeps more people.",
+    "from": "The owner's idea; 022 was weak.",
+    "tests": [
+      { "episode": "022", "result": "wrong", "final": true },
+      { "episode": "030", "result": "wrong", "final": false }
+    ]
+  }
+]

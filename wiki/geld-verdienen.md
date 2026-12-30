@@ -96,6 +96,7 @@ Ausreißer bis dahin. **Nachtrag am Abend:** Der neue Gewinner ist die Katze mit
   stärkeren Idee. Als Nebenfigur bleibt er erlaubt.
 - **Nächste Vermutung: ein kleines Ding setzt sichtbar eine Kette in Gang.** Dafür sprechen nur 018 und 024, dagegen steht 026 (auch eine Kette, aber mittelmäßig). Test ist 032,
   mit denselben Marken, vorab festgelegt: nach zwei Stunden mindestens 62 % hält, höchstens 58 % ist falsch.
+- **Ab 30.12.2026** stehen alle Vermutungen mit ihrem Stand in `channels/renderbots/content/theories.json`, Ablauf und Analyse in [Film-Pipeline](/film-pipeline.md).
 - **Verwandt heißt eine Zutat ändern.** Am 29.12. hatte jeder Film mehrere neue Zutaten zugleich; der engste Verwandte von 018 (024) lief am besten.
 - **Nie unter 20 Sekunden** (Mensch, 29.12.2026). Die zwei schwächsten neuen Filme waren auch die kürzesten; das kann Zufall sein, die Regel gilt trotzdem.
   `minSeconds` in `channel.json` sperrt kürzere Filme in `episode:release`. Länger heißt: eine Stufe oder Wendung mehr, nie langsamer.

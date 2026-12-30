@@ -38,6 +38,9 @@ npm run format         # Biome format --write
 npm run test           # hook tests + vitest in every workspace
 npm run wiki:check     # OKF-v0.3 validation for wiki/ and every channel wiki
 npm run animation      # animation engine per channel: table, or -- <channel> <engine> to change it
+npm run viral -- renderbots 034 go  # the film pipeline: does the next of twelve steps (skill: viral-film)
+npm run lab -- renderbots   # which measured properties of our films go together with people staying
+npm run rivals -- renderbots  # films that ran far above their own channel's normal
 npm run loop           # settles the bet of every film and prints the next orders
 npm run stay -- renderbots  # who stayed and who swiped away, read from Studio within hours
 npm run council -- f   # asks Gemini and ChatGPT the question in file f

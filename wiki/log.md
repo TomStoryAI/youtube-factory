@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+**Creation** [Film-Pipeline und Vermutungen](/film-pipeline.md): `npm run viral`, `lab` und `rivals`; Ton ist die stärkste, noch unbewiesene Spur. Folge 033 testet sie.
+
 ## 2026-12-29
 
 **Ergebnis** [Geld verdienen](/geld-verdienen.md): 029 und 030 fallen durch, Zahl statt Satz hält nicht mehr Leute. Hamster als Hauptfigur pausiert. Nächster Test mit festen Marken: 032.

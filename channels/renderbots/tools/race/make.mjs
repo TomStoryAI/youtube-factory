@@ -10,8 +10,23 @@ const run = (command, args) => {
   if (status !== 0) throw new Error(`${command} ${args[0]} failed: ${error?.message ?? status}`);
 };
 
-/** picture.mp4 and sound.wav of a folder become final.mp4, at YouTube's loudness or softer, read once to the end. */
-export function finish(out, loud = -14) {
+/** One gain for the whole film: quiet places stay quiet. `loudnorm` alone would lift them. */
+function evenGain(file, loud) {
+  const { stderr } = spawnSync(
+    'ffmpeg',
+    ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'],
+    { encoding: 'utf8' },
+  );
+  const now = Number(/I:\s+(-?[\d.]+) LUFS/.exec(stderr)?.[1]);
+  if (!Number.isFinite(now)) throw new Error(`no loudness in ${file}`);
+  return `volume=${(loud - now).toFixed(2)}dB,alimiter=limit=0.84:attack=4:release=60:level=disabled`;
+}
+
+/**
+ * picture.mp4 and sound.wav of a folder become final.mp4, at YouTube's loudness or softer, read once to the end.
+ * range: keep the distance between quiet and loud exactly as composed.
+ */
+export function finish(out, loud = -14, { range = false } = {}) {
   const final = join(out, 'final.mp4');
   const quiet = ['-y', '-v', 'error'];
   const input = [
@@ -26,7 +41,7 @@ export function finish(out, loud = -14) {
   ];
   const audio = [
     '-af',
-    `loudnorm=I=${loud}:TP=-1:LRA=9`,
+    range ? evenGain(join(out, 'sound.wav'), loud) : `loudnorm=I=${loud}:TP=-1:LRA=9`,
     '-ar',
     '48000',
     '-c:a',
