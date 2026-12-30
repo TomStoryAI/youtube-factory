@@ -9,6 +9,7 @@
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
  * With "covers": true in channel.json a film without work/thumbnail.jpg does not go out.
+ * On a channel with content/taste.json the blind judge must have passed look and sound of this very file (npm run senses).
  * A film shorter than "minSeconds" of channel.json does not go out.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>
@@ -21,6 +22,7 @@ import { discoverChannels } from '../channels/discover';
 import { interchangeable, parseBet } from '../manager/loop';
 import { redactSecrets } from '../security/redact';
 import { assertYoutubeChannelId, resolveUploadChannel } from '../tools/channel/upload-guard.mjs';
+import { filmHash, sensesFaults } from '../tools/lab/rules.mjs';
 import { checkMetaVisibility } from '../tools/youtube-upload/schedule.mjs';
 import { ensureToken } from '../youtube/auth';
 import { createYouTubeClient } from '../youtube/client';
@@ -208,6 +210,15 @@ async function main(): Promise<void> {
   )
     throw new Error('not going out: no work/thumbnail.jpg, see wiki/vorschaubild.md');
   const film = await openAsBlob(join(dir, 'final.mp4'), { type: 'video/mp4' });
+  if (existsSync('content/taste.json')) {
+    const sheet = join(dir, 'work', 'senses.json');
+    const hash = filmHash(new Uint8Array(await film.arrayBuffer()));
+    const faults = sensesFaults(
+      existsSync(sheet) ? JSON.parse(readFileSync(sheet, 'utf8')) : undefined,
+      hash,
+    );
+    if (faults.length) throw new Error(`not going out: ${faults.join('; ')}`);
+  }
   // The owner's rule for a channel, "minSeconds" in channel.json.
   const { minSeconds = 0 } = channel.config as { minSeconds?: number };
   const seconds = filmSeconds(new Uint8Array(await film.arrayBuffer()));

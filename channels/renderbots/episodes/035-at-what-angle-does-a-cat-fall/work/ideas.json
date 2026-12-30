@@ -1,0 +1,86 @@
+{
+  "ideas": [
+    {
+      "name": "At what angle does a cat fall?",
+      "mechanism": "one room turns, one body refuses to: a real physics test with a counter",
+      "first": "The room is already tilted, the tower of blocks tips over, the cat sits and looks bored",
+      "stake": "She has to fall any moment now",
+      "surprise": "Four full turns and a flying piano leave her cold; one marble moves her 1 cm, and that is a scandal",
+      "like": "one question that watching answers, soft knocks, a perfect loop"
+    },
+    {
+      "name": "Same jump, other planet",
+      "mechanism": "one jump repeated under different gravity",
+      "first": "She hangs in the air, a finger below the fish",
+      "stake": "She will miss it",
+      "surprise": "On the comet she never comes down",
+      "like": "true numbers, compare"
+    },
+    {
+      "name": "How many balloons lift a cat?",
+      "mechanism": "a count until a threshold",
+      "first": "Her front paws already leave the ground",
+      "stake": "She does not want to fly",
+      "surprise": "It takes about 290",
+      "like": "a number nobody knows"
+    },
+    {
+      "name": "The cat in the atom",
+      "mechanism": "zoom inwards until the start comes back",
+      "first": "The camera is already inside her eye",
+      "stake": "Where does it end?",
+      "surprise": "Inside the atom sits the same cat",
+      "like": "endless loop"
+    },
+    {
+      "name": "The anchor",
+      "mechanism": "one ride down with true depths",
+      "first": "The anchor falls past a swimmer",
+      "stake": "It gets dark and does not stop",
+      "surprise": "The bottom blinks",
+      "like": "true scale"
+    },
+    {
+      "name": "Don't wake the baby",
+      "mechanism": "silence as the stake",
+      "first": "A plate stops a finger above the floor",
+      "stake": "The sleeping baby",
+      "surprise": "The baby throws the things",
+      "like": "held breath"
+    },
+    {
+      "name": "Will the suitcase close?",
+      "mechanism": "everything has to fit",
+      "first": "A piano folds flat",
+      "stake": "The train is leaving",
+      "surprise": "It opens again as a flat",
+      "like": "packing sounds"
+    },
+    {
+      "name": "Which cat is the robot?",
+      "mechanism": "spot the difference",
+      "first": "Ten cats look at you, one blinks too late",
+      "stake": "One of them is not a cat",
+      "surprise": "Nine switch off",
+      "like": "the viewer plays"
+    },
+    {
+      "name": "The late mirror",
+      "mechanism": "the reflection has its own time",
+      "first": "The mirror cat still sits while she already walks",
+      "stake": "Who copies whom?",
+      "surprise": "It is one second early",
+      "like": "magic one sees at once"
+    },
+    {
+      "name": "The flood",
+      "mechanism": "the order in which things begin to float",
+      "first": "The first cork lifts off",
+      "stake": "Cats hate water",
+      "surprise": "She stays dry by doing nothing",
+      "like": "true order, calm"
+    }
+  ],
+  "pick": "At what angle does a cat fall?",
+  "why": "Gemini and ChatGPT both put it first on 2026-12-30. Our cat is good at sitting and staring, the films with a number and real physics held most people, and it is one object, one test, one question. No paw starts anything."
+}

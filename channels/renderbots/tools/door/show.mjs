@@ -2,18 +2,19 @@
  * The whole film: four holes, each smaller than the last, then the open door. The last picture runs into the first.
  * She is always described as walking along her own +z; `yaw` turns her, so both directions through the wall are one movement.
  */
+import { simulate } from './flow.mjs';
 import { clamp, during, HOLE, LONG, lerp, pose, smooth } from './model.mjs';
 
 const TAU = Math.PI * 2;
 export const FILM = 20.9;
 /** Where she can turn round without touching the wall. */
-export const CLEAR = 1.9;
+export const CLEAR = 2.06;
 /** One centimetre of the words is a tenth of a unit across: 4 cm are a radius of 0.2, the door is 11 cm wide. */
 export const HOLES = [
   { cm: 4, r: 0.2, from: 0 },
-  { cm: 3, r: 0.15, from: 3.95 },
+  { cm: 3, r: 0.15, from: 4.05 },
   { cm: 2, r: 0.1, from: 7.2 },
-  { cm: 1, r: 0.05, from: 11.3 },
+  { cm: 1, r: 0.05, from: 11.35 },
 ];
 export const DOORSTEP = 16.45;
 export const AGAIN = 19.45;
@@ -31,27 +32,37 @@ export function words(t) {
 
 /** The four ways through: when she starts, when the face is free, when the behind is stuck, when it comes free. */
 export const PASSES = [
-  { yaw: 0, start: -2, face: 0.74, stuck: 2.62, pop: 3.45, clear: 3.95 },
-  { yaw: 1, start: 4.65, face: 5.15, stuck: 5.6, pop: 6.7, clear: 7.25 },
-  { yaw: 2, start: 7.95, face: 9.15, stuck: 9.65, pop: 10.75, clear: 11.3 },
-  { yaw: 3, start: 12.65, face: 13.65, stuck: 14.15, pop: 15.7, clear: 16.3 },
+  { yaw: 0, start: 19.65 - FILM, face: 0.74, stuck: 2.5, pop: 3.3, flow: 0.45, clear: 4.05 },
+  { yaw: 1, start: 4.65, face: 5.15, stuck: 5.5, pop: 6.325, flow: 0.55, clear: 7.25 },
+  { yaw: 2, start: 7.95, face: 9.15, stuck: 9.6, pop: 10.45, flow: 0.6, clear: 11.35 },
+  { yaw: 3, start: 12.65, face: 13.65, stuck: 14.1, pop: 15.125, flow: 0.85, clear: 16.3 },
 ];
+/** Round again: the first way through begins one film later. */
+const AGAIN_PASS = {
+  ...PASSES[0],
+  start: 19.65,
+  face: FILM + 0.74,
+  stuck: 99,
+  pop: 100,
+  clear: 101,
+};
 /** How far she is through the wall: middle of the trunk along her own way, 0 is the middle of the wall. */
 export function along(p, t) {
   const inside = smooth(p.start, p.start + 0.42, t);
   let a = lerp(-CLEAR, -1.42, inside);
   a += 0.09 * smooth(p.start + 0.42, p.face, t);
-  a = lerp(a, -0.88, smooth(p.face - 0.06, p.face + 0.1, t));
-  a = lerp(a, -0.38, smooth(p.stuck - 0.38, p.stuck, t));
-  a = lerp(a, -0.2, smooth(p.stuck, p.pop, t));
-  // Out like a cork, then a few steps.
-  const u = clamp((t - p.pop) / 0.2);
-  a = lerp(a, 0.95, 1 - (1 - u) ** 2);
-  a = lerp(a, CLEAR, smooth(p.pop + 0.1, p.clear, t));
+  a = lerp(a, -0.78, smooth(p.face - 0.1, p.face + 0.16, t));
+  a = lerp(a, -0.12, smooth(p.stuck - 0.42, p.stuck, t));
+  a = lerp(a, 0.16, smooth(p.stuck, p.pop, t));
+  // Her behind flows through: slowly at first, then all at once; the tail comes last.
+  const u = clamp((t - p.pop) / p.flow);
+  a = lerp(a, 1.02, u * u * (1.8 - 0.8 * u));
+  a = lerp(a, CLEAR, smooth(p.pop + 0.75 * p.flow, p.clear, t));
+  // She heaves in time with the tune.
   const strain =
-    smooth(p.start + 0.3, p.start + 0.45, t) * (1 - smooth(p.face - 0.04, p.face, t)) +
-    1.4 * during(t, p.stuck, p.stuck + 0.1, p.pop - 0.05, p.pop);
-  return a + 0.012 * strain * Math.sin(t * 34);
+    0.5 * smooth(p.start + 0.3, p.start + 0.45, t) * (1 - smooth(p.face - 0.1, p.face, t)) +
+    during(t, p.stuck, p.stuck + 0.12, p.pop - 0.12, p.pop);
+  return a + 0.045 * strain * Math.sin((t / 0.275) * TAU);
 }
 
 /** Planted while she moves over it, then lifted and set down in front. `way`: what she has walked. */
@@ -61,27 +72,38 @@ export function gait(way, phase, far = 0.13) {
   const k = (u - 0.68) / 0.32;
   return { z: lerp(-far, far, k * k * (3 - 2 * k)), y: 0.12 * Math.sin(Math.PI * k) };
 }
-/** Paws and feet relative to the middle of the trunk. `a`: where the trunk is; undefined: far from any wall. */
-function limbs(way, a) {
-  const shoulder = (a ?? 9) + 0.72;
-  const hip = (a ?? 9) - 0.62;
-  const fly = during(shoulder, -0.72, -0.38, 0.16, 0.42);
-  const trail = during(hip, -0.62, -0.3, 0.18, 0.5);
+/**
+ * Paws and feet relative to the middle of the trunk. `a`: where the trunk is; undefined: far from any wall.
+ * `body`: what the ring does to her; a paw on the floor stays where it is, however long she gets.
+ */
+function limbs(way, a, body) {
+  const [front, rear] = body ? [body.place(0.72), body.place(-0.62)] : [0.72, -0.62];
+  const shoulder = (a ?? 9) + front;
+  const hip = (a ?? 9) + rear;
+  const fly = during(shoulder, -0.92, -0.24, 0.14, 0.62);
+  // Her feet leave the wall last: they lie together behind her until they are through.
+  const trail = during(hip, -0.72, -0.3, 0.98, 1.36);
+  const tight = trail * smooth(-0.1, 0.4, a ?? 9);
+  const kick = Math.sin((way * TAU) / 0.45);
+  const planted = (z, more) => (body ? body.slice(z + more) : z + more);
   return {
     paws: [0, 0.5].map((phase, i) => {
-      const s = gait(way, phase);
+      const s = gait(way + front - 0.72, phase);
       return {
         x: (i ? 1 : -1) * lerp(0.19, 0.07, fly),
         y: lerp(s.y, HOLE.y - 0.1, fly),
-        z: 0.74 + lerp(s.z, 0.12, fly),
+        z: lerp(planted(front + 0.02, s.z), 0.88, fly),
       };
     }),
     feet: [0.25, 0.75].map((phase, i) => {
-      const s = gait(way, phase, 0.11);
+      const s = gait(way + rear + 0.62, phase, 0.11);
       return {
-        x: (i ? 1 : -1) * lerp(0.24, 0.07, trail),
-        y: lerp(s.y * 0.8, HOLE.y - 0.14, trail),
-        z: -0.68 + lerp(s.z, -0.42, trail),
+        x: (i ? 1 : -1) * lerp(0.24, 0.085, tight),
+        // Dragged along behind her they kick; close to the ring they lie together.
+        y: lerp(s.y * 0.8, lerp(0.3 + 0.13 * kick * (i ? 1 : -1), HOLE.y - 0.07, tight), trail),
+        z: lerp(planted(rear - 0.06, s.z), -1.42, trail),
+        trail,
+        tight,
       };
     }),
   };
@@ -89,12 +111,12 @@ function limbs(way, a) {
 
 const LOOKS = [
   // [from, to, right, up]: where she looks besides straight ahead; her own right, so it depends on the way she faces.
-  [2.55, 3.3, 1.15, 0.06],
+  [2.7, 3.25, 0.62, 0.06],
   [3.6, 4.0, 0.35, 0.1],
-  [5.75, 6.55, -1.95, 0.06],
-  [9.3, 10.05, 0.45, 0.06],
-  [10.15, 10.65, 1.2, 0.08],
-  [14.3, 15.5, -1.95, 0.06],
+  [5.7, 6.3, -1.75, 0.06],
+  [9.3, 9.95, 0.45, 0.06],
+  [10.05, 10.4, 0.7, 0.08],
+  [14.3, 15.1, -1.75, 0.06],
 ];
 /** The doubt before the smallest hole: down to it, over the shoulder to us, back to it. */
 const DOUBT = [11.65, 11.9, 12.32, 12.65];
@@ -135,6 +157,7 @@ function doorway(t) {
   const us = during(t, 17.9, 18.1, 18.85, 19.0);
   return {
     free: true,
+    flat: 1.4 * (1 - smooth(PASSES[3].clear, PASSES[3].clear + 0.3, t)),
     x: 1.06 * over,
     z: lerp(-CLEAR, -1.72, there),
     yaw,
@@ -153,13 +176,20 @@ const mix = (p, q, k) => {
   return Object.fromEntries(Object.keys(p).map((key) => [key, mix(p[key], q[key], k)]));
 };
 /** The tested opening, in the words of this file. */
-function opening(t) {
-  const p = pose('d', t);
-  const rel = (q) => ({ x: q.x, y: q.y, z: q.z - p.at });
-  return { ...p, paws: p.paws.map(rel), feet: p.feet.map(rel) };
+function opening(t, body) {
+  const p = pose(t);
+  const at = along(PASSES[0], t);
+  const rel = (q) => ({
+    x: q.x,
+    y: q.y,
+    trail: 0,
+    tight: 0,
+    z: body ? body.slice(q.z - at) : q.z - at,
+  });
+  return { ...p, at, paws: p.paws.map(rel), feet: p.feet.map(rel) };
 }
 
-function passing(t) {
+function passing(t, body) {
   const i = PASSES.findLastIndex((p) => t >= p.start);
   const p = PASSES[i];
   const next = PASSES[i + 1];
@@ -174,27 +204,28 @@ function passing(t) {
   const free = turn > 0;
   // Her behind is here, her face comes round to the open door.
   const peek = i % 2 ? during(t, p.stuck + 0.15, p.stuck + 0.33, p.pop - 0.2, p.pop - 0.03) : 0;
-  const wobble = Math.max(0, t - p.pop);
   return {
     at: a,
     free,
     x: 0,
     z: a * (i % 2 ? -1 : 1),
     yaw: Math.PI * ((i % 2) + (i % 2 ? -turn : turn)),
-    swing: (i % 2 ? 0.16 : 0.07) * Math.sin((t / 0.42) * TAU) * stuck,
+    swing: (i % 2 ? 0.13 : 0.05) * Math.sin((t / 0.55) * TAU) * stuck,
     head: [-0.1 * peek, lerp(0.27, -0.02, inside) - 0.1 * peek, lerp(0.2, 0.3, inside)],
     look: glance(t),
-    tilt: 0.12 * Math.sin(t * 8.5) * during(t, p.start + 0.4, p.start + 0.5, p.face - 0.05, p.face),
+    tilt:
+      0.12 *
+      Math.sin((t / 0.55) * TAU) *
+      during(t, p.start + 0.4, p.start + 0.5, p.face - 0.05, p.face),
     lid: 0.2 + 0.12 * stuck,
-    ...limbs(way, free ? undefined : a),
+    ...limbs(way, free ? undefined : a, free ? undefined : body),
     // Before the hole she lays the tail back; it follows her through as the last thing.
-    flat: 1.4 * during(tailAt, -0.75, -0.3, 0.62, 0.95),
-    wobble: 0.16 * Math.exp(-wobble * 5) * Math.sin(wobble * 24) * smooth(0, 0.05, wobble),
+    flat: 1.4 * smooth(-0.75, -0.3, tailAt) * (1 - smooth(0, 0.4, turn)),
   };
 }
 
-export function act(t) {
-  const calm = { swing: 0, tilt: 0, flat: 0, wobble: 0, free: false, x: 0, z: 0, yaw: 0, at: 0 };
+function drawn(t, body) {
+  const calm = { swing: 0, tilt: 0, flat: 0, free: false, x: 0, z: 0, yaw: 0, at: 0 };
   const sway = 0.4 * Math.sin((t / 1.1) * TAU);
   const blink = Math.max(0, ...BLINKS.map((b) => 1 - Math.abs(t - b) / 0.08));
   const full = (p) => ({
@@ -205,7 +236,7 @@ export function act(t) {
     hole: ring(t),
   });
   const start = (s) => {
-    const p = opening(s);
+    const p = opening(s, body);
     return full({
       at: p.at,
       z: p.at,
@@ -222,12 +253,11 @@ export function act(t) {
     free: p.free && q.free,
   });
   if (t < 2) return start(t);
-  if (t < 2.4) return joined(start(t), full(passing(t)), smooth(2, 2.4, t));
-  if (t < PASSES[3].clear) return full(passing(t));
+  if (t < 2.4) return joined(start(t), full(passing(t, body)), smooth(2, 2.4, t));
+  if (t < PASSES[3].clear) return full(passing(t, body));
   if (t < 19.65) return full(doorway(t));
   // Round again: the first way through begins, one film later.
-  const again = { ...PASSES[0], start: 19.65, face: FILM + 0.74, stuck: 99, pop: 100, clear: 101 };
-  const a = along(again, t);
+  const a = along(AGAIN_PASS, t);
   const head = during(a + LONG + 0.25, -0.62, -0.3, 0.32, 0.62);
   const back = full({
     at: a,
@@ -235,7 +265,30 @@ export function act(t) {
     head: [0, lerp(0.27, -0.02, head), lerp(0.2, 0.3, head)],
     look: [0, 0],
     lid: 0.15,
-    ...limbs(4.8 + a + CLEAR, a),
+    ...limbs(4.8 + a + CLEAR, a, body),
   });
   return joined(back, start(t - FILM), smooth(19.9, 20.45, t));
 }
+
+/** What the ring feels: how far she is and whether she touches it at all. */
+export function motion(t) {
+  const hole = ring(t);
+  if (t < PASSES[3].clear) {
+    const i = PASSES.findLastIndex((p) => t >= p.start);
+    const next = PASSES[i + 1];
+    const free = next !== undefined && t > PASSES[i].clear;
+    return { at: free ? CLEAR : along(PASSES[i], t), hole, free };
+  }
+  if (t < 19.65) return { at: CLEAR, hole, free: true };
+  return { at: along(AGAIN_PASS, t), hole, free: false };
+}
+let soft;
+/** Her body at a moment; the whole film is worked out once. */
+export const body = (t) => {
+  soft ??= simulate(motion, FILM);
+  return soft(t);
+};
+export const act = (t) => {
+  const now = body(t);
+  return { ...drawn(t, now), body: now };
+};

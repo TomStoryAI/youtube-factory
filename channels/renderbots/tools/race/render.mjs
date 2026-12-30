@@ -28,7 +28,8 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 /** Only the scripts of the film's folder, of this folder, of the domino, table and last films and Three.js can be read. */
 export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
-  const [, name, inside] = /^\/(three|race|domino|table|last|snow|wheel)\/(.*)$/.exec(path) ?? [];
+  const [, name, inside] =
+    /^\/(three|race|domino|table|last|snow|wheel|nap)\/(.*)$/.exec(path) ?? [];
   const root =
     {
       three,
@@ -38,6 +39,7 @@ export function fileFor(url, folder = here) {
       last: resolve(here, '..', 'last'),
       snow: resolve(here, '..', 'snow'),
       wheel: resolve(here, '..', 'wheel'),
+      nap: resolve(here, '..', 'nap'),
     }[name] ?? folder;
   const rest = name ? inside : path.slice(1);
   const file = resolve(root, rest);

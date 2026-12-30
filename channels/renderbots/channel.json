@@ -25,7 +25,22 @@
     {
       "title": "One Very Bossy Cat",
       "description": "It has no interest in engineering, physics or keeping things intact. Made with code and AI tools.",
-      "episodes": ["026", "025", "024", "018", "022", "021", "019", "020", "014", "015", "016"]
+      "episodes": [
+        "035",
+        "032",
+        "030",
+        "026",
+        "025",
+        "024",
+        "018",
+        "022",
+        "021",
+        "019",
+        "020",
+        "014",
+        "015",
+        "016"
+      ]
     },
     {
       "title": "AI vs AI: Same Task, No Mercy",

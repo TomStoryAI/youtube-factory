@@ -3,13 +3,16 @@ import {
   betFaults,
   councilFaults,
   filmFaults,
+  grade,
   ideaFaults,
   judge,
   next,
   noteTest,
   openingFaults,
   pickFaults,
+  sensesFaults,
   standing,
+  tells,
 } from './rules.mjs';
 import { rankTheories, spearman } from './theories.mjs';
 
@@ -133,5 +136,50 @@ describe('the opening before the film', () => {
     expect(openingFaults({ ...jury, link: 0.2 }, 'h')[0]).toMatch('too weak');
     expect(openingFaults(jury, 'other')[0]).toMatch('not seen');
     expect(openingFaults(undefined, undefined)[0]).toMatch('no work/opening.mp4');
+  });
+});
+
+describe('look and sound', () => {
+  const round = (film, good = 80) => {
+    const one = { film, good: [good], bad: [30] };
+    return { look: one, sound: one, fault: 'f' };
+  };
+  it('have to be judged for this very film, in four rounds', () => {
+    expect(sensesFaults(undefined, 'a')).toHaveLength(1);
+    expect(sensesFaults({ film: 'b', rounds: [90, 90, 90, 90].map((x) => round(x)) }, 'a')).toEqual(
+      ['nobody has judged look and sound of this version'],
+    );
+    expect(sensesFaults({ film: 'a', rounds: [round(90), round(90)] }, 'a')[0]).toMatch('2 of 4');
+    expect(sensesFaults({ film: 'a', rounds: [90, 50, 90, 70].map((x) => round(x)) }, 'a')).toEqual(
+      [],
+    );
+  });
+  it('stop a film that is not close to what the owner likes', () => {
+    const faults = sensesFaults({ film: 'a', rounds: [50, 52, 50, 52].map((x) => round(x)) }, 'a');
+    expect(faults[0]).toMatch('look: 51, needed 68. Rebuild');
+  });
+  it('obey the owner, whatever the judge says', () => {
+    const said = (look) => ({ film: 'a', owner: { look, sound: 'good' }, rounds: [] });
+    expect(sensesFaults(said('good'), 'a')).toEqual([]);
+    expect(sensesFaults(said('bad'), 'a')[0]).toMatch('look: the owner does not like it. Rebuild');
+    expect(sensesFaults(said('good'), 'b')).toHaveLength(1);
+  });
+  it('leave it to the owner when the judge is blind for his taste', () => {
+    const faults = sensesFaults(
+      { film: 'a', rounds: [90, 90, 90, 90].map((x) => round(x, 33)) },
+      'a',
+    );
+    expect(faults[0]).toMatch('the owner decides');
+  });
+  it('count only when the judge sees what the owner sees', () => {
+    const rows = (good, bad) => [
+      { name: 'x', owner: {}, look: 55, sound: 80 },
+      { name: 'g', owner: { look: 'good', sound: 'good' }, look: good, sound: 80 },
+      { name: 'b', owner: { look: 'bad', sound: 'bad' }, look: bad, sound: 30 },
+    ];
+    expect(tells(rows(80, 30), 'look')).toBe(true);
+    expect(tells(rows(50, 45), 'look')).toBe(false);
+    expect(tells(rows(80, 30).slice(0, 2), 'look')).toBe(false);
+    expect(grade(rows(80, 30), 'x')).toBeCloseTo(0.75);
   });
 });

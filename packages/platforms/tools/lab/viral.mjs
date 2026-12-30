@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The film pipeline: thirteen stages, always in the same order, each with a check that a machine can answer.
+ * The film pipeline: fourteen stages, always in the same order, each with a check that a machine can answer.
  *
  *   npm run viral -- renderbots             theories, films to judge, and the newest episode's checklist
  *   npm run viral -- renderbots 034         checklist of one episode and the next step
@@ -8,13 +8,12 @@
  *
  * `go --second` lets a second film out within 20 hours, only when the owner ordered it.
  *
- * learn → scout → idea → pick → bet → opening → build → check → council → cover → release → spread → judge
+ * learn → scout → idea → pick → bet → opening → build → check → senses → council → cover → release → spread → judge
  * The machine measures, asks the advisers, refuses and remembers. Ideas, the film and the decision are the manager's.
  * The state is in the episode: work/ideas.json, bet.json, council.json, facts.json, release.json; theories in content/theories.json.
  * Private numbers are only printed, never written into the repo.
  */
 import { spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import {
   existsSync,
   mkdirSync,
@@ -34,6 +33,7 @@ import {
   councilFaults,
   EARLY_HOURS,
   filmFaults,
+  filmHash,
   HOLDS,
   ideaFaults,
   judge,
@@ -42,6 +42,7 @@ import {
   openingFaults,
   pickFaults,
   STAGES,
+  sensesFaults,
   standing,
   WEAK,
   WRONG,
@@ -54,8 +55,7 @@ const read = (file, otherwise) =>
   existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : otherwise;
 const write = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 const age = (file) => (existsSync(file) ? (Date.now() - statSync(file).mtimeMs) / HOUR : Infinity);
-export const hashOf = (file) =>
-  createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16);
+export const hashOf = (file) => filmHash(readFileSync(file));
 
 const npm = (args, cwd = ROOT) => {
   // One line for the shell; every part is a fixed word or a checked id.
@@ -214,6 +214,15 @@ export function look(p) {
     'check',
     measured?.film === hash && hash ? hard : ['this version of the film is not measured'],
     'go',
+  );
+  const senses = read(file('senses.json'));
+  const judged = senses?.film === hash && hash ? sensesFaults(senses, hash) : ['not judged'];
+  put(
+    'senses',
+    release?.videoId && !senses ? [] : hash ? sensesFaults(senses, hash) : ['no film'],
+    judged.some((f) => f.includes('Rebuild'))
+      ? `rebuild the film; the judge said: ${senses.rounds.map((r) => r.fault).join(' | ')}`
+      : 'go',
   );
   put(
     'council',
@@ -400,6 +409,8 @@ async function go(p, stage, state, second) {
     for (const line of soft) console.log(`hint  ${line}`);
     console.log(hard.length ? 'The film does not go out like this.' : 'The film may go on.');
     if (hard.length) process.exitCode = 1;
+  } else if (stage === 'senses') {
+    must(npm(['senses', '--', channel, id]));
   } else if (stage === 'council') {
     const tests = Object.entries(state.measured.facts)
       .map(([k, v]) => `${k} ${v}`)

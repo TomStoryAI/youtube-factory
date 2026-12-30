@@ -1,6 +1,6 @@
 ---
 name: viral-film
-description: Use on Clanker Studio (channels/renderbots) and other channels of the manager whenever a new film is wanted ("make a banger", "next video", "pump out a film") or when asked which films worked and which theories hold. Runs the fixed thirteen-stage pipeline from our own numbers and the market to idea, council, build, checks, release on three platforms and the verdict on the theory.
+description: Use on Clanker Studio (channels/renderbots) and other channels of the manager whenever a new film is wanted ("make a banger", "next video", "pump out a film") or when asked which films worked and which theories hold. Runs the fixed fourteen-stage pipeline from our own numbers and the market to idea, council, build, checks, release on three platforms and the verdict on the theory.
 ---
 
 # Viral film
@@ -25,6 +25,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 | opening | you, then the blind jury | `work/opening.mp4`, two seconds with sound, is not in the bottom third of our openings |
 | build | you | test-first in `tools/<film>/`; the result is `final.mp4` |
 | check | machine | size, length, loudness, treble, loop, first second; hard limits stop, hints warn |
+| senses | machine | the blind judge of look and sound, mean of four rounds: close enough to films the owner likes (`content/taste.json`) |
 | council | council, then you | they saw this very file; `taken` and `rejected` with reasons are in `council.json` |
 | cover | machine | `thumbnail.jpg` from `cover.json`; look at it |
 | release | machine | public on YouTube (`upload.json`, `upload.md`); a second film within 20 hours needs `--second` and the owner's order |
@@ -33,7 +34,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 
 ## What the machine cannot do
 
-- **See.** Before `check`, look at a contact sheet of the whole film and measure collisions in the film's own test.
+- **See.** Before `check`, look at a contact sheet of the whole film, and at every contact (squeeze, hit, grip) picture by picture. Measure collisions in the film's own test, but never use the test to argue away what somebody sees.
 - **Compare first pictures.** `learn` prints a sheet with the first second of every film, best one left. Look at it before you write ideas.
 - **Promise.** No stage makes a film go viral. The pipeline makes every film a clean test, so that the next one is better.
 - **Judge late.** Marks are fixed in `packages/platforms/tools/lab/rules.mjs` before any film goes out. Never move them for a film.

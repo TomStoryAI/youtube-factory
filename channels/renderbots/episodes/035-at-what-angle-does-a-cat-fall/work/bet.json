@@ -1,0 +1,16 @@
+{
+  "idea": "A room turns, faster and faster; everything in it tumbles in a real physics simulation and only the cat stays where she is, until her own sofa moves her 1 cm",
+  "levers": [
+    "cat",
+    "lit-3d",
+    "real-physics",
+    "one-test",
+    "counter",
+    "waltz",
+    "perfect-loop"
+  ],
+  "fresh": "Nobody starts anything: gravity itself walks around the room, the hero does nothing at all, and the counter that matters stays at zero",
+  "views24h": 22000,
+  "theory": "one-test",
+  "forecast": 64
+}

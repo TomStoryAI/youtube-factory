@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { furry, head, makeCat, ORANGE, STRIPE, WHITE } from '/domino/cat.js';
 import { foreleg } from '/table/leg.js';
-import { bulgeAt, HOLE, LONG, trunk } from './model.mjs';
+import { FROM, LIP, N, TO } from './flow.mjs';
+import { HOLE, LONG, trunk } from './model.mjs';
 
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const near = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a)));
@@ -10,26 +11,42 @@ const HEAD = 9.6;
 const LEG = 0.66;
 const AXIS = HOLE.y;
 
-/** The same formula as `squeezed` of the model. */
+/** The body of flow.mjs, slice by slice: width in red, place in green. */
+const line = new THREE.DataTexture(new Float32Array(N * 2), N, 1, THREE.RGFormat, THREE.FloatType);
+line.minFilter = line.magFilter = THREE.LinearFilter;
 export const squeeze = {
-  hole: { value: HOLE.r },
-  bulge: { value: 0 },
-  mid: { value: new THREE.Vector2(0, HOLE.y) },
+  sqLine: { value: line },
+  sqTo: { value: new THREE.Matrix4() },
+  sqBack: { value: new THREE.Matrix4() },
+  sqAt: { value: 0 },
+  // 0: no ring anywhere near her
+  sqRing: { value: 0 },
+  // How far she has dragged the lip of the ring along.
+  sqLip: { value: 0 },
+  // The slice her whiskers grow from, once it is out of the wall; otherwise far below everything.
+  sqHair: { value: -9 },
 };
-const GLSL = `
-uniform float sqHole, sqBulge; uniform vec2 sqMid;
-vec3 squeeze(vec3 p){
-  vec2 q = p.xy - sqMid; float rho = max(length(q), 1e-5);
-  float d = max(0., abs(p.z) - ${HOLE.half.toFixed(4)});
-  float slim = min(1., pow(sqHole / ${HOLE.r.toFixed(4)}, .6)); float tight = 1. - slim;
-  float a = (d - .24 - .3 * tight) / (.2 + .1 * tight); float b = rho / (.5 + .1 * tight); b *= b * b;
-  float wide = rho * (1. + sqBulge * exp(-a*a) * exp(-b*b));
-  float lim = sqHole + slim * (2.1 * pow(d + 1e-6, .72) + 7. * d * d);
-  float k = wide / lim; k *= k;
-  return vec3(sqMid + q / rho * wide / pow(1. + k*k, .25), p.z);
+const f = (x) => x.toFixed(4);
+const GLSL = (leg, hair) => `
+uniform sampler2D sqLine; uniform mat4 sqTo, sqBack; uniform float sqAt, sqRing, sqHair, sqLip;
+vec3 squeeze(vec3 world){
+  vec3 p = (sqTo * vec4(world, 1.)).xyz;
+  float c = p.z - sqAt, in_ = clamp(${hair ? 'max(c, sqHair)' : 'c'}, ${f(FROM)}, ${f(TO)});
+  vec2 l = texture2D(sqLine, vec2(((in_ - ${f(FROM)}) / ${f(TO - FROM)} * ${f(N - 1)} + .5) / ${f(N)}, .5)).rg;
+  vec2 q = p.xy - vec2(0., ${f(AXIS)}); float rho = max(length(q), 1e-5);
+  float w = l.g + c - in_ + sqAt;
+  float d = max(0., abs(w - sqLip) - ${f(LIP)});
+  // Her head is wider than high; pressed into a round ring it becomes round.
+  if (sqRing > 0.) q.y *= 1. + .28 * smoothstep(.8, 1.05, c) * exp(-d * d / .05);
+  rho = max(length(q), 1e-5);
+  // A leg is as thin as her body where it grows out of it, and itself where it stands on the floor.
+  float wide = rho * ${leg ? '(1. + (l.r - 1.) * (1. - smoothstep(.34, .64, rho)))' : 'l.r'};
+  ${hair ? `if (sqHair > -8.) { w = .24 + .05 * log(1. + exp((w - .24) / .05)); return (sqBack * vec4(vec2(0., ${f(AXIS)}) + q / rho * wide, w, 1.)).xyz; }` : ''}
+  if (sqRing > 0.) { float most = sqRing + 2.1 * pow(d + 1e-6, .72) + 7. * d * d; wide /= pow(1. + pow(wide / most, 8.), .125); }
+  return (sqBack * vec4(vec2(0., ${f(AXIS)}) + q / rho * wide, w, 1.)).xyz;
 }`;
 let made = 0;
-function through(material, shadow = false) {
+function through(material, { shadow = false, leg = false, hair = false } = {}) {
   if (material.userData.squeezed) return;
   material.userData.squeezed = true;
   const before = material.onBeforeCompile;
@@ -37,11 +54,9 @@ function through(material, shadow = false) {
   material.customProgramCacheKey = () => id;
   material.onBeforeCompile = (s, r) => {
     before.call(material, s, r);
-    s.uniforms.sqHole = squeeze.hole;
-    s.uniforms.sqBulge = squeeze.bulge;
-    s.uniforms.sqMid = squeeze.mid;
+    Object.assign(s.uniforms, squeeze);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\n${GLSL}`)
+      .replace('#include <common>', `#include <common>\n${GLSL(leg, hair)}`)
       .replace(
         '#include <project_vertex>',
         `mat4 toWorld = modelMatrix;
@@ -71,8 +86,11 @@ function through(material, shadow = false) {
       .replace('#include <worldpos_vertex>', 'vec4 worldPosition = sqWorld;');
   };
 }
-const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
-through(depth, true);
+const [depth, legDepth] = [false, true].map((leg) => {
+  const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  through(m, { shadow: true, leg });
+  return m;
+});
 
 const egg = (sx, sy, sz, n = 56) =>
   new THREE.SphereGeometry(1, n, Math.round(n * 0.7)).scale(sx, sy, sz);
@@ -136,11 +154,16 @@ export function doorCat() {
 
   const { group: face, eyes } = head();
   face.scale.setScalar(HEAD);
+  const ears = face.children.filter(
+    (o) =>
+      Math.abs(Math.abs(o.position.x) - 0.0265) < 1e-6 && Math.abs(o.position.y - 0.0225) < 1e-6,
+  );
+  if (ears.length !== 2) throw new Error('the ears of the cat are somewhere else now');
   const neck = new THREE.Group();
   neck.add(face);
   cat.add(neck);
   const throat = furry(
-    egg(0.24, 0.24, 0.3),
+    egg(0.27, 0.27, 0.36),
     (p) => stripes(p).lerp(WHITE, near(0.02, 0.14, -p.y)),
     fur,
   );
@@ -203,11 +226,28 @@ export function doorCat() {
   );
   cat.add(tail);
 
+  // Shorter whiskers: she looks round beside a wall and a door frame.
+  for (const o of face.children) {
+    if (o.geometry?.type !== 'TubeGeometry') continue;
+    const at = o.geometry.attributes.position;
+    const root = v().fromBufferAttribute(at, 0);
+    for (let i = 0; i < at.count; i++) {
+      const p = v().fromBufferAttribute(at, i).sub(root).multiplyScalar(0.7).add(root);
+      at.setXYZ(i, p.x, p.y, p.z);
+    }
+  }
+  const legs = new Set();
+  for (const part of [
+    ...front.flatMap(({ leg, paw }) => [leg.group, paw]),
+    ...back.flatMap(({ leg, foot }) => [leg.group, foot]),
+  ])
+    part.traverse((o) => legs.add(o));
   cat.traverse((o) => {
     if (!o.isMesh) return;
     o.frustumCulled = false;
-    through(o.material);
-    if (o.castShadow) o.customDepthMaterial = depth;
+    const leg = legs.has(o);
+    through(o.material, { leg, hair: o.geometry.type === 'TubeGeometry' && o.parent === face });
+    if (o.castShadow) o.customDepthMaterial = leg ? legDepth : depth;
   });
   for (const o of face.children) if (o.isMesh) o.castShadow = false;
 
@@ -219,10 +259,17 @@ export function doorCat() {
     // Away from the wall she turns round her own middle and no hole squeezes her.
     cat.position.set(p.free ? p.x : 0, 0, p.free ? p.z : 0);
     const z = p.free ? 0 : p.at * way;
-    squeeze.hole.value = p.free ? 60 : (p.hole ?? HOLE.r);
-    squeeze.bulge.value = p.free ? 0 : bulgeAt(z, p.hole ?? HOLE.r);
-    const wobble = p.wobble ?? 0;
-    body.scale.set(1 + wobble, 1 - wobble, 1);
+    cat.updateMatrix();
+    squeeze.sqBack.value.copy(cat.matrix);
+    squeeze.sqTo.value.copy(cat.matrix).invert();
+    squeeze.sqAt.value = z;
+    squeeze.sqRing.value = p.free || !p.body ? 0 : p.body.ring.r;
+    squeeze.sqLip.value = p.free || !p.body ? 0 : p.body.ring.push;
+    if (p.body) line.image.data.set(p.body.line);
+    else
+      for (let i = 0; i < N; i++)
+        line.image.data.set([1, FROM + ((TO - FROM) * i) / (N - 1)], 2 * i);
+    line.needsUpdate = true;
     const breath = 0.004 * Math.sin(t * 9);
     const lie = p.swing ?? 0;
     // She swings about the hole: what is stuck in the wall stays where it is.
@@ -239,11 +286,22 @@ export function doorCat() {
     const h = p.head;
     neck.position.copy(swung(h[0], AXIS + h[1], LONG + h[2]));
     neck.rotation.set(-p.look[1], p.look[0], p.tilt ?? 0, 'YXZ');
-    throat.position.copy(swung(h[0] * 0.5, AXIS + h[1] * 0.55, LONG + h[2] * 0.35));
+    throat.position.copy(swung(h[0] * 0.5, AXIS + h[1] * 0.4, LONG - 0.06 + h[2] * 0.35));
     throat.rotation.set(-0.7 * Math.min(1, h[1] / 0.27), lie, 0, 'YXZ');
+    const root = Math.cos(p.look[0]) * 0.41 + LONG + h[2];
+    squeeze.sqHair.value = p.body && !p.free && p.body.place(root) + z > 0.2 ? root : -9;
     lids.forEach((l) => {
       l.rotation.set(-1.15 + 2.5 * Math.max(p.lid, p.blink ?? 0), 0, 0, 'ZXY');
     });
+    // She lays her ears back before the rubber does it; on the other side they spring up again.
+    const at = p.body && !p.free ? p.body.place(1.3) + z : 9;
+    const laid = near(-1.0, -0.62, at) * (1 - near(0.24, 0.42, at));
+    const fold = laid * laid * (3 - 2 * laid);
+    for (const ear of ears) {
+      const side = Math.sign(ear.position.x);
+      ear.rotation.set(0.12 - 1.45 * fold, side * 0.35, -side * (0.42 - 0.3 * fold));
+      ear.position.y = 0.0225 - 0.003 * fold;
+    }
     front.forEach(({ leg, paw }, i) => {
       const side = i ? 1 : -1;
       const q = walk(p.paws[i]);
@@ -260,11 +318,15 @@ export function doorCat() {
       const q = walk(p.feet[i]);
       const hip = swung(side * 0.27, AXIS - 0.1, -0.62);
       foot.position.set(q.x, q.y + 0.066, q.z + 0.05);
+      // Kicking her toes hang down; on the way through they point back.
+      const { trail = 0, tight = 0 } = p.feet[i];
+      foot.rotation.set(1.35 * trail + 1.6 * tight, 0, 0);
+      const ankle = v(0, 0.02, -0.06).applyEuler(foot.rotation).add(foot.position);
       thigh.position.copy(hip).add(v(side * 0.05, -0.07, 0.03));
       thigh.rotation.set(-0.25, lie, 0, 'YXZ');
-      leg.reach(hip, v(q.x, q.y + 0.1, q.z - 0.02), v(0, 0, -1));
+      leg.reach(hip, ankle, v(0, 0, -1));
     });
-    tail.position.copy(swung(0, AXIS + 0.24, -0.93));
+    tail.position.copy(swung(0, AXIS + 0.24 - 0.2 * Math.min(1, (p.flat ?? 0) / 1.4), -0.93));
     // Before the hole she lays it back, or it would stay outside.
     tail.rotation.set(-(p.flat ?? 0), lie, p.tail, 'YXZ');
   }

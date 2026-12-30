@@ -8,16 +8,18 @@
  *   P(100,000) = P(22,000) · g              g: how many films of small channels go on from there (market, 2026-12-30)
  *   P(at least one of n) = 1 − (1 − P)^n
  *
+ *   npm run formula -- renderbots --film 034                   the same for a film before its release: its bet, and look and sound
  *   npm run formula -- renderbots                              the line, how well it holds, our films
  *   npm run formula -- renderbots --stay 58 --watched 105      what a film like that may expect; with --subs 1500 on a bigger channel
  *
  * The line counts only as long as it predicts films it has not seen better than "like our average" does.
  * The numbers are private: only for this screen.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { history, spread } from './progress.mjs';
+import { grade, sensesFaults, tells } from './rules.mjs';
 import { spearman } from './theories.mjs';
 
 const CACHE = resolve(import.meta.dirname, '..', '..', '.cache');
@@ -102,6 +104,34 @@ export function measured(channel) {
   });
 }
 
+/** Look and sound of our films, as the blind judge sees them: name → grade, the mean of the rounds that count. */
+export function grades(rounds) {
+  const all = new Map();
+  for (const { rows } of rounds)
+    if (tells(rows, 'look') && tells(rows, 'sound'))
+      for (const { name } of rows) all.set(name, [...(all.get(name) ?? []), grade(rows, name)]);
+  return new Map([...all].map(([name, list]) => [name, mean(list)]));
+}
+/**
+ * What look and sound are worth in E. They move the forecast only when they predict films they have not seen better than the
+ * average does; until then a bad film is stopped by the gate and a good one promises nothing extra.
+ */
+export function worth(points) {
+  if (points.length < 8) return { counts: false, films: points.length, shift: () => 0 };
+  const { b } = line(points);
+  const { miss, dull } = check(points);
+  const middle = mean(points.map((p) => p.x));
+  const counts = b > 0 && miss < dull;
+  return {
+    counts,
+    films: points.length,
+    b,
+    miss,
+    dull,
+    shift: (g) => (counts ? b * (g - middle) : 0),
+  };
+}
+
 /** How much the jury's guess about the same opening jumps from round to round. */
 function juryNoise(channel) {
   const said = new Map();
@@ -149,7 +179,40 @@ function main() {
     console.log(
       `${name.slice(0, 36).padEnd(37)} E ${r.e.toFixed(2)}  about ${Math.round(r.views)} views  past 22,000: ${percent(r.gate)}  past 100,000: ${percent(r.bar)}`,
     );
-  const stay = flag('stay');
+  const file = join(CACHE, 'lab', 'senses.jsonl');
+  const seen = grades(
+    existsSync(file) ? rows('lab/senses.jsonl').filter((r) => r.channel === channel) : [],
+  );
+  const craft = worth(
+    list.flatMap((f) => (seen.has(f.name) ? [{ x: seen.get(f.name), y: f.stay * f.watched }] : [])),
+  );
+  console.log(
+    craft.miss
+      ? `Look and sound: ${craft.counts ? 'COUNT' : 'NO WEIGHT YET'}, ${craft.films} films, off by ${craft.miss.toFixed(2)} E, "like the average" by ${craft.dull.toFixed(2)}.`
+      : `Look and sound: NO WEIGHT YET, ${craft.films} films judged and measured, eight are needed.`,
+  );
+  const number = flag('film');
+  let [stay, planned] = [flag('stay'), flag('watched')];
+  let more = 0;
+  if (number !== undefined) {
+    const dir = resolve(import.meta.dirname, '../../../../channels', channel, 'episodes');
+    const name = readdirSync(dir).find((n) => n.startsWith(`${String(number).padStart(3, '0')}-`));
+    if (!name) throw new Error('no such episode');
+    const read = (f) => {
+      const path = join(dir, name, 'work', f);
+      return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : undefined;
+    };
+    const expected = read('bet.json')?.expected;
+    if (!expected) throw new Error('bet.json has no expected stay and watched');
+    [stay, planned] = [expected.stay, expected.watched];
+    const sheet = read('senses.json');
+    const bad = sensesFaults(sheet, sheet?.film);
+    console.log(
+      bad.length ? `LOOK AND SOUND: NOT YET. ${bad.join('; ')}` : 'LOOK AND SOUND: PASSED',
+    );
+    if (bad.length) console.log('The odds below count only for a film that passes.');
+    if (seen.has(name)) more = craft.shift(seen.get(name));
+  }
   if (stay === undefined) {
     for (const f of [...list].sort((p, q) => q.stay * q.watched - p.stay * p.watched))
       console.log(
@@ -157,9 +220,9 @@ function main() {
       );
     return;
   }
-  const watched = flag('watched') ?? 100 * mean(list.map((f) => f.watched));
+  const watched = planned ?? 100 * mean(list.map((f) => f.watched));
   const plan = {
-    stay: stay / 100,
+    stay: stay / 100 + more / (watched / 100),
     watched: watched / 100,
     subscribers,
     // Nothing is known before the release: both are guesses as wide as our films differ.

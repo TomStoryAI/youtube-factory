@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+**Fehler und Regel** [Film-Pipeline](/film-pipeline.md): 034 ging mit schlechtem Bild und Ton hinaus. Neu: blinder Richter für Aussehen und Ton als Sperre und in der [Formel](/formel.md).
+
 **Creation** [Die Formel](/formel.md): Bleiben mal Gesehen sagt Aufrufe besser vorher als der Durchschnitt; blinde Tests brauchen vier Runden und 10 Punkte Abstand.
 
 **Ergebnis** [Film-Pipeline](/film-pipeline.md): zwei Tore vor 100.000 Aufrufen, ehrliche Chancen je Film, und was auf kleinen Kanälen durchbricht.

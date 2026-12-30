@@ -34,6 +34,8 @@ Creativity is both the way to the money and the protection of it.
 - **The move test** (the owner, 2026-12-30: "we keep doing the same thing over and over again"): say the film in one move, without its props. "A paw starts
   one thing, it grows, something giant breaks" is used up, with any object. A new prop is not a new idea; change the kind of story.
 - **One second, one sentence:** the first frame shows what is at stake, and a child can retell the film.
+- **Look and sound count as much as the idea** (the owner, 2026-12-30). `npm run senses` is a gate. What the owner likes or hates goes into
+  `content/taste.json` at once. An objection to the picture is only answered with pictures, never with a calculation.
 - **Never script a test.** When AIs compete, the simulation decides and we show what came out. Only the cat's own sketches may have a
   written ending. A faked result costs the trust that the money hangs on.
 - **The tool enforces it:** `fresh` in `work/bet.json` says what this film has that none of ours had. `episode:release` refuses a

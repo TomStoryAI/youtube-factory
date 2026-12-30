@@ -31,5 +31,7 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Schlafende Katzen als Dominosteine](nap.md) - Folge 032: Reihe aus Katzen, Wiegenlied im Takt der Stöße, Schleife durch das Fell
 * [Popcorn spielt Grieg](pop.md) - Folge 033: ohne Katze, jeder Knall eine Note, Physik für 1.351 Stücke, leiser Anfang
 * [Die Katze und das Loch](door.md) - Folge 034: feste Katze durch zu kleine Löcher, Quetschung im Shader, Blick durch die offene Tür
+* [Wan 2.2 auf diesem Rechner](wan.md) - für die Katze abgelehnt: sie sah in jeder Einstellung anders aus; was sonst gilt
+* [Das Zimmer, das sich dreht](tilt.md) - Folge 035: echte Physik in einem drehenden Zimmer, Walzer im Takt der Drehung, ein Zentimeter
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)

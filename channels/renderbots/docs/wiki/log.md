@@ -2,6 +2,12 @@
 
 ## 2026-12-30
 
+**Neu** [Das Zimmer, das sich dreht](/tilt.md): Folge 035, wieder ganz im eigenen 3D.
+
+**Fehler** 034 endet: Auch die Fassung aus [Wan](/wan.md) fiel durch, weil die Katze in jeder Einstellung anders aussah. Zwei verlorene Fassungen, die Idee ist tot.
+
+**Fehler** 034 [Die Katze und das Loch](/door.md) ist überall heruntergenommen: Quetschung und Ton waren schlecht. Körper, Ring und Ton sind neu gebaut.
+
 **Neu** Folge 034 [Die Katze und das Loch](/door.md): ganzer Film ohne Wan, auf die [Formel](https://github.com/TomStoryAI/youtube-factory/blob/main/wiki/formel.md) hin gebaut, Vorhersage vor der Veröffentlichung.
 
 **Neu** [Die Katze und das Loch](/door.md): drei Anfänge für Folge 034 gebaut, blinder Test vor dem Film.

@@ -11,7 +11,7 @@ const out = join('build', 'race', 'door034');
 mkdirSync(out, { recursive: true });
 wav(join(out, 'sound.wav'), score());
 if (process.argv[2] !== 'sound') {
-  writeFileSync(join(out, 'show.json'), JSON.stringify({ id: 'door034', opening: 'full' }));
+  writeFileSync(join(out, 'show.json'), JSON.stringify({ id: 'door034' }));
   const { status } = spawnSync(
     process.execPath,
     [join(import.meta.dirname, 'render.mjs'), 'door034', 'film'],

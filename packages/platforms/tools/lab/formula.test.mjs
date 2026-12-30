@@ -1,5 +1,5 @@
 import { expect as claim, describe, it } from 'vitest';
-import { above, apart, check, expect, films, line, onwards } from './formula.mjs';
+import { above, apart, check, expect, films, grades, line, onwards, worth } from './formula.mjs';
 
 const straight = [0.2, 0.4, 0.5, 0.7, 0.9].map((x) => ({ x, y: 2 + 1.5 * x }));
 
@@ -39,5 +39,21 @@ describe('the formula', () => {
   it('needs a smaller gap between two drafts after more rounds', () => {
     claim(apart(7, 2)).toBeCloseTo(14);
     claim(apart(7, 8)).toBeCloseTo(7);
+  });
+  it('lets look and sound move the forecast only when they predict something', () => {
+    const real = [0.1, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 1].map((x) => ({ x, y: 0.4 + 0.3 * x }));
+    claim(worth(real).shift(1)).toBeGreaterThan(0.1);
+    const nothing = real.map((p, i) => ({ x: p.x, y: i % 2 }));
+    claim(worth(nothing)).toMatchObject({ counts: false });
+    claim(worth(nothing).shift(1)).toBe(0);
+    claim(worth(real.slice(0, 5)).shift(1)).toBe(0);
+  });
+  it('leaves out rounds in which the judge missed what the owner sees', () => {
+    const rows = (good) => [
+      { name: 'x', owner: {}, look: 55, sound: 55 },
+      { name: 'g', owner: { look: 'good', sound: 'good' }, look: good, sound: good },
+      { name: 'b', owner: { look: 'bad', sound: 'bad' }, look: 30, sound: 30 },
+    ];
+    claim(grades([{ rows: rows(80) }, { rows: rows(20) }]).get('x')).toBeCloseTo(0.5);
   });
 });

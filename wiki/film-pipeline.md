@@ -1,7 +1,7 @@
 ---
 type: Workflow Rule
 title: Film-Pipeline und Vermutungen
-description: Dreizehn feste Schritte von den eigenen Zahlen bis zum Urteil, ein Befehl dafür, und wie eine Vermutung lebt und stirbt.
+description: Vierzehn feste Schritte von den eigenen Zahlen bis zum Urteil, ein Befehl dafür, und wie eine Vermutung lebt und stirbt.
 tags: [factory, pipeline, analyse, sound, council]
 sources:
   - id: auftrag
@@ -20,7 +20,7 @@ status: draft
 
 Auftrag des Menschen: ein fester Ablauf, der ständig gute Filme liefert und am Ende sagt, welche Vermutung stimmt. Skill: `viral-film`.
 
-`npm run viral -- renderbots [Folge] [go]`: lernen → Markt → Ideen → Wahl → Wette → Anfang → Bau → Messung → Rat → Bild → Freigabe → TikTok und Instagram → Urteil.
+`npm run viral -- renderbots [Folge] [go]`: lernen → Markt → Ideen → Wahl → Wette → Anfang → Bau → Messung → Aussehen und Ton → Rat → Bild → Freigabe → TikTok und Instagram → Urteil.
 Die Maschine misst, fragt die Berater, sperrt und merkt sich alles. Ideen, Bau und Entscheidung bleiben beim Manager. **Kein Ablauf garantiert Views**; er macht aus
 jedem Film einen sauberen Test.
 
@@ -51,6 +51,23 @@ Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und
 - **Entwürfe gegeneinander:** Zwei Sekunden je Entwurf bauen, alle zusammen mit der jetzigen Fassung zeigen, die Regel für den Sieger **vorher** festlegen. Bei 027 kam derselbe Entwurf
   in drei Runden auf Platz eins. Der Vorsprung schwankte aber stark (8, 9 und 3 Plätze), und die dritte Runde war zu schwach zum Zählen (Rangverbindung 0,34).
 - Gemini lehnt manchmal ohne Zahl ab („I'm having a hard time“). Das sagt nichts über den Film; `jury` fragt bis zu dreimal.
+
+**Der blinde Richter für Aussehen und Ton** (`npm run senses -- renderbots 034`), nach dem Fehler mit Folge 034 (30.12.2026): Der Film ging mit hässlicher Quetschung und kratzigem Ton
+hinaus und musste nach zwei Stunden wieder herunter. Gemini hatte den Fehler zweimal genannt, der Manager hatte ihn mit einem Rechentest widerlegt. Darum ist das jetzt eine Sperre.
+
+- Der Richter sieht von jedem Film die drei schnellsten Momente **in dreifacher Zeitlupe** und dann sechs Sekunden mit Ton, nur mit Buchstaben. Im Standbild sah alles gut aus, in Bewegung nicht.
+- Dabei sind Filme, über die der Mensch selbst geurteilt hat (`content/taste.json`). Erkennt der Richter dessen gute und schlechte über vier Runden im Mittel nicht, entscheidet der Mensch.
+- **Erste Probe:** Unter 26 Filmen landete der abgelehnte auf dem vorletzten Platz, mit dem richtigen Grund. Das war auch Glück: Mit nur sechs Filmen je Runde
+  stellte er in einer von zwei Runden den abgelehnten Film über den gelobten, und derselbe neue Film bekam erst 62, dann 31 Punkte. Darum zählt das Mittel aus mindestens vier Runden, und keine
+  wird weggelassen, weil sie nicht passt.
+- **Stand: Der Richter hat noch keine Stimme.** Am neuen 034 gab er in vier Runden dem gelobten Film im Mittel weniger als dem abgelehnten (Aussehen 47 gegen 49, Ton 38 gegen 55). Ein gutes
+  und ein schlechtes Beispiel reichen nicht. Bis es mehr sind, sieht und hört der Mensch den Film vor der Veröffentlichung:
+  `npm run senses -- renderbots 034 --look good --sound bad --said "…"`. Sein Wort schlägt den Richter und wird gleich ein neues Beispiel.
+- **Alt gegen neu nebeneinander trifft besser als Punkte:** beide Fassungen in Zeitlupe in einem Bild, ohne zu sagen, welche neu ist, dann mit vertauschten Seiten. Die neue Quetschung gewann
+  beide Male (64 zu 38, 58 zu 42), während die Punkte im Pulk keinen Unterschied zeigten.
+- **Einfache Messwerte taugen dafür nicht:** Rauschanteil, Tonlücken und Bildsprünge trennten an denselben 26 Filmen nicht zwischen gut und schlecht.
+- Neue Urteile des Menschen kommen sofort in `taste.json`, mit einer Kopie des Films in `build/taste/`. Je mehr dort steht, desto schärfer wird der Richter.
+- **Ein Einwand gegen das Bild wird nur mit Bildern widerlegt,** Bild für Bild angesehen, nie mit einer Rechnung.
 
 **Der Maßstab** (Mensch, 30.12.2026): 100.000 Aufrufe je Short. Der Rat schätzt jetzt für jede Idee die Chance darauf. Kein Film von uns war bisher dort.
 

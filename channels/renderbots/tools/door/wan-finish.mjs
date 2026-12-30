@@ -112,7 +112,7 @@ for (const f of readdirSync(smooth)) {
 
 // 3. The words of F, 4. sounds at the moment of this clip. Wan's 2.06 seconds are stretched to the length of F.
 const words = join(out, 'words.png');
-const letters = WORDS.f.map(
+const letters = WORDS.map(
   (word, i) =>
     `<text x="540" y="${258 + 140 * i}" text-anchor="middle" font-family="Arial Black" font-weight="900" font-size="122" stroke-linejoin="round" stroke="#0d1330" stroke-width="21" paint-order="stroke" fill="${i ? '#ffffff' : '#ffd23c'}">${word}</text>`,
 );
@@ -134,6 +134,6 @@ const { status, stderr } = spawnSync(
   { encoding: 'utf8' },
 );
 if (status !== 0) throw new Error(stderr);
-wav(join(out, 'sound.wav'), compose('f', Number(free)));
+wav(join(out, 'sound.wav'), compose(Number(free)));
 finish(out, -19);
 console.log(join(out, 'final.mp4'));

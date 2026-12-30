@@ -31,6 +31,14 @@ P(mind. ein Treffer in n Filmen) = 1 − (1 − P(100.000))^n
 **Ziel: E von mindestens 1,0.** Dort liegt das erste Tor (22.000) nach der Linie bei etwa 50 %. Zum Beispiel bleiben 75 % und sehen im Mittel 135 %. Kein Film von uns war
 bisher dort. Jedes Zehntel mehr bringt rund die Hälfte mehr Aufrufe.
 
+## Aussehen und Ton
+
+Sie zählen auf zwei Arten (Mensch, 30.12.2026: Bild und Ton gehören in die Rechnung, ob ein Film groß wird):
+
+- **Sperre:** Ohne bestandenen Blindtest gelten die Chancen nicht, und der Film geht nicht hinaus ([Film-Pipeline](/film-pipeline.md)). `npm run formula -- renderbots --film 034` zeigt beides zusammen.
+- **Gewicht:** Die Note verschiebt die Vorhersage erst, wenn sie ungesehene Filme besser vorhersagt als der Durchschnitt. Der Befehl prüft das jedes Mal neu. Stand 30.12.2026: noch kein Gewicht.
+  Unser stärkster Film liegt in der Note nur im oberen Drittel. Gutes Handwerk allein macht also keinen Treffer, schlechtes verdirbt ihn.
+
 ## Wie sicher ist das?
 
 - **Geprüft an Filmen, die die Linie nicht kannte** (jeder der 17 einmal weggelassen): Sie liegt im Schnitt um den Faktor 2,2 daneben, „so wie unser Durchschnitt“ um 3,4.

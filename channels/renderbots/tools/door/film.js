@@ -3,17 +3,12 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { lens, stage } from '/last/lens.js';
 import { recorder } from '/race/encode.js';
 import { doorCat } from './cat.js';
-import { DOOR, HOLE, pose, SECONDS, smooth, WORDS } from './model.mjs';
-import { act, FILM, ring, words } from './show.mjs';
+import { DOOR, HOLE } from './model.mjs';
+import { act, FILM, words } from './show.mjs';
 import { view } from './view.mjs';
 
 const [W, H] = [1080, 1920];
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-const { opening = 'a' } = await (await fetch('/show.json')).json();
-/** The later drafts are close: a face fills the picture and nothing stands behind the words. */
-const full = opening === 'full';
-const near = full || 'def'.includes(opening);
-const long = full ? FILM : SECONDS;
 const renderer = stage(W, H);
 const scene = new THREE.Scene();
 {
@@ -82,46 +77,60 @@ const arch = (path, grow = 0) => {
     .lineTo(9, 9)
     .lineTo(-9, 9)
     .closePath();
-  wall.holes.push(new THREE.Path().absarc(0, HOLE.y, HOLE.r + 0.02, 0, 7));
+  wall.holes.push(new THREE.Path().absarc(0, HOLE.y, 0.37, 0, 7));
   const g = new THREE.ExtrudeGeometry(wall, {
     depth: 0.18,
     bevelEnabled: false,
     curveSegments: 96,
   });
-  mesh(g, std(near ? '#3f97dc' : '#6fb6ee', 0.85), 0, 0, -0.09);
+  mesh(g, std('#3f97dc', 0.85), 0, 0, -0.09);
   const wood = std('#fff6e4', 0.45);
-  // A wide white collar on both sides: from far away it says how small the hole is.
-  const collar = new THREE.LatheGeometry(
-    [
-      [HOLE.r + 0.01, -0.15],
-      [HOLE.r + 0.01, 0.1],
-      [HOLE.r + 0.025, 0.135],
-      [HOLE.r + 0.06, 0.15],
-      [0.4, 0.15],
-      [0.435, 0.135],
-      [0.45, 0.1],
-      [0.45, 0],
-    ].map(([x, y]) => new THREE.Vector2(x, y)),
-    120,
+  // A fat ring of soft rubber. Her width opens it, her way drags its lip along, and it swings back.
+  const [ROUND, AROUND] = [40, 128];
+  const rubber = new THREE.BufferGeometry();
+  const [at, normal, index] = [[], [], []].map((_, i) =>
+    i < 2 ? new Float32Array((ROUND + 1) * (AROUND + 1) * 3) : [],
   );
-  // The ring closes: its inner edge moves, its outer edge stays.
-  const at = collar.attributes.position;
-  const old = at.array.slice();
-  let now = HOLE.r;
-  narrow = (r) => {
-    if (r === now) return;
-    now = r;
-    for (let i = 0; i < at.count; i++) {
-      const [x, z] = [old[3 * i], old[3 * i + 2]];
-      const far = Math.hypot(x, z);
-      const k = far > 0.39 ? 1 : (r + (far - HOLE.r) * (r < 0.1 ? 0.6 : 1)) / far;
-      at.setXYZ(i, x * k, old[3 * i + 1], z * k);
+  for (let i = 0; i < ROUND; i++)
+    for (let j = 0; j < AROUND; j++) {
+      const k = i * (AROUND + 1) + j;
+      index.push(k, k + AROUND + 1, k + 1, k + 1, k + AROUND + 1, k + AROUND + 2);
     }
-    at.needsUpdate = true;
+  rubber.setAttribute('position', new THREE.BufferAttribute(at, 3));
+  rubber.setAttribute('normal', new THREE.BufferAttribute(normal, 3));
+  rubber.setIndex(index);
+  /** `r`: free radius, `push`: how far the lip is dragged along z, `load`: how much of her is too wide. */
+  narrow = ({ r, push }, load) => {
+    const outer = 0.45 + 0.1 * load;
+    const point = (a) => {
+      // 0 is the lip, half way round is the outer edge.
+      const [x, y] = [Math.cos(a), Math.sin(a)];
+      const u = (1 - Math.sign(x) * Math.abs(x) ** 0.8) / 2;
+      return [
+        r + (outer - r) * u,
+        (0.15 + 0.05 * load) * Math.sign(y) * Math.abs(y) ** 0.75 + push * (1 - u) ** 1.6,
+      ];
+    };
+    for (let i = 0; i <= ROUND; i++) {
+      const a = (i / ROUND) * Math.PI * 2;
+      const [R, z] = point(a);
+      const [p, q] = [point(a - 0.02), point(a + 0.02)];
+      const [dr, dz] = [q[0] - p[0], q[1] - p[1]];
+      const size = Math.hypot(dr, dz) || 1;
+      for (let j = 0; j <= AROUND; j++) {
+        const b = (j / AROUND) * Math.PI * 2;
+        const k = 3 * (i * (AROUND + 1) + j);
+        at.set([R * Math.cos(b), R * Math.sin(b), z], k);
+        normal.set([(dz / size) * Math.cos(b), (dz / size) * Math.sin(b), -dr / size], k);
+      }
+    }
+    // The way round decides which side is outside; the lip has to look at her.
+    if (normal[0] > 0) for (let i = 0; i < normal.length; i++) normal[i] *= -1;
+    rubber.attributes.position.needsUpdate = rubber.attributes.normal.needsUpdate = true;
   };
-  for (const side of [1, -1])
-    mesh(collar, std('#fff6e4', 0.45, { side: THREE.DoubleSide }), 0, HOLE.y, 0).rotation.x =
-      (side * Math.PI) / 2;
+  narrow({ r: HOLE.r, push: 0 }, 0);
+  const donut = mesh(rubber, std('#ff5d9e', 0.42, { side: THREE.DoubleSide }), 0, HOLE.y, 0);
+  donut.frustumCulled = false;
   const trim = arch(new THREE.Shape(), 0.13);
   trim.holes.push(arch(new THREE.Path(), 0.0));
   mesh(
@@ -213,46 +222,6 @@ const arch = (path, grow = 0) => {
   });
   scene.add(leaf);
 }
-// The sign over the door: a word and an arrow down.
-if (!near) {
-  const sign = painted(768, 320, (g) => {
-    g.fillStyle = '#24c294';
-    g.fillRect(0, 0, 768, 320);
-    g.strokeStyle = '#ffffff';
-    g.lineWidth = 16;
-    g.strokeRect(18, 18, 732, 284);
-    g.fillStyle = '#ffffff';
-    g.font = '900 150px "Arial Black", Arial';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText('CATS', 300, 170);
-    g.beginPath();
-    g.moveTo(560, 150);
-    g.lineTo(710, 150);
-    g.lineTo(635, 255);
-    g.closePath();
-    g.fill();
-    g.fillRect(610, 70, 50, 90);
-  });
-  const x = (DOOR.left + DOOR.right) / 2;
-  const box = mesh(
-    new RoundedBoxGeometry(1.1, 0.47, 0.07, 3, 0.02),
-    std('#1c9c76', 0.5),
-    x,
-    DOOR.high + 0.44,
-    0.14,
-  );
-  box.castShadow = true;
-  const front = mesh(
-    new THREE.PlaneGeometry(1.04, 0.42),
-    std('#ffffff', 0.5, { map: sign }),
-    x,
-    DOOR.high + 0.44,
-    0.178,
-  );
-  front.castShadow = false;
-}
-
 const cat = doorCat();
 scene.add(cat.group);
 
@@ -277,40 +246,21 @@ const lights = [
 ];
 
 function place(t) {
-  if (full) {
-    const s = ((t % FILM) + FILM) % FILM;
-    cat.show(act(s), s);
-    narrow(ring(s));
-    const { from, look, focus, open } = view(s);
-    return { from: v(...from), look: v(...look), focus: v(...focus), fov: 33, open };
-  }
-  cat.show(pose(opening, t), t);
-  // Pictures for Wan come from a camera that does not move at all.
-  const k = window.wordless ? 0 : smooth(0, 2.2, t);
-  // One locked shot; it only leans in by the width of a paw.
-  const close = {
-    d: [v(2.05, 1.05, 4.7), v(0.13, 0.98, 0.3), v(0, 0.8, 0.5)],
-    e: [v(5.0, 2.1, 5.2), v(-0.05, 1.16, 0.12), v(0, 0.9, 0.3)],
-  }[opening === 'f' ? 'd' : opening];
-  if (close) {
-    const [from, look, focus] = close;
-    return { from: from.lerp(look, 0.04 * k), look, focus, fov: 33, open: 0.045 };
-  }
-  const focus = v(0, 0.95, opening === 'c' ? 0.5 : 0.9);
-  return {
-    from: v(6.35, 2.6, 6.35).lerp(v(6.2, 2.55, 6.2), k),
-    look: v(-0.03, 1.5, 0.03),
-    focus,
-    fov: 33,
-    open: 0.035,
-  };
+  const s = ((t % FILM) + FILM) % FILM;
+  const now = act(s);
+  cat.show(now, s);
+  const { r, push, load } = now.body.ring;
+  // Rubber lies in the fur, not on its tips.
+  narrow({ r: r - 0.016 * Math.min(1, load * 12), push: push * Math.cos(now.yaw) }, load);
+  const { from, look, focus, open } = view(s);
+  return { from: v(...from), look: v(...look), focus: v(...focus), fov: 33, open };
 }
 const drawAll = lens({
   renderer,
   scene,
   W,
   H,
-  SECONDS: long,
+  SECONDS: FILM,
   SAMPLES: 24,
   lights,
   place,
@@ -326,7 +276,7 @@ const g = canvas.getContext('2d');
 function picture(t) {
   drawAll(t);
   g.drawImage(renderer.domElement, 0, 0);
-  const [one, two, since] = full ? words(t) : [...WORDS[opening], -9];
+  const [one, two, since] = words(t);
   // A new size jumps in; the first and the last picture stay calm.
   const age = t - since;
   const jump = since > 0 && age < 0.3 ? 1 + 0.22 * Math.sin((Math.PI * age) / 0.3) : 1;
@@ -348,7 +298,7 @@ function picture(t) {
     g.restore();
   });
 }
-window.seconds = long;
+window.seconds = FILM;
 window.piece = 240;
 window.still = (t) => {
   picture(t);

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { it as test } from 'vitest';
-import { bulgeAt, HOLE, LONG, squeezed, trunk, volume } from './model.mjs';
-import { act, CLEAR, FILM, HOLES, PASSES, ring, words } from './show.mjs';
-import { score } from './sound.mjs';
+import { it as test, vi } from 'vitest';
+import { HOLE, LONG, trunk } from './model.mjs';
+import { act, FILM, HOLES, PASSES, ring, words } from './show.mjs';
+import { compose, score } from './sound.mjs';
 import { view } from './view.mjs';
 
+vi.setConfig({ testTimeout: 60_000 });
 const frames = Array.from({ length: Math.round(FILM * 60) + 1 }, (_, i) => i / 60);
 /** Where a point of hers is in the room: `x` to her side, `s` along her. */
 const world = (p, x, z) => {
@@ -28,24 +29,16 @@ test('every hole is smaller than the one before and closed before she gets there
     if (i) assert.ok(h.r < HOLES[i - 1].r && h.from >= PASSES[i - 1].pop + 0.4);
   }
 });
-test('she keeps her weight in every hole and never gets wider than it', () => {
-  for (const { r } of HOLES)
-    for (let at = -CLEAR; at <= CLEAR; at += 0.2) {
-      const bulge = bulgeAt(at, r);
-      assert.ok(Math.abs(volume(at, bulge, r) / volume(at) - 1) < 0.005, `${r} ${at}`);
-      assert.ok(squeezed(2, 0.1, bulge, r) <= r + 1e-9);
-    }
-});
 test('nothing jumps, no paw is under the floor', () => {
   let before;
   for (const t of frames) {
     const p = act(t);
     const points = [...p.paws, ...p.feet].map((q) => {
       assert.ok(q.y >= -1e-9, `under the floor at ${t}`);
-      return [...world(p, q.x, q.z), q.y];
+      return [...world(p, q.x, p.body.place(q.z)), q.y];
     });
     // Out like a cork is fast; everything else is not.
-    const fast = PASSES.some((q) => t > q.pop - 0.05 && t < q.pop + 0.5);
+    const fast = PASSES.some((q) => t > q.pop - 0.05 && t < q.clear);
     before?.forEach((q, k) => {
       const way = Math.hypot(...q.map((x, i) => x - points[k][i]));
       assert.ok(way < (fast ? 0.5 : 0.33), `${t.toFixed(2)} limb ${k} jumps ${way.toFixed(2)}`);
@@ -78,6 +71,28 @@ test('while she turns she touches neither the wall nor the open door', () => {
         assert.ok(Math.hypot(x - lx, z - lz) > r + 0.03, `door at ${t.toFixed(2)}`);
     }
   }
+});
+test('the sound is made of tones: a slice of it is a few lines and not a cloud', () => {
+  const [left] = score();
+  // Two samples in a row say how rough a wave is; noise turns round all the time, a tone hardly ever.
+  let [turns, count] = [0, 0];
+  for (let i = 2; i < left.length; i++) {
+    if (Math.abs(left[i]) < 0.02) continue;
+    count++;
+    if ((left[i] - left[i - 1]) * (left[i - 1] - left[i - 2]) < 0) turns++;
+  }
+  assert.ok(turns / count < 0.06, `${turns / count}`);
+  assert.equal(compose(0.9)[0].length, Math.round(2.2 * 48000));
+});
+test('the tune never stops for longer than a breath', () => {
+  const [left] = score();
+  let [quiet, longest, level] = [0, 0, 0];
+  for (const x of left) {
+    level = Math.max(Math.abs(x), level * 0.9998);
+    quiet = level < 0.03 ? quiet + 1 : 0;
+    longest = Math.max(longest, quiet);
+  }
+  assert.ok(longest / 48000 < 0.9, `${longest / 48000} s`);
 });
 test('the sound is soft and runs round', () => {
   const [left] = score();

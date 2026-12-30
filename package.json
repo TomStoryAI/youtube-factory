@@ -28,6 +28,7 @@
     "jury": "node packages/platforms/tools/lab/jury.mjs",
     "better": "node packages/platforms/tools/lab/progress.mjs",
     "formula": "node packages/platforms/tools/lab/formula.mjs",
+    "senses": "node packages/platforms/tools/lab/senses.mjs",
     "lab": "node packages/platforms/tools/lab/theories.mjs",
     "council": "node packages/platforms/tools/consultant/council.mjs",
     "comments:connect": "npm run --silent comments:connect -w @youtube-factory/platforms --",

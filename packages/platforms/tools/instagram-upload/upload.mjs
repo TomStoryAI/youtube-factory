@@ -39,7 +39,11 @@ const PROFILE_DIR = IG_SESSION.profileDir;
 const ACCOUNT = IG_SESSION.account;
 const HISTORY = join(ROOT, 'content', 'instagram', 'history.jsonl');
 
+const KNOWN = new Set(['--dry-run', '--force']);
 const args = process.argv.slice(2);
+// This tool posts at once: an option it does not know must never end in a post.
+const strange = args.filter((a) => a.startsWith('--') && !KNOWN.has(a.split('=')[0]));
+if (strange.length) throw new Error(`unknown option ${strange.join(' ')}: ${[...KNOWN].join(' ')}`);
 const episodeArg = args.find((a) => !a.startsWith('--'));
 const dryRun = args.includes('--dry-run');
 const force = args.includes('--force');

@@ -2,6 +2,7 @@
  * The rules of the film pipeline, without files and without network: the same input always gives the same answer.
  * Where a limit comes from is written next to it. Hard limits stop a film, soft ones only warn.
  */
+import { createHash } from 'node:crypto';
 
 /** A film passes its theory's test when this many percent stayed, and fails it below the second mark. */
 export const HOLDS = 62;
@@ -132,6 +133,65 @@ export function filmFaults(facts, levers = []) {
   return { hard, soft };
 }
 
+/** The name of one exact version of a film. The pipeline and the release must build it the same way. */
+export const filmHash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
+
+/**
+ * Rounds of the blind look-and-sound judge, and how far apart the owner's good and bad films must be in their mean. One round
+ * jumps a lot (film 034: look 62, then 31), so all rounds are averaged; none is left out because it does not suit.
+ */
+export const ROUNDS = 4;
+export const TELLS = 10;
+const average = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
+/** Does the judge see (or hear) what the owner sees? */
+export function tells(rows, sense) {
+  const of = (kind) => rows.filter((r) => r.owner[sense] === kind).map((r) => r[sense]);
+  const [good, bad] = [of('good'), of('bad')];
+  return good.length > 0 && bad.length > 0 && average(good) - average(bad) >= TELLS;
+}
+/** Where a film stands in one round: 0 is what the owner threw out, 1 is what he likes. */
+export function grade(rows, name) {
+  const film = rows.find((r) => r.name === name);
+  const senses = ['look', 'sound'].map((sense) => {
+    const of = (kind) => average(rows.filter((r) => r.owner[sense] === kind).map((r) => r[sense]));
+    return (film[sense] - of('bad')) / (of('good') - of('bad'));
+  });
+  return average(senses);
+}
+/** How far a film has to be on the way from what the owner threw out (0) to what he likes (1), in both senses. */
+export const PASS = 0.75;
+export function sensesFaults(sheet, hash) {
+  if (!sheet || sheet.film !== hash) return ['nobody has judged look and sound of this version'];
+  // The owner has seen and heard this very version: his word beats every judge.
+  if (sheet.owner)
+    return ['look', 'sound']
+      .filter((sense) => sheet.owner[sense] !== 'good')
+      .map((sense) =>
+        sheet.owner[sense]
+          ? `${sense}: the owner does not like it. Rebuild it`
+          : `${sense}: the owner has not said anything about it yet. Ask him`,
+      );
+  if (sheet.rounds.length < ROUNDS)
+    return [`look and sound: ${sheet.rounds.length} of ${ROUNDS} rounds judged`];
+  const bad = [];
+  for (const sense of ['look', 'sound']) {
+    const of = (kind) => average(sheet.rounds.map((r) => average([r[sense][kind]].flat())));
+    const [mine, good, poor] = [of('film'), of('good'), of('bad')];
+    if (good - poor < TELLS) {
+      bad.push(
+        `${sense}: the judge does not see what the owner sees (${good.toFixed(0)} against ${poor.toFixed(0)}), the owner decides`,
+      );
+      continue;
+    }
+    const line = poor + PASS * (good - poor);
+    if (mine < line)
+      bad.push(
+        `${sense}: ${mine.toFixed(0)}, needed ${line.toFixed(0)}. Rebuild it; an opinion does not overrule this`,
+      );
+  }
+  return bad;
+}
+
 /** What the council said and what was done with it. */
 export function councilFaults(council, hash) {
   if (!council?.film) return ['the council has not seen the film'];
@@ -151,6 +211,7 @@ export const STAGES = [
   'opening',
   'build',
   'check',
+  'senses',
   'council',
   'cover',
   'release',
