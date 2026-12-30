@@ -109,6 +109,10 @@ export function openCells(cells: Cell[], account: string): Cell[] {
   return cells.filter((c) => !c.parent && c.author && c.text && !own(c) && !answered.has(c.id));
 }
 
+/** Instagram sends /reel/<code>/ to a viewer without comments; /p/<code>/ is the same post with them (seen on 2026-12-30). */
+export const postPage = (code: string, commentId?: string): string =>
+  `${SITE}/p/${code}/${commentId ? `c/${commentId}/` : ''}`;
+
 /** "3 likes, 2 comments - name on ..." is part of every Reel's page; null means it did not say. */
 export function commentCount(description: string): number | null {
   const found = /([\d.,]+)\s*(?:comments?|Kommentare?)\b/i.exec(description);
@@ -159,7 +163,7 @@ export async function collectInstagramChromeComments(options: {
         async ({ code, title, description }) => {
           const page = await open();
           try {
-            await page.goto(`${SITE}/reel/${code}/`, { waitUntil: 'domcontentloaded' });
+            await page.goto(postPage(code), { waitUntil: 'domcontentloaded' });
             await page.waitForSelector('a[href*="/c/"]', { timeout: 8000 }).catch(() => undefined);
             // Replies are folded in; without opening them an answered comment would look open.
             for (const button of await page
@@ -180,7 +184,7 @@ export async function collectInstagramChromeComments(options: {
                 likeCount: 0,
                 videoTitle: title || code,
                 videoUrl: `${SITE}/reel/${code}/`,
-                commentUrl: `${SITE}/reel/${code}/c/${cell.id}/`,
+                commentUrl: postPage(code, cell.id),
               });
           } finally {
             await page.close().catch(() => undefined);

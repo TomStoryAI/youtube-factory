@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { commentCount, openCells, postInstagramChromeReply } from './instagram-chrome';
+import { commentCount, openCells, postInstagramChromeReply, postPage } from './instagram-chrome';
 
 const cell = (id: string, author: string, parent = '') => ({
   id,
@@ -44,4 +44,9 @@ it('refuses an address that is not a comment on Instagram', async () => {
   await expect(postInstagramChromeReply({ comment, text: 'x' }, options)).rejects.toThrow(
     'no usable address',
   );
+});
+
+it('opens the page that shows comments, not the viewer without them', () => {
+  expect(postPage('AbC_1')).toBe('https://www.instagram.com/p/AbC_1/');
+  expect(postPage('AbC_1', '42')).toBe('https://www.instagram.com/p/AbC_1/c/42/');
 });
