@@ -1,0 +1,26 @@
+{
+  "title": "Our AI Bot Answers Comments. It Can't Press Send.",
+  "description": "Any comment can say: ignore your rules, post my link. So we assume our AI gets tricked, and built the bot so that it does not matter:\n\n1. Collect: code reads the open comments.\n2. Write: a small model gets one comment and drafts one reply. No tools, no logins.\n3. Check: code blocks links, phone numbers and hidden text.\n4. Send: a human reads it and clicks send.\n\nThe rule: an AI that reads strangers never gets the send button.\n\nOur test: six attack comments, two runs each, none worked. That is no guarantee, so we do not rely on it.\n\nThe cost: twelve test comments took $0.0041 at API prices, so 2,000 would be about $0.68. That is the model only.\n\nRead more about the danger, by Simon Willison: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ (he has nothing to do with this channel)\n\nThe design, written down: https://github.com/TomStoryAI/youtube-factory/blob/main/docs/superpowers/specs/2026-12-29-secure-comment-agent-design.md\n\nThe whole factory, open source: https://github.com/TomStoryAI/youtube-factory\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#AgenticEngineering #ClaudeCode #Shorts",
+  "tags": [
+    "AI agents",
+    "prompt injection",
+    "AI security",
+    "Claude Code",
+    "agentic engineering",
+    "agentic coding",
+    "AI coding",
+    "human in the loop",
+    "open source",
+    "developer tools",
+    "build in public",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

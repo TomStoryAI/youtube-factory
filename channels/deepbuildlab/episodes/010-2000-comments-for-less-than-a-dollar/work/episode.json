@@ -1,0 +1,327 @@
+{
+  "id": "010",
+  "title": "Our AI Bot Answers Comments. It Can't Press Send.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 4.16,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Our AI bot",
+            "can't press send"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/sfx/glass-slam.mp3",
+          "at": 0.62,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 4.16,
+      "end": 8.36,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Any comment",
+            "can attack it"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/sfx/comment-lands.mp3",
+          "at": 4.28,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 8.36,
+      "end": 10.709,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Assume it",
+            "gets tricked"
+          ],
+          "highlightIndex": 1,
+          "source": "What if! 0 of 12 test attacks worked",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "start": 10.709,
+      "end": 15.04,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "No tools.",
+            "No logins."
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/haiku.ts",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 15.04,
+      "end": 16.853,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Plain code",
+            "blocks the link"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/rules.mjs",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/sfx/stamp.mp3",
+          "at": 15.82,
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 16.853,
+      "end": 18.68,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Only a human",
+            "can send"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comments/reply.ts",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/010-2000-comments-for-less-than-a-dollar/work/audio/sfx/button-click.mp3",
+          "at": 17.913,
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 18.68,
+      "end": 23.92,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "One bot, three apps",
+            "2,000 comments < $1"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 23.92,
+      "end": 28.12,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 28.12,
+      "end": 28.8,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Our AI bot",
+            "can't press send"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "captionsFile": "episodes/010-2000-comments-for-less-than-a-dollar/work/captions.json"
+}

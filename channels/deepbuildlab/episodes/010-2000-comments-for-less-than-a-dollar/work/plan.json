@@ -4,7 +4,7 @@
   "slug": "2000-comments-for-less-than-a-dollar",
   "sourceScript": "episodes/010-2000-comments-for-less-than-a-dollar/script.md",
   "script": "episodes/010-2000-comments-for-less-than-a-dollar/spoken.md",
-  "targetDuration": 30.76,
+  "targetDuration": 28.8,
   "shots": [
     {
       "id": "01",
@@ -39,7 +39,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4.01
+      "durationHint": 4.01,
+      "sfx": [
+        {
+          "cue": "glass-slam",
+          "at": "+0.62",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "02",
@@ -73,7 +80,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 3.9
+      "durationHint": 3.9,
+      "sfx": [
+        {
+          "cue": "comment-lands",
+          "at": "+0.12",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "03",
@@ -178,7 +192,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.2
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+0.78",
+          "gainDb": -16
+        }
+      ]
     },
     {
       "id": "06",
@@ -213,7 +234,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.3
+      "durationHint": 2.3,
+      "sfx": [
+        {
+          "cue": "button-click",
+          "at": "+1.06",
+          "gainDb": -16
+        }
+      ]
     },
     {
       "id": "07",

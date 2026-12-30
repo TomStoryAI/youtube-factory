@@ -3,7 +3,7 @@
  * attack works and send its draft through the machine: no tools, a check in plain code, a human at the button. Then the whole machine, then the rule.
  */
 import plan from '../../episodes/010-2000-comments-for-less-than-a-dollar/work/plan.json';
-import { DISPLAY, el, FONTS, gsap, MONO, P, REPO, slab, soft, stage, text, tick } from './factory';
+import { DISPLAY, el, FONTS, gsap, MONO, P, REPO, slab, soft, stage, text } from './factory';
 
 export const fonts = FONTS;
 export const seconds = plan.targetDuration;
@@ -328,7 +328,7 @@ export function film(root, { episode }) {
       radius: 34,
       front: `<svg viewBox="0 0 24 24" width="140" height="140" style="position:absolute;left:48px;top:38px" fill="none" stroke="${P.foam}" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${icons[word]}</svg>${text(0, 204, 48, words, { color: P.foam, css: middle })}`,
     });
-    const t = cue(3, word);
+    const t = cue(3, word === 'tools' ? 'tools' : 'no logins') + (word === 'tools' ? 0.05 : -0.1);
     go(clerk, t - 0.2, { x: -265, armFront: 78 }, 0.2, 'power2.in');
     go(clerk, t + 0.05, { x: -300, armFront: 110 }, 0.25, 'power2.out');
     go(card, t + 0.02, { y: 1300, rotationZ: x < 200 ? -35 : 35 }, 0.6, 'power2.in');
@@ -433,7 +433,7 @@ export function film(root, { episode }) {
     go(box, from, { y }, 0.6);
     go(box, to - 0.5, { y: 1300 }, 0.5, 'power2.in');
   };
-  sign(cue(6, 'Two') - 0.1, s[7], 'Measured: 12 comments, $0.0041');
+  sign(cue(6, 'Two') - 0.1, s[7], 'Model cost: 12 comments, $0.0041');
   fly(s[7] - 0.5, { y: 2100 }, 0.55);
 
   /* 8: the rule, large and still, for a screenshot */

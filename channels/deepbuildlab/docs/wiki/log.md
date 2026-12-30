@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Produktion** 010: Stimme Marcus mit Freigabe aufgenommen (230 Credits), vier selbst erzeugte Sounds, Schnitt wartet auf G4. Nach einem abgebrochenen Rendern kann
+der Bilderordner in `build/` blockiert sein; `episode:animate` dann kurz neu starten.
+
 **Feedback** Der Mensch will in 010 ein Konzept, aus dem man etwas lernt. Neu: „Geh davon aus, dass die KI hereingelegt wird" mit einer Regel zum
 Abfotografieren ([Format](format-factory-story.md)).
 
