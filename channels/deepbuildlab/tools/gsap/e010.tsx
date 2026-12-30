@@ -1,311 +1,367 @@
 /**
- * Film 010 "You Don't Need an AI Agent for Everything": a robot answers a comment, then robots fill the screen. Four programs and
- * a database crash down around one comment, Docker swallows them, and the human types: stop agreeing with me. What is left
- * is a page we already had: the AI writes, a human sends.
+ * Film 010 "Our Support Bot: 2,000 Comments for Less Than $1": one machine from top to bottom that never stops. Comments fall from
+ * three platforms through four stations and go back up as replies. The camera flies into each station while it is explained.
  */
-import plan from '../../episodes/010-you-dont-need-an-ai-agent-for-everything/work/plan.json';
-import { FONTS, gsap, head, MONO, P, REPO, remark, slab, soft, stage, text } from './factory';
+import plan from '../../episodes/010-2000-comments-for-less-than-a-dollar/work/plan.json';
+import { el, FONTS, gsap, MONO, P, REPO, slab, soft, stage, text, tick } from './factory';
 
 export const fonts = FONTS;
 export const seconds = plan.targetDuration;
 
-const PARTS = [
-  ['Collector', P.shallow, -302, -200],
-  ['Writer', P.sun, 302, -200],
-  ['Poster', P.orange, -262, 315],
-  ['Dashboard', P.shallow, 262, 315],
-] as const;
 const middle = 'left:0;right:0;text-align:center';
-const CLONES = [
-  [-330, -330],
-  [0, -350],
-  [330, -330],
-  [-330, -40],
-  [330, -40],
-  [-330, 260],
-  [0, 300],
-  [330, 260],
-  [-170, 480],
-  [170, 480],
+const PLACES = [
+  ['YouTube', -300, P.coral],
+  ['TikTok', 0, P.abyss],
+  ['Instagram', 300, P.orange],
 ] as const;
-const ANSWER = 'With code. And him.';
+const TOP = -385;
+const STATIONS = [
+  ['Collect', 'code', -170, P.shallow],
+  ['Write', 'AI', 20, P.sun],
+  ['Check', 'code', 210, P.shallow],
+  ['Send', 'human', 400, P.foam],
+] as const;
+/** Invented comments; the answer is the start of what the bot wrote for this question on 2026-12-30. */
+const ASKED = ['How did you make this?', 'Which AI is this?', 'Love the little diver'];
+const ANSWER = 'The animation is code\nwritten with Claude Code.';
+const cross = (size) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" style="display:block"><path d="M6 6L18 18M18 6L6 18" fill="none" stroke="${P.foam}" stroke-width="4" stroke-linecap="round"/></svg>`;
+const mix = (a, b, k) => a + (b - a) * k;
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[6] + 1 });
-  const { s, L, end, cue, group, go, put, robot, human, rings, extras } = f;
+  const f = stage(root, plan, episode, { shift: (s) => s[3] + 1.6 });
+  const { s, L, cue, group, go, put, robot, human, rings, extras } = f;
+  const always: [number, number] = [-1, L + 1];
 
-  /* what we built: a comment comes in, the robot types, a human sends */
-  const desk: [number, number][] = [
-    [-1, s[1] + 0.7],
-    [s[7] - 0.6, L + 1],
+  /* the machine */
+  const machine = group(always);
+  const HOME = { x: 0, y: 0, scale: 1, rotationY: 0 };
+  gsap.set(machine, HOME);
+  const back = 440;
+  const pipe = (d) =>
+    `<path d="${d}" fill="none" stroke="${P.abyss}" stroke-width="64" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${P.reef}" stroke-width="44" stroke-linejoin="round"/>`;
+  const routes = [
+    ...PLACES.map(([, x]) => `M ${540 + x} ${600 + TOP} V 325 H 480 V 420`),
+    'M 480 400 V 1000 H 980 V 128 H 240 V 200',
+    'M 540 128 V 200',
+    'M 840 128 V 200',
   ];
-  const question = group(...desk);
-  slab(question, 940, 190, 40, P.foam, {
-    side: P.lagoon,
-    front: remark('@viewer', 'How did you make this?'),
-  });
-  const reply = group(...desk);
-  slab(reply, 860, 190, 50, P.foam, {
-    side: P.sun,
-    front: `<div style="position:absolute;left:0;top:0;bottom:0;width:22px;background:${P.sun}"></div>${text(60, 26, 36, 'Our agent', { css: 'opacity:.6' })}<div class="type" style="position:absolute;left:60px;top:80px;font:700 54px/1.2 ${MONO};color:${P.abyss};white-space:pre"></div>`,
-  });
-  const send = group(...desk);
-  slab(send, 300, 130, 60, P.sun, {
-    radius: 65,
-    front: text(0, 28, 60, 'Send', { css: middle }),
-  });
-  const HOME = {
-    question: { x: 0, y: -330, z: 0, rotationZ: 0 },
-    reply: { x: 40, y: -90, z: 60, rotationZ: 0 },
-    send: { x: 130, y: 330, z: 60, rotationZ: 0 },
-    maker: { x: -240, y: 270, armFront: 105 },
-    sender: { x: 400, y: 210, armFront: 95 },
-  };
-  gsap.set(question, HOME.question);
-  gsap.set(reply, HOME.reply);
-  gsap.set(send, HOME.send);
-  const maker = robot({ ...HOME.maker, z: 180, scale: 0.95 }, desk);
-  const sender = human({ ...HOME.sender, z: 180, scale: 0.62, flip: true }, desk);
-  const words = reply.querySelector('.type');
-  const typedBy = cue(0, 'YouTube');
-  extras.push((t) => {
-    const p = t > s[7] - 1 ? 0 : Math.min(1, Math.max(0, t / typedBy));
-    const mark = p < 1 ? `<span style="color:${P.coral}">▌</span>` : '';
-    words.innerHTML = ANSWER.slice(0, 5 + Math.round(p * (ANSWER.length - 5))) + mark;
-  });
-  for (let t = 0.05; t < typedBy - 0.1; t += 0.26) {
-    go(maker, t, { armFront: 132 }, 0.12, soft);
-    go(maker, t + 0.13, { armFront: 105 }, 0.12, soft);
-  }
-  const press = typedBy + 0.45;
-  put(maker, typedBy, { mood: 'happy' });
-  go(sender, press - 0.16, { armFront: 62, x: 370 }, 0.16, 'power2.in');
-  go(send, press, { z: 6 }, 0.07, 'power1.in');
-  go(send, press + 0.09, { z: 60 }, 0.2, 'power1.out');
-  rings(press, { x: 130, y: 330, z: 120, size: 4 });
-  go(sender, press + 0.2, { armFront: 150 }, 0.4);
-  put(sender, press, { mood: 'happy' });
-
-  /* agents for everything */
-  const flood = cue(1, "you don't") - 0.2;
-  go(question, s[1] - 0.1, { y: -1500 }, 0.6, 'power2.in');
-  go(reply, s[1] - 0.05, { x: 1300 }, 0.6, 'power2.in');
-  go(send, s[1], { y: 1400 }, 0.6, 'power2.in');
-  go(sender, s[1] - 0.05, { x: 1000 }, 0.6, 'power2.in');
-  go(maker, s[1], { x: 0, y: -40, scale: 0.9 }, 0.8);
-  put(maker, cue(1, 'agent'), { mood: 'strain' });
-  CLONES.forEach(([x, y], i) => {
-    const more = robot(
-      {
-        x: x * 3 || 200,
-        y: y - 1500,
-        z: 40 + (i % 3) * 40,
-        scale: 0.72,
-        armFront: 150,
-        mood: 'happy',
-      },
-      [[flood - 0.1, s[2] + 0.8]],
-      { suit: [P.sun, P.kelp, P.coral, P.shallow][i % 4] },
-    );
-    go(more, flood + i * 0.09, { x, y }, 0.55, 'power3.out');
-    go(more, flood + 0.6 + i * 0.09, { armFront: 60 }, 0.3, soft);
-    go(more, flood + 0.9 + i * 0.09, { armFront: 160 }, 0.3, soft);
-    go(
-      more,
-      s[2] - 0.25 + (i % 4) * 0.04,
-      { y: y + 1500, tilt: i % 2 ? 50 : -50 },
-      0.8,
-      'power2.in',
-    );
-  });
-  go(maker, s[2] - 0.3, { y: 1500, tilt: 40 }, 0.8, 'power2.in');
-
-  /* the first plan: four programs and a database around one comment */
-  const comment = group([s[2] - 0.4, s[4] + 0.6]);
-  slab(comment, 400, 220, 40, P.foam, {
-    radius: 60,
-    side: P.lagoon,
-    front: `${text(0, 40, 92, '1', { css: middle })}${text(0, 138, 40, 'comment', { css: middle })}`,
-  });
-  gsap.set(comment, { y: -1500, z: 40 });
-  go(comment, s[2] - 0.15, { y: 70 }, 0.7);
-  go(comment, cue(2, 'one open') - 0.1, { scale: 1.3, z: 200 }, 0.35, 'power2.out');
-
-  const falls = cue(2, 'four') - 0.25;
-  const parts = PARTS.map(([name, color, x, y], i) => {
-    const part = group([falls - 0.3, s[4] + 0.6]);
-    slab(part, 420, 230, 90, color, {
-      front: `${text(0, 72, 68, name, { css: middle })}<div style="position:absolute;left:36px;right:36px;bottom:34px;height:14px;border-radius:7px;background:${P.abyss};opacity:.25"></div>`,
+  el(
+    machine,
+    'left:-540px;top:-600px;width:1080px;height:1200px;transform:translateZ(-60px)',
+    `<svg width="1080" height="1200">${routes.map(pipe).join('')}</svg>`,
+  );
+  const tiles = PLACES.map(([name, x, color]) => {
+    const tile = el(machine, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
+    slab(tile, 280, 110, 44, color, {
+      radius: 30,
+      front: text(0, 29, 44, name, { color: P.foam, css: middle }),
     });
-    gsap.set(part, { x: x * 1.4, y: -1700, z: 200, rotationZ: i % 2 ? 24 : -24 });
-    const t = falls + i * 0.24;
-    go(part, t, { x, y, z: 0, rotationZ: i % 2 ? 2 : -2 }, 0.5, 'power3.in');
-    rings(t + 0.48, { x, y, z: -60, count: 1, size: 3, color: P.foam });
-    return part;
+    gsap.set(tile, { x, y: TOP, z: 10 });
+    return tile;
   });
-  const base = group([falls, s[4] + 0.6]);
-  slab(base, 640, 130, 110, P.kelp, {
-    radius: 65,
-    front: text(0, 24, 66, 'Database', { color: P.foam, css: middle }),
+  const stations = STATIONS.map(([name, kind, y, color], i) => {
+    const place = el(machine, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
+    slab(place, 640, 130, 60, color, {
+      radius: 34,
+      side: color === P.foam ? P.shallow : color,
+      front: `<div style="position:absolute;left:24px;top:21px;width:88px;height:88px;border-radius:50%;background:${P.abyss}"></div>${text(24, 31, 56, String(i + 1), { color: P.foam, css: 'width:88px;text-align:center' })}${text(140, 25, 66, name)}<div style="position:absolute;right:${kind === 'code' ? 34 : 170}px;top:35px;height:60px;border-radius:30px;background:${P.abyss};padding:0 24px;font:700 34px/60px ${MONO};color:${kind === 'AI' ? P.sun : P.foam}">${kind}</div>`,
+    });
+    gsap.set(place, { x: -60, y, z: 20 });
+    return place;
   });
-  gsap.set(base, { x: 0, y: 1500, z: 120 });
-  go(base, cue(2, 'database') - 0.35, { y: 490 }, 0.6);
+  const inside = { parent: machine };
+  const writer = robot(
+    { x: 180, y: STATIONS[1][2] - 14, z: 90, scale: 0.36, armFront: 110, kick: 0 },
+    [always],
+    inside,
+  );
+  const sender = human(
+    { x: 180, y: STATIONS[3][2] - 34, z: 90, scale: 0.34, armFront: 80, kick: 0 },
+    [always],
+    inside,
+  );
 
-  const builder = robot({ x: 0, y: -1500, z: 230, scale: 0.6, armFront: 70, mood: 'happy' }, [
-    [s[2] - 0.2, s[5] + 0.6],
-  ]);
-  go(builder, s[2] + 0.1, { y: -230 }, 0.7);
-  go(builder, falls, { armFront: 150, armBack: 150 }, 0.4, soft);
-
-  /* into the container with everything */
-  const box = group([s[3] - 0.2, s[5] + 0.6]);
-  slab(box, 900, 400, 200, P.lagoon, {
-    side: P.reef,
-    front: `${Array.from({ length: 11 }, (_, i) => `<div style="position:absolute;top:24px;bottom:24px;left:${40 + i * 76}px;width:34px;border-radius:12px;background:${P.reef};opacity:.45"></div>`).join('')}${text(0, 120, 128, 'Docker', { color: P.foam, css: middle })}`,
-  });
-  gsap.set(box, { x: 1500, y: 20, z: 0, rotationY: -50 });
-  go(box, s[3] + 0.35, { x: 0, rotationY: -8 }, 1.1);
-  go(comment, s[3] - 0.1, { y: 20, scale: 0.2, z: -40 }, 0.8, 'power2.in');
-  parts.forEach((part, i) => {
-    go(part, s[3] + 0.1 + i * 0.07, { x: 0, y: 20, z: -40, scale: 0.3, rotationZ: 0 }, 0.8);
-  });
-  go(base, s[3] + 0.3, { y: 20, z: -40, scale: 0.3 }, 0.8);
-  const says = group([s[3], s[4] + 0.8]);
-  slab(says, 860, 150, 34, P.foam, {
-    radius: 60,
-    side: P.sun,
-    front: text(0, 42, 52, '"Yes, I\'d run it in Docker."', { css: middle }),
-  });
-  gsap.set(says, { x: 0, y: 1500, z: 160 });
-  go(says, cue(3, 'Claude said') - 0.15, { y: 420 }, 0.75);
-  go(builder, s[3] + 0.1, { x: -300, y: -260, armFront: 60, armBack: 20 }, 0.9);
-  go(builder, cue(3, 'yes') - 0.1, { armFront: 165 }, 0.3, 'power2.out');
-  const boss = human({ x: 1000, y: -180, z: 230, scale: 0.6, flip: true, armFront: 50 }, [
-    [s[3], s[5] + 0.6],
-  ]);
-  go(boss, s[3] + 0.2, { x: 320 }, 0.9);
-
-  /* typed in capitals */
-  const admits = cue(4, 'Claude answered');
-  const LINE = 'STOP AGREEING\nWITH ME';
-  const chat = group([s[4] - 0.4, s[5] + 0.4]);
-  slab(chat, 940, 440, 50, P.foam, {
-    side: P.coral,
-    front: `${head(P.coral, 110, 'Me')}<div class="type" style="position:absolute;left:46px;top:160px;font:700 100px/1.2 ${MONO};color:${P.abyss};white-space:pre"></div>`,
-  });
-  gsap.set(chat, { y: 1500, rotationX: 60, z: 120 });
-  go(chat, s[4] - 0.3, { y: 220, rotationX: 4 }, 0.8);
-  const typed = chat.querySelector('.type');
+  /* comments on their way: white, then a yellow draft, then a green reply; every fifth draft is blocked */
+  const N = 25;
+  const ROUNDS = 5;
+  const travel = Array.from({ length: N }, (_, i) => ({
+    at: i / N,
+    from: PLACES[i % 3][1],
+    to: PLACES[(i * 2) % 3][1],
+    bad: i % 5 === 2,
+    y: 0,
+    node: el(
+      machine,
+      `left:-31px;top:-20px;width:62px;height:40px;border-radius:14px 14px 14px 4px;box-sizing:border-box`,
+      `<div style="position:absolute;left:12px;right:12px;top:11px;height:6px;border-radius:3px;background:${P.abyss};opacity:.45"></div><div style="position:absolute;left:12px;right:24px;top:23px;height:6px;border-radius:3px;background:${P.abyss};opacity:.45"></div>`,
+    ),
+  }));
+  const along = (points: [number, number][]) => {
+    const long = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+    const all = long.reduce((a, b) => a + b, 0);
+    return (k) => {
+      let way = k * all;
+      let i = 0;
+      while (i < long.length - 1 && way > long[i]) {
+        way -= long[i];
+        i++;
+      }
+      const part = Math.min(1, way / long[i]);
+      return [
+        mix(points[i][0], points[i + 1][0], part),
+        mix(points[i][1], points[i + 1][1], part),
+        k * all,
+      ];
+    };
+  };
+  const paths = travel.map(({ from, to }) =>
+    along([
+      [from, TOP],
+      [from, -275],
+      [-60, -275],
+      [-60, 400],
+      [back, 400],
+      [back, -472],
+      [to, -472],
+      [to, TOP],
+    ]),
+  );
+  const downAt = travel.map(({ from }) => 110 + Math.abs(from + 60) + 275);
   extras.push((t) => {
-    const from = cue(4, 'stop') - 0.25;
-    const p = Math.min(1, Math.max(0, (t - from) / (admits - 0.45 - from)));
-    const mark = Math.floor(t * 3) % 2 ? '' : `<span style="color:${P.coral}">▌</span>`;
-    typed.innerHTML = LINE.slice(0, Math.floor(p * LINE.length)) + mark;
+    travel.forEach((one, i) => {
+      const { at, bad, node } = one;
+      const k = (((at + (t * ROUNDS) / L) % 1) + 1) % 1;
+      const [x, y, way] = paths[i](k);
+      one.y = y;
+      const deep = way - downAt[i];
+      const written = deep > STATIONS[1][2];
+      const checked = deep > STATIONS[2][2];
+      const fall = bad && checked ? (deep - STATIONS[2][2]) / 260 : 0;
+      node.style.background =
+        bad && checked ? P.coral : checked ? P.kelp : written ? P.sun : P.foam;
+      node.style.opacity = String(Math.max(0, 1 - Math.max(0, fall - 0.6) * 2.5));
+      node.style.transform =
+        bad && checked
+          ? `translate3d(${-60 - Math.min(1, fall * 2.2) * 400}px, ${STATIONS[2][2] + fall * fall * 420}px, ${fall < 0.2 ? -20 : 40}px) rotate(${-fall * 160}deg)`
+          : `translate3d(${x}px, ${y}px, -20px)`;
+    });
   });
-  go(says, s[4] - 0.35, { y: 1500 }, 0.7, 'power2.in');
-  go(box, s[4] - 0.2, { y: -170, z: -260, scale: 0.8, rotationY: 8 }, 0.9);
-  put(boss, cue(4, 'stop') - 0.1, { mood: 'strain' });
-  go(boss, cue(4, 'stop') - 0.2, { armFront: 120 }, 0.3, 'power2.out');
-  put(builder, cue(4, 'agreeing'), { mood: 'strain' });
-  go(builder, cue(4, 'agreeing'), { armFront: 20, armBack: -20, x: -350, tilt: -10 }, 0.4);
-  go(chat, admits - 0.1, { y: 1500, rotationX: -40 }, 0.7, 'power2.in');
 
-  /* it admits it, and the container goes down */
-  const sorry = group([admits - 0.2, s[5] + 0.8]);
-  slab(sorry, 900, 220, 50, P.foam, {
-    radius: 70,
-    side: P.orange,
-    front: text(0, 58, 88, '"I overbuilt this."', { css: middle }),
-  });
-  gsap.set(sorry, { y: 1400, z: 120, rotationX: 40 });
-  go(sorry, cue(4, 'I overbuilt') - 0.4, { y: 300, rotationX: 0 }, 0.6);
-  go(box, cue(4, 'I overbuilt') - 0.1, { y: 1700, rotationZ: 38, rotationX: 40 }, 1.0, 'power2.in');
-  go(builder, admits, { x: -60, y: -60, scale: 0.85, tilt: 0, armBack: 20 }, 0.8);
-  put(boss, admits + 0.5, { mood: 'calm' });
-  go(boss, admits, { armFront: 40, y: -230 }, 0.8);
-  go(sorry, s[5] - 0.3, { y: 1500 }, 0.7, 'power2.in');
-  go(builder, s[5] - 0.3, { x: -1000 }, 0.7, 'power2.in');
-  go(boss, s[5] - 0.3, { x: 1000 }, 0.7, 'power2.in');
+  /* the camera */
+  const fly = (t, to, duration = 1) => go(machine, t, to, duration);
+  const near = (i) => ({ x: 82, y: -335 - STATIONS[i][2] * 1.36, scale: 1.36, rotationY: 0 });
+  /** The panel below a station that shows what happens inside it. */
+  const panel = (i, high = 520, color: string = P.foam) => {
+    const box = group([s[i + 3] - 0.4, s[i + 4] + 0.7]);
+    slab(box, 960, high, 50, color, {
+      side: STATIONS[i][3] === P.foam ? P.shallow : STATIONS[i][3],
+    });
+    gsap.set(box, { y: 1500, z: 130, rotationX: 40 });
+    go(box, s[i + 3] - 0.1, { y: 80 + high / 4, rotationX: 2 }, 0.75);
+    go(box, s[i + 4] - 0.3, { y: 1500, rotationX: -30 }, 0.65, 'power2.in');
+    return box;
+  };
+  const layer = (box, x, y, z = 34) => {
+    const node = el(box, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
+    gsap.set(node, { x, y, z });
+    return node;
+  };
 
-  /* the page we already had: the AI writes, a human sends */
-  const page = group([s[5] - 0.4, s[6] + 0.8]);
-  slab(page, 900, 700, 50, P.foam, {
-    side: P.lagoon,
-    front: `${head(P.shallow, 110, 'Our dashboard')}<div style="position:absolute;left:0;top:112px;width:100%">${remark('@viewer', 'How did you make this?')}</div><div style="position:absolute;left:44px;right:44px;top:310px;height:150px;border-radius:28px;border:6px solid ${P.shallow};box-sizing:border-box"></div><div class="draft" style="position:absolute;left:80px;top:352px;font:700 50px/1.2 ${MONO};color:${P.abyss};white-space:pre"></div>`,
+  /* 1: everything at once */
+  go(machine, 0, { scale: 1.02 }, s[1] * 0.5, soft);
+  go(machine, s[1] * 0.5, { scale: 1 }, s[1] * 0.45, soft);
+
+  /* 2: the three platforms */
+  fly(s[1] - 0.25, { x: 0, y: 60, scale: 1.1 }, 0.9);
+  PLACES.forEach(([name], i) => {
+    const t = cue(1, name) - 0.08;
+    go(tiles[i], t, { z: 170, scale: 1.02 }, 0.24, 'power2.out');
+    go(tiles[i], t + 0.3, { z: 10, scale: 1 }, 0.6, soft);
+    rings(t + 0.05, { x: PLACES[i][1] * 1.1, y: TOP * 1.1 + 60, z: 40, size: 2.6, count: 2 });
   });
-  gsap.set(page, { y: 1500, rotationX: 60 });
-  go(page, s[5] - 0.15, { y: -40, rotationX: 4, rotationY: -6 }, 0.9);
-  go(page, s[5] + 1, { rotationY: 6 }, end(5) - s[5] - 1.4, soft);
-  const draft = page.querySelector('.draft');
-  const writes = cue(5, 'writes') - 0.2;
-  const clicks = cue(5, 'clicks') + 0.1;
+
+  /* 3: the four parts */
+  fly(s[2] - 0.2, HOME, 0.8);
+  const count = cue(2, 'Four') - 0.05;
+  stations.forEach((place, i) => {
+    const t = count + i * 0.14;
+    go(place, t, { z: 170, scale: 1.05 }, 0.2, 'power2.out');
+    go(place, t + 0.24, { z: 20, scale: 1 }, 0.5, soft);
+  });
+
+  const only = cue(2, 'one') - 0.1;
+  go(stations[1], only, { z: 210, scale: 1.1 }, 0.25, 'power2.out');
+  go(stations[1], s[3] - 0.35, { z: 20, scale: 1 }, 0.4, soft);
+  put(writer, only, { mood: 'happy' });
+  go(writer, only, { z: 290, armFront: 165, armBack: 165 }, 0.25, 'power2.out');
+  go(writer, s[3] - 0.35, { z: 90, armFront: 110, armBack: 20 }, 0.4, soft);
+  put(writer, s[4], { mood: 'calm' });
+
+  /* in a close-up only the station in question stays, so that nothing runs behind the headline */
+  const pipes = machine.querySelector('svg');
+  extras.push(() => {
+    const scale = Number(gsap.getProperty(machine, 'scaleX'));
+    const y0 = Number(gsap.getProperty(machine, 'y'));
+    const close = Math.min(1, Math.max(0, (scale - 1.12) / 0.16));
+    const seen = (y, low) => {
+      const at = y0 + scale * y;
+      const inView = Math.min(1, Math.max(0, Math.min((at + 460) / 60, (low - at) / 60)));
+      return 1 - close * (1 - inView);
+    };
+    stations.forEach((place, i) => {
+      for (const part of place.children) part.style.opacity = String(seen(STATIONS[i][2], -160));
+    });
+    for (const tile of tiles)
+      for (const part of tile.children) part.style.opacity = String(seen(TOP, -160));
+    for (const { node, y } of travel)
+      node.style.opacity = String(Number(node.style.opacity) * seen(y, 0));
+    pipes.style.opacity = String(1 - close * 0.75);
+  });
+  go(sender, s[3] - 0.3, { scale: 0 }, 0.4, 'power2.in');
+  go(sender, s[6] - 0.1, { scale: 0.34 }, 0.4, 'power2.out');
+  go(writer, s[3] - 0.1, { scale: 0 }, 0.35, 'power2.in');
+  go(writer, s[4] - 0.1, { scale: 0.36 }, 0.4, 'power2.out');
+  go(writer, s[5] - 0.3, { scale: 0 }, 0.35, 'power2.in');
+  go(writer, s[7] - 0.05, { scale: 0.36 }, 0.4, 'power2.out');
+
+  /* 4: collect */
+  fly(s[3] - 0.3, near(0));
+  const inbox = panel(0);
+  ASKED.forEach((words, i) => {
+    const [name, , color] = PLACES[i];
+    const row = layer(inbox, 0, -165 + i * 165);
+    slab(row, 880, 136, 20, P.paperLight, {
+      radius: 26,
+      side: P.shallow,
+      front: `<div style="position:absolute;left:0;top:0;bottom:0;width:24px;background:${color}"></div>${text(60, 16, 32, name, { css: 'opacity:.65' })}${text(60, 56, 52, words)}`,
+    });
+    const t = s[3] + 0.05 + i * 0.22;
+    gsap.set(row, { x: (i % 2 ? 1 : -1) * 1300 });
+    go(row, t, { x: 0 }, 0.55);
+  });
+
+  /* 5: write */
+  fly(s[4] - 0.3, near(1));
+  const desk = panel(1, 640);
+  const asked = layer(desk, 0, -215);
+  slab(asked, 880, 136, 20, P.paperLight, {
+    radius: 26,
+    side: P.shallow,
+    front: `<div style="position:absolute;left:0;top:0;bottom:0;width:24px;background:${P.coral}"></div>${text(60, 16, 32, 'One comment in', { css: 'opacity:.65' })}${text(60, 56, 52, ASKED[0])}`,
+  });
+  const draft = layer(desk, 125, 45);
+  slab(draft, 630, 320, 20, P.sun, {
+    radius: 26,
+    front: `${text(40, 24, 32, 'One reply out', { css: 'opacity:.65' })}<div class="type" style="position:absolute;left:40px;top:84px;font:700 38px/1.35 ${MONO};color:${P.abyss};white-space:pre"></div>${text(40, 240, 38, 'Haiku · under $0.001', { font: MONO, css: 'opacity:.8' })}`,
+  });
+  const typed = draft.querySelector('.type');
+  const types = cue(4, 'drafts') - 0.5;
+  const written = cue(4, 'No') - 0.15;
   extras.push((t) => {
-    const p = Math.min(1, Math.max(0, (t - writes) / (clicks - 0.5 - writes)));
-    draft.textContent = ANSWER.slice(0, Math.round(p * ANSWER.length));
+    const p = Math.min(1, Math.max(0, (t - types) / (written - types)));
+    typed.textContent = ANSWER.slice(0, Math.round(p * ANSWER.length));
   });
-  const button = group([s[5] - 0.4, s[6] + 0.8]);
-  slab(button, 340, 130, 60, P.sun, {
-    radius: 65,
-    front: text(0, 26, 62, 'Send', { css: middle }),
-  });
-  gsap.set(button, { x: 60, y: 1700, z: 90 });
-  go(button, s[5] - 0.05, { y: 225 }, 0.9);
-  const writer = robot({ x: -900, y: 200, z: 200, scale: 0.72, armFront: 105 }, [
-    [s[5] - 0.2, s[6] + 0.7],
-  ]);
-  go(writer, s[5], { x: -330, y: 300 }, 0.8);
-  for (let t = writes; t < clicks - 0.5; t += 0.26) {
-    go(writer, t, { armFront: 140 }, 0.12, soft);
-    go(writer, t + 0.13, { armFront: 105 }, 0.12, soft);
+  for (const [word, words, x] of [
+    ['tools', 'No tools', -228],
+    ['logins', 'No logins', 228],
+  ] as const) {
+    const chip = layer(desk, x, 266, 160);
+    slab(chip, 425, 84, 24, P.abyss, {
+      radius: 42,
+      front: text(0, 18, 44, words, { color: P.foam, css: middle }),
+    });
+    gsap.set(chip, { opacity: 0 });
+    put(chip, cue(4, word) - 0.1, { opacity: 1 });
+    go(chip, cue(4, word) - 0.1, { z: 40 }, 0.25, 'power3.in');
   }
-  const me = human({ x: 1000, y: 160, z: 220, scale: 0.66, flip: true, armFront: 100 }, [
-    [s[5] - 0.2, s[6] + 0.7],
-  ]);
-  go(me, cue(5, 'and a human') - 0.4, { x: 375 }, 0.8);
-  go(me, clicks - 0.15, { armFront: 62 }, 0.15, 'power2.in');
-  go(button, clicks, { z: 34 }, 0.07, 'power1.in');
-  go(button, clicks + 0.09, { z: 90 }, 0.2, 'power1.out');
-  rings(clicks, { x: 60, y: 225, z: 150, size: 4 });
-  put(me, clicks, { mood: 'happy' });
-  put(writer, clicks, { mood: 'happy' });
-  go(me, clicks + 0.25, { armFront: 140 }, 0.4);
-  const had = group([s[5], s[6] + 0.8]);
-  slab(had, 620, 130, 34, P.kelp, {
-    radius: 30,
-    front: text(0, 28, 60, 'We already had it', { color: P.foam, css: middle }),
-  });
-  const known = cue(5, 'already') - 0.1;
-  gsap.set(had, { x: 0, y: -330, z: 700, scale: 1.4, opacity: 0, rotationZ: -14 });
-  put(had, known, { opacity: 1 });
-  go(had, known, { z: 120, scale: 1, rotationZ: -5 }, 0.28, 'power3.in');
-  go(had, s[6] - 0.35, { x: -1300 }, 0.7, 'power2.in');
-  go(page, s[6] - 0.35, { x: -1300, rotationY: 50 }, 0.8, 'power2.in');
-  go(button, s[6] - 0.35, { y: 1500 }, 0.7, 'power2.in');
-  go(writer, s[6] - 0.35, { x: -1100 }, 0.7, 'power2.in');
-  go(me, s[6] - 0.35, { x: 1100 }, 0.7, 'power2.in');
+  const clerk = robot(
+    { x: -335, y: -15, z: 90, scale: 0.72, armFront: 105 },
+    [[s[4] - 0.4, s[5] + 0.7]],
+    { parent: desk },
+  );
+  for (let t = types; t < written; t += 0.24) {
+    go(clerk, t, { armFront: 140 }, 0.11, soft);
+    go(clerk, t + 0.12, { armFront: 105 }, 0.11, soft);
+  }
+  put(clerk, written, { mood: 'happy' });
+  go(clerk, written, { armFront: 165, armBack: 165 }, 0.35, 'power2.out');
 
-  /* to copy */
-  const copy = group([s[6] - 0.4, s[7] + 0.9]);
-  slab(copy, 940, 640, 50, P.foam, {
-    side: P.sun,
-    front: `${head(P.sun, 124, 'Before you build an agent')}${text(0, 190, 112, 'What do we<br>already have?', { css: `${middle};line-height:1.1` })}<div style="position:absolute;left:0;right:0;bottom:0;height:104px;background:${P.abyss}"></div>${text(46, 562, 36, REPO, { font: MONO, color: P.sun })}`,
+  /* 6: check */
+  fly(s[5] - 0.3, near(2));
+  const checks = panel(2, 640);
+  [
+    ['Links', 'win.example', 'Links'],
+    ['Phone numbers', '+1 555 0100', 'phone'],
+    ['Hidden text', 'nice\\u200bvideo', 'hidden'],
+    ['Our reply', 'The animation is code…', ''],
+  ].forEach(([name, sample, word], i) => {
+    const row = layer(checks, 0, -228 + i * 152);
+    slab(row, 880, 132, 20, P.paperLight, {
+      radius: 26,
+      side: P.shallow,
+      front: `${text(40, 14, 32, name, { css: 'opacity:.65' })}${text(40, 58, 46, sample, { font: MONO })}`,
+    });
+    const mark = layer(row, 365, 0, 500);
+    slab(mark, 100, 100, 16, word ? P.coral : P.kelp, {
+      radius: 50,
+      front: `<div style="position:absolute;left:16px;top:16px">${word ? cross(68) : tick(68)}</div>`,
+    });
+    gsap.set(mark, { opacity: 0 });
+    const t = word ? cue(5, word) + 0.12 : cue(5, 'blocked') + 0.25;
+    put(mark, t, { opacity: 1 });
+    go(mark, t, { z: 30 }, 0.22, 'power3.in');
   });
-  gsap.set(copy, { y: 1500, rotationX: 60, rotationY: -14 });
-  go(copy, s[6] - 0.15, { y: 60, rotationX: 4, rotationY: -7 }, 1.0);
-  go(copy, s[6] + 1, { rotationY: 7 }, end(6) - s[6] - 1.5, soft);
-  go(copy, s[7] - 0.5, { y: 1700, rotationX: -50 }, 0.45, 'power2.in');
 
-  /* back to the first picture */
-  const back = L - s[7] + 0.1;
-  put(question, s[7] - 0.55, { ...HOME.question, y: -1500 });
-  put(reply, s[7] - 0.55, { ...HOME.reply, x: 1300 });
-  put(send, s[7] - 0.55, { ...HOME.send, y: 1500 });
-  put(maker, s[7] - 0.55, { ...HOME.maker, x: -1100, scale: 0.95, tilt: 0, mood: 'calm' });
-  put(sender, s[7] - 0.55, { ...HOME.sender, x: 1100, mood: 'calm' });
-  go(question, s[7] - 0.15, HOME.question, back);
-  go(reply, s[7] - 0.15, HOME.reply, back);
-  go(send, s[7] - 0.15, HOME.send, back);
-  go(maker, s[7] - 0.15, HOME.maker, back);
-  go(sender, s[7] - 0.15, HOME.sender, back);
+  /* 7: a human sends */
+  fly(s[6] - 0.3, { ...near(3), y: -335 - STATIONS[3][2] * 1.36 });
+  const send = panel(3, 600);
+  const ready = layer(send, 0, -165);
+  slab(ready, 880, 200, 20, P.kelp, {
+    radius: 26,
+    front: `${text(44, 20, 32, 'Checked reply', { color: P.foam, css: 'opacity:.8' })}${text(44, 66, 46, ANSWER.replace('\n', '<br>'), { color: P.foam })}`,
+  });
+  const button = layer(send, -90, 110, 60);
+  slab(button, 420, 160, 60, P.sun, {
+    radius: 80,
+    front: text(0, 30, 80, 'Send', { css: middle }),
+  });
+  const me = human(
+    { x: 700, y: 40, z: 110, scale: 0.8, flip: true, armFront: 110 },
+    [[s[6] - 0.4, s[7] + 0.7]],
+    { parent: send },
+  );
+  go(me, cue(6, 'human') - 0.3, { x: 300 }, 0.7);
+  const press = cue(6, 'clicks') + 0.15;
+  go(me, press - 0.15, { armFront: 66 }, 0.15, 'power2.in');
+  go(button, press, { z: 14 }, 0.07, 'power1.in');
+  go(button, press + 0.09, { z: 60 }, 0.2, 'power1.out');
+  put(me, press, { mood: 'happy' });
+  go(me, press + 0.2, { armFront: 150 }, 0.35);
+  rings(press, { x: -90, y: 340, z: 220, size: 4 });
+  go(ready, press + 0.12, { y: -1500 }, 0.7, 'power2.in');
+
+  /* 8: one step out of four */
+  fly(s[7] - 0.3, HOME, 1);
+  const one = cue(7, 'one step') - 0.1;
+  go(stations[1], one, { z: 210, scale: 1.1 }, 0.3, 'power2.out');
+  rings(one + 0.1, { x: -60, y: STATIONS[1][2], z: 200, size: 5 });
+  put(writer, one, { mood: 'happy' });
+  go(writer, one, { z: 290, armFront: 165, armBack: 165 }, 0.3, 'power2.out');
+  for (const i of [0, 2, 3]) {
+    go(stations[i], one, { opacity: 0.45 }, 0.3);
+    go(stations[i], s[8] - 0.15, { opacity: 1 }, 0.35);
+  }
+  go(stations[1], s[8] - 0.25, { z: 20, scale: 1 }, 0.5, soft);
+  go(writer, s[8] - 0.25, { z: 90, armFront: 110, armBack: 20 }, 0.5, soft);
+  put(writer, s[8] + 0.1, { mood: 'calm' });
+  const link = group([s[7], s[8] + 0.6]);
+  slab(link, 900, 84, 30, P.abyss, {
+    radius: 42,
+    front: text(0, 20, 34, REPO, { font: MONO, color: P.sun, css: middle }),
+  });
+  gsap.set(link, { y: 1300, z: 60 });
+  go(link, s[7] + 0.4, { y: 545 }, 0.7);
+  go(link, s[8] - 0.2, { y: 1300 }, 0.55, 'power2.in');
   return f.pose;
 }

@@ -1,17 +1,17 @@
 {
   "id": "010",
-  "title": "You Don't Need an AI Agent for Everything",
-  "slug": "you-dont-need-an-ai-agent-for-everything",
-  "sourceScript": "episodes/010-you-dont-need-an-ai-agent-for-everything/script.md",
-  "script": "episodes/010-you-dont-need-an-ai-agent-for-everything/spoken.md",
-  "targetDuration": 29.27,
+  "title": "Our Support Bot: 2,000 Comments for Less Than $1",
+  "slug": "2000-comments-for-less-than-a-dollar",
+  "sourceScript": "episodes/010-2000-comments-for-less-than-a-dollar/script.md",
+  "script": "episodes/010-2000-comments-for-less-than-a-dollar/spoken.md",
+  "targetDuration": 28.32,
   "shots": [
     {
       "id": "01",
-      "beat": "AI agent answers YouTube comments",
-      "scriptLine": "We built an AI agent that answers YouTube comments.",
+      "beat": "2,000 comments for less than $1",
+      "scriptLine": "Our support bot can handle two thousand comments for less than a dollar.",
       "keywords": [
-        "agent"
+        "thousand"
       ],
       "source": "scene",
       "scene": {
@@ -31,22 +31,23 @@
             }
           ],
           "lines": [
-            "AI agent answers",
-            "YouTube comments"
+            "2,000 comments",
+            "for less than $1"
           ],
+          "source": "Measured: 12 comments, $0.0041",
           "highlightIndex": 1,
           "opening": true
         }
       },
       "motion": "static",
-      "durationHint": 3.31
+      "durationHint": 4.71
     },
     {
       "id": "02",
-      "beat": "Not everything needs an agent",
-      "scriptLine": "But you don't need an agent for everything.",
+      "beat": "Plugs into all three",
+      "scriptLine": "It plugs into YouTube, TikTok and Instagram.",
       "keywords": [
-        "everything"
+        "TikTok"
       ],
       "source": "scene",
       "scene": {
@@ -66,21 +67,21 @@
             }
           ],
           "lines": [
-            "Not everything",
-            "needs an agent"
+            "Plugs into",
+            "all three"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.96
+      "durationHint": 2.61
     },
     {
       "id": "03",
-      "beat": "4 programs for 1 comment",
-      "scriptLine": "Claude's first plan: four programs and a database. For one open comment.",
+      "beat": "Four parts Only one is AI",
+      "scriptLine": "Four parts. Only one is AI.",
       "keywords": [
-        "four"
+        "one"
       ],
       "source": "scene",
       "scene": {
@@ -100,21 +101,21 @@
             }
           ],
           "lines": [
-            "4 programs",
-            "for 1 comment"
+            "Four parts",
+            "Only one is AI"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.36
+      "durationHint": 2.26
     },
     {
       "id": "04",
-      "beat": "Docker too? \"Yes\"",
-      "scriptLine": "I asked about adding Docker. Claude said yes.",
+      "beat": "1. Collect Plain code",
+      "scriptLine": "Code collects the open comments.",
       "keywords": [
-        "yes"
+        "collects"
       ],
       "source": "scene",
       "scene": {
@@ -134,22 +135,21 @@
             }
           ],
           "lines": [
-            "Docker too?",
-            "\"Yes\""
+            "1. Collect",
+            "Plain code"
           ],
-          "source": "Our real chat, Dec 29",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.96
+      "durationHint": 1.9
     },
     {
       "id": "05",
-      "beat": "Stop agreeing with me",
-      "scriptLine": "So I typed: stop agreeing with me. Claude answered: I overbuilt this.",
+      "beat": "2. Write The only AI",
+      "scriptLine": "A small model gets one comment and drafts one reply. No tools, no logins.",
       "keywords": [
-        "agreeing"
+        "drafts"
       ],
       "source": "scene",
       "scene": {
@@ -169,20 +169,53 @@
             }
           ],
           "lines": [
-            "Stop agreeing",
-            "with me"
+            "2. Write",
+            "The only AI"
           ],
-          "source": "Our real chat, Dec 29",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.36
+      "durationHint": 5.06
     },
     {
       "id": "06",
-      "beat": "AI writes. A human sends",
-      "scriptLine": "Now the AI writes a reply, and a human clicks send. On a page we already had.",
+      "beat": "3. Check Plain code",
+      "scriptLine": "Then code checks the draft. Links, phone numbers, hidden text: blocked.",
+      "keywords": [
+        "blocked"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "3. Check",
+            "Plain code"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.01
+    },
+    {
+      "id": "07",
+      "beat": "4. Send A human",
+      "scriptLine": "A human reads it and clicks send.",
       "keywords": [
         "human"
       ],
@@ -204,21 +237,21 @@
             }
           ],
           "lines": [
-            "AI writes.",
-            "A human sends"
+            "4. Send",
+            "A human"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 6.11
+      "durationHint": 2.61
     },
     {
-      "id": "07",
-      "beat": "What do we already have?",
-      "scriptLine": "Before you build an agent, ask: what do we already have?",
+      "id": "08",
+      "beat": "Use AI for one step",
+      "scriptLine": "So use AI for one step, not for all of them.",
       "keywords": [
-        "already"
+        "one"
       ],
       "source": "scene",
       "scene": {
@@ -238,8 +271,8 @@
             }
           ],
           "lines": [
-            "What do we",
-            "already have?"
+            "Use AI for",
+            "one step"
           ],
           "highlightIndex": 1
         }
@@ -248,9 +281,9 @@
       "durationHint": 4.01
     },
     {
-      "id": "08",
-      "beat": "AI agent answers YouTube comments",
-      "scriptLine": "And that's how",
+      "id": "09",
+      "beat": "2,000 comments for less than $1",
+      "scriptLine": "That's how",
       "keywords": [
         "how"
       ],
@@ -272,20 +305,21 @@
             }
           ],
           "lines": [
-            "AI agent answers",
-            "YouTube comments"
+            "2,000 comments",
+            "for less than $1"
           ],
+          "source": "Measured: 12 comments, $0.0041",
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 1.2
+      "durationHint": 1.15
     }
   ],
   "audio": {
-    "vo": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/vo/raw.mp3",
-    "music": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/music/lab-pulse.mp3",
+    "vo": "episodes/010-2000-comments-for-less-than-a-dollar/work/audio/vo/raw.mp3",
+    "music": "episodes/010-2000-comments-for-less-than-a-dollar/work/audio/music/lab-pulse.mp3",
     "musicGainDb": -18,
-    "sfxDir": "episodes/010-you-dont-need-an-ai-agent-for-everything/work/audio/sfx"
+    "sfxDir": "episodes/010-2000-comments-for-less-than-a-dollar/work/audio/sfx"
   }
 }

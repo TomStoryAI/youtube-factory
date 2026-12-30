@@ -21,6 +21,8 @@ viewers from matt pocock. [...] Where are we doing agentic engineering where is 
 
 - **First line = what we build** (the owner, 2026-12-30): in words a stranger knows, with the thing at work in the first picture. Numbers come after that.
   Second line: the turn. Each film names one guess from `content/theories.json`.
+- **Show how it works** (the owner, 2026-12-30): one message per film, and the picture is the thing we built, running. Say who does which part. Show good
+  engineering; our mistakes are not the story unless the owner asks for one.
 - **Viewers:** working developers who already know specs, tracer bullets, feedback loops and skills. Never explain these words to them.
   Show what happened when we did it.
 - **Subject:** the factory itself. Setting it up, building it, what helped, what did not. Failures count as much as wins.

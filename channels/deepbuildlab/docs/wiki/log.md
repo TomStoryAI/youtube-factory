@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Decision** Der Mensch verwirft die Entwürfe 010 und 011 („Whats the message?“): Sie erzählten von unseren Fehlern. Neu ist ein Film über die Pipeline des
+Support-Bots: billig, in Teile zerlegt, ein Mensch klickt, KI nur für einen Schritt. 011 ist gestrichen. Regel im [Format](format-factory-story.md).
+
 **Feedback** Die ersten Fassungen von 010 und 011 öffneten mit Zahlen; niemand verstand, was wir bauen. Regel im [Format](format-factory-story.md): Der erste
 Satz nennt das Ding, das wir bauen, das erste Bild zeigt es bei der Arbeit. Als Vermutung `say-what-we-build` in `content/theories.json`.
 
