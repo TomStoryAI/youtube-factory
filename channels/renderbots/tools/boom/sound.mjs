@@ -2,7 +2,22 @@
 import { hall } from '../domino/sound.mjs';
 import { midi, noise, RATE, shape } from '../race/sound.mjs';
 import { partials, slide, thud, wind, wood } from '../table/sound.mjs';
-import { BURSTS, CLIMB, LENGTH, MOON, real, STEP, STEPS, smooth, WIDE } from './model.mjs';
+import {
+  BURSTS,
+  CLIMB,
+  JUMP,
+  LEAVE,
+  LENGTH,
+  MOON,
+  NEXT,
+  POP,
+  real,
+  STEP,
+  STEPS,
+  smooth,
+  TOUCH,
+  WIDE,
+} from './model.mjs';
 
 let seed = 77;
 const rand = () => {
@@ -43,7 +58,62 @@ const CHORDS = [
   [48, 76, 79, 84],
 ];
 
-export function compose(only) {
+/** only: 'hits' for the test. rockets: false leaves out the two rockets in front of the cat. */
+/** The two rockets in front of the cat: soft fizz, a small jump, a pop, more fizz, and a deep push that lifts the big one. */
+function opening(put) {
+  const fizz = (from, to, gain, tone, pan) =>
+    put(
+      wind(
+        to - from,
+        (u) => tone + 0.12 * u,
+        () => 0.05,
+        (u, t) =>
+          Math.min(1, t * 30) *
+          (0.55 + 0.45 * u) *
+          Math.min(1, (1 - u) * 12) *
+          (0.8 + 0.2 * Math.sin(t * 61) * Math.sin(t * 23)),
+      ),
+      from,
+      gain,
+      pan,
+      0.12,
+    );
+  fizz(TOUCH, JUMP, 0.3, 0.3, 0.3);
+  fizz(NEXT, LEAVE, 0.42, 0.2, 0.25);
+  // The cork in the bottle.
+  put(wood(420, 0.09), JUMP, 0.5, 0.3, 0.15);
+  put(
+    wind(
+      POP - JUMP,
+      (u) => 0.15 + 0.2 * u,
+      () => 0.05,
+      (u) => Math.sin(Math.PI * u),
+    ),
+    JUMP,
+    0.35,
+    0.3,
+    0.15,
+  );
+  put(thud(190, 0.22, 0.8), POP, 0.42, 0.25, 0.2);
+  for (let i = 0; i < 16; i++)
+    put(wood(1500 + 1400 * rand(), 0.02), POP + 0.1 + 0.5 * rand(), 0.07, 0.6 * rand(), 0.2);
+  const goes = real(BURSTS[1].at);
+  put(thud(78, 0.5, 0.6), LEAVE, 0.5, 0.15, 0.2);
+  put(
+    wind(
+      goes - LEAVE + 0.1,
+      (u) => 0.05 + 0.1 * (1 - u),
+      () => 0.03,
+      (u, t) => Math.min(1, t * 14) * (1 - 0.55 * u) * Math.min(1, (1 - u) * 8),
+    ),
+    LEAVE,
+    1.1,
+    0.12,
+    0.2,
+  );
+}
+
+export function compose(only, rockets = true) {
   const total = Math.round(LENGTH * RATE);
   const lane = () => [new Float32Array(total), new Float32Array(total)];
   const [dry, send, music, hits] = [lane(), lane(), lane(), lane()];
@@ -131,7 +201,7 @@ export function compose(only) {
       );
     }
     // The next rocket whistles, a little lower every time. In space nobody whistles.
-    if (k < 8) {
+    if (k < 8 && !(rockets && k === 1)) {
       const f = 1150 * 0.86 ** k;
       put(slide(f, f * 2.1, climb, 1.3), at - climb, 0.055, 0.1, 0.3);
       put(
@@ -150,6 +220,7 @@ export function compose(only) {
   }
   if (only === 'hits') return hits;
 
+  if (rockets) opening(put);
   // The sparkler: a fizz made of very many very small cracks, there at the beginning and at the end.
   const spark = real(BURSTS.at(-1).at);
   const from = spark - 0.12;

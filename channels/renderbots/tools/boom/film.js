@@ -6,6 +6,7 @@ import { block, DOZEN, TINT } from '/snow/props.js';
 import { sittingCat } from '/table/cat.js';
 import { earthMap } from '/table/earth.js';
 import { festival, firework, rocket, sparkler } from './fire.js';
+import { gear } from './gear.js';
 import {
   air,
   BURSTS,
@@ -17,21 +18,23 @@ import {
   clock,
   crowd,
   EARTH,
+  END,
   flash,
-  HAND,
+  LEAVE,
   LENGTH,
   label,
   lerp,
   look,
   MOON,
+  POP,
   popped,
   real,
   SECONDS,
+  STICK,
   SUN,
   smooth,
-  TIP,
+  stick,
   TOWER,
-  tip,
   town,
   trees,
   width,
@@ -44,6 +47,9 @@ const TAU = Math.PI * 2;
 const v = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const during = (t, a, b, c, d) => smooth(a, b, t) * (1 - smooth(c, d, t));
 const renderer = stage(W, H);
+/** `opening` of show.json: 'rockets', 'wordless' or 'sparkler', for the blind jury. */
+const { opening = 'rockets' } = await (await fetch('/show.json')).json();
+const rockets = opening !== 'sparkler';
 const scene = new THREE.Scene();
 NIGHT.value = 1;
 
@@ -53,6 +59,7 @@ const SKY = `
   float fbm(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.; a*=.5; } return s; }`;
 const uniforms = {
   air: { value: 1 },
+  dusk: { value: 1 },
   still: { value: new THREE.Matrix4() },
   lit: { value: new THREE.Color(0, 0, 0) },
 };
@@ -65,9 +72,9 @@ const sky = new THREE.Mesh(
     uniforms,
     vertexShader:
       'varying vec3 d; uniform mat4 still; void main(){ d=position; gl_Position=projectionMatrix*vec4(mat3(still)*position,1.); }',
-    fragmentShader: `varying vec3 d; uniform float air; uniform vec3 lit; ${SKY}
+    fragmentShader: `varying vec3 d; uniform float air, dusk; uniform vec3 lit; ${SKY}
       void main(){ vec3 e=normalize(d); vec2 p=e.xy/max(.2,abs(e.z));
-        vec3 ground=mix(vec3(.105,.085,.20),vec3(.012,.022,.085),smoothstep(-.06,.42,e.y))+lit*(.022+.07*exp(-max(0.,e.y)*5.));
+        vec3 ground=mix(vec3(.105,.085,.20),vec3(.012,.022,.085),smoothstep(-.06,.42,e.y))+dusk*vec3(.30,.13,.20)*exp(-max(0.,e.y+.05)*4.)+lit*(.022+.07*exp(-max(0.,e.y)*5.));
         float band=exp(-pow((p.y*.8+p.x*.9-.1)*2.2,2.));
         vec3 space=vec3(.004,.007,.024)+band*.32*(vec3(.30,.10,.42)*pow(fbm(p*3.+4.),2.)*1.5+vec3(.05,.22,.42)*pow(fbm(p*2.+19.),2.)*1.3);
         vec3 c=mix(space,ground,air);
@@ -104,7 +111,9 @@ scene.add(sky);
 const moon = new THREE.DirectionalLight('#a9c0ff', 0.75);
 const burst = new THREE.DirectionalLight('#ffffff', 0);
 const spark = new THREE.PointLight('#ffb765', 0, 0, 2);
-for (const light of [moon, burst]) {
+/** Warm light from the front while we are close to her: fur and eyes must be readable at once. */
+const lamp = new THREE.DirectionalLight('#ffcf9a', 0);
+for (const light of [moon, burst, lamp]) {
   light.castShadow = true;
   light.shadow.mapSize.set(2048, 2048);
   light.shadow.bias = -0.0008;
@@ -115,6 +124,7 @@ const from = v(0.1, 1, 0.45);
 const lights = [
   { light: moon, dir: v(-0.6, 0.7, 0.5), wide: 0.12, centre: middle, reach: 18 },
   { light: burst, dir: from, wide: 0.2, centre: middle, reach: 18 },
+  { light: lamp, dir: v(0.55, 0.5, 1), wide: 0.25, centre: middle, reach: 18 },
 ];
 scene.add(spark);
 
@@ -331,7 +341,10 @@ CABINS.forEach(([x, z, turn], i) => {
 scene.add(village, towers);
 
 // ---- The cat with its sparkler, in its own units.
-const cat = sittingCat(SECONDS);
+const cat = sittingCat(LENGTH);
+const ears = cat.eyes[0].parent.children
+  .filter((o) => Math.abs(Math.abs(o.position.x) - 0.0265) < 1e-6)
+  .map((o) => ({ o, side: Math.sign(o.position.x), up: o.rotation.clone() }));
 const her = new THREE.Group();
 her.add(cat.holder);
 const steel = std('#8d939c', { metalness: 1, roughness: 0.35 });
@@ -356,28 +369,29 @@ const crust = (m) => {
   return m;
 };
 const ember = std('#2a1208', { roughness: 1, emissive: '#ff5a14', emissiveIntensity: 1 });
+/** The stick points along its own y; stick() of the model says where the paw holds it. */
+const wand = new THREE.Group();
+her.add(wand);
 {
   crust(burnt);
   crust(ember);
-  const [a, b] = [v(...HAND), v(...TIP)];
-  const way = b.clone().sub(a);
-  const long = way.length();
-  way.normalize();
+  const long = STICK;
   const rod = (r, from2, to, m) => {
     const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, to - from2, 20), m);
-    o.position.copy(a).addScaledVector(way, (from2 + to) / 2);
-    o.quaternion.setFromUnitVectors(v(0, 1, 0), way);
+    o.position.y = (from2 + to) / 2;
     o.castShadow = o.receiveShadow = true;
-    her.add(o);
+    wand.add(o);
   };
-  rod(0.011, -0.4, long * 0.45, steel);
+  rod(0.011, -0.3, long * 0.45, steel);
   rod(0.019, long * 0.42, long - 0.09, burnt);
   rod(0.019, long - 0.09, long - 0.04, ember);
   const end = new THREE.Mesh(new THREE.SphereGeometry(0.019, 32, 20), ember);
-  end.position.copy(a).addScaledVector(way, long - 0.04);
-  her.add(end);
+  end.position.y = long - 0.04;
+  wand.add(end);
 }
 const fizz = sparkler();
+const things = gear();
+if (rockets) her.add(things.group);
 scene.add(her, fizz.group);
 
 // ---- What lies out there: the moon whizzes past, the sun has been burning all the time, the planets run round it.
@@ -457,7 +471,8 @@ const shells = BURSTS.slice(1, -1).map((b) => {
 
 const SAMPLES = 24;
 let turn = 0;
-function place(t) {
+/** t: the flight; time: seconds of the film. */
+function place(t, time) {
   const w = width(t);
   const eye = look(t);
   const big = bigger(t);
@@ -483,7 +498,7 @@ function place(t) {
       o.position.multiplyScalar(s);
       o.scale.setScalar(Math.max(size * k * s, least * s));
     };
-    const out = smooth(9.3, 10.6, t) * (1 - smooth(SECONDS - 1.6, SECONDS - 0.7, t));
+    const out = smooth(9.3, 10.6, t) * (1 - smooth(END - 1.6, END - 0.7, t));
     far(glare, SUN, 6.96e8 * 4);
     const long = glare.position.length();
     // As big as a star that hurts the eyes, whatever the distance.
@@ -493,7 +508,7 @@ function place(t) {
     far(lune, MOON, 2 * 1.737e6);
     lune.rotation.y = t * 0.8;
     lune.visible = w > 1.5e8 && w < 3e9;
-    const seen = smooth(15.9, 16.8, t) * (1 - smooth(SECONDS - 1.7, SECONDS - 1, t));
+    const seen = smooth(15.9, 16.8, t) * (1 - smooth(END - 1.7, END - 1, t));
     for (const { far: r, turn: a0, size, o, path } of planets) {
       o.visible = path.visible = seen > 0.01 && (r > 4 ? t > 17 : t < 19.6);
       if (!o.visible) continue;
@@ -509,43 +524,62 @@ function place(t) {
   // The cat: small in our world, and as big as the universe in the other one.
   const mine = late ? big : { w, look: eye };
   const own = VIEW / mine.w;
-  const T = late ? t - SECONDS : t;
+  const T = late ? time - LENGTH : time;
+  const close = late ? smooth(END - 1.1, END - 0.3, t) : 1 - smooth(2.1, 2.9, time);
+  uniforms.dusk.value = close;
   // The bigger world has the same trees and houses. They fade in: every picture is made of many, and they are in some of them.
   turn = (turn + 11) % SAMPLES;
   for (const o of [village, towers]) {
     const seen = late
-      ? smooth(SECONDS - 1.15, SECONDS - 0.3, t) ** 2
+      ? smooth(END - 1.1, END - 0.3, t) ** 2
       : 1 - (o === village ? smooth(900, 2500, w) : smooth(3500, 9000, w));
     o.position.set(-mine.look[0] * own, -mine.look[1] * own, -mine.look[2] * own);
     o.scale.setScalar(own);
     o.visible = (turn + 0.5) / SAMPLES < seen;
   }
   her.visible = late ? t > SECONDS - 3 : w < 400;
+  // In space nothing gives the end away: the rockets come with the snow and the houses.
+  things.group.visible = !late || (turn + 0.5) / SAMPLES < smooth(END - 1.1, END - 0.3, t) ** 2;
   her.scale.setScalar(CAT * own);
   her.position.set(-mine.look[0] * own, -mine.look[1] * own, -mine.look[2] * own);
-  fizz.group.position.set(...tip.map((x, i) => (x - mine.look[i]) * own));
+  const hold = stick(T);
+  wand.position.set(...hold.hand);
+  wand.quaternion.setFromUnitVectors(v(0, 1, 0), v(...hold.dir));
+  fizz.group.position.set(...hold.tip.map((x, i) => (x * CAT - mine.look[i]) * own));
   fizz.group.scale.setScalar(own);
   const power = late
     ? smooth(BURSTS.at(-1).at - 0.12, BURSTS.at(-1).at + 0.3, t)
     : 1 - smooth(3, 3.6, t);
-  const core = late ? smooth(SECONDS - 1.05, SECONDS - 0.35, t) : power;
-  fizz.show(t, power, core);
-  ember.emissiveIntensity = 1.6 + 0.5 * Math.sin((t * TAU * 95) / SECONDS);
+  const core = late ? smooth(END - 1, END - 0.35, t) : power;
+  fizz.show(time, power, core);
+  ember.emissiveIntensity = 1.6 + 0.5 * Math.sin((time * TAU * 95) / LENGTH);
   const flicker =
-    0.85 + 0.15 * Math.sin((t * TAU * 249) / SECONDS) * Math.sin((t * TAU * 151) / SECONDS);
+    0.85 + 0.15 * Math.sin((time * TAU * 249) / LENGTH) * Math.sin((time * TAU * 151) / LENGTH);
   spark.position.copy(fizz.group.position);
   spark.intensity = 0.9 * flicker * (late ? core : power) * (CAT * own) ** 2 * 1.1;
 
-  // What she sees: the spark, then up, up, up.
-  const up = late ? 0 : during(T, 0.62, 0.78, 2.6, 3.2);
+  let hot = { fire: 0, cord: 0, puff: 0 };
+  if (rockets) {
+    hot = things.show(T);
+    const lights2 = 0.5 * hot.cord * flicker + 5 * hot.fire * flicker;
+    hot.heat.intensity = lights2 * (CAT * own) ** 2;
+  }
+
+  // What she sees: the fuse, the small rocket, then the giant one. At the bang she ducks and lays her ears back.
+  const giant = during(T, 0.5, 0.72, 1.06, 1.16) + smooth(LEAVE - 0.3, LEAVE, T);
+  const small = during(T, 1.0, 1.12, LEAVE - 0.3, LEAVE);
+  const fright = during(T, POP - 0.02, POP + 0.07, 3.2, 3.8);
+  ears.forEach(({ o, side, up }) => {
+    o.rotation.set(up.x - 0.35 * fright, up.y - side * 0.5 * fright, up.z - side * 0.62 * fright);
+  });
   cat.pose({
-    at: [HAND[0], HAND[1], HAND[2] - 0.02],
+    at: [hold.hand[0], hold.hand[1], hold.hand[2] - 0.02],
     press: 0.35,
-    look: [lerp(0.36, 0.1, up), lerp(0.14, 0.34, up)],
-    tilt: 0.06 * Math.sin((t / SECONDS) * TAU * 5) + 0.05,
-    lid: lerp(0.2, 0.02, up),
-    bob: -0.05 * during(T, 0.67, 0.72, 0.78, 1),
-    t,
+    look: [0.52 - 0.02 * giant, 0.02 + 0.4 * giant + 0.3 * small],
+    tilt: 0.05 + 0.04 * Math.sin((time / LENGTH) * TAU * 5) - 0.06 * giant,
+    lid: lerp(0.14, 0, Math.min(1, giant + small + fright)),
+    bob: -0.09 * during(T, POP - 0.02, POP + 0.06, POP + 0.2, POP + 0.6),
+    t: time,
   });
 
   put(party, [0, 0, 0], 1);
@@ -565,27 +599,30 @@ function place(t) {
     put(s.rocket, [0.04 * s.size, 0, -0.1 * s.size], s.high);
     // One from the left, one from the right.
     if (s.k % 2) s.rocket.scale.x *= -1;
-    s.rocket.show(s.k >= 8 ? 0 : 1 + a / CLIMB);
+    // The first one is no streak: it is the big rocket itself.
+    s.rocket.show(s.k >= 8 || (rockets && s.k === 1) ? 0 : 1 + a / CLIMB);
   }
+  burst.color.add(new THREE.Color('#ffcf8a').multiplyScalar(0.55 * hot.puff + 0.2 * hot.fire));
   burst.intensity = lerp(2.6, 1.3, smooth(1500, 12000, w));
   uniforms.lit.value.copy(burst.color);
   // The bigger the place, the darker its night: then the lamps can be seen.
   const dim = 1 - 0.6 * during(t, 3.9, 4.9, 9, 10);
-  moon.intensity = lerp(0.75, 1.1, 1 - uniforms.air.value) * dim;
-  scene.environmentIntensity = 0.42 * dim;
+  moon.intensity = (lerp(0.75, 1.1, 1 - uniforms.air.value) + 0.35 * close) * dim;
+  lamp.intensity = 1.5 * close;
+  scene.environmentIntensity = (0.42 + 0.3 * close) * dim;
 
   const away = VIEW * 2.35;
   const c = v(0, -0.12 * VIEW, away);
   uniforms.still.value.lookAt(c, v(), v(0, 1, 0)).invert();
   // A small shake with every bang.
-  const shake = strong ** 3 * 0.05;
-  const target = v(Math.sin(t * 91) * shake, Math.cos(t * 83) * shake, 0);
+  const shake = strong ** 3 * 0.05 + 0.03 * hot.puff + 0.02 * hot.fire;
+  const target = v(Math.sin(t * 91 + time * 80) * shake, Math.cos(t * 83 + time * 71) * shake, 0);
   return {
     from: c,
     look: target,
     focus: v(0, 0, 0.3),
     fov: (2 * Math.atan(H / W / 2 / 2.35) * 180) / Math.PI,
-    open: 0.05 * (1 - smooth(1.5, 4, t) + smooth(SECONDS - 1, SECONDS - 0.2, t)),
+    open: 0.05 * (1 - smooth(1.5, 4, t) + smooth(END - 1, END - 0.2, t)),
   };
 }
 const drawAll = lens({
@@ -596,7 +633,7 @@ const drawAll = lens({
   SECONDS: LENGTH,
   SAMPLES,
   lights,
-  place: (t) => place(clock(t)),
+  place: (time) => place(clock(time), time),
   near: 0.5,
   far: 200000,
   soft: 0.5,
@@ -626,8 +663,19 @@ function picture(time) {
   drawAll(time);
   const t = clock(time);
   g.drawImage(renderer.domElement, 0, 0);
-  // Only the number: films that open with a sentence lose more people in the first second.
-  text(label(t), W / 2, 215, 150, '#ffd23c', popped(t));
+  const words = label(t).split('|');
+  if (opening === 'wordless' && words.length > 1) return;
+  if (!rockets && words.length > 1) words.splice(0, 2, BURSTS[0].name);
+  words.forEach((word, i) => {
+    text(
+      word,
+      W / 2,
+      215 + 150 * i,
+      words.length > 1 ? 118 : 150,
+      i ? '#ffffff' : '#ffd23c',
+      popped(t),
+    );
+  });
 }
 
 window.seconds = LENGTH;

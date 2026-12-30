@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+**Update** 027 [Jedes Feuerwerk ist 10-mal größer](/boom.md) hat einen neuen Anfang (Katze zündet eine Rakete vor der zehnmal so großen), 22 s lang; neu hochgeladen (GVaNNBm968A), die Fassung davor bleibt privat (jnMHSkcWvQQ).
+
 **Neu** Folge 033 [Popcorn spielt Grieg](/pop.md) gebaut und auf YouTube veröffentlicht (MXHU9kuCbz8), als Test des leisen Anfangs.
 
 ## 2026-12-29

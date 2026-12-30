@@ -282,7 +282,7 @@ IDEAS:
 ${ideas.map((i, n) => `${n + 1}) ${i.name}. Mechanism: ${i.mechanism}. First second: ${i.first} At stake in the first picture: ${i.stake} Surprise: ${i.surprise}`).join('\n')}
 
 Answer in this order, at most 350 words:
-1. The best three, each with honest odds in percent for: ${HOLDS} % stay, more than 5,000 views, more than 40,000 views.
+1. The best three, each with honest odds in percent for: ${HOLDS} % stay, more than 40,000 views, more than 100,000 views. The owner counts only 100,000 as a success; our best film has less than half of that. If none can reach it, say so and name what is missing.
 2. For the best one: three concrete reasons why it will fail, and the fix for each.
 3. Its first second, picture by picture (0.0, 0.3, 0.6, 1.0 s), and what is heard.
 4. A title of at most 50 characters that asks something a viewer can answer.

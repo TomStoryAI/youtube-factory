@@ -8,31 +8,84 @@ export const STEP = 1.5;
 /** Fourteen times ten: then the solar system is a spark on the sparkler, and the film starts anew. */
 export const STEPS = 14;
 export const SECONDS = STEP * STEPS;
-/** The flight gets a little faster in the middle. clock() turns the time of the film into the time of the flight, real() turns it back. */
-export const LENGTH = 20.4;
-const HASTE = 2 * (SECONDS / LENGTH - 1);
-export const clock = (t) =>
-  t * (1 + HASTE / 2) - ((HASTE * LENGTH) / (4 * Math.PI)) * Math.sin((2 * Math.PI * t) / LENGTH);
+export const LENGTH = 22;
+export const WIDE = 0.86;
+/** The first picture is closer than the flight starts: 60 cm wide, for the face, the paw and the fuse. */
+export const CLOSE = 0.6;
+const START = STEP * Math.log10(CLOSE / WIDE);
+/** The last moment of the flight: the picture of the bigger world is the first one. */
+export const END = SECONDS + START;
+/** The camera hardly moves while the fuse burns, flies, and comes to rest again on the cat. Seconds of the film. */
+const SLOW = 0.07;
+const GO = [1.65, 2.3];
+const REST = [LENGTH - 0.8, LENGTH - 0.2];
+const FAST = SLOW + (SECONDS - SLOW * LENGTH) / ((REST[0] + REST[1] - GO[0] - GO[1]) / 2);
+const ramp = ([from, to], t) => {
+  const u = clamp((t - from) / (to - from));
+  return (to - from) * (u ** 3 - u ** 4 / 2) + Math.max(0, t - to);
+};
+/** clock() turns the time of the film into the time of the flight, real() turns it back. */
+export function clock(t) {
+  const round = Math.floor(t / LENGTH);
+  const at = t - round * LENGTH;
+  return round * SECONDS + START + SLOW * at + (FAST - SLOW) * (ramp(GO, at) - ramp(REST, at));
+}
 export function real(t) {
-  let [a, b] = [(t / SECONDS) * LENGTH - 2, (t / SECONDS) * LENGTH + 2];
-  for (let i = 0; i < 40; i++) {
+  let [a, b] = [((t - START) / SECONDS) * LENGTH - 3, ((t - START) / SECONDS) * LENGTH + 3];
+  for (let i = 0; i < 45; i++) {
     const m = (a + b) / 2;
     if (clock(m) < t) a = m;
     else b = m;
   }
   return (a + b) / 2;
 }
-export const WIDE = 0.86;
 export const WORLD = 10 ** STEPS;
 /** How wide the picture is, in metres. */
 export const width = (t) => WIDE * 10 ** (t / STEP);
 
 /** One unit of the cat in metres. */
 export const CAT = 0.21;
-/** Where the paw holds the stick, and where it burns, in units of the cat. */
-export const HAND = [0.62, 1.02, 0.12];
-export const TIP = [0.98, 2.02, 0.2];
-export const tip = TIP.map((x) => x * CAT);
+/** The paw, the length of the stick, and where it points at `t` seconds of the film: down to the fuse, then up and away from it. */
+export const HAND = [0.6, 1.05, 0.14];
+export const STICK = 0.8;
+export function stick(t) {
+  const up = 8 - 14 * smooth(-0.12, TOUCH, t) + 58 * smooth(0.55, 1.05, t);
+  const [e, y] = [(up * Math.PI) / 180, 0.35];
+  const back = 0.12 * smooth(0.55, 1.05, t);
+  const hand = [HAND[0] - back, HAND[1] + back, HAND[2]];
+  const dir = [Math.cos(e) * Math.cos(y), Math.sin(e), Math.cos(e) * Math.sin(y)];
+  return { hand, dir, tip: hand.map((x, i) => x + STICK * dir[i]) };
+}
+/** Seconds of the film: the fuse catches, the small rocket jumps, it goes off, the big fuse burns, the big rocket leaves. */
+export const TOUCH = 0.28;
+export const JUMP = 1.0;
+export const POP = 1.2;
+export const NEXT = 1.34;
+export const LEAVE = 1.85;
+export const tip = stick(0).tip.map((x) => x * CAT);
+/** The small rocket stands in a bottle; the big one is exactly ten times as big in every direction. Units of the cat: r, high. */
+export const SMALL = { r: 0.085, high: 0.65 };
+export const BIG = { r: 0.85, high: 6.5 };
+const end = stick(TOUCH).tip;
+export const BOTTLE = [end[0] + 0.23, 0, end[2] + 0.01];
+/** The bottoms of the two rockets. */
+export const FEET = [
+  [BOTTLE[0], 0.98, BOTTLE[2]],
+  [2.02, 0.95, -1.75],
+];
+export const FUSES = [
+  [end, [end[0] + 0.05, end[1] - 0.1, end[2]], [FEET[0][0] - 0.12, 0.86, end[2]], FEET[0]],
+  [
+    // It lies in the snow and climbs up at the end.
+    [1.02, 0.04, -0.35],
+    [1.3, 0.04, -0.75],
+    [1.45, 0.05, -1.2],
+    [1.62, 0.4, -1.5],
+    [FEET[1][0] - 0.25, FEET[1][1], FEET[1][2] + 0.1],
+  ],
+];
+/** Where the small one goes off, and how wide: 30 centimetres. */
+export const PUFF = [BOTTLE[0] + 0.02, 2.25, BOTTLE[2]];
 export const EARTH = 6_371_000;
 /** The middle of the earth, and the sun: behind it, a little to the right. The moon is so near the way of the camera that it whizzes past. */
 export const GLOBE = [0, -EARTH, 0];
@@ -70,7 +123,8 @@ export const BURSTS = names.map((name, k) => {
     // Over the ground, then round the earth, at last round the sun.
     mid:
       k < 8
-        ? [0.04 * size, 0.74 * size, -0.1 * size]
+        ? // The first one goes off straight above the place where the big rocket stood.
+          [k === 1 ? FEET[1][0] * CAT : 0.04 * size, 0.74 * size, -0.1 * size]
         : k < 12
           ? GLOBE
           : k < 13
@@ -88,17 +142,17 @@ export const flown = (a) => 1 - Math.exp(-6.5 * Math.max(0, a));
 export const flash = (a) => (a < 0 || a > LIFE ? 0 : Math.min(1, a * 40) * Math.exp(-a * 2.6));
 
 /** Where the middle of the picture is, in metres. */
-const FIRST = [0.05, 0.305];
+const FIRST = [0.125, 0.33];
 export function look(t) {
   const w = width(t);
   // First the cat, then the place where the rockets start, then the middle of the earth.
-  const start = 1 - smooth(0.1, 2.4, t);
-  const end = smooth(SECONDS - 3.4, SECONDS - 0.25, t);
+  const start = 1 - smooth(-0.1, 1.5, t);
+  const end = smooth(END - 3.4, END - 0.1, t);
   const down = smooth(9.9, 11.2, t);
   const over = smooth(16.1, 17.1, t);
   const rest = [0, 0.5 * (1 - smooth(10.1, 12.6, t))];
-  const first = FIRST.map((x) => x / WIDE);
-  const last = [0, 1].map((i) => (FIRST[i] - tip[i]) / WIDE);
+  const first = FIRST.map((x) => x / CLOSE);
+  const last = [0, 1].map((i) => (FIRST[i] - tip[i]) / CLOSE);
   const mid = [0, 1].map((i) => lerp(lerp(rest[i], first[i], start), last[i], end));
   // The last picture is the first one, seen from the tip of the sparkler.
   const to = GLOBE.map((x, i) => lerp(x * down, SUN[i], over));
@@ -113,22 +167,25 @@ export function bigger(t) {
   };
 }
 /** 1 on the ground, 0 in space; at the end we are back on the ground of the bigger world. */
-export const air = (t) => 1 - smooth(8.2, 10, t) + smooth(SECONDS - 1.15, SECONDS - 0.3, t);
+export const air = (t) => 1 - smooth(8.2, 10, t) + smooth(END - 1.1, END - 0.3, t);
 
+/** What the film promises, until the first firework that is bigger than her. */
+const PROMISE = 'EACH ONE IS|10x BIGGER';
 /** The size is written there as soon as the rocket flies; nothing while the solar system turns into a spark; at last the truth. */
 export const LABELS = [
-  ...BURSTS.slice(0, STEPS).map(({ k, name, at }) => ({
+  { name: PROMISE, from: START },
+  ...BURSTS.slice(1, STEPS).map(({ k, name, at }) => ({
     name,
     from: k > 1 && k < 8 ? at - CLIMB : at,
   })),
-  { name: '', from: SECONDS - 1.05 },
-  { name: names[0], from: SECONDS - 0.6 },
+  { name: '', from: END - 0.8 },
+  { name: names[0], from: END - 0.5 },
 ];
 const now = (t) => LABELS.findLast((l) => t >= l.from) ?? LABELS[0];
 export const label = (t) => now(t).name;
 export const popped = (t) => {
   const { from } = now(t);
-  return from ? 0.26 * Math.exp(-Math.max(0, t - from) * 9) : 0;
+  return from > START ? 0.26 * Math.exp(-Math.max(0, t - from) * 9) : 0;
 };
 
 /** The whole world joins in: small fireworks near the ground, [x, y, z, size, when, colour], from the village to the continents. */

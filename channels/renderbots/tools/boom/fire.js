@@ -1,6 +1,6 @@
 /** Fireworks: every star is a streak of light that is drawn from where it was to where it is. */
 import * as THREE from 'three';
-import { hash, LIFE, SECONDS, SPARKLE, shell } from './model.mjs';
+import { hash, LENGTH, LIFE, SPARKLE, shell } from './model.mjs';
 
 const quad = () => {
   const g = new THREE.InstancedBufferGeometry();
@@ -162,7 +162,7 @@ export function sparkler() {
   const seed = new Float32Array(n * 2);
   // Whole lives fit into the film, so that it can start again.
   for (let i = 0; i < n; i++)
-    seed.set([hash(i, 21), Math.round(SECONDS / (0.16 + 0.16 * hash(i, 22)))], i * 2);
+    seed.set([hash(i, 21), Math.round(LENGTH / (0.16 + 0.16 * hash(i, 22)))], i * 2);
   g.setAttribute('seed', new THREE.InstancedBufferAttribute(seed, 2));
   g.instanceCount = n;
   const uniforms = { t: { value: 0 }, power: { value: 1 } };
@@ -197,9 +197,10 @@ export function sparkler() {
   group.add(sparks, flare);
   return {
     group,
+    /** t: seconds of the film, whatever the camera does. */
     show(t, power, core) {
       group.visible = power > 0;
-      uniforms.t.value = (((t % SECONDS) + SECONDS) % SECONDS) / SECONDS;
+      uniforms.t.value = (((t % LENGTH) + LENGTH) % LENGTH) / LENGTH;
       uniforms.power.value = power;
       heat.value = core;
     },

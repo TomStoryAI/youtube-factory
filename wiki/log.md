@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+**Update** [Film-Pipeline](/film-pipeline.md): Maßstab 100.000 Aufrufe je Short; Entwürfe eines Anfangs blind gegeneinander testen; die Jury fragt nach einer Absage erneut.
+
 **Ergebnis** [Film-Pipeline](/film-pipeline.md): Besserwerden ist nicht belegt. Neu: Vorhersage vor jeder Freigabe, `npm run better` und die blinde Jury vor dem Bau.
 
 **Ergebnis** [Film-Pipeline](/film-pipeline.md): Folge 033 fällt in der ersten Messung durch. Neu: Pflichtfeld `stake` und die ersten Bilder aller Filme auf einem Blatt.

@@ -1,14 +1,16 @@
 {
-  "idea": "Every firework is ten times bigger than the last, from a sparkler to one of 3 billion km, and the solar system is the spark on the cat's sparkler",
+  "idea": "A cat lights a tiny rocket that sets off one ten times as big over a house, and every firework after it is ten times bigger still, until the solar system is the spark on her sparkler",
   "levers": [
     "cat",
     "lit-3d",
     "scale-ladder",
     "endless-zoom",
     "season",
-    "perfect-loop"
+    "perfect-loop",
+    "chain-reaction"
   ],
-  "fresh": "One unbroken flight through fourteen powers of ten that ends exactly where it began, made for one night of the year",
+  "fresh": "One unbroken flight through fourteen powers of ten that ends exactly where it began, set off by the cat herself, made for one night of the year",
   "views24h": 5000,
-  "forecast": 50
+  "forecast": 56,
+  "theory": "culprit-first"
 }

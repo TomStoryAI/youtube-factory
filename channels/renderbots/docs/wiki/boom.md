@@ -28,8 +28,12 @@ Wunderkerze, dann Raketen von 3 m bis 3 Milliarden km; zuletzt ist das Sonnensys
 - **Kugel und flacher Boden in einem Netz:** Höhenabfall als `-2R·sin²(q/2)` rechnen, die Differenz `cos − 1` rauscht bei kleinen Winkeln.
 - **Funken sind Striche, keine Punkte:** von wo der Stern war bis wo er ist, zur Kamera gedreht, additiv. Zu dick werden sie zu Watte.
 - **Leuchten für viele kleine Lichter:** `soft` in `tools/last/lens.js`, vier halbierte und weichgezeichnete Stufen.
-- **Zwei Uhren:** `clock()` macht aus Filmzeit Flugzeit. Die Filmzeit kann kürzer oder länger sein als der Flug; am Anfang und Ende läuft beides gleich, sonst ruckt
-  die Schleife. Ton und Bild lesen beide `real()`.
+- **Zwei Uhren:** `clock()` macht aus Filmzeit Flugzeit. Am Anfang und Ende läuft beides gleich schnell, sonst ruckt die Schleife. Ton und Bild lesen beide `real()`.
+  Was brennt, funkelt oder atmet, liest die **Filmzeit**: Seit die Kamera am Anfang wartet, liefe die Wunderkerze sonst in Zeitlupe.
+- **Neuer Anfang (30.12.2026):** Katze mit Wunderkerze im Schnee hatte keinen Einsatz und wurde in einer Sekunde winzig. Jetzt wartet die Kamera 1,7 s, die Katze zündet eine
+  kleine Rakete, deren Funken die zehnmal so große daneben zünden (`tools/boom/gear.js`). Größe erst **zeigen**, dann davonfliegen.
+- **Requisiten der großen Welt** erst mit Schnee und Häusern einblenden. Die Riesenrakete stand sonst zwei Sekunden im Weltall und verriet den Schluss.
+- **Entwürfe eines Anfangs:** `opening` in `build/race/<id>/show.json` (`rockets`, `wordless`, `sparkler`), dann `render.mjs <id> film 0 2`.
 - **Von 11,5 auf 20,4 Sekunden ohne zu trödeln:** fünf Stufen mehr statt langsamer. Mond, Fischgräte, Wollknäuel, Katzenaugen, die Sonne, „MEOW“.
 - **Ganz ferne Dinge** (Sonne, Mond) auf 4.000 Einheiten heranholen und genauso stark verkleinern; sonst reicht die Genauigkeit der Grafikkarte nicht.
   Der Mond ist doppelt so groß gezeichnet, wie er ist, alles andere stimmt.

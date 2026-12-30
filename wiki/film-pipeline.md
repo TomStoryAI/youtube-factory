@@ -48,6 +48,11 @@ Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und
   **bevor** der Film gebaut wird: `work/opening.mp4`, zwei Sekunden mit Ton.
 - **Vorbehalt:** Einige Filme kannte Gemini aus früheren Beratungen. Der saubere Test sind neue Filme; der erste Spruch über jeden zählt.
 - Mehrmals fragen bringt wenig: Beide Läufe sind sich sehr einig, der Fehler steckt im Urteil und nicht im Zufall.
+- **Entwürfe gegeneinander:** Zwei Sekunden je Entwurf bauen, alle zusammen mit der jetzigen Fassung zeigen, die Regel für den Sieger **vorher** festlegen. Bei 027 kam derselbe Entwurf
+  in drei Runden auf Platz eins. Der Vorsprung schwankte aber stark (8, 9 und 3 Plätze), und die dritte Runde war zu schwach zum Zählen (Rangverbindung 0,34).
+- Gemini lehnt manchmal ohne Zahl ab („I'm having a hard time“). Das sagt nichts über den Film; `jury` fragt bis zu dreimal.
+
+**Der Maßstab** (Mensch, 30.12.2026): 100.000 Aufrufe je Short. Der Rat schätzt jetzt für jede Idee die Chance darauf. Kein Film von uns war bisher dort.
 
 **Von anderen lernen heißt messen, nicht nachbauen:** `rivals` sucht Filme weit über dem Normalwert des eigenen Kanals. Daraus nehmen wir die Frage, die Zuschauer hält, nie Bild, Figur oder Ablauf.
 Ein echter Vergleich zweier Anfänge an Fremden fehlt: YouTube testet nur Titel und Bilder langer Videos, Test-Reels bei Instagram brauchen je nach Quelle 200 bis 1.000 Follower.

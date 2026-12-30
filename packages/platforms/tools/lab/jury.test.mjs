@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { shuffle, votes, weigh } from './jury.mjs';
+import { again, shuffle, votes, weigh } from './jury.mjs';
 
 describe('the blind jury', () => {
   it('takes only a complete answer', () => {
     expect(votes('Gemini hat gesagt\n\nA 47\nB 63 %\nC: 12', 3).get('C')).toBe(12);
     expect(() => votes('A 47\nC 12', 3)).toThrow('B');
+  });
+  it('asks again after a refusal, but not for ever', () => {
+    let asked = 0;
+    const answer = () => {
+      if (++asked < 3) throw new Error('no numbers');
+      return 'ok';
+    };
+    expect(again(answer)).toBe('ok');
+    expect(() => again(() => votes('no', 2))).toThrow('no number');
   });
   it('mixes the films anew without losing one', () => {
     const list = [1, 2, 3, 4, 5, 6, 7, 8];

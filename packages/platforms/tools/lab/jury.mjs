@@ -2,7 +2,7 @@
 /**
  * The blind jury: does an opening hold strangers? Asked before the release, checked against films whose answer we know.
  *   npm run jury -- renderbots 034            the opening of 034 among all openings we have numbers for
- *   npm run jury -- renderbots --file a.mp4   any two seconds, for example the first draft of an opening
+ *   npm run jury -- renderbots --file a.mp4   any two seconds, for example drafts of an opening; several are possible
  *
  * One reel with two seconds of every film, only letters, in a new random order each time. Gemini guesses for each how many
  * percent stayed. The known films show how much its guess is worth today; only the order counts, so a line through the known
@@ -48,8 +48,21 @@ export function votes(text, count) {
     [...text.matchAll(/^\s*([A-Z])[ :]+(\d{1,2})\s*%?\s*$/gm)].map((m) => [m[1], Number(m[2])]),
   );
   const missing = [...LETTERS.slice(0, count)].filter((l) => !found.has(l));
-  if (missing.length) throw new Error(`the jury gave no number for ${missing.join(', ')}`);
+  if (missing.length)
+    throw new Error(
+      `the jury gave no number for ${missing.join(', ')}. It said: ${text.trim().slice(0, 200)}`,
+    );
   return found;
+}
+
+/** Now and then Gemini declines without any number. That says nothing about the films, so it is asked again. */
+export function again(ask, times = 3) {
+  for (let i = 1; ; i++)
+    try {
+      return ask();
+    } catch (error) {
+      if (i >= times) throw error;
+    }
 }
 
 /** What the guesses are worth, and the line that turns a guess into our own scale. */
@@ -131,7 +144,13 @@ function main() {
   const saved = saving < 0 ? undefined : rest.splice(saving, 2)[1];
   if (saving >= 0 && !readdirSync(dir).includes(saved)) throw new Error('--save needs an episode');
   const at = rest.indexOf('--file');
-  const extra = at < 0 ? [] : [resolve(process.env.INIT_CWD ?? '.', rest[at + 1] ?? '')];
+  const extra =
+    at < 0
+      ? []
+      : rest
+          .slice(at)
+          .filter((word) => word !== '--file')
+          .map((file) => resolve(process.env.INIT_CWD ?? '.', file));
   const ids = at < 0 ? rest : rest.slice(0, at);
   const fresh = [
     ...ids.map((id) => readdirSync(dir).find((n) => /^\d{3}$/.test(id) && n.startsWith(`${id}-`))),
@@ -149,12 +168,14 @@ function main() {
     writeFileSync(ask, question(all.length));
     const script = join(ROOT, 'packages', 'platforms', 'tools', 'consultant', 'ask.mjs');
     const args = [script, ask, '--file', reel(all, folder)];
-    const { status, stdout, stderr } = spawnSync(process.execPath, args, {
-      encoding: 'utf8',
-      timeout: 420_000,
+    const said = again(() => {
+      const { status, stdout, stderr } = spawnSync(process.execPath, args, {
+        encoding: 'utf8',
+        timeout: 420_000,
+      });
+      if (status !== 0) throw new Error(`the jury did not answer: ${stderr.slice(0, 200)}`);
+      return votes(stdout, all.length);
     });
-    if (status !== 0) throw new Error(`the jury did not answer: ${stderr.slice(0, 200)}`);
-    const said = votes(stdout, all.length);
     const rows = all.map((f, i) => ({ ...f, said: said.get(LETTERS[i]) }));
     const { link, luck, scale, miss } = weigh(rows.filter((r) => Number.isFinite(r.stayed)));
     mkdirSync(join(JURY, '..'), { recursive: true });
