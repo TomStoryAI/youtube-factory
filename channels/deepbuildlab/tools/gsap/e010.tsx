@@ -308,7 +308,7 @@ export function film(root, { episode }) {
       front: `<div style="position:absolute;left:16px;top:16px">${word ? cross(68) : tick(68)}</div>`,
     });
     gsap.set(mark, { opacity: 0 });
-    const t = word ? cue(5, word) + 0.12 : cue(5, 'blocked') + 0.25;
+    const t = word ? cue(5, word) + 0.12 : cue(5, 'blocked') - 0.15;
     put(mark, t, { opacity: 1 });
     go(mark, t, { z: 30 }, 0.22, 'power3.in');
   });
@@ -340,6 +340,7 @@ export function film(root, { episode }) {
   go(me, press + 0.2, { armFront: 150 }, 0.35);
   rings(press, { x: -90, y: 340, z: 220, size: 4 });
   go(ready, press + 0.12, { y: -1500 }, 0.7, 'power2.in');
+  put(ready, press + 0.8, { opacity: 0 });
 
   /* 8: one step out of four */
   fly(s[7] - 0.3, HOME, 1);
