@@ -1,11 +1,12 @@
 {
-  "idea": "The robot reaches for a huge SEND button and a glass stops it; then we show the four parts behind it",
+  "idea": "The robot may not press SEND because any comment can attack it; we assume the attack works and show why it does not matter",
   "theory": "say-what-we-build",
   "levers": [
     "factory-story",
     "say-what-we-build",
     "perfect-loop",
-    "forbidden-button"
+    "forbidden-button",
+    "one-concept-to-copy"
   ],
   "fresh": "The first film that opens with a physical stake: the hero wants something and is stopped in the first second",
   "views24h": 2000

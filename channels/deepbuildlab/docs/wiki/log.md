@@ -2,6 +2,9 @@
 
 ## 2026-12-30
 
+**Feedback** Der Mensch will in 010 ein Konzept, aus dem man etwas lernt. Neu: „Geh davon aus, dass die KI hereingelegt wird" mit einer Regel zum
+Abfotografieren ([Format](format-factory-story.md)).
+
 **Feedback** Der Mensch will einen stärkeren Hook, und der Rotor des Roboters soll sich immer drehen. 010 öffnet jetzt mit einem Knopf, den der Roboter nicht
 drücken kann, statt mit einem Schaubild. Bild und Untertitel bleiben über Pixel 1560 und weg vom rechten Rand ([Format](format-factory-story.md)).
 

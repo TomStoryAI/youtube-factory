@@ -2,7 +2,8 @@ import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
 import type React from 'react';
 import { PALETTE } from '../../theme';
 
-export type DiverMood = 'calm' | 'strain' | 'happy';
+/** 'tricked' is only drawn by the robot. */
+export type DiverMood = 'calm' | 'strain' | 'happy' | 'tricked';
 
 export interface DiverProps {
   /** Centre of the helmet in the parent SVG. */

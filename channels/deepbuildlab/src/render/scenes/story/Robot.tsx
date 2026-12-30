@@ -64,7 +64,7 @@ export const Robot: React.FC<DiverProps> = ({
         strokeWidth={9}
         strokeLinecap="round"
       />
-      <Face mood={mood} blinking={frame % 74 > 69} cursor={frame % 46 < 30} />
+      <Face mood={mood} blinking={frame % 74 > 69} spin={frame * 7} cursor={frame % 46 < 30} />
       {[-122, 134].map((bolt) => (
         <circle key={bolt} cx={bolt} cy={62} r={bolt < 0 ? 9 : 0} fill={P.sun} />
       ))}
@@ -102,11 +102,14 @@ const Rotor: React.FC<{ turn: number; hub: string }> = ({ turn, hub }) => {
   );
 };
 
+const SPIRAL = `M ${Array.from({ length: 34 }, (_, i) => `${(Math.cos(i * 0.4) * i * 0.95).toFixed(1)} ${(Math.sin(i * 0.4) * i * 0.95).toFixed(1)}`).join(' L ')}`;
+
 /** Eyes and mouth as signs on the screen. */
-const Face: React.FC<{ mood: DiverMood; blinking: boolean; cursor: boolean }> = ({
+const Face: React.FC<{ mood: DiverMood; blinking: boolean; cursor: boolean; spin: number }> = ({
   mood,
   blinking,
   cursor,
+  spin,
 }) => {
   const line = {
     fill: 'none',
@@ -120,6 +123,15 @@ const Face: React.FC<{ mood: DiverMood; blinking: boolean; cursor: boolean }> = 
       <g {...line}>
         <path d="M -40 26 L -14 44 L -40 62 M 66 26 L 40 44 L 66 62" />
         <path d="M -12 104 L 0 94 L 13 104 L 26 94 L 38 104" strokeWidth={10} />
+      </g>
+    );
+  if (mood === 'tricked')
+    return (
+      <g {...line} strokeWidth={9}>
+        {[-28, 54].map((eye) => (
+          <path key={eye} d={SPIRAL} transform={`translate(${eye} 46) rotate(${spin})`} />
+        ))}
+        <path d="M -10 104 Q 0 94 11 104 T 34 104" />
       </g>
     );
   if (mood === 'happy')
