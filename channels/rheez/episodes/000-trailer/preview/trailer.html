@@ -1,7 +1,8 @@
 <!doctype html><meta charset="utf-8"><title>Rheez trailer</title><link rel="icon" href="data:,">
 <style>html,body{margin:0;background:#000}canvas{display:block}</style><canvas id="out" width="1920" height="1080"></canvas>
 <script type="module">
-import { CLAMPS, FALL, FAST, FIRE, FIST, FPS, BLAST, LOCK, SLAM, SPLIT, WAKE, cuts, power, talk, taps } from "/trailer-film.mjs";
+import { CLAMPS, FALL, FAST, FIRE, FPS, BLAST, SPLIT, WAKE, cuts, power, talk, taps } from "/trailer-film.mjs";
+const FIST = 2.1, SLAM = 0.35, LOCK = 0.5; // seconds of the older drawn scenes
 const { mouths, lengths, lines } = await (await fetch("/talk.json")).json();
 const W = 1280, H = 720, gl = Object.assign(document.createElement("canvas"), { width: W, height: H }).getContext("webgl2", { preserveDrawingBuffer: true, antialias: false });
 const out = document.querySelector("#out").getContext("2d"); out.setTransform(1.5, 0, 0, 1.5, 0, 0); out.imageSmoothingQuality = "high"; // drawn in 1280x720 units, 1920x1080 real points
@@ -381,7 +382,7 @@ const seedOf = (t) => Math.abs(Math.sin(t * 913.7)) * 0.9;
 window.draw = (t) => {
   const c = cuts.find((q) => t < q.end) ?? cuts.at(-1), x = t - c.start + c.from;
   out.fillStyle = "#000"; out.fillRect(0, 0, W, H);
-  if (move[c.move]) {
+  if (move[c.move] && !clipAt(t)) { // a filmed clip covers the drawn scene
     const { p, u } = programs[SHOT[c.move] ?? c.move], m = move[c.move](x, x / (LENGTH[c.move] ?? c.end - c.start), t);
     gl.useProgram(p); gl.viewport(0, 0, W, H);
     ["img", "soft", "map", "plate"].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, (loaded[c.move] ?? loaded[files[SHOT[c.move] ?? c.move]])[i] ?? null); gl.uniform1i(u(n), i); });

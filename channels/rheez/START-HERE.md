@@ -35,12 +35,15 @@ Render the trailer as lifelike film with **Wan 2.2 image-to-video on this comput
 
 - Realistic, like Hollywood, no slop. No spending without a clear yes. Never create voices without a clear yes. Rheez speaks very deep, slow and heavy.
 - Change exactly what they name in the last version and leave the rest. Never restructure on your own.
-- Rheez: low, hunched, sand coloured reptile scales on the arms, messy mane, horn plates, broken fang, orange eyes, scratched bronze armour.
-- The war is morally grey and without Rheez himself: only his ship and once his hand. No humans, no blue aliens, no churches, no medieval things.
+- Rheez: sits upright and proud (since trailer 16), sand coloured reptile scales on the arms, messy mane, horn plates, broken fang, orange eyes, scratched bronze armour.
+- The war is only ships, without Rheez himself and without moral scenes (since trailer 16). No humans, no blue aliens, no churches, no medieval things.
   Warships like Wing Commander: rough, two big, four small, fighter jets.
-- Total calm while he says "Violence.", the beat hits after it. Never music that sounds like Halo.
+- Total calm while he says "Violence.", the beat hits after it. The music may have a bit of the feeling of Halo and Star Wars (their wish for trailer 16), but the melody is always our own, never a copy.
 - His voice is chosen: `episodes/000-trailer/voice.md`. The trailer uses it since trailer 14.
 - Since trailer 15 nearly every scene is filmed with Wan 2.2 on the desktop computer. The filmed clips and their tools stay in `C:/Programmierung/wan`, `clips/clips.json` there says which clip belongs to which cut. Render with `CLIPS=C:/Programmierung/wan/clips`.
+- Trailer 16 has 60 pictures a second. The three claw taps come from `taps.py`, the flight out of his eye from `eyecam16.py`, pictures between pictures from `rife.mjs`, all in `C:/Programmierung/wan`. The orchestra is VSCO 2 Community Edition (public domain, CC0), it lies in `C:/Programmierung/wan/download-orchestra`; `orchestra.mjs` plays it.
 - The repo is public: never commit films, raw pictures, voices, tokens or private data. Commit and push only when asked.
 - YouTube name still open: @rheez is taken; free on 2026-12-29: @thedeepgoeson, @theghostofveeman, @violenceisnotadestination, @rheezsaga.
 - Use simple English.
+- **Wan clips stutter:** nearly every Wan clip steps short, long, short, long. Measure it with `pace.py <clip>`, then `smooth()` in `jobs60.py` evens it out. Do this for every new clip.
+- `cut.py` runs on the graphics card about thirteen times faster than on the processor. Use `CPU=1` only while Wan is filming.

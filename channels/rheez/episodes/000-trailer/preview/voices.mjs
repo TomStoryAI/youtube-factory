@@ -48,17 +48,27 @@ const take = (id) => {
   const loud = level(whole, 0.3), body2 = low(loud, 420), hard = loud.map((v, i) => { const t = i / RATE, edge = v - body2[i]; return Math.tanh(v * 3.2 + edge * 3.5) * (0.84 + 0.16 * Math.sin(2 * Math.PI * 29 * t + 2 * Math.sin(t * 9))); });
   return level(mix([low(hard, 6200), 1], [chest, 0.7], [low(hard, 3000), 0.3, 900], [low(hard, 2200), 0.2, 2600]), 0.24);
 };
-/** the chosen voice of Rheez (voice.md): [first second, last second]. The sound stays as it was chosen, only the quiet words come a little closer */
-const CHOSEN = { r1: [0.18, 3.5], r8: [0.3, 4.75], r9: [0.3, 5.22], r11: [0.24, 3.25], r10: [0.34, 1.75] };
+/** the chosen voice of Rheez (voice.md): the first second of every line. The recording runs to its very end, so no last breath is cut, and it dies away in the small room around him.
+ * The sound stays as it was chosen, only the quiet words come a little closer */
+const CHOSEN = { r1: 0.18, r8: 0.3, r9: 0.3, r11: 0.24, r10: 0.34 }, TAIL = 1.1;
+const around = (x) => { // a few soft echoes that melt into each other
+  const y = new Float32Array(x.length), rooms = [1423, 1777, 2011, 2389].map((d) => ({ b: new Float32Array(d), i: 0, l: 0 }));
+  for (let i = 0; i < x.length; i++) { let o = 0; for (const r of rooms) { const v = r.b[r.i]; r.l += 0.3 * (v - r.l); r.b[r.i] = x[i] + r.l * 0.8; r.i = (r.i + 1) % r.b.length; o += v; } y[i] = o / 4; }
+  return y;
+};
 const chosen = (id) => {
   const file = path.join(here, "assets/rheez-voice", `${id}.wav`); if (!CHOSEN[id] || !existsSync(file)) return;
-  const [from, to] = CHOSEN[id], b = readFileSync(file), at = b.indexOf("data") + 8, x = Float32Array.from({ length: Math.floor((to - from) * RATE) }, (_, i) => { const p = at + 2 * (Math.floor(from * RATE) + i); return p + 1 < b.length ? b.readInt16LE(p) / 32768 : 0; });
-  for (let i = 0; i < 960; i++) { x[i] *= i / 960; x[x.length - 1 - i] *= i / 960; }
-  const top = Math.sqrt(x.reduce((e, v) => e + v * v, 0) / x.length); let e = top;
-  return level(x.map((v) => { e += (Math.abs(v) * 1.25 - e) * 0.00035; return v * (top / Math.max(top * 0.3, e)) ** 0.4; }), 0.2);
+  const b = readFileSync(file), at = b.indexOf("data") + 8, from = Math.floor(CHOSEN[id] * RATE), n = Math.floor((b.length - at) / 2) - from, x = new Float32Array(n + TAIL * RATE);
+  for (let i = 0; i < n; i++) x[i] = b.readInt16LE(at + 2 * (from + i)) / 32768;
+  for (let i = 0; i < 960; i++) x[i] *= i / 960;
+  for (let i = 0; i < 9600; i++) x[n - 1 - i] *= 0.5 - 0.5 * Math.cos((Math.PI * i) / 9600);
+  const top = Math.sqrt(x.reduce((e, v) => e + v * v, 0) / n); let e = top;
+  const near = level(x.map((v) => { e += (Math.abs(v) * 1.25 - e) * 0.00035; return v * (top / Math.max(top * 0.3, e)) ** 0.4; }), 0.2 * Math.sqrt(n / x.length)), far = around(near);
+  let last = n; while (last > 0 && Math.abs(near[last]) < 0.02) last--;
+  return { data: near.map((v, i) => (v + far[i] * 0.16) * Math.min(1, (x.length - i) / 24000)), seconds: last / RATE };
 };
 export function voice(id) {
-  const real = chosen(id); if (real) return { data: real, seconds: real.length / RATE };
+  const real = chosen(id); if (real) return real;
   if (TAKES[id]) { const y = take(id); return { data: y, seconds: y.length / RATE }; }
   const line = lines.find((l) => l.id === id), x = load(id);
   let y;
