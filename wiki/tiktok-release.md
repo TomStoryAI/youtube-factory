@@ -50,6 +50,10 @@ eigenen „Zeitplan“. TikTok veröffentlicht selbst, der Computer darf aus sei
 
 ## Gelernte Fakten
 
+- **0 Aufrufe (geprüft 30.12.2026):** Alle zehn Filme vom Abend des 25.12. (je fünf von Clanker Studio und Deep Build Lab) stehen auf „Alle“ und haben
+  0 Aufrufe. Uploads ab dem 28.12. werden gezeigt. Ursache nicht bewiesen: neue Konten, zehn Uploads in etwa 15 Minuten, das Tool wartete noch nicht auf die
+  Inhaltsprüfung. Deshalb: neue Konten langsam starten und nach einem Tag prüfen, ob überhaupt Aufrufe kommen.
+
 - **Konto prüfen:** Das Tool fragt TikTok vor jedem Upload, wer angemeldet ist, und bricht ab, wenn es ein
   anderes Konto ist oder keines erkennbar ist. Anlass: Clanker war im Fenster von Deep Build Lab angemeldet.
 - **Vertauschte Fenster:** `tiktok.chromeOf` in `channel.json` nennt den Kanal, in dessen Chrome das
