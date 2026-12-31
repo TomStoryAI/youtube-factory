@@ -2,6 +2,14 @@
 
 ## 2026-12-31
 
+**Feedback** Erster Entwurf von 011: „I dont get what youre saying … make it humanly understandable“. Er hatte vier Ideen (Pirat, Blindtest, Preis, kopiertes Beispiel).
+Zweiter Entwurf mit einer: derselbe Kommentar, zwei Antworten, nur der Text über die Figur ist anders. Merken: Messwerte und Insider-Figuren (Dave) gehören ins Skript,
+nicht in den Film; der Film zeigt ein Vorher und Nachher.
+
+**Produktion** Stumme Entwürfe von 011 (Personas) und 012 (fremde Website lässt den Bot posten), beide warten auf G1. Für 012 zuerst der Beweis: Von einer öffentlichen
+Seite kam das Formular beim alten Bot an, auch ohne Klick, im versteckten Rahmen nicht; der reparierte Bot antwortet mit 403. Merken: Ein Aufruf durch Playwright kann als
+Nutzergeste zählen. „Ohne Klick“ erst behaupten, wenn die Seite selbst abschickt und `navigator.userActivation` falsch meldet.
+
 **TikTok** Der Test mit 010 ist bestanden: Der Film wird gezeigt. Nur die fünf Filme vom 25.12. stehen weiter bei 0.
 
 **Test** Personas des Antwort-Bots, 182 Aufrufe, nichts gepostet: 95 von 98 Antworten blind richtig zugeordnet, 0 von 42 Versuchen haben die Persona gebrochen. Zwei Lehren für

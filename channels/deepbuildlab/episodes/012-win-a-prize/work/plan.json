@@ -1,0 +1,326 @@
+{
+  "id": "012",
+  "title": "One Click On A Website. Our Bot Posted It.",
+  "slug": "win-a-prize",
+  "sourceScript": "episodes/012-win-a-prize/script.md",
+  "script": "episodes/012-win-a-prize/spoken.md",
+  "targetDuration": 31.2,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "One click our bot posted it",
+      "scriptLine": "Win a prize? One click, and our bot posts an insult in our name.",
+      "keywords": [
+        "click"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One click",
+            "our bot posted it"
+          ],
+          "highlightIndex": 1,
+          "source": "Our own test, fake platform",
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.4
+    },
+    {
+      "id": "02",
+      "beat": "Runs only on our computer",
+      "scriptLine": "But the bot runs only on our computer. Nobody outside can reach it.",
+      "keywords": [
+        "computer"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Runs only on",
+            "our computer"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.2
+    },
+    {
+      "id": "03",
+      "beat": "Your browser is inside",
+      "scriptLine": "Except your browser. It's already inside.",
+      "keywords": [
+        "browser"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Your browser",
+            "is inside"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.4
+    },
+    {
+      "id": "04",
+      "beat": "The bot thought it was us",
+      "scriptLine": "Any website you open can send our bot a form. The bot thought it was us.",
+      "keywords": [
+        "form"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The bot thought",
+            "it was us"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.8
+    },
+    {
+      "id": "05",
+      "beat": "Even without a click",
+      "scriptLine": "We tried it from a public page. It worked. Even without a click.",
+      "keywords": [
+        "worked"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Even without",
+            "a click"
+          ],
+          "highlightIndex": 1,
+          "source": "Chrome 159, fake platform"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.2
+    },
+    {
+      "id": "06",
+      "beat": "The browser signs it",
+      "scriptLine": "The fix: the browser writes the sender on every form. A website can't fake it.",
+      "keywords": [
+        "sender"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The browser",
+            "signs it"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.6
+    },
+    {
+      "id": "07",
+      "beat": "Not our page? Refused",
+      "scriptLine": "Not from our page? Refused.",
+      "keywords": [
+        "Refused"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Not our page?",
+            "Refused"
+          ],
+          "highlightIndex": 1,
+          "source": "Real code: comment_agent/web.py"
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.2
+    },
+    {
+      "id": "08",
+      "beat": "The rule to copy",
+      "scriptLine": "The rule: local is not private. Check who sent it.",
+      "keywords": [
+        "private"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "09",
+      "beat": "One click our bot posted it",
+      "scriptLine": "Still want to",
+      "keywords": [
+        "want"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One click",
+            "our bot posted it"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.8
+    }
+  ],
+  "audio": {
+    "vo": "episodes/012-win-a-prize/work/audio/vo/raw.mp3",
+    "music": "episodes/012-win-a-prize/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/012-win-a-prize/work/audio/sfx"
+  }
+}

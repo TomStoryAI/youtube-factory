@@ -1,6 +1,6 @@
 # Idea: any website could have pressed Send
 
-From the owner, 2026-12-31, passed on by the comment-agent session: protect the bot against this and build an episode from it. Not a script yet.
+From the owner, 2026-12-31, passed on by the comment-agent session: protect the bot against this and build an episode from it. Now episode 012: `episodes/012-win-a-prize/script.md`, with the test from a public page.
 
 **True story:** the new comment agent runs only on our own computer, so it felt safe. But the browser on that computer can reach it. Another website open in the same
 browser could hold an invisible form that sends itself to the bot, and the bot would take it for the owner's click. The name is CSRF.

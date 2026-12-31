@@ -1,0 +1,327 @@
+{
+  "id": "011",
+  "title": "Our Comment Bot Was Boring. So We Made It A Cat.",
+  "slug": "one-bot-three-personas",
+  "sourceScript": "episodes/011-one-bot-three-personas/script.md",
+  "script": "episodes/011-one-bot-three-personas/spoken.md",
+  "targetDuration": 31.7,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Boring bot? Make it a cat",
+      "scriptLine": "Our comment bot was so boring. So we made it a cat.",
+      "keywords": [
+        "cat"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Boring bot?",
+            "Make it a cat"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "02",
+      "beat": "One comment two answers",
+      "scriptLine": "Somebody writes: finally something good on my feed.",
+      "keywords": [
+        "finally"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One comment",
+            "two answers"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "03",
+      "beat": "Before: polite. Boring.",
+      "scriptLine": "Before: thank you, really glad you enjoyed it.",
+      "keywords": [
+        "Before"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Before:",
+            "polite. Boring."
+          ],
+          "highlightIndex": 1,
+          "source": "Real answers from our test"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "04",
+      "beat": "Now: the cat answers",
+      "scriptLine": "Now: obviously, the feed was waiting for me to arrive.",
+      "keywords": [
+        "obviously"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Now:",
+            "the cat answers"
+          ],
+          "highlightIndex": 1,
+          "source": "Real answers from our test"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8
+    },
+    {
+      "id": "05",
+      "beat": "We wrote down who it is",
+      "scriptLine": "All we did was write down who it is.",
+      "keywords": [
+        "write"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "We wrote down",
+            "who it is"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8
+    },
+    {
+      "id": "06",
+      "beat": "A persona: read every time",
+      "scriptLine": "That's called a persona. The AI reads it before every answer.",
+      "keywords": [
+        "persona"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "A persona:",
+            "read every time"
+          ],
+          "highlightIndex": 1,
+          "source": "Real answers from our test"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.6
+    },
+    {
+      "id": "07",
+      "beat": "New text new character",
+      "scriptLine": "Want a calm developer instead? Change the text.",
+      "keywords": [
+        "developer"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "New text",
+            "new character"
+          ],
+          "highlightIndex": 1,
+          "source": "Real answers from our test"
+        }
+      },
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "08",
+      "beat": "Your bot too: write 3 things",
+      "scriptLine": "Your bot can do this too. Write down three things: who you are, how you talk, what you know.",
+      "keywords": [
+        "three"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Your bot too:",
+            "write 3 things"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6
+    },
+    {
+      "id": "09",
+      "beat": "Boring bot? Make it a cat",
+      "scriptLine": "Because before,",
+      "keywords": [
+        "before"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Boring bot?",
+            "Make it a cat"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.9
+    }
+  ],
+  "audio": {
+    "vo": "episodes/011-one-bot-three-personas/work/audio/vo/raw.mp3",
+    "music": "episodes/011-one-bot-three-personas/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/011-one-bot-three-personas/work/audio/sfx"
+  }
+}
