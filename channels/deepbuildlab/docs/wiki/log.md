@@ -2,8 +2,19 @@
 
 ## 2026-12-31
 
+**Instagram geprüft** Anlass: „we still dont have any followers and our reels are not posted correctly in the algorithm“. Ausgeschlossen: Der Profilstatus ist überall grün, und Clanker Studio
+erreicht mit demselben Werkzeug und demselben KI-Label Tausende, obwohl das Konto auch neu ist und kaum Follower hat. Die niedrigere Videoqualität unserer Reels ist Folge weniger Aufrufe, nicht
+Ursache (Instagram bestätigt das selbst). Was bleibt, ist der Inhalt: Fremde sehen nur einen kleinen Teil des Films und kein einziger hat „Gefällt mir“ gedrückt. Wiedergabezeit, Likes und
+Weiterleiten sind die drei Signale, nach denen Instagram verteilt.
+
+**Vergleich mit pmkdev** Dort ist der erste Satz eine Behauptung über ein Werkzeug, das jeder Entwickler benutzt („I don't run my agents in Docker.“), der Schaden folgt nach vier Sekunden, das Bild zeigt genau das,
+und jeder Film erklärt einen Begriff, der auch im Bewerbungsgespräch vorkommt. Unsere Filme 008 bis 011 erzählen von unserer Fabrik. Regel ab jetzt: Der erste Satz handelt vom Zuschauer und seinem Werkzeug, nicht von uns.
+
+**Instagram geplant** 012 bis 015 stehen in der Meta Business Suite. Mit angemeldetem Instagram reicht dort „Weiter mit Instagram“, ohne Passwort. Vorher den Hinweis „Anfrage für Push-Benachrichtigungen“ schließen, er
+liegt unsichtbar über der Seite. Für Instagram gibt es eine leichtere Datei (12 Mbit/s, bt709): gleiches Bild, ein Viertel der Größe. Nach dem Start das KI-Label am Reel einschalten.
+
 **Release geplant** Vom Menschen: 012 heute um 18:00 („it should go out today in 6pm“), 013 bis 015 morgen („schedule them all for tommorow“): 15:00, 18:00 und 21:00, je drei Stunden Abstand,
-das ist Vormittag bis Nachmittag in New York. YouTube und TikTok planen selbst. Instagram plant nur über die Meta Business Suite, und dort muss sich der Mensch anmelden; sonst wird zur Uhrzeit gepostet.
+das ist Vormittag bis Nachmittag in New York. YouTube und TikTok planen selbst. Instagram plant über die Meta Business Suite.
 013 bis 015 haben die Stimme Marcus (eleven_v4, 988 Credits).
 
 **Schnitt** Drei Fallen beim Vertonen. Der Versatz der Wortzeiten ist je Aufnahme anders (45, 95 und 63 ms): immer die Stille am Anfang messen. Eine letzte Zeile aus einem Wort („And“) fand
