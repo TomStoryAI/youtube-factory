@@ -26,9 +26,9 @@ alle 3 sources."
 - **Ein Trigger für alle drei:** „go", „release", „veröffentlichen" oder
   „hochladen" bei G5 lädt **YouTube, Instagram und TikTok** gemeinsam hoch.
   Nicht nach jeder Plattform nachfragen.
-- **Instagram speichert große Dateien nur in 720p.** Gemessen am 31.12.2026 an allen Reels, deren Datei noch da war: unter 50 MB
-  14 von 14 in 1080p, darüber (53 bis 100 MB) 4 von 4 in 720p. Das Tool lädt darum über 45 MB eine kleinere Kopie hoch
-  (`tools/instagram-upload/fit.mjs`) und meldet danach, welche Größe Instagram gespeichert hat. Ob das mehr Aufrufe bringt, ist nicht belegt.
+- **720p auf Instagram ist kein Fehler im Upload.** Am 31.12.2026 geprüft: Auch eine Datei mit 32 MB landete auf einem kleinen Konto in 720p und 30 fps,
+  Clanker Studio behält mit demselben Skript 1080p und 60 fps. Instagram gibt Konten mit mehr Aufrufen die bessere Qualität
+  ([TechCrunch, 27.10.2024](https://techcrunch.com/2024/10/27/instagram-is-lowering-video-quality-for-unpopular-videos)). Kleinere Kopien helfen nicht.
 - **Reihenfolge:** YouTube → Instagram → TikTok, jeweils bis zum Abschluss
   warten.
 - **Abschlussbericht Pflicht:** Tabelle mit Plattform, Status und vollständigem

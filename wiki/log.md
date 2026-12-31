@@ -2,7 +2,7 @@
 
 ## 2026-12-31
 
-**Fehler und Regel** [Release auf drei Plattformen](/multi-platform-release.md): Instagram speicherte Filme über 50 MB nur in 720p; das Tool lädt jetzt eine kleinere Kopie hoch.
+**Widerlegt** [Release auf drei Plattformen](/multi-platform-release.md): 720p auf Instagram liegt nicht an der Dateigröße, sondern wahrscheinlich an den Aufrufen des Kontos.
 
 ## 2026-12-30
 

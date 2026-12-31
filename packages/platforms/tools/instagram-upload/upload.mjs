@@ -18,20 +18,12 @@
  * tools/youtube-upload and tools/gemini-cdp. If Chrome is not running with that
  * port, this script launches it.
  */
-import { execFileSync, spawn } from 'node:child_process';
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-} from 'node:fs';
+import { spawn } from 'node:child_process';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { loadChannel, platformSession } from '../channel/config.mjs';
 import { resolveUploadChannel } from '../channel/upload-guard.mjs';
-import { copyArgs, mediaId as mediaNumber, needsCopy } from './fit.mjs';
 
 const ROOT = process.cwd();
 let CHANNEL_SLUG;
@@ -147,25 +139,6 @@ if (dryRun) {
   console.log('[dry-run] nothing was uploaded');
   process.exit(0);
 }
-
-/** Instagram stores big files in 720p only, so a big film goes out as a smaller copy (fit.mjs). */
-function fittingFile(file) {
-  if (!needsCopy(statSync(file).size)) return file;
-  const seconds = Number(
-    execFileSync(
-      'ffprobe',
-      `-v error -show_entries format=duration -of csv=p=0`.split(' ').concat(file),
-    ),
-  );
-  const copy = join(ROOT, 'build', 'instagram', `${episodeArg}.mp4`);
-  mkdirSync(dirname(copy), { recursive: true });
-  execFileSync('ffmpeg', copyArgs(file, copy, seconds), { stdio: ['ignore', 'ignore', 'inherit'] });
-  const size = statSync(copy).size;
-  if (needsCopy(size)) fail(`the copy for Instagram is still ${size} bytes`);
-  console.log(`[video] smaller copy, ${(size / 1e6).toFixed(0)} MB, so that Instagram keeps 1080p`);
-  return copy;
-}
-const uploadFile = fittingFile(videoFile);
 
 // ---------------------------------------------------------------- browser
 
@@ -317,7 +290,7 @@ try {
   });
   if (!evalHandle.result?.objectId) fail('video file input not found in composer');
   await cdp.send('DOM.setFileInputFiles', {
-    files: [uploadFile],
+    files: [videoFile],
     objectId: evalHandle.result.objectId,
   });
   console.log('[upload] file handed to Instagram, waiting for crop screen...');
@@ -473,17 +446,6 @@ try {
     mediaProductType: 'REELS',
     isAiGenerated: true,
   });
-  const stored = await page
-    .evaluate(async (id) => {
-      const answer = await fetch(`/api/v1/media/${id}/info/`, {
-        headers: { 'X-IG-App-ID': '936619743392459' },
-      });
-      const item = answer.ok ? (await answer.json()).items?.[0] : undefined;
-      return item && `${item.original_width}x${item.original_height}`;
-    }, mediaNumber(mediaId))
-    .catch(() => undefined);
-  console.log(`[verify] Instagram stores it in ${stored ?? 'an unknown size'}`);
-  if (stored && !stored.startsWith('1080')) console.warn('[warn] not stored in 1080p');
   console.log(`[done] ${permalink}`);
   console.log(`[history] ${HISTORY}`);
 } finally {

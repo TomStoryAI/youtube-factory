@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**Release** Folge 011 „Our AI Was Boring. So We Made It A Cat.“ öffentlich, vom Menschen freigegeben („release episode 11 to all platforms“):
+[YouTube](https://www.youtube.com/shorts/MxANbvGpDFs), [Instagram](https://www.instagram.com/deepbuildlab/reel/DhnFKonv5dK/), [TikTok](https://www.tiktok.com/@deepbuildlab/video/7725422458286656790).
+
+**Widerlegt** Instagram speichert unsere Filme nur in 720p und 30 fps. Vermutung: zu große Dateien. 011 ging darum als Kopie mit 32 MB hinaus und liegt trotzdem in 720p; die Änderung am
+Tool ist wieder draußen. Wahrscheinlich eine Folge der wenigen Aufrufe, nicht ihr Grund ([Release auf drei Plattformen](../../../../wiki/multi-platform-release.md)).
+Merken: 14 von 14 gegen 4 von 4 sah eindeutig aus, aber alle Filme unter 50 MB kamen von einem anderen Konto. Erst testen, dann festschreiben.
+
+**Merken** Der YouTube-Upload kennt kein `--dry-run` und veröffentlicht trotzdem; so ging 011 beim vermeintlichen Probelauf hinaus. Die Folge war fertig geprüft und freigegeben.
+Vor einem Probelauf im Skript nachsehen, ob es ihn gibt. Instagram und TikTok haben ihn.
+
 **Korrektur** Der Mensch fragte bei 012 „isnt the name csrf?“ und bei 011 „is this really well founded?“. Beides zu Recht. CSRF ist der Name des Angriffs, „confused deputy“ die Idee dahinter;
 012 sagt jetzt beides. 011 nennt vier Punkte statt drei: wer es ist, wie es redet, was es weiß, wann es schweigt. Der vierte steht in unseren eigenen Persona-Dateien und fehlte im
 Film. Merken: Vor dem Sprechen prüfen, wie Fachleute es nennen, und den Tipp im Film mit dem vergleichen, was wir selbst benutzen.
@@ -11,7 +21,7 @@ Rechte, aber ein anderer gibt die Befehle. Die Figur bekommt Hut und Stern, daru
 nachdem man gesehen hat, was passiert, und danach kommt die Regel zum Abschreiben.
 
 **Instagram** Geprüft, warum die Filme dort schlecht laufen: am Upload-Skript liegt es nicht. Format 9:16, Titelbild, Ton, KI-Label und Sichtbarkeit ohne Anmeldung stimmen, das Konto ist
-öffentlich und hat keine Einschränkung. Mit demselben Skript und demselben Videoformat laufen die Filme von Clanker Studio gut. Der Grund ist damit nicht bewiesen. Auffällig: Die
+öffentlich und hat keine Einschränkung. Mit demselben Skript laufen die Filme von Clanker Studio gut. Der Grund ist damit nicht bewiesen. Auffällig: Die
 Beschreibung des Profils spricht noch von DeepSeek-Tests, die Filme handeln von etwas anderem.
 
 **TikTok** Geprüft: 010 ist öffentlich und wird gezeigt, das Skript funktioniert.
