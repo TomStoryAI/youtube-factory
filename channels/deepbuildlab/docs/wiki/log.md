@@ -2,6 +2,13 @@
 
 ## 2026-12-31
 
+**Reichweite** Warum TikTok und Instagram uns kaum zeigen. TikTok: Alle neun Filme, die am 25.12. hochgeladen wurden (Tag der Kontoeröffnung, beide Kanäle), stehen bei 0, egal wann sie erschienen.
+Fast alle späteren bekamen einen Test. Vermutlich die Prüfung neuer Konten, nicht bewiesen; das Skript war es nicht. Instagram: Die ersten sechs Reels bekamen 73 bis 153 Aufrufe und
+kein einziges Like, danach 3, 70, 5 und 4. Clanker Studio bekam am selben Tag mit demselben Skript 320 bis 5.016 und sofort Likes. Das Konto wird also getestet, der Test fällt durch.
+
+**Merken** Jeder Anfang sieht gleich aus: Türkis, Überschrift, stehender Roboter, dann ein englischer Satz. Die erste Sekunde muss ohne Ton und ohne Englisch zeigen, was passiert.
+Nach dem Erscheinen prüft TikTok einige Minuten: Der Film steht so lange auf „Nur ich“, und die Einstellung ist gesperrt. Warten, nicht neu hochladen.
+
 **Profile** Vom Menschen: „Fix all profiles and see that my github repos are listed“. YouTube hat neue Beschreibung und fünf Links (youtube-factory, comment-agent, agent-tools, TomStoryStudio, ganzes GitHub), Instagram und TikTok
 nennen github.com/TomStoryAI im Text. Ein anklickbarer Link geht bei Instagram nur in der App am Handy. TikTok zeigt eine neue Biografie erst nach etwa einer Minute; ein ausgegrautes „Speichern“ heißt: schon gespeichert.
 
