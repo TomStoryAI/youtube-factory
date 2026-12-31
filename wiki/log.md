@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-31
+
+**Fehler und Regel** [Release auf drei Plattformen](/multi-platform-release.md): Instagram speicherte Filme über 50 MB nur in 720p; das Tool lädt jetzt eine kleinere Kopie hoch.
+
 ## 2026-12-30
 
 **Fehler und Regel** [Film-Pipeline](/film-pipeline.md): 034 ging mit schlechtem Bild und Ton hinaus. Neu: blinder Richter für Aussehen und Ton als Sperre und in der [Formel](/formel.md).

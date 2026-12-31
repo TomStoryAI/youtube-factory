@@ -46,13 +46,15 @@ What it does:
 
 1. Refuses to post an episode that already has a publish record in
    `content/instagram/history.jsonl` (unless `--force`).
-2. Opens the Instagram composer, hands the MP4 to Chrome via CDP
+2. Films above 45 MB go out as a smaller copy (`build/instagram/<id>.mp4`): Instagram kept files below
+   50 MB in 1080p and stored bigger ones in 720p. After posting, the tool prints the size Instagram stores.
+3. Opens the Instagram composer, hands the MP4 to Chrome via CDP
    `DOM.setFileInputFiles`, advances through crop/edit.
-3. Fills the caption from `upload.md`, turns **KI-Label hinzufügen** on, makes
+4. Fills the caption from `upload.md`, turns **KI-Label hinzufügen** on, makes
    sure **Auf Facebook teilen** stays off.
-4. Clicks Teilen and waits for Instagram's real share confirmation (transcoding
+5. Clicks Teilen and waits for Instagram's real share confirmation (transcoding
    can take a few minutes — do not reload the page).
-5. Verifies the new Reel link on the profile and appends the publish record to
+6. Verifies the new Reel link on the profile and appends the publish record to
    `content/instagram/history.jsonl`.
 
 If the CDP Chrome is not logged in, the tool fails with a clear error; log in in
