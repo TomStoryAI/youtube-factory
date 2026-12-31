@@ -14,8 +14,10 @@ const mix = (a, b, k) => Math.min(1, Math.max(0, (k - a) / (b - a)));
 export function furry(
   geometry,
   paint,
-  { long = 0.004, dense = 1500, layers = 22, droop = 0.3, root = 0.42, bends = false } = {},
+  { long = 0.004, dense = 1500, layers: few = 22, droop = 0.3, root = 0.42, bends = false } = {},
 ) {
+  // In 4K the shells show as little steps, so such a film asks for more of them.
+  const layers = Math.round(few * (window.fineFur ?? 1));
   const at = geometry.attributes.position;
   const colours = new Float32Array(at.count * 3);
   const p = v();

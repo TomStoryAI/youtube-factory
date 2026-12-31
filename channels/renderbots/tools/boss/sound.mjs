@@ -1,350 +1,276 @@
-/** All sound of the film, computed: one tune that walks through the ages on their instruments, and six cups that go to the floor. */
-import { hall } from '../domino/sound.mjs';
-import { midi, noise, RATE, shape } from '../race/sound.mjs';
-import { partials, slide, thud, wind, wood } from '../table/sound.mjs';
-import { AGES, BACK, by, cup, DESK, FLOOR, HALL, SECONDS } from './model.mjs';
+/**
+ * All sound of the film: real wood, real strings, a real purr. Her push is a run of dominoes; the cup falls in silence,
+ * and where it lands many of them fall over each other, down to one big soft one: the root of the next age.
+ */
+import { cut, knock, PLAYED, play, strings, swell, thump, tumble } from '../kit/real.mjs';
+import { all, desk } from '../kit/voices.mjs';
+import { RATE } from '../race/sound.mjs';
+import { AGES, BACK, by, CUP, cup, DESK, EDGE, FLOOR, HALL, SECONDS } from './model.mjs';
 
-const TAU = Math.PI * 2;
-let seed = 19;
-const rand = () => {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-};
 export const FALL = Math.sqrt((-2 * FLOOR) / 13);
-/** When something breaks or rings on the floor. */
+/** When something lands on the floor. */
 export const CRASHES = AGES.filter((x) => x.edge < 90 && x.id !== 'moon').map((x) => [
   x.edge + FALL - 0.02,
   x.id,
 ]);
-
-const puff = (seconds, bright) =>
-  wind(
-    seconds,
-    () => bright,
-    () => 0.02,
-    (u) => (1 - u) ** 3,
-  );
-const rush = (seconds, bright) =>
-  wind(
-    seconds,
-    (u) => bright * (0.2 + 0.8 * Math.sin(Math.PI * u)),
-    () => 0.02,
-    (u) => Math.sin(Math.PI * u) ** 2,
-  );
-const metal = (f, seconds, bright = 1) =>
-  partials(
-    seconds,
-    [
-      [f, 0.6],
-      [f * 2.76, 0.4 * bright, 1.3],
-      [f * 5.4, 0.26 * bright, 1.8],
-      [f * 8.9, 0.14 * bright, 2.6],
-    ],
-    5 / seconds,
-  );
-/** A string: soft or sharp, short or long. */
-const pluck = (m, seconds, bright, fall = 9, buzz = 0) => {
-  const f = midi(m);
-  let a = 0;
-  return shape(seconds, (t) => {
-    const saw = 2 * ((f * t) % 1) - 1 + buzz * Math.sign(Math.sin(TAU * f * t));
-    a += (saw - a) * (0.03 + bright * Math.exp(-t * 22));
-    return a * Math.min(1, t * 900) * Math.exp(-t * fall) * Math.min(1, (seconds - t) * 50);
-  });
+/** The notes of a push. Each last note leads into the root of the next age. */
+export const RUNS = {
+  cave: [65, 69, 72, 70, 72, 73],
+  egypt: [62, 65, 69, 65, 67, 69],
+  rome: [70, 74, 77, 67, 69, 71],
+  castle: [72, 76, 79, 67, 70, 72],
+  moon: [73, 77, 80, 84, 85, 89],
+  back: [65, 69, 72, 70, 72, 76],
 };
-const brass = (m, seconds) => {
-  const f = midi(m);
-  let a = 0;
-  return shape(seconds, (t) => {
-    const saw = 2 * ((f * t * (1 + 0.002 * Math.sin(TAU * 5.5 * t))) % 1) - 1;
-    const open = Math.min(1, t * 22) * Math.exp(-t * 1.6);
-    a += (saw - a) * (0.02 + 0.22 * open);
-    return a * Math.min(1, t * 60) * Math.min(1, (seconds - t) * 25);
-  });
+/** The chord of an age, from its root up. */
+export const CHORDS = {
+  cave: [41, 53, 60, 69],
+  egypt: [38, 50, 57, 65],
+  rome: [46, 53, 62, 65],
+  castle: [36, 48, 55, 64],
+  moon: [37, 49, 56, 65, 72],
+  today: [41, 53, 57],
+  inside: [37, 49, 56, 60, 65],
+  back: [36, 48, 58, 64],
 };
-const glass = (m, seconds) =>
-  partials(
-    seconds,
-    [
-      [midi(m), 0.7],
-      [midi(m) * 2.01, 0.2, 1.4],
-      [midi(m) * 3.98, 0.1, 2],
-    ],
-    4 / seconds,
-  );
-const synth = (m, seconds) => {
-  const f = midi(m);
-  let [a, b] = [0, 0];
-  return shape(seconds, (t) => {
-    const x = (((f * t) % 1) + ((f * 1.007 * t) % 1) - 1) * 1.2;
-    const k = 0.06 + 0.34 * Math.exp(-t * 14);
-    a += (x - a) * k;
-    b += (a - b) * k;
-    return b * Math.min(1, t * 400) * Math.min(1, (seconds - t) * 40);
+/** When the six notes sound: where the cup is on its way, not when a clock says so. */
+export function steps(x) {
+  const way = (t) => (cup(x, t).p[0] - CUP[0]) / (EDGE - 0.02 - CUP[0]);
+  return [0.03, 0.18, 0.36, 0.47, 0.68, 0.93].map((k) => {
+    let t = x.touch;
+    while (t < x.edge && way(t) < k) t += 0.002;
+    return t;
   });
+}
+
+const VOICE = {
+  cave: 'marimba',
+  egypt: 'harp',
+  rome: 'flute',
+  castle: 'box',
+  moon: 'glass',
+  back: 'marimba',
 };
+const low = (m, top = 65) => (m > top ? low(m - 12, top) : m);
 
-export function compose(only) {
-  const total = Math.round(SECONDS * RATE);
-  const lane = () => [new Float32Array(total), new Float32Array(total)];
-  const [dry, send, music, hits] = [lane(), lane(), lane(), lane()];
-  const put = (sample, at, gain, pan = 0, wet = 0.1, to = dry) => {
-    const from = Math.round(at * RATE);
-    for (let i = 0; i < sample.length; i++) {
-      // What rings on after the end belongs to the beginning: the mug of today breaks in the stone age.
-      const n = (((from + i) % total) + total) % total;
-      const [l, r] = [
-        sample[i] * gain * Math.min(1, 1 - pan),
-        sample[i] * gain * Math.min(1, 1 + pan),
-      ];
-      to[0][n] += l;
-      to[1][n] += r;
-      send[0][n] += r * wet;
-      send[1][n] += l * wet;
-    }
-  };
-
-  // Every cup goes down in its own way.
-  const broken = (at, low, high, n) => {
-    put(thud(low * 0.18, 0.16, 1.2), at, 0.5, 0.3, 0.1, hits);
-    put(puff(0.14, 0.7), at, 0.6, 0.3, 0.15, hits);
-    for (let i = 0; i < n; i++)
-      put(
-        metal(low + (high - low) * rand(), 0.05 + 0.13 * rand(), 0.8),
-        at + 0.32 * rand() ** 2.2,
-        0.16 * (0.4 + 0.6 * rand()),
-        0.1 + 0.5 * rand(),
-        0.2,
-        hits,
+const pluck = (m, big = 0.3) =>
+  m < 50 ? play('bass', low(m, 48), 0.7) : play('viola', low(m, 72), 0.25 + 0.4 * big);
+const string = (m, big = 0.3) => PLAYED.harp(m, 0.7 + big);
+/**
+ * Four ways to play the same film. tap: what a push and a landing are made of; voice: who plays the tune; bed, bass, tune: how loud
+ * strings, basses and tune are; lands: what happens after a cup has landed; calm: she purrs all the time.
+ */
+export const STYLES = {
+  domino: { tap: knock, bed: 1, bass: 1, tune: 1 },
+  sneaky: {
+    tap: pluck,
+    voice: 'flute',
+    bed: 0,
+    bass: 1.4,
+    tune: 0.9,
+    // A tuba, a trombone that slips, and somebody who clears his throat.
+    lands(put, at, root, n) {
+      put(play('tuba', 41 + ((root - 41 + 24) % 12), 0.7), at + 0.02, 0.5, 0, 0.2);
+      put(play('slide', 50 - n, 0.8), at + 0.22, 0.42, 0.3, 0.25);
+      all([0.78, 0.93], (d, i) => put(play('bassoon', 53 - 5 * i, 0.3), at + d, 0.36, -0.3, 0.2));
+    },
+  },
+  calm: {
+    tap: (m, big = 0.3) => knock(low(m, 60), big),
+    bed: 0,
+    bass: 0,
+    tune: 0,
+    calm: true,
+    // One more rolls away, slower and slower.
+    lands(put, at, root) {
+      all([0.24, 0.42, 0.56, 0.67, 0.75, 0.81], (d, i) =>
+        put(knock(low(root + 24, 60), 0.25 - 0.03 * i), at + d, 0.36 * 0.8 ** i, 0.4, 0.2),
       );
-  };
-  const rings = (at, f, times) => {
-    let d = 0;
-    for (let i = 0; i < times; i++) {
-      put(
-        metal(f * (1 + 0.02 * rand()), 0.7 - 0.07 * i, 1),
-        at + d,
-        0.42 * 0.72 ** i,
-        0.3,
-        0.3,
-        hits,
+    },
+  },
+  dream: {
+    tap: string,
+    voice: 'harp',
+    bed: 2.2,
+    bass: 0.8,
+    tune: 1,
+    // A hand over all strings, down to the lowest.
+    lands(put, at, root) {
+      all([31, 28, 24, 19, 16, 12, 7, 0], (d, i) =>
+        put(PLAYED.harp(root + d, 1.6), at + 0.05 + 0.055 * i, 0.3, 0.4 - 0.1 * i, 0.5),
       );
-      d += 0.19 * 0.72 ** i;
-    }
-    put(thud(120, 0.1, 0.8), at, 0.35, 0.3, 0.1, hits);
-  };
-  for (const [at, id] of CRASHES) {
-    if (id === 'cave') broken(at, 700, 2100, 16);
-    if (id === 'egypt') broken(at, 1300, 4200, 24);
-    if (id === 'rome') rings(at, 620, 6);
-    if (id === 'castle') rings(at, 880, 6);
-    if (id === 'back') broken(at, 1700, 5200, 30);
-  }
-  if (only === 'hits') return hits;
+    },
+  },
+};
 
-  // The scrape follows the cup: it stops when she stops.
+/** purr: the recording of a real cat; without it nobody purrs. only: 'hits' answers just what lands. */
+export function compose({ purr, only, style = 'dream' } = {}) {
+  const { tap, voice, bed, bass, tune, lands, calm } = STYLES[style];
+  const { put, hum, mix } = desk(SECONDS);
+
+  // What lands: many small ones over each other, then the big one that everything was waiting for.
+  CRASHES.forEach(([at, id], n) => {
+    const next = AGES[(AGES.findIndex((x) => x.id === id) + 1) % AGES.length].id;
+    const root = CHORDS[next][0];
+    put(thump('bdrum_f_1', { from: 0, long: 1.1 }), at, 0.42, 0, 0.2);
+    put(tap(root + 12, 0.9), at, 0.85, 0.1, 0.2);
+    put(play('bass', root, 1.2, { fall: 0.7 }), at, 0.6, 0, 0.15);
+    const scale = [24, 31, 28, 24, 19, 24, 16, 19, 12, 12].map((x) => low(root + x, 68));
+    if (lands) {
+      lands(put, at, root, n);
+      return;
+    }
+    // They tumble: quick at first, then one more, and one that thinks about it.
+    tumble(put, scale, at + 0.05, at + 0.62, {
+      gain: 0.42,
+      pan: [0.5, -0.3],
+      big: [0.12, 0.45],
+      hurry: 1.25,
+      wet: 0.25,
+    });
+    put(tap(root + 12, 0.35), at + 0.86, 0.26, -0.35, 0.25);
+    if (n % 2) put(tap(root + 19, 0.2), at + 1.0, 0.2, -0.4, 0.25);
+  });
+  if (only === 'hits') return mix();
+
   for (const x of AGES) {
-    if (x.edge > 90) continue;
-    const hard = { cave: 0.09, egypt: 0.14, rome: 0.2, castle: 0.2, moon: 0.06, back: 0.16 }[x.id];
-    let [a, b, was, v] = [0, 0, 0.42, 0];
-    put(
-      shape(x.edge - x.touch, (t) => {
-        const p = cup(x, x.touch + t).p[0];
-        v += ((p - was) * RATE - v) * 0.002;
-        was = p;
-        a += (noise() - a) * hard;
-        b += (a - b) * 0.04;
-        return (
-          (a - b) *
-          Math.min(1, Math.max(0, v) * 1.5) *
-          (0.6 + 0.4 * Math.sin(TAU * (38 + 30 * v) * t))
+    const chord = CHORDS[x.id];
+    const pushes = x.edge < 90;
+    if (!pushes) continue;
+    const far = x.id === 'moon';
+    // The harmony holds its breath as soon as the cup falls.
+    if (x.id !== 'back') {
+      const until = far ? x.to : x.edge + 0.02;
+      put(strings(chord.slice(1, 4), until - x.from), x.from, 0.045 * bed, 0, 0.4);
+      for (let k = 1; x.from + 0.525 * k < until - 0.15; k++)
+        put(
+          play('bass', chord[0] + (k % 2 ? 7 : 0), 0.6),
+          x.from + 0.525 * k,
+          0.34 * bass,
+          0,
+          0.12,
         );
-      }),
-      x.touch,
-      x.id === 'moon' ? 0.25 : 1.05,
-      0.2,
-      0.05,
-    );
-    if (x.id !== 'moon') put(slide(1250, 560, FALL - 0.04, 1.3), x.edge + 0.02, 0.07, 0.3, 0.12);
-  }
-  put(slide(420, 1500, 1.0, 0.8), by.moon.edge, 0.075, 0.3, 0.4);
-  for (let i = 0; i < 6; i++)
-    put(slide(500 + 90 * i, 900 + 120 * i, 0.05), by.moon.edge + 0.12 + i * 0.07, 0.06, 0.4, 0.3);
-
-  // Six bodies go down at once: cloth, then foreheads.
-  const kneel = (at, kind) => {
-    put(rush(0.34, 0.2), at + 0.2, 0.4, 0, 0.15);
-    for (let i = 0; i < 4; i++)
-      put(
-        thud(kind === 'steel' ? 150 : 105, 0.07, 0.7),
-        at + 0.5 + 0.03 * i,
-        0.09,
-        (i - 1.5) * 0.4,
-        0.15,
-      );
-    if (kind === 'steel')
-      for (let i = 0; i < 7; i++)
-        put(metal(700 + 1500 * rand(), 0.13), at + 0.3 + 0.25 * rand(), 0.05, rand() - 0.5, 0.25);
-    if (kind === 'robot')
-      for (const k of [-1, 1])
-        put(slide(k > 0 ? 330 : 247, k > 0 ? 190 : 140, 0.4), at + 0.12, 0.05, k * 0.5, 0.3);
-  };
-  for (const x of AGES) {
-    if (['today', 'inside', 'back'].includes(x.id)) continue;
-    for (let at = x.from; at < x.to - 0.8; at += 1.05)
-      kneel(at, { castle: 'steel', moon: 'soft' }[x.id]);
-  }
-  for (const at of [HALL.bow - 0.45, HALL.stamp + 0.02]) kneel(at, 'robot');
-
-  // Fire.
-  for (let i = 0; i < 26; i++)
-    put(puff(0.012 + 0.02 * rand(), 0.8), 2.2 * rand(), 0.2 * rand(), -0.5, 0.1);
-
-  // The desk: a hand, a question, an answer that has to ask first.
-  put(rush(0.4, 0.3), DESK.grab - 0.3, 0.45);
-  put(metal(1650, 0.12, 0.5), DESK.grab, 0.14);
-  put(wood(250, 0.13), DESK.saved, 0.34, -0.1, 0.05);
-  put(slide(340, 250, 0.3), DESK.saved + 0.28, 0.07, 0, 0.1);
-  for (let i = 0; i < 13; i++)
-    put(
-      wood(900 + 500 * rand(), 0.035),
-      DESK.type + ((DESK.typed - DESK.type) * (i + 0.5)) / 13,
-      0.18,
-      -0.3 + 0.2 * rand(),
-      0.04,
-    );
-  put(glass(79, 0.25), DESK.typed + 0.08, 0.16, 0, 0.1);
-  put(glass(72, 0.3), DESK.answer + 0.12, 0.2, 0, 0.15);
-  put(glass(76, 0.3), DESK.answer + 0.22, 0.2, 0, 0.15);
-  put(
-    wind(
-      by.today.to - DESK.dive,
-      (u) => 0.05 + 0.5 * u,
-      () => 0.02,
-      (u) => u ** 1.8,
-    ),
-    DESK.dive,
-    1.1,
-    0,
-    0.2,
-  );
-  put(slide(130, 1400, by.today.to - DESK.dive, 1.6), DESK.dive, 0.09, 0, 0.2);
-  put(thud(52, 0.6, 0.5), by.inside.from, 0.6, 0, 0.3);
-  // The question is brought before her.
-  for (const [i, m] of [84, 88, 91].entries())
-    put(glass(m, 0.3), HALL.paper + i * 0.07, 0.11, 0, 0.3);
-  // The paw.
-  put(rush(0.3, 0.25), HALL.stamp - 0.3, 0.4);
-  put(thud(78, 0.32, 0.8), HALL.stamp, 0.85, 0.1, 0.2, hits);
-  put(wood(300, 0.1), HALL.stamp, 0.4, 0.1, 0.1, hits);
-  const buzzer = (at, seconds, gain) =>
-    put(
-      shape(
-        seconds,
-        (t) =>
-          Math.tanh(2.2 * Math.sin(TAU * 155 * t) + 1.4 * Math.sin(TAU * 208 * t)) *
-          Math.min(1, t * 200) *
-          Math.min(1, (seconds - t) * 60),
-      ),
-      at,
-      gain,
-      0,
-      0.12,
-    );
-  buzzer(HALL.stamp + 0.05, 0.16, 0.2);
-  buzzer(HALL.stamp + 0.26, 0.34, 0.2);
-  put(rush(0.5, 0.35), by.back.from, 0.7);
-  buzzer(by.back.from + 0.1, 0.12, 0.13);
-  buzzer(by.back.from + 0.26, 0.26, 0.13);
-  // He understands. It is very quiet in this room.
-  put(slide(300, 215, 0.4), BACK.look + 0.1, 0.075, -0.2, 0.1);
-  put(wood(260, 0.09), BACK.give + 0.02, 0.16, -0.1, 0.05);
-  {
-    let [a, b] = [0, 0];
-    put(
-      shape(BACK.given - BACK.give, (t) => {
-        a += (noise() - a) * 0.14;
-        b += (a - b) * 0.04;
-        const u = t / (BACK.given - BACK.give);
-        return (a - b) * Math.sin(Math.PI * u) * (0.7 + 0.3 * Math.sin(TAU * 60 * t));
-      }),
-      BACK.give,
-      0.9,
-      0,
-      0.05,
-    );
-  }
-
-  // One tune, eight notes, the instruments of every age.
-  const beat = 0.2;
-  const TUNE = [57, 0, 60, 57, 0, 64, 62, 60, 57, 0, 60, 57, 0, 55, 56, 0];
-  const LOW = [45, 0, 0, 45, 0, 0, 40, 0, 41, 0, 0, 41, 0, 0, 40, 0];
-  for (let k = 0; k * beat < SECONDS; k++) {
-    const at = k * beat;
-    const x = AGES.findLast((a) => at >= a.from - 1e-6);
-    if (at > x.edge - 0.05 && x.id !== 'moon') continue;
-    const m = TUNE[k % 16];
-    const l = LOW[k % 16];
-    const play = (s, gain, pan = 0, wet = 0.15) => put(s, at, gain, pan, wet, music);
-    if (x.id === 'cave') {
-      play(thud(k % 4 ? 130 : 82, 0.2, 0.5), k % 4 === 0 ? 0.55 : k % 2 ? 0.12 : 0.28);
-      if (m) play(wood(midi(m + 12), 0.16), 0.3, 0.2);
-    } else if (x.id === 'egypt') {
-      const n = m === 62 ? 61 : m;
-      if (n) play(pluck(n + 12, 0.34, 0.5, 8, 0.5), 0.24, 0.2);
-      if (l) play(pluck(l + 12, 0.4, 0.3), 0.32, -0.2);
-      play(thud(k % 4 ? 210 : 105, 0.09, 0.6), k % 4 === 0 ? 0.36 : 0.14);
-    } else if (x.id === 'rome') {
-      if (m) {
-        play(brass(m + 7, 0.2), 0.24, 0.15);
-        play(brass(m, 0.2), 0.24, -0.15);
-      }
-      if (k % 4 === 0) play(thud(74, 0.3, 0.4), 0.5);
-    } else if (x.id === 'castle') {
-      if (m) {
-        play(pluck(m + 12, 0.42, 0.9, 7), 0.22, 0.2);
-        play(pluck(m + 24, 0.3, 0.95, 9), 0.1, 0.2);
-      }
-      if (l) play(pluck(l + 12, 0.5, 0.7, 6), 0.26, -0.2);
-    } else if (x.id === 'moon') {
-      if (m && k % 2 === 0) play(glass(m + 24, 1.1), 0.16, 0.2, 0.7);
-      if (k % 8 === 0) play(synth(33, 1.2), 0.3, 0, 0.4);
-    } else if (x.id === 'today') {
-      // A small tune for a small man; it stops when he asks.
-      if (at > DESK.typed) continue;
-      if (m) play(pluck(m + 12, 0.18, 0.16, 14), 0.3, 0.1);
-      if (l) play(pluck(l, 0.26, 0.12), 0.34, -0.1);
-    } else if (x.id === 'inside') {
-      if (at > HALL.stamp - 0.35 && at < HALL.stamp + 0.3) continue;
-      if (m) play(synth(m + 12, 0.17), 0.3, 0.2, 0.3);
-      play(
-        synth([33, 33, 45, 33][k % 4] + (l === 41 || l === 40 ? l - 45 : 0), 0.16),
-        0.36,
-        -0.1,
-        0.1,
-      );
-      if (k % 4 === 0) play(thud(56, 0.2, 0.3), 0.55, 0, 0.05);
-      if (k % 2) play(puff(0.04, 0.95), 0.16, 0.2, 0.05);
-    } else if (at > by.back.touch - 0.05) {
-      // Back in charge: the first bars again, on tiptoe.
-      if (m) play(pluck(m, 0.24, 0.3), 0.36, 0.1);
-      if (l) play(thud(82, 0.14, 0.3), 0.3);
+      // Everybody goes down together, softly.
+      for (let at = x.from + 0.5; at < until - 0.1; at += 1.05)
+        put(thump('bdrum_muted_mf_1', { long: 0.4 }), at, 0.14, -0.2, 0.2);
     }
+    // Her push: the dominoes. Six of them say the tune, the little ones between run after them.
+    const at = steps(x);
+    at.forEach((t, i) => {
+      const m = low(RUNS[x.id][i], 70);
+      put(tap(m, 0.12 + 0.05 * i), t, 0.5 + 0.04 * i, 0.05 + 0.05 * i, far ? 0.7 : 0.2);
+      put(
+        PLAYED[voice ?? VOICE[x.id]](RUNS[x.id][i] - 12, 0.7),
+        t,
+        0.24 * tune,
+        -0.15,
+        far ? 0.8 : 0.3,
+      );
+      const then = at[i + 1];
+      if (then && then - t > 0.1) put(tap(m - 5, 0.08), (t + then) / 2, 0.26, 0.2, far ? 0.6 : 0.2);
+    });
   }
-
-  const wet = send.map(hall);
-  let level = 0;
-  const duck = new Float32Array(total);
-  for (let i = 0; i < total; i++) {
-    const want = Math.min(1, Math.abs(hits[0][i] + hits[1][i]) * 1.6);
-    level += (want - level) * (want > level ? 0.02 : 0.00012);
-    duck[i] = level;
-  }
-  return dry.map((side, s) =>
-    side.map((x, i) =>
-      Math.tanh(
-        (x + hits[s][i] * 0.9 + music[s][i] * 0.62 * (1 - 0.5 * duck[i]) + wet[s][i] * 0.75) * 0.9,
-      ),
-    ),
+  // On the moon nothing lands: the tune goes up with the mug and gets lost.
+  all([68, 65, 61, 65], (m, i) =>
+    put(PLAYED.glass(m, 1.6), by.moon.edge + 0.2 + 0.2 * i, 0.3 * 0.78 ** i, 0.3, 0.9),
   );
+
+  // Today: two feet on tiptoe, until a hand takes her cup away.
+  const walk = [41, 48, 53, 48];
+  for (let k = 0; by.today.from + 0.2625 * k < DESK.grab - 0.1; k++)
+    put(PLAYED.tiptoe(walk[k % 4]), by.today.from + 0.2625 * k, 0.42, -0.1, 0.12);
+  all([53, 57], (m, i) => put(tap(m, 0.2), by.today.touch + 0.2 * i, 0.42, 0.15, 0.15));
+  // Mine! And he is very proud of himself, for a fifth of a second.
+  put(cut('jawharp', 1.27, 1.7, { speed: 0.9, high: 3500 }), DESK.grab, 0.3, 0, 0.12);
+  put(tap(48, 0.5), DESK.saved, 0.5, -0.1, 0.12);
+  all([60, 65], (m, i) =>
+    put(PLAYED.flute(m, 0.24), DESK.saved + 0.04 + 0.1 * i, 0.24, -0.1, 0.15),
+  );
+  // He types: tiny dominoes.
+  const letters = [48, 48, 50, 50, 52, 52, 53, 53, 55, 55, 57, 57, 59, 60];
+  letters.forEach((m, i) => {
+    const at = DESK.type + ((DESK.typed - DESK.type) * (i + 0.5)) / letters.length;
+    put(tap(m + 5, 0.06), at, 0.34, -0.25, 0.1);
+  });
+  for (let i = 1; i < 6; i++)
+    if (i % 4) put(play('viola', [0, 60, 64, 67][i % 4], 0.35), DESK.answer + i / 6, 0.3, 0, 0.25);
+  // Into the machine: a hand over all strings.
+  const glide = [41, 45, 48, 50, 53, 57, 60, 62, 65, 69, 72];
+  glide.forEach((m, i) => {
+    const u = (i / glide.length) ** 0.8;
+    put(PLAYED.harp(m), DESK.dive + 0.08 + u * 0.5, 0.18 + 0.014 * i, u - 0.5, 0.5);
+  });
+
+  // Her hall: the widest chord of the film.
+  const inside = CHORDS.inside;
+  put(thump('bdrum_f_1', { from: 0, long: 1.6 }), by.inside.from, 0.4, 0, 0.3);
+  inside.forEach((m, i) => {
+    put(PLAYED.harp(m, 2.4), by.inside.from + 0.02 * i, 0.32, 0.12 * i - 0.24, 0.4);
+  });
+  put(
+    strings(inside.slice(1), HALL.stamp - 0.3 - by.inside.from),
+    by.inside.from,
+    0.05 * bed,
+    0,
+    0.5,
+  );
+  const beat = 1.25 / 8;
+  const wave = [49, 53, 56, 60, 56, 53, 56, 53];
+  for (let k = 2; by.inside.from + beat * k < HALL.stamp - 0.4; k++)
+    put(
+      play('marimba', wave[k % 8], 0.5),
+      by.inside.from + beat * k,
+      0.2,
+      k % 2 ? 0.35 : -0.35,
+      0.35,
+    );
+  // A hundred machines bow, one after the other.
+  for (const at of [HALL.bow + 0.125, HALL.bow + 1.375])
+    tumble(put, [61, 58, 56, 53, 49], at, at + 0.3, { gain: 0.3, big: [0.1, 0.3] });
+  all([56, 60, 63], (m, i) => put(PLAYED.box(m, 0.8), HALL.paper + 0.08 * i, 0.2, 0, 0.35));
+  // The paw. Then the room is quiet, and a tuba says no.
+  put(swell(play('growling', 37, 0.3, { fall: 0.02 })), HALL.stamp - 0.3, 0.3, 0.1, 0.2);
+  put(thump('bdrum_f_1', { from: 0, long: 1.4 }), HALL.stamp, 0.6, 0.1, 0.35);
+  put(tap(49, 1), HALL.stamp, 0.8, 0.1, 0.35);
+  put(play('bass', 37, 1.2, { fall: 0.8 }), HALL.stamp, 0.55, 0, 0.3);
+  const no = (at, voice, notes, gain, gap, wet) =>
+    notes.forEach((m, i) => {
+      put(PLAYED[voice](m, i ? 0.6 : 0.24), at + gap * i, gain, 0, wet);
+    });
+  no(HALL.stamp + 0.2, 'low', [53, 49], 0.46, 0.22, 0.3);
+  no(HALL.stamp + 0.68, 'flute', [65, 61], 0.16, 0.17, 0.6);
+  no(by.back.from + 0.12, 'tiptoe', [60, 55], 0.34, 0.17, 0.15);
+
+  // He understands, and brings it back to her, step by step.
+  all([65, 62, 60, 58, 55], (m, i) => {
+    const at = BACK.give + ((BACK.given - BACK.give) * i) / 5;
+    put(PLAYED.tiptoe(m, 0.3), at, 0.34, -0.2 + 0.08 * i, 0.15);
+    put(tap(m - 5, 0.1), at, 0.24, -0.2 + 0.08 * i, 0.15);
+  });
+  put(tap(48, 0.4), BACK.given, 0.44, 0, 0.12);
+  // The last seconds are warm: he has given in, and all is as it should be.
+  put(strings([53, 57, 60], by.back.edge - BACK.look), BACK.look - 0.1, 0.05 * bed, 0, 0.4);
+  all([41, 48, 45, 48], (m, i) =>
+    put(play('bass', m, 0.7), BACK.look + 0.42 + 0.3 * i, 0.4, 0, 0.15),
+  );
+  put(play('bass', 36, 1.0), by.back.touch, 0.5, 0, 0.12);
+  put(play('bass', 43, 0.5), by.back.touch + 0.525, 0.4, 0, 0.12);
+
+  if (purr && calm) {
+    // She purrs through ten thousand years. It stops only once: when somebody takes her cup.
+    const still = hum(purr, DESK.grab + 0.4).slice(0, Math.round((DESK.grab + 0.02) * RATE));
+    put(
+      still.map((v, i, x) => v * Math.min(1, (x.length - i) / 700)),
+      0,
+      0.34,
+      0,
+      0.05,
+    );
+    put(hum(purr, HALL.stamp - 0.35 - by.inside.from), by.inside.from, 0.36, 0, 0.12);
+    put(hum(purr, SECONDS - BACK.given), BACK.given + 0.05, 0.36, 0, 0.05);
+  } else if (purr) {
+    put(hum(purr, HALL.stamp - 0.3 - by.inside.from - 0.2), by.inside.from + 0.2, 0.24, 0, 0.12);
+    put(hum(purr, by.back.edge - BACK.given + 0.05), BACK.given + 0.05, 0.22, 0.05, 0.08);
+  }
+  return mix();
 }

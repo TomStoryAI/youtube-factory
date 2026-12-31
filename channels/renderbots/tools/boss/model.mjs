@@ -45,7 +45,7 @@ export const HALL = { bow: 13.9, paper: 14.5, stamp: 15.65 };
 export const BACK = { look: 17.15, give: 17.75, given: 18.5 };
 
 /** Cup: middle of its foot. The edge is at EDGE; gravity as on a table that is 40 cm wide. */
-export const CUP = [0.42, 0, 0.12];
+export const CUP = [0.52, 0, 0.12];
 export const EDGE = 1.0;
 export const FLOOR = -1.35;
 const G = 13;
@@ -72,7 +72,17 @@ export function cup(x, t) {
   };
 }
 /** Where her paw is: beside the cup and with it as far as the edge, then back. */
-export const PUSH = [-0.2, 0.13, 0.02];
+export const PUSH = [0, 0.13, 0.02];
+/** How far her paw stays from the middle of the cup, so that only her hair touches it; found with `render.mjs boss measure`. */
+export const ROOM = {
+  cave: 0.41,
+  egypt: 0.36,
+  rome: 0.29,
+  castle: 0.29,
+  moon: 0.372,
+  today: 0.363,
+  back: 0.372,
+};
 export const REST = [0.02, 0.07, 0.1];
 export function paw(t) {
   const x = now(t);
@@ -80,17 +90,21 @@ export function paw(t) {
     const lift = smooth(HALL.stamp - 0.75, HALL.stamp - 0.2, t);
     const hit = smooth(HALL.stamp - 0.1, HALL.stamp, t);
     const away = smooth(HALL.stamp + 0.55, HALL.stamp + 0.9, t);
-    const up = [0.5, 0.98, 0.3];
-    const on = [0.54, 0.31, 0.36];
+    const up = [0.68, 0.98, 0.36];
+    const on = [0.74, 0.245, 0.43];
     return {
-      at: REST.map((r, i) => lerp(lerp(lerp(r, up[i], lift), on[i], hit), r, away)),
+      at: REST.map(
+        (r, i) =>
+          lerp(lerp(lerp(r, up[i], lift), on[i], hit), r, away) +
+          (i === 1 ? 0.5 * Math.sin(Math.PI * away) : 0),
+      ),
       press: hit * (1 - away),
     };
   }
   const start = Math.max(x.from, x.touch - 0.38);
   const reach = x.from === 0 ? smooth(-0.25, x.touch, t) : smooth(start, x.touch, t);
   const c = cup(x, Math.min(t, x.id === 'today' ? x.touch + 0.42 : x.edge));
-  const by = c.p.map((p, i) => p + PUSH[i]);
+  const by = c.p.map((p, i) => p + PUSH[i] - (i ? 0 : ROOM[x.id]));
   const off =
     x.id === 'today'
       ? smooth(DESK.grab - 0.12, DESK.grab + 0.18, t)

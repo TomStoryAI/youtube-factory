@@ -30,10 +30,17 @@ const lathe = (list, n = 56) =>
 const one = (list) => mergeGeometries(list.map((g) => (g.index ? g.toNonIndexed() : g)));
 const glow = (color, k = 1.6) =>
   new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k) });
-export const paint = (w, h, draw) => {
+/** Signs are painted twice as fine as they are planned: the film is 4K. */
+const FINE = 2;
+const easel = (w, h) => {
   const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
+  c.width = w * FINE;
+  c.height = h * FINE;
+  c.getContext('2d').scale(FINE, FINE);
+  return c;
+};
+export const paint = (w, h, draw) => {
+  const c = easel(w, h);
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -1322,9 +1329,7 @@ function today() {
   })();
   plant.position.set(-3.15, 0, -1.35);
   const plastic = std('#1c1f27', { roughness: 0.35, clearcoat: 0.4 });
-  const c = document.createElement('canvas');
-  c.width = 1160;
-  c.height = 800;
+  const c = easel(1160, 800);
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 16;
@@ -1484,9 +1489,7 @@ function inside() {
     );
   }
   racks.frustumCulled = false;
-  const c = document.createElement('canvas');
-  c.width = 1360;
-  c.height = 660;
+  const c = easel(1360, 660);
   const map = new THREE.CanvasTexture(c);
   map.colorSpace = THREE.SRGBColorSpace;
   map.anisotropy = 16;
@@ -1526,11 +1529,12 @@ function inside() {
       ),
       move,
     );
-    o.position.set(x, 0, 0.36);
+    o.position.set(x, 0, 0.43);
+    o.scale.setScalar(0.75);
     return Object.assign(o, { move, cap });
   };
-  const yes = button(-0.02, '#2fd35a', 'YES');
-  const no = button(0.56, '#ff2f3f', 'NO');
+  const yes = button(0.32, '#2fd35a', 'YES');
+  const no = button(0.75, '#ff2f3f', 'NO');
   const gold = GOLD();
   const neon = glow('#38e8ff', 1.6);
   const s = new THREE.Shape();
@@ -1690,8 +1694,9 @@ export function hats() {
       std('#dff0ff', {
         transparent: true,
         opacity: 0.13,
-        roughness: 0.02,
+        roughness: 0.2,
         clearcoat: 1,
+        clearcoatRoughness: 0.35,
         envMapIntensity: 2.2,
         depthWrite: false,
       }),

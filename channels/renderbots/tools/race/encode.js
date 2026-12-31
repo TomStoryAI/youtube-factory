@@ -15,12 +15,13 @@ export function recorder(canvas, picture) {
         failed = e;
       },
     });
+    const big = canvas.width > 1080;
     const config = {
-      codec: 'avc1.64002a',
+      codec: big ? 'avc1.640034' : 'avc1.64002a',
       width: canvas.width,
       height: canvas.height,
       framerate: FPS,
-      bitrate: 16e6,
+      bitrate: big ? 60e6 : 16e6,
       avc: { format: 'annexb' },
       latencyMode: 'quality',
     };

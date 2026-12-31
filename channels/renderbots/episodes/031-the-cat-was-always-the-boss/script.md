@@ -16,3 +16,8 @@ Build in `channels/renderbots`: `node tools/boss/make.mjs`, then copy `build/rac
 the bowl, "ASKING THE BOSS" fills the whole screen. **Rejected:** cutting the hall of agents (it is the point of the idea) and "ASKING THE CAT" (it gives the
 joke away).
 `node tools/boss/render.mjs boss measure` prints the air between every cup and everybody else; it found the man's mug going through her paws.
+
+**New sound and 4K** (the owner, 2026-12-31): her push plays the tune, the crash is its missing last note. Heard blind against the old sound the new one won in both
+orders (64 to 22, 72 to 41); after that the "NO" became rounder and the last seconds warmer. `node tools/boss/make.mjs`, or `make.mjs sound` for the sound alone.
+
+**The harp** (the owner, 2026-12-31): the computed sound was still "kind of shrill". He heard four versions with real instruments on the same picture and took number 4, `dream`.

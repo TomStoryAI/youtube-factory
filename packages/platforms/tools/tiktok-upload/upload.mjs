@@ -54,6 +54,13 @@ const LOGIN_URL = 'https://www.tiktok.com/login';
 const MAX_CAPTION_CHARS = 2200;
 
 const args = process.argv.slice(2);
+// An unknown option stops the run: a mistyped --dry-run would otherwise post at once.
+const KNOWN = new Set(['--at', '--dry-run', '--force', '--login']);
+const strange = args.filter((a) => a.startsWith('--') && !KNOWN.has(a));
+if (strange.length) {
+  console.error(`error: unknown option ${strange.join(', ')}, nothing was posted`);
+  process.exit(1);
+}
 const loginOnly = args.includes('--login');
 const atIndex = args.indexOf('--at');
 const publishAt = atIndex === -1 ? undefined : (args[atIndex + 1] ?? '');

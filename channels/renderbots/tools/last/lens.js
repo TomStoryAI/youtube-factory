@@ -65,7 +65,9 @@ export function lens({
     { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor },
   );
   // Every level is half as fine as the one before and blurred across and down.
-  const levels = (soft ? [4, 8, 16, 32] : []).map((k) =>
+  // In 4K the simple glow reads a blurred picture too, or a small light becomes a pattern of dots.
+  const big = W > 1080;
+  const levels = (soft ? [4, 8, 16, 32] : big ? [4] : []).map((k) =>
     [0, 1].map(
       () =>
         new THREE.WebGLRenderTarget(Math.ceil(W / k), Math.ceil(H / k), {
@@ -89,20 +91,20 @@ export function lens({
       ]) {
         blur.uniforms.map.value = from;
         blur.uniforms.way.value.set(x / to.width, y / to.height);
-        blur.uniforms.cut.value = i || y ? 0 : 0.7;
+        blur.uniforms.cut.value = i || y ? 0 : soft ? 0.7 : 0.85;
         renderer.setRenderTarget(to);
         renderer.render(blur.s, flat);
       }
     });
   };
   const show = pass(
-    `varying vec2 v; uniform sampler2D map; ${soft ? 'uniform sampler2D g0, g1, g2, g3;' : ''}
+    `varying vec2 v; uniform sampler2D map; ${soft ? 'uniform sampler2D g0, g1, g2, g3;' : big ? 'uniform sampler2D g0;' : ''}
     vec3 film(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
     void main(){ vec3 c=texture2D(map,v).rgb, glow=vec3(0.); float all=0.;
       ${
         soft
           ? `c+=(texture2D(g0,v).rgb*.9+texture2D(g1,v).rgb*.8+texture2D(g2,v).rgb*.7+texture2D(g3,v).rgb*.6)*${soft.toFixed(2)};`
-          : 'for(int i=0;i<48;i++){ float a=float(i)*2.39996, r=sqrt(float(i)+.5)*.0085; vec3 s=texture2D(map,v+vec2(cos(a)*1.78,sin(a))*r).rgb; float w=exp(-float(i)*.045); glow+=max(s-.85,0.)*w; all+=w; } c+=glow/all*.75;'
+          : `for(int i=0;i<48;i++){ float a=float(i)*2.39996, r=sqrt(float(i)+.5)*.0085; vec3 s=texture2D(${big ? 'g0' : 'map'},v+vec2(cos(a)*1.78,sin(a))*r).rgb; float w=exp(-float(i)*.045); glow+=${big ? 's' : 'max(s-.85,0.)'}*w; all+=w; } c+=glow/all*.75;`
       } c=film(c); float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,1.18);
       vec2 q=v-.5; c*=1.-dot(q,q)*.5;
       c=mix(c*12.92,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c)); gl_FragColor=vec4(c,1.); }`,

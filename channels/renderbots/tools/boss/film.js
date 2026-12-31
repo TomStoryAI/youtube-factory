@@ -26,9 +26,12 @@ import {
   wrist,
 } from './model.mjs';
 import { cups, hats, PEOPLE, PLACES, SCREEN, SETS, shards, v } from './props.js';
+import { gap, outline } from './touch.js';
 
 const [W, H] = [1080, 1920];
-const renderer = stage(W, H);
+/** 4K: everything is planned in 1080 by 1920 and drawn twice as fine. */
+const FINE = 2;
+const renderer = stage(W * FINE, H * FINE);
 const scene = new THREE.Scene();
 const envOf = (sky, soil, key, cool) => {
   const s = new THREE.Scene();
@@ -101,6 +104,7 @@ const sets = Object.fromEntries(
     return [id, set];
   }),
 );
+window.fineFur = 2;
 const cat = sittingCat(SECONDS);
 scene.add(cat.holder);
 const hat = hats();
@@ -263,7 +267,7 @@ function acting(t, x) {
 
 const CAMERA = {
   row: { from: [0.05, 1.75, 9.3], look: [-0.02, 0.95, 0], fov: 38 },
-  desk: { from: [-0.95, 1.95, 9.3], look: [-1.0, 0.95, 0], fov: 38 },
+  desk: { from: [-0.75, 1.95, 9.3], look: [-0.8, 0.95, 0], fov: 38 },
   glass: {
     from: [SCREEN.at[0], SCREEN.at[1] + 0.02, SCREEN.at[2] + 0.75],
     look: SCREEN.at,
@@ -427,15 +431,19 @@ function place(t) {
       smooth(DESK.grab - 0.32, DESK.grab, t) * (1 - smooth(DESK.saved + 0.05, DESK.saved + 0.3, t)),
       smooth(BACK.give - 0.3, BACK.give, t) * (1 - smooth(BACK.given + 0.05, BACK.given + 0.4, t)),
     );
-    const grip = v(m.p[0] - 0.02, m.p[1] + 0.31, m.p[2] + 0.27);
+    // He takes it by the handle and reaches around it, not through it.
+    const grip = v(m.p[0] + 0.35, m.p[1] + 0.19, m.p[2] + 0.05);
     const right = keys[1].clone().lerp(grip, reach);
-    right.y += 0.35 * Math.sin(Math.PI * reach);
+    // Letting go, he first lifts his hand and only then crosses the mug.
+    right.x = lerp(keys[1].x, grip.x, 1 - (1 - reach) ** 2);
+    right.y += 0.55 * Math.sin(Math.PI * reach);
+    right.z += 0.95 * Math.sin(Math.PI * reach ** 2.6);
     const left = keys[0];
     [left, right].forEach((p, i) => {
       const k = i ? 1 : -1;
       hands[i].position.copy(p);
       hands[i].scale.setScalar(1.3);
-      hands[i].rotation.set(0, i ? 0.15 * reach : 0, 0);
+      hands[i].rotation.set(0, i ? 0.35 * reach : 0, 0);
       arms[i].reach(v(...shoulder(k)), v(...wrist(p.toArray())), v(...elbow(p.toArray(), k)));
     });
   }
@@ -444,7 +452,7 @@ function place(t) {
     set.move(bow(t));
     const hit =
       smooth(HALL.stamp - 0.05, HALL.stamp, t) *
-      (1 - smooth(HALL.stamp + 0.6, HALL.stamp + 0.8, t));
+      (1 - smooth(HALL.stamp + 0.58, HALL.stamp + 0.75, t));
     set.no.move.position.y = -0.07 * hit;
     set.no.cap.material.emissiveIntensity = 0.4 + 1.6 * hit;
   }
@@ -467,7 +475,8 @@ function place(t) {
     from,
     look: target,
     focus: v(-0.3, 1, -0.45).lerp(v(...SCREEN.at), glass),
-    open: 0.05 * (1 - glass) + 0.004,
+    // No air on the moon: the stars are points, not blurred circles.
+    open: x.id === 'moon' ? 0.009 : 0.05 * (1 - glass) + 0.004,
     fov: c.fov,
   };
 }
@@ -475,8 +484,8 @@ function place(t) {
 const drawAll = lens({
   renderer,
   scene,
-  W,
-  H,
+  W: W * FINE,
+  H: H * FINE,
   SECONDS,
   SAMPLES: 24,
   lights,
@@ -485,10 +494,11 @@ const drawAll = lens({
   far: 260,
 });
 const canvas = document.createElement('canvas');
-canvas.width = W;
-canvas.height = H;
+canvas.width = W * FINE;
+canvas.height = H * FINE;
 document.body.append(canvas);
 const g = canvas.getContext('2d');
+g.scale(FINE, FINE);
 function text(words, x, y, size, fill, { pop = 0, alpha = 1, turn = 0 } = {}) {
   if (alpha <= 0 || !words) return;
   g.save();
@@ -511,7 +521,7 @@ function text(words, x, y, size, fill, { pop = 0, alpha = 1, turn = 0 } = {}) {
 const pop = (t, at) => 0.25 * Math.exp(-Math.max(0, t - at) * 11);
 function picture(t) {
   drawAll(t);
-  g.drawImage(renderer.domElement, 0, 0);
+  g.drawImage(renderer.domElement, 0, 0, W, H);
   const x = now(t);
   const dive =
     x.id === 'today'
@@ -541,7 +551,7 @@ function picture(t) {
 }
 
 window.seconds = SECONDS;
-window.piece = 240;
+window.piece = 120;
 window.still = (t) => {
   picture(t);
   return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
@@ -585,6 +595,68 @@ window.measure = () => {
       // Her paw may touch it while she pushes, nothing of her while he carries it.
       if (mug(t).held && id === 'today' && t > from + 0.1 && t < to - 0.1) look('cat', cat.holder);
     }
-  return Object.fromEntries(Object.entries(least).filter(([, d]) => d[0] < 0.4));
+  // Her paw and leg against the real outline of the cup, all the time, and his hand on his mug.
+  const paws = {};
+  const far = {};
+  for (let t = 0; t < SECONDS; t += 1 / 30) {
+    place(t);
+    const { id } = now(t);
+    const o = vessels[setOf(id)];
+    if (!o?.visible) continue;
+    scene.updateMatrixWorld(true);
+    o.wide ??= outline(o);
+    const things = [
+      ['paw', cat.strikes],
+      ['body', cat.sitsOn.parent],
+    ];
+    if (setOf(id) === 'today') {
+      things.push(['his hand', sets.today.hands[1]]);
+      // His hand is a ball of 0.17 here, against every fourth point of the cat.
+      const hand = sets.today.hands[1].getWorldPosition(middle);
+      const near = `${id}: hand and cat`;
+      if (hand.x > -0.95)
+        cat.holder.traverse((m) => {
+          if (!m.isMesh || m.isInstancedMesh) return;
+          const at = m.geometry.attributes.position;
+          for (let i = 0; i < at.count; i += 4) {
+            const d =
+              p.fromBufferAttribute(at, i).applyMatrix4(m.matrixWorld).distanceTo(hand) - 0.17;
+            if (!paws[near] || d < paws[near][0])
+              paws[near] = [Number(d.toFixed(3)), Number(t.toFixed(2))];
+          }
+        });
+    }
+    for (const [who, thing] of things) {
+      const d = gap(thing, o, o.wide);
+      const name = `${id}: ${who}`;
+      if (!paws[name] || d[0] < paws[name][0]) paws[name] = [...d, Number(t.toFixed(2))];
+      // While she pushes there must be no gap either.
+      const { touch, edge } = by[id];
+      if (who === 'paw' && t >= touch && t <= (id === 'today' ? DESK.grab - 0.12 : edge))
+        far[id] = Math.max(far[id] ?? -9, d[0]);
+    }
+  }
+  const { yes, no } = sets.inside;
+  for (let t = by.inside.from; t < by.inside.to; t += 1 / 30) {
+    place(t);
+    scene.updateMatrixWorld(true);
+    for (const [name, o] of Object.entries({ yes, no })) {
+      // The cap moves, so its outline is new every time it does.
+      const wide = outline(o);
+      for (const [who, thing] of [
+        ['paw', cat.strikes],
+        ['body', cat.sitsOn.parent],
+      ]) {
+        const d = gap(thing, o, wide);
+        const key = `${name}: ${who}`;
+        if (!paws[key] || d[0] < paws[key][0]) paws[key] = [...d, Number(t.toFixed(2))];
+      }
+    }
+  }
+  return {
+    paws,
+    far,
+    others: Object.fromEntries(Object.entries(least).filter(([, d]) => d[0] < 0.4)),
+  };
 };
 window.ready = true;

@@ -1,6 +1,7 @@
 /** The kitten sitting on its table, staring. Built once per size of the world. */
 import * as THREE from 'three';
 import { furry, head, makeCat, ORANGE, STRIPE, WHITE } from '/domino/cat.js';
+import { lid, turned } from '/kit/lid.js';
 import { foreleg } from './leg.js';
 import { SECONDS } from './model.mjs';
 
@@ -107,18 +108,7 @@ export function sittingCat(seconds = SECONDS) {
   neck.position.set(0, 1.42, 0.12);
   neck.add(face);
   all.add(neck);
-  // Lids: a half ball over each eye that turns down like a visor.
-  const skin = new THREE.MeshStandardMaterial({ color: '#d9782a', roughness: 0.95 });
-  const lids = eyes.map((eye) => {
-    const lid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0123, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2),
-      skin,
-    );
-    lid.position.copy(eye.position);
-    skin.side = THREE.DoubleSide;
-    face.add(lid);
-    return lid;
-  });
+  const lids = eyes.map((eye) => lid(eye));
   all.position.copy(PLACE);
 
   const { paw } = makeCat();
@@ -134,7 +124,7 @@ export function sittingCat(seconds = SECONDS) {
   /**
    * at: place of the paw; look: where the head turns (right, up); lid: 0 wide open, 1 shut; sly: lids slant to the nose; claw: 0 to 1 pressing.
    */
-  function pose({ at, press, look = [0, 0], tilt = 0, lid = 0.35, t = 0, bob = 0, sly = 0 }) {
+  function pose({ at, press, look = [0, 0], tilt = 0, lid: shut = 0.35, t = 0, bob = 0, sly = 0 }) {
     paw.scale.setScalar(thick);
     paw.position.set(...at);
     // The toes point where the lower leg points.
@@ -150,7 +140,7 @@ export function sittingCat(seconds = SECONDS) {
     chest.scale.setScalar(1 + 0.008 * Math.sin(t * BREATH * 8));
     tail.rotation.set(0, 0, 0.14 * Math.sin(t * BREATH * 7));
     lids.forEach((l, i) => {
-      l.rotation.set(-1.15 + 2.5 * lid, 0, (i ? 1 : -1) * sly, 'ZXY');
+      l.rotation.set(turned(shut), 0, (i ? 1 : -1) * sly, 'ZXY');
     });
   }
   return { holder, pose, eyes, sitsOn, strikes, tail };

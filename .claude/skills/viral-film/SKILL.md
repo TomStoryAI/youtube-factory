@@ -42,6 +42,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 ## Before you start
 
 - Order of the owner and limits: `.claude/rules/manager.md`. What we know: `wiki/film-pipeline.md`, `wiki/geld-verdienen.md`.
+- What the owner likes and hates, and the order of work that saves rounds: `channels/renderbots/docs/wiki/geschmack.md`. Read it before writing ideas.
 - How our films are built: `channels/renderbots/docs/wiki/index.md`, only the page of the closest relative.
 - New lessons go into the wiki, a new guess into `channels/<channel>/content/theories.json` with an empty `tests`. Never into this skill.
 - Private numbers stay on the screen and in `.cache/`.

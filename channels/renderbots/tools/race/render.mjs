@@ -29,7 +29,7 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
   const [, name, inside] =
-    /^\/(three|race|domino|table|last|snow|wheel|nap)\/(.*)$/.exec(path) ?? [];
+    /^\/(three|race|domino|table|last|snow|wheel|nap|kit|boss|magnet|zoo)\/(.*)$/.exec(path) ?? [];
   const root =
     {
       three,
@@ -40,6 +40,10 @@ export function fileFor(url, folder = here) {
       snow: resolve(here, '..', 'snow'),
       wheel: resolve(here, '..', 'wheel'),
       nap: resolve(here, '..', 'nap'),
+      kit: resolve(here, '..', 'kit'),
+      boss: resolve(here, '..', 'boss'),
+      magnet: resolve(here, '..', 'magnet'),
+      zoo: resolve(here, '..', 'zoo'),
     }[name] ?? folder;
   const rest = name ? inside : path.slice(1);
   const file = resolve(root, rest);
@@ -58,7 +62,9 @@ export async function draw(folder = here) {
     throw new Error(
       'usage: render.mjs <show> stills <seconds,…> | clean <seconds,…> | film [from] [to] | thumbnail | measure | play',
     );
-  const out = resolve('build', 'race', id);
+  // A preview is quick and small, and never touches the pieces of the real film.
+  const draft = Boolean(process.env.PREVIEW);
+  const out = resolve('build', 'race', id, draft ? 'preview' : '');
   const server = createServer(async (request, response) => {
     try {
       const path = request.url.split('?')[0];
@@ -70,7 +76,8 @@ export async function draw(folder = here) {
         response.end(readFileSync(join(out, path)));
       else {
         const file = fileFor(request.url, folder);
-        response.writeHead(200, { 'content-type': TYPES[extname(file)] }).end(readFileSync(file));
+        const content = readFileSync(file);
+        response.writeHead(200, { 'content-type': TYPES[extname(file)] }).end(content);
       }
     } catch {
       response.writeHead(404).end();
@@ -97,6 +104,13 @@ export async function draw(folder = here) {
     const page = await browser.newPage();
     page.setDefaultTimeout(0);
     page.on('pageerror', (e) => console.error(`page: ${e.message}`));
+    // When another program needs the graphics card, ours can crash, and the page would wait for ever.
+    let lost;
+    const crash = new Promise((_, no) => {
+      lost = no;
+    });
+    crash.catch(() => {});
+    page.on('console', (m) => /context lost/i.test(m.text()) && lost(new Error('graphics lost')));
     page.on(
       'console',
       (m) =>
@@ -104,6 +118,10 @@ export async function draw(folder = here) {
         !m.location().url.endsWith('favicon.ico') &&
         console.error(`page: ${m.text()}`),
     );
+    if (draft)
+      await page.addInitScript(() => {
+        window.draft = true;
+      });
     // Signs inside the scene stay; only words written on the finished picture are left out.
     if (mode === 'clean')
       await page.addInitScript(() => {
@@ -112,7 +130,9 @@ export async function draw(folder = here) {
         for (const name of ['fillText', 'strokeText']) {
           const old = pen[name];
           pen[name] = function (...words) {
-            if (this.canvas.width !== 1080 || this.canvas.height !== 1920) old.apply(this, words);
+            // The finished picture is 1080 by 1920 or twice as fine.
+            const { width, height } = this.canvas;
+            if (width % 1080 || height !== (width / 1080) * 1920) old.apply(this, words);
           };
         }
       });
@@ -150,7 +170,12 @@ export async function draw(folder = here) {
       names.push(name);
       // After a crash the finished pieces of the same baked show are used again.
       if (made(join(out, `${name}.h264`)) > made(join(out, 'show.json'))) continue;
-      const info = await page.evaluate(([x, y, n]) => window.encode(x, y, n), [from, to, name]);
+      const late = setTimeout(() => lost(new Error('no picture for ten minutes')), 600_000);
+      const info = await Promise.race([
+        page.evaluate(([x, y, n]) => window.encode(x, y, n), [from, to, name]),
+        crash,
+      ]);
+      clearTimeout(late);
       const rate = (to - first) / ((Date.now() - started) / 1000);
       console.log(
         `${to - first}/${last - first} pictures, ${rate.toFixed(0)}/s, ${info.hardware ? 'graphics card' : 'processor'}`,

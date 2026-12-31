@@ -274,13 +274,15 @@ export function makeHamster() {
     layers: 18,
     root: 0.72,
   });
-  holder.add(arm);
+  // The other one only comes out when he pushes something with both.
+  const second = arm.clone();
+  holder.add(arm, second);
 
   /**
    * stride: where he is in his step (0 to 1), run: 0 stands, 1 gallops. turn: head to the side and up. shut: 0 open, 1 happily shut.
-   * hand: place of his right front paw in his own space, if he uses it. puff: cheeks and fur pressed back by the wind.
+   * hand: place of his right front paw in his own space, if he uses it. push: places of both, flat against what he pushes. puff: cheeks and fur pressed back by the wind.
    */
-  function pose({ stride = 0, run = 0, turn = [0, 0], tilt = 0, shut = 0, hand, puff = 0 }) {
+  function pose({ stride = 0, run = 0, turn = [0, 0], tilt = 0, shut = 0, hand, push, puff = 0 }) {
     const w = stride * Math.PI * 2;
     const hop = run * 0.035 * Math.abs(Math.sin(w));
     const squash = run * 0.035 * Math.cos(w * 2);
@@ -297,20 +299,24 @@ export function makeHamster() {
       bow.visible = !eye.visible;
       eye.scale.y = 1 - shut * 0.8;
     }
-    arm.visible = Boolean(hand);
-    legs[0].sleeve.visible = !hand;
+    arm.visible = Boolean(hand || push);
+    second.visible = Boolean(push);
+    legs[0].sleeve.visible = !arm.visible;
+    legs[1].sleeve.visible = !push;
     legs.forEach(({ x, z, foot, sleeve, size }, i) => {
-      if (hand && i === 0) {
-        foot.position.set(...hand);
+      const reach = push?.[i] ?? (i === 0 ? hand : undefined);
+      if (reach) {
+        const one = i ? second : arm;
+        foot.position.set(...reach);
         // Palm to the front, fingers up: stop.
-        foot.rotation.set(-1.25, 0, 0);
+        foot.rotation.set(push ? -0.95 : -1.25, 0, 0);
         foot.scale.setScalar(1.5);
         // From inside the chest to the wrist, as long as it has to be.
         const from = v(x * 0.6, 0.31, z - 0.06);
         const way = foot.position.clone().sub(from);
-        arm.scale.y = way.length() / 0.47;
-        arm.position.copy(from).addScaledVector(way, 0.48);
-        arm.quaternion.setFromUnitVectors(v(0, 1, 0), way.normalize());
+        one.scale.y = way.length() / 0.47;
+        one.position.copy(from).addScaledVector(way, 0.48);
+        one.quaternion.setFromUnitVectors(v(0, 1, 0), way.normalize());
         return;
       }
       foot.scale.setScalar(size);

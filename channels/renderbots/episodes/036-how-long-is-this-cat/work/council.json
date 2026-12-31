@@ -1,0 +1,17 @@
+{
+  "taken": [
+    "The idea: first of ten for both (Gemini, ChatGPT)",
+    "A shut eye at 0.9 s looked like an orange ball: no blink in the first second, and lids with lashes (Gemini)",
+    "The white moment before space is much shorter (Gemini)",
+    "The dive back ends before the picture of the Earth gets blurred (Gemini)"
+  ],
+  "rejected": [
+    "She goes through the wall of the bridge: checked, she lies in its arch",
+    "She cuts into the Earth: checked, she lies around it",
+    "A camera whip in the first second: her calm face is the hook",
+    "ChatGPT did not see the film (picture limit), so only one adviser judged it"
+  ],
+  "idea": {
+    "at": "2026-12-31T08:20:00.000Z"
+  }
+}

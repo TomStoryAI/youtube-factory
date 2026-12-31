@@ -1,0 +1,89 @@
+{
+  "film": "aaf514f6b20270c7",
+  "rounds": [
+    {
+      "at": "2026-12-31T10:32:28.346Z",
+      "fault": "cat mesh pinches to razor wire around Earth",
+      "look": {
+        "film": 23,
+        "good": [
+          76,
+          73
+        ],
+        "bad": [
+          44,
+          38,
+          52,
+          65
+        ],
+        "counts": true
+      },
+      "sound": {
+        "film": 64,
+        "good": [
+          62
+        ],
+        "bad": [
+          49
+        ],
+        "counts": true
+      }
+    },
+    {
+      "at": "2026-12-31T10:35:20.774Z",
+      "fault": "body pinches to zero around the globe",
+      "look": {
+        "film": 18,
+        "good": [
+          42,
+          39
+        ],
+        "bad": [
+          58,
+          28,
+          46,
+          49
+        ],
+        "counts": false
+      },
+      "sound": {
+        "film": 24,
+        "good": [
+          54
+        ],
+        "bad": [
+          57
+        ],
+        "counts": false
+      }
+    },
+    {
+      "at": "2026-12-31T10:40:00.384Z",
+      "fault": "cat body stretches into a thin ribbon around Earth",
+      "look": {
+        "film": 34,
+        "good": [
+          46,
+          77
+        ],
+        "bad": [
+          52,
+          39,
+          55,
+          48
+        ],
+        "counts": true
+      },
+      "sound": {
+        "film": 58,
+        "good": [
+          64
+        ],
+        "bad": [
+          49
+        ],
+        "counts": true
+      }
+    }
+  ]
+}

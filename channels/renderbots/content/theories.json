@@ -21,7 +21,13 @@
     "id": "visible-chain",
     "claim": "A small thing that visibly sets a chain in motion keeps more people.",
     "from": "018 and 024 were our best 3D films; 026 is a chain too and was only average.",
-    "tests": []
+    "tests": [
+      {
+        "episode": "032",
+        "result": "holds",
+        "final": false
+      }
+    ]
   },
   {
     "id": "known-tune",
@@ -67,6 +73,36 @@
     "id": "one-test",
     "claim": "One object, one test, one question that watching answers, without any change of place, keeps more people than a story.",
     "from": "Shorts of channels below 3,000 subscribers that passed 100,000 views, read on 2026-12-30: speed for a loop, softness from 0 to 100 %, gates that shut. Seen afterwards, so only a guess.",
+    "tests": [
+      {
+        "episode": "035",
+        "result": "wrong",
+        "final": false
+      }
+    ]
+  },
+  {
+    "id": "one-line",
+    "claim": "One line to follow and one number that grows, with the end open, keeps more people than a story with scenes.",
+    "from": "Ideas round of 2026-12-31; size films of other small channels. A guess.",
+    "tests": []
+  },
+  {
+    "id": "calm-face",
+    "claim": "A face that does not react while the danger grows keeps people waiting for the one thing that works.",
+    "from": "The owner’s cucumber idea; the bored cat is what comments mention most. A guess.",
+    "tests": []
+  },
+  {
+    "id": "search",
+    "claim": "A search against the clock keeps people until the answer, and every new level starts the clock again.",
+    "from": "The ideas round of 2026-12-31. A guess, none of our films was a game before.",
+    "tests": []
+  },
+  {
+    "id": "countdown",
+    "claim": "A visible number that goes down keeps people until zero, and a twist after zero until the end.",
+    "from": "The owner’s chess idea, reworked with the council. A guess.",
     "tests": []
   }
 ]

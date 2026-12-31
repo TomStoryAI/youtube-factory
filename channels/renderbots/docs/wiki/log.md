@@ -1,5 +1,19 @@
 # Log
 
+## 2026-12-31
+
+**Neu** [Was der Mensch mag und hasst](/geschmack.md): alle Urteile an einem Ort, für die nächste Folge.
+
+**Release** 031 [Die Katze war immer der Boss](/boss.md) mit neuem Bild und Harfe, 31.12. um 16:00 Uhr auf YouTube und TikTok geplant, Instagram zur selben Zeit. Alte Fassungen sind privat.
+
+**Fehler** 027 [Jedes Feuerwerk](/boom.md) ist vor dem Erscheinen gestrichen: zu wenig Katze.
+
+**Regel** [Vier Filme an einem Tag](/memes.md): echte Aufnahmen, Töne wie Dominosteine, schnelle Vorschau vor 4K, mehrere Fassungen zur Wahl; Hamster und Kuh als wiederkehrende Helfer.
+
+**Neu** [Vier Filme an einem Tag](/memes.md): Folgen 036 bis 039, ein gemeinsamer Baukasten, Augenlider mit Wimpern und ein Bau, der einen Absturz der Grafikkarte übersteht.
+
+**Änderung** [Die Katze war immer der Boss](/boss.md): neuer weicher Ton nach dem Vorbild von 032, Bild in 4K. Die Pfote steckte beim Schieben in den Bechern; neu gemessen und behoben.
+
 ## 2026-12-30
 
 **Neu** [Das Zimmer, das sich dreht](/tilt.md): Folge 035, wieder ganz im eigenen 3D.

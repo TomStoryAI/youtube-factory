@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { recorded } from '../kit/real.mjs';
 import { RATE } from '../race/sound.mjs';
 import {
   AGES,
@@ -16,11 +17,12 @@ import {
   mug,
   now,
   paw,
+  ROOM,
   SECONDS,
   shoulder,
   wrist,
 } from './model.mjs';
-import { CRASHES, compose, FALL } from './sound.mjs';
+import { CHORDS, CRASHES, compose, FALL, RUNS, steps } from './sound.mjs';
 
 test('one age follows the other without a gap, and the film is long enough', () => {
   expect(SECONDS).toBeGreaterThanOrEqual(20);
@@ -31,15 +33,17 @@ test('one age follows the other without a gap, and the film is long enough', () 
   expect(AGES.at(-1).to).toBe(SECONDS);
 });
 
+/** Radius of each cup as high as her paw reaches, see props.js. */
+const FOOT = { cave: 0.2, egypt: 0.16, rome: 0.1, castle: 0.1, moon: 0.17, back: 0.17 };
 test('she pushes the cup, never through it, and it breaks just before the cut', () => {
   for (const x of AGES.filter((a) => a.edge < 90)) {
     for (let t = x.touch; t < x.edge; t += 1 / 120) {
       const c = cup(x, t).p;
       const p = paw(t).at;
       expect(c[0]).toBeLessThanOrEqual(EDGE);
-      // Half a paw and half a cup fit between the two middles.
-      expect(c[0] - p[0]).toBeGreaterThan(0.18);
-      expect(c[0] - p[0]).toBeLessThan(0.24);
+      // Half a paw and half of this cup fit between the two middles, wide cups need more.
+      expect(c[0] - p[0]).toBeCloseTo(ROOM[x.id], 6);
+      expect(ROOM[x.id]).toBeGreaterThan(0.18 + FOOT[x.id]);
     }
     if (x.id === 'moon') continue;
     const left = x.to - (x.edge + FALL);
@@ -73,15 +77,62 @@ test('people bow in every age but today, and the machines do it again', () => {
   expect(most).toBeGreaterThan(0.95);
 });
 
-test('every crash is heard at the moment it is seen', () => {
-  const [l, r] = compose('hits');
-  for (const [at] of CRASHES) {
-    let m = 0;
-    for (let i = Math.round(at * RATE); i < Math.round((at + 0.05) * RATE); i++)
-      m = Math.max(m, Math.abs(l[i % l.length]) + Math.abs(r[i % l.length]));
-    expect(m).toBeGreaterThan(0.3);
+test.runIf(recorded())(
+  'every crash is heard at the moment it is seen',
+  () => {
+    const [l, r] = compose({ only: 'hits' });
+    for (const [at] of CRASHES) {
+      let m = 0;
+      for (let i = Math.round(at * RATE); i < Math.round((at + 0.05) * RATE); i++)
+        m = Math.max(m, Math.abs(l[i % l.length]) + Math.abs(r[i % l.length]));
+      expect(m).toBeGreaterThan(0.3);
+    }
+  },
+  240000,
+);
+
+test('her push plays six notes, and the last one asks for the root of the next age', () => {
+  for (const x of AGES.filter((a) => a.edge < 90)) {
+    const at = steps(x);
+    expect(at).toHaveLength(6);
+    at.forEach((t, i) => {
+      expect(t).toBeGreaterThanOrEqual(i ? at[i - 1] : x.touch);
+      expect(t).toBeLessThan(x.edge);
+    });
+    if (x.id === 'moon') continue;
+    const next = AGES[(AGES.indexOf(x) + 1) % AGES.length].id;
+    // A half or a whole tone away, so the ear waits for the crash.
+    const gap = Math.abs(RUNS[x.id][5] - CHORDS[next][0]) % 12;
+    expect([1, 2, 10, 11]).toContain(gap);
   }
-}, 60000);
+});
+
+test.runIf(recorded())(
+  'the sound is soft: nothing shrill, nothing hard, and quiet while a cup falls',
+  () => {
+    const [l] = compose();
+    let peak = 0;
+    let [low, high, all] = [0, 0, 0];
+    // One pole at 4 kHz: what is left above it is what hurts.
+    const k = 1 - Math.exp((-2 * Math.PI * 4000) / RATE);
+    for (const x of l) {
+      peak = Math.max(peak, Math.abs(x));
+      low += (x - low) * k;
+      high += (x - low) ** 2;
+      all += x * x;
+    }
+    expect(peak).toBeLessThan(0.9);
+    expect(high / all).toBeLessThan(0.05);
+    const loud = (a, b) => {
+      let s = 0;
+      for (let i = Math.round(a * RATE); i < Math.round(b * RATE); i++) s += l[i % l.length] ** 2;
+      return Math.sqrt(s / ((b - a) * RATE));
+    };
+    for (const [at] of CRASHES)
+      expect(loud(at - 0.15, at - 0.02)).toBeLessThan(0.6 * loud(at, at + 0.15));
+  },
+  240000,
+);
 
 test('his sleeves go over the desk, not through it', () => {
   const hands = [];

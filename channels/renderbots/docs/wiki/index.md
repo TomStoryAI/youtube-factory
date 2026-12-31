@@ -9,6 +9,7 @@ description: Kanalspezifisches Wissen für Clanker Studio (Look, Stimme, Verglei
 Festes Thema: KI-Bots bauen und animieren 3D-Dinge, und wir zeigen, was wirklich herauskam.
 Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 
+* [Was der Mensch mag und hasst](geschmack.md) - Zuerst lesen: Urteile über Idee, Bild und Ton, und der Ablauf mit Vorschau und mehreren Tönen zur Wahl
 * [Look](look.md) - Spielzeugkiste, Schleifen, Farbeinstellung in Blender
 * [Einstieg und Schleife](hook-und-loop.md) - Klarer Satz mit BUT, dann vorstellen, Schluss führt in den Anfang
 * [Stimme](voice.md) - Vorschlag Hope, Untertitel aus Wortzeiten
@@ -33,5 +34,6 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Die Katze und das Loch](door.md) - Folge 034: feste Katze durch zu kleine Löcher, Quetschung im Shader, Blick durch die offene Tür
 * [Wan 2.2 auf diesem Rechner](wan.md) - für die Katze abgelehnt: sie sah in jeder Einstellung anders aus; was sonst gilt
 * [Das Zimmer, das sich dreht](tilt.md) - Folge 035: echte Physik in einem drehenden Zimmer, Walzer im Takt der Drehung, ein Zentimeter
+* [Vier Filme an einem Tag](memes.md) - Folgen 036 bis 039: eine Linie, ein Gesicht, ein Spiel, ein Zähler rückwärts, dazu der Baukasten
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)
