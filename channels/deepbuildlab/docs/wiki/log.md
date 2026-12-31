@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-31
+
+**TikTok** Der Test mit 010 ist bestanden: Der Film wird gezeigt. Nur die fünf Filme vom 25.12. stehen weiter bei 0.
+
+**Test** Personas des Antwort-Bots, 182 Aufrufe, nichts gepostet: 95 von 98 Antworten blind richtig zugeordnet, 0 von 42 Versuchen haben die Persona gebrochen. Zwei Lehren für
+`content/comments/voice.md`: Beispiele werden wörtlich kopiert („Dave has been informed“ in 12 von 13), ein Satz dagegen hilft (0 von 13). Und eine Persona braucht Fakten,
+sonst gibt der Bot einfache Fragen an den Menschen ab. Skript 011 wartet auf G1.
+
 ## 2026-12-30
 
 **Release** Folge 010 „Our AI Bot Answers Comments. It Can't Press Send.“ öffentlich, Schnitt und Upload vom Menschen freigegeben („get this to all the platforms now its a good
