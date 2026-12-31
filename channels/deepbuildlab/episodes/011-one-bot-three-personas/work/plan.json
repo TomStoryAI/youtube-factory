@@ -1,15 +1,15 @@
 {
   "id": "011",
-  "title": "Our Comment Bot Was Boring. So We Made It A Cat.",
+  "title": "Our AI Was Boring. So We Made It A Cat.",
   "slug": "one-bot-three-personas",
   "sourceScript": "episodes/011-one-bot-three-personas/script.md",
   "script": "episodes/011-one-bot-three-personas/spoken.md",
-  "targetDuration": 31.7,
+  "targetDuration": 32.5,
   "shots": [
     {
       "id": "01",
-      "beat": "Boring bot? Make it a cat",
-      "scriptLine": "Our comment bot was so boring. So we made it a cat.",
+      "beat": "Boring AI? Make it a cat",
+      "scriptLine": "This AI answers our comments. It was so boring that we made it a cat.",
       "keywords": [
         "cat"
       ],
@@ -31,7 +31,7 @@
             }
           ],
           "lines": [
-            "Boring bot?",
+            "Boring AI?",
             "Make it a cat"
           ],
           "highlightIndex": 1,
@@ -39,7 +39,7 @@
         }
       },
       "motion": "static",
-      "durationHint": 3.6
+      "durationHint": 4.4
     },
     {
       "id": "02",
@@ -251,8 +251,8 @@
     },
     {
       "id": "08",
-      "beat": "Your bot too: write 3 things",
-      "scriptLine": "Your bot can do this too. Write down three things: who you are, how you talk, what you know.",
+      "beat": "Try it: write 3 things",
+      "scriptLine": "You can do this too. Write down three things: who it is, how it talks, what it knows.",
       "keywords": [
         "three"
       ],
@@ -274,7 +274,7 @@
             }
           ],
           "lines": [
-            "Your bot too:",
+            "Try it:",
             "write 3 things"
           ],
           "highlightIndex": 1
@@ -285,8 +285,8 @@
     },
     {
       "id": "09",
-      "beat": "Boring bot? Make it a cat",
-      "scriptLine": "Because before,",
+      "beat": "Boring AI? Make it a cat",
+      "scriptLine": "And now",
       "keywords": [
         "before"
       ],
@@ -308,7 +308,7 @@
             }
           ],
           "lines": [
-            "Boring bot?",
+            "Boring AI?",
             "Make it a cat"
           ],
           "highlightIndex": 1

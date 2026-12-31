@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+**Regel** Jede Folge steht für sich: Wer zuschaut, kennt den Kanal vielleicht nicht („perhaps someone has not watched everything“). Starker Hook, den jeder versteht, danach
+allgemein erzählen, keine Fachwörter in Stimme und Überschrift. „Unser Bot“ nur, wenn vorher gesagt ist, was er tut. 012 ist so neu erzählt; die Glaskuppel gefiel („perfect“).
+
 **Feedback** Erster Entwurf von 011: „I dont get what youre saying … make it humanly understandable“. Er hatte vier Ideen (Pirat, Blindtest, Preis, kopiertes Beispiel).
 Zweiter Entwurf mit einer: derselbe Kommentar, zwei Antworten, nur der Text über die Figur ist anders. Merken: Messwerte und Insider-Figuren (Dave) gehören ins Skript,
 nicht in den Film; der Film zeigt ein Vorher und Nachher.

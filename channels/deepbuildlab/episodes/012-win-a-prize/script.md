@@ -1,24 +1,31 @@
-# One Click On A Website. Our Bot Posted It.
+# This Button Posts In Your Name.
 
-**Episode 012** · 9:16 · about 31 s · English · Deep Build Lab · **silent draft, waits for the owner (G1)**. No voice yet.
+**Episode 012** · 9:16 · about 35 s · English · Deep Build Lab · **second silent draft, waits for the owner (G1)**. No voice yet.
 
-**The message:** our bot runs only on our own computer, and a website could still make it post. **The rule to copy:** local is not private. Check who sent it.
+**The message:** a program that runs only on your own computer can still be used by a bad website, because your browser is in there too. **The rule to copy:** check who is asking.
+
+The owner on the first draft, 2026-12-31: perhaps someone has not watched everything; a strong hook that everyone understands, then more generic; "the glass bubble of the bot is
+perfect". So: no "our bot" without saying what it does, no form, no Origin, no localhost in voice or headlines.
 
 ## Script
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | Win a prize? One click, and our bot posts an insult in our name. | One click / our bot posted it | A diver presses the big button; our own robot brings the insult |
-| 02 | But the bot runs only on our computer. Nobody outside can reach it. | Runs only on / our computer | The robot sits under a glass dome, everything from outside bounces off |
-| 03 | Except your browser. It's already inside. | Your browser / is inside | A browser window comes up inside the dome |
-| 04 | Any website you open can send our bot a form. The bot thought it was us. | The bot thought / it was us | The website's form goes to the robot: "Yes, boss!" |
-| 05 | We tried it from a public page. It worked. Even without a click. | Even without / a click | What we saw: click posted, open posted, hidden frame no post |
-| 06 | The fix: the browser writes the sender on every form. A website can't fake it. | The browser / signs it | The browser writes "Origin" on the letter; the website cannot change it |
-| 07 | Not from our page? Refused. | Not our page? / Refused | A stamp: refused, 403 |
-| 08 | The rule: local is not private. Check who sent it. | The rule / to copy | The rule large and still, the address of the repo below |
-| 09 | Still want to | One click / our bot posted it | The button again |
+| 01 | This button says: win a prize. But it posts an insult in your name. | Win a prize? / You posted this | A diver presses the big button, the insult lands with their name on it |
+| 02 | How? Say you have a little AI helper. It writes comments for you. | Your AI helper / writes for you | The robot on your computer writes a friendly comment |
+| 03 | It lives only on your computer. Strangers can't get in. | Strangers / can't get in | The glass dome slams down, everything from outside bounces off |
+| 04 | But your browser is in there too. | Your browser / is inside too | A browser window comes up inside the dome, with the prize website in it |
+| 05 | So a bad website can slip your helper a note. And the helper thinks: that came from you. | A fake note / from "you" | The website hands the robot a note, the robot is happy to help |
+| 06 | We tried it on our own bot. One click, and it posted. | We tried it. / It worked. | The robot brings the insult; stamp: posted |
+| 07 | The fix: before it posts, the helper asks who sent the note. | The fix: ask / who sent this? | The robot looks at the envelope; the browser has written the sender on it |
+| 08 | Not you? Then no. | Not you? / Then no. | Stamp: No. |
+| 09 | The rule: only on your computer doesn't mean safe. Always check who is asking. | The rule / to copy | The rule large and still, the address of the repo below |
+| 10 | Because | Win a prize? / You posted this | The button again |
 
-The last line runs into the first: "Still want to / win a prize?"
+The last line runs into the first: "Because / this button says: win a prize."
+
+**What the simple words stand for:** the note is a form that the website sends, the sender on it is the `Origin` header that the browser writes, "then no" is the answer 403. The attack is
+called CSRF; that word belongs in the description.
 
 ## Evidence (tried on 2026-12-31, nothing was posted anywhere)
 

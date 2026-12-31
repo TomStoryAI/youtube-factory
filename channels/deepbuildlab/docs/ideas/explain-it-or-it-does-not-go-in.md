@@ -11,3 +11,7 @@ click; pull request 17, where the AI said no to a transactional outbox and the o
 **Keep it true:** it is slower and was annoying at times. It proves that one point was understood, not the whole change, and it does not replace the reviews.
 
 **Before writing:** ask the owner before their messages are quoted in public.
+
+**Since then a skill, "boss-fight"** (https://github.com/TomStoryAI/agent-tools/pull/3, open on 2026-12-31): one why question before a merge. Only the reason wins; saying what
+the code does is a hit, not a win. `rematch` asks three questions later about merged changes, the owner's idea. The film asks the owner for a real rematch, no invented score. So
+far only an agent has played it. Matt Pocock's grilling asks before the build, this asks before the merge; check again before saying so, and only as "we found none".

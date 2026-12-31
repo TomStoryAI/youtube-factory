@@ -1,5 +1,5 @@
 /**
- * Film 011 "Our Comment Bot Was Boring. So We Made It A Cat.": the same comment, two answers, and the only difference is a short text that says who the
+ * Film 011 "Our AI Was Boring. So We Made It A Cat.": the same comment, two answers, and the only difference is a short text that says who the
  * bot is. Every answer in the picture comes from work/persona-test.json.
  */
 import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
@@ -77,17 +77,14 @@ export function film(root, { episode }) {
   ];
   const START = { x: 0, y: 20, z: 60, scale: 1.8, tilt: 0, armFront: 15, armBack: 10, kick: 0 };
   const hero = robot({ ...START, ...plain, mood: 'calm' }, HOOK, dressed);
-  const polite = card(
-    HOOK,
-    'Our bot answers',
-    ['Thank you, really glad', 'you enjoyed it!'],
-    GREY,
-    { h: 270, size: 74 },
-  );
+  const polite = card(HOOK, 'Our AI answers', ['Thank you, really glad', 'you enjoyed it!'], GREY, {
+    h: 270,
+    size: 74,
+  });
   gsap.set(polite, { y: 385, z: 210 });
   go(hero, 0.2, { tilt: 9 }, 0.8, soft);
   go(hero, 1.1, { tilt: -9 }, 0.9, soft);
-  const cat = cue(0, 'a cat') - 0.1;
+  const cat = cue(0, 'we made');
   go(hero, cat - 0.25, { y: 60, scale: 1.65, tilt: 0 }, 0.23, 'power2.in');
   go(hero, cat, { ears: 1, y: 40, scale: 1.8 }, 0.4, 'back.out(2.5)');
   put(hero, cat, { mood: 'happy' });
@@ -180,7 +177,7 @@ export function film(root, { episode }) {
   const sheet = group([s[4] - 0.4, s[5] + 0.4]);
   slab(sheet, 940, 520, 36, P.foam, {
     side: P.shallow,
-    front: `<div style="position:absolute;inset:0 0 auto 0;height:110px;background:${P.abyss}"></div>${text(44, 26, 48, 'Who you are', { color: P.sun })}<div class="type" style="position:absolute;left:44px;top:156px;font:800 84px/1.22 ${DISPLAY};color:${P.abyss};white-space:pre"></div>`,
+    front: `<div style="position:absolute;inset:0 0 auto 0;height:110px;background:${P.abyss}"></div>${text(44, 26, 48, 'Who it is', { color: P.sun })}<div class="type" style="position:absolute;left:44px;top:156px;font:800 84px/1.22 ${DISPLAY};color:${P.abyss};white-space:pre"></div>`,
   });
   gsap.set(sheet, { y: 1600, z: 60, rotationX: 40 });
   go(sheet, s[4] - 0.2, { y: 190, rotationX: 0 }, 0.6);
@@ -294,7 +291,7 @@ export function film(root, { episode }) {
   const text2 = group([s[6] - 0.3, s[7] + 0.4]);
   slab(text2, 560, 260, 30, P.foam, {
     side: P.shallow,
-    front: `<div style="position:absolute;inset:0 0 auto 0;height:76px;background:${P.abyss}"></div>${text(28, 16, 38, 'Who you are', { color: P.sun })}${text(28, 104, 54, 'A developer.<br>Direct, calm.')}`,
+    front: `<div style="position:absolute;inset:0 0 auto 0;height:76px;background:${P.abyss}"></div>${text(28, 16, 38, 'Who it is', { color: P.sun })}${text(28, 104, 54, 'A developer.<br>Direct, calm.')}`,
   });
   gsap.set(text2, { x: 1300, y: 20, z: 90 });
   const turns = cue(6, 'developer');
@@ -328,9 +325,9 @@ export function film(root, { episode }) {
   go(list, s[7] - 0.2, { y: 85, rotationX: 0 }, 0.65);
   go(list, s[8] - 0.45, { y: 1700 }, 0.4, 'power2.in');
   const THINGS = [
-    ['Who you are', 'The cat is the boss.', cue(7, 'who')],
-    ['How you talk', 'Funny. One short sentence.', cue(7, 'how')],
-    ['What you know', 'Our films are made with AI.', cue(7, 'what')],
+    ['Who it is', 'The cat is the boss.', cue(7, 'who it')],
+    ['How it talks', 'Funny. One short sentence.', cue(7, 'how it')],
+    ['What it knows', 'Our films are made with AI.', cue(7, 'what it')],
   ] as const;
   THINGS.forEach(([what, like, t], i) => {
     const y = -245 + i * 245;

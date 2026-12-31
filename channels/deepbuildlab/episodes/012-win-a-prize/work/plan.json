@@ -1,17 +1,17 @@
 {
   "id": "012",
-  "title": "One Click On A Website. Our Bot Posted It.",
+  "title": "This Button Posts In Your Name.",
   "slug": "win-a-prize",
   "sourceScript": "episodes/012-win-a-prize/script.md",
   "script": "episodes/012-win-a-prize/spoken.md",
-  "targetDuration": 31.2,
+  "targetDuration": 34.7,
   "shots": [
     {
       "id": "01",
-      "beat": "One click our bot posted it",
-      "scriptLine": "Win a prize? One click, and our bot posts an insult in our name.",
+      "beat": "Win a prize? You posted this",
+      "scriptLine": "This button says: win a prize. But it posts an insult in your name.",
       "keywords": [
-        "click"
+        "insult"
       ],
       "source": "scene",
       "scene": {
@@ -31,11 +31,10 @@
             }
           ],
           "lines": [
-            "One click",
-            "our bot posted it"
+            "Win a prize?",
+            "You posted this"
           ],
           "highlightIndex": 1,
-          "source": "Our own test, fake platform",
           "opening": true
         }
       },
@@ -44,10 +43,10 @@
     },
     {
       "id": "02",
-      "beat": "Runs only on our computer",
-      "scriptLine": "But the bot runs only on our computer. Nobody outside can reach it.",
+      "beat": "Your AI helper writes for you",
+      "scriptLine": "How? Say you have a little AI helper. It writes comments for you.",
       "keywords": [
-        "computer"
+        "helper"
       ],
       "source": "scene",
       "scene": {
@@ -67,19 +66,53 @@
             }
           ],
           "lines": [
-            "Runs only on",
-            "our computer"
+            "Your AI helper",
+            "writes for you"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.2
+      "durationHint": 4
     },
     {
       "id": "03",
-      "beat": "Your browser is inside",
-      "scriptLine": "Except your browser. It's already inside.",
+      "beat": "Strangers can't get in",
+      "scriptLine": "It lives only on your computer. Strangers can't get in.",
+      "keywords": [
+        "Strangers"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Strangers",
+            "can't get in"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "04",
+      "beat": "Your browser is inside too",
+      "scriptLine": "But your browser is in there too.",
       "keywords": [
         "browser"
       ],
@@ -102,7 +135,7 @@
           ],
           "lines": [
             "Your browser",
-            "is inside"
+            "is inside too"
           ],
           "highlightIndex": 1
         }
@@ -111,11 +144,11 @@
       "durationHint": 2.4
     },
     {
-      "id": "04",
-      "beat": "The bot thought it was us",
-      "scriptLine": "Any website you open can send our bot a form. The bot thought it was us.",
+      "id": "05",
+      "beat": "A fake note from \"you\"",
+      "scriptLine": "So a bad website can slip your helper a note. And the helper thinks: that came from you.",
       "keywords": [
-        "form"
+        "note"
       ],
       "source": "scene",
       "scene": {
@@ -135,56 +168,21 @@
             }
           ],
           "lines": [
-            "The bot thought",
-            "it was us"
+            "A fake note",
+            "from \"you\""
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.8
-    },
-    {
-      "id": "05",
-      "beat": "Even without a click",
-      "scriptLine": "We tried it from a public page. It worked. Even without a click.",
-      "keywords": [
-        "worked"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "Even without",
-            "a click"
-          ],
-          "highlightIndex": 1,
-          "source": "Chrome 159, fake platform"
-        }
-      },
-      "motion": "static",
-      "durationHint": 4.2
+      "durationHint": 5.4
     },
     {
       "id": "06",
-      "beat": "The browser signs it",
-      "scriptLine": "The fix: the browser writes the sender on every form. A website can't fake it.",
+      "beat": "We tried it. It worked.",
+      "scriptLine": "We tried it on our own bot. One click, and it posted.",
       "keywords": [
-        "sender"
+        "tried"
       ],
       "source": "scene",
       "scene": {
@@ -204,21 +202,56 @@
             }
           ],
           "lines": [
-            "The browser",
-            "signs it"
+            "We tried it.",
+            "It worked."
+          ],
+          "highlightIndex": 1,
+          "source": "Our own test, fake account"
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "07",
+      "beat": "The fix: ask who sent this?",
+      "scriptLine": "The fix: before it posts, the helper asks who sent the note.",
+      "keywords": [
+        "fix"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The fix: ask",
+            "who sent this?"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4.6
+      "durationHint": 4
     },
     {
-      "id": "07",
-      "beat": "Not our page? Refused",
-      "scriptLine": "Not from our page? Refused.",
+      "id": "08",
+      "beat": "Not you? Then no.",
+      "scriptLine": "Not you? Then no.",
       "keywords": [
-        "Refused"
+        "no"
       ],
       "source": "scene",
       "scene": {
@@ -238,22 +271,21 @@
             }
           ],
           "lines": [
-            "Not our page?",
-            "Refused"
+            "Not you?",
+            "Then no."
           ],
-          "highlightIndex": 1,
-          "source": "Real code: comment_agent/web.py"
+          "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.2
+      "durationHint": 2
     },
     {
-      "id": "08",
+      "id": "09",
       "beat": "The rule to copy",
-      "scriptLine": "The rule: local is not private. Check who sent it.",
+      "scriptLine": "The rule: only on your computer doesn't mean safe. Always check who is asking.",
       "keywords": [
-        "private"
+        "rule"
       ],
       "source": "scene",
       "scene": {
@@ -280,14 +312,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 3.6
+      "durationHint": 4.8
     },
     {
-      "id": "09",
-      "beat": "One click our bot posted it",
-      "scriptLine": "Still want to",
+      "id": "10",
+      "beat": "Win a prize? You posted this",
+      "scriptLine": "Because",
       "keywords": [
-        "want"
+        "Because"
       ],
       "source": "scene",
       "scene": {
@@ -307,14 +339,14 @@
             }
           ],
           "lines": [
-            "One click",
-            "our bot posted it"
+            "Win a prize?",
+            "You posted this"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 0.8
+      "durationHint": 0.7
     }
   ],
   "audio": {

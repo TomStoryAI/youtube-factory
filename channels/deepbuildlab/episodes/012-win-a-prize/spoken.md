@@ -1,13 +1,14 @@
-# One Click On A Website. Our Bot Posted It. — Spoken Script
+# This Button Posts In Your Name. — Spoken Script
 
 <!-- One line per shot. No stage directions, no speaker labels. -->
 
-Win a prize? One click, and our bot posts an insult in our name.
-But the bot runs only on our computer. Nobody outside can reach it.
-Except your browser. It's already inside.
-Any website you open can send our bot a form. The bot thought it was us.
-We tried it from a public page. It worked. Even without a click.
-The fix: the browser writes the sender on every form. A website can't fake it.
-Not from our page? Refused.
-The rule: local is not private. Check who sent it.
-Still want to
+This button says: win a prize. But it posts an insult in your name.
+How? Say you have a little AI helper. It writes comments for you.
+It lives only on your computer. Strangers can't get in.
+But your browser is in there too.
+So a bad website can slip your helper a note. And the helper thinks: that came from you.
+We tried it on our own bot. One click, and it posted.
+The fix: before it posts, the helper asks who sent the note.
+Not you? Then no.
+The rule: only on your computer doesn't mean safe. Always check who is asking.
+Because

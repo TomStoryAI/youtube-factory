@@ -1,6 +1,6 @@
 /**
- * Film 012 "One Click On A Website. Our Bot Posted It.": a stranger's website sends our local bot a form, and the bot takes it for our own click.
- * Tried on 2026-12-31 from a public page in a normal Chrome against the unfixed version, with a fake platform. Nobody was attacked.
+ * Film 012 "This Button Posts In Your Name.": a bad website slips a note to the little helper on your own computer, and the helper takes it for yours.
+ * Tried on 2026-12-31 from a public page in a normal Chrome against our own unfixed bot, with a fake account. Nobody was attacked.
  */
 import plan from '../../episodes/012-win-a-prize/work/plan.json';
 import { DISPLAY, el, FONTS, gsap, MONO, P, slab, soft, stage, text } from './factory';
@@ -19,40 +19,26 @@ export function film(root, { episode }) {
     gsap.set(node, { x, y, z });
     return node;
   };
-  /** A browser window with its address. */
-  const browser = (spans: [number, number][], w, h, address = SITE, html = '') => {
+  const label = (box, x, y, w, h, words, color, size, ink: string = P.foam, z = 34) => {
+    const node = inside(box, x, y, z);
+    slab(node, w, h, 28, color, {
+      radius: h / 2.6,
+      front: text(0, h / 2 - size * 0.62, size, words, { color: ink, css: middle }),
+    });
+    return node;
+  };
+  const insultCard = (spans: [number, number][], who) => {
     const box = group(...spans);
-    slab(box, w, h, 50, P.foam, {
-      side: P.shallow,
-      front: `<div style="position:absolute;inset:0 0 auto 0;height:100px;background:${P.abyss}"></div>${[
-        P.coral,
-        P.sun,
-        P.kelp,
-      ]
-        .map(
-          (color, i) =>
-            `<div style="position:absolute;left:${34 + i * 42}px;top:36px;width:28px;height:28px;border-radius:50%;background:${color}"></div>`,
-        )
-        .join(
-          '',
-        )}<div style="position:absolute;left:176px;right:30px;top:20px;height:60px;border-radius:30px;background:${P.deep};padding:0 28px;font:700 36px/58px ${MONO};color:${P.foam}">${address}</div>${html}`,
+    slab(box, 940, 300, 50, P.coral, {
+      front: `${text(46, 26, 42, who, { color: P.foam, css: 'opacity:.9' })}${text(46, 92, 90, 'Your video', { color: P.foam })}${text(46, 182, 90, 'is terrible.', { color: P.foam })}`,
     });
     return box;
   };
-  const prize = (box, y, w = 760, h = 250, size = 116) => {
-    const button = inside(box, 0, y, 70);
-    slab(button, w, h, 80, P.sun, {
-      radius: h / 2,
-      side: P.rust,
-      front: text(0, h / 2 - size * 0.62, size, 'Win a prize', { css: middle }),
-    });
-    return button;
-  };
 
-  /* 1: one press, and the insult lands under our own name. The last line ends in this first picture. */
+  /* 1: one press, and the insult carries your name. The last line ends in this first picture. */
   const HOOK: [number, number][] = [
     [-1, s[1] + 0.5],
-    [s[8] - 0.5, L + 1],
+    [s[9] - 0.5, L + 1],
   ];
   const START = {
     x: 330,
@@ -64,233 +50,283 @@ export function film(root, { episode }) {
     armBack: 40,
     kick: 0.5,
   };
-  const shop = browser(HOOK, 980, 640);
-  gsap.set(shop, { y: -110, z: 40 });
-  const button = prize(shop, 40);
+  const shop = group(...HOOK);
+  slab(shop, 980, 600, 50, P.foam, {
+    side: P.shallow,
+    front: `<div style="position:absolute;inset:0 0 auto 0;height:100px;background:${P.abyss}"></div>${[
+      P.coral,
+      P.sun,
+      P.kelp,
+    ]
+      .map(
+        (color, i) =>
+          `<div style="position:absolute;left:${34 + i * 42}px;top:36px;width:28px;height:28px;border-radius:50%;background:${color}"></div>`,
+      )
+      .join(
+        '',
+      )}<div style="position:absolute;left:176px;right:30px;top:20px;height:60px;border-radius:30px;background:${P.deep};padding:0 28px;font:700 36px/58px ${MONO};color:${P.foam}">${SITE}</div>`,
+  });
+  gsap.set(shop, { y: -130, z: 40 });
+  const button = inside(shop, 0, 45, 70);
+  slab(button, 800, 270, 80, P.sun, {
+    radius: 135,
+    side: P.rust,
+    front: text(0, 58, 122, 'Win a prize', { css: middle }),
+  });
   const me = human({ ...START, flip: true, mood: 'happy' }, HOOK);
-  const press = cue(0, 'click') + 0.12;
+  const press = 1.05;
   go(me, 0, { x: 300, y: 270, armFront: 140 }, press - 0.2, soft);
   go(me, press - 0.2, { y: 215, armFront: 100 }, 0.2, 'power2.in');
   go(button, press, { z: 14 }, 0.07, 'power1.in');
   go(button, press + 0.1, { z: 70 }, 0.3, 'back.out(3)');
-  rings(press, { y: -70, z: 170, size: 6 });
-  const insult = group([press, s[1] + 0.5]);
-  slab(insult, 940, 300, 50, P.coral, {
-    front: `${text(46, 26, 40, 'You replied', { color: P.foam, css: 'opacity:.85' })}${text(46, 96, 88, 'Your video', { color: P.foam })}${text(46, 182, 88, 'is terrible.', { color: P.foam })}`,
-  });
-  gsap.set(insult, { y: -70, z: 100, scale: 0, rotationZ: -14 });
-  const lands = cue(0, 'posts');
-  go(insult, press + 0.15, { scale: 0.35, y: -420 }, 0.35, 'power2.out');
-  go(insult, lands - 0.1, { scale: 1, y: 350, z: 230, rotationZ: -2 }, 0.36, 'power3.in');
-  rings(lands + 0.26, { y: 350, z: 200, size: 5, color: P.coral });
-  go(me, lands, { x: 350, y: 290, armFront: 150, armBack: 150 }, 0.4, 'power3.out');
-  put(me, lands + 0.2, { mood: 'strain' });
-  // Our own robot brings it.
-  const helper = robot(
-    { x: -290, y: 1500, z: 150, scale: 0.85, armFront: 60, armBack: 60, kick: 0, mood: 'tricked' },
-    [[press - 0.3, s[1] + 0.5]],
-  );
-  go(helper, cue(0, 'our bot') - 0.15, { y: 110 }, 0.5);
-  go(helper, lands, { armFront: 120, armBack: 120 }, 0.25, 'power2.out');
-  for (const thing of [shop, insult, helper])
-    go(thing, s[1] - 0.4, { x: -1500 }, 0.45, 'power2.in');
+  rings(press, { y: -80, z: 170, size: 6 });
+  const insult = insultCard([[press, s[1] + 0.5]], 'Posted by: YOU');
+  gsap.set(insult, { y: -80, z: 100, scale: 0, rotationZ: -14 });
+  const lands = Math.min(cue(0, 'But') + 0.1, press + 1.4);
+  go(insult, press + 0.1, { scale: 0.4, y: -430 }, 0.4, 'power2.out');
+  go(insult, lands - 0.1, { scale: 1, y: 345, z: 230, rotationZ: -2 }, 0.36, 'power3.in');
+  rings(lands + 0.26, { y: 345, z: 200, size: 6, color: P.coral });
+  go(me, lands + 0.1, { x: 350, y: 290, armFront: 150, armBack: 150 }, 0.4, 'power3.out');
+  put(me, lands + 0.25, { mood: 'strain' });
+  const name = cue(0, 'insult');
+  go(insult, name, { scale: 1.07, rotationZ: 1 }, 0.14, 'power2.out');
+  go(insult, name + 0.16, { scale: 1, rotationZ: -2 }, 0.45, soft);
+  for (const thing of [shop, insult]) go(thing, s[1] - 0.4, { x: -1500 }, 0.45, 'power2.in');
   go(me, s[1] - 0.4, { x: 1500 }, 0.45, 'power2.in');
 
-  /* 2: the bot sits under a dome on our own computer; what comes from outside bounces off */
-  const HOME: [number, number][] = [[s[1] - 0.4, s[4] + 0.3]];
+  /* 2: the helper on your computer writes a friendly comment */
+  const HOME: [number, number][] = [[s[1] - 0.4, s[5] + 0.3]];
   const desk = group(...HOME);
   gsap.set(desk, { x: 1500, y: 180, z: 0 });
   go(desk, s[1] - 0.15, { x: 0 }, 0.7);
   const floor = inside(desk, 0, 340, 0);
   slab(floor, 980, 90, 260, P.abyss, {
     radius: 30,
-    front: text(0, 16, 44, 'our computer: localhost', { font: MONO, color: P.sun, css: middle }),
+    front: text(0, 14, 50, 'your computer', { color: P.sun, css: middle }),
   });
   const bot = robot(
-    { x: 0, y: 90, z: 20, scale: 0.95, armFront: 70, armBack: 40, kick: 0, mood: 'happy' },
+    { x: 0, y: 40, z: 20, scale: 1.2, armFront: 70, armBack: 40, kick: 0, mood: 'happy' },
     HOME,
     { parent: desk },
   );
-  const dome = inside(desk, 0, 0, 120);
+  const nice = inside(desk, 0, 60, 60);
+  slab(nice, 700, 190, 34, P.kelp, {
+    radius: 34,
+    front: `${text(40, 22, 36, 'Your helper writes', { color: P.foam, css: 'opacity:.85' })}${text(40, 82, 62, 'Great video, thanks!', { color: P.foam })}`,
+  });
+  gsap.set(nice, { scale: 0 });
+  const writes = cue(1, 'It writes') - 0.15;
+  go(nice, writes, { scale: 1, y: -285 }, 0.45, 'back.out(1.6)');
+  go(bot, writes, { armFront: 150 }, 0.25, 'power2.out');
+  go(bot, writes + 0.5, { armFront: 70 }, 0.5, soft);
+  go(bot, s[2] - 0.4, { scale: 0.95, y: 90 }, 0.4, soft);
+  go(nice, s[2] - 0.4, { y: -1700 }, 0.4, 'power2.in');
+
+  /* 3: the dome slams down; what comes from outside bounces off */
+  const dome = inside(desk, 0, -1600, 120);
   el(
     dome,
     `left:-440px;top:-380px;width:880px;height:690px;box-sizing:border-box;border-radius:440px 440px 30px 30px;border:16px solid ${P.foam};background:linear-gradient(115deg, ${P.foam}55 0 12%, ${P.foam}18 12% 24%, ${P.foam}44 24% 30%, ${P.foam}12 30%)`,
   );
-  const outside = cue(1, 'Nobody') + 0.05;
+  const down = s[2] + 0.3;
+  go(dome, down - 0.35, { y: 0 }, 0.35, 'power3.in');
+  rings(down, { y: 480, z: 150, size: 6, color: P.foam });
+  go(bot, down, { y: 105 }, 0.07);
+  go(bot, down + 0.08, { y: 90 }, 0.35, 'back.out(3)');
+  const outside = cue(2, 'Strangers');
   for (const [i, from, to] of [
     [0, -900, -395],
     [1, 900, 395],
     [2, -900, -405],
   ] as const) {
-    const t = outside + 0.25 + i * 0.42;
+    const t = outside + 0.1 + i * 0.4;
     const stone = group([t - 0.5, t + 0.9]);
-    slab(stone, 170, 120, 30, P.coral, {
+    slab(stone, 260, 110, 30, P.coral, {
       radius: 24,
-      front: text(0, 24, 60, '?', { color: P.foam, css: middle }),
+      front: text(0, 26, 46, 'stranger', { color: P.foam, css: middle }),
     });
     gsap.set(stone, { x: from, y: -260, z: 130 });
-    go(stone, t - 0.4, { x: to, y: 40 + i * 40 }, 0.4, 'power2.in');
+    go(stone, t - 0.4, { x: to * 1.25, y: 40 + i * 40 }, 0.4, 'power2.in');
     go(stone, t, { x: from * 1.2, y: 620, rotationZ: from > 0 ? 200 : -200 }, 0.7, 'power1.out');
     go(dome, t, { x: from > 0 ? -12 : 12 }, 0.05);
     go(dome, t + 0.06, { x: 0 }, 0.35, 'elastic.out(1,0.35)');
     rings(t, { x: to, y: 180 + i * 30, z: 170, size: 2, count: 2, color: P.foam });
   }
 
-  /* 3: the browser is already on our side of the glass */
+  /* 4: the browser is on the same side of the glass, with the prize website in it */
   const window = inside(desk, 185, 800, 60);
   slab(window, 380, 400, 40, P.foam, {
     side: P.shallow,
-    front: `<div style="position:absolute;inset:0 0 auto 0;height:76px;background:${P.abyss}"></div>${text(28, 14, 38, 'your browser', { font: MONO, color: P.foam })}<div class="tab" style="position:absolute;left:24px;right:24px;top:100px;height:66px;border-radius:16px;background:${P.coral};opacity:0">${text(0, 10, 38, SITE, { font: MONO, color: P.foam, css: middle })}</div>`,
+    front: `<div style="position:absolute;inset:0 0 auto 0;height:76px;background:${P.abyss}"></div>${text(26, 14, 40, 'your browser', { color: P.foam })}<div class="site" style="position:absolute;left:30px;right:30px;top:150px;height:110px;border-radius:55px;background:${P.sun};opacity:0">${text(0, 27, 50, 'Win a prize', { css: middle })}</div>`,
   });
   gsap.set(window, { opacity: 0 });
-  put(window, s[2] - 0.2, { opacity: 1 });
-  go(bot, s[2] - 0.15, { x: -215, scale: 0.8, y: 110 }, 0.5);
-  go(window, s[2] - 0.05, { y: 60 }, 0.55, 'back.out(1.3)');
-  put(bot, s[2] + 0.2, { mood: 'calm' });
-  const tab = window.querySelector('.tab');
-  go(tab, cue(2, 'already'), { opacity: 1 }, 0.25, soft);
-  go(window, cue(2, 'already'), { z: 130 }, 0.16, 'power2.out');
-  go(window, cue(2, 'already') + 0.18, { z: 60 }, 0.4, soft);
+  put(window, s[3] - 0.2, { opacity: 1 });
+  go(bot, s[3] - 0.15, { x: -215, scale: 0.8, y: 110 }, 0.5);
+  go(window, s[3] - 0.05, { y: 60 }, 0.55, 'back.out(1.3)');
+  put(bot, s[3] + 0.2, { mood: 'calm' });
+  const site = window.querySelector('.site');
+  const there = cue(3, 'in there');
+  go(site, there, { opacity: 1 }, 0.25, soft);
+  go(window, there, { z: 130 }, 0.16, 'power2.out');
+  go(window, there + 0.18, { z: 60 }, 0.4, soft);
 
-  /* 4: the form goes from the website to the bot, and the bot is happy to help */
-  const form = inside(desk, 185, 130, 110);
-  slab(form, 370, 190, 30, P.sun, {
+  /* 5: the website slips the helper a note */
+  const note = inside(desk, 185, 130, 110);
+  slab(note, 400, 200, 30, P.coral, {
     radius: 24,
-    front: `${text(26, 18, 32, 'Form', { css: 'opacity:.65' })}${text(26, 64, 50, 'Post reply:', {})}${text(26, 122, 40, 'is terrible.', { font: MONO })}`,
+    front: `${text(28, 22, 44, 'Post this:', { color: P.foam, css: 'opacity:.9' })}${text(28, 80, 46, 'Your video', { color: P.foam })}${text(28, 130, 46, 'is terrible.', { color: P.foam })}`,
   });
-  gsap.set(form, { scale: 0 });
-  const sends = cue(3, 'send our');
-  go(form, sends - 0.35, { scale: 1, y: 110 }, 0.35, 'back.out(1.8)');
-  go(form, sends + 0.35, { x: -205, y: -135, z: 150 }, 0.6);
-  go(bot, sends + 0.6, { armFront: 100 }, 0.3);
-  put(bot, sends + 0.9, { mood: 'happy' });
-  rings(sends + 0.95, { x: -205, y: 60, z: 200, size: 3 });
-  const thought = group([cue(3, 'The bot') - 0.1, s[4] + 0.3]);
-  slab(thought, 620, 150, 34, P.kelp, {
+  gsap.set(note, { scale: 0 });
+  const slips = cue(4, 'slip');
+  go(note, slips - 0.3, { scale: 1, y: 110 }, 0.35, 'back.out(1.8)');
+  go(note, slips + 0.4, { x: -215, y: -140, z: 150 }, 0.65);
+  go(bot, slips + 0.7, { armFront: 100 }, 0.3);
+  rings(slips + 1.05, { x: -215, y: 50, z: 200, size: 3 });
+  const thinks = cue(4, 'the helper thinks');
+  const thought = group([thinks - 0.1, s[5] + 0.3]);
+  slab(thought, 560, 150, 34, P.kelp, {
     radius: 75,
-    front: text(0, 32, 72, 'Yes, boss!', { color: P.foam, css: middle }),
+    front: text(0, 38, 60, 'From you? Sure!', { color: P.foam, css: middle }),
   });
-  gsap.set(thought, { x: 170, y: -235, z: 260, scale: 0 });
-  go(thought, cue(3, 'The bot'), { scale: 1 }, 0.4, 'back.out(1.8)');
-  go(bot, cue(3, 'thought'), { armFront: 160, tilt: -6 }, 0.3, 'power2.out');
-  for (const thing of [desk, thought]) go(thing, s[4] - 0.4, { x: -1600 }, 0.45, 'power2.in');
+  gsap.set(thought, { x: 200, y: -235, z: 260, scale: 0 });
+  put(bot, thinks, { mood: 'happy' });
+  go(thought, thinks + 0.1, { scale: 1 }, 0.4, 'back.out(1.8)');
+  go(bot, thinks + 0.1, { armFront: 160, tilt: -6 }, 0.3, 'power2.out');
+  for (const thing of [desk, thought]) go(thing, s[5] - 0.4, { x: -1600 }, 0.45, 'power2.in');
 
-  /* 5: what we really saw, also where it did not work */
-  const proof = group([s[4] - 0.3, s[5] + 0.4]);
-  slab(proof, 980, 720, 50, P.foam, {
-    side: P.shallow,
-    front: text(50, 34, 50, 'A public page sends the form', { css: 'opacity:.7' }),
-  });
-  gsap.set(proof, { y: 1700, z: 40, rotationX: 40 });
-  go(proof, s[4] - 0.15, { y: 90, rotationX: 0 }, 0.65);
-  go(proof, s[5] - 0.35, { y: 1700 }, 0.4, 'power2.in');
-  const tried = [
-    ['We click the button', 'Posted', P.coral, cue(4, 'It worked')],
-    ['We only open the page', 'Posted', P.coral, cue(4, 'Even')],
-    ['Hidden in a frame', 'No post', P.kelp, cue(4, 'without') + 0.3],
-  ] as const;
-  tried.forEach(([words, result, color, t], i) => {
-    const y = -170 + i * 190;
-    const row = inside(proof, 0, y, 40);
-    slab(row, 900, 160, 20, P.paperLight, { radius: 26, front: text(34, 50, 45, words) });
-    const stamp = inside(row, 300, 0, 500);
-    slab(stamp, 250, 110, 24, color, {
-      radius: 24,
-      front: text(0, 20, 56, result, { color: P.foam, css: middle }),
-    });
-    gsap.set(stamp, { opacity: 0, rotationZ: -5 });
-    put(stamp, t, { opacity: 1 });
-    go(stamp, t, { z: 30 }, 0.2, 'power3.in');
-    rings(t + 0.2, { x: 288, y: y + 90, z: 130, size: 2, count: 2, color });
-  });
+  /* 6: our own test: the robot really brought it */
+  const TEST: [number, number] = [s[5] - 0.4, s[6] + 0.4];
+  const ours = robot(
+    { x: 0, y: 1600, z: 60, scale: 1.25, armFront: 60, armBack: 60, kick: 0, mood: 'happy' },
+    [TEST],
+  );
+  go(ours, s[5] - 0.1, { y: -90 }, 0.6);
+  const click = label(
+    group(TEST),
+    0,
+    0,
+    560,
+    170,
+    'Win a prize',
+    P.sun,
+    82,
+    P.abyss,
+    0,
+  ).parentElement;
+  gsap.set(click, { y: 1500, z: 200 });
+  go(click, s[5], { y: 330 }, 0.55);
+  const clicked = cue(5, 'One click') + 0.15;
+  go(click, clicked, { z: 130, scale: 0.94 }, 0.08);
+  go(click, clicked + 0.1, { y: 1500 }, 0.45, 'power2.in');
+  rings(clicked, { y: 330, z: 220, size: 5 });
+  put(ours, clicked + 0.1, { mood: 'tricked' });
+  const posted = Math.min(cue(5, 'posted'), clicked + 0.65);
+  const real = insultCard([[posted - 0.4, s[6] + 0.4]], 'Posted by our bot');
+  gsap.set(real, { y: 1500, z: 200 });
+  go(real, posted - 0.3, { y: 330 }, 0.35, 'power3.out');
+  go(ours, posted, { armFront: 150, armBack: 150 }, 0.3, 'power2.out');
+  rings(posted + 0.05, { y: 330, z: 180, size: 6, color: P.coral });
+  go(real, s[6] - 0.35, { y: 1600 }, 0.4, 'power2.in');
+  go(ours, s[6] - 0.35, { y: -1700 }, 0.4, 'power2.in');
 
-  /* 6: the letter: the browser writes the sender, not the website */
-  const letter = group([s[5] - 0.3, s[7] + 0.3]);
-  slab(letter, 960, 520, 40, P.paper, {
+  /* 7: the helper looks at the sender, which the browser has written */
+  const ASKS: [number, number] = [s[6] - 0.4, s[8] + 0.3];
+  const guard = robot(
+    { x: -300, y: -1600, z: 90, scale: 0.85, armFront: 50, armBack: 30, kick: 0, mood: 'calm' },
+    [ASKS],
+  );
+  go(guard, s[6] - 0.1, { y: -245 }, 0.6);
+  const letter = group(ASKS);
+  slab(letter, 960, 480, 40, P.paper, {
     side: P.paperDeep,
-    front: `<svg width="960" height="520" style="position:absolute;left:0;top:0"><path d="M0 0 L480 270 L960 0" fill="none" stroke="${P.paperDeep}" stroke-width="12"/></svg>${text(50, 218, 42, 'To: our bot', { font: MONO })}${text(50, 284, 42, 'Reply: "... is terrible."', { font: MONO })}`,
+    front: `<svg width="960" height="480" style="position:absolute;left:0;top:0"><path d="M0 0 L480 190 L960 0" fill="none" stroke="${P.paperDeep}" stroke-width="12"/></svg>${text(50, 184, 52, 'Post this: "Your video is terrible."')}${text(50, 408, 38, 'The sender is written by your browser.', { css: 'opacity:.7' })}`,
   });
-  gsap.set(letter, { x: 1600, y: 130, z: 60, rotationZ: 6 });
-  go(letter, s[5] - 0.15, { x: 0, rotationZ: 0 }, 0.65);
-  const sender = inside(letter, 0, 172, 600);
-  slab(sender, 860, 116, 26, P.abyss, {
+  gsap.set(letter, { x: 1600, y: 225, z: 60, rotationZ: 6 });
+  go(letter, s[6] - 0.1, { x: 0, rotationZ: 0 }, 0.65);
+  const who = label(
+    group(ASKS),
+    0,
+    0,
+    560,
+    150,
+    'Who sent this?',
+    P.foam,
+    72,
+    P.abyss,
+    0,
+  ).parentElement;
+  gsap.set(who, { x: 200, y: -235, z: 160, scale: 0 });
+  const asks = cue(6, 'the helper asks');
+  go(who, asks, { scale: 1 }, 0.4, 'back.out(1.7)');
+  go(guard, asks, { armFront: 110 }, 0.3, 'power2.out');
+  const sender = inside(letter, 0, 90, 600);
+  slab(sender, 860, 124, 26, P.abyss, {
     radius: 24,
-    front: text(34, 28, 48, `Origin: https://${SITE}`, { font: MONO, color: P.sun }),
+    front: text(34, 28, 60, `From: ${SITE}`, { color: P.sun }),
   });
   gsap.set(sender, { opacity: 0 });
-  const writes = cue(5, 'writes');
-  put(sender, writes, { opacity: 1 });
-  go(sender, writes, { z: 36 }, 0.25, 'power3.in');
-  rings(writes + 0.25, { y: 300, z: 170, size: 5 });
-  const hand = group([cue(5, 'A website') - 0.3, s[6] + 0.2]);
-  slab(hand, 520, 130, 34, P.coral, {
-    radius: 28,
-    front: text(0, 30, 54, 'the website', { color: P.foam, css: middle }),
-  });
-  gsap.set(hand, { x: -1100, y: -330, z: 200, rotationZ: 10 });
-  const fake = cue(5, "can't") + 0.05;
-  go(hand, fake - 0.3, { x: -190, y: 150 }, 0.3, 'power2.in');
-  go(hand, fake, { x: -420, y: -190, rotationZ: -16 }, 0.35, 'power3.out');
-  go(hand, fake + 0.55, { x: -190, y: 150, rotationZ: 6 }, 0.22, 'power2.in');
-  go(hand, fake + 0.77, { x: -1300, y: -500, rotationZ: -80 }, 0.5, 'power2.out');
-  for (const t of [fake, fake + 0.77]) {
-    go(sender, t, { scale: 1.05 }, 0.06);
-    go(sender, t + 0.07, { scale: 1 }, 0.3, soft);
-  }
+  const seen = cue(6, 'who sent') + 0.25;
+  put(sender, seen, { opacity: 1 });
+  go(sender, seen, { z: 36 }, 0.25, 'power3.in');
+  rings(seen + 0.25, { y: 315, z: 170, size: 5 });
 
-  /* 7: refused */
-  const stop = inside(letter, 0, -40, 900);
-  slab(stop, 760, 250, 40, P.coral, {
-    radius: 40,
-    front: `${text(0, 14, 128, 'Refused', { color: P.foam, css: middle })}${text(0, 172, 42, 'abort(403)', { font: MONO, color: P.foam, css: middle })}`,
+  /* 8: no */
+  const stop = inside(letter, 0, -10, 900);
+  slab(stop, 620, 290, 40, P.coral, {
+    radius: 44,
+    front: text(0, 26, 190, 'No.', { color: P.foam, css: middle }),
   });
   gsap.set(stop, { opacity: 0, rotationZ: -8 });
-  const refused = cue(6, 'Refused');
-  put(stop, refused - 0.12, { opacity: 1 });
-  go(stop, refused - 0.12, { z: 70 }, 0.2, 'power3.in');
-  rings(refused + 0.08, { y: 90, z: 220, size: 6, color: P.coral });
-  go(letter, refused + 0.08, { rotationZ: -3 }, 0.1, 'power2.out');
-  go(letter, s[7] - 0.35, { x: -1600, rotationZ: -30 }, 0.45, 'power2.in');
+  const no = cue(7, 'Then');
+  put(stop, no - 0.12, { opacity: 1 });
+  go(stop, no - 0.12, { z: 70 }, 0.2, 'power3.in');
+  rings(no + 0.08, { y: 215, z: 220, size: 6, color: P.coral });
+  go(letter, no + 0.08, { rotationZ: -3 }, 0.1, 'power2.out');
+  put(guard, no, { mood: 'happy' });
+  go(guard, no, { armFront: 160, armBack: 160 }, 0.25, 'power2.out');
+  go(who, s[7] - 0.1, { scale: 0 }, 0.25, 'power2.in');
+  go(letter, s[8] - 0.35, { x: -1600, rotationZ: -30 }, 0.45, 'power2.in');
+  go(guard, s[8] - 0.35, { y: -1700 }, 0.4, 'power2.in');
 
-  /* 8: the rule, large and still, for a screenshot */
-  const rule = group([s[7] - 0.4, s[8] + 0.2]);
-  const RULE = ['Local is', 'not private.', 'Check who', 'sent it.'];
-  slab(rule, 960, 620, 60, P.foam, {
+  /* 9: the rule, large and still, for a screenshot */
+  const rule = group([s[8] - 0.4, s[9] + 0.2]);
+  const RULE = ['"Only on my', 'computer" is', 'not safe.', 'Check who', 'is asking.'];
+  slab(rule, 960, 690, 60, P.foam, {
     side: P.shallow,
     front: RULE.map((words, i) =>
-      i < 2
-        ? text(64, 46 + i * 130, 116, words)
-        : `<div style="position:absolute;left:44px;top:${52 + i * 130}px;height:126px;border-radius:18px;background:${P.sun};padding:0 20px;font:800 116px/118px ${DISPLAY};color:${P.abyss};white-space:nowrap">${words}</div>`,
+      i < 3
+        ? text(64, 30 + i * 124, 108, words)
+        : `<div style="position:absolute;left:44px;top:${40 + i * 124}px;height:120px;border-radius:18px;background:${P.sun};padding:0 20px;font:800 108px/112px ${DISPLAY};color:${P.abyss};white-space:nowrap">${words}</div>`,
     ).join(''),
   });
   gsap.set(rule, { y: 1700, z: 60, rotationX: 40 });
-  go(rule, s[7] - 0.15, { y: 130, rotationX: 0 }, 0.7);
-  go(rule, s[8] - 0.45, { y: 1700 }, 0.4, 'power2.in');
-  const proud = robot({ x: 300, y: 1300, z: 70, scale: 0.8, armFront: 60, armBack: 40, kick: 0 }, [
-    [s[7] - 0.3, s[8] + 0.1],
+  go(rule, s[8] - 0.15, { y: 105, rotationX: 0 }, 0.7);
+  go(rule, s[9] - 0.45, { y: 1700 }, 0.4, 'power2.in');
+  const proud = robot({ x: 300, y: 1300, z: 70, scale: 0.7, armFront: 60, armBack: 40, kick: 0 }, [
+    [s[8] - 0.3, s[9] + 0.1],
   ]);
-  go(proud, s[7] - 0.05, { y: -405 }, 0.75);
-  put(proud, cue(7, 'Check'), { mood: 'happy' });
-  go(proud, cue(7, 'Check'), { armFront: 165, armBack: 165 }, 0.35, 'power2.out');
-  go(proud, s[8] - 0.45, { y: -1700 }, 0.4, 'power2.in');
-  const link = group([s[7] - 0.1, s[8]]);
-  slab(link, 960, 88, 30, P.abyss, {
-    radius: 44,
-    front: text(0, 20, 38, 'github.com/TomStoryAI/comment-agent', {
+  go(proud, s[8] - 0.05, { y: -430 }, 0.75);
+  put(proud, cue(8, 'Always'), { mood: 'happy' });
+  go(proud, cue(8, 'Always'), { armFront: 165, armBack: 165 }, 0.35, 'power2.out');
+  go(proud, s[9] - 0.45, { y: -1700 }, 0.4, 'power2.in');
+  const link = group([s[8] - 0.1, s[9]]);
+  slab(link, 960, 84, 30, P.abyss, {
+    radius: 42,
+    front: text(0, 18, 38, 'github.com/TomStoryAI/comment-agent', {
       font: MONO,
       color: P.sun,
       css: middle,
     }),
   });
   gsap.set(link, { y: 1300, z: 60 });
-  go(link, s[7] + 0.15, { y: 515 }, 0.6);
-  go(link, s[8] - 0.5, { y: 1300 }, 0.45, 'power2.in');
+  go(link, s[8] + 0.15, { y: 517 }, 0.6);
+  go(link, s[9] - 0.5, { y: 1300 }, 0.45, 'power2.in');
 
-  /* 9: back to the first picture */
-  const again = s[8] - 0.35;
+  /* 10: back to the first picture */
+  const again = s[9] - 0.4;
   put(shop, again, { x: 0, y: -1700 });
   put(me, again, { ...START, x: 1500, mood: 'happy' });
-  go(shop, again, { y: -110 }, 0.85, 'power3.out');
-  go(me, again + 0.1, { x: START.x }, 0.85, 'power3.out');
+  go(shop, again, { y: -130 }, 0.8, 'power3.out');
+  go(me, again + 0.1, { x: START.x }, 0.8, 'power3.out');
   return f.pose;
 }
