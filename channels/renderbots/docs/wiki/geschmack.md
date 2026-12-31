@@ -35,6 +35,7 @@ Seine Worte stehen in `content/taste.json`. Sein Geschmack ist kein Beweis für 
 - Dieselbe Katze in jeder Einstellung, aus unserem Modell. Kein Videomodell für sie.
 - Kein Körper sieht gequetscht aus, keine Pfote steckt in einem Ding. Jede Berührung aus der Nähe ansehen und messen.
 - Das erste Bild zeigt Einsatz und Bewegung. Nie unter 20 Sekunden.
+- **Anfang groß und eindeutig:** In 037 wählte er unter drei Clips das T-Rex-Maul direkt hinter dem unbewegten Gesicht. Genau von oben sah man nur Köpfe und Rücken.
 
 ## Ton
 
@@ -49,6 +50,6 @@ Seine Worte stehen in `content/taste.json`. Sein Geschmack ist kein Beweis für 
 
 1. Idee und Rat, dann Modell mit Test, dann Bögen von Standbildern ansehen.
 2. `make.mjs preview`: der ganze Film in 1080p, rund fünf Minuten.
-3. **Ton gleich in zwei bis vier Fassungen** (`compose(…, style)`), alle auf demselben Bild schicken und ihn wählen lassen.
+3. **Ton gleich in zwei bis vier Fassungen** (`compose(…, style)`), alle auf demselben Bild schicken und ihn wählen lassen. Beim Anfang genauso: drei Clips von drei Sekunden.
 4. Erst nach seinem Ja 4K, dann sein Wort mit `npm run senses` eintragen und veröffentlichen.
-5. Den Ton gibt es ohne neues Bild: `make.mjs preview sound` oder `make.mjs sound`.
+5. Den Ton gibt es ohne neues Bild: `make.mjs preview sound` oder `make.mjs sound`. Ändert sich nur ein Stück Bild, dessen `p….h264` (je 2 s in 4K) weglegen und `make.mjs resume`.

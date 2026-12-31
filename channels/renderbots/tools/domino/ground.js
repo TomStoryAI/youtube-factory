@@ -3,9 +3,13 @@ import * as THREE from 'three';
 
 /**
  * size: uniform, metres per unit. globe: uniform, radius of the Earth in units; without it the ground is flat.
+ * shift: metres that the middle of the scene lies along the chain. lane: half the width of the square along it, in GLSL.
  * beyond: GLSL that may change the colour `c`, the roughness `shiny` and the light `lamps` at the place `p` (metres).
  */
-export function makeGround(size, { globe, beyond = '' } = {}) {
+export function makeGround(
+  size,
+  { globe, beyond = '', shift = 0, lane = 'max(.9, p.x*.21+1.4)' } = {},
+) {
   const rings = 54;
   const around = 72;
   const at = [];
@@ -65,8 +69,8 @@ export function makeGround(size, { globe, beyond = '' } = {}) {
       .replace(
         '#include <color_fragment>',
         `#include <color_fragment>
-        { vec2 p = vG*size; shiny=.75; lamps=vec3(0.); vec3 c;
-          float lane = max(.9, p.x*.21+1.4);
+        { vec2 p = vG*size+vec2(${shift.toFixed(1)},0.); shiny=.75; lamps=vec3(0.); vec3 c;
+          float lane = ${lane};
           float deck = step(abs(p.y),1.5)*step(-1.4,p.x)*step(p.x,1.75);
           float grass = fine(p*3.)*.5+fine(p*17.)*.3+fine(p*90.)*.4;
           vec3 green = lin(mix(vec3(.30,.44,.16),vec3(.56,.66,.27),grass));

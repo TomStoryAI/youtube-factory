@@ -104,5 +104,11 @@
     "claim": "A visible number that goes down keeps people until zero, and a twist after zero until the end.",
     "from": "The owner’s chess idea, reworked with the council. A guess.",
     "tests": []
+  },
+  {
+    "id": "giant-and-tiny",
+    "claim": "A giant cat with something tiny beside her or on her in the very first picture keeps more people.",
+    "from": "032 was our best film; 040 keeps the giant, the kitten and the city and changes the question and the story. 041 keeps the giant and the kitten and leaves the city.",
+    "tests": []
   }
 ]

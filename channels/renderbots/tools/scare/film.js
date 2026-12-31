@@ -23,6 +23,8 @@ import {
   up,
 } from './model.mjs';
 
+/** `opening` of show.json: 'jaws' (the owner's choice), 'above' or 'behind'. The film ends where it begins, so the last second belongs to it too. */
+const { opening = 'jaws', times } = await (await fetch('/show.json')).json();
 const s = studio({ fine: 2 });
 const { renderer, scene, sun, dome } = s;
 const HAZE = new THREE.Color('#cfe3f2');
@@ -146,6 +148,25 @@ for (const [id, p] of Object.entries(PLACES)) {
   beasts[id].scale.setScalar(p.size);
   world.add(beasts[id]);
 }
+/** Where everybody is in the first and in the last picture. turn: which way he looks; bow: how far he leans over. */
+const HOOK = {
+  above: {
+    rex: { spot: [0.95, 2.7, -3.6], size: 1.55, turn: -0.12, bow: -0.75, jaw: 1 },
+    dog: { spot: [-1.75, 1.0, -2.1], size: 1.35, turn: 0.2, bow: -0.6, jaw: 1 },
+    shark: { spot: [1.95, 0.6, -2.0], size: 1.2, turn: -0.2, bow: -0.55, jaw: 1 },
+    giant: { spot: [-0.9, 1.2, -7.4], size: 2.0, turn: 0.05, bow: -0.8, jaw: 1 },
+    shot: { from: [0, 11.2, 6.6], look: [0, 1.0, -1.75], fov: 43 },
+    gaze: 0.75,
+  },
+  jaws: {
+    rex: { spot: [0, 2.25, -5.5], size: 4.5, turn: 0, bow: -0.5, jaw: 1.5 },
+    shot: { from: [0.05, 1.7, 6.2], look: [0.05, 1.9, 0], fov: 43 },
+    gaze: 0,
+  },
+}[opening];
+/** How much the hook rules: 1 in the first picture, 0 while the others come one by one, 1 at the end again. */
+const hooked = (t) =>
+  HOOK ? 1 - smooth(1.45, 2.4, t) + smooth(SECONDS - 1.05, SECONDS - 0.1, t) : 0;
 const green = cucumber();
 green.scale.setScalar(THICK / 0.105);
 const ham = makeHamster();
@@ -238,9 +259,12 @@ function place_(t) {
     const p = PLACES[guest.id];
     const k = up(guest, t);
     const loud = roar(guest, t);
-    b.visible = k > 0.01;
+    const hook = HOOK?.[guest.id];
+    const w = hook ? hooked(t) : 0;
+    b.visible = k > 0.01 || w > 0.01;
     const shake = loud * 0.035 * p.size;
-    const spot = mix(p.from, p.to, k);
+    const spot = mix(mix(p.from, p.to, k), hook?.spot ?? p.to, w);
+    b.scale.setScalar(lerp(p.size, hook?.size ?? p.size, w));
     b.position.set(
       spot[0] + shake * Math.sin(t * 71),
       spot[1] + shake * Math.sin(t * 83 + 1) + 0.04 * Math.sin(t * 1.9 + p.size),
@@ -255,13 +279,17 @@ function place_(t) {
       -0.3 + 0.8 * above - 0.3 * seen,
     ];
     b.rotation.set(
-      -0.16 * loud - 0.5 * above + 0.16 * seen,
-      p.turn + 0.03 * Math.sin(t * 1.3 + p.size),
+      (-0.16 * loud - 0.5 * above + 0.16 * seen) * (1 - w) + (hook?.bow ?? 0) * w,
+      lerp(p.turn, hook?.turn ?? 0, w) + 0.03 * Math.sin(t * 1.3 + p.size),
       0.03 * Math.sin(t * 2.1 + p.size * 3),
       'YXZ',
     );
     b.act({
-      jaw: 0.12 + 0.88 * loud + 0.4 * above,
+      jaw: lerp(
+        0.12 + 0.88 * loud + 0.4 * above,
+        (hook?.jaw ?? 1) * (0.72 + 0.28 * roar(GUESTS[0], t)),
+        w,
+      ),
       open: 0.15 + 0.85 * loud + 0.6 * above + 0.8 * seen,
       wave: Math.max(loud, seen) * Math.sin(t * 24),
       lid: clamp(0.3 - 0.35 * Math.max(above, seen) - 0.1 * loud),
@@ -279,7 +307,10 @@ function place_(t) {
   cat.pose({
     at: [place.x + 0.2, 0.1, place.z + 0.47],
     press: 0,
-    look: [0.62 * see, -0.24 * see + 0.02 * Math.sin((t / SECONDS) * TAU * 3)],
+    look: [
+      0.62 * see,
+      (HOOK?.gaze ?? 0) * hooked(t) - 0.24 * see + 0.02 * Math.sin((t / SECONDS) * TAU * 3),
+    ],
     tilt: 0.05 * Math.sin((t / SECONDS) * TAU * 4) * (1 - wide),
     lid: clamp(lerp(0.44 + 0.5 * Math.max(blinks, yawn), -0.05, wide)),
     sly: 0.1 * (1 - wide),
@@ -376,6 +407,14 @@ function place_(t) {
       shot.look[2] - 9 * chase,
     ];
   } else shot = along(AFTER, t);
+  if (HOOK) {
+    const w = hooked(t);
+    shot = {
+      from: mix(shot.from, HOOK.shot.from, w),
+      look: mix(shot.look, HOOK.shot.look, w),
+      fov: lerp(shot.fov, HOOK.shot.fov, w),
+    };
+  }
   const quake =
     Math.max(...GUESTS.map((g) => roar(g, t))) * 0.012 +
     0.05 * Math.exp(-Math.abs(t - TIMES.land) * 9) * (t >= TIMES.land ? 1 : 0);
@@ -426,7 +465,7 @@ function over(g, t) {
     g.fillRect(0, 0, W, 1920);
   }
 }
-/** Air between everybody and everybody, on their real skins. */
+/** Air between everybody and everybody, on their real skins; `times` of show.json asks for a few moments only. */
 window.measure = () => {
   const least = {};
   const names = { she, wall: top, cucumber: green, hamster: ham.holder, ...beasts };
@@ -447,7 +486,9 @@ window.measure = () => {
     ['dog', 'giant'],
     ['shark', 'giant'],
   ];
-  for (let t = 0; t < SECONDS; t += t > TIMES.roll ? 0.15 : 0.45) {
+  const all = [];
+  for (let t = 0; t < SECONDS; t += t > TIMES.roll ? 0.15 : 0.45) all.push(t);
+  for (const t of times ?? all) {
     if (t > TIMES.space - 0.2 && t < TIMES.back) continue;
     place_(t);
     scene.updateMatrixWorld(true);

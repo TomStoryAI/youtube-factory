@@ -30,6 +30,8 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Stimmgabeln](fork.md) - Folge 030: Hämmerchen, fünf sanfte Gabeln, echtes Schnurren, Schleife mit Grund
 * [Die Katze war immer der Boss](boss.md) - Folge 031: Zeitalter wechseln um eine stille Katze, der Knall ist der Schnitt
 * [Schlafende Katzen als Dominosteine](nap.md) - Folge 032: Reihe aus Katzen, Wiegenlied im Takt der Stöße, Schleife durch das Fell
+* [Wo schläft eine Riesenkatze?](bed.md) - Folge 040: die Riesin aus 032 sucht ein Bett, Größenwitz mit der Nasenspitze
+* [Wenn diese Katze einschläft, sinken alle](deep.md) - Folge 041: aufgeschnittenes Meer, Insel auf Schildkröte auf Riesenkatze
 * [Popcorn spielt Grieg](pop.md) - Folge 033: ohne Katze, jeder Knall eine Note, Physik für 1.351 Stücke, leiser Anfang
 * [Die Katze und das Loch](door.md) - Folge 034: feste Katze durch zu kleine Löcher, Quetschung im Shader, Blick durch die offene Tür
 * [Wan 2.2 auf diesem Rechner](wan.md) - für die Katze abgelehnt: sie sah in jeder Einstellung anders aus; was sonst gilt

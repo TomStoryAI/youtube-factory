@@ -1,0 +1,33 @@
+{
+  "film": "f2124357b8d0566f",
+  "facts": {
+    "width": 2160,
+    "height": 3840,
+    "pictures per second": 60,
+    "loudness (LUFS)": -18,
+    "peak (dB)": -5.2,
+    "loop": 0.933142,
+    "sound starts (s)": 0,
+    "loud first second (dB)": -15.9,
+    "loud whole film (dB)": -17.4,
+    "first second vs film (dB)": 1.5,
+    "last third vs first (dB)": -0.8,
+    "loud minus quiet (dB)": 7.8,
+    "quiet share (%)": 0,
+    "pitch centre (Hz)": 572,
+    "bass share (%)": 22.6,
+    "treble share (%)": 0.22,
+    "noisy, not tonal (%)": 0.42,
+    "hits per second": 1.24,
+    "hits first two seconds": 2,
+    "uneven rhythm": 0.89,
+    "seconds long": 21,
+    "moves first half second": 25.02,
+    "moves first two seconds": 20.57,
+    "moves whole film": 8.96,
+    "cuts per 10 s": 0,
+    "light first second": 155,
+    "colour first second": 62,
+    "detail first picture": 12
+  }
+}

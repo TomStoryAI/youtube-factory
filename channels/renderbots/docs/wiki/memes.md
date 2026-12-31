@@ -57,5 +57,6 @@ Bau: `node tools/<long|scare|loaf|queen>/make.mjs`, alle in 4K. Keiner davon beg
 - **Die Auflösung ist nie lauter als die Frage.** Stimmen und Getrappel für Hamster und Kuh in 038 fand er schlecht: Wer nur ein Möbel dreht, braucht keinen eigenen Ton.
 - **Bei Geschmack mehrere Fassungen zur Wahl geben.** Er wollte vier und sucht eine aus. Das spart Runden.
 - **037, zweite Runde:** Auch das echte Orchester gefiel ihm nicht. Jetzt ein ruhiges Wiegenlied, das nur die Gurke anhält. Mehr: [Was der Mensch mag und hasst](geschmack.md).
+- **037, Anfang:** beginnt und endet jetzt im Maul des T-Rex (`HOOK` in `film.js`, auch `above` und `behind` gibt es noch). Der blinde Test sah keinen Unterschied und war an dem Tag zu schwach.
 - **Erst Vorschau, dann 4K:** `make.mjs preview` zeichnet in rund fünf Minuten 1080p, `make.mjs preview sound` tauscht nur den Ton. 4K erst nach dem Ja.
 - **Wiederkehrende Figuren:** Hamster (`tools/wheel/hamster.js`) und Kuh (`tools/zoo/cow.js`) kommen auf seinen Wunsch öfter vor, als Helfer am Rand, nicht als Hauptfigur.

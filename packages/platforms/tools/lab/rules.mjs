@@ -93,8 +93,8 @@ export function openingFaults(jury, hash) {
 
 /** [name of the fact, lowest, highest, hard?, why] */
 export const LIMITS = [
-  ['width', 1080, 1080, true, 'upright, 1080 x 1920'],
-  ['height', 1920, 1920, true, 'upright, 1080 x 1920'],
+  ['width', 1080, 2160, true, 'upright, 1080 x 1920 or 4K'],
+  ['height', 1920, 3840, true, 'upright, 1080 x 1920 or 4K'],
   ['pictures per second', 60, 60, true, 'every channel renders 60'],
   ['seconds long', 20, 60, true, 'the owner: never below 20 seconds'],
   ['loudness (LUFS)', -20, -12, true, 'the owner: not too loud'],

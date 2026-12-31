@@ -57,7 +57,8 @@ const STYLES = {
   },
 };
 
-export function compose(purr, style = 'calm') {
+/** `opening` as in film.js: from above everybody roars at once, and both new ones have a camera that flies. */
+export function compose(purr, style = 'calm', opening = 'jaws') {
   const { put, hum, mix } = desk(SECONDS);
   const { all: together, hush, roll, rest, see, know, go, space, back, look, flee, land } = TIMES;
   const [_rex, dog, shark, giant] = GUESTS;
@@ -94,6 +95,29 @@ export function compose(purr, style = 'calm') {
       put(cut('dragon', 5.5, 7.3, { speed: 0.88, high: 2200, soft: [0.15, 0.8] }), at, g, 0, 0.5),
   };
   for (const x of GUESTS) says[x.id](x.roar, S.roar);
+  if (opening === 'above')
+    for (const x of GUESTS.slice(1)) says[x.id](0.1 * GUESTS.indexOf(x), 0.55 * S.roar);
+  // The camera comes down to her, and at the end it goes back up: soft air, and a few notes that fall or climb.
+  if (opening !== 'behind')
+    for (const [at, notes] of [
+      [1.45, [77, 74, 72, 69, 65]],
+      [SECONDS - 1.05, [65, 69, 72, 74, 77]],
+    ]) {
+      put(
+        air(
+          0.95,
+          (u) => 0.03 + 0.05 * Math.sin(Math.PI * u),
+          (u) => Math.sin(Math.PI * u) ** 1.5,
+        ),
+        at,
+        1.1,
+        0,
+        0.3,
+      );
+      notes.forEach((m, i) => {
+        put(S.note(m, 0.8), at + 0.12 + 0.14 * i, 0.16, 0.1 * i - 0.2, 0.4);
+      });
+    }
   for (const x of GUESTS) says[x.id](together + 0.06 * GUESTS.indexOf(x), 0.6 * S.roar);
 
   // The lullaby. Every guest lifts it a little; nobody disturbs it.

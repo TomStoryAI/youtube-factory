@@ -29,7 +29,9 @@ const PAGE = `<!doctype html><meta charset="utf-8"><style>body{margin:0;backgrou
 export function fileFor(url, folder = here) {
   const path = decodeURIComponent(new URL(url, 'http://localhost').pathname);
   const [, name, inside] =
-    /^\/(three|race|domino|table|last|snow|wheel|nap|kit|boss|magnet|zoo)\/(.*)$/.exec(path) ?? [];
+    /^\/(three|race|domino|table|last|snow|wheel|nap|kit|boss|magnet|zoo|loaf|bed)\/(.*)$/.exec(
+      path,
+    ) ?? [];
   const root =
     {
       three,
@@ -39,11 +41,13 @@ export function fileFor(url, folder = here) {
       last: resolve(here, '..', 'last'),
       snow: resolve(here, '..', 'snow'),
       wheel: resolve(here, '..', 'wheel'),
-      nap: resolve(here, '..', 'nap'),
       kit: resolve(here, '..', 'kit'),
       boss: resolve(here, '..', 'boss'),
       magnet: resolve(here, '..', 'magnet'),
       zoo: resolve(here, '..', 'zoo'),
+      loaf: resolve(here, '..', 'loaf'),
+      nap: resolve(here, '..', 'nap'),
+      bed: resolve(here, '..', 'bed'),
     }[name] ?? folder;
   const rest = name ? inside : path.slice(1);
   const file = resolve(root, rest);

@@ -7,7 +7,7 @@ import { clamp, hash, lerp, smooth, v } from '/kit/studio.js';
 
 const near = (a, b, k) => clamp((k - a) / (b - a));
 /** The shape both of them have: a bun with a flat bottom. */
-const bun = (n = 110, [sx, sy, sz] = [0.5, 0.37, 0.43]) => {
+export const bun = (n = 110, [sx, sy, sz] = [0.5, 0.37, 0.43]) => {
   const g = new THREE.SphereGeometry(1, n, Math.round(n * 0.7));
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {

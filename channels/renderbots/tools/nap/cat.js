@@ -167,5 +167,5 @@ export function sleeper([base, stripe, white], fine = 1, rough = false, tail = -
     });
   };
   look(1);
-  return { all, neck, look };
+  return { all, neck, look, eyes, shells };
 }

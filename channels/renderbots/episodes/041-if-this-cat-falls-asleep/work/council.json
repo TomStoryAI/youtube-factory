@@ -1,0 +1,29 @@
+{
+  "taken": [
+    "The viewer sees the turtle from the first picture (Gemini, ChatGPT, examiner)",
+    "Hops alone are predictable: the turtle kicks in a dream (Gemini)",
+    "The duck lands on the nose and the turtle squints at it (Gemini)",
+    "Behind the secret is another one: the giant cat below (from ChatGPT's question what else it could look at)",
+    "Seconds 4 to 8 were empty: the terrible fin with a tiny fish under it (Gemini)",
+    "Fish swam across the turtle's face, the duck seemed to climb the palm (Gemini)",
+    "Lashes that vanished, a turquoise bar at the horizon, a jerk in the loop, a doubled kitten at take-off, kitten too small, tail in the air, sneeze without spray (examiner)",
+    "In the first two seconds nothing told the viewer what is at stake: words and a counter from the first picture, as in our best films (Gemini, own comparison)",
+    "No sound of water when they sink: bubbles and a deeper rush (Gemini)",
+    "The nod was too harmless: now all of them fall three metres, the camera with them, until the sea is 6 cm under the kitten (blind jury: 5 of 22 before, 7 and then 8 of 22 after)",
+    "The number covered her ears in the third hop, the duck shot aside in the fall (examiner)",
+    "Nobody could tell what the centimetres measure (Gemini, twice): \"above the water\" now stands under the number in every picture. Added after the jury had seen the opening"
+  ],
+  "rejected": [
+    "A loud impact when the giant opens her eyes: the owner wants no reveal that is louder than the rest",
+    "The kitten paws at a crack: paws that start something are used up",
+    "The blind jury put the first opening above 5 of 22 films we know; its second round was no better than luck and decided nothing. The opening was changed anyway: the turtle opens its eyes at once",
+    "\"Fish and fin cut through the stones\": the examiner found no picture with that, they pass in front",
+    "Five jury rounds had a weak link (0.20 to 0.32) and decided nothing, also the one that put the last version above 9",
+    "\"Cut the fall to 7 cm\" (Gemini, under 5 percent for the last version, 8 to 15 for the one before): the blind jury, checked against real numbers, ranks the fall higher",
+    "A lash that changes its width in one picture while the lid falls: seen only picture by picture",
+    "\"The fish clips through the stones\" (Gemini, four times): it swims 0.67 units in front of them, measured"
+  ],
+  "idea": {
+    "at": "2026-12-31T21:29:17.000Z"
+  }
+}

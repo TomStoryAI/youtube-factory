@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**Neu** Folge 041 [Wenn diese Katze einschläft, sinken alle](/deep.md): der Film ist ein Kreis, die Jury hat den Anfang gewählt.
+
+**Neu** Folge 040 [Wo schläft eine Riesenkatze?](/bed.md): Verwandte von 032, unserem besten Film.
+
+**Fehler** 031 [Die Katze war immer der Boss](/boss.md) hielt die Leute nicht: Schrifttafeln wie eine Liste und keine einzelne Frage, auf deren Antwort man wartet.
+
+**Release** 037 [Nichts erschreckt diese Katze](/memes.md) am 31.12. auf YouTube, TikTok und Instagram.
+
+**Änderung** 037 [Nichts erschreckt diese Katze](/memes.md): neuer Anfang im Maul des T-Rex, aus drei Clips gewählt.
+
 **Neu** [Was der Mensch mag und hasst](/geschmack.md): alle Urteile an einem Ort, für die nächste Folge.
 
 **Release** 031 [Die Katze war immer der Boss](/boss.md) mit neuem Bild und Harfe, 31.12. um 16:00 Uhr auf YouTube und TikTok geplant, Instagram zur selben Zeit. Alte Fassungen sind privat.
