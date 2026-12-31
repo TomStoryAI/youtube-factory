@@ -100,6 +100,17 @@ function findPhrase(
   return undefined;
 }
 
+/** Where the search for the next shot starts: after this line, if it is spoken word for word from here. */
+function afterLine(heard: HeardToken[], shot: PlanShot, startMs: number): number {
+  const line = shot.scriptLine
+    .split(/\s+/)
+    .map(normalizeWord)
+    .filter((word) => word.length > 0);
+  const first = heard.findIndex((token) => token.startMs >= startMs - 1);
+  const spoken = first >= 0 && line.length > 0 && line.every((w, k) => heard[first + k]?.key === w);
+  return (spoken ? heard[first + line.length - 1].startMs : startMs) + 1;
+}
+
 /** Phrases are tried in priority order; each phrase is searched in time order. */
 function findMatch(
   heard: HeardToken[],
@@ -189,7 +200,8 @@ export function buildTimeline(
   const anchors: Anchor[] = [{ index: 0, time: 0 }];
   for (let index = 1; index < shots.length; index++) {
     const previous = anchors[anchors.length - 1];
-    const found = findMatch(heard, phrasesFor(shots[index]), previous.time * 1000 + 1);
+    const from = afterLine(heard, shots[previous.index], previous.time * 1000);
+    const found = findMatch(heard, phrasesFor(shots[index]), from);
     if (found !== undefined && found > previous.time + MIN_ANCHOR_GAP_SECONDS) {
       anchors.push({ index, time: round3(found) });
     }

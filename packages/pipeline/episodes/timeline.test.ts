@@ -62,6 +62,22 @@ it('anchors on the shot line when a keyword already occurs in the previous shot'
   expect(shots[2].end).toBe(9);
 });
 
+it('does not take a word of the line before for the next shot', () => {
+  const plan = mkPlan(Array(5).fill(2.4));
+  plan.shots[3].scriptLine = 'It is short, and it is free.';
+  plan.shots[4].scriptLine = 'And';
+  const caps = [
+    page([
+      ['zeile1', 0, 500], ['zeile2', 2000, 2400], ['zeile3', 4000, 4400],
+      ['It', 6000, 6100], ['is', 6200, 6300], ['short,', 6400, 6900], ['and', 7500, 7600],
+      ['it', 7700, 7800], ['is', 7900, 8000], ['free.', 8100, 8600], ['And', 9000, 9400],
+    ]),
+  ];
+  const shots = buildTimeline(plan, caps);
+  expect(shots[3].start).toBe(6);
+  expect(shots[4].start).toBe(9);
+});
+
 it('ends with a static loop-back on the first shot image', () => {
   const plan = mkPlan(Array(5).fill(2.4));
   const caps = [
