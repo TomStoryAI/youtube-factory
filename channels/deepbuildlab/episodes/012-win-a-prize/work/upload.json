@@ -1,0 +1,26 @@
+{
+  "title": "This Button Posts In Your Name.",
+  "description": "This button says \"win a prize\". Press it, and your AI helper posts an insult in your name.\n\nThe concept: the confused deputy. A program has your power, but somebody else gives the orders. The name comes from a paper by Norm Hardy, 1988.\n\nHow it works:\n\n1. A little AI helper runs only on your computer. Strangers can't reach it.\n2. Your browser runs on your computer too, and it opens any website.\n3. A bad website can make your browser send the helper a note. The helper thinks it came from you.\n\nThe rule: don't trust the place. Check who is asking.\n\nFor developers: this is cross-site request forgery (CSRF) against localhost. The fix compares the Origin header, which the browser writes, with our own address, and answers 403 to everybody else: https://github.com/TomStoryAI/comment-agent/pull/15\n\nOur test: our own bot, a fake account, nothing was posted anywhere. The website has to know the port and the comment. Nobody attacked us.\n\nThe bot, open source: https://github.com/TomStoryAI/comment-agent\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#AIAgents #WebSecurity #Shorts",
+  "tags": [
+    "AI agents",
+    "confused deputy",
+    "CSRF",
+    "web security",
+    "localhost",
+    "AI security",
+    "Claude Code",
+    "agentic engineering",
+    "AI coding",
+    "open source",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

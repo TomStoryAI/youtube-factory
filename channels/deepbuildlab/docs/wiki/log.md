@@ -2,6 +2,16 @@
 
 ## 2026-12-31
 
+**Produktion** 012 hat jetzt ein Konzept mit Namen („still needs something like what is the concept behind this“): der „confused deputy“ (Norm Hardy, 1988). Ein Programm hat deine
+Rechte, aber ein anderer gibt die Befehle. Die Figur bekommt Hut und Stern, darunter stehen „You“ und „A stranger“. Regel: Jede Folge nennt ihr Konzept beim echten Namen,
+nachdem man gesehen hat, was passiert, und danach kommt die Regel zum Abschreiben.
+
+**Instagram** Geprüft, warum die Filme dort schlecht laufen: am Upload-Skript liegt es nicht. Format 9:16, Titelbild, Ton, KI-Label und Sichtbarkeit ohne Anmeldung stimmen, das Konto ist
+öffentlich und hat keine Einschränkung. Mit demselben Skript und demselben Videoformat laufen die Filme von Clanker Studio gut. Der Grund ist damit nicht bewiesen. Auffällig: Die
+Beschreibung des Profils spricht noch von DeepSeek-Tests, die Filme handeln von etwas anderem.
+
+**TikTok** Geprüft: 010 ist öffentlich und wird gezeigt, das Skript funktioniert.
+
 **Regel** Jede Folge steht für sich: Wer zuschaut, kennt den Kanal vielleicht nicht („perhaps someone has not watched everything“). Starker Hook, den jeder versteht, danach
 allgemein erzählen, keine Fachwörter in Stimme und Überschrift. „Unser Bot“ nur, wenn vorher gesagt ist, was er tut. 012 ist so neu erzählt; die Glaskuppel gefiel („perfect“).
 
