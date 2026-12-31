@@ -3,6 +3,7 @@
  * bot is. Every answer in the picture comes from work/persona-test.json.
  */
 import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
+import captions from '../../episodes/011-one-bot-three-personas/work/captions.json';
 import plan from '../../episodes/011-one-bot-three-personas/work/plan.json';
 import { DISPLAY, el, FONTS, gsap, P, slab, soft, stage, text } from './factory';
 
@@ -50,7 +51,7 @@ const Outfit = ({ p }) => {
 const dressed = { extra: (p) => <Outfit p={p} /> };
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.2 });
+  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.2 });
   const { s, L, cue, group, go, put, robot, rings, extras } = f;
   /** A card that belongs to somebody. */
   const card = (
@@ -82,9 +83,27 @@ export function film(root, { episode }) {
     size: 74,
   });
   gsap.set(polite, { y: 385, z: 210 });
-  go(hero, 0.2, { tilt: 9 }, 0.8, soft);
-  go(hero, 1.1, { tilt: -9 }, 0.9, soft);
   const cat = cue(0, 'we made');
+  // its other polite answers from the test, shortened, pile up until the cat has enough
+  const PILE: [string[], number, number, number][] = [
+    [['Thank you for', 'sharing that!'], 0.35, 4, -40],
+    [['Thanks for', 'the feedback!'], cue(0, 'comments'), -5, 30],
+    [['Thanks for', 'watching!'], cue(0, 'boring'), 3, -10],
+  ];
+  PILE.forEach(([words, t, turn, x], i) => {
+    const more = card([[t - 0.3, s[1] + 0.3]], 'Our AI answers', words, GREY, { h: 270, size: 74 });
+    gsap.set(more, { x: x + (i % 2 ? -900 : 900), y: 1200, z: 270 + i * 60, rotationZ: turn * 5 });
+    go(more, t - 0.25, { x, y: 385 - (i + 1) * 14, rotationZ: turn }, 0.27, 'power3.in');
+    go(hero, t + 0.02, { y: START.y + 16, tilt: turn * 2 }, 0.08, 'power2.out');
+    go(hero, t + 0.1, { y: START.y }, 0.25, soft);
+    go(
+      more,
+      cat,
+      { x: i % 2 ? -1300 : 1300, y: 300 - i * 500, rotationZ: turn * 14 },
+      0.5,
+      'power2.in',
+    );
+  });
   go(hero, cat - 0.25, { y: 60, scale: 1.65, tilt: 0 }, 0.23, 'power2.in');
   go(hero, cat, { ears: 1, y: 40, scale: 1.8 }, 0.4, 'back.out(2.5)');
   put(hero, cat, { mood: 'happy' });

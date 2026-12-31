@@ -1,0 +1,25 @@
+{
+  "title": "Our AI Was Boring. So We Made It A Cat.",
+  "description": "Our AI bot writes answers to our comments. They were polite and boring. Then we wrote down who the bot is, and the same comment got a completely different answer.\n\nThat text is called a persona. The AI reads it before every answer.\n\nWrite down four things:\n\n1. Who it is. \"The cat is the boss and takes itself far too seriously.\"\n2. How it talks. \"Funny. One short sentence.\"\n3. What it knows. Without facts, our cat could not answer \"is this real or AI?\".\n4. When to stay quiet. Not sure? A human answers.\n\nIt works in ChatGPT, Claude or your own bot: put the text at the top.\n\nGood to know: a persona changes how the AI sounds, not how smart it is. And a human still reads and sends every one of our replies.\n\nThe answers in the film are real, some are shortened. The comments are invented for the test, nothing was posted.\n\nThe bot, open source: https://github.com/TomStoryAI/comment-agent\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#AI #ChatGPT #Shorts",
+  "tags": [
+    "AI persona",
+    "ChatGPT tips",
+    "AI tips",
+    "system prompt",
+    "prompting",
+    "Claude",
+    "AI chatbot",
+    "AI agents",
+    "AI for beginners",
+    "open source",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

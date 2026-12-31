@@ -1,0 +1,921 @@
+[
+  {
+    "text": "This button says:",
+    "startMs": 0,
+    "endMs": 981,
+    "tokens": [
+      {
+        "text": "This",
+        "startMs": 0,
+        "endMs": 135
+      },
+      {
+        "text": "button",
+        "startMs": 212,
+        "endMs": 519
+      },
+      {
+        "text": "says:",
+        "startMs": 673,
+        "endMs": 981
+      }
+    ]
+  },
+  {
+    "text": "win a prize.",
+    "startMs": 1135,
+    "endMs": 2173,
+    "tokens": [
+      {
+        "text": "win",
+        "startMs": 1135,
+        "endMs": 1288
+      },
+      {
+        "text": "a",
+        "startMs": 1327,
+        "endMs": 1365
+      },
+      {
+        "text": "prize.",
+        "startMs": 1442,
+        "endMs": 2173
+      }
+    ]
+  },
+  {
+    "text": "But it posts an",
+    "startMs": 2365,
+    "endMs": 3135,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 2365,
+        "endMs": 2442
+      },
+      {
+        "text": "it",
+        "startMs": 2519,
+        "endMs": 2596
+      },
+      {
+        "text": "posts",
+        "startMs": 2750,
+        "endMs": 2904
+      },
+      {
+        "text": "an",
+        "startMs": 3019,
+        "endMs": 3135
+      }
+    ]
+  },
+  {
+    "text": "insult in your",
+    "startMs": 3212,
+    "endMs": 3904,
+    "tokens": [
+      {
+        "text": "insult",
+        "startMs": 3212,
+        "endMs": 3596
+      },
+      {
+        "text": "in",
+        "startMs": 3635,
+        "endMs": 3673
+      },
+      {
+        "text": "your",
+        "startMs": 3750,
+        "endMs": 3904
+      }
+    ]
+  },
+  {
+    "text": "name.",
+    "startMs": 4058,
+    "endMs": 4673,
+    "tokens": [
+      {
+        "text": "name.",
+        "startMs": 4058,
+        "endMs": 4673
+      }
+    ]
+  },
+  {
+    "text": "How?",
+    "startMs": 4827,
+    "endMs": 5519,
+    "tokens": [
+      {
+        "text": "How?",
+        "startMs": 4827,
+        "endMs": 5519
+      }
+    ]
+  },
+  {
+    "text": "Say you have a",
+    "startMs": 5596,
+    "endMs": 6019,
+    "tokens": [
+      {
+        "text": "Say",
+        "startMs": 5596,
+        "endMs": 5673
+      },
+      {
+        "text": "you",
+        "startMs": 5712,
+        "endMs": 5750
+      },
+      {
+        "text": "have",
+        "startMs": 5827,
+        "endMs": 5904
+      },
+      {
+        "text": "a",
+        "startMs": 5981,
+        "endMs": 6019
+      }
+    ]
+  },
+  {
+    "text": "little AI helper",
+    "startMs": 6058,
+    "endMs": 6981,
+    "tokens": [
+      {
+        "text": "little",
+        "startMs": 6058,
+        "endMs": 6288
+      },
+      {
+        "text": "AI",
+        "startMs": 6365,
+        "endMs": 6673
+      },
+      {
+        "text": "helper",
+        "startMs": 6827,
+        "endMs": 6981
+      }
+    ]
+  },
+  {
+    "text": "that writes",
+    "startMs": 7058,
+    "endMs": 7365,
+    "tokens": [
+      {
+        "text": "that",
+        "startMs": 7058,
+        "endMs": 7135
+      },
+      {
+        "text": "writes",
+        "startMs": 7250,
+        "endMs": 7365
+      }
+    ]
+  },
+  {
+    "text": "comments for you.",
+    "startMs": 7442,
+    "endMs": 8519,
+    "tokens": [
+      {
+        "text": "comments",
+        "startMs": 7442,
+        "endMs": 7750
+      },
+      {
+        "text": "for",
+        "startMs": 7827,
+        "endMs": 7981
+      },
+      {
+        "text": "you.",
+        "startMs": 8058,
+        "endMs": 8519
+      }
+    ]
+  },
+  {
+    "text": "It lives only on",
+    "startMs": 8558,
+    "endMs": 9365,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 8558,
+        "endMs": 8596
+      },
+      {
+        "text": "lives",
+        "startMs": 8673,
+        "endMs": 8904
+      },
+      {
+        "text": "only",
+        "startMs": 8981,
+        "endMs": 9212
+      },
+      {
+        "text": "on",
+        "startMs": 9288,
+        "endMs": 9365
+      }
+    ]
+  },
+  {
+    "text": "your computer.",
+    "startMs": 9442,
+    "endMs": 10212,
+    "tokens": [
+      {
+        "text": "your",
+        "startMs": 9442,
+        "endMs": 9519
+      },
+      {
+        "text": "computer.",
+        "startMs": 9596,
+        "endMs": 10212
+      }
+    ]
+  },
+  {
+    "text": "Strangers can't",
+    "startMs": 10288,
+    "endMs": 10827,
+    "tokens": [
+      {
+        "text": "Strangers",
+        "startMs": 10288,
+        "endMs": 10673
+      },
+      {
+        "text": "can't",
+        "startMs": 10712,
+        "endMs": 10827
+      }
+    ]
+  },
+  {
+    "text": "get in.",
+    "startMs": 10904,
+    "endMs": 11699,
+    "tokens": [
+      {
+        "text": "get",
+        "startMs": 10904,
+        "endMs": 10981
+      },
+      {
+        "text": "in.",
+        "startMs": 11058,
+        "endMs": 11699
+      }
+    ]
+  },
+  {
+    "text": "But your browser",
+    "startMs": 11801,
+    "endMs": 12596,
+    "tokens": [
+      {
+        "text": "But",
+        "startMs": 11801,
+        "endMs": 11904
+      },
+      {
+        "text": "your",
+        "startMs": 11981,
+        "endMs": 12058
+      },
+      {
+        "text": "browser",
+        "startMs": 12135,
+        "endMs": 12596
+      }
+    ]
+  },
+  {
+    "text": "is in there too.",
+    "startMs": 12635,
+    "endMs": 13769,
+    "tokens": [
+      {
+        "text": "is",
+        "startMs": 12635,
+        "endMs": 12673
+      },
+      {
+        "text": "in",
+        "startMs": 12750,
+        "endMs": 12827
+      },
+      {
+        "text": "there",
+        "startMs": 12942,
+        "endMs": 13058
+      },
+      {
+        "text": "too.",
+        "startMs": 13404,
+        "endMs": 13769
+      }
+    ]
+  },
+  {
+    "text": "So a bad website",
+    "startMs": 13885,
+    "endMs": 14827,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 13885,
+        "endMs": 13904
+      },
+      {
+        "text": "a",
+        "startMs": 13981,
+        "endMs": 14058
+      },
+      {
+        "text": "bad",
+        "startMs": 14173,
+        "endMs": 14288
+      },
+      {
+        "text": "website",
+        "startMs": 14365,
+        "endMs": 14827
+      }
+    ]
+  },
+  {
+    "text": "can slip your",
+    "startMs": 14942,
+    "endMs": 15442,
+    "tokens": [
+      {
+        "text": "can",
+        "startMs": 14942,
+        "endMs": 15058
+      },
+      {
+        "text": "slip",
+        "startMs": 15096,
+        "endMs": 15288
+      },
+      {
+        "text": "your",
+        "startMs": 15365,
+        "endMs": 15442
+      }
+    ]
+  },
+  {
+    "text": "helper a note.",
+    "startMs": 15596,
+    "endMs": 16493,
+    "tokens": [
+      {
+        "text": "helper",
+        "startMs": 15596,
+        "endMs": 15750
+      },
+      {
+        "text": "a",
+        "startMs": 15801,
+        "endMs": 15853
+      },
+      {
+        "text": "note.",
+        "startMs": 15904,
+        "endMs": 16493
+      }
+    ]
+  },
+  {
+    "text": "And the helper",
+    "startMs": 16545,
+    "endMs": 17058,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 16545,
+        "endMs": 16596
+      },
+      {
+        "text": "the",
+        "startMs": 16635,
+        "endMs": 16673
+      },
+      {
+        "text": "helper",
+        "startMs": 16865,
+        "endMs": 17058
+      }
+    ]
+  },
+  {
+    "text": "thinks it came",
+    "startMs": 17096,
+    "endMs": 17596,
+    "tokens": [
+      {
+        "text": "thinks",
+        "startMs": 17096,
+        "endMs": 17288
+      },
+      {
+        "text": "it",
+        "startMs": 17327,
+        "endMs": 17365
+      },
+      {
+        "text": "came",
+        "startMs": 17442,
+        "endMs": 17596
+      }
+    ]
+  },
+  {
+    "text": "from you.",
+    "startMs": 17712,
+    "endMs": 18519,
+    "tokens": [
+      {
+        "text": "from",
+        "startMs": 17712,
+        "endMs": 17827
+      },
+      {
+        "text": "you.",
+        "startMs": 17942,
+        "endMs": 18519
+      }
+    ]
+  },
+  {
+    "text": "We tried it on our",
+    "startMs": 18596,
+    "endMs": 19288,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 18596,
+        "endMs": 18673
+      },
+      {
+        "text": "tried",
+        "startMs": 18712,
+        "endMs": 18827
+      },
+      {
+        "text": "it",
+        "startMs": 18904,
+        "endMs": 18981
+      },
+      {
+        "text": "on",
+        "startMs": 19058,
+        "endMs": 19135
+      },
+      {
+        "text": "our",
+        "startMs": 19212,
+        "endMs": 19288
+      }
+    ]
+  },
+  {
+    "text": "own bot.",
+    "startMs": 19404,
+    "endMs": 20135,
+    "tokens": [
+      {
+        "text": "own",
+        "startMs": 19404,
+        "endMs": 19519
+      },
+      {
+        "text": "bot.",
+        "startMs": 19635,
+        "endMs": 20135
+      }
+    ]
+  },
+  {
+    "text": "One click,",
+    "startMs": 20250,
+    "endMs": 20827,
+    "tokens": [
+      {
+        "text": "One",
+        "startMs": 20250,
+        "endMs": 20365
+      },
+      {
+        "text": "click,",
+        "startMs": 20481,
+        "endMs": 20827
+      }
+    ]
+  },
+  {
+    "text": "and it posted.",
+    "startMs": 20865,
+    "endMs": 21981,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 20865,
+        "endMs": 20904
+      },
+      {
+        "text": "it",
+        "startMs": 20981,
+        "endMs": 21058
+      },
+      {
+        "text": "posted.",
+        "startMs": 21135,
+        "endMs": 21981
+      }
+    ]
+  },
+  {
+    "text": "This attack is",
+    "startMs": 22058,
+    "endMs": 22750,
+    "tokens": [
+      {
+        "text": "This",
+        "startMs": 22058,
+        "endMs": 22135
+      },
+      {
+        "text": "attack",
+        "startMs": 22212,
+        "endMs": 22596
+      },
+      {
+        "text": "is",
+        "startMs": 22673,
+        "endMs": 22750
+      }
+    ]
+  },
+  {
+    "text": "called CSRF.",
+    "startMs": 22904,
+    "endMs": 24442,
+    "tokens": [
+      {
+        "text": "called",
+        "startMs": 22904,
+        "endMs": 23058
+      },
+      {
+        "text": "CSRF.",
+        "startMs": 23135,
+        "endMs": 24442
+      }
+    ]
+  },
+  {
+    "text": "The idea behind",
+    "startMs": 24519,
+    "endMs": 25135,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 24519,
+        "endMs": 24558
+      },
+      {
+        "text": "idea",
+        "startMs": 24596,
+        "endMs": 24827
+      },
+      {
+        "text": "behind",
+        "startMs": 24904,
+        "endMs": 25135
+      }
+    ]
+  },
+  {
+    "text": "it:",
+    "startMs": 25212,
+    "endMs": 25596,
+    "tokens": [
+      {
+        "text": "it:",
+        "startMs": 25212,
+        "endMs": 25596
+      }
+    ]
+  },
+  {
+    "text": "the confused",
+    "startMs": 25635,
+    "endMs": 26288,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 25635,
+        "endMs": 25673
+      },
+      {
+        "text": "confused",
+        "startMs": 25750,
+        "endMs": 26288
+      }
+    ]
+  },
+  {
+    "text": "deputy.",
+    "startMs": 26442,
+    "endMs": 27288,
+    "tokens": [
+      {
+        "text": "deputy.",
+        "startMs": 26442,
+        "endMs": 27288
+      }
+    ]
+  },
+  {
+    "text": "Your power,",
+    "startMs": 27365,
+    "endMs": 28135,
+    "tokens": [
+      {
+        "text": "Your",
+        "startMs": 27365,
+        "endMs": 27442
+      },
+      {
+        "text": "power,",
+        "startMs": 27519,
+        "endMs": 28135
+      }
+    ]
+  },
+  {
+    "text": "somebody else's",
+    "startMs": 28212,
+    "endMs": 28827,
+    "tokens": [
+      {
+        "text": "somebody",
+        "startMs": 28212,
+        "endMs": 28519
+      },
+      {
+        "text": "else's",
+        "startMs": 28635,
+        "endMs": 28827
+      }
+    ]
+  },
+  {
+    "text": "orders.",
+    "startMs": 28904,
+    "endMs": 29673,
+    "tokens": [
+      {
+        "text": "orders.",
+        "startMs": 28904,
+        "endMs": 29673
+      }
+    ]
+  },
+  {
+    "text": "The fix:",
+    "startMs": 29712,
+    "endMs": 30519,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 29712,
+        "endMs": 29750
+      },
+      {
+        "text": "fix:",
+        "startMs": 29827,
+        "endMs": 30519
+      }
+    ]
+  },
+  {
+    "text": "before it posts,",
+    "startMs": 30673,
+    "endMs": 31519,
+    "tokens": [
+      {
+        "text": "before",
+        "startMs": 30673,
+        "endMs": 30827
+      },
+      {
+        "text": "it",
+        "startMs": 30904,
+        "endMs": 30981
+      },
+      {
+        "text": "posts,",
+        "startMs": 31212,
+        "endMs": 31519
+      }
+    ]
+  },
+  {
+    "text": "the helper asks",
+    "startMs": 31596,
+    "endMs": 32365,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 31596,
+        "endMs": 31673
+      },
+      {
+        "text": "helper",
+        "startMs": 31827,
+        "endMs": 31981
+      },
+      {
+        "text": "asks",
+        "startMs": 32058,
+        "endMs": 32365
+      }
+    ]
+  },
+  {
+    "text": "who sent the note.",
+    "startMs": 32481,
+    "endMs": 33519,
+    "tokens": [
+      {
+        "text": "who",
+        "startMs": 32481,
+        "endMs": 32596
+      },
+      {
+        "text": "sent",
+        "startMs": 32712,
+        "endMs": 32827
+      },
+      {
+        "text": "the",
+        "startMs": 32865,
+        "endMs": 32904
+      },
+      {
+        "text": "note.",
+        "startMs": 32981,
+        "endMs": 33519
+      }
+    ]
+  },
+  {
+    "text": "Not you?",
+    "startMs": 33596,
+    "endMs": 34339,
+    "tokens": [
+      {
+        "text": "Not",
+        "startMs": 33596,
+        "endMs": 33750
+      },
+      {
+        "text": "you?",
+        "startMs": 33827,
+        "endMs": 34339
+      }
+    ]
+  },
+  {
+    "text": "Then no.",
+    "startMs": 34391,
+    "endMs": 35084,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 34391,
+        "endMs": 34442
+      },
+      {
+        "text": "no.",
+        "startMs": 34519,
+        "endMs": 35084
+      }
+    ]
+  },
+  {
+    "text": "The rule:",
+    "startMs": 35109,
+    "endMs": 35827,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 35109,
+        "endMs": 35135
+      },
+      {
+        "text": "rule:",
+        "startMs": 35212,
+        "endMs": 35827
+      }
+    ]
+  },
+  {
+    "text": "don't trust the",
+    "startMs": 35904,
+    "endMs": 36442,
+    "tokens": [
+      {
+        "text": "don't",
+        "startMs": 35904,
+        "endMs": 36058
+      },
+      {
+        "text": "trust",
+        "startMs": 36173,
+        "endMs": 36288
+      },
+      {
+        "text": "the",
+        "startMs": 36365,
+        "endMs": 36442
+      }
+    ]
+  },
+  {
+    "text": "place.",
+    "startMs": 36596,
+    "endMs": 37058,
+    "tokens": [
+      {
+        "text": "place.",
+        "startMs": 36596,
+        "endMs": 37058
+      }
+    ]
+  },
+  {
+    "text": "Check who is",
+    "startMs": 37135,
+    "endMs": 37673,
+    "tokens": [
+      {
+        "text": "Check",
+        "startMs": 37135,
+        "endMs": 37365
+      },
+      {
+        "text": "who",
+        "startMs": 37404,
+        "endMs": 37442
+      },
+      {
+        "text": "is",
+        "startMs": 37519,
+        "endMs": 37673
+      }
+    ]
+  },
+  {
+    "text": "asking.",
+    "startMs": 37750,
+    "endMs": 38404,
+    "tokens": [
+      {
+        "text": "asking.",
+        "startMs": 37750,
+        "endMs": 38404
+      }
+    ]
+  },
+  {
+    "text": "Because",
+    "startMs": 38442,
+    "endMs": 39135,
+    "tokens": [
+      {
+        "text": "Because",
+        "startMs": 38442,
+        "endMs": 39135
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 # Our AI Was Boring. So We Made It A Cat.
 
-**Episode 011** · 9:16 · about 32 s · English · Deep Build Lab · **second silent draft, waits for the owner (G1)**. No voice yet.
+**Episode 011** · 9:16 · 31 s · English · Deep Build Lab · voice Marcus, recorded on 2026-12-31 with the owner's yes ("build and render both then release episode 11").
 
 **The message:** write down who your bot is, and the same comment gets a completely different answer. Anyone can do that. **To copy:** who it is, how it talks, what it knows, when to stay quiet.
 
@@ -11,7 +11,7 @@ the pirate, a blind test, the price and the copied example into one film. This o
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | This AI answers our comments. It was so boring that we made it a cat. | Boring AI? / Make it a cat | The bot stands there bored with its polite reply; ears pop out and the reply flies away |
+| 01 | This AI answers our comments. It was so boring that we made it a cat. | Boring AI? / Make it a cat | The bored bot with its polite reply; three more polite replies pile up, then ears pop out and all of them fly away |
 | 02 | Somebody writes: finally something good on my feed. | One comment / two answers | The comment lands at the top |
 | 03 | Before: thank you, really glad you enjoyed it. | Before: / polite. Boring. | The plain bot answers, grey card |
 | 04 | Now: obviously, the feed was waiting for me to arrive. | Now: / the cat answers | The cat answers below it, so both can be compared |
@@ -23,7 +23,7 @@ the pirate, a blind test, the price and the copied example into one film. This o
 
 The last line runs into the first: "And now / this AI answers our comments."
 
-**Where the answers come from** (`work/persona-test.json`, nothing was posted, some are shortened): "Thank you, really glad you enjoyed it!" is the bot without a persona. "Obviously, the feed was
+**Where the answers come from** (`work/persona-test.json`, nothing was posted, some are shortened): "Thank you, really glad you enjoyed it!" is the bot without a persona. So are the three replies that pile up ("Thank you for sharing that!", "Thanks for the feedback!", "Thanks for watching!"), each cut to its first sentence. "Obviously, the feed was
 waiting for me to arrive." and "Tell your boss it's research, and the cat has officially approved this break." are `catShortFacts`. "Thanks, glad it was worth your time." is
 `developer`. The first three things on the paper are the whole text of `catShortFacts`, shortened. The fourth is the section "When you don't
 answer" of our real persona files (`content/comments/voice.md`): what the bot does not know, it hands to a human. "What it knows" is there because without facts the short cat could not answer "is this real or AI?".

@@ -59,7 +59,13 @@ export function stage(
   {
     shift,
     second = undefined,
-  }: { shift: (s: number[]) => number; second?: (cue) => Record<number, number> },
+    captions = undefined,
+  }: {
+    shift: (s: number[]) => number;
+    second?: (cue) => Record<number, number>;
+    /** The recorded words; without them a cue is a guess. */
+    captions?: { tokens: { startMs: number }[] }[];
+  },
 ) {
   const L = plan.targetDuration;
   const spoken = plan.shots;
@@ -67,11 +73,15 @@ export function stage(
     ? episode.shots.filter((x) => !x.loopBack).map((x) => x.start)
     : spoken.map((_, i) => spoken.slice(0, i).reduce((sum, x) => sum + x.durationHint, 0));
   const end = (i) => s[i + 1] ?? L;
-  /** The moment a word of line i is spoken, guessed from its place in the line. */
+  const heard = captions?.flatMap((page) => page.tokens);
+  const count = (words: string) => words.split(' ').length;
+  const before = (i) => spoken.slice(0, i).reduce((sum, x) => sum + count(x.scriptLine), 0);
+  /** The moment a word of line i is spoken, else guessed from its place in the line. */
   const cue = (i, word) => {
     const line = spoken[i].scriptLine;
     const place = line.indexOf(word);
     if (place < 0) throw new Error(`"${word}" is not in line ${i + 1}`);
+    if (heard) return heard[before(i) + count(line.slice(0, place)) - 1].startMs / 1000;
     return s[i] + (place / line.length) * (end(i) - s[i]);
   };
 

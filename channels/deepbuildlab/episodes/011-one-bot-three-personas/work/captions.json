@@ -1,0 +1,733 @@
+[
+  {
+    "text": "This AI answers",
+    "startMs": 60,
+    "endMs": 1180,
+    "tokens": [
+      {
+        "text": "This",
+        "startMs": 60,
+        "endMs": 220
+      },
+      {
+        "text": "AI",
+        "startMs": 380,
+        "endMs": 780
+      },
+      {
+        "text": "answers",
+        "startMs": 860,
+        "endMs": 1180
+      }
+    ]
+  },
+  {
+    "text": "our comments.",
+    "startMs": 1260,
+    "endMs": 2060,
+    "tokens": [
+      {
+        "text": "our",
+        "startMs": 1260,
+        "endMs": 1340
+      },
+      {
+        "text": "comments.",
+        "startMs": 1620,
+        "endMs": 2060
+      }
+    ]
+  },
+  {
+    "text": "It was so boring",
+    "startMs": 2220,
+    "endMs": 3180,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 2220,
+        "endMs": 2300
+      },
+      {
+        "text": "was",
+        "startMs": 2420,
+        "endMs": 2540
+      },
+      {
+        "text": "so",
+        "startMs": 2660,
+        "endMs": 2780
+      },
+      {
+        "text": "boring",
+        "startMs": 2860,
+        "endMs": 3180
+      }
+    ]
+  },
+  {
+    "text": "that we made it a",
+    "startMs": 3260,
+    "endMs": 4140,
+    "tokens": [
+      {
+        "text": "that",
+        "startMs": 3260,
+        "endMs": 3340
+      },
+      {
+        "text": "we",
+        "startMs": 3420,
+        "endMs": 3500
+      },
+      {
+        "text": "made",
+        "startMs": 3580,
+        "endMs": 3660
+      },
+      {
+        "text": "it",
+        "startMs": 3700,
+        "endMs": 3740
+      },
+      {
+        "text": "a",
+        "startMs": 3900,
+        "endMs": 4140
+      }
+    ]
+  },
+  {
+    "text": "cat.",
+    "startMs": 4380,
+    "endMs": 4660,
+    "tokens": [
+      {
+        "text": "cat.",
+        "startMs": 4380,
+        "endMs": 4660
+      }
+    ]
+  },
+  {
+    "text": "Somebody writes:",
+    "startMs": 4700,
+    "endMs": 5660,
+    "tokens": [
+      {
+        "text": "Somebody",
+        "startMs": 4700,
+        "endMs": 4940
+      },
+      {
+        "text": "writes:",
+        "startMs": 5100,
+        "endMs": 5660
+      }
+    ]
+  },
+  {
+    "text": "finally something",
+    "startMs": 5740,
+    "endMs": 6620,
+    "tokens": [
+      {
+        "text": "finally",
+        "startMs": 5740,
+        "endMs": 6220
+      },
+      {
+        "text": "something",
+        "startMs": 6420,
+        "endMs": 6620
+      }
+    ]
+  },
+  {
+    "text": "good on my feed.",
+    "startMs": 6700,
+    "endMs": 7820,
+    "tokens": [
+      {
+        "text": "good",
+        "startMs": 6700,
+        "endMs": 6780
+      },
+      {
+        "text": "on",
+        "startMs": 6860,
+        "endMs": 6940
+      },
+      {
+        "text": "my",
+        "startMs": 7060,
+        "endMs": 7180
+      },
+      {
+        "text": "feed.",
+        "startMs": 7300,
+        "endMs": 7820
+      }
+    ]
+  },
+  {
+    "text": "Before:",
+    "startMs": 7900,
+    "endMs": 8780,
+    "tokens": [
+      {
+        "text": "Before:",
+        "startMs": 7900,
+        "endMs": 8780
+      }
+    ]
+  },
+  {
+    "text": "thank you,",
+    "startMs": 8900,
+    "endMs": 9580,
+    "tokens": [
+      {
+        "text": "thank",
+        "startMs": 8900,
+        "endMs": 9020
+      },
+      {
+        "text": "you,",
+        "startMs": 9100,
+        "endMs": 9580
+      }
+    ]
+  },
+  {
+    "text": "really glad you",
+    "startMs": 9700,
+    "endMs": 10140,
+    "tokens": [
+      {
+        "text": "really",
+        "startMs": 9700,
+        "endMs": 9820
+      },
+      {
+        "text": "glad",
+        "startMs": 9900,
+        "endMs": 10060
+      },
+      {
+        "text": "you",
+        "startMs": 10100,
+        "endMs": 10140
+      }
+    ]
+  },
+  {
+    "text": "enjoyed it.",
+    "startMs": 10220,
+    "endMs": 11100,
+    "tokens": [
+      {
+        "text": "enjoyed",
+        "startMs": 10220,
+        "endMs": 10540
+      },
+      {
+        "text": "it.",
+        "startMs": 10620,
+        "endMs": 11100
+      }
+    ]
+  },
+  {
+    "text": "Now:",
+    "startMs": 11180,
+    "endMs": 11860,
+    "tokens": [
+      {
+        "text": "Now:",
+        "startMs": 11180,
+        "endMs": 11860
+      }
+    ]
+  },
+  {
+    "text": "obviously,",
+    "startMs": 11900,
+    "endMs": 12580,
+    "tokens": [
+      {
+        "text": "obviously,",
+        "startMs": 11900,
+        "endMs": 12580
+      }
+    ]
+  },
+  {
+    "text": "the feed was",
+    "startMs": 12620,
+    "endMs": 13260,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 12620,
+        "endMs": 12780
+      },
+      {
+        "text": "feed",
+        "startMs": 12860,
+        "endMs": 12940
+      },
+      {
+        "text": "was",
+        "startMs": 13020,
+        "endMs": 13260
+      }
+    ]
+  },
+  {
+    "text": "waiting for me to",
+    "startMs": 13420,
+    "endMs": 13900,
+    "tokens": [
+      {
+        "text": "waiting",
+        "startMs": 13420,
+        "endMs": 13580
+      },
+      {
+        "text": "for",
+        "startMs": 13620,
+        "endMs": 13660
+      },
+      {
+        "text": "me",
+        "startMs": 13740,
+        "endMs": 13820
+      },
+      {
+        "text": "to",
+        "startMs": 13860,
+        "endMs": 13900
+      }
+    ]
+  },
+  {
+    "text": "arrive.",
+    "startMs": 13980,
+    "endMs": 14940,
+    "tokens": [
+      {
+        "text": "arrive.",
+        "startMs": 13980,
+        "endMs": 14940
+      }
+    ]
+  },
+  {
+    "text": "All we did was",
+    "startMs": 15020,
+    "endMs": 15660,
+    "tokens": [
+      {
+        "text": "All",
+        "startMs": 15020,
+        "endMs": 15100
+      },
+      {
+        "text": "we",
+        "startMs": 15180,
+        "endMs": 15260
+      },
+      {
+        "text": "did",
+        "startMs": 15340,
+        "endMs": 15420
+      },
+      {
+        "text": "was",
+        "startMs": 15500,
+        "endMs": 15660
+      }
+    ]
+  },
+  {
+    "text": "write down who it",
+    "startMs": 15780,
+    "endMs": 16380,
+    "tokens": [
+      {
+        "text": "write",
+        "startMs": 15780,
+        "endMs": 15900
+      },
+      {
+        "text": "down",
+        "startMs": 16020,
+        "endMs": 16140
+      },
+      {
+        "text": "who",
+        "startMs": 16180,
+        "endMs": 16220
+      },
+      {
+        "text": "it",
+        "startMs": 16300,
+        "endMs": 16380
+      }
+    ]
+  },
+  {
+    "text": "is.",
+    "startMs": 16460,
+    "endMs": 16967,
+    "tokens": [
+      {
+        "text": "is.",
+        "startMs": 16460,
+        "endMs": 16967
+      }
+    ]
+  },
+  {
+    "text": "That's called a",
+    "startMs": 16993,
+    "endMs": 17500,
+    "tokens": [
+      {
+        "text": "That's",
+        "startMs": 16993,
+        "endMs": 17100
+      },
+      {
+        "text": "called",
+        "startMs": 17180,
+        "endMs": 17420
+      },
+      {
+        "text": "a",
+        "startMs": 17460,
+        "endMs": 17500
+      }
+    ]
+  },
+  {
+    "text": "persona.",
+    "startMs": 17940,
+    "endMs": 18433,
+    "tokens": [
+      {
+        "text": "persona.",
+        "startMs": 17940,
+        "endMs": 18433
+      }
+    ]
+  },
+  {
+    "text": "The AI reads it",
+    "startMs": 18487,
+    "endMs": 19260,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 18487,
+        "endMs": 18540
+      },
+      {
+        "text": "AI",
+        "startMs": 18620,
+        "endMs": 18940
+      },
+      {
+        "text": "reads",
+        "startMs": 19020,
+        "endMs": 19100
+      },
+      {
+        "text": "it",
+        "startMs": 19180,
+        "endMs": 19260
+      }
+    ]
+  },
+  {
+    "text": "before every",
+    "startMs": 19420,
+    "endMs": 19900,
+    "tokens": [
+      {
+        "text": "before",
+        "startMs": 19420,
+        "endMs": 19580
+      },
+      {
+        "text": "every",
+        "startMs": 19660,
+        "endMs": 19900
+      }
+    ]
+  },
+  {
+    "text": "answer.",
+    "startMs": 20060,
+    "endMs": 20620,
+    "tokens": [
+      {
+        "text": "answer.",
+        "startMs": 20060,
+        "endMs": 20620
+      }
+    ]
+  },
+  {
+    "text": "Want a calm",
+    "startMs": 20700,
+    "endMs": 21180,
+    "tokens": [
+      {
+        "text": "Want",
+        "startMs": 20700,
+        "endMs": 20780
+      },
+      {
+        "text": "a",
+        "startMs": 20860,
+        "endMs": 20940
+      },
+      {
+        "text": "calm",
+        "startMs": 21020,
+        "endMs": 21180
+      }
+    ]
+  },
+  {
+    "text": "developer instead?",
+    "startMs": 21420,
+    "endMs": 22380,
+    "tokens": [
+      {
+        "text": "developer",
+        "startMs": 21420,
+        "endMs": 21660
+      },
+      {
+        "text": "instead?",
+        "startMs": 21860,
+        "endMs": 22380
+      }
+    ]
+  },
+  {
+    "text": "Change the text.",
+    "startMs": 22500,
+    "endMs": 23420,
+    "tokens": [
+      {
+        "text": "Change",
+        "startMs": 22500,
+        "endMs": 22620
+      },
+      {
+        "text": "the",
+        "startMs": 22660,
+        "endMs": 22700
+      },
+      {
+        "text": "text.",
+        "startMs": 22900,
+        "endMs": 23420
+      }
+    ]
+  },
+  {
+    "text": "You can do this",
+    "startMs": 23500,
+    "endMs": 23980,
+    "tokens": [
+      {
+        "text": "You",
+        "startMs": 23500,
+        "endMs": 23580
+      },
+      {
+        "text": "can",
+        "startMs": 23620,
+        "endMs": 23660
+      },
+      {
+        "text": "do",
+        "startMs": 23740,
+        "endMs": 23820
+      },
+      {
+        "text": "this",
+        "startMs": 23900,
+        "endMs": 23980
+      }
+    ]
+  },
+  {
+    "text": "too.",
+    "startMs": 24060,
+    "endMs": 24620,
+    "tokens": [
+      {
+        "text": "too.",
+        "startMs": 24060,
+        "endMs": 24620
+      }
+    ]
+  },
+  {
+    "text": "Write down four",
+    "startMs": 24700,
+    "endMs": 25340,
+    "tokens": [
+      {
+        "text": "Write",
+        "startMs": 24700,
+        "endMs": 24780
+      },
+      {
+        "text": "down",
+        "startMs": 24860,
+        "endMs": 25100
+      },
+      {
+        "text": "four",
+        "startMs": 25220,
+        "endMs": 25340
+      }
+    ]
+  },
+  {
+    "text": "things:",
+    "startMs": 25420,
+    "endMs": 26060,
+    "tokens": [
+      {
+        "text": "things:",
+        "startMs": 25420,
+        "endMs": 26060
+      }
+    ]
+  },
+  {
+    "text": "who it is,",
+    "startMs": 26100,
+    "endMs": 26913,
+    "tokens": [
+      {
+        "text": "who",
+        "startMs": 26100,
+        "endMs": 26140
+      },
+      {
+        "text": "it",
+        "startMs": 26220,
+        "endMs": 26300
+      },
+      {
+        "text": "is,",
+        "startMs": 26380,
+        "endMs": 26913
+      }
+    ]
+  },
+  {
+    "text": "how it talks,",
+    "startMs": 26967,
+    "endMs": 27847,
+    "tokens": [
+      {
+        "text": "how",
+        "startMs": 26967,
+        "endMs": 27020
+      },
+      {
+        "text": "it",
+        "startMs": 27100,
+        "endMs": 27180
+      },
+      {
+        "text": "talks,",
+        "startMs": 27340,
+        "endMs": 27847
+      }
+    ]
+  },
+  {
+    "text": "what it knows,",
+    "startMs": 27873,
+    "endMs": 28753,
+    "tokens": [
+      {
+        "text": "what",
+        "startMs": 27873,
+        "endMs": 27900
+      },
+      {
+        "text": "it",
+        "startMs": 27980,
+        "endMs": 28060
+      },
+      {
+        "text": "knows,",
+        "startMs": 28140,
+        "endMs": 28753
+      }
+    ]
+  },
+  {
+    "text": "when to stay",
+    "startMs": 28807,
+    "endMs": 29260,
+    "tokens": [
+      {
+        "text": "when",
+        "startMs": 28807,
+        "endMs": 28860
+      },
+      {
+        "text": "to",
+        "startMs": 28940,
+        "endMs": 29020
+      },
+      {
+        "text": "stay",
+        "startMs": 29100,
+        "endMs": 29260
+      }
+    ]
+  },
+  {
+    "text": "quiet.",
+    "startMs": 29620,
+    "endMs": 30060,
+    "tokens": [
+      {
+        "text": "quiet.",
+        "startMs": 29620,
+        "endMs": 30060
+      }
+    ]
+  },
+  {
+    "text": "And now",
+    "startMs": 30140,
+    "endMs": 30780,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 30140,
+        "endMs": 30220
+      },
+      {
+        "text": "now",
+        "startMs": 30380,
+        "endMs": 30780
+      }
+    ]
+  }
+]

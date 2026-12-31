@@ -4,7 +4,7 @@
   "slug": "one-bot-three-personas",
   "sourceScript": "episodes/011-one-bot-three-personas/script.md",
   "script": "episodes/011-one-bot-three-personas/spoken.md",
-  "targetDuration": 33.5,
+  "targetDuration": 31,
   "shots": [
     {
       "id": "01",
@@ -39,7 +39,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4.4
+      "durationHint": 4.4,
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": "+3.42",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "02",
@@ -73,7 +80,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 3
+      "durationHint": 3,
+      "sfx": [
+        {
+          "cue": "comment-lands",
+          "at": "+0.35",
+          "gainDb": -17
+        }
+      ]
     },
     {
       "id": "03",
@@ -247,7 +261,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": "+0.72",
+          "gainDb": -16
+        }
+      ]
     },
     {
       "id": "08",

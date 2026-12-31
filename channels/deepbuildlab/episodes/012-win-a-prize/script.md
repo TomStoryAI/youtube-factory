@@ -1,6 +1,6 @@
 # This Button Posts In Your Name.
 
-**Episode 012** · 9:16 · about 39 s · English · Deep Build Lab · approved by the owner on 2026-12-31 ("Film 12 is a go"), with the concept added.
+**Episode 012** · 9:16 · 39.3 s · English · Deep Build Lab · approved by the owner on 2026-12-31 ("Film 12 is a go"), with the concept added. Voice Marcus, recorded on 2026-12-31.
 
 **The message:** a program that runs only on your own computer can still be used by a bad website, because your browser is in there too.
 

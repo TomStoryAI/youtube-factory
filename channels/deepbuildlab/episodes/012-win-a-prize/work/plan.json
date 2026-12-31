@@ -4,7 +4,7 @@
   "slug": "win-a-prize",
   "sourceScript": "episodes/012-win-a-prize/script.md",
   "script": "episodes/012-win-a-prize/spoken.md",
-  "targetDuration": 39.2,
+  "targetDuration": 39.3,
   "shots": [
     {
       "id": "01",
@@ -44,7 +44,12 @@
         {
           "cue": "button-click",
           "at": "+1.05",
-          "gainDb": -13
+          "gainDb": -15
+        },
+        {
+          "cue": "comment-lands",
+          "at": "+2.71",
+          "gainDb": -15
         }
       ]
     },
@@ -118,8 +123,8 @@
       "sfx": [
         {
           "cue": "glass-slam",
-          "at": "+0.3",
-          "gainDb": -14
+          "at": "+0.30",
+          "gainDb": -16
         }
       ]
     },
@@ -327,7 +332,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 1.9
+      "durationHint": 1.9,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+0.87",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "10",

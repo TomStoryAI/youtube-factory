@@ -3,6 +3,7 @@
  * Tried on 2026-12-31 from a public page in a normal Chrome against our own unfixed bot, with a fake account. Nobody was attacked.
  */
 import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
+import captions from '../../episodes/012-win-a-prize/work/captions.json';
 import plan from '../../episodes/012-win-a-prize/work/plan.json';
 import { DISPLAY, el, FONTS, gsap, MONO, P, slab, soft, stage, text } from './factory';
 
@@ -55,7 +56,7 @@ const Deputy = ({ p }) => {
 };
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
   const inside = (box, x, y, z = 34) => {
     const node = el(box, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
