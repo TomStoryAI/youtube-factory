@@ -3,7 +3,7 @@
 ## 2026-12-31
 
 **Reichweite** Warum TikTok und Instagram uns kaum zeigen. TikTok: Alle neun Filme, die am 25.12. hochgeladen wurden (Tag der Kontoeröffnung, beide Kanäle), stehen bei 0, egal wann sie erschienen.
-Fast alle späteren bekamen einen Test. Vermutlich die Prüfung neuer Konten, nicht bewiesen; das Skript war es nicht. Instagram: Die ersten sechs Reels bekamen 73 bis 153 Aufrufe und
+Fast alle späteren bekamen einen Test. Vermutlich die Prüfung neuer Konten, nicht bewiesen; das Skript war es nicht. Instagram: Die ersten fünf Reels bekamen 73 bis 153 Aufrufe und
 kein einziges Like, danach 3, 70, 5 und 4. Clanker Studio bekam am selben Tag mit demselben Skript 320 bis 5.016 und sofort Likes. Das Konto wird also getestet, der Test fällt durch.
 
 **Merken** Jeder Anfang sieht gleich aus: Türkis, Überschrift, stehender Roboter, dann ein englischer Satz. Die erste Sekunde muss ohne Ton und ohne Englisch zeigen, was passiert.
