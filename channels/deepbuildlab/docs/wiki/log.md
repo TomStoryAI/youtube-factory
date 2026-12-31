@@ -2,6 +2,9 @@
 
 ## 2026-12-31
 
+**Profile** Vom Menschen: „Fix all profiles and see that my github repos are listed“. YouTube hat neue Beschreibung und fünf Links (youtube-factory, comment-agent, agent-tools, TomStoryStudio, ganzes GitHub), Instagram und TikTok
+nennen github.com/TomStoryAI im Text. Ein anklickbarer Link geht bei Instagram nur in der App am Handy. TikTok zeigt eine neue Biografie erst nach etwa einer Minute; ein ausgegrautes „Speichern“ heißt: schon gespeichert.
+
 **Instagram geprüft** Anlass: „we still dont have any followers and our reels are not posted correctly in the algorithm“. Ausgeschlossen: Der Profilstatus ist überall grün, und Clanker Studio
 erreicht mit demselben Werkzeug und demselben KI-Label Tausende, obwohl das Konto auch neu ist und kaum Follower hat. Die niedrigere Videoqualität unserer Reels ist Folge weniger Aufrufe, nicht
 Ursache (Instagram bestätigt das selbst). Was bleibt, ist der Inhalt: Fremde sehen nur einen kleinen Teil des Films und kein einziger hat „Gefällt mir“ gedrückt. Wiedergabezeit, Likes und

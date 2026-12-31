@@ -2,9 +2,9 @@
   "slug": "deepbuildlab",
   "name": "Deep Build Lab",
   "handle": "@deepbuildlab",
-  "tagline": "We test how to build with AI agents.",
-  "bio": "We test how to build with AI agents: Claude, DeepSeek and real projects. Unofficial. Not affiliated with DeepSeek or Anthropic.",
-  "description": "Deep Build Lab tests how to build with AI coding agents. We run Claude and DeepSeek on real work from our game and video projects, measure what happens, and show you one thing to copy in about 30 seconds. Unofficial. Not affiliated with DeepSeek or Anthropic. AI-generated content is disclosed.",
+  "tagline": "Your AI writes the code. We show what breaks and how to fix it.",
+  "bio": "Your AI writes the code. We show what breaks and how to fix it.\n👇 Free code: github.com/TomStoryAI\nUnofficial. Videos made with AI.",
+  "description": "Your AI writes the code. What breaks, and how do you stay in control?\n\nEvery Short takes one real problem from our own projects, gives it its proper name and ends with one rule you can copy.\n\nThe code is free and open source:\nYouTube Factory, the pipeline behind these videos: https://github.com/TomStoryAI/youtube-factory\nComment Agent, an AI drafts the reply, a human sends it: https://github.com/TomStoryAI/comment-agent\nAgent Tools, small skills for AI coding agents: https://github.com/TomStoryAI/agent-tools\nTomStory Studio, open-source games made with Godot: https://github.com/TomStoryAI/TomStoryStudio\n\nUnofficial. Not affiliated with Anthropic or DeepSeek. The videos are made with AI tools, and we label them.",
   "cdpPort": 9232,
   "replyLinks": ["github.com/TomStoryAI/youtube-factory"],
   "youtube": {
