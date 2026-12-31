@@ -1,0 +1,357 @@
+{
+  "id": "014",
+  "title": "One Comment. Four Programs.",
+  "slug": "one-comment-four-programs",
+  "sourceScript": "episodes/014-one-comment-four-programs/script.md",
+  "script": "episodes/014-one-comment-four-programs/spoken.md",
+  "targetDuration": 34.8,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "1 comment. 4 programs.",
+      "scriptLine": "One comment. And the AI plans four programs to answer it.",
+      "keywords": [
+        "four"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1 comment.",
+            "4 programs."
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "02",
+      "beat": "All we wanted: a little help",
+      "scriptLine": "All we wanted was a little help with the comments on our videos.",
+      "keywords": [
+        "help"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "All we wanted:",
+            "a little help"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "03",
+      "beat": "Plus a database and a timer",
+      "scriptLine": "It added a database. And a timer.",
+      "keywords": [
+        "database"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Plus a database",
+            "and a timer"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.4
+    },
+    {
+      "id": "04",
+      "beat": "Docker too? \"Yes.\"",
+      "scriptLine": "We asked: should we put it all in Docker? It said yes.",
+      "keywords": [
+        "yes"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Docker too?",
+            "\"Yes.\""
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "05",
+      "beat": "It didn't say: that's too much",
+      "scriptLine": "It didn't say: that's a lot for one comment.",
+      "keywords": [
+        "lot"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "It didn't say:",
+            "that's too much"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8
+    },
+    {
+      "id": "06",
+      "beat": "Two questions changed it all",
+      "scriptLine": "So we asked two other questions. What do we already have? And what is the easiest version that is still safe?",
+      "keywords": [
+        "easiest"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Two questions",
+            "changed it all"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6.2
+    },
+    {
+      "id": "07",
+      "beat": "We had a page. We repaired it",
+      "scriptLine": "The big plan was gone. We already had a page with a Send button. We repaired that, the same evening.",
+      "keywords": [
+        "repaired"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "We had a page.",
+            "We repaired it"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.8
+    },
+    {
+      "id": "08",
+      "beat": "YAGNI: you aren't gonna need it",
+      "scriptLine": "Developers call it YAGNI: you aren't gonna need it.",
+      "keywords": [
+        "YAGNI"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "YAGNI: you aren't",
+            "gonna need it"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "09",
+      "beat": "Ask this before the AI builds",
+      "scriptLine": "Copy these two questions. Ask them before the AI builds.",
+      "keywords": [
+        "before"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Ask this before",
+            "the AI builds"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.4
+    },
+    {
+      "id": "10",
+      "beat": "1 comment. 4 programs.",
+      "scriptLine": "Or you get",
+      "keywords": [
+        "get"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1 comment.",
+            "4 programs."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.8
+    }
+  ],
+  "audio": {
+    "vo": "episodes/014-one-comment-four-programs/work/audio/vo/raw.mp3",
+    "music": "episodes/014-one-comment-four-programs/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/014-one-comment-four-programs/work/audio/sfx"
+  }
+}

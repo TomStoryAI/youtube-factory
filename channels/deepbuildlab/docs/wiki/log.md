@@ -2,6 +2,15 @@
 
 ## 2026-12-31
 
+**Produktion** Skripte und Schlüsselbilder für drei neue Folgen, alle warten auf G1: 013 (Zahlung hängt, noch mal drücken? Idempotenz), 014 (ein Kommentar, vier Programme:
+YAGNI, vom Menschen am 29.12. gewünscht) und 015 (Boss-Kampf vor dem Merge, Idee des Menschen, als Ergänzung zum Grilling).
+
+**Test** Für 013: 40-mal die Leitung gekappt und noch mal gesendet. Mit der Liste bekam niemand zwei Antworten, ohne sie alle 40. Merken: Idempotenz heißt „wirkt einmal“, nicht
+„läuft einmal“. Und: Was der Figur auf den Kopf kommt, darf den Rotor nicht verdecken; der Boss trägt deshalb Hörner statt einer Krone.
+
+**Entscheidung** Vom Menschen: Nichts von vor Folge 011 geht noch hinaus („our content just got so much better“). 007 erscheint nicht, und die Lücken bei 006 (Instagram, TikTok)
+sowie 008 und 009 (TikTok) bleiben offen. Weiter geht es mit 012 und den neuen Folgen; das Go für 012 gibt der Mensch.
+
 **Release** Folge 011 „Our AI Was Boring. So We Made It A Cat.“ öffentlich, vom Menschen freigegeben („release episode 11 to all platforms“):
 [YouTube](https://www.youtube.com/shorts/MxANbvGpDFs), [Instagram](https://www.instagram.com/deepbuildlab/reel/DhnFKonv5dK/), [TikTok](https://www.tiktok.com/@deepbuildlab/video/7725422458286656790).
 

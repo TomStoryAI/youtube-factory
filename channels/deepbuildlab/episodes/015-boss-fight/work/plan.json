@@ -1,0 +1,391 @@
+{
+  "id": "015",
+  "title": "I Can't Ship Until I Beat The Boss.",
+  "slug": "boss-fight",
+  "sourceScript": "episodes/015-boss-fight/script.md",
+  "script": "episodes/015-boss-fight/spoken.md",
+  "targetDuration": 39.8,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "To ship it: beat the boss",
+      "scriptLine": "My AI wrote the code. To ship it, I have to win a boss fight.",
+      "keywords": [
+        "boss"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "To ship it:",
+            "beat the boss"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8
+    },
+    {
+      "id": "02",
+      "beat": "One question: why?",
+      "scriptLine": "The boss asks one question. Why is it built like this?",
+      "keywords": [
+        "Why"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One question:",
+            "why?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "03",
+      "beat": "Tests check code. Not you.",
+      "scriptLine": "Tests check the code. They don't check you.",
+      "keywords": [
+        "you"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Tests check code.",
+            "Not you."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "04",
+      "beat": "That gap is called comprehension debt",
+      "scriptLine": "That gap has a name: comprehension debt.",
+      "keywords": [
+        "comprehension"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "That gap is called",
+            "comprehension debt"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8
+    },
+    {
+      "id": "05",
+      "beat": "Write it down before posting?",
+      "scriptLine": "A real one. Before our helper posts a reply, it writes down: sending. Why before, and not after?",
+      "keywords": [
+        "before"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Write it down",
+            "before posting?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6
+    },
+    {
+      "id": "06",
+      "beat": "What it does? Only a hit",
+      "scriptLine": "It saves the status? That's what it does. A hit, but no win.",
+      "keywords": [
+        "hit"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "What it does?",
+            "Only a hit"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "07",
+      "beat": "Why it does it? Win.",
+      "scriptLine": "If it crashes after posting, nobody remembers, and we post twice. That's the reason. Win.",
+      "keywords": [
+        "Win"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Why it does it?",
+            "Win."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.4
+    },
+    {
+      "id": "08",
+      "beat": "Grill the plan. Fight the change",
+      "scriptLine": "Matt Pocock's grilling questions your plan before the build. This asks once more, before the merge.",
+      "keywords": [
+        "merge"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Grill the plan.",
+            "Fight the change"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.4
+    },
+    {
+      "id": "09",
+      "beat": "The rule to copy",
+      "scriptLine": "The rule: if you can't say why, don't ship it.",
+      "keywords": [
+        "why"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.2
+    },
+    {
+      "id": "10",
+      "beat": "One text file, free to copy",
+      "scriptLine": "It's one short text file, and it's free.",
+      "keywords": [
+        "free"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "One text file,",
+            "free to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.4
+    },
+    {
+      "id": "11",
+      "beat": "To ship it: beat the boss",
+      "scriptLine": "And",
+      "keywords": [
+        "And"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "To ship it:",
+            "beat the boss"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.6
+    }
+  ],
+  "audio": {
+    "vo": "episodes/015-boss-fight/work/audio/vo/raw.mp3",
+    "music": "episodes/015-boss-fight/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/015-boss-fight/work/audio/sfx"
+  }
+}

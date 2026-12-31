@@ -1,0 +1,391 @@
+{
+  "id": "013",
+  "title": "Your Payment Froze. Press Again?",
+  "slug": "press-pay-again",
+  "sourceScript": "episodes/013-press-pay-again/script.md",
+  "script": "episodes/013-press-pay-again/spoken.md",
+  "targetDuration": 39.6,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Payment frozen. Press again?",
+      "scriptLine": "You press Pay. The screen freezes. Do you press it again?",
+      "keywords": [
+        "again"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Payment frozen.",
+            "Press again?"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.8
+    },
+    {
+      "id": "02",
+      "beat": "Press again: pay twice?",
+      "scriptLine": "If you do, you may pay twice.",
+      "keywords": [
+        "twice"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Press again:",
+            "pay twice?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.2
+    },
+    {
+      "id": "03",
+      "beat": "A reply goes out. The line dies.",
+      "scriptLine": "Programs get stuck like that too. Our AI helper posts a reply for us, and the line goes dead.",
+      "keywords": [
+        "dead"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "A reply goes out.",
+            "The line dies."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.4
+    },
+    {
+      "id": "04",
+      "beat": "Did it arrive? It can't know",
+      "scriptLine": "Did the answer arrive? The helper can't know.",
+      "keywords": [
+        "arrive"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Did it arrive?",
+            "It can't know"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.8
+    },
+    {
+      "id": "05",
+      "beat": "Just try again? Answered twice",
+      "scriptLine": "If it just tries again, somebody may get the same answer twice.",
+      "keywords": [
+        "twice"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Just try again?",
+            "Answered twice"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "06",
+      "beat": "Before it sends: write it down",
+      "scriptLine": "So before it sends, it writes the comment's number on a list.",
+      "keywords": [
+        "list"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Before it sends:",
+            "write it down"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.6
+    },
+    {
+      "id": "07",
+      "beat": "Already there? Don't send",
+      "scriptLine": "Number already there? Then it won't send again. A human takes a look.",
+      "keywords": [
+        "human"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Already there?",
+            "Don't send"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "08",
+      "beat": "Without: 40 twice With the list: 0",
+      "scriptLine": "We cut the line forty times and pressed Send again. Without the list, forty people got two answers. With it, nobody.",
+      "keywords": [
+        "nobody"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Without: 40 twice",
+            "With the list: 0"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 6.6
+    },
+    {
+      "id": "09",
+      "beat": "Idempotency: twice counts once",
+      "scriptLine": "The name for it: idempotency. Do it twice, it counts once.",
+      "keywords": [
+        "idempotency"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Idempotency:",
+            "twice counts once"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4
+    },
+    {
+      "id": "10",
+      "beat": "The rule to copy",
+      "scriptLine": "The rule: write it down first. Then do it.",
+      "keywords": [
+        "first"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "11",
+      "beat": "Payment frozen. Press again?",
+      "scriptLine": "So",
+      "keywords": [
+        "So"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Payment frozen.",
+            "Press again?"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.6
+    }
+  ],
+  "audio": {
+    "vo": "episodes/013-press-pay-again/work/audio/vo/raw.mp3",
+    "music": "episodes/013-press-pay-again/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/013-press-pay-again/work/audio/sfx"
+  }
+}
