@@ -1,9 +1,24 @@
 /**
- * Film 014 "One Comment. Four Programs.": YAGNI, told with our own design of 2026-12-29. Draft for G1: only the opening (line 1),
- * the growing plan (3, 4) and the two questions (6, 9) are drawn. Sources: episodes/014-one-comment-four-programs/script.md.
+ * Film 014 "One Comment. Four Programs.": YAGNI, told with our own design of 2026-12-29.
+ * Sources: episodes/014-one-comment-four-programs/script.md.
  */
 import plan from '../../episodes/014-one-comment-four-programs/work/plan.json';
-import { el, FONTS, gsap, P, remark, slab, soft, stage, TAU, text } from './factory';
+import {
+  address,
+  el,
+  FONTS,
+  gsap,
+  head,
+  inside,
+  P,
+  REPO,
+  remark,
+  slab,
+  soft,
+  stage,
+  TAU,
+  text,
+} from './factory';
 
 export const fonts = FONTS;
 export const seconds = plan.targetDuration;
@@ -14,11 +29,6 @@ const NAMES = ['Collector', 'Writer', 'Dashboard', 'Poster'];
 export function film(root, { episode }) {
   const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
-  const inside = (box, x, y, z = 34) => {
-    const node = el(box, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
-    gsap.set(node, { x, y, z });
-    return node;
-  };
   /** One program of the plan: a heavy block with a turning wheel. */
   const machine = (box, name, x, y, w = 480, h = 250, color: string = P.orange) => {
     const node = inside(box, x, y, 40);
@@ -58,6 +68,10 @@ export function film(root, { episode }) {
     go(node, four + i * 0.11, { z: 130 }, 0.12, 'power2.out');
     go(node, four + i * 0.11 + 0.13, { z: 40 }, 0.3, soft);
   });
+  // They lift again before the film starts over, so the seam is not seen.
+  all.forEach((node, i) => {
+    go(node, L - 0.3, { y: spots[i][1] - (i < 2 ? 0 : 40), rotationZ: i % 2 ? 2 : -2 }, 0.3, soft);
+  });
   rings(0.75, { y: -60, z: 120, size: 6 });
   const one = group(...HOOK);
   slab(one, 700, 184, 36, P.foam, {
@@ -90,6 +104,7 @@ export function film(root, { episode }) {
   );
   for (const thing of [big, one]) {
     go(thing, s[1] - 0.4, { x: -1600 }, 0.45, 'power2.in');
+    put(thing, s[9] - 0.5, { x: 1700 });
     go(thing, s[9] - 0.4, { x: thing === one ? 20 : 0 }, 0.4, 'power3.out');
   }
   go(me, s[1] - 0.4, { x: 1500 }, 0.45, 'power2.in');
@@ -172,7 +187,154 @@ export function film(root, { episode }) {
     ask('1', -230, 330, ['What do we', 'already have?'], first);
     ask('2', 170, 410, ['What is the easiest', 'version that is', 'still safe?'], second);
   };
-  card(s[5], s[6], cue(5, 'What do') - 0.2, cue(5, 'And what') - 0.1);
+  card(s[5], s[6], cue(5, 'What do') - 0.1, cue(5, 'And what') - 0.1);
   card(s[8], s[9], s[8] - 0.1, s[8] + 0.15);
+
+  /* 2: what we wanted: one comment, one empty reply */
+  const WISH: [number, number] = [s[1] - 0.4, s[2] + 0.4];
+  const card2 = (y, front, color, late, h = 230) => {
+    const box = group(WISH);
+    slab(box, 960, h, 44, color, { radius: 60, side: P.shallow, front });
+    gsap.set(box, { x: 1600, y, z: 60 });
+    go(box, s[1] - 0.2 + late, { x: 0 }, 0.5, 'power3.out');
+    go(box, s[2] - 0.4, { x: -1600 }, 0.45, 'power2.in');
+    return box;
+  };
+  card2(-270, remark('@viewer', 'How long did it take?', P.kelp), P.foam, 0);
+  const field = card2(20, text(60, 72, 66, 'Your reply', { css: 'opacity:.45' }), P.shallow, 0.12);
+  const cursor = el(field, `left:-430px;top:-52px;width:10px;height:104px;background:${P.abyss}`);
+  gsap.set(cursor, { z: 30 });
+  f.extras.push((t) => {
+    cursor.style.opacity = t % 0.9 < 0.5 ? '1' : '0';
+  });
+  const asking = human(
+    {
+      x: 1500,
+      y: 400,
+      z: 160,
+      scale: 1,
+      armFront: 60,
+      armBack: 40,
+      kick: 0.4,
+      flip: true,
+      mood: 'calm',
+    },
+    [WISH],
+  );
+  go(asking, s[1] - 0.1, { x: 300 }, 0.5, 'power3.out');
+  const help = cue(1, 'help');
+  go(asking, help, { armFront: 150 }, 0.35, 'power2.out');
+  put(asking, help, { mood: 'happy' });
+  go(asking, s[2] - 0.4, { x: 1500 }, 0.45, 'power2.in');
+
+  /* 5: the one comment next to all of that */
+  go(tiny, cue(4, "that's") - 0.1, { scale: 1.5, x: 230, y: 465 }, 0.35, 'back.out(1.8)');
+  rings(cue(4, "that's"), { x: 230, y: 465, z: 290, size: 4 });
+
+  /* 6: somebody says stop before the two questions come */
+  const first = cue(5, 'What do') - 0.2;
+  const STOP: [number, number] = [s[5] - 0.4, first + 0.5];
+  const wait = group(STOP);
+  slab(wait, 640, 300, 50, P.sun, {
+    radius: 70,
+    side: P.rust,
+    front: text(0, 40, 170, 'Wait.', { css: middle }),
+  });
+  gsap.set(wait, { x: -120, y: -190, z: 90, scale: 0, rotationZ: -8 });
+  go(wait, s[5] + 0.05, { scale: 1, rotationZ: -4 }, 0.35, 'back.out(1.7)');
+  rings(s[5] + 0.15, { x: -120, y: -190, z: 80, size: 6 });
+  const stops = human(
+    {
+      x: 1500,
+      y: 260,
+      z: 160,
+      scale: 1.5,
+      armFront: 150,
+      armBack: 40,
+      kick: 0.4,
+      flip: true,
+      mood: 'calm',
+    },
+    [STOP],
+  );
+  go(stops, s[5] - 0.25, { x: 180 }, 0.45, 'power3.out');
+  const other = cue(5, 'two other');
+  go(stops, other, { armFront: 95 }, 0.3, soft);
+  go(wait, first - 0.05, { x: -1700 }, 0.4, 'power2.in');
+  go(stops, first - 0.05, { x: 1600 }, 0.4, 'power2.in');
+
+  /* 7: the plan sinks, the page we already had stays and gets repaired */
+  const GONE: [number, number] = [s[6] - 0.4, s[6] + 2.4];
+  const old = group(GONE);
+  gsap.set(old, { x: 1600, y: 40, z: 0 });
+  [...NAMES, 'Database', 'Timer'].forEach(
+    (name, i) =>
+      void machine(
+        old,
+        name,
+        i % 2 ? 225 : -225,
+        -300 + Math.floor(i / 2) * 220,
+        420,
+        200,
+        i > 3 ? P.sun : P.orange,
+      ),
+  );
+  go(old, s[6] - 0.25, { x: 0 }, 0.4, 'power3.out');
+  const gone = cue(6, 'gone');
+  go(old, gone - 0.1, { y: 1900, rotationZ: 14 }, 0.8, 'power2.in');
+  const PAGE: [number, number] = [gone, s[7] + 0.4];
+  const page = group(PAGE);
+  slab(page, 960, 820, 50, P.foam, {
+    side: P.shallow,
+    front: `${head(P.abyss, 120, '')}${text(44, 24, 58, 'Our dashboard', { color: P.foam })}<div style="position:absolute;left:0;top:130px;width:960px;height:200px">${remark('@viewer', 'How long did it take?', P.kelp)}</div><div style="position:absolute;left:40px;right:40px;top:350px;height:190px;border-radius:40px;background:${P.shallow}66"></div>${text(84, 402, 64, 'About nine hours.')}`,
+  });
+  gsap.set(page, { y: -1700, z: 40 });
+  go(page, gone + 0.35, { y: 60 }, 0.6, 'power3.out');
+  const broken = inside(page, 210, 285, 50);
+  slab(broken, 440, 170, 50, P.shallow, {
+    radius: 85,
+    side: P.deep,
+    front: text(0, 28, 92, 'Send', { css: `${middle};opacity:.5` }),
+  });
+  gsap.set(broken, { rotationZ: 11 });
+  const fixed = inside(page, 210, 285, 54);
+  slab(fixed, 440, 170, 56, P.sun, {
+    radius: 85,
+    side: P.rust,
+    front: text(0, 28, 92, 'Send', { css: middle }),
+  });
+  gsap.set(fixed, { scale: 0 });
+  const repair = cue(6, 'repaired');
+  go(broken, repair, { rotationZ: 0 }, 0.3, 'back.out(2)');
+  go(fixed, repair + 0.25, { scale: 1 }, 0.3, 'back.out(1.8)');
+  rings(repair + 0.35, { x: 210, y: 345, z: 150, size: 6 });
+  const smith = robot(
+    { x: -1500, y: 420, z: 240, scale: 0.95, armFront: 60, armBack: 40, kick: 0.3, mood: 'calm' },
+    [PAGE],
+  );
+  go(smith, repair - 1, { x: -330 }, 0.5, 'power3.out');
+  go(smith, repair, { armFront: 5 }, 0.25, 'power2.out');
+  put(smith, repair + 0.4, { mood: 'happy' });
+  go(page, s[7] - 0.4, { x: -1600 }, 0.45, 'power2.in');
+  go(smith, s[7] - 0.4, { x: -2000 }, 0.45, 'power2.in');
+
+  /* 8: five letters, five words */
+  const NAME: [number, number] = [s[7] - 0.4, s[8] + 0.4];
+  ['You', "aren't", 'gonna', 'need', 'it.'].forEach((word, i) => {
+    const row = group(NAME);
+    const y = -340 + i * 185;
+    slab(row, 800, 160, 44, P.foam, {
+      radius: 44,
+      side: P.shallow,
+      front: `<div style="position:absolute;left:0;top:0;width:170px;height:160px;background:${P.sun}"></div>${text(0, 8, 118, word[0].toUpperCase(), { css: 'width:170px;text-align:center' })}${text(215, 18, 100, word)}`,
+    });
+    gsap.set(row, { x: i % 2 ? 1600 : -1600, y, z: 40 });
+    go(row, s[7] - 0.15 + i * 0.09, { x: -60 }, 0.5, 'power3.out');
+    const said = cue(7, 'you aren') + i * 0.2;
+    go(row, said, { x: -30, z: 120 }, 0.12, 'power2.out');
+    go(row, said + 0.14, { x: -60, z: 40 }, 0.35, soft);
+    go(row, s[8] - 0.4, { x: -1700 }, 0.45, 'power2.in');
+  });
+  address(f, s[8], s[9], REPO);
   return f.pose;
 }

@@ -1,163 +1,336 @@
 /**
- * Film 013 "Your Payment Froze. Press Again?": idempotency, told with a frozen payment and a reply whose line goes dead.
- * Draft for G1: only the opening (lines 1, 2), the list (6, 7) and the result (8) are drawn. Test: episodes/013-press-pay-again/work/demo.
+ * Film 013 "I Can't Ship Until I Beat The Boss.": the skill boss-fight, one why question before a merge, as an addition to grilling.
+ * The question and the reason are from pull request 17 of comment-agent; "it saves the status" is an example.
  */
-import plan from '../../episodes/013-press-pay-again/work/plan.json';
-import { el, FONTS, gsap, MONO, P, slab, soft, stage, TAU, text } from './factory';
+import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
+import plan from '../../episodes/013-boss-fight/work/plan.json';
+import {
+  address,
+  FONTS,
+  gsap,
+  head,
+  inside,
+  MONO,
+  P,
+  ruleCard,
+  slab,
+  soft,
+  stage,
+  text,
+  tick,
+} from './factory';
+
+const ADDRESS = 'github.com/TomStoryAI/agent-tools';
 
 export const fonts = FONTS;
 export const seconds = plan.targetDuration;
 
 const middle = 'left:0;right:0;text-align:center';
 
+/** Horns and angry brows make the robot the boss. The rotor between them stays free and keeps turning. */
+const Horns = ({ p }) => {
+  const bob = Math.sin(useCurrentFrame() / 11) * 7;
+  return (
+    <g transform={`translate(0 ${bob}) scale(${p.scale}) rotate(${p.tilt})`}>
+      {[-1, 1].map((side) => (
+        <path
+          key={side}
+          transform={`scale(${side} 1)`}
+          d="M 92 -44 Q 120 -92 176 -92 Q 214 -100 222 -168 Q 262 -66 196 -26 Q 168 -8 134 -6 Z"
+          fill={P.foam}
+          stroke={P.abyss}
+          strokeWidth={10}
+          strokeLinejoin="round"
+        />
+      ))}
+      {p.angry ? (
+        <g stroke={P.coral} strokeWidth={15} strokeLinecap="round">
+          <line x1={-50} y1={6} x2={-2} y2={30} />
+          <line x1={76} y1={6} x2={28} y2={30} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { shift: (s) => s[2] + 1.2 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
-  const inside = (box, x, y, z = 34) => {
-    const node = el(box, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
-    gsap.set(node, { x, y, z });
-    return node;
+  /** The boss's bar, as in a game. Returns the red part, so that a hit can make it shorter. */
+  const life = (spans, y) => {
+    const box = group(...spans);
+    slab(box, 1040, 120, 40, P.abyss, {
+      radius: 40,
+      front: `<div class="life" style="position:absolute;left:18px;top:18px;width:1004px;height:84px;border-radius:26px;background:${P.coral}"></div>${text(50, 28, 52, 'BOSS', { color: P.foam })}${text(0, 34, 42, 'your own change', { color: P.foam, css: 'left:auto;right:50px' })}`,
+    });
+    gsap.set(box, { y, z: 60 });
+    return { box, bar: box.querySelector('.life') };
+  };
+  const bubble = (spans, w, h, lines, size, color: string = P.foam, ink: string = P.abyss) => {
+    const box = group(...spans);
+    slab(box, w, h, 44, color, {
+      radius: 56,
+      side: color === P.foam ? P.shallow : P.abyss,
+      front: lines
+        .map((line, i) =>
+          text(0, (h - lines.length * size * 1.2) / 2 + i * size * 1.2, size, line, {
+            color: ink,
+            css: middle,
+          }),
+        )
+        .join(''),
+    });
+    return box;
   };
 
-  /* 1: the payment freezes with your finger over the button. The last line ends in this first picture. */
+  /* 1 and 2: the boss stands between you and the button. The last line ends in this first picture. */
   const HOOK: [number, number][] = [
     [-1, s[2] + 0.5],
     [s[10] - 0.5, L + 1],
   ];
-  const phone = group(...HOOK);
-  gsap.set(phone, { x: -140, y: 60, z: 20, rotationZ: -3 });
-  slab(phone, 660, 1000, 60, P.foam, {
-    radius: 80,
+  const { box: bar } = life(HOOK, -410);
+  const boss = robot(
+    {
+      x: 0,
+      y: -30,
+      z: 40,
+      scale: 1.75,
+      angry: true,
+      armFront: 70,
+      armBack: 70,
+      kick: 0.15,
+      mood: 'calm',
+    },
+    HOOK,
+    { extra: (p) => <Horns p={p} /> },
+  );
+  const ship = group(...HOOK);
+  slab(ship, 560, 180, 60, P.kelp, {
+    radius: 90,
     side: P.abyss,
-    front: `<div style="position:absolute;inset:0;border:18px solid ${P.abyss};border-radius:80px;box-sizing:border-box"></div>${text(0, 80, 54, 'Your order', { css: `${middle};opacity:.65` })}${text(0, 140, 220, '$80', { css: middle })}`,
+    front: text(0, 24, 108, 'SHIP IT', { color: P.foam, css: middle }),
   });
-  const wait = inside(phone, 0, 30, 60);
-  const ring = el(
-    wait,
-    `left:-95px;top:-95px;width:190px;height:190px;box-sizing:border-box;border-radius:50%;border:30px solid ${P.shallow};border-top-color:${P.coral}`,
-  );
-  const pay = inside(phone, 0, 300, 70);
-  slab(pay, 520, 230, 70, P.sun, {
-    radius: 115,
-    side: P.rust,
-    front: text(0, 38, 126, 'PAY', { css: middle }),
-  });
-  const frozen = cue(0, 'freezes');
-  f.extras.push((t) => {
-    const run = t > s[2] ? 0 : Math.min(t, frozen);
-    ring.style.transform = `rotate(${(run * TAU * 0.9 * 57.3).toFixed(1)}deg)`;
-  });
-  /* Ice over the glass: the picture says "frozen" without a word. */
-  const ice = inside(phone, 0, 0, 112);
-  el(
-    ice,
-    `left:-330px;top:-500px;width:660px;height:1000px;border-radius:80px;overflow:hidden;background:${P.shallow}8c`,
-    `<svg viewBox="0 0 660 1000" width="660" height="1000"><g fill="none" stroke="${P.foam}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"><path d="M0 130 L150 210 L240 90 L330 0 M150 210 L190 380 L60 470 L0 460 M190 380 L330 430 M660 250 L540 330 L560 470 L660 540 M540 330 L430 240 L470 0 M0 820 L140 760 L230 880 L210 1000 M140 760 L110 640 M660 800 L520 780 L430 900 L450 1000"/></g><g fill="${P.foam}" opacity=".8"><path d="M0 0 H300 L150 60 L70 190 L0 260 Z M660 1000 H330 L470 940 L580 800 L660 740 Z M660 0 V170 L590 80 L480 0 Z M0 1000 V800 L70 900 L190 1000 Z"/></g></svg>`,
-  );
+  gsap.set(ship, { x: 0, y: 530, z: 0 });
   const me = human(
     {
-      ...{ x: 245, y: 390, z: 260, scale: 1, tilt: -8, armFront: 105, armBack: 40, kick: 0.4 },
-      ...{ flip: true, mood: 'strain' },
+      x: -390,
+      y: 440,
+      z: 260,
+      scale: 0.8,
+      tilt: 8,
+      armFront: 60,
+      armBack: 30,
+      kick: 0.7,
+      mood: 'strain',
     },
     HOOK,
   );
-  const press = 0.45;
-  go(me, 0, { y: 350, armFront: 92 }, press, 'power2.in');
-  go(pay, press, { z: 24 }, 0.08, 'power1.in');
-  go(pay, press + 0.12, { z: 70 }, 0.3, 'back.out(3)');
-  rings(press, { x: -140, y: 360, z: 170, size: 5 });
-  go(me, press + 0.2, { y: 390, armFront: 125 }, 0.5, soft);
-  put(ice, 0, { opacity: 0.0 });
-  put(ice, -1, { opacity: 1 });
-  go(ice, frozen - 0.1, { opacity: 1 }, 0.25, 'power3.out');
-  rings(frozen, { x: -140, y: 60, z: 190, size: 6, color: P.foam });
-  const again = cue(0, 'again');
-  for (const [at, y] of [
-    [again - 0.9, 345],
-    [again - 0.45, 400],
-    [again, 350],
-  ])
-    go(me, at, { y, armFront: 105 }, 0.4, soft);
+  go(me, 0, { x: -290, armFront: 20 }, 0.8, 'power3.in');
+  go(boss, 0.5, { armBack: 15 }, 0.3, 'power3.in');
+  rings(0.82, { x: -190, y: 400, z: 240, size: 5, color: P.coral });
+  go(me, 0.84, { x: -420, y: 470, tilt: -16, armFront: 140 }, 0.5, 'power3.out');
+  const why = bubble([[s[1], s[2] + 0.5]], 640, 300, ['WHY?'], 220, P.sun);
+  gsap.set(why, { x: 60, y: 330, z: 330, scale: 0, rotationZ: -8 });
+  go(why, cue(1, 'why') - 0.15, { scale: 1, rotationZ: -4 }, 0.35, 'back.out(1.6)');
+  for (const thing of [bar, ship, why]) go(thing, s[2] - 0.4, { x: 1700 }, 0.45, 'power2.in');
+  go(boss, s[2] - 0.4, { x: 1700 }, 0.45, 'power2.in');
+  go(me, s[2] - 0.4, { x: -1500 }, 0.45, 'power2.in');
+  go(bar, s[10] - 0.45, { x: 0 }, 0.4, 'power3.out');
+  go(ship, s[10] - 0.45, { x: 0 }, 0.4, 'power3.out');
+  go(boss, s[10] - 0.45, { x: 0, armBack: 70 }, 0.4, 'power3.out');
+  put(me, s[10] - 0.5, { y: 440, tilt: 8, armFront: 60 });
+  go(me, s[10] - 0.45, { x: -390 }, 0.4, 'power3.out');
 
-  /* 2: two receipts for one order */
-  const bill = (at, x, y, turn, color, note) => {
-    const box = group([at - 0.1, s[2] + 0.5]);
-    slab(box, 520, 270, 40, color, {
-      radius: 30,
-      side: P.rust,
-      front: `${text(40, 26, 50, note, { color: P.foam, css: 'opacity:.95' })}${text(40, 84, 140, '-$80', { color: P.foam })}`,
-    });
-    gsap.set(box, { x: -140, y: 200, z: 120, scale: 0.2, rotationZ: 0 });
-    go(box, at, { x, y, z: 320, scale: 1, rotationZ: turn }, 0.4, 'power3.out');
-    rings(at + 0.2, { x, y, z: 280, size: 5, color });
-    go(box, s[2] - 0.4, { x: -1500 }, 0.45, 'power2.in');
-  };
-  bill(s[1] + 0.35, -210, -230, -5, P.kelp, 'Paid');
-  bill(cue(1, 'pay twice'), -190, 90, 4, P.coral, 'Paid again');
-  go(phone, s[2] - 0.4, { x: -1500 }, 0.45, 'power2.in');
-  go(me, s[2] - 0.4, { x: 1500 }, 0.45, 'power2.in');
-  put(phone, s[2] + 1, { x: -1500 });
-  go(phone, s[10] - 0.45, { x: -140 }, 0.45, 'power3.out');
-  put(me, s[10] - 0.46, { x: 1500, y: 390, armFront: 105 });
-  go(me, s[10] - 0.45, { x: 245 }, 0.45, 'power3.out');
-
-  /* 6 and 7: first the number goes on the list, then the reply may leave */
-  const LIST: [number, number] = [s[5] - 0.4, s[7] + 0.4];
-  const list = group(LIST);
-  gsap.set(list, { x: 1500, y: 20, z: 0 });
-  go(list, s[5] - 0.2, { x: 170 }, 0.55);
-  const row = (n, note, color, i) =>
-    `<div style="position:absolute;left:36px;right:36px;top:${170 + i * 165}px;height:140px;border-radius:34px;background:${color}"></div>${text(76, 200 + i * 165, 70, n, { font: MONO })}${text(0, 208 + i * 165, 50, note, { css: 'left:auto;right:76px' })}`;
-  slab(list, 740, 860, 50, P.foam, {
-    side: P.shallow,
-    front: `<div style="position:absolute;inset:0 0 auto 0;height:140px;background:${P.abyss}"></div>${text(44, 32, 64, 'The list', { color: P.foam })}${row('#40', 'sent', `${P.kelp}66`, 0)}${row('#41', 'sent', `${P.kelp}66`, 1)}`,
-  });
-  const fresh = inside(list, 0, 140, 60);
-  slab(fresh, 690, 170, 40, P.sun, {
-    radius: 40,
-    side: P.rust,
-    front: `${text(44, 40, 76, '#42', { font: MONO })}${text(0, 48, 56, 'sending', { css: 'left:auto;right:44px' })}`,
-  });
-  const writes = cue(5, 'writes');
-  gsap.set(fresh, { x: -560, y: 330, scale: 0.6, rotationZ: -14, z: 200 });
-  go(fresh, writes, { x: 0, y: 140, scale: 1, rotationZ: 0, z: 60 }, 0.55, 'power3.inOut');
-  rings(writes + 0.5, { x: 170, y: 160, z: 120, size: 6 });
-  const bot = robot(
-    { x: -330, y: 1500, z: 220, scale: 1.2, armFront: 40, armBack: 60, kick: 0.2, mood: 'happy' },
-    [LIST],
+  /* 5 to 7: the real question, an answer that only hits, and the one that wins */
+  const FIGHT: [number, number] = [s[4] - 0.4, s[7] + 0.4];
+  const { box: second, bar: red } = life([FIGHT], -410);
+  gsap.set(second, { x: 1600 });
+  go(second, s[4] - 0.2, { x: 0 }, 0.5);
+  const asks = robot(
+    {
+      x: 1500,
+      y: 60,
+      z: 40,
+      scale: 1.1,
+      angry: true,
+      armFront: 60,
+      armBack: 60,
+      kick: 0.15,
+      mood: 'calm',
+    },
+    [FIGHT],
+    { extra: (p) => <Horns p={p} /> },
   );
-  go(bot, s[5] - 0.2, { y: 330 }, 0.6);
-  go(bot, writes, { armFront: 5 }, 0.4, soft);
-  const no = group([s[6], LIST[1]]);
-  slab(no, 560, 190, 50, P.coral, {
-    radius: 40,
-    front: text(0, 36, 96, "Don't send", { color: P.foam, css: middle }),
-  });
-  gsap.set(no, { x: 170, y: 380, z: 260, scale: 0, rotationZ: -12 });
-  const stop = cue(6, 'send') - 0.1;
-  go(no, stop, { scale: 1, rotationZ: -4 }, 0.3, 'back.out(1.6)');
-  put(bot, stop, { mood: 'calm' });
-  for (const thing of [list, no]) go(thing, s[7] - 0.4, { x: 1600 }, 0.45, 'power2.in');
-  go(bot, s[7] - 0.4, { y: 1600 }, 0.45, 'power2.in');
-
-  /* 8: the test, 40 people without and with the list */
-  const PROOF: [number, number] = [s[7] - 0.4, s[8] + 0.4];
-  const crowd = (y, color, title, count, at, twice) => {
-    const box = group(PROOF);
-    const dots = Array.from(
-      { length: 40 },
-      (_, i) =>
-        `<div style="position:absolute;left:${44 + (i % 10) * 63}px;top:${148 + Math.floor(i / 10) * 62}px;width:46px;height:46px;border-radius:50%;background:${twice ? P.coral : P.kelp}"></div>`,
-    ).join('');
-    slab(box, 1000, 440, 50, P.foam, {
-      side: color,
-      front: `${text(44, 34, 64, title)}${dots}${text(0, 90, 200, count, { color, css: 'left:700px;width:290px;text-align:center' })}${text(0, 320, 40, 'two answers', { css: 'left:690px;width:310px;text-align:center' })}`,
+  go(asks, s[4] - 0.1, { x: 320 }, 0.5);
+  const step = (words, y, color, at) => {
+    const box = group([at - 0.1, FIGHT[1]]);
+    slab(box, 520, 150, 44, color, {
+      radius: 40,
+      side: P.abyss,
+      front: text(0, 40, 58, words, { font: MONO, css: middle }),
     });
-    gsap.set(box, { x: 1600, y, z: 40 });
-    go(box, at, { x: 0 }, 0.5, 'power3.out');
-    go(box, s[8] - 0.4, { x: -1600 }, 0.45, 'power2.in');
+    gsap.set(box, { x: -1500, y, z: 60 });
+    go(box, at, { x: -240 }, 0.45, 'power3.out');
+    go(box, s[7] - 0.4, { x: -1600 }, 0.45, 'power2.in');
   };
-  crowd(-220, P.coral, 'Without the list', '40', s[7] + 0.1, true);
-  crowd(270, P.kelp, 'With the list', '0', cue(7, 'With it') - 0.1, false);
+  step('1 "sending"', -190, P.sun, cue(4, 'writes') - 0.1);
+  step('2 post it', 10, P.foam, cue(4, 'writes') + 0.5);
+  const player = human(
+    { x: -400, y: 1500, z: 240, scale: 0.78, armFront: 30, armBack: 30, kick: 0.4, mood: 'calm' },
+    [FIGHT],
+  );
+  go(player, s[4], { y: 480 }, 0.5);
+  const weak = bubble([[s[5] - 0.1, s[6] + 0.3]], 760, 200, ['It saves the status.'], 72);
+  gsap.set(weak, { x: 150, y: 330, z: 260, scale: 0 });
+  go(weak, s[5], { scale: 1 }, 0.3, 'back.out(1.5)');
+  const hit = cue(5, 'A hit');
+  go(red, hit, { width: 600 }, 0.35, 'power3.out');
+  rings(hit, { x: 300, y: 0, z: 200, size: 4, color: P.coral });
+  go(weak, s[6] - 0.25, { scale: 0 }, 0.25, 'power2.in');
+  const strong = bubble(
+    [[s[6] - 0.1, FIGHT[1]]],
+    820,
+    310,
+    ['A crash in between,', 'and we post twice.'],
+    78,
+    P.kelp,
+    P.foam,
+  );
+  gsap.set(strong, { x: 130, y: 350, z: 260, scale: 0 });
+  go(strong, s[6] + 0.1, { scale: 1 }, 0.35, 'back.out(1.5)');
+  const win = cue(6, "That's the") - 0.1;
+  go(red, win, { width: 0 }, 0.4, 'power3.in');
+  rings(win + 0.3, { x: 330, y: 40, z: 200, size: 7 });
+  put(asks, win, { mood: 'happy', angry: false });
+  go(asks, win, { armFront: 150, armBack: 150 }, 0.4, soft);
+  put(player, win, { mood: 'happy' });
+  for (const thing of [second, strong]) go(thing, s[7] - 0.4, { x: 1600 }, 0.45, 'power2.in');
+  go(asks, s[7] - 0.4, { x: 1700 }, 0.45, 'power2.in');
+  go(player, s[7] - 0.4, { x: -1500 }, 0.45, 'power2.in');
+
+  /* 3: the tests look at the code, nobody looks at you */
+  const CHECK: [number, number] = [s[2] - 0.4, s[3] + 0.4];
+  const code = group(CHECK);
+  slab(code, 560, 700, 50, P.foam, {
+    side: P.shallow,
+    front: `${head(P.abyss, 130, '')}${text(40, 26, 60, '117 tests', { color: P.foam })}${[
+      0, 1, 2, 3,
+    ]
+      .map(
+        (i) =>
+          `<div style="position:absolute;left:44px;top:${186 + i * 122}px;width:${[300, 230, 330, 260][i]}px;height:44px;border-radius:22px;background:${P.shallow}"></div>`,
+      )
+      .join('')}`,
+  });
+  gsap.set(code, { x: -1500, y: 20, z: 20 });
+  go(code, s[2] - 0.25, { x: -240 }, 0.5, 'power3.out');
+  [0, 1, 2, 3].forEach((i) => {
+    const mark = inside(code, 205, -140 + i * 122, 50);
+    slab(mark, 96, 96, 24, P.kelp, { radius: 48, side: P.abyss, front: tick(96) });
+    gsap.set(mark, { scale: 0 });
+    go(mark, s[2] + 0.15 + i * 0.16, { scale: 1 }, 0.3, 'back.out(2)');
+  });
+  const unsure = human(
+    {
+      x: 1500,
+      y: 240,
+      z: 160,
+      scale: 1.25,
+      armFront: 60,
+      armBack: 30,
+      kick: 0.4,
+      flip: true,
+      mood: 'calm',
+    },
+    [CHECK],
+  );
+  go(unsure, s[2] - 0.1, { x: 320 }, 0.5, 'power3.out');
+  const ask = bubble([CHECK], 230, 230, ['?'], 190, P.coral, P.foam);
+  gsap.set(ask, { x: 330, y: -230, z: 180, scale: 0, rotationZ: 12 });
+  const you = cue(2, "They don't");
+  go(ask, you, { scale: 1, rotationZ: 6 }, 0.35, 'back.out(1.8)');
+  put(unsure, you, { mood: 'strain' });
+  rings(you + 0.1, { x: 330, y: -230, z: 170, size: 4, color: P.coral });
+  for (const thing of [code, ask]) go(thing, s[3] - 0.4, { x: -1700 }, 0.45, 'power2.in');
+  go(unsure, s[3] - 0.4, { x: 1500 }, 0.45, 'power2.in');
+
+  /* 4: the gap between the code that comes in and the code you understand */
+  const GAP: [number, number] = [s[3] - 0.4, s[4] + 0.4];
+  const bar4 = (x, high, color, words, ink, late) => {
+    const box = group(GAP);
+    gsap.set(box, { x, y: 480, z: 30, scaleY: 0.02 });
+    const body = inside(box, 0, -high / 2, 0);
+    slab(body, 330, high, 80, color, { radius: 30, side: P.abyss });
+    go(box, s[3] - 0.1 + late, { scaleY: 1 }, 1.1, 'power2.out');
+    const name = group(GAP);
+    slab(name, 420, 110, 36, P.abyss, {
+      radius: 34,
+      front: text(0, 22, 54, words, { color: ink, css: middle }),
+    });
+    gsap.set(name, { x, y: 1500, z: 150 });
+    go(name, s[3], { y: 500 }, 0.5);
+    for (const thing of [box, name]) go(thing, s[4] - 0.4, { x: x - 1700 }, 0.45, 'power2.in');
+  };
+  bar4(-270, 830, P.orange, 'AI writes', P.orange, 0);
+  bar4(230, 250, P.kelp, 'You get', P.foam, 0.2);
+  const debt = bubble([GAP], 580, 440, ['Comprehension', 'debt'], 72, P.coral, P.foam);
+  gsap.set(debt, { x: 230, y: -90, z: 60, scaleY: 0 });
+  go(debt, cue(3, 'comprehension') - 0.15, { scaleY: 1 }, 0.45, 'back.out(1.3)');
+  go(debt, s[4] - 0.4, { x: -1500 }, 0.45, 'power2.in');
+
+  /* 8: where the boss fight stands on the way from the plan to the merge */
+  const PATH: [number, number] = [s[7] - 0.4, s[8] + 0.4];
+  const steps = ['Plan', 'Grilling', 'Build', 'Boss fight', 'Merge'].map((words, i) => {
+    const box = group(PATH);
+    const strong = i === 1 || i === 3;
+    slab(box, strong ? 640 : 460, 150, 50, strong ? P.sun : P.foam, {
+      radius: 44,
+      side: strong ? P.rust : P.shallow,
+      front: text(0, 28, strong ? 82 : 66, words, { css: `${middle};${strong ? '' : 'top:36px'}` }),
+    });
+    gsap.set(box, { x: -1500, y: -350 + i * 190, z: 40 });
+    go(box, s[7] - 0.2 + i * 0.1, { x: -130 }, 0.5, 'power3.out');
+    go(box, s[8] - 0.45, { x: -1600 }, 0.45, 'power2.in');
+    return box;
+  });
+  for (const [i, at] of [
+    [1, cue(7, 'grilling')],
+    [3, cue(7, 'This asks')],
+  ]) {
+    go(steps[i], at, { scale: 1.16, z: 130 }, 0.25, 'back.out(2)');
+    go(steps[i], at + 1.1, { scale: 1.04, z: 80 }, 0.4, soft);
+    rings(at + 0.05, { x: -130, y: -350 + i * 190, z: 90, size: 5 });
+  }
+  const guard = robot(
+    {
+      x: 1500,
+      y: 160,
+      z: 120,
+      scale: 0.85,
+      armFront: 60,
+      armBack: 60,
+      kick: 0.15,
+      mood: 'calm',
+      angry: true,
+    },
+    [PATH],
+    { extra: (p) => <Horns p={p} /> },
+  );
+  go(guard, cue(7, 'This asks') - 0.2, { x: 385 }, 0.5, 'power3.out');
+  go(guard, s[8] - 0.45, { x: 1500 }, 0.45, 'power2.in');
+
+  /* 9: the rule */
+  ruleCard(f, s[8], s[9], ["If you can't", 'say why,', "don't", 'ship it.'], ADDRESS);
+
+  /* 10: the skill itself, with its real first line */
+  const file = group([s[9] - 0.4, s[10] + 0.1]);
+  slab(file, 940, 640, 50, P.foam, {
+    side: P.shallow,
+    front: `${head(P.abyss, 130, '')}${text(44, 34, 52, 'boss-fight', { font: MONO, color: P.sun })}${['The change is the boss.', 'The user beats it by', 'explaining it in their', 'own words.'].map((line, i) => text(50, 180 + i * 106, 72, line)).join('')}`,
+  });
+  gsap.set(file, { y: 1700, z: 60 });
+  go(file, s[9] - 0.1, { y: 90 }, 0.5, 'power3.out');
+  go(file, s[10] - 0.75, { y: -1700 }, 0.4, 'power2.in');
+  address(f, s[9], s[10] - 0.3, ADDRESS);
   return f.pose;
 }

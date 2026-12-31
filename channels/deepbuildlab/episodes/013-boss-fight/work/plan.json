@@ -1,17 +1,17 @@
 {
   "id": "013",
-  "title": "Your Payment Froze. Press Again?",
-  "slug": "press-pay-again",
-  "sourceScript": "episodes/013-press-pay-again/script.md",
-  "script": "episodes/013-press-pay-again/spoken.md",
-  "targetDuration": 39.6,
+  "title": "I Can't Ship Until I Beat The Boss.",
+  "slug": "boss-fight",
+  "sourceScript": "episodes/013-boss-fight/script.md",
+  "script": "episodes/013-boss-fight/spoken.md",
+  "targetDuration": 39.8,
   "shots": [
     {
       "id": "01",
-      "beat": "Payment frozen. Press again?",
-      "scriptLine": "You press Pay. The screen freezes. Do you press it again?",
+      "beat": "Can't ship until I beat the boss",
+      "scriptLine": "I can't ship my code until I beat the boss.",
       "keywords": [
-        "again"
+        "boss"
       ],
       "source": "scene",
       "scene": {
@@ -31,22 +31,22 @@
             }
           ],
           "lines": [
-            "Payment frozen.",
-            "Press again?"
+            "Can't ship until",
+            "I beat the boss"
           ],
           "highlightIndex": 1,
           "opening": true
         }
       },
       "motion": "static",
-      "durationHint": 3.8
+      "durationHint": 2.8
     },
     {
       "id": "02",
-      "beat": "Press again: pay twice?",
-      "scriptLine": "If you do, you may pay twice.",
+      "beat": "One question: why?",
+      "scriptLine": "My AI wrote it. So the boss asks me one question: why is it built like this?",
       "keywords": [
-        "twice"
+        "why"
       ],
       "source": "scene",
       "scene": {
@@ -66,21 +66,21 @@
             }
           ],
           "lines": [
-            "Press again:",
-            "pay twice?"
+            "One question:",
+            "why?"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 2.2
+      "durationHint": 4.4
     },
     {
       "id": "03",
-      "beat": "A reply goes out. The line dies.",
-      "scriptLine": "Programs get stuck like that too. Our AI helper posts a reply for us, and the line goes dead.",
+      "beat": "Tests check code. Not you.",
+      "scriptLine": "Tests check the code. They don't check you.",
       "keywords": [
-        "dead"
+        "you"
       ],
       "source": "scene",
       "scene": {
@@ -100,21 +100,21 @@
             }
           ],
           "lines": [
-            "A reply goes out.",
-            "The line dies."
+            "Tests check code.",
+            "Not you."
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 5.4
+      "durationHint": 3
     },
     {
       "id": "04",
-      "beat": "Did it arrive? It can't know",
-      "scriptLine": "Did the answer arrive? The helper can't know.",
+      "beat": "That gap is called comprehension debt",
+      "scriptLine": "That gap has a name: comprehension debt.",
       "keywords": [
-        "arrive"
+        "comprehension"
       ],
       "source": "scene",
       "scene": {
@@ -134,8 +134,8 @@
             }
           ],
           "lines": [
-            "Did it arrive?",
-            "It can't know"
+            "That gap is called",
+            "comprehension debt"
           ],
           "highlightIndex": 1
         }
@@ -145,10 +145,10 @@
     },
     {
       "id": "05",
-      "beat": "Just try again? Answered twice",
-      "scriptLine": "If it just tries again, somebody may get the same answer twice.",
+      "beat": "Write it down before posting?",
+      "scriptLine": "A real one. Before our helper posts a reply, it writes down: sending. Why before, and not after?",
       "keywords": [
-        "twice"
+        "before"
       ],
       "source": "scene",
       "scene": {
@@ -168,21 +168,21 @@
             }
           ],
           "lines": [
-            "Just try again?",
-            "Answered twice"
+            "Write it down",
+            "before posting?"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 3.6
+      "durationHint": 6
     },
     {
       "id": "06",
-      "beat": "Before it sends: write it down",
-      "scriptLine": "So before it sends, it writes the comment's number on a list.",
+      "beat": "What it does? Only a hit",
+      "scriptLine": "It saves the status? That's what it does. A hit, but no win.",
       "keywords": [
-        "list"
+        "hit"
       ],
       "source": "scene",
       "scene": {
@@ -202,21 +202,21 @@
             }
           ],
           "lines": [
-            "Before it sends:",
-            "write it down"
+            "What it does?",
+            "Only a hit"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 3.6
+      "durationHint": 4
     },
     {
       "id": "07",
-      "beat": "Already there? Don't send",
-      "scriptLine": "Number already there? Then it won't send again. A human takes a look.",
+      "beat": "Why it does it? Win.",
+      "scriptLine": "If it crashes after posting, nobody remembers, and we post twice. That's the reason. Win.",
       "keywords": [
-        "human"
+        "Win"
       ],
       "source": "scene",
       "scene": {
@@ -236,21 +236,21 @@
             }
           ],
           "lines": [
-            "Already there?",
-            "Don't send"
+            "Why it does it?",
+            "Win."
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 4
+      "durationHint": 5.2
     },
     {
       "id": "08",
-      "beat": "Without: 40 twice With the list: 0",
-      "scriptLine": "We cut the line forty times and pressed Send again. Without the list, forty people got two answers. With it, nobody.",
+      "beat": "Grill the plan. Fight the change",
+      "scriptLine": "Matt Pocock's grilling questions your plan before the build. This asks once more, before the merge.",
       "keywords": [
-        "nobody"
+        "merge"
       ],
       "source": "scene",
       "scene": {
@@ -270,55 +270,21 @@
             }
           ],
           "lines": [
-            "Without: 40 twice",
-            "With the list: 0"
+            "Grill the plan.",
+            "Fight the change"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 6.6
+      "durationHint": 5.4
     },
     {
       "id": "09",
-      "beat": "Idempotency: twice counts once",
-      "scriptLine": "The name for it: idempotency. Do it twice, it counts once.",
-      "keywords": [
-        "idempotency"
-      ],
-      "source": "scene",
-      "scene": {
-        "kind": "story",
-        "props": {
-          "act": "terminals",
-          "items": [
-            {
-              "label": "a",
-              "value": "a",
-              "amount": 50
-            },
-            {
-              "label": "b",
-              "value": "b",
-              "amount": 50
-            }
-          ],
-          "lines": [
-            "Idempotency:",
-            "twice counts once"
-          ],
-          "highlightIndex": 1
-        }
-      },
-      "motion": "static",
-      "durationHint": 4
-    },
-    {
-      "id": "10",
       "beat": "The rule to copy",
-      "scriptLine": "The rule: write it down first. Then do it.",
+      "scriptLine": "The rule: if you can't say why, don't ship it.",
       "keywords": [
-        "first"
+        "why"
       ],
       "source": "scene",
       "scene": {
@@ -345,14 +311,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 3
+      "durationHint": 3.2
     },
     {
-      "id": "11",
-      "beat": "Payment frozen. Press again?",
-      "scriptLine": "So",
+      "id": "10",
+      "beat": "One text file, free to copy",
+      "scriptLine": "It's one short text file, and it's free.",
       "keywords": [
-        "So"
+        "free"
       ],
       "source": "scene",
       "scene": {
@@ -372,8 +338,42 @@
             }
           ],
           "lines": [
-            "Payment frozen.",
-            "Press again?"
+            "One text file,",
+            "free to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.4
+    },
+    {
+      "id": "11",
+      "beat": "Can't ship until I beat the boss",
+      "scriptLine": "And",
+      "keywords": [
+        "And"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Can't ship until",
+            "I beat the boss"
           ],
           "highlightIndex": 1
         }
@@ -383,9 +383,9 @@
     }
   ],
   "audio": {
-    "vo": "episodes/013-press-pay-again/work/audio/vo/raw.mp3",
-    "music": "episodes/013-press-pay-again/work/audio/music/lab-pulse.mp3",
+    "vo": "episodes/013-boss-fight/work/audio/vo/raw.mp3",
+    "music": "episodes/013-boss-fight/work/audio/music/lab-pulse.mp3",
     "musicGainDb": -18,
-    "sfxDir": "episodes/013-press-pay-again/work/audio/sfx"
+    "sfxDir": "episodes/013-boss-fight/work/audio/sfx"
   }
 }

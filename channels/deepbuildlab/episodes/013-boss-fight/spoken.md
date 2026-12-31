@@ -2,8 +2,8 @@
 
 <!-- One line per shot. No stage directions, no speaker labels. -->
 
-My AI wrote the code. To ship it, I have to win a boss fight.
-The boss asks one question. Why is it built like this?
+I can't ship my code until I beat the boss.
+My AI wrote it. So the boss asks me one question: why is it built like this?
 Tests check the code. They don't check you.
 That gap has a name: comprehension debt.
 A real one. Before our helper posts a reply, it writes down: sending. Why before, and not after?

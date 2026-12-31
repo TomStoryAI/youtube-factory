@@ -300,3 +300,51 @@ export function stage(
     pose,
   };
 }
+
+/** An empty place inside a slab or a group. */
+export const inside = (box, x, y, z = 34) => {
+  const node = el(box, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
+  gsap.set(node, { x, y, z });
+  return node;
+};
+/** The address of the code, low in the picture. */
+export function address({ group, go }, from, to, words) {
+  const link = group([from - 0.1, to + 0.2]);
+  slab(link, 960, 84, 30, P.abyss, {
+    radius: 42,
+    front: text(0, 18, 38, words, {
+      font: MONO,
+      color: P.sun,
+      css: 'left:0;right:0;text-align:center',
+    }),
+  });
+  gsap.set(link, { y: 1300, z: 60 });
+  go(link, from + 0.15, { y: 517 }, 0.6);
+  go(link, to - 0.5, { y: 1300 }, 0.45, 'power2.in');
+}
+/** The rule to copy, large and still for a screenshot; lines three and four stand on yellow. */
+export function ruleCard(f, from, to, lines: string[], words) {
+  const { group, go, robot, put } = f;
+  const card = group([from - 0.4, to + 0.2]);
+  slab(card, 960, 640, 60, P.foam, {
+    side: P.shallow,
+    front: lines
+      .map((line, i) =>
+        i < 2
+          ? text(64, 44 + i * 138, 124, line)
+          : `<div style="position:absolute;left:44px;top:${50 + i * 138}px;height:134px;border-radius:18px;background:${P.sun};padding:0 20px;font:800 124px/126px ${DISPLAY};color:${P.abyss};white-space:nowrap">${line}</div>`,
+      )
+      .join(''),
+  });
+  gsap.set(card, { y: 1700, z: 60, rotationX: 40 });
+  go(card, from - 0.15, { y: 105, rotationX: 0 }, 0.7);
+  go(card, to - 0.45, { y: 1700 }, 0.4, 'power2.in');
+  const proud = robot({ x: 300, y: 1300, z: 70, scale: 0.7, armFront: 60, armBack: 40, kick: 0 }, [
+    [from - 0.3, to + 0.1],
+  ]);
+  go(proud, from - 0.05, { y: -430 }, 0.75);
+  put(proud, from + 1, { mood: 'happy' });
+  go(proud, from + 1, { armFront: 165, armBack: 165 }, 0.35, 'power2.out');
+  go(proud, to - 0.45, { y: -1700 }, 0.4, 'power2.in');
+  address(f, from, to, words);
+}

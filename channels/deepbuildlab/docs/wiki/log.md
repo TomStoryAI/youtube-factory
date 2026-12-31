@@ -2,10 +2,11 @@
 
 ## 2026-12-31
 
-**Produktion** Skripte und Schlüsselbilder für drei neue Folgen, alle warten auf G1: 013 (Zahlung hängt, noch mal drücken? Idempotenz), 014 (ein Kommentar, vier Programme:
-YAGNI, vom Menschen am 29.12. gewünscht) und 015 (Boss-Kampf vor dem Merge, Idee des Menschen, als Ergänzung zum Grilling).
+**Produktion** Drei neue Folgen, Skripte vom Menschen freigegeben („The rest sounds good lets see what you build“), stumme Entwürfe fertig, Stimme und Upload warten: 015 (Zahlung hängt, noch mal drücken? Idempotenz), 014 (ein Kommentar, vier Programme:
+YAGNI, vom Menschen am 29.12. gewünscht) und 013 (Boss-Kampf vor dem Merge, Idee des Menschen, als Ergänzung zum Grilling).
+Der Boss-Kampf ist auf Wunsch des Menschen Folge 013 und beginnt mit „I can't ship until I beat the boss“. 014 steht dazwischen, weil 013 und 015 dieselbe Geschichte nutzen.
 
-**Test** Für 013: 40-mal die Leitung gekappt und noch mal gesendet. Mit der Liste bekam niemand zwei Antworten, ohne sie alle 40. Merken: Idempotenz heißt „wirkt einmal“, nicht
+**Test** Für 015: 40-mal die Leitung gekappt und noch mal gesendet. Mit der Liste bekam niemand zwei Antworten, ohne sie alle 40. Merken: Idempotenz heißt „wirkt einmal“, nicht
 „läuft einmal“. Und: Was der Figur auf den Kopf kommt, darf den Rotor nicht verdecken; der Boss trägt deshalb Hörner statt einer Krone.
 
 **Entscheidung** Vom Menschen: Nichts von vor Folge 011 geht noch hinaus („our content just got so much better“). 007 erscheint nicht, und die Lücken bei 006 (Instagram, TikTok)

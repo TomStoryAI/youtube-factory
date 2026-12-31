@@ -1,6 +1,6 @@
 # Idea: the AI writes the code, but nothing goes in until I can explain it
 
-From the owner, 2026-12-31, passed on by the comment-agent session. Now episode 015: `episodes/015-boss-fight/script.md`.
+From the owner, 2026-12-31, passed on by the comment-agent session. Now episode 013: `episodes/013-boss-fight/script.md`.
 
 **How it works:** one ticket, one small pull request. Before a merge the AI asks one question about the change, and the owner answers in their own words. Wrong or
 missing: it does not go in, and the AI explains it differently. The rule is the owner's own, from the first prompt of the repository.

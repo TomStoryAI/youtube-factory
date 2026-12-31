@@ -1,8 +1,8 @@
 # Your Payment Froze. Press Again?
 
-**Episode 013** · 9:16 · about 39.6 s · English · Deep Build Lab · script of 2026-12-31, waits for the owner (G1). No voice yet. Only the key pictures are drawn.
+**Episode 015** · 9:16 · about 39.6 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Silent draft, no voice yet.
 
-013 and 015 use the same true story (write it down before sending). Do not publish them back to back.
+013 and 015 use the same true story. Do not publish them back to back.
 
 ## Script
 
@@ -15,8 +15,8 @@
 | 05 | If it just tries again, somebody may get the same answer twice. | Just try again? / Answered twice | The same answer lands twice under one comment |
 | 06 | So before it sends, it writes the comment's number on a list. | Before it sends: / write it down | The robot writes #42 "sending" on the list, then the reply leaves |
 | 07 | Number already there? Then it won't send again. A human takes a look. | Already there? / Don't send | #42 is already there. "Don't send". A diver looks |
-| 08 | We cut the line forty times and pressed Send again. Without the list, forty people got two answers. With it, nobody. | Without: 40 twice / With the list: 0 | 40 dots in red without the list, 40 in green with it |
-| 09 | The name for it: idempotency. Do it twice, it counts once. | Idempotency: / twice counts once | The word large, one stamp pressed twice, one mark |
+| 08 | We cut the line forty times and pressed Send again. Without the list, forty people got two answers. With it, nobody. | Without: 40 twice / With the list: 0 | 40 dots fill up one by one: red without the list, green with it |
+| 09 | The name for it: idempotency. Do it twice, it counts once. | Idempotency: / twice counts once | The word large, a button pressed twice, the counter stays at 1 |
 | 10 | The rule: write it down first. Then do it. | The rule / to copy | The rule large and still |
 | 11 | So | Payment frozen. / Press again? | The frozen payment again |
 

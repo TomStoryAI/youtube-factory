@@ -1,15 +1,15 @@
 # I Can't Ship Until I Beat The Boss.
 
-**Episode 015** · 9:16 · about 39.8 s · English · Deep Build Lab · script of 2026-12-31, waits for the owner (G1). No voice yet. Only the key pictures are drawn.
+**Episode 013** · 9:16 · about 39.8 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Silent draft, no voice yet.
 
-013 and 015 use the same true story. Do not publish them back to back.
+013 and 015 use the same true story (write it down before sending). Do not publish them back to back.
 
 ## Script
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | My AI wrote the code. To ship it, I have to win a boss fight. | To ship it: / beat the boss | The boss stands on the button "Ship it" and pushes the diver back |
-| 02 | The boss asks one question. Why is it built like this? | One question: / why? | WHY? in large letters |
+| 01 | I can't ship my code until I beat the boss. | Can't ship until / I beat the boss | The boss stands on the button "Ship it" and pushes the diver back |
+| 02 | My AI wrote it. So the boss asks me one question: why is it built like this? | One question: / why? | WHY? in large letters |
 | 03 | Tests check the code. They don't check you. | Tests check code. / Not you. | Green ticks on the code, a question mark over the diver |
 | 04 | That gap has a name: comprehension debt. | That gap is called / comprehension debt | The term large |
 | 05 | A real one. Before our helper posts a reply, it writes down: sending. Why before, and not after? | Write it down / before posting? | Two steps: 1 "sending", 2 post it |
@@ -18,7 +18,7 @@
 | 08 | Matt Pocock's grilling questions your plan before the build. This asks once more, before the merge. | Grill the plan. / Fight the change | Plan, grilling, build, boss fight, merge as one path |
 | 09 | The rule: if you can't say why, don't ship it. | The rule / to copy | The rule large and still |
 | 10 | It's one short text file, and it's free. | One text file, / free to copy | The text file with its address |
-| 11 | And | To ship it: / beat the boss | The boss again |
+| 11 | And | Can't ship until / I beat the boss | The boss again |
 
 The last line runs into the first.
 
@@ -26,6 +26,8 @@ The last line runs into the first.
 
 **The concept: comprehension debt.** Code goes in faster than people understand it, and the bill comes later. The term is in use (https://www.oreilly.com/radar/comprehension-debt-the-hidden-cost-of-ai-generated-code/,
 https://arxiv.org/pdf/2604.13277); papers credit Jason Gorman, others say "cognitive debt". Not our word, so name no inventor.
+
+The owner on the opening, 2026-12-31: "change it so that i cant ship until i beat the boss".
 
 **The skill:** https://github.com/TomStoryAI/agent-tools/tree/main/skills/boss-fight, MIT, merged on 2026-12-31. Win: you give the reason. Hit: you only say what the code does. Miss: you get an
 explanation and a smaller question. The idea for the film is the owner's: "an addition to grilling and why its nice to have".
