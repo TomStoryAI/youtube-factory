@@ -318,9 +318,9 @@ export function film(root, { episode }) {
   ] as const)
     go(thing, s[7] - 0.35, { x }, 0.4, 'power2.in');
 
-  /* 8: the three things, large and still, for a screenshot */
+  /* 8: the four things, large and still, for a screenshot */
   const list = group([s[7] - 0.4, s[8] + 0.2]);
-  slab(list, 960, 760, 60, P.foam, { side: P.shallow });
+  slab(list, 960, 800, 60, P.foam, { side: P.shallow });
   gsap.set(list, { y: 1700, z: 40, rotationX: 40 });
   go(list, s[7] - 0.2, { y: 85, rotationX: 0 }, 0.65);
   go(list, s[8] - 0.45, { y: 1700 }, 0.4, 'power2.in');
@@ -328,13 +328,14 @@ export function film(root, { episode }) {
     ['Who it is', 'The cat is the boss.', cue(7, 'who it')],
     ['How it talks', 'Funny. One short sentence.', cue(7, 'how it')],
     ['What it knows', 'Our films are made with AI.', cue(7, 'what it')],
+    ['When to stay quiet', 'Not sure? A human answers.', cue(7, 'when to')],
   ] as const;
   THINGS.forEach(([what, like, t], i) => {
-    const y = -245 + i * 245;
+    const y = -288 + i * 192;
     const row = el(list, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
-    slab(row, 900, 220, 24, P.sun, {
+    slab(row, 900, 178, 24, P.sun, {
       radius: 28,
-      front: `<div style="position:absolute;left:30px;top:44px;width:130px;height:130px;border-radius:50%;background:${P.abyss}"></div>${text(30, 54, 88, String(i + 1), { color: P.sun, css: 'width:130px;text-align:center' })}${text(196, 30, 82, what)}${text(196, 138, 48, like, { css: 'opacity:.75' })}`,
+      front: `<div style="position:absolute;left:30px;top:29px;width:120px;height:120px;border-radius:50%;background:${P.abyss}"></div>${text(30, 38, 80, String(i + 1), { color: P.sun, css: 'width:120px;text-align:center' })}${text(180, 22, 74, what)}${text(180, 112, 44, like, { css: 'opacity:.75' })}`,
     });
     gsap.set(row, { x: 1400, y, z: 44 });
     go(row, s[7] + 0.3 + i * 0.3, { x: 0 }, 0.45);

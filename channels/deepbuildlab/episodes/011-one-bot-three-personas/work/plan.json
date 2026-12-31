@@ -4,7 +4,7 @@
   "slug": "one-bot-three-personas",
   "sourceScript": "episodes/011-one-bot-three-personas/script.md",
   "script": "episodes/011-one-bot-three-personas/spoken.md",
-  "targetDuration": 32.5,
+  "targetDuration": 33.5,
   "shots": [
     {
       "id": "01",
@@ -251,8 +251,8 @@
     },
     {
       "id": "08",
-      "beat": "Try it: write 3 things",
-      "scriptLine": "You can do this too. Write down three things: who it is, how it talks, what it knows.",
+      "beat": "Try it: write 4 things",
+      "scriptLine": "You can do this too. Write down four things: who it is, how it talks, what it knows, when to stay quiet.",
       "keywords": [
         "three"
       ],
@@ -275,13 +275,13 @@
           ],
           "lines": [
             "Try it:",
-            "write 3 things"
+            "write 4 things"
           ],
           "highlightIndex": 1
         }
       },
       "motion": "static",
-      "durationHint": 6
+      "durationHint": 7
     },
     {
       "id": "09",

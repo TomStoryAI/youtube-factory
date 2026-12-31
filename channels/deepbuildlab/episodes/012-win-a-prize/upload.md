@@ -8,7 +8,7 @@ This Button Posts In Your Name.
 
 This button says "win a prize". Press it, and your AI helper posts an insult in your name.
 
-The concept: the confused deputy. A program has your power, but somebody else gives the orders. The name comes from a paper by Norm Hardy, 1988.
+The attack is called CSRF, cross-site request forgery. The idea behind it: the confused deputy. A program has your power, but somebody else gives the orders. The name comes from a paper by Norm Hardy, 1988.
 
 How it works:
 
@@ -18,7 +18,7 @@ How it works:
 
 The rule: don't trust the place. Check who is asking.
 
-For developers: this is cross-site request forgery (CSRF) against localhost. The fix compares the Origin header, which the browser writes, with our own address, and answers 403 to everybody else: https://github.com/TomStoryAI/comment-agent/pull/15
+For developers: this is CSRF against an app on localhost that has no login. The fix compares the Origin header, which the browser writes, with our own address, and answers 403 to everybody else: https://github.com/TomStoryAI/comment-agent/pull/15
 
 Our test: our own bot, a fake account, nothing was posted anywhere. The website has to know the port and the comment. Nobody attacked us.
 
@@ -37,12 +37,12 @@ Which of your tools runs "only on your computer"? Ours did too. The fix: https:/
 ## Instagram Reel
 
 **Caption:**
-> This button says "win a prize". Press it, and your AI helper posts an insult in your name. It has a name: the confused deputy. Your power, somebody else's orders. The rule: don't trust the place, check who is asking. We tried it on our own bot with a fake account, then fixed it. Made with AI tools. #aiagents #websecurity #claudecode #buildinpublic
+> This button says "win a prize". Press it, and your AI helper posts an insult in your name. The attack is called CSRF, the idea behind it is the confused deputy: your power, somebody else's orders. The rule: don't trust the place, check who is asking. We tried it on our own bot with a fake account, then fixed it. Made with AI tools. #aiagents #websecurity #claudecode #buildinpublic
 
 ## TikTok
 
 **Caption:**
-> One click on "win a prize", and your AI helper posts an insult in your name. It is called the confused deputy. Would your tools fall for it? Tested on our own bot, fake account. #aiagents #cybersecurity #coding #claudecode
+> One click on "win a prize", and your AI helper posts an insult in your name. The attack is called CSRF. Would your tools fall for it? Tested on our own bot, fake account. #aiagents #cybersecurity #coding #claudecode
 
 ## Settings
 

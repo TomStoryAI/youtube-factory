@@ -294,6 +294,14 @@ export function film(root, { episode }) {
     { parent: named, extra: (p) => <Deputy p={p} /> },
   );
   const title = cue(6, 'the confused');
+  const attack = inside(named, 0, 375, 130);
+  slab(attack, 960, 230, 40, P.foam, {
+    radius: 34,
+    front: `${text(0, 20, 124, 'CSRF', { css: middle })}${text(0, 162, 42, 'cross-site request forgery', { css: `${middle};opacity:.75` })}`,
+  });
+  gsap.set(attack, { scale: 0 });
+  go(attack, cue(6, 'CSRF') - 0.15, { scale: 1 }, 0.4, 'back.out(1.7)');
+  go(attack, title - 0.1, { scale: 0 }, 0.25, 'power2.in');
   go(deputy, title, { hat: 1 }, 0.4, 'back.out(2)');
   put(deputy, title + 0.3, { mood: 'tricked' });
   rings(title + 0.1, { y: -120, z: 40, size: 6 });
@@ -307,8 +315,8 @@ export function film(root, { episode }) {
     go(box, t, { scale: 1 }, 0.4, 'back.out(1.7)');
     return box;
   };
-  const power = cue(6, 'your power');
-  const orders = cue(6, 'somebody');
+  const power = cue(6, 'Your power');
+  const orders = Math.min(cue(6, 'somebody'), power + 0.5);
   side(-245, 'You', 'Its power comes from', P.sun, P.abyss, power - 0.1);
   const badge = power + 0.1;
   go(deputy, badge, { badge: 1 }, 0.35, 'back.out(3)');

@@ -4,7 +4,7 @@
   "slug": "win-a-prize",
   "sourceScript": "episodes/012-win-a-prize/script.md",
   "script": "episodes/012-win-a-prize/spoken.md",
-  "targetDuration": 38,
+  "targetDuration": 39.2,
   "shots": [
     {
       "id": "01",
@@ -228,8 +228,8 @@
     },
     {
       "id": "07",
-      "beat": "The confused deputy",
-      "scriptLine": "This has a name: the confused deputy. It has your power, but somebody else gives the orders.",
+      "beat": "The attack: CSRF a confused deputy",
+      "scriptLine": "This attack is called CSRF. The idea behind it: the confused deputy. Your power, somebody else's orders.",
       "keywords": [
         "deputy"
       ],
@@ -251,15 +251,15 @@
             }
           ],
           "lines": [
-            "The confused",
-            "deputy"
+            "The attack: CSRF",
+            "a confused deputy"
           ],
           "highlightIndex": 1,
-          "source": "Norm Hardy, 1988"
+          "source": "\"Confused deputy\": Norm Hardy, 1988"
         }
       },
       "motion": "static",
-      "durationHint": 5.6
+      "durationHint": 6.8
     },
     {
       "id": "08",

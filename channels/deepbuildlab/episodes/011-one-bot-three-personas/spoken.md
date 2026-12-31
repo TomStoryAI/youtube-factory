@@ -9,5 +9,5 @@ Now: obviously, the feed was waiting for me to arrive.
 All we did was write down who it is.
 That's called a persona. The AI reads it before every answer.
 Want a calm developer instead? Change the text.
-You can do this too. Write down three things: who it is, how it talks, what it knows.
+You can do this too. Write down four things: who it is, how it talks, what it knows, when to stay quiet.
 And now

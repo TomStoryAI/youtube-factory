@@ -2,7 +2,7 @@
 
 **Episode 011** · 9:16 · about 32 s · English · Deep Build Lab · **second silent draft, waits for the owner (G1)**. No voice yet.
 
-**The message:** write down who your bot is, and the same comment gets a completely different answer. Anyone can do that. **To copy:** who it is, how it talks, what it knows.
+**The message:** write down who your bot is, and the same comment gets a completely different answer. Anyone can do that. **To copy:** who it is, how it talks, what it knows, when to stay quiet.
 
 The owner on the first draft, 2026-12-31: "I dont get what youre saying ... make it humanly understandable. Like its about personas and how the answer changes". It had put
 the pirate, a blind test, the price and the copied example into one film. This one has a single idea; the measurements stay below for the comments and for later films.
@@ -18,14 +18,24 @@ the pirate, a blind test, the price and the copied example into one film. This o
 | 05 | All we did was write down who it is. | We wrote down / who it is | A sheet of paper, the sentence about the cat is typed |
 | 06 | That's called a persona. The AI reads it before every answer. | A persona: / read every time | Paper and a new comment go into the robot, the answer comes out |
 | 07 | Want a calm developer instead? Change the text. | New text / new character | The first comment again, other paper, glasses, a calm answer |
-| 08 | You can do this too. Write down three things: who it is, how it talks, what it knows. | Try it: / write 3 things | The three things large and still, with the example of the cat |
+| 08 | You can do this too. Write down four things: who it is, how it talks, what it knows, when to stay quiet. | Try it: / write 4 things | The four things large and still, with the example of the cat |
 | 09 | And now | Boring AI? / Make it a cat | The bored bot again |
 
 The last line runs into the first: "And now / this AI answers our comments."
 
 **Where the answers come from** (`work/persona-test.json`, nothing was posted, some are shortened): "Thank you, really glad you enjoyed it!" is the bot without a persona. "Obviously, the feed was
 waiting for me to arrive." and "Tell your boss it's research, and the cat has officially approved this break." are `catShortFacts`. "Thanks, glad it was worth your time." is
-`developer`. The three things on the paper are the whole text of `catShortFacts`, shortened. "What it knows" is there because without facts the short cat could not answer "is this real or AI?".
+`developer`. The first three things on the paper are the whole text of `catShortFacts`, shortened. The fourth is the section "When you don't
+answer" of our real persona files (`content/comments/voice.md`): what the bot does not know, it hands to a human. "What it knows" is there because without facts the short cat could not answer "is this real or AI?".
+
+## Is this really a persona?
+
+The four points are our short version, not an official definition. What stands behind them:
+
+- Who it is: Anthropic's guide "Keep Claude in character" asks for role, personality, background and traits.
+- How it talks and what it knows: RoleLLM (https://arxiv.org/abs/2310.00746, abstract read) imitates the speaking style and extracts knowledge for each role.
+- When to stay quiet: the same Anthropic guide adds rules and prepared answers for common situations. Our first version had left this out.
+- A persona changes the tone, not the ability: 162 roles did not make answers more accurate (https://arxiv.org/abs/2311.10054, abstract read). The film must not claim it.
 
 ## Evidence (measured on 2026-12-31, nothing was posted)
 

@@ -2,6 +2,10 @@
 
 ## 2026-12-31
 
+**Korrektur** Der Mensch fragte bei 012 „isnt the name csrf?“ und bei 011 „is this really well founded?“. Beides zu Recht. CSRF ist der Name des Angriffs, „confused deputy“ die Idee dahinter;
+012 sagt jetzt beides. 011 nennt vier Punkte statt drei: wer es ist, wie es redet, was es weiß, wann es schweigt. Der vierte steht in unseren eigenen Persona-Dateien und fehlte im
+Film. Merken: Vor dem Sprechen prüfen, wie Fachleute es nennen, und den Tipp im Film mit dem vergleichen, was wir selbst benutzen.
+
 **Produktion** 012 hat jetzt ein Konzept mit Namen („still needs something like what is the concept behind this“): der „confused deputy“ (Norm Hardy, 1988). Ein Programm hat deine
 Rechte, aber ein anderer gibt die Befehle. Die Figur bekommt Hut und Stern, darunter stehen „You“ und „A stranger“. Regel: Jede Folge nennt ihr Konzept beim echten Namen,
 nachdem man gesehen hat, was passiert, und danach kommt die Regel zum Abschreiben.
