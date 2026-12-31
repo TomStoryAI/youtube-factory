@@ -1,6 +1,6 @@
 # I Can't Ship Until I Beat The Boss.
 
-**Episode 013** · 9:16 · about 39.8 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Silent draft, no voice yet.
+**Episode 013** · 9:16 · 39.6 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Voice: Marcus (eleven_v4), recorded 2026-12-31. Goes out 2027-01-01, 15:00.
 
 013 and 015 use the same true story (write it down before sending). Do not publish them back to back.
 

@@ -1,0 +1,26 @@
+{
+  "title": "I Can't Ship Until I Beat The Boss.",
+  "description": "My AI writes the code. Before I merge it, a boss asks me one question: why is it built like this?\n\nTests check the code. They don't check whether you understand it. That gap is called comprehension debt.\n\nHow the boss fight works:\n\n1. The AI picks one decision in your change and asks why it was made.\n2. You only say what the code does? A hit, but no win.\n3. You give the reason? You win.\n\nThe rule: if you can't say why, don't ship it.\n\nThe skill is one short text file, free to copy: https://github.com/TomStoryAI/agent-tools/tree/main/skills/boss-fight\n\nIt is an addition to \"grilling\" by Matt Pocock, which questions your plan before the build: https://github.com/mattpocock/skills\n\nGood to know: it is an instruction, not a lock, and it does not replace a code review. The question in the film is a real one from our own bot: https://github.com/TomStoryAI/comment-agent/pull/17 The answer \"it saves the status\" is an example.\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic or Matt Pocock.\n\n#ClaudeCode #AICoding #Shorts",
+  "tags": [
+    "Claude Code",
+    "AI coding",
+    "comprehension debt",
+    "code review",
+    "Claude skills",
+    "agentic engineering",
+    "vibe coding",
+    "software engineering",
+    "AI agents",
+    "developer tools",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2027-01-01T15:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

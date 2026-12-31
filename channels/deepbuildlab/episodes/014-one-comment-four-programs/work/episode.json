@@ -1,0 +1,347 @@
+{
+  "id": "014",
+  "title": "One Comment. Four Programs.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/014-one-comment-four-programs/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/014-one-comment-four-programs/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.986,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "1 comment.",
+            "4 programs."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/014-one-comment-four-programs/work/audio/sfx/tiles-drop.mp3",
+          "at": 0.12,
+          "gainDb": -17
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.986,
+      "end": 6.986,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "All we wanted:",
+            "a little help"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "03",
+      "start": 6.986,
+      "end": 9.447,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Plus a database",
+            "and a timer"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.447,
+      "end": 12.755,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Docker too?",
+            "\"Yes.\""
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 12.755,
+      "end": 15.601,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "It didn't say:",
+            "that's too much"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/014-one-comment-four-programs/work/audio/sfx/pop.mp3",
+          "at": 15.555,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "start": 15.601,
+      "end": 21.832,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Two questions",
+            "changed it all"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "start": 21.832,
+      "end": 27.524,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "We had a page.",
+            "We repaired it"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/014-one-comment-four-programs/work/audio/sfx/button-click.mp3",
+          "at": 26.052,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 27.524,
+      "end": 31.178,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "YAGNI: you aren't",
+            "gonna need it"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 31.178,
+      "end": 34.678,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Ask this before",
+            "the AI builds"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "start": 34.678,
+      "end": 35.8,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "1 comment.",
+            "4 programs."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "captionsFile": "episodes/014-one-comment-four-programs/work/captions.json"
+}

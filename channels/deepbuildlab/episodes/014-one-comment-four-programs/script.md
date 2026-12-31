@@ -1,6 +1,6 @@
 # One Comment. Four Programs.
 
-**Episode 014** · 9:16 · about 34.8 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Silent draft, no voice yet.
+**Episode 014** · 9:16 · 35.8 s · English · Deep Build Lab · script of 2026-12-31, approved by the owner on 2026-12-31. Voice: Marcus (eleven_v4), recorded 2026-12-31. Goes out 2027-01-01, 18:00.
 
 ## Script
 

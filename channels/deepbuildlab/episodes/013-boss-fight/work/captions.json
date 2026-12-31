@@ -1,0 +1,967 @@
+[
+  {
+    "text": "I can't ship my",
+    "startMs": 33,
+    "endMs": 706,
+    "tokens": [
+      {
+        "text": "I",
+        "startMs": 33,
+        "endMs": 70
+      },
+      {
+        "text": "can't",
+        "startMs": 107,
+        "endMs": 332
+      },
+      {
+        "text": "ship",
+        "startMs": 407,
+        "endMs": 481
+      },
+      {
+        "text": "my",
+        "startMs": 556,
+        "endMs": 706
+      }
+    ]
+  },
+  {
+    "text": "code until I beat",
+    "startMs": 855,
+    "endMs": 1528,
+    "tokens": [
+      {
+        "text": "code",
+        "startMs": 855,
+        "endMs": 1005
+      },
+      {
+        "text": "until",
+        "startMs": 1117,
+        "endMs": 1229
+      },
+      {
+        "text": "I",
+        "startMs": 1379,
+        "endMs": 1428
+      },
+      {
+        "text": "beat",
+        "startMs": 1479,
+        "endMs": 1528
+      }
+    ]
+  },
+  {
+    "text": "the boss.",
+    "startMs": 1603,
+    "endMs": 2425,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 1603,
+        "endMs": 1678
+      },
+      {
+        "text": "boss.",
+        "startMs": 1864,
+        "endMs": 2425
+      }
+    ]
+  },
+  {
+    "text": "My AI wrote it.",
+    "startMs": 2650,
+    "endMs": 3871,
+    "tokens": [
+      {
+        "text": "My",
+        "startMs": 2650,
+        "endMs": 2874
+      },
+      {
+        "text": "AI",
+        "startMs": 2949,
+        "endMs": 3136
+      },
+      {
+        "text": "wrote",
+        "startMs": 3173,
+        "endMs": 3322
+      },
+      {
+        "text": "it.",
+        "startMs": 3547,
+        "endMs": 3871
+      }
+    ]
+  },
+  {
+    "text": "So the boss asks",
+    "startMs": 3970,
+    "endMs": 4743,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 3970,
+        "endMs": 4070
+      },
+      {
+        "text": "the",
+        "startMs": 4107,
+        "endMs": 4145
+      },
+      {
+        "text": "boss",
+        "startMs": 4257,
+        "endMs": 4369
+      },
+      {
+        "text": "asks",
+        "startMs": 4519,
+        "endMs": 4743
+      }
+    ]
+  },
+  {
+    "text": "me one question:",
+    "startMs": 4855,
+    "endMs": 6014,
+    "tokens": [
+      {
+        "text": "me",
+        "startMs": 4855,
+        "endMs": 4967
+      },
+      {
+        "text": "one",
+        "startMs": 5042,
+        "endMs": 5192
+      },
+      {
+        "text": "question:",
+        "startMs": 5266,
+        "endMs": 6014
+      }
+    ]
+  },
+  {
+    "text": "why is it built",
+    "startMs": 6089,
+    "endMs": 6612,
+    "tokens": [
+      {
+        "text": "why",
+        "startMs": 6089,
+        "endMs": 6164
+      },
+      {
+        "text": "is",
+        "startMs": 6201,
+        "endMs": 6238
+      },
+      {
+        "text": "it",
+        "startMs": 6313,
+        "endMs": 6463
+      },
+      {
+        "text": "built",
+        "startMs": 6537,
+        "endMs": 6612
+      }
+    ]
+  },
+  {
+    "text": "like this?",
+    "startMs": 6687,
+    "endMs": 7584,
+    "tokens": [
+      {
+        "text": "like",
+        "startMs": 6687,
+        "endMs": 6836
+      },
+      {
+        "text": "this?",
+        "startMs": 6911,
+        "endMs": 7584
+      }
+    ]
+  },
+  {
+    "text": "Tests check the",
+    "startMs": 7659,
+    "endMs": 8407,
+    "tokens": [
+      {
+        "text": "Tests",
+        "startMs": 7659,
+        "endMs": 8033
+      },
+      {
+        "text": "check",
+        "startMs": 8107,
+        "endMs": 8257
+      },
+      {
+        "text": "the",
+        "startMs": 8332,
+        "endMs": 8407
+      }
+    ]
+  },
+  {
+    "text": "code.",
+    "startMs": 8706,
+    "endMs": 9054,
+    "tokens": [
+      {
+        "text": "code.",
+        "startMs": 8706,
+        "endMs": 9054
+      }
+    ]
+  },
+  {
+    "text": "They don't check",
+    "startMs": 9105,
+    "endMs": 9603,
+    "tokens": [
+      {
+        "text": "They",
+        "startMs": 9105,
+        "endMs": 9154
+      },
+      {
+        "text": "don't",
+        "startMs": 9192,
+        "endMs": 9304
+      },
+      {
+        "text": "check",
+        "startMs": 9379,
+        "endMs": 9603
+      }
+    ]
+  },
+  {
+    "text": "you.",
+    "startMs": 9678,
+    "endMs": 10238,
+    "tokens": [
+      {
+        "text": "you.",
+        "startMs": 9678,
+        "endMs": 10238
+      }
+    ]
+  },
+  {
+    "text": "That gap has a",
+    "startMs": 10276,
+    "endMs": 11123,
+    "tokens": [
+      {
+        "text": "That",
+        "startMs": 10276,
+        "endMs": 10425
+      },
+      {
+        "text": "gap",
+        "startMs": 10500,
+        "endMs": 10724
+      },
+      {
+        "text": "has",
+        "startMs": 10799,
+        "endMs": 10874
+      },
+      {
+        "text": "a",
+        "startMs": 11023,
+        "endMs": 11123
+      }
+    ]
+  },
+  {
+    "text": "name:",
+    "startMs": 11222,
+    "endMs": 11621,
+    "tokens": [
+      {
+        "text": "name:",
+        "startMs": 11222,
+        "endMs": 11621
+      }
+    ]
+  },
+  {
+    "text": "comprehension",
+    "startMs": 11696,
+    "endMs": 12369,
+    "tokens": [
+      {
+        "text": "comprehension",
+        "startMs": 11696,
+        "endMs": 12369
+      }
+    ]
+  },
+  {
+    "text": "debt.",
+    "startMs": 12407,
+    "endMs": 12967,
+    "tokens": [
+      {
+        "text": "debt.",
+        "startMs": 12407,
+        "endMs": 12967
+      }
+    ]
+  },
+  {
+    "text": "A real one.",
+    "startMs": 13042,
+    "endMs": 14089,
+    "tokens": [
+      {
+        "text": "A",
+        "startMs": 13042,
+        "endMs": 13117
+      },
+      {
+        "text": "real",
+        "startMs": 13192,
+        "endMs": 13416
+      },
+      {
+        "text": "one.",
+        "startMs": 13491,
+        "endMs": 14089
+      }
+    ]
+  },
+  {
+    "text": "Before our helper",
+    "startMs": 14238,
+    "endMs": 14836,
+    "tokens": [
+      {
+        "text": "Before",
+        "startMs": 14238,
+        "endMs": 14388
+      },
+      {
+        "text": "our",
+        "startMs": 14463,
+        "endMs": 14537
+      },
+      {
+        "text": "helper",
+        "startMs": 14687,
+        "endMs": 14836
+      }
+    ]
+  },
+  {
+    "text": "posts a reply,",
+    "startMs": 14949,
+    "endMs": 15734,
+    "tokens": [
+      {
+        "text": "posts",
+        "startMs": 14949,
+        "endMs": 15061
+      },
+      {
+        "text": "a",
+        "startMs": 15136,
+        "endMs": 15173
+      },
+      {
+        "text": "reply,",
+        "startMs": 15210,
+        "endMs": 15734
+      }
+    ]
+  },
+  {
+    "text": "it writes down:",
+    "startMs": 15808,
+    "endMs": 16706,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 15808,
+        "endMs": 15883
+      },
+      {
+        "text": "writes",
+        "startMs": 15995,
+        "endMs": 16107
+      },
+      {
+        "text": "down:",
+        "startMs": 16182,
+        "endMs": 16706
+      }
+    ]
+  },
+  {
+    "text": "sending.",
+    "startMs": 16893,
+    "endMs": 17528,
+    "tokens": [
+      {
+        "text": "sending.",
+        "startMs": 16893,
+        "endMs": 17528
+      }
+    ]
+  },
+  {
+    "text": "Why before,",
+    "startMs": 17603,
+    "endMs": 18350,
+    "tokens": [
+      {
+        "text": "Why",
+        "startMs": 17603,
+        "endMs": 17678
+      },
+      {
+        "text": "before,",
+        "startMs": 17752,
+        "endMs": 18350
+      }
+    ]
+  },
+  {
+    "text": "and not after?",
+    "startMs": 18425,
+    "endMs": 19322,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 18425,
+        "endMs": 18500
+      },
+      {
+        "text": "not",
+        "startMs": 18575,
+        "endMs": 18650
+      },
+      {
+        "text": "after?",
+        "startMs": 18724,
+        "endMs": 19322
+      }
+    ]
+  },
+  {
+    "text": "It saves the",
+    "startMs": 19397,
+    "endMs": 19846,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 19397,
+        "endMs": 19472
+      },
+      {
+        "text": "saves",
+        "startMs": 19509,
+        "endMs": 19696
+      },
+      {
+        "text": "the",
+        "startMs": 19771,
+        "endMs": 19846
+      }
+    ]
+  },
+  {
+    "text": "status?",
+    "startMs": 20070,
+    "endMs": 20593,
+    "tokens": [
+      {
+        "text": "status?",
+        "startMs": 20070,
+        "endMs": 20593
+      }
+    ]
+  },
+  {
+    "text": "That's what it",
+    "startMs": 20668,
+    "endMs": 20967,
+    "tokens": [
+      {
+        "text": "That's",
+        "startMs": 20668,
+        "endMs": 20793
+      },
+      {
+        "text": "what",
+        "startMs": 20843,
+        "endMs": 20893
+      },
+      {
+        "text": "it",
+        "startMs": 20930,
+        "endMs": 20967
+      }
+    ]
+  },
+  {
+    "text": "does.",
+    "startMs": 21042,
+    "endMs": 21640,
+    "tokens": [
+      {
+        "text": "does.",
+        "startMs": 21042,
+        "endMs": 21640
+      }
+    ]
+  },
+  {
+    "text": "A hit,",
+    "startMs": 21715,
+    "endMs": 22238,
+    "tokens": [
+      {
+        "text": "A",
+        "startMs": 21715,
+        "endMs": 21790
+      },
+      {
+        "text": "hit,",
+        "startMs": 21902,
+        "endMs": 22238
+      }
+    ]
+  },
+  {
+    "text": "but no win.",
+    "startMs": 22313,
+    "endMs": 23236,
+    "tokens": [
+      {
+        "text": "but",
+        "startMs": 22313,
+        "endMs": 22388
+      },
+      {
+        "text": "no",
+        "startMs": 22463,
+        "endMs": 22612
+      },
+      {
+        "text": "win.",
+        "startMs": 22911,
+        "endMs": 23236
+      }
+    ]
+  },
+  {
+    "text": "If it crashes",
+    "startMs": 23260,
+    "endMs": 23808,
+    "tokens": [
+      {
+        "text": "If",
+        "startMs": 23260,
+        "endMs": 23285
+      },
+      {
+        "text": "it",
+        "startMs": 23360,
+        "endMs": 23435
+      },
+      {
+        "text": "crashes",
+        "startMs": 23509,
+        "endMs": 23808
+      }
+    ]
+  },
+  {
+    "text": "after posting,",
+    "startMs": 23921,
+    "endMs": 24631,
+    "tokens": [
+      {
+        "text": "after",
+        "startMs": 23921,
+        "endMs": 24033
+      },
+      {
+        "text": "posting,",
+        "startMs": 24107,
+        "endMs": 24631
+      }
+    ]
+  },
+  {
+    "text": "nobody remembers,",
+    "startMs": 24706,
+    "endMs": 25503,
+    "tokens": [
+      {
+        "text": "nobody",
+        "startMs": 24706,
+        "endMs": 24930
+      },
+      {
+        "text": "remembers,",
+        "startMs": 25005,
+        "endMs": 25503
+      }
+    ]
+  },
+  {
+    "text": "and we post twice.",
+    "startMs": 25553,
+    "endMs": 26774,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 25553,
+        "endMs": 25603
+      },
+      {
+        "text": "we",
+        "startMs": 25678,
+        "endMs": 25752
+      },
+      {
+        "text": "post",
+        "startMs": 25864,
+        "endMs": 25977
+      },
+      {
+        "text": "twice.",
+        "startMs": 26051,
+        "endMs": 26774
+      }
+    ]
+  },
+  {
+    "text": "That's the reason.",
+    "startMs": 26824,
+    "endMs": 27696,
+    "tokens": [
+      {
+        "text": "That's",
+        "startMs": 26824,
+        "endMs": 26949
+      },
+      {
+        "text": "the",
+        "startMs": 26986,
+        "endMs": 27023
+      },
+      {
+        "text": "reason.",
+        "startMs": 27173,
+        "endMs": 27696
+      }
+    ]
+  },
+  {
+    "text": "Win.",
+    "startMs": 27846,
+    "endMs": 28444,
+    "tokens": [
+      {
+        "text": "Win.",
+        "startMs": 27846,
+        "endMs": 28444
+      }
+    ]
+  },
+  {
+    "text": "Matt Pocock's",
+    "startMs": 28556,
+    "endMs": 29192,
+    "tokens": [
+      {
+        "text": "Matt",
+        "startMs": 28556,
+        "endMs": 28668
+      },
+      {
+        "text": "Pocock's",
+        "startMs": 28706,
+        "endMs": 29192
+      }
+    ]
+  },
+  {
+    "text": "grilling questions",
+    "startMs": 29229,
+    "endMs": 29939,
+    "tokens": [
+      {
+        "text": "grilling",
+        "startMs": 29229,
+        "endMs": 29491
+      },
+      {
+        "text": "questions",
+        "startMs": 29565,
+        "endMs": 29939
+      }
+    ]
+  },
+  {
+    "text": "your plan before",
+    "startMs": 30014,
+    "endMs": 30836,
+    "tokens": [
+      {
+        "text": "your",
+        "startMs": 30014,
+        "endMs": 30089
+      },
+      {
+        "text": "plan",
+        "startMs": 30238,
+        "endMs": 30388
+      },
+      {
+        "text": "before",
+        "startMs": 30612,
+        "endMs": 30836
+      }
+    ]
+  },
+  {
+    "text": "the build.",
+    "startMs": 30874,
+    "endMs": 31509,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 30874,
+        "endMs": 30911
+      },
+      {
+        "text": "build.",
+        "startMs": 30986,
+        "endMs": 31509
+      }
+    ]
+  },
+  {
+    "text": "This asks once",
+    "startMs": 31584,
+    "endMs": 32257,
+    "tokens": [
+      {
+        "text": "This",
+        "startMs": 31584,
+        "endMs": 31659
+      },
+      {
+        "text": "asks",
+        "startMs": 31734,
+        "endMs": 32033
+      },
+      {
+        "text": "once",
+        "startMs": 32107,
+        "endMs": 32257
+      }
+    ]
+  },
+  {
+    "text": "more,",
+    "startMs": 32332,
+    "endMs": 32905,
+    "tokens": [
+      {
+        "text": "more,",
+        "startMs": 32332,
+        "endMs": 32905
+      }
+    ]
+  },
+  {
+    "text": "before the merge.",
+    "startMs": 33030,
+    "endMs": 33951,
+    "tokens": [
+      {
+        "text": "before",
+        "startMs": 33030,
+        "endMs": 33154
+      },
+      {
+        "text": "the",
+        "startMs": 33192,
+        "endMs": 33229
+      },
+      {
+        "text": "merge.",
+        "startMs": 33304,
+        "endMs": 33951
+      }
+    ]
+  },
+  {
+    "text": "The rule:",
+    "startMs": 34002,
+    "endMs": 34600,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 34002,
+        "endMs": 34051
+      },
+      {
+        "text": "rule:",
+        "startMs": 34313,
+        "endMs": 34600
+      }
+    ]
+  },
+  {
+    "text": "if you can't say",
+    "startMs": 34624,
+    "endMs": 35248,
+    "tokens": [
+      {
+        "text": "if",
+        "startMs": 34624,
+        "endMs": 34650
+      },
+      {
+        "text": "you",
+        "startMs": 34724,
+        "endMs": 34799
+      },
+      {
+        "text": "can't",
+        "startMs": 34836,
+        "endMs": 35023
+      },
+      {
+        "text": "say",
+        "startMs": 35136,
+        "endMs": 35248
+      }
+    ]
+  },
+  {
+    "text": "why,",
+    "startMs": 35509,
+    "endMs": 35796,
+    "tokens": [
+      {
+        "text": "why,",
+        "startMs": 35509,
+        "endMs": 35796
+      }
+    ]
+  },
+  {
+    "text": "don't ship it.",
+    "startMs": 35821,
+    "endMs": 36693,
+    "tokens": [
+      {
+        "text": "don't",
+        "startMs": 35821,
+        "endMs": 35995
+      },
+      {
+        "text": "ship",
+        "startMs": 36070,
+        "endMs": 36220
+      },
+      {
+        "text": "it.",
+        "startMs": 36444,
+        "endMs": 36693
+      }
+    ]
+  },
+  {
+    "text": "It's one short",
+    "startMs": 36718,
+    "endMs": 37341,
+    "tokens": [
+      {
+        "text": "It's",
+        "startMs": 36718,
+        "endMs": 36893
+      },
+      {
+        "text": "one",
+        "startMs": 36967,
+        "endMs": 37117
+      },
+      {
+        "text": "short",
+        "startMs": 37229,
+        "endMs": 37341
+      }
+    ]
+  },
+  {
+    "text": "text file,",
+    "startMs": 37453,
+    "endMs": 38039,
+    "tokens": [
+      {
+        "text": "text",
+        "startMs": 37453,
+        "endMs": 37565
+      },
+      {
+        "text": "file,",
+        "startMs": 37640,
+        "endMs": 38039
+      }
+    ]
+  },
+  {
+    "text": "and it's free.",
+    "startMs": 38064,
+    "endMs": 39036,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 38064,
+        "endMs": 38089
+      },
+      {
+        "text": "it's",
+        "startMs": 38126,
+        "endMs": 38313
+      },
+      {
+        "text": "free.",
+        "startMs": 38612,
+        "endMs": 39036
+      }
+    ]
+  },
+  {
+    "text": "And",
+    "startMs": 39161,
+    "endMs": 39509,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 39161,
+        "endMs": 39509
+      }
+    ]
+  }
+]

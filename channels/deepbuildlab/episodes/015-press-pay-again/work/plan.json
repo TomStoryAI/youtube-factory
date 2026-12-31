@@ -4,7 +4,7 @@
   "slug": "press-pay-again",
   "sourceScript": "episodes/015-press-pay-again/script.md",
   "script": "episodes/015-press-pay-again/spoken.md",
-  "targetDuration": 39.6,
+  "targetDuration": 39.2,
   "shots": [
     {
       "id": "01",
@@ -39,7 +39,19 @@
         }
       },
       "motion": "static",
-      "durationHint": 3.8
+      "durationHint": 3.8,
+      "sfx": [
+        {
+          "cue": "button-click",
+          "at": "+0.42",
+          "gainDb": -14
+        },
+        {
+          "cue": "glass-slam",
+          "at": "+1.50",
+          "gainDb": -17
+        }
+      ]
     },
     {
       "id": "02",
@@ -73,7 +85,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.2
+      "durationHint": 2.2,
+      "sfx": [
+        {
+          "cue": "comment-lands",
+          "at": "+1.35",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "03",
@@ -243,7 +262,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+1.50",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "08",

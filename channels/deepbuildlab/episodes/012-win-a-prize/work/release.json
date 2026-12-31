@@ -1,0 +1,23 @@
+{
+  "episodeId": "012",
+  "videoId": "s3yUolISpJY",
+  "url": "https://www.youtube.com/shorts/s3yUolISpJY",
+  "title": "This Button Posts In Your Name.",
+  "visibility": "scheduled",
+  "publishAt": "2026-12-31T18:00:00+01:00",
+  "studioRow": {
+    "title": "This Button Posts In Your Name.",
+    "visibility": "Geplant",
+    "date": "31.12.2026 Geplant"
+  },
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "releasedAt": "2026-12-31T13:26:30.492Z",
+  "oembedTitle": null,
+  "apiStatus": {
+    "privacyStatus": "private",
+    "uploadStatus": "processed",
+    "processingStatus": "succeeded",
+    "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+    "publishedAt": "2026-12-31T13:22:58Z"
+  }
+}

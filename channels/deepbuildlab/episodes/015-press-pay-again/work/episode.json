@@ -1,0 +1,383 @@
+{
+  "id": "015",
+  "title": "Your Payment Froze. Press Again?",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/015-press-pay-again/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/015-press-pay-again/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.555,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Payment frozen.",
+            "Press again?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/015-press-pay-again/work/audio/sfx/button-click.mp3",
+          "at": 0.42,
+          "gainDb": -14
+        },
+        {
+          "file": "public/episodes/015-press-pay-again/work/audio/sfx/glass-slam.mp3",
+          "at": 1.5,
+          "gainDb": -17
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.555,
+      "end": 5.863,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Press again:",
+            "pay twice?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/015-press-pay-again/work/audio/sfx/comment-lands.mp3",
+          "at": 4.905,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 5.863,
+      "end": 11.324,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "A reply goes out.",
+            "The line dies."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "start": 11.324,
+      "end": 13.863,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Did it arrive?",
+            "It can't know"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 13.863,
+      "end": 17.375,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Just try again?",
+            "Answered twice"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 17.375,
+      "end": 20.747,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Before it sends:",
+            "write it down"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "07",
+      "start": 20.747,
+      "end": 24.478,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Already there?",
+            "Don't send"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/015-press-pay-again/work/audio/sfx/stamp.mp3",
+          "at": 22.247,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "start": 24.478,
+      "end": 31.439,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Without: 40 twice",
+            "With the list: 0"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 31.439,
+      "end": 35.593,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Idempotency:",
+            "twice counts once"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "10",
+      "start": 35.593,
+      "end": 38.67,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "11",
+      "start": 38.67,
+      "end": 39.2,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Payment frozen.",
+            "Press again?"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "captionsFile": "episodes/015-press-pay-again/work/captions.json"
+}

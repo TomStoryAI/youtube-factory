@@ -2,6 +2,7 @@
  * Film 015 "Your Payment Froze. Press Again?": idempotency, told with a frozen payment and a reply whose line goes dead.
  * The test behind line 8: episodes/015-press-pay-again/work/demo.
  */
+import captions from '../../episodes/015-press-pay-again/work/captions.json';
 import plan from '../../episodes/015-press-pay-again/work/plan.json';
 import {
   el,
@@ -25,7 +26,7 @@ export const seconds = plan.targetDuration;
 const middle = 'left:0;right:0;text-align:center';
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
 
   /* 1: the payment freezes with your finger over the button. The last line ends in this first picture. */

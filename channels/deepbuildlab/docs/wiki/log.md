@@ -2,7 +2,20 @@
 
 ## 2026-12-31
 
-**Produktion** Drei neue Folgen, Skripte vom Menschen freigegeben („The rest sounds good lets see what you build“), stumme Entwürfe fertig, Stimme und Upload warten: 015 (Zahlung hängt, noch mal drücken? Idempotenz), 014 (ein Kommentar, vier Programme:
+**Release geplant** Vom Menschen: 012 heute um 18:00 („it should go out today in 6pm“), 013 bis 015 morgen („schedule them all for tommorow“): 15:00, 18:00 und 21:00, je drei Stunden Abstand,
+das ist Vormittag bis Nachmittag in New York. YouTube und TikTok planen selbst. Instagram plant nur über die Meta Business Suite, und dort muss sich der Mensch anmelden; sonst wird zur Uhrzeit gepostet.
+013 bis 015 haben die Stimme Marcus (eleven_v4, 988 Credits).
+
+**Schnitt** Drei Fallen beim Vertonen. Der Versatz der Wortzeiten ist je Aufnahme anders (45, 95 und 63 ms): immer die Stille am Anfang messen. Eine letzte Zeile aus einem Wort („And“) fand
+das gleiche Wort in der Zeile davor, die Schlussszene kam eine Sekunde zu früh; behoben in `timeline.ts`. Und die letzte Überschrift braucht 0,85 s bis zum Ende, sonst rutscht sie noch,
+wenn der Film neu beginnt; behoben in `factory.tsx`.
+
+**Prüfung** 013 meldet „loop seam 0.978 is below 0.99“ und ist trotzdem in Ordnung: Der große Rotor dreht sich, und benachbarte Bilder im Film liegen selbst bei 0,963 bis 0,985.
+Bei Bewegung im ersten Bild also mit den Nachbarbildern vergleichen, nicht mit der festen Grenze.
+
+**YouTube** Bei 014 blieb die Uhrzeit im Studio auf 00:00, der Uploader brach richtig ab. Den offenen Entwurf zu Ende planen, nicht neu hochladen, sonst gibt es den Film doppelt.
+
+**Produktion** Drei neue Folgen, Skripte vom Menschen freigegeben („The rest sounds good lets see what you build“), zuerst als stumme Entwürfe gezeigt: 015 (Zahlung hängt, noch mal drücken? Idempotenz), 014 (ein Kommentar, vier Programme:
 YAGNI, vom Menschen am 29.12. gewünscht) und 013 (Boss-Kampf vor dem Merge, Idee des Menschen, als Ergänzung zum Grilling).
 Der Boss-Kampf ist auf Wunsch des Menschen Folge 013 und beginnt mit „I can't ship until I beat the boss“. 014 steht dazwischen, weil 013 und 015 dieselbe Geschichte nutzen.
 

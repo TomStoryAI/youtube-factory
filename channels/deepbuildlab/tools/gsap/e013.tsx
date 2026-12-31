@@ -3,6 +3,7 @@
  * The question and the reason are from pull request 17 of comment-agent; "it saves the status" is an example.
  */
 import { useCurrentFrame } from '@youtube-factory/pipeline/render/scene-time';
+import captions from '../../episodes/013-boss-fight/work/captions.json';
 import plan from '../../episodes/013-boss-fight/work/plan.json';
 import {
   address,
@@ -54,7 +55,7 @@ const Horns = ({ p }) => {
 };
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[2] + 1.2 });
+  const f = stage(root, plan, episode, { captions, shift: (s) => s[2] + 1.2 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
   /** The boss's bar, as in a game. Returns the red part, so that a hit can make it shorter. */
   const life = (spans, y) => {

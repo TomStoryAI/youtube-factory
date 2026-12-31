@@ -2,6 +2,7 @@
  * Film 014 "One Comment. Four Programs.": YAGNI, told with our own design of 2026-12-29.
  * Sources: episodes/014-one-comment-four-programs/script.md.
  */
+import captions from '../../episodes/014-one-comment-four-programs/work/captions.json';
 import plan from '../../episodes/014-one-comment-four-programs/work/plan.json';
 import {
   address,
@@ -27,7 +28,7 @@ const middle = 'left:0;right:0;text-align:center';
 const NAMES = ['Collector', 'Writer', 'Dashboard', 'Poster'];
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
   /** One program of the plan: a heavy block with a turning wheel. */
   const machine = (box, name, x, y, w = 480, h = 250, color: string = P.orange) => {

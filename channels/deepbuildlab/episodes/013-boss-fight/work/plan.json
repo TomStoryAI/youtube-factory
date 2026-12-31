@@ -4,7 +4,7 @@
   "slug": "boss-fight",
   "sourceScript": "episodes/013-boss-fight/script.md",
   "script": "episodes/013-boss-fight/spoken.md",
-  "targetDuration": 39.8,
+  "targetDuration": 39.6,
   "shots": [
     {
       "id": "01",
@@ -39,7 +39,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.8
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "comment-lands",
+          "at": "+0.82",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "02",
@@ -73,7 +80,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4.4
+      "durationHint": 4.4,
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": "+3.34",
+          "gainDb": -14
+        }
+      ]
     },
     {
       "id": "03",
@@ -209,7 +223,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 4
+      "durationHint": 4,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+2.32",
+          "gainDb": -15
+        }
+      ]
     },
     {
       "id": "07",
@@ -243,7 +264,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 5.2
+      "durationHint": 5.2,
+      "sfx": [
+        {
+          "cue": "boss-down",
+          "at": "+3.71",
+          "gainDb": -13
+        }
+      ]
     },
     {
       "id": "08",

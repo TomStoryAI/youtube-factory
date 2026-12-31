@@ -1,0 +1,26 @@
+{
+  "title": "One Comment. Four Programs.",
+  "description": "We wanted a little help with the comments on our videos. Our channel had one open comment. The AI planned four programs, a database and a timer.\n\nWe asked: should we put it all in Docker? It said yes. It didn't say: that's a lot for one comment.\n\nThen we asked two other questions. Copy them, and ask them before the AI builds:\n\n1. What do we already have?\n2. What is the easiest version that is still safe?\n\nThe big plan was gone. We already had a page with a Send button, and we repaired it the same evening.\n\nDevelopers call this YAGNI, \"you aren't gonna need it\". It comes from Extreme Programming: https://www.martinfowler.com/bliki/Yagni.html The two questions are our way to use it.\n\nGood to know: Docker was our idea, the AI only agreed. And the repair was still real work, not five minutes. Later we did build a small separate program for comments, on purpose, when we needed it.\n\nThe factory, open source: https://github.com/TomStoryAI/youtube-factory\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#AICoding #ClaudeCode #Shorts",
+  "tags": [
+    "YAGNI",
+    "overengineering",
+    "AI coding",
+    "Claude Code",
+    "software architecture",
+    "agentic engineering",
+    "Docker",
+    "vibe coding",
+    "AI agents",
+    "developer tips",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2027-01-01T18:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

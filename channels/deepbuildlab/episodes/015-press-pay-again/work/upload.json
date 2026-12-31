@@ -1,0 +1,26 @@
+{
+  "title": "Your Payment Froze. Press Again?",
+  "description": "You press Pay. The screen freezes. If you press again, you may pay twice.\n\nPrograms get stuck like that too. Our AI helper posts a reply for us, and the line goes dead. Did it arrive? The helper can't know.\n\nSo before it sends, it writes the comment's number on a list:\n\n1. Number not there? Write it down, then send.\n2. Number already there? Don't send again. A human takes a look.\n\nThe name for it is idempotency: do it twice, it counts once.\n\nThe rule: write it down first. Then do it.\n\nOur test: 40 sample comments on a fake platform on our own computer, nothing was posted anywhere. We cut the line during every send and pressed Send again. Without the list, 40 got two answers. With it, nobody.\n\nGood to know: the list has a price. If the first reply never arrived, it is not sent again by itself either. That's why a human looks.\n\nFor developers: the comment's ID is the primary key, and \"sending\" is stored before we post: https://github.com/TomStoryAI/comment-agent/pull/17\n\nThe payment is an everyday example. We did not test a shop.\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#Programming #AIAgents #Shorts",
+  "tags": [
+    "idempotency",
+    "programming explained",
+    "AI agents",
+    "payment frozen",
+    "API design",
+    "software engineering",
+    "learn to code",
+    "Claude Code",
+    "open source",
+    "system design",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "scheduled",
+  "publishAt": "2027-01-01T21:00:00+01:00",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

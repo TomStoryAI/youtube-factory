@@ -1,0 +1,986 @@
+[
+  {
+    "text": "You press Pay.",
+    "startMs": 16,
+    "endMs": 901,
+    "tokens": [
+      {
+        "text": "You",
+        "startMs": 16,
+        "endMs": 93
+      },
+      {
+        "text": "press",
+        "startMs": 209,
+        "endMs": 324
+      },
+      {
+        "text": "Pay.",
+        "startMs": 401,
+        "endMs": 901
+      }
+    ]
+  },
+  {
+    "text": "The screen",
+    "startMs": 1093,
+    "endMs": 1478,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 1093,
+        "endMs": 1170
+      },
+      {
+        "text": "screen",
+        "startMs": 1324,
+        "endMs": 1478
+      }
+    ]
+  },
+  {
+    "text": "freezes.",
+    "startMs": 1555,
+    "endMs": 2247,
+    "tokens": [
+      {
+        "text": "freezes.",
+        "startMs": 1555,
+        "endMs": 2247
+      }
+    ]
+  },
+  {
+    "text": "Do you press it",
+    "startMs": 2401,
+    "endMs": 2786,
+    "tokens": [
+      {
+        "text": "Do",
+        "startMs": 2401,
+        "endMs": 2439
+      },
+      {
+        "text": "you",
+        "startMs": 2478,
+        "endMs": 2555
+      },
+      {
+        "text": "press",
+        "startMs": 2632,
+        "endMs": 2709
+      },
+      {
+        "text": "it",
+        "startMs": 2747,
+        "endMs": 2786
+      }
+    ]
+  },
+  {
+    "text": "again?",
+    "startMs": 2863,
+    "endMs": 3324,
+    "tokens": [
+      {
+        "text": "again?",
+        "startMs": 2863,
+        "endMs": 3324
+      }
+    ]
+  },
+  {
+    "text": "If you do,",
+    "startMs": 3555,
+    "endMs": 4247,
+    "tokens": [
+      {
+        "text": "If",
+        "startMs": 3555,
+        "endMs": 3632
+      },
+      {
+        "text": "you",
+        "startMs": 3709,
+        "endMs": 3786
+      },
+      {
+        "text": "do,",
+        "startMs": 3863,
+        "endMs": 4247
+      }
+    ]
+  },
+  {
+    "text": "you may pay twice.",
+    "startMs": 4363,
+    "endMs": 5632,
+    "tokens": [
+      {
+        "text": "you",
+        "startMs": 4363,
+        "endMs": 4478
+      },
+      {
+        "text": "may",
+        "startMs": 4555,
+        "endMs": 4632
+      },
+      {
+        "text": "pay",
+        "startMs": 4709,
+        "endMs": 4863
+      },
+      {
+        "text": "twice.",
+        "startMs": 4939,
+        "endMs": 5632
+      }
+    ]
+  },
+  {
+    "text": "Programs get stuck",
+    "startMs": 5863,
+    "endMs": 6709,
+    "tokens": [
+      {
+        "text": "Programs",
+        "startMs": 5863,
+        "endMs": 6247
+      },
+      {
+        "text": "get",
+        "startMs": 6324,
+        "endMs": 6401
+      },
+      {
+        "text": "stuck",
+        "startMs": 6478,
+        "endMs": 6709
+      }
+    ]
+  },
+  {
+    "text": "like that too.",
+    "startMs": 6786,
+    "endMs": 7709,
+    "tokens": [
+      {
+        "text": "like",
+        "startMs": 6786,
+        "endMs": 6863
+      },
+      {
+        "text": "that",
+        "startMs": 6939,
+        "endMs": 7093
+      },
+      {
+        "text": "too.",
+        "startMs": 7209,
+        "endMs": 7709
+      }
+    ]
+  },
+  {
+    "text": "Our AI helper",
+    "startMs": 7824,
+    "endMs": 8555,
+    "tokens": [
+      {
+        "text": "Our",
+        "startMs": 7824,
+        "endMs": 7939
+      },
+      {
+        "text": "AI",
+        "startMs": 8016,
+        "endMs": 8247
+      },
+      {
+        "text": "helper",
+        "startMs": 8324,
+        "endMs": 8555
+      }
+    ]
+  },
+  {
+    "text": "posts a reply for",
+    "startMs": 8632,
+    "endMs": 9478,
+    "tokens": [
+      {
+        "text": "posts",
+        "startMs": 8632,
+        "endMs": 8863
+      },
+      {
+        "text": "a",
+        "startMs": 8901,
+        "endMs": 8939
+      },
+      {
+        "text": "reply",
+        "startMs": 9132,
+        "endMs": 9324
+      },
+      {
+        "text": "for",
+        "startMs": 9401,
+        "endMs": 9478
+      }
+    ]
+  },
+  {
+    "text": "us,",
+    "startMs": 9593,
+    "endMs": 9786,
+    "tokens": [
+      {
+        "text": "us,",
+        "startMs": 9593,
+        "endMs": 9786
+      }
+    ]
+  },
+  {
+    "text": "and the line goes",
+    "startMs": 9901,
+    "endMs": 10555,
+    "tokens": [
+      {
+        "text": "and",
+        "startMs": 9901,
+        "endMs": 10016
+      },
+      {
+        "text": "the",
+        "startMs": 10055,
+        "endMs": 10093
+      },
+      {
+        "text": "line",
+        "startMs": 10209,
+        "endMs": 10324
+      },
+      {
+        "text": "goes",
+        "startMs": 10363,
+        "endMs": 10555
+      }
+    ]
+  },
+  {
+    "text": "dead.",
+    "startMs": 10670,
+    "endMs": 11247,
+    "tokens": [
+      {
+        "text": "dead.",
+        "startMs": 10670,
+        "endMs": 11247
+      }
+    ]
+  },
+  {
+    "text": "Did the answer",
+    "startMs": 11324,
+    "endMs": 11709,
+    "tokens": [
+      {
+        "text": "Did",
+        "startMs": 11324,
+        "endMs": 11401
+      },
+      {
+        "text": "the",
+        "startMs": 11439,
+        "endMs": 11478
+      },
+      {
+        "text": "answer",
+        "startMs": 11593,
+        "endMs": 11709
+      }
+    ]
+  },
+  {
+    "text": "arrive?",
+    "startMs": 11786,
+    "endMs": 12478,
+    "tokens": [
+      {
+        "text": "arrive?",
+        "startMs": 11786,
+        "endMs": 12478
+      }
+    ]
+  },
+  {
+    "text": "The helper can't",
+    "startMs": 12516,
+    "endMs": 13170,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 12516,
+        "endMs": 12555
+      },
+      {
+        "text": "helper",
+        "startMs": 12709,
+        "endMs": 12863
+      },
+      {
+        "text": "can't",
+        "startMs": 12939,
+        "endMs": 13170
+      }
+    ]
+  },
+  {
+    "text": "know.",
+    "startMs": 13286,
+    "endMs": 13786,
+    "tokens": [
+      {
+        "text": "know.",
+        "startMs": 13286,
+        "endMs": 13786
+      }
+    ]
+  },
+  {
+    "text": "If it just tries",
+    "startMs": 13863,
+    "endMs": 14401,
+    "tokens": [
+      {
+        "text": "If",
+        "startMs": 13863,
+        "endMs": 13901
+      },
+      {
+        "text": "it",
+        "startMs": 13939,
+        "endMs": 14016
+      },
+      {
+        "text": "just",
+        "startMs": 14093,
+        "endMs": 14170
+      },
+      {
+        "text": "tries",
+        "startMs": 14286,
+        "endMs": 14401
+      }
+    ]
+  },
+  {
+    "text": "again,",
+    "startMs": 14632,
+    "endMs": 15016,
+    "tokens": [
+      {
+        "text": "again,",
+        "startMs": 14632,
+        "endMs": 15016
+      }
+    ]
+  },
+  {
+    "text": "somebody may get",
+    "startMs": 15093,
+    "endMs": 15632,
+    "tokens": [
+      {
+        "text": "somebody",
+        "startMs": 15093,
+        "endMs": 15401
+      },
+      {
+        "text": "may",
+        "startMs": 15478,
+        "endMs": 15555
+      },
+      {
+        "text": "get",
+        "startMs": 15593,
+        "endMs": 15632
+      }
+    ]
+  },
+  {
+    "text": "the same answer",
+    "startMs": 15709,
+    "endMs": 16401,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 15709,
+        "endMs": 15863
+      },
+      {
+        "text": "same",
+        "startMs": 15978,
+        "endMs": 16093
+      },
+      {
+        "text": "answer",
+        "startMs": 16247,
+        "endMs": 16401
+      }
+    ]
+  },
+  {
+    "text": "twice.",
+    "startMs": 16478,
+    "endMs": 17055,
+    "tokens": [
+      {
+        "text": "twice.",
+        "startMs": 16478,
+        "endMs": 17055
+      }
+    ]
+  },
+  {
+    "text": "So before it",
+    "startMs": 17375,
+    "endMs": 17863,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 17375,
+        "endMs": 17401
+      },
+      {
+        "text": "before",
+        "startMs": 17555,
+        "endMs": 17709
+      },
+      {
+        "text": "it",
+        "startMs": 17786,
+        "endMs": 17863
+      }
+    ]
+  },
+  {
+    "text": "sends,",
+    "startMs": 17939,
+    "endMs": 18324,
+    "tokens": [
+      {
+        "text": "sends,",
+        "startMs": 17939,
+        "endMs": 18324
+      }
+    ]
+  },
+  {
+    "text": "it writes the",
+    "startMs": 18401,
+    "endMs": 18939,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 18401,
+        "endMs": 18555
+      },
+      {
+        "text": "writes",
+        "startMs": 18670,
+        "endMs": 18786
+      },
+      {
+        "text": "the",
+        "startMs": 18863,
+        "endMs": 18939
+      }
+    ]
+  },
+  {
+    "text": "comment's number",
+    "startMs": 19093,
+    "endMs": 19632,
+    "tokens": [
+      {
+        "text": "comment's",
+        "startMs": 19093,
+        "endMs": 19324
+      },
+      {
+        "text": "number",
+        "startMs": 19478,
+        "endMs": 19632
+      }
+    ]
+  },
+  {
+    "text": "on a list.",
+    "startMs": 19670,
+    "endMs": 20632,
+    "tokens": [
+      {
+        "text": "on",
+        "startMs": 19670,
+        "endMs": 19709
+      },
+      {
+        "text": "a",
+        "startMs": 19786,
+        "endMs": 19863
+      },
+      {
+        "text": "list.",
+        "startMs": 20055,
+        "endMs": 20632
+      }
+    ]
+  },
+  {
+    "text": "Number already",
+    "startMs": 20747,
+    "endMs": 21170,
+    "tokens": [
+      {
+        "text": "Number",
+        "startMs": 20747,
+        "endMs": 20863
+      },
+      {
+        "text": "already",
+        "startMs": 21016,
+        "endMs": 21170
+      }
+    ]
+  },
+  {
+    "text": "there?",
+    "startMs": 21247,
+    "endMs": 21786,
+    "tokens": [
+      {
+        "text": "there?",
+        "startMs": 21247,
+        "endMs": 21786
+      }
+    ]
+  },
+  {
+    "text": "Then it won't send",
+    "startMs": 21824,
+    "endMs": 22324,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 21824,
+        "endMs": 21863
+      },
+      {
+        "text": "it",
+        "startMs": 21901,
+        "endMs": 21939
+      },
+      {
+        "text": "won't",
+        "startMs": 22016,
+        "endMs": 22170
+      },
+      {
+        "text": "send",
+        "startMs": 22247,
+        "endMs": 22324
+      }
+    ]
+  },
+  {
+    "text": "again.",
+    "startMs": 22478,
+    "endMs": 23016,
+    "tokens": [
+      {
+        "text": "again.",
+        "startMs": 22478,
+        "endMs": 23016
+      }
+    ]
+  },
+  {
+    "text": "A human takes a",
+    "startMs": 23093,
+    "endMs": 23760,
+    "tokens": [
+      {
+        "text": "A",
+        "startMs": 23093,
+        "endMs": 23170
+      },
+      {
+        "text": "human",
+        "startMs": 23324,
+        "endMs": 23478
+      },
+      {
+        "text": "takes",
+        "startMs": 23593,
+        "endMs": 23709
+      },
+      {
+        "text": "a",
+        "startMs": 23735,
+        "endMs": 23760
+      }
+    ]
+  },
+  {
+    "text": "look.",
+    "startMs": 23786,
+    "endMs": 24401,
+    "tokens": [
+      {
+        "text": "look.",
+        "startMs": 23786,
+        "endMs": 24401
+      }
+    ]
+  },
+  {
+    "text": "We cut the line",
+    "startMs": 24478,
+    "endMs": 25093,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 24478,
+        "endMs": 24555
+      },
+      {
+        "text": "cut",
+        "startMs": 24632,
+        "endMs": 24709
+      },
+      {
+        "text": "the",
+        "startMs": 24747,
+        "endMs": 24786
+      },
+      {
+        "text": "line",
+        "startMs": 24939,
+        "endMs": 25093
+      }
+    ]
+  },
+  {
+    "text": "forty times and",
+    "startMs": 25170,
+    "endMs": 26016,
+    "tokens": [
+      {
+        "text": "forty",
+        "startMs": 25170,
+        "endMs": 25401
+      },
+      {
+        "text": "times",
+        "startMs": 25478,
+        "endMs": 25863
+      },
+      {
+        "text": "and",
+        "startMs": 25939,
+        "endMs": 26016
+      }
+    ]
+  },
+  {
+    "text": "pressed Send",
+    "startMs": 26170,
+    "endMs": 26555,
+    "tokens": [
+      {
+        "text": "pressed",
+        "startMs": 26170,
+        "endMs": 26324
+      },
+      {
+        "text": "Send",
+        "startMs": 26401,
+        "endMs": 26555
+      }
+    ]
+  },
+  {
+    "text": "again.",
+    "startMs": 26709,
+    "endMs": 27247,
+    "tokens": [
+      {
+        "text": "again.",
+        "startMs": 26709,
+        "endMs": 27247
+      }
+    ]
+  },
+  {
+    "text": "Without the list,",
+    "startMs": 27401,
+    "endMs": 28093,
+    "tokens": [
+      {
+        "text": "Without",
+        "startMs": 27401,
+        "endMs": 27555
+      },
+      {
+        "text": "the",
+        "startMs": 27593,
+        "endMs": 27632
+      },
+      {
+        "text": "list,",
+        "startMs": 27747,
+        "endMs": 28093
+      }
+    ]
+  },
+  {
+    "text": "forty people got",
+    "startMs": 28170,
+    "endMs": 29016,
+    "tokens": [
+      {
+        "text": "forty",
+        "startMs": 28170,
+        "endMs": 28401
+      },
+      {
+        "text": "people",
+        "startMs": 28478,
+        "endMs": 28709
+      },
+      {
+        "text": "got",
+        "startMs": 28786,
+        "endMs": 29016
+      }
+    ]
+  },
+  {
+    "text": "two answers.",
+    "startMs": 29093,
+    "endMs": 29939,
+    "tokens": [
+      {
+        "text": "two",
+        "startMs": 29093,
+        "endMs": 29170
+      },
+      {
+        "text": "answers.",
+        "startMs": 29247,
+        "endMs": 29939
+      }
+    ]
+  },
+  {
+    "text": "With it,",
+    "startMs": 30016,
+    "endMs": 30555,
+    "tokens": [
+      {
+        "text": "With",
+        "startMs": 30016,
+        "endMs": 30093
+      },
+      {
+        "text": "it,",
+        "startMs": 30170,
+        "endMs": 30555
+      }
+    ]
+  },
+  {
+    "text": "nobody.",
+    "startMs": 30632,
+    "endMs": 31401,
+    "tokens": [
+      {
+        "text": "nobody.",
+        "startMs": 30632,
+        "endMs": 31401
+      }
+    ]
+  },
+  {
+    "text": "The name for it:",
+    "startMs": 31439,
+    "endMs": 32401,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 31439,
+        "endMs": 31478
+      },
+      {
+        "text": "name",
+        "startMs": 31593,
+        "endMs": 31709
+      },
+      {
+        "text": "for",
+        "startMs": 31786,
+        "endMs": 31863
+      },
+      {
+        "text": "it:",
+        "startMs": 31939,
+        "endMs": 32401
+      }
+    ]
+  },
+  {
+    "text": "idempotency.",
+    "startMs": 32478,
+    "endMs": 33632,
+    "tokens": [
+      {
+        "text": "idempotency.",
+        "startMs": 32478,
+        "endMs": 33632
+      }
+    ]
+  },
+  {
+    "text": "Do it twice,",
+    "startMs": 33670,
+    "endMs": 34401,
+    "tokens": [
+      {
+        "text": "Do",
+        "startMs": 33670,
+        "endMs": 33709
+      },
+      {
+        "text": "it",
+        "startMs": 33786,
+        "endMs": 33863
+      },
+      {
+        "text": "twice,",
+        "startMs": 33901,
+        "endMs": 34401
+      }
+    ]
+  },
+  {
+    "text": "it counts once.",
+    "startMs": 34478,
+    "endMs": 35555,
+    "tokens": [
+      {
+        "text": "it",
+        "startMs": 34478,
+        "endMs": 34555
+      },
+      {
+        "text": "counts",
+        "startMs": 34670,
+        "endMs": 34786
+      },
+      {
+        "text": "once.",
+        "startMs": 34863,
+        "endMs": 35555
+      }
+    ]
+  },
+  {
+    "text": "The rule:",
+    "startMs": 35593,
+    "endMs": 36401,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 35593,
+        "endMs": 35632
+      },
+      {
+        "text": "rule:",
+        "startMs": 35709,
+        "endMs": 36401
+      }
+    ]
+  },
+  {
+    "text": "write it down",
+    "startMs": 36478,
+    "endMs": 36939,
+    "tokens": [
+      {
+        "text": "write",
+        "startMs": 36478,
+        "endMs": 36555
+      },
+      {
+        "text": "it",
+        "startMs": 36632,
+        "endMs": 36709
+      },
+      {
+        "text": "down",
+        "startMs": 36824,
+        "endMs": 36939
+      }
+    ]
+  },
+  {
+    "text": "first.",
+    "startMs": 37016,
+    "endMs": 37632,
+    "tokens": [
+      {
+        "text": "first.",
+        "startMs": 37016,
+        "endMs": 37632
+      }
+    ]
+  },
+  {
+    "text": "Then do it.",
+    "startMs": 37709,
+    "endMs": 38555,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 37709,
+        "endMs": 37863
+      },
+      {
+        "text": "do",
+        "startMs": 37939,
+        "endMs": 38016
+      },
+      {
+        "text": "it.",
+        "startMs": 38093,
+        "endMs": 38555
+      }
+    ]
+  },
+  {
+    "text": "So",
+    "startMs": 38670,
+    "endMs": 39093,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 38670,
+        "endMs": 39093
+      }
+    ]
+  }
+]

@@ -1,0 +1,871 @@
+[
+  {
+    "text": "One comment.",
+    "startMs": 63,
+    "endMs": 870,
+    "tokens": [
+      {
+        "text": "One",
+        "startMs": 63,
+        "endMs": 216
+      },
+      {
+        "text": "comment.",
+        "startMs": 293,
+        "endMs": 870
+      }
+    ]
+  },
+  {
+    "text": "And the AI plans",
+    "startMs": 1063,
+    "endMs": 2139,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 1063,
+        "endMs": 1139
+      },
+      {
+        "text": "the",
+        "startMs": 1216,
+        "endMs": 1293
+      },
+      {
+        "text": "AI",
+        "startMs": 1370,
+        "endMs": 1678
+      },
+      {
+        "text": "plans",
+        "startMs": 1755,
+        "endMs": 2139
+      }
+    ]
+  },
+  {
+    "text": "four programs to",
+    "startMs": 2216,
+    "endMs": 3063,
+    "tokens": [
+      {
+        "text": "four",
+        "startMs": 2216,
+        "endMs": 2447
+      },
+      {
+        "text": "programs",
+        "startMs": 2678,
+        "endMs": 2909
+      },
+      {
+        "text": "to",
+        "startMs": 2986,
+        "endMs": 3063
+      }
+    ]
+  },
+  {
+    "text": "answer it.",
+    "startMs": 3139,
+    "endMs": 3909,
+    "tokens": [
+      {
+        "text": "answer",
+        "startMs": 3139,
+        "endMs": 3370
+      },
+      {
+        "text": "it.",
+        "startMs": 3447,
+        "endMs": 3909
+      }
+    ]
+  },
+  {
+    "text": "All we wanted was",
+    "startMs": 3986,
+    "endMs": 4601,
+    "tokens": [
+      {
+        "text": "All",
+        "startMs": 3986,
+        "endMs": 4063
+      },
+      {
+        "text": "we",
+        "startMs": 4139,
+        "endMs": 4216
+      },
+      {
+        "text": "wanted",
+        "startMs": 4332,
+        "endMs": 4447
+      },
+      {
+        "text": "was",
+        "startMs": 4524,
+        "endMs": 4601
+      }
+    ]
+  },
+  {
+    "text": "a little help with",
+    "startMs": 4755,
+    "endMs": 5293,
+    "tokens": [
+      {
+        "text": "a",
+        "startMs": 4755,
+        "endMs": 4832
+      },
+      {
+        "text": "little",
+        "startMs": 4909,
+        "endMs": 4986
+      },
+      {
+        "text": "help",
+        "startMs": 5063,
+        "endMs": 5216
+      },
+      {
+        "text": "with",
+        "startMs": 5255,
+        "endMs": 5293
+      }
+    ]
+  },
+  {
+    "text": "the comments on",
+    "startMs": 5370,
+    "endMs": 5947,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 5370,
+        "endMs": 5447
+      },
+      {
+        "text": "comments",
+        "startMs": 5524,
+        "endMs": 5832
+      },
+      {
+        "text": "on",
+        "startMs": 5909,
+        "endMs": 5947
+      }
+    ]
+  },
+  {
+    "text": "our videos.",
+    "startMs": 5986,
+    "endMs": 6909,
+    "tokens": [
+      {
+        "text": "our",
+        "startMs": 5986,
+        "endMs": 6063
+      },
+      {
+        "text": "videos.",
+        "startMs": 6139,
+        "endMs": 6909
+      }
+    ]
+  },
+  {
+    "text": "It added a",
+    "startMs": 6986,
+    "endMs": 7370,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 6986,
+        "endMs": 7063
+      },
+      {
+        "text": "added",
+        "startMs": 7139,
+        "endMs": 7293
+      },
+      {
+        "text": "a",
+        "startMs": 7332,
+        "endMs": 7370
+      }
+    ]
+  },
+  {
+    "text": "database.",
+    "startMs": 7447,
+    "endMs": 8293,
+    "tokens": [
+      {
+        "text": "database.",
+        "startMs": 7447,
+        "endMs": 8293
+      }
+    ]
+  },
+  {
+    "text": "And a timer.",
+    "startMs": 8370,
+    "endMs": 9370,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 8370,
+        "endMs": 8447
+      },
+      {
+        "text": "a",
+        "startMs": 8498,
+        "endMs": 8550
+      },
+      {
+        "text": "timer.",
+        "startMs": 8601,
+        "endMs": 9370
+      }
+    ]
+  },
+  {
+    "text": "We asked:",
+    "startMs": 9447,
+    "endMs": 10063,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 9447,
+        "endMs": 9524
+      },
+      {
+        "text": "asked:",
+        "startMs": 9601,
+        "endMs": 10063
+      }
+    ]
+  },
+  {
+    "text": "should we put it",
+    "startMs": 10139,
+    "endMs": 10601,
+    "tokens": [
+      {
+        "text": "should",
+        "startMs": 10139,
+        "endMs": 10216
+      },
+      {
+        "text": "we",
+        "startMs": 10293,
+        "endMs": 10370
+      },
+      {
+        "text": "put",
+        "startMs": 10409,
+        "endMs": 10447
+      },
+      {
+        "text": "it",
+        "startMs": 10524,
+        "endMs": 10601
+      }
+    ]
+  },
+  {
+    "text": "all in Docker?",
+    "startMs": 10639,
+    "endMs": 11601,
+    "tokens": [
+      {
+        "text": "all",
+        "startMs": 10639,
+        "endMs": 10678
+      },
+      {
+        "text": "in",
+        "startMs": 10755,
+        "endMs": 10909
+      },
+      {
+        "text": "Docker?",
+        "startMs": 10947,
+        "endMs": 11601
+      }
+    ]
+  },
+  {
+    "text": "It said yes.",
+    "startMs": 11678,
+    "endMs": 12678,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 11678,
+        "endMs": 11832
+      },
+      {
+        "text": "said",
+        "startMs": 11909,
+        "endMs": 11986
+      },
+      {
+        "text": "yes.",
+        "startMs": 12063,
+        "endMs": 12678
+      }
+    ]
+  },
+  {
+    "text": "It didn't say:",
+    "startMs": 12755,
+    "endMs": 13678,
+    "tokens": [
+      {
+        "text": "It",
+        "startMs": 12755,
+        "endMs": 12832
+      },
+      {
+        "text": "didn't",
+        "startMs": 12909,
+        "endMs": 13139
+      },
+      {
+        "text": "say:",
+        "startMs": 13255,
+        "endMs": 13678
+      }
+    ]
+  },
+  {
+    "text": "that's a lot for",
+    "startMs": 13755,
+    "endMs": 14524,
+    "tokens": [
+      {
+        "text": "that's",
+        "startMs": 13755,
+        "endMs": 13870
+      },
+      {
+        "text": "a",
+        "startMs": 13909,
+        "endMs": 14063
+      },
+      {
+        "text": "lot",
+        "startMs": 14178,
+        "endMs": 14293
+      },
+      {
+        "text": "for",
+        "startMs": 14370,
+        "endMs": 14524
+      }
+    ]
+  },
+  {
+    "text": "one comment.",
+    "startMs": 14639,
+    "endMs": 15524,
+    "tokens": [
+      {
+        "text": "one",
+        "startMs": 14639,
+        "endMs": 14755
+      },
+      {
+        "text": "comment.",
+        "startMs": 14947,
+        "endMs": 15524
+      }
+    ]
+  },
+  {
+    "text": "So we asked two",
+    "startMs": 15601,
+    "endMs": 16370,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 15601,
+        "endMs": 15678
+      },
+      {
+        "text": "we",
+        "startMs": 15716,
+        "endMs": 15755
+      },
+      {
+        "text": "asked",
+        "startMs": 15832,
+        "endMs": 16139
+      },
+      {
+        "text": "two",
+        "startMs": 16216,
+        "endMs": 16370
+      }
+    ]
+  },
+  {
+    "text": "other questions.",
+    "startMs": 16486,
+    "endMs": 17524,
+    "tokens": [
+      {
+        "text": "other",
+        "startMs": 16486,
+        "endMs": 16601
+      },
+      {
+        "text": "questions.",
+        "startMs": 16870,
+        "endMs": 17524
+      }
+    ]
+  },
+  {
+    "text": "What do we already",
+    "startMs": 17563,
+    "endMs": 18139,
+    "tokens": [
+      {
+        "text": "What",
+        "startMs": 17563,
+        "endMs": 17601
+      },
+      {
+        "text": "do",
+        "startMs": 17639,
+        "endMs": 17678
+      },
+      {
+        "text": "we",
+        "startMs": 17716,
+        "endMs": 17755
+      },
+      {
+        "text": "already",
+        "startMs": 17832,
+        "endMs": 18139
+      }
+    ]
+  },
+  {
+    "text": "have?",
+    "startMs": 18216,
+    "endMs": 18755,
+    "tokens": [
+      {
+        "text": "have?",
+        "startMs": 18216,
+        "endMs": 18755
+      }
+    ]
+  },
+  {
+    "text": "And what is the",
+    "startMs": 18909,
+    "endMs": 19601,
+    "tokens": [
+      {
+        "text": "And",
+        "startMs": 18909,
+        "endMs": 19063
+      },
+      {
+        "text": "what",
+        "startMs": 19139,
+        "endMs": 19216
+      },
+      {
+        "text": "is",
+        "startMs": 19255,
+        "endMs": 19293
+      },
+      {
+        "text": "the",
+        "startMs": 19370,
+        "endMs": 19601
+      }
+    ]
+  },
+  {
+    "text": "easiest version",
+    "startMs": 19639,
+    "endMs": 20447,
+    "tokens": [
+      {
+        "text": "easiest",
+        "startMs": 19639,
+        "endMs": 20063
+      },
+      {
+        "text": "version",
+        "startMs": 20255,
+        "endMs": 20447
+      }
+    ]
+  },
+  {
+    "text": "that is still",
+    "startMs": 20486,
+    "endMs": 20986,
+    "tokens": [
+      {
+        "text": "that",
+        "startMs": 20486,
+        "endMs": 20524
+      },
+      {
+        "text": "is",
+        "startMs": 20601,
+        "endMs": 20678
+      },
+      {
+        "text": "still",
+        "startMs": 20755,
+        "endMs": 20986
+      }
+    ]
+  },
+  {
+    "text": "safe?",
+    "startMs": 21178,
+    "endMs": 21755,
+    "tokens": [
+      {
+        "text": "safe?",
+        "startMs": 21178,
+        "endMs": 21755
+      }
+    ]
+  },
+  {
+    "text": "The big plan was",
+    "startMs": 21832,
+    "endMs": 22755,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 21832,
+        "endMs": 21909
+      },
+      {
+        "text": "big",
+        "startMs": 21986,
+        "endMs": 22063
+      },
+      {
+        "text": "plan",
+        "startMs": 22293,
+        "endMs": 22524
+      },
+      {
+        "text": "was",
+        "startMs": 22639,
+        "endMs": 22755
+      }
+    ]
+  },
+  {
+    "text": "gone.",
+    "startMs": 23101,
+    "endMs": 23498,
+    "tokens": [
+      {
+        "text": "gone.",
+        "startMs": 23101,
+        "endMs": 23498
+      }
+    ]
+  },
+  {
+    "text": "We already had a",
+    "startMs": 23550,
+    "endMs": 24216,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 23550,
+        "endMs": 23601
+      },
+      {
+        "text": "already",
+        "startMs": 23678,
+        "endMs": 23986
+      },
+      {
+        "text": "had",
+        "startMs": 24063,
+        "endMs": 24139
+      },
+      {
+        "text": "a",
+        "startMs": 24178,
+        "endMs": 24216
+      }
+    ]
+  },
+  {
+    "text": "page with a Send",
+    "startMs": 24293,
+    "endMs": 24909,
+    "tokens": [
+      {
+        "text": "page",
+        "startMs": 24293,
+        "endMs": 24447
+      },
+      {
+        "text": "with",
+        "startMs": 24524,
+        "endMs": 24601
+      },
+      {
+        "text": "a",
+        "startMs": 24639,
+        "endMs": 24678
+      },
+      {
+        "text": "Send",
+        "startMs": 24755,
+        "endMs": 24909
+      }
+    ]
+  },
+  {
+    "text": "button.",
+    "startMs": 24986,
+    "endMs": 25524,
+    "tokens": [
+      {
+        "text": "button.",
+        "startMs": 24986,
+        "endMs": 25524
+      }
+    ]
+  },
+  {
+    "text": "We repaired that,",
+    "startMs": 25601,
+    "endMs": 26344,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 25601,
+        "endMs": 25678
+      },
+      {
+        "text": "repaired",
+        "startMs": 25755,
+        "endMs": 25986
+      },
+      {
+        "text": "that,",
+        "startMs": 26063,
+        "endMs": 26344
+      }
+    ]
+  },
+  {
+    "text": "the same evening.",
+    "startMs": 26396,
+    "endMs": 27370,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 26396,
+        "endMs": 26447
+      },
+      {
+        "text": "same",
+        "startMs": 26563,
+        "endMs": 26678
+      },
+      {
+        "text": "evening.",
+        "startMs": 26755,
+        "endMs": 27370
+      }
+    ]
+  },
+  {
+    "text": "Developers call it",
+    "startMs": 27524,
+    "endMs": 28216,
+    "tokens": [
+      {
+        "text": "Developers",
+        "startMs": 27524,
+        "endMs": 27832
+      },
+      {
+        "text": "call",
+        "startMs": 27909,
+        "endMs": 27986
+      },
+      {
+        "text": "it",
+        "startMs": 28063,
+        "endMs": 28216
+      }
+    ]
+  },
+  {
+    "text": "YAGNI:",
+    "startMs": 28293,
+    "endMs": 29832,
+    "tokens": [
+      {
+        "text": "YAGNI:",
+        "startMs": 28293,
+        "endMs": 29832
+      }
+    ]
+  },
+  {
+    "text": "you aren't gonna",
+    "startMs": 29909,
+    "endMs": 30370,
+    "tokens": [
+      {
+        "text": "you",
+        "startMs": 29909,
+        "endMs": 29986
+      },
+      {
+        "text": "aren't",
+        "startMs": 30024,
+        "endMs": 30139
+      },
+      {
+        "text": "gonna",
+        "startMs": 30216,
+        "endMs": 30370
+      }
+    ]
+  },
+  {
+    "text": "need it.",
+    "startMs": 30447,
+    "endMs": 31063,
+    "tokens": [
+      {
+        "text": "need",
+        "startMs": 30447,
+        "endMs": 30524
+      },
+      {
+        "text": "it.",
+        "startMs": 30601,
+        "endMs": 31063
+      }
+    ]
+  },
+  {
+    "text": "Copy these two",
+    "startMs": 31178,
+    "endMs": 31678,
+    "tokens": [
+      {
+        "text": "Copy",
+        "startMs": 31178,
+        "endMs": 31293
+      },
+      {
+        "text": "these",
+        "startMs": 31370,
+        "endMs": 31524
+      },
+      {
+        "text": "two",
+        "startMs": 31601,
+        "endMs": 31678
+      }
+    ]
+  },
+  {
+    "text": "questions.",
+    "startMs": 31755,
+    "endMs": 32524,
+    "tokens": [
+      {
+        "text": "questions.",
+        "startMs": 31755,
+        "endMs": 32524
+      }
+    ]
+  },
+  {
+    "text": "Ask them before",
+    "startMs": 32639,
+    "endMs": 33447,
+    "tokens": [
+      {
+        "text": "Ask",
+        "startMs": 32639,
+        "endMs": 32755
+      },
+      {
+        "text": "them",
+        "startMs": 32870,
+        "endMs": 32986
+      },
+      {
+        "text": "before",
+        "startMs": 33216,
+        "endMs": 33447
+      }
+    ]
+  },
+  {
+    "text": "the AI builds.",
+    "startMs": 33524,
+    "endMs": 34639,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 33524,
+        "endMs": 33601
+      },
+      {
+        "text": "AI",
+        "startMs": 33678,
+        "endMs": 33986
+      },
+      {
+        "text": "builds.",
+        "startMs": 34139,
+        "endMs": 34639
+      }
+    ]
+  },
+  {
+    "text": "Or you get",
+    "startMs": 34678,
+    "endMs": 35678,
+    "tokens": [
+      {
+        "text": "Or",
+        "startMs": 34678,
+        "endMs": 35063
+      },
+      {
+        "text": "you",
+        "startMs": 35101,
+        "endMs": 35139
+      },
+      {
+        "text": "get",
+        "startMs": 35216,
+        "endMs": 35678
+      }
+    ]
+  }
+]

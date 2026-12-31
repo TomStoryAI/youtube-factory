@@ -4,7 +4,7 @@
   "slug": "one-comment-four-programs",
   "sourceScript": "episodes/014-one-comment-four-programs/script.md",
   "script": "episodes/014-one-comment-four-programs/spoken.md",
-  "targetDuration": 34.8,
+  "targetDuration": 35.8,
   "shots": [
     {
       "id": "01",
@@ -39,7 +39,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 3.4
+      "durationHint": 3.4,
+      "sfx": [
+        {
+          "cue": "tiles-drop",
+          "at": "+0.12",
+          "gainDb": -17
+        }
+      ]
     },
     {
       "id": "02",
@@ -175,7 +182,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 2.8
+      "durationHint": 2.8,
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": "+2.80",
+          "gainDb": -14
+        }
+      ]
     },
     {
       "id": "06",
@@ -243,7 +257,14 @@
         }
       },
       "motion": "static",
-      "durationHint": 5.8
+      "durationHint": 5.8,
+      "sfx": [
+        {
+          "cue": "button-click",
+          "at": "+4.22",
+          "gainDb": -14
+        }
+      ]
     },
     {
       "id": "08",

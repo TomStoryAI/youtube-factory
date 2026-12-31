@@ -226,9 +226,11 @@ export function stage(
   root.append(words);
   const c = words.getContext('2d');
   const late = second?.(cue) ?? {};
+  // The last headline has to stand still before the film starts over.
+  const last = Math.min(s[spoken.length - 1] + 0.02, L - 0.85);
   const heads = spoken.map((x, i) => ({
-    from: i === 0 ? -3 : s[i] + 0.02,
-    to: i === spoken.length - 1 ? L + 9 : end(i) - 0.42,
+    from: i === 0 ? -3 : i === spoken.length - 1 ? last : s[i] + 0.02,
+    to: i === spoken.length - 1 ? L + 9 : Math.min(end(i), last) - 0.42,
     lines: x.scene.props.lines,
     source: x.scene.props.source,
     second: late[i],
