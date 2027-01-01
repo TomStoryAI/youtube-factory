@@ -1,0 +1,210 @@
+{
+"prompt": "[happy] Und hopp, raus aus dem Bett!\n\n[long pause]\n\n[playful] Hopp, hopp, hopp, die Treppe hoch!\n\n[long pause]\n\n[amused] Na, das ist mal ein Spielzimmer! So viel Spielzeug, da findet man ja gar nichts!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[happy]",
+"type": "word",
+"start": 0,
+"end": 0.064
+},
+{
+"text": "Und",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "hopp,",
+"type": "word",
+"start": 0.32,
+"end": 0.8
+},
+{
+"text": "raus",
+"type": "word",
+"start": 0.96,
+"end": 1.2
+},
+{
+"text": "aus",
+"type": "word",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "dem",
+"type": "word",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "Bett!",
+"type": "word",
+"start": 1.6,
+"end": 1.88
+},
+{
+"text": "[long",
+"type": "word",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 2.44,
+"end": 2.76
+},
+{
+"text": "[playful]",
+"type": "word",
+"start": 2.8,
+"end": 2.864
+},
+{
+"text": "Hopp,",
+"type": "word",
+"start": 2.88,
+"end": 3.16
+},
+{
+"text": "hopp,",
+"type": "word",
+"start": 3.2,
+"end": 3.467
+},
+{
+"text": "hopp,",
+"type": "word",
+"start": 3.493,
+"end": 3.84
+},
+{
+"text": "die",
+"type": "word",
+"start": 3.92,
+"end": 4.08
+},
+{
+"text": "Treppe",
+"type": "word",
+"start": 4.16,
+"end": 4.48
+},
+{
+"text": "hoch!",
+"type": "word",
+"start": 4.56,
+"end": 4.92
+},
+{
+"text": "[long",
+"type": "word",
+"start": 4.96,
+"end": 5.04
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 5.2,
+"end": 5.52
+},
+{
+"text": "[amused]",
+"type": "word",
+"start": 5.68,
+"end": 5.744
+},
+{
+"text": "Na,",
+"type": "word",
+"start": 5.76,
+"end": 6.08
+},
+{
+"text": "das",
+"type": "word",
+"start": 6.16,
+"end": 6.4
+},
+{
+"text": "ist",
+"type": "word",
+"start": 6.48,
+"end": 6.64
+},
+{
+"text": "mal",
+"type": "word",
+"start": 6.72,
+"end": 6.8
+},
+{
+"text": "ein",
+"type": "word",
+"start": 6.88,
+"end": 7.04
+},
+{
+"text": "Spielzimmer!",
+"type": "word",
+"start": 7.08,
+"end": 8.16
+},
+{
+"text": "So",
+"type": "word",
+"start": 8.24,
+"end": 8.4
+},
+{
+"text": "viel",
+"type": "word",
+"start": 8.48,
+"end": 8.72
+},
+{
+"text": "Spielzeug,",
+"type": "word",
+"start": 8.8,
+"end": 9.6
+},
+{
+"text": "da",
+"type": "word",
+"start": 9.68,
+"end": 9.76
+},
+{
+"text": "findet",
+"type": "word",
+"start": 9.88,
+"end": 10.08
+},
+{
+"text": "man",
+"type": "word",
+"start": 10.16,
+"end": 10.24
+},
+{
+"text": "ja",
+"type": "word",
+"start": 10.32,
+"end": 10.4
+},
+{
+"text": "gar",
+"type": "word",
+"start": 10.52,
+"end": 10.64
+},
+{
+"text": "nichts!",
+"type": "word",
+"start": 10.72,
+"end": 11.2
+}
+]
+}

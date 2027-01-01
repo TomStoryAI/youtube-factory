@@ -2,7 +2,7 @@
   "number": "001",
   "title": {
     "pl": "Gdzie jest moja marchewka?",
-    "de": "Wo ist meine Karotte?",
+    "de": "Wo ist meine Möhre?",
     "en": "Where is my carrot?"
   },
   "languages": [
@@ -29,12 +29,30 @@
     },
     {
       "folder": "04-karotte-gefunden",
-      "title": "Die Karotte ist da",
-      "dissolve": 0.8
+      "title": "Die Möhre ist da",
+      "dissolve": 1.0
     },
     {
       "folder": "05-abspann",
       "title": "Abspann"
     }
+  ],
+  "outside": ["00", "05"],
+  "title_line": {"de": "und seine Möhre", "pl": "i jego marchewka", "en": "and his carrot"},
+  "music": [
+    ["00", "baum", 0, "theme"],
+    ["01", "schlaf", 0, "sleep"],
+    ["01", "aufwachen", 6.85, "morning"],
+    ["01", "nase", 2.2, "wonder"],
+    ["01", "frage", 17.0, "walk"],
+    ["02", "suche", 14.6, "wonder"],
+    ["02", "denkt", 0, "think"],
+    ["02", "denkt", 9.8, "walk"],
+    ["03", "matte", 12.6, "think"],
+    ["03", "matte", 20.6, "walk"],
+    ["04", "hinauf", 1.7, "wonder"],
+    ["04", "kissen", 13.6, "still"],
+    ["04", "kissen", 16.35, "joy"],
+    ["05", "hinaus", 7.0, "end"]
   ]
 }

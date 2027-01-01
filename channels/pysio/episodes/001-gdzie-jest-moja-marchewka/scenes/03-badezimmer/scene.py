@@ -14,15 +14,22 @@ import props_bubbles as dreams
 import props_playroom as pp
 import speech
 from acting import Body
-from inkdraw import patch
-from moves import BEFORE_R, CHIN, POINT_UP, SIDE_L, SIDE_R, STAND_L, STAND_R, Way, breath, hump, linger, mouth_at, nod, shut, waddle
+from inkdraw import patch, wash
+from moves import BEFORE_R, POINT_UP, SIDE_L, SIDE_R, STAND_L, STAND_R, THINK, WIDE_L, WIDE_R, Way, breath, hump, linger, mouth_at, nod, shut, waddle
 from parts import FULL, RATE, Part
-from timing import ease, mix, tr
+from timing import ease, later, mix, tr
 
-mats = pb.mats
+
+
+def mats(M):
+    pb.mats(M)
+    M["fir_"] = wash("fir_", "#5E9A72", [(6, "#3F7655", .7)], .06, "#8FBF97")
+    return M
+
+
 SIZE = .00166
 EVERY = (0, 1, 2, 3)
-HERE = (-.66, .24)                          # where he stands, metres
+HERE = (-.72, .24)                          # where he stands, metres
 CLOSE_L, CLOSE_R = (126, 676, 134, 762, .10, .99), (644, 672, 636, 762, -.10, .99)
 CALL_L, CALL_R = (126, 632, 236, 500, .62, -.78), (650, 626, 590, 484, -.52, -.85)
 SHRUG_L, SHRUG_R = (92, 660, 26, 584, -.62, -.78), (690, 660, 756, 582, .62, -.78)
@@ -44,8 +51,11 @@ def drip(t, M):
 
 # ================================================================== he hurries in from the hallway (behind us)
 COME = way([(-2.25, -1.12), (-1.75, -.72), (-1.20, -.26), HERE], .37, .40)
-TURN = 1.96, 2.36, .34                      # he turns to us without haste
+TURN = 1.90, 2.36, .52                      # he turns to us without haste
 COME_LEN = COME.seconds + TURN[2] + 1 / RATE
+STEPS = COME.landings(0.0, lambda t: linger(t, *TURN))
+speech.effect("fx-step-1", "herein", *STEPS[::2])
+speech.effect("fx-tup-1", "herein", *STEPS[1::2])
 
 
 def come(t, M):
@@ -58,11 +68,16 @@ def come(t, M):
 LEN = 17.35
 WIGGLE = (4.35, 5.05)                       # something moves under the mat
 GRIP, OFF = (5.55, 6.15), (12.05, 12.50)
-LIFT = [(6.35, 0.0), (7.45, 1.0, "out"), (11.00, 1.0), (11.90, 0.0, "in")]
+LIFT = [(6.00, 0.0), (6.35, 0.0), (7.45, 1.0, "out"), (11.00, 1.0), (11.90, 0.0, "in"), (12.20, 0.0)]
 KWA = (7.85, 8.30)
-R_ARM = [(0, STAND_R), (.45, CLOSE_R), (.95, CLOSE_R), (1.40, CALL_R), (3.65, CALL_R), (3.90, SIDE_R, "in"), (4.20, CLOSE_R, "out"), (12.50, CLOSE_R), (12.82, BEFORE_R, "in"), (13.20, CHIN, "out"), (15.30, CHIN), (15.52, (690, 640, 640, 560, -.10, -.99), "in"), (15.80, POINT_UP, "pop"), (16.95, POINT_UP), (17.35, STAND_R)]
-L_ARM = [(0, STAND_L), (.45, CLOSE_L), (.84, CLOSE_L), (1.14, SIDE_L, "in"), (1.46, CALL_L, "out"), (3.65, CALL_L), (3.90, SIDE_L, "in"), (4.20, CLOSE_L, "out"), (9.58, CLOSE_L), (9.86, SIDE_L, "in"), (10.12, SHRUG_L, "out"), (10.60, SHRUG_L), (11.00, CLOSE_L), (16.9, CLOSE_L), (17.35, STAND_L)]
-LEAN = [(0, .03), (.4, 0.0), (1.05, -.04), (1.45, .09), (3.6, .09), (4.1, 0.0), (4.5, -.04), (5.2, .03), (6.1, .30), (7.4, .17), (9.6, .16), (10.05, .10), (10.7, .14), (11.9, .30), (12.6, 0.0), (17.35, 0.0)]
+speech.effect("fx-squeak-1", "matte", KWA[0])
+speech.effect("fx-pop-1", "matte", 14.30 + 5.40)
+speech.effect("fx-fwip-1", "matte", GRIP[1])
+speech.effect("fx-wiggle-1", "matte", WIGGLE[0])
+speech.effect("fx-burst-1", "matte", 16.95 + 5.40)
+R_ARM = [(0, STAND_R), (.45, CLOSE_R), (.84, WIDE_R, "in"), (1.08, SIDE_R, "lin"), (1.52, CALL_R, "out"), (3.65, CALL_R), (4.00, SIDE_R, "in"), (4.26, WIDE_R, "lin"), (4.72, CLOSE_R, "out"), (12.50, CLOSE_R), (12.82, BEFORE_R, "in"), (13.20, THINK, "out"), (15.30, THINK), (15.52, (690, 640, 640, 560, -.10, -.99), "in"), (15.80, POINT_UP, "pop"), (16.95, POINT_UP), (17.35, STAND_R)]
+L_ARM = [(0, STAND_L), (.45, CLOSE_L), (.84, WIDE_L, "in"), (1.08, SIDE_L, "lin"), (1.52, CALL_L, "out"), (3.65, CALL_L), (4.00, SIDE_L, "in"), (4.26, WIDE_L, "lin"), (4.72, CLOSE_L, "out"), (9.48, CLOSE_L), (9.86, SIDE_L, "in"), (10.22, SHRUG_L, "out"), (10.60, SHRUG_L), (11.00, CLOSE_L), (16.9, CLOSE_L), (17.35, STAND_L)]
+LEAN = [(0, .03), (.4, 0.0), (1.05, -.04), (1.45, .09), (3.6, .09), (4.1, 0.0), (4.5, -.04), (5.2, .03), (6.1, .40), (6.35, .40), (7.4, .12), (9.6, .11), (10.05, .07), (10.7, .10), (11.9, .40), (12.6, 0.0), (17.35, 0.0)]
 SQ = [(0, 0.0), (4.35, 0.0), (4.5, -.03, "out"), (4.8, 0.0), (5.3, 0.0), (6.1, .13), (7.4, .05), (9.6, .05), (10.0, .0), (10.8, .05), (11.9, .13), (12.55, -.01), (12.8, 0.0), (15.3, 0.0), (15.5, .04), (15.75, -.035, "out"), (16.0, .01), (16.2, 0.0)]
 HEAD = [(0, .05), (.6, -.03), (1.05, -.05), (1.45, .03), (2.2, -.03), (2.9, .05), (3.6, .03), (4.2, .10), (4.5, -.02, "out"), (5.2, .12), (6.1, .34), (7.4, .30), (7.85, .33), (8.0, .24, "out"), (8.6, .30), (9.1, .22), (9.9, .20), (10.1, .06), (10.7, .14), (11.8, .32), (12.6, .02), (13.1, .07), (14.4, .03), (15.4, .08), (15.8, -.10, "pop"), (17.35, .02)]
 SHIFT = [(0, (0, 0)), (1.05, (-4, -4)), (1.45, (12, 4)), (3.6, (12, 4)), (4.2, (4, 4)), (4.5, (-2, -8), "out"), (5.2, (6, 2)), (6.1, (24, 12)), (7.4, (20, 6)), (11.8, (24, 12)), (12.6, (0, 0)), (15.35, (2, 0)), (15.5, (2, 8)), (15.75, (6, -10), "out"), (16.1, (4, -3)), (17.35, (0, 0))]
@@ -71,10 +86,20 @@ GAZE = [(0, (-6, -6)), (.45, (-6, -6)), (.65, (9, -6)), (1.0, (9, -6)), (1.4, (5
 WIDE = [(0, 1.04), (4.35, 1.0), (4.5, 1.16, "out"), (5.2, 1.06), (7.0, 1.04), (7.4, 1.14), (8.4, 1.08), (9.2, 1.0), (15.5, 1.0), (15.8, 1.10), (17.35, 1.03)]
 BLINK = (.52, 2.62, 3.95, 5.35, 6.75, 8.45, 9.45, 10.75, 12.60, 13.85, 14.70, 16.65)
 
+# While grandma gives him the hint he stands there thinking and looks at us; all that follows comes later.
+HINT, WAIT = 13.22, 5.40
+R_ARM, L_ARM, LEAN, SQ, HEAD, SHIFT, GAZE, WIDE, BLINK = [later(q, HINT, WAIT) for q in (R_ARM, L_ARM, LEAN, SQ, HEAD, SHIFT, GAZE, WIDE, BLINK)]
+GAZE = sorted(GAZE + [(13.50, (0, -2)), (18.30, (0, -2)), (18.55, (9, -13))])
+HEAD = sorted(HEAD + [(14.0, .02), (14.9, .09), (15.8, .03), (16.9, .10), (17.9, .04)])
+BLINK = (*BLINK, 14.60, 17.10)
+LEN += WAIT
+
 TALK = []
-TALK += speech.line(__file__, "08-1", 1.55, [(0.00, 0.26, "a"), (0.30, 0.54, "e"), (0.58, 0.98, "o"), (1.16, 1.36, "e"), (1.40, 1.60, "e"), (1.64, 2.00, "e")], "matte")
-TALK += speech.line(__file__, "08-2", 8.65, [(0.00, 0.18, "o"), (0.22, 0.40, "i"), (0.43, 0.60, "a"), (0.63, 0.80, "i"), (0.83, 1.10, "u"), (1.36, 1.56, "a"), (1.60, 1.86, "u"), (1.90, 2.20, "a")], "matte")
-TALK += speech.line(__file__, "08-3", 13.30, [(0.00, 0.18, "e"), (0.22, 0.46, "a"), (0.82, 1.00, "e"), (1.03, 1.18, "e"), (1.20, 1.36, "e"), (1.39, 1.54, "e"), (1.57, 1.70, "u"), (1.73, 1.88, "a"), (1.90, 2.08, "e"), (2.44, 2.60, "o"), (2.63, 2.80, "i"), (2.84, 3.04, "u"), (3.07, 3.36, "u")], "matte")
+speech.narrator("08-2", "matte", 3.60)          # it moves under the mat
+TALK += speech.line(__file__, "08-1", 1.55, "matte")
+TALK += speech.line(__file__, "08-3", 8.65, "matte")
+speech.narrator("08-4", "matte", 12.75)
+TALK += speech.line(__file__, "08-5", 16.35, "matte")
 
 
 def lift_of(t):
@@ -110,40 +135,39 @@ def search(t, M):
     feet = ((18 + 34 * lean, 28 * max(0, lean) / .20, -lean), (-6 + 10 * lean, -30 * max(0, lean) / .20, -lean))
     left = dict(side="L", a=tr(t, L_ARM), where="mid0")
     right = dict(side="R", a=tr(t, R_ARM), where="mid0")
-    if 1.14 <= t < 3.90:
-        left.update(where="front", roll=1.0)          # thumb to his cheek
+    if 1.08 <= t < 4.00:
+        left.update(where="front")
         right.update(where="front")
-    if 12.52 <= t < 15.52:
-        right.update(where="front")
+    if 12.52 <= t < 15.52 + WAIT:
+        right.update(where="front", tuck=tr(t, [(12.52, 0.0), (12.82, 1.0), (15.30 + WAIT, 1.0), (15.50 + WAIT, 0.0)]))
     hold = tr(t, [(GRIP[0], 0.0), (GRIP[1], 1.0), (OFF[0], 1.0), (OFF[1], 0.0)])
     if hold:
-        # he takes the edge into his fist, the mat hangs out of it
-        x, y, _ = pp.place("now", *pb.mat_point(.03, .40, h, 0))
-        way_ = mix((.60, .80), (.42, .91), h)
-        there = body.held("R", (x - 66 * s * way_[0], y - 66 * s * way_[1]), way_, -1, True)
-        right.update(a=mix(CLOSE_R, there, hold), where="front" if t > GRIP[0] + .2 and t < OFF[1] - .15 else "mid0", grip=ease((hold - .72) / .28))
-        right["roll"] = mix(ps.natural("R", right["a"][4:]), -.55, ease(hold * 1.4))
+        # his open hand slides under the edge and turns the mat up; it leans on his palm
+        x, y, _ = pp.place("now", *pb.mat_point(.05, .40, h, 0))
+        way_ = mix((.80, .60), (.76, -.65), ease(h))
+        there = body.held("R", (x - 146 * s * way_[0], y - 146 * s * way_[1]), way_, mix(.30, 1.0, ease(h * 1.3)), True)
+        right.update(a=mix(CLOSE_R, there, hold), where="front" if t > GRIP[0] + .2 and t < OFF[1] - .15 else "mid0", tuck=ease(hold * 2))
     # face
     if t < 4.35:
-        brows, still = "up", "smile" if t < 1.1 else "oh" if t < 3.6 else "hmm"
+        brows, still = "up", "smile" if t < 1.1 else "hmm"
     elif t < 7.2:
-        brows, still = ("up", "calm", tr(t, [(5.2, 0.0), (5.9, .7)])), "oh" if t < 5.3 else "hmm"
+        brows, still = ("up", "calm", tr(t, [(5.2, 0.0), (5.9, .7)])), "hmm"
     elif t < 8.6:
-        brows, still = "up", "oh" if t < 8.1 else "smile"
+        brows, still = "up", "smile"
     elif t < 12.4:
         brows, still = ("up", "calm", .4), "smile"
-    elif t < 15.4:
+    elif t < 15.4 + WAIT:
         brows, still = ("calm", "up", .7), "hmm"
     else:
-        brows, still = "up", "laugh"
+        brows, still = "up", "smile"
     beat = nod(t, TALK)
     dx, dy = tr(t, SHIFT)
     dy += 5 * beat - 1.5 * br
     face = dict(eyes="shut" if shut(t, BLINK, .14) else "open", gaze=tr(t, GAZE), wide=tr(t, WIDE), brows=brows, mouth=mouth_at(t, TALK, still))
     lag = (tr(t - .12, HEAD) - tr(t, HEAD)) * .8
     ac.front(M, body, [left, right], tr(t, HEAD) + .006 * br, (.6 * dx, .6 * dy), face, feet, EVERY, z=1.2, seed=65, swing=lag + .6 * lean, scarf=.45, chest=(.4 * dx, .4 * dy))
-    pop = 16.95
-    dreams.cloud(M, tr(t, [(13.15, 0.0), (13.55, 1.0, "pop"), (pop - .1, 1.0), (pop, 1.05)]) if t < pop else 0, t, 318, 226, bed, CLOUD, (900, 420))
+    pop = 16.95 + WAIT
+    dreams.cloud(M, tr(t, [(14.30 + WAIT, 0.0), (14.70 + WAIT, 1.0, "pop"), (pop - .1, 1.0), (pop, 1.05)]) if t < pop else 0, t, 322, 246, bedroom, CLOUD, (900, 420))
     if pop <= t < pop + .4:
         ac.burst(M, CLOUD, 240, (t - pop) / .4)
 
@@ -151,19 +175,32 @@ def search(t, M):
 CLOUD = (1330, 300)
 
 
-def bed(P, M, t):
-    pb.bed_dream(P, M, (CLOUD[0], CLOUD[1] + 6), 1.18)
+def bedroom(P, M, t):
+    dreams.bedroom(P, M, (CLOUD[0], CLOUD[1] + 2), 1.56)
 
 
 # ================================================================== and off to his bed
-GO = way([HERE, (-.10, -.38), (.90, -.78), (1.90, -1.12), (2.75, -1.45)], .39, .32)
+GO = way([HERE, (-.10, -.38), (.90, -.78), (1.90, -1.12), (2.75, -1.45)], .37, .32)
 GO_LEN = GO.seconds
+speech.effect("fx-step-2", "los", *GO.landings()[::2])
+speech.effect("fx-tup-2", "los", *GO.landings()[1::2])
 
 
 def leave(t, M):
     drip(t + COME_LEN + LEN, M)
     pb.bath_mat(ac.page("mat", -.4), M, "now")
-    waddle(M, GO, t, seed=67, gaze=[(0, (10, 0)), (3, (10, -2))], blinks=(3.2,), mouth="laugh")
+    waddle(M, GO, t, seed=67, gaze=[(0, (10, 0)), (3, (10, -2))], blinks=(3.2,), mouth="smile")
+
+
+# ================================================================== the tap, very quiet: every drop that falls, see drip()
+def falls(begin, long):
+    """When a drop falls in the part that begins at second `begin`."""
+    return [round(x - begin, 3) for x in (2.35 + 2.6 * k for k in range(20)) if begin <= x < begin + long]
+
+
+speech.effect("fx-drip-1", "herein", *falls(0, COME_LEN))
+speech.effect("fx-drip-2", "matte", *falls(COME_LEN, LEN))
+speech.effect("fx-drip-3", "los", *falls(COME_LEN + LEN, GO_LEN))
 
 
 # ================================================================== the parts

@@ -70,8 +70,16 @@ Recorded render times: [Neue Pysio-Folge anfangen](new-episode.md).
 
 ## Making him move
 
-The clips have 30 drawings per second (user's decision on 2026-12-23: 24 looked a little jerky on a 60 Hz screen, 12 bumpy). The quick
-preview has half of that. The number stands only in `parts.py` (`RATE`).
+The clips have 60 drawings per second (user, 2026-12-30: "richtig schön smooth", the test in 60 was "mega"; before that 30, 24 and 12). Every one is
+really drawn. The quick preview shows only ten a second, so it always looks bumpier than the film: say so when you show it. The number stands only in
+`parts.py` (`RATE`). After a change of it the camera paths of bedroom and playroom need a picture for every new step: `plate_move.py`, `masks_ready.py`,
+`plate_playroom.py` keep the pictures that exist; the old ones have to be given their new numbers first (from 30 to 60: twice the number in the
+bedroom). Fine render: ten seconds of one figure took about ten minutes (600 pictures).
+
+No hard starts and stops (user: "richtig schön smooth"). `timing.tr()` rounds every key of a table by itself (`SOFT`, .045 s), except the first and the
+last key, so that parts join: a move that begins at the first key or ends at the last one needs a still key before or after it. Flights use
+`timing.push()`, feet leave and touch the floor with `moves.lift()`, and a value with a border goes through `moves.limit()`, not through `min()` and `max()`.
+Never let a sign decide where he is: `1 if c >= 0 else -1` threw him to the other side in one picture when he was in profile.
 
 How a moving part is made: write the timing tables, look at a sheet of at least six pictures per second for every move of hands, arms and
 blankets (one picture every two seconds hides the worst faults), run the checks, then show the preview, then render the clip. `poses.py` holds the approved pictures: after changing it, render them again and compare
@@ -98,7 +106,7 @@ pixel by pixel, the difference must be 0.
 | A long quiet shot feels too long (user) | Nothing moves while the narrator speaks | Let the camera look at what he talks about |
 | He floats along the edge of the bed while the camera glides (user) | The seat was placed by hand in both views, on two different spots of the bed | A real place in metres: `glide.Spot(x, y, z)`; top of the mattress z = .40, edge y = .08. His belly lies on the mattress, the feet hang down before the bed, `ac.dent` under him |
 | The hop on the bed looks like flying (user) | He flew in a high bow to a place in the air | Back to the bed, hands on the mattress, a low hop, landing on his bottom, two small bobs, the feet swing after |
-| A pillow looks like a rag that sticks to the bed (user) | The picture was bent up at one side | It is cut out as a stiff thing that follows his two hands (`cushion_at` in scene 04): under it, up, before his belly, thrown aside |
+| A pillow looks like a rag that sticks to the bed (user) | The picture was bent up at one side | It is cut out as a stiff thing that follows his two hands (`cushion_at` in scene 04): it lies still until the back of his hand hits it (`SWING`, `HIT`), then it flies as a whole |
 | Colours shine through a thing that lies before him | See-through paint (cheeks, stripes) is sorted by the place of the object, not of its points | Set `ob.location.z` |
 | A gap between hat and head | Only the hat was mirrored | The head goes over into its mirror image too (`ps.head_out`) |
 | A foot lies next to him | Step too long for a figure without legs | Short steps, `ahead` in `Way.feet()` |
@@ -116,9 +124,32 @@ pixel by pixel, the difference must be 0.
 | A strange stroke at the top right of his face when he looks to the left (user) | A piece of his brow stuck out from under the mirrored hat | `face(low=...)` moves that brow down; crop the head and look at it large |
 | A thing suddenly lies before him (user) | It changed its layer while he took it | Let it move on one side of him all the time (the pillow flies behind him) |
 | Blanket slides while the camera zooms (user) | Its two places were set by hand | One real place in metres: `glide.Spot`, `.at(i)` and `.scale(i)` |
+| On the stairs the rising hand goes behind his scarf and his cheek (user, 2027-01-01) | The forearm swung inwards, and `turned()` paints scarf and head after the arms | `moves.raised_beside`: up on the outside, the arm looks shorter half-way because it points to us, and he leans away from the door post |
 | Shoulder cuts off the edge of the scarf (user) | The whole arm was painted after the scarf | `acting.around_scarf`: upper arm, scarf, then forearm and mitten |
 | Mat runs over the duck's head (user) | The lifted mat was lower there than the duck is tall | `DUCK_AT` further from the fold |
-| Getting up looks odd, he holds the blanket (user) | Too many small actions of the hand | Hands stay on his belly under the blanket, it slides down by itself (`SLIP`, `tuck`) |
+| Getting up looks odd, he holds the blanket (user) | Too many small actions of the hand | He sits up with the blanket on his belly; then his right hand comes out, taps the edge once, the blanket slides, and the hand goes on into the stretch (`TAP`, `SLIP` in scene 01) |
+| It looks as if he had a thumb on both sides of his hand (user: nose, thinking) | The thumb stands off and is as big as the fingers | `tuck=1`: we see the back of the hand, the thumb lies behind it. Thinking: `THINK`, the open hand at his cheek |
+| His hand disappears before his face or on the fire engine (user) | A red mitten on the red scarf or on red paint: only the white stump of the arm is left | Lay it on another colour: on the white cheek (`THINK`), under the black wheel |
+| A white shoulder covers the thing he holds before his chest (user: cup) | The whole arm was painted after the thing | `part="upper"` before the thing, `part="fore"` after it |
+| Lifting looks odd although the hand is closed (user: engine, mat) | A fist at an edge does not carry anything | Open palm under the thing, thumb hidden (`tuck=1`), elbow hangs down; the thing stands on the hand or leans on it |
+| The scarf shrinks to a thin red strip when he walks (user) | Its ends went round the neck at once | `dp.scarf`: up to a side view the ends stay before his chest and keep their width |
+| The blanket lies over the bedpost when he passes before the bed | Then no mask of the bed hides its end | `props.bed_pile()`, it stops at the post |
+| The blanket crumples when it is pushed (user) | The outline of the lap was blended into a heap | `props.bed_blanket(p)`: one cloth, only its length gets shorter |
+| An arm seems to appear out of nowhere at his face (user) | The upper arm lies white on the white chest | Elbow well away from the body (x about 685) |
+| Lifting looks skewed (fire engine, mat, user) | Elbow above the hand, or the arm squashed because he stands too close | Stand so far away that the arm is seen; hand in line with the forearm, elbow hangs down (`bend` 1 for R); closed hand on its own page before the thing |
+| His hand twists suddenly when he gets up, lands, stops walking (user) | The thumb changed its side of the hand with the direction of the fingers | `ps.natural`: the thumb keeps its side, below the hand before his body; `test_moves.py` measures twists over 0.2 s |
+| Lifting looks like "a bad 180" (user) | The elbow was bent to the other side during the lift | `bend` keeps its sign from the grip to the top; the hand comes down in line with the arm |
+| An arm folds up when it goes from hanging to his face | Straight blend from down to up | Over `WIDE_*` (`"in"`), then `SIDE_*` (`"lin"`), about 1.1 s in all |
+| His hands still look twisted although every rule for the thumb is kept (user) | A thumb slides round the hand whenever the hand turns | **No thumb at all** (user's idea, 2026-12-29): the same mitten from every side. Rows above about the thumb are history |
+| A third arm on his back while he turns away or comes back | Seen exactly from the side, the near arm hangs in the middle, while the head already shows its back | `ac.arms_with(look)`: the arm passes the middle quickly, together with the change of the head |
+| A hand disappears for some pictures | It passes behind a bed post, a door post, a thought bubble or his own body | Path above or beside the thing; first past the door post, then to the rail (`grab` in `climb`); a bubble bursts the moment he touches it, strokes behind him |
+| A hand jumps from behind a thing to the front in one picture | `under=` switches while the hand is behind that thing | First lift the hand clear of it, then switch (`LIFTED_R` in scene 01) |
+| The blanket covers the bed post while `under=` is on | Its end was drawn on behind the post | `pile()` in scene 04 ends exactly at the post in every view; then `under=` may change at any time |
+| Elbow flips over while the arm goes up | `mix()` of two arms moves elbow and wrist in straight lines, the forearm shrinks and folds through | Swing the arm round shoulder and elbow: `moves.raised` |
+| A window bar cuts his mitten off on every bounce | He stands behind the bar | Make him so small that all of him, hands and hat, fits into one pane (scene 05) |
+| Hands flip when they go from hanging to raised | The way over `SIDE_*` turns the fingers half round in a fifth of a second | Over `WIDE_*`, at least .6 s in all; `test_moves.py` measures "hand turn" (limit 125 degrees in 0.2 s) |
+| White flicker beside the carrot in bed (user) | Its shadow patch lay partly on the dark headboard, there it is a pale streak; the glow was a dirty cloud on the wood | Shadow only on the sheet; no glow, only a few slowly twinkling stars |
+| A sentence comes much too early | `speech.line` without a clock counts from the first part of the scene | Name the part as the last argument; listen to the trial voices once |
 | `test_moves.py` says "hand R" for both hands | Shoulder points are no longer the constants | Pass `name=side` to `ps.arm` |
 
 Rules: show stills before moving anything. Same line, same swing: every part resets its random numbers, otherwise lines

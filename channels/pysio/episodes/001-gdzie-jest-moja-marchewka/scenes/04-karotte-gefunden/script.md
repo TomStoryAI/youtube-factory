@@ -1,6 +1,6 @@
-# Szene 04 — Die Karotte ist da
+# Szene 04 — Die Möhre ist da
 
-Episode 001, Beats 10, 11, geplant 3:01–3:42. Regeln für alle Szenen: [`../../script.md`](../../script.md).
+Episode 001, Beat 10, geplant 3:01–3:42. Regeln für alle Szenen: [`../../script.md`](../../script.md).
 
 ---
 
@@ -15,50 +15,39 @@ Morning sun, warm and golden.
 - **10B (3:07–3:13, 6 s):** He sits still for a moment and looks at the big pillow. Then, before
   lifting it, he says: **PYSIO** PL *„Musi tu być... Przecież musi tu być! Gdzie jest moja
   marchewka?"* 3:08.0–3:12.0 · DE *„Die muss hier sein... die muss doch hier sein! Wo ist meine
-  Karotte?"* 3:07.8–3:12.2. At 3:12.0 both mittens take visible hold of the pillow corners.
-- **10C (3:13–3:19, 6 s):** Slowly he lifts the pillow with **both mittens visibly gripping the
-  corners** — *fwump* — holding it above his head (3:13.0–3:15.0); little drum-roll "brrrrum".
-  **There it is!** On the white sheet lies the orange carrot with green tops, in a warm shaft of
-  sunlight, little golden sparkles around it. Big reveal — hold. Bright harp glissando + happy
-  "ta-da!" at 3:15.2. **NARRATOR** PL *„Pysio podnosi poduszkę... TAM JEST! Marchewka była pod
-  poduszką przez cały czas!"* 3:13.2–3:18.9 · DE *„Pysio hebt das Kissen hoch... DA IST SIE! Die
-  Karotte war die ganze Zeit unter dem Kissen!"* 3:13.0–3:19.2.
-- **10D (3:19–3:28, 9 s):** Pysio's face: huge eyes, mouth wide open, arms up. **PYSIO** PL *„Moja
-  marchewka! Była tutaj cały czas!"* 3:20.0–3:22.8 · DE *„Meine Karotte! Sie war die ganze Zeit
-  hier!"* 3:20.0–3:22.9. He hugs the carrot to his cheek and does one happy little bounce on the bed
-  (happy squeak, 3:23.0–3:26.0); hold happy to 3:28.
-**Sound:** Soft tired steps; gentle music under his question; drum-roll "brrrrum"; bright harp
-glissando and "ta-da!"; music swells warmly; happy squeak on the bounce.
+  Möhre?"* 3:07.8–3:12.2.
+- **10C (6 s):** With the back of his right hand he slaps the pillow mildly from the side, and it flies away behind him
+  — *fwump*. **There it is!** On the white sheet lies the orange carrot, little golden sparkles around it.
+  A quiet harp run. **NARRATOR** speaks over it (from 10C into 10D).
+- **10D (7 s):** Huge eyes, mouth wide open, both arms up, he bounces on the bed. The bed throws
+  the carrot up: it turns once in the air and lands in his face, *boop*, little stars, the nose
+  is on. He never takes it in his hand. The camera is close to his happy face now. He laughs and bounces on
+  while it goes slowly back until the room is in the picture; that melts into the view from outside (scene 05), which goes on back.
+**Sound:** Soft tired steps; gentle music under his question; a quiet harp run up when he sees the carrot; music swells warmly; soft *boop* when it lands in his face, and then he giggles like a child.
 
 | | | planned window |
 |---|---|---|
-| **PYSIO PL** | Musi tu być... Przecież musi tu być! Gdzie jest moja marchewka? | 3:08.0–3:12.0 |
-| **NARRATOR PL** | Pysio podnosi poduszkę... TAM JEST! Marchewka była pod poduszką przez cały czas! | 3:13.2–3:18.9 |
-| **PYSIO PL** | Moja marchewka! Była tutaj cały czas! | 3:20.0–3:22.8 |
-| **PYSIO DE** | Die muss hier sein... die muss doch hier sein! Wo ist meine Karotte? | 3:07.8–3:12.2 |
-| **NARRATOR DE** | Pysio hebt das Kissen hoch... DA IST SIE! Die Karotte war die ganze Zeit unter dem Kissen! | 3:13.0–3:19.2 |
-| **PYSIO DE** | Meine Karotte! Sie war die ganze Zeit hier! | 3:20.0–3:22.9 |
-| **PYSIO EN** | It must be here... It just has to be here! Where is my carrot? | — |
-| **NARRATOR EN** | Pysio lifts the pillow... THERE IT IS! The carrot was under the pillow all along! | — |
-| **PYSIO EN** | My carrot! It was here all along! | — |
-
----
-
-## Beat 11 — Nose on, goodbye · 3:28–3:42 (14 s)
-
-**Picture:** Bedroom, close-up on Pysio, warm morning light (`01-portrait-b.jpg` / `09-pillow-reveal.jpg`).
-**Shots & timing:**
-- **11A (3:28–3:33, 5 s):** Pysio holds the carrot in both mittens, closes one eye, and sticks it back
-  onto his face: **BOOP!** A little star-burst; he wiggles it once to make sure it sits. Big smile — his
-  face is whole again (carrot nose on, four coal buttons, coal-dot smile).
-- **11B (3:33–3:39, 6 s):** He turns to us and waves: **PYSIO** PL *„Dziękuję! Pa, pa!"*
-  3:34.0–3:35.6 · DE *„Danke! Tschüss!"* 3:34.0–3:35.3. Hold the smile.
-- **11C (3:39–3:42, 3 s):** Last bedroom image: Pysio beaming with his nose on, the empty pillow behind
-  him; gentle light; slow dissolve to the exterior tree (Beat 12).
-**Sound:** "Boop!" squeak; little sparkle; warm final chord of the theme; gentle transition.
-
-| | | planned window |
-|---|---|---|
-| **PYSIO PL** | Dziękuję! Pa, pa! | 3:34.0–3:35.6 |
-| **PYSIO DE** | Danke! Tschüss! | 3:34.0–3:35.3 |
-| **PYSIO EN** | Thank you! Bye-bye! | — |
+| **NARRATOR PL** | Szybko, obudź tego śpiocha! | see scene.py |
+| **NARRATOR DE** | Schnell, weck die Schlafmütze auf! | see scene.py |
+| **NARRATOR EN** | Quick, wake that sleepyhead up! | see scene.py |
+| **NARRATOR PL** | Raz... dwa... trzy... hop! | see scene.py |
+| **NARRATOR DE** | Eins... zwei... drei... hopp! | see scene.py |
+| **NARRATOR EN** | One... two... three... hop! | see scene.py |
+| **PYSIO PL** | Przecież musi tu być! Gdzie jest moja marchewka? | see scene.py |
+| **PYSIO DE** | Sie muss doch hier sein! Wo ist nur meine Möhre? | see scene.py |
+| **PYSIO EN** | It just has to be here! Where is my carrot? | see scene.py |
+| **NARRATOR PL** | Dzieci, pomóżcie! Gdzie śpi marchewka? Właśnie! Pod poduszką! | see scene.py |
+| **NARRATOR DE** | Kinder, helft mal! Wo schläft denn die Möhre? Genau! Unter dem Kissen! | see scene.py |
+| **NARRATOR EN** | Children, help him! Where is the carrot sleeping? That's right! Under the pillow! | see scene.py |
+| **PYSIO PL** | Pod poduszką? | see scene.py |
+| **PYSIO DE** | Unter dem Kissen?! | see scene.py |
+| **PYSIO EN** | Under the pillow? | see scene.py |
+| **NARRATOR PL** | Tam jest! Dzień dobry, marchewko! | see scene.py |
+| **NARRATOR DE** | Da ist sie! Guten Morgen, kleine Möhre! | see scene.py |
+| **NARRATOR EN** | There it is! Good morning, little carrot! | see scene.py |
+| **PYSIO PL** | Hihihi! | see scene.py |
+| **PYSIO DE** | Hihihi! | see scene.py |
+| **PYSIO EN** | Heeheehee! | see scene.py |
+| **NARRATOR PL** | Hurra! Brawo, dzieci! | see scene.py |
+| **NARRATOR DE** | Juhu! Das habt ihr toll gemacht, Kinder! | see scene.py |
+| **NARRATOR EN** | Hooray! Well done, children! | see scene.py |

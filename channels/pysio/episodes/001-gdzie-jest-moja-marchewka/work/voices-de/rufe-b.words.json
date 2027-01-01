@@ -1,0 +1,24 @@
+{
+"prompt": "[startled, surprised] Hö?!\n\n[long pause]\n\n[small playful effort] Hepp!\n\n[long pause]\n\n[giggles happily] Hihihi!",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "Hö?!",
+"type": "word",
+"start": 0.64,
+"end": 1.24
+},
+{
+"text": "Hepp!",
+"type": "word",
+"start": 2.305,
+"end": 2.72
+},
+{
+"text": "Hihihi!",
+"type": "word",
+"start": 4.88,
+"end": 5.92
+}
+]
+}

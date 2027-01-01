@@ -278,3 +278,48 @@ def toys(P, M, view, only=lambda x, y: True):
             draw, foot = (ride_on_car, (205, 246)) if kind == "car" else (dino, (116, 224))
             with P.move(foot, (px, py), scale=s):
                 draw(P, M)
+
+
+# ------------------------------------------------------------------ the blanket on his bed, wide view of the bedroom
+LAP_ROOM = [(640, 690), (645, 640), (670, 598), (716, 574), (764, 578), (802, 592), (846, 572), (900, 558), (950, 562), (990, 572), (1040, 584), (1110, 595), (1200, 610), (1130, 700), (1060, 815), (1035, 812), (990, 803), (920, 790), (850, 774), (760, 750), (672, 726)]
+LAP_ROOM_FOLDS = [([(818, 594), (838, 640), (834, 684)], 2.8), ([(900, 578), (924, 622), (926, 668)], 3.0), ([(706, 688), (738, 676), (774, 682)], 2.6), ([(880, 726), (918, 712), (950, 718)], 2.6),
+                  ([(660, 636), (684, 610), (720, 600)], 3.0), ([(972, 590), (984, 632), (976, 668)], 2.6), ([(750, 738), (756, 712), (746, 690)], 2.6)]
+FOOT_OF_BED = 1070
+
+
+def bed_blanket(p):
+    """The blanket slides along the bed to its foot: 0 in his lap, 1 pushed together. It keeps its width and hangs over the edge all the time.
+    Only its length gets shorter, in folds. Returns outline and folds for acting.blanket()."""
+    c = 1 - .45 * p
+
+    def go(x, y):
+        if x >= FOOT_OF_BED:
+            return x, y
+        near = min(1.0, max(0.0, (y - 600) / 130))             # the edge near to us runs downwards
+        nx = FOOT_OF_BED - (FOOT_OF_BED - x) * c
+        return nx, y + .23 * (nx - x) * near
+    shape = []
+    for i, q in enumerate(LAP_ROOM):
+        x, y = go(*q)
+        if 2 <= i <= 11:
+            y += (560 + 9 * math.sin(i * 2.2) + (22 if i == 2 else 0) - y) * p - 20 * math.sin(math.pi * p) * max(0.0, 1 - abs(i - 4) / 4)
+        elif i >= 15:
+            y += 7 * p * math.sin(i * 2.6)                       # the hanging edge gets wavy
+        shape.append((x, y))
+    folds = [([go(*q) for q in f], w * (1 - p)) for f, w in LAP_ROOM_FOLDS]
+    for x, top, low in ((716, 588, 716), (786, 584, 742), (856, 580, 752), (936, 580, 776), (1010, 590, 782)):
+        folds.append(([go(x, top), go(x + 20, (top + low) / 2), go(x + 4, low)], 3.2 * p))
+    return shape, [(f, w) for f, w in folds if w > .25]
+
+
+def bed_pile(post=1008):
+    """The blanket at the foot of the bed for pictures where he passes before the bed: there nothing hides its end, so it stops at the bedpost."""
+    shape, folds = bed_blanket(1)
+    cut = []
+    for a, b in zip(shape, shape[1:] + shape[:1]):
+        if a[0] <= post:
+            cut.append(a)
+        if (a[0] <= post) != (b[0] <= post):
+            q = (post, a[1] + (b[1] - a[1]) * (post - a[0]) / (b[0] - a[0]))
+            cut += [q, (post, q[1] + 12)] if a[0] <= post else [(post, q[1] - 12), q]          # a clear corner at the post
+    return cut, [(f, w) for f, w in folds if max(x for x, _ in f) < post - 6]

@@ -1,0 +1,25 @@
+{
+  "de": {
+    "title": "Wer versteckt sich unter dem Feuerwehrauto? 🚒⛄",
+    "description": "Tuli sucht seine Möhre. Unter dem Feuerwehrauto schaut etwas Grünes hervor. Wer ist das wohl?\n\nDer ganze Film: „Tuli und seine Möhre“, hier auf dem Kanal.\nhttps://www.youtube.com/watch?v=qAJOo872_CU\n\nEin Film von TomStorAIStudios. Am Computer gezeichnet und animiert, mit Hilfe von KI-Werkzeugen. Die Stimmen sind KI-Stimmen.",
+    "tags": ["Tuli", "Schneemann", "Zeichentrick", "Kinder", "Kinderfilm", "Feuerwehrauto", "Dino"],
+    "language": "Deutsch",
+    "playlist": "Tuli auf Deutsch",
+    "video": "../../build/shorts/short2.de.60.mp4"
+  },
+  "pl": {
+    "title": "Kto się chowa pod wozem strażackim? 🚒⛄",
+    "description": "Tuli szuka swojej marchewki. Spod wozu strażackiego wystaje coś zielonego. Kto to może być?\n\nCały film: „Tuli i jego marchewka”, tutaj na kanale.\nhttps://www.youtube.com/watch?v=9ps76hTlzzo\n\nFilm studia TomStorAIStudios. Narysowany i animowany na komputerze, z pomocą narzędzi AI. Głosy to głosy AI.",
+    "tags": ["Tuli", "bałwanek", "bajka", "bajki dla dzieci", "kreskówka", "wóz strażacki", "dinozaur"],
+    "language": "Polnisch",
+    "playlist": "Tuli po polsku",
+    "video": "../../build/shorts/short2.pl.60.mp4"
+  },
+  "settings": {
+    "madeForKids": true,
+    "alteredContent": true,
+    "category": "Film & Animation",
+    "visibility": "scheduled",
+    "publishAt": "2027-01-02T17:00:00+01:00"
+  }
+}

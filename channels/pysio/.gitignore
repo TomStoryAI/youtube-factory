@@ -30,3 +30,31 @@ episodes/*/scenes/*/voice/*/*.wav
 # rooms: pictures rendered from tools/blender (can be made again)
 sets/
 __pycache__/
+
+# bought voices and samples: raw recordings (paid for, kept on this computer only)
+episodes/*/work/voices-*/*.mp3
+episodes/*/work/stimmproben/
+
+# music by others (credit in docs, files stay on this computer)
+episodes/*/work/audio/music-*/
+# the title, made by tools/title/title.cjs
+episodes/*/scenes/*/title/
+episodes/*/work/schriftzug/
+# recorded sounds (sources in SOURCES.md)
+episodes/*/work/audio/sfx/*
+!episodes/*/work/audio/sfx/SOURCES.md
+
+# the page for the user's notes, with all sounds inside, and what it is made of (tools/blender/review_page.py)
+episodes/*/anmerken.html
+episodes/*/work/stems.*
+episodes/*/work/stems-*.npz
+episodes/*/work/trial-*.wav
+episodes/*/work/trial-spoken.json
+# timing of the free Windows test voices
+episodes/*/scenes/*/voice/probe-*/
+# listening pages and samples: they only work with the recordings on this computer
+episodes/*/work/*proben.html
+episodes/*/work/voice-candidates.json
+episodes/*/work/probe-*.mp4
+# Mails with ElevenLabs: screenshots of their pages stay on this computer
+episodes/*/work/elevenlabs-support/

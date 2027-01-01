@@ -1,21 +1,23 @@
 # Pysio — Weihnachtsbaum-Abenteuer
 
-2D-Cartoon-Serie für ein YouTube-Kinderkanal. Aktuelle Produktion: **Episode 001 — Gdzie jest moja
-marchewka? / Wo ist meine Karotte?** (Polnisch + Deutsch, mit Untertiteln).
+**Der Schneemann heißt in den Filmen seit 2026-12-30 Tuli**; Ordner und Code behalten den Arbeitsnamen Pysio.
 
-Die Bilder entstehen seit 2026-12-22 komplett in **Blender** (`tools/blender/`), ohne Bildgenerator.
-Stimmen und Untertitel kommen später dazu. Ältere Versuche liegen lokal unter
+2D-Cartoon-Serie für ein YouTube-Kinderkanal. Aktuelle Produktion: **Episode 001 — Gdzie jest moja
+marchewka? / Wo ist meine Möhre?** (Polnisch + Deutsch, mit Untertiteln).
+
+Die Bilder entstehen seit 2026-12-22 komplett in **Blender** (`tools/blender/`), ohne Bildgenerator. Ältere Versuche liegen lokal unter
 `archive/pysio-2026-12-18/` und `archive/pysio-2026-12-22/`.
 
 Geteiltes Wissen über alle Kanäle (Hooks, Release, Plattformen, Context-Sparen) liegt im
 Wiki auf Repo-Ebene: [`../../wiki/index.md`](../../wiki/index.md); das Kanal-Wiki unter
 [`docs/wiki/index.md`](docs/wiki/index.md).
 
-## Stand (2026-12-22)
+## Stand (2027-01-01)
 
-Folge 001 ist komplett animiert (sechs Szenen, Full HD), noch stumm: `film.stumm.mp4`. Als Nächstes: Review des Nutzers, dann
-Stimmen auf Polnisch und Deutsch, dann Geräusche und Musik. Kostenpflichtige Stimmen erst nach Zustimmung zu den Kosten; bisher
-wurde keine Stimme erzeugt. Welche Szene was hat, zeigt `kit.py status`.
+Folge 001 ist fertig (225 s, Full HD, 60 Bilder pro Sekunde) und seit 2027-01-01 öffentlich auf [TomStorAIStudios](https://www.youtube.com/@TomStorAIStudios),
+gekennzeichnet als „speziell für Kinder“ und mit KI-Hinweis: [Deutsch](https://www.youtube.com/watch?v=qAJOo872_CU),
+[Polnisch](https://www.youtube.com/watch?v=9ps76hTlzzo). Dazu drei Shorts je Sprache, geschnitten mit `tools/shorts/short.py`. Was wann kam, steht im
+[Log](docs/wiki/log.md). Kostenpflichtige Stimmen nur nach Zustimmung zu den Kosten.
 
 **Neue Folge oder Szene:** [`docs/wiki/new-episode.md`](docs/wiki/new-episode.md). Frühere Fassungen und Entscheidungen:
 [`docs/wiki/production-pipeline.md`](docs/wiki/production-pipeline.md).
@@ -24,9 +26,12 @@ wurde keine Stimme erzeugt. Welche Szene was hat, zeigt `kit.py status`.
 
 ```
 content/bible/         pysio.md (Figur), look.md (Stil), tree-house.md (verbindlicher Bauplan des Hauses)
-content/voice.md       Stimmen-Besetzung (noch offen)
+content/voice.md       Stimmen-Besetzung
+content/channel/       Titel, Texte und Vorschaubilder für YouTube
 docs/wiki/             Anleitung, Entscheidungslog, Log
-tools/blender/         Baukasten: kit.py (ein Befehl für alles), Figur, Bewegungen, Räume, Prüfungen
+tools/blender/         Baukasten: kit.py (ein Befehl für alles), Figur, Bewegungen, Räume, Ton, Prüfungen
+tools/shorts/          Shorts aus dem fertigen Film
+tools/title/           Schriftzug des Films
 sets/                  Bilder der Räume (lokal, von allen Szenen genutzt)
 episodes/001-gdzie-jest-moja-marchewka/
   episode.json         Szenen in ihrer Reihenfolge
@@ -40,5 +45,5 @@ episodes/001-gdzie-jest-moja-marchewka/
 
 ## Hinweis zum Namen
 
-Der Schneemann heißt **Pysio**. Whisper/Diktat schreibt manchmal *Pico*, *Pitcher* oder *Picher* —
+Der Arbeitsname ist **Pysio**, im Film heißt der Schneemann Tuli. Whisper/Diktat schreibt manchmal *Pico*, *Pitcher* oder *Picher* —
 gemeint ist immer Pysio.

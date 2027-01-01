@@ -1,14 +1,14 @@
 # Voices — Pysio
 
 Two characters, three languages: **Storyteller (NARRATOR)** and **Pysio**. Each language has
-its own voice for each character — six voice identities in total (cast at gate G3).
+its own voice for each character. Polish and German are cast and share the same two voices; English is open.
 
 | Role | Language | ElevenLabs voice | Voice ID | Notes |
 |------|----------|------------------|----------|-------|
-| NARRATOR | pl | *to cast* | — | warm, gentle, smiling, unhurried |
-| PYSIO | pl | *to cast* | — | bright, curious, playful child-like character voice |
-| NARRATOR | de | *to cast* | — | warm, gentle, smiling, unhurried |
-| PYSIO | de | *to cast* | — | bright, curious, playful child-like character voice |
+| NARRATOR | pl | Oma Hilde | `VNHNa6nN6yJdVF3YRyuF` | a funny, warm grandma; the user's choice, in film 001 |
+| PYSIO | pl | Quirky | `D2z0vTYS2LVarc0bUt1u` | Tuli; the user's choice, in film 001 |
+| NARRATOR | de | Oma Hilde | `VNHNa6nN6yJdVF3YRyuF` | a funny, warm grandma; the user's choice, in film 001 |
+| PYSIO | de | Quirky | `D2z0vTYS2LVarc0bUt1u` | Tuli; the user's choice, in film 001 |
 | NARRATOR | en | *to cast* | — | warm, gentle, smiling, unhurried |
 | PYSIO | en | *to cast* | — | bright, curious, playful child-like character voice |
 

@@ -34,7 +34,7 @@ from timing import tr
 
 mats = pb.mats                                              # paints of the room; the bedroom needs none
 pp.CAMS["now"] = props.VIEWS["now"] = pp.CAMS["bath"]       # the camera with which all places are computed
-TALK = speech.line(__file__, "01-1", 1.0, [(0, .3, "a"), (.35, .6, "e")], "stand")      # line, start, guessed sounds, part
+TALK = speech.line(__file__, "01-1", 1.0, "stand")          # line of script.md, start, part
 
 def stand(t, M):
     pb.bath_mat(ac.page("mat", -.4), M, "now")
@@ -52,7 +52,7 @@ PARTS = {"stand": Part(4.0, stand, lambda t: "badezimmer", [(0, FULL), (4, (850,
   every part. `view(t)` names the room picture. `camera`: `[(time, (middle x, middle y, zoom))]` in a picture of 1920 × 1080.
   `under=lambda t: True`: he stands in front of the room's foreground. Without `view` the scene draws everything itself (the
   tree); then it needs `still(M)`, and a comment `# needs: file file` names other files its pictures depend on.
-- `tr(t, [(time, value, kind), …])` reads a timing table. The value is a number or a tuple; `kind` says how this key is reached:
+- `tr(t, [(time, value, kind), …])` reads a timing table and rounds its corners. The value is a number or a tuple; `kind` says how this key is reached:
   `"io"` (soft, the default), `"out"`, `"in"`, `"pop"` (a little too far, settles), `"lin"`. Also `mix(a, b, k)` and `ease(x)`.
 
 ## Pysio (`acting.py` as `ac`, `poses.py` as `ps`)
@@ -62,19 +62,57 @@ PARTS = {"stand": Part(4.0, stand, lambda t: "badezimmer", [(0, FULL), (4, (850,
 | `Body(base, s, lean=0.0, sq=0.0)` | Where he is: picture point of his base, size, lean in radians, squash |
 | `Body.held(side, xy, point, bend, soft=False)` | Arm whose wrist is at a picture point, for things he holds. `bend` ±1: side of the elbow |
 | `ac.front(M, body, arms, head, shift, face, feet, buttons, swing, z, seed, turn, thin, zover, scarf, chest)` | He from the front. `turn`: he turns to the right (minus: left), radians, up to about .7 while he sits or stands; `swing`: scarf; `chest`: upper ball, arms and head shift along |
-| `ac.turned(M, body, phi, swing, out, head, shift, face, feet, scarf, z, seed, bob, look, hold, ahead)` | He at any angle: `phi` 0 to us, + right, π from behind (radians); `look` the same for his head. `waddle` and `climb` use it |
-| `ps.mitten(P, M, w, point, size, roll, front, side, parts)` | A mitten alone; `parts="thumb"` draws the thumb over a thing he holds (carrot in scene 04) |
+| `ac.turned(M, body, phi, swing, out, head, shift, face, feet, scarf, z, seed, bob, look, hold, ahead, arms_at)` | He at any angle: `phi` 0 to us, + right, π from behind (radians); `look` the same for his head. `waddle` and `climb` use it |
+| `ps.mitten(P, M, w, point, size, roll, front, side, parts)` | A mitten alone, **without a thumb** (user, 2026-12-29). `PYSIO_THUMB=1` draws the old one, only to compare; touch `poses.py` afterwards, the plan is cached |
 | `ac.sleeper(M, head, dy, face)` | He lies in bed |
 | `ac.ground(M, x, y, s, k=1.0)` | His shadow; smaller `k` while he is in the air |
 | `ac.blanket(M, outline, folds, hem=None, z=2.0)` | Blanket from an outline |
-| `ac.carrot(P, M)`, `ac.hidden_carrot(M, at, s)` | The whole carrot; the one that peeks out from under the pillow |
+| `ac.carrot(P, M)`, `ac.hidden_carrot(M, at, s)` | The whole carrot, without green (user); the one that peeks out from under the pillow |
 | `ac.bubble(M, kind, k, t)`, `ac.burst(M, c, r, k)` | Thought bubble, `kind` `"carrot"` or `"playroom"`, `k` 0 to 1; the bubble pops |
 | `ac.page(name, z, seed=1)` | New sheet to draw on. Higher `z` lies on top: shadow −.03, he 0 to 2.15, blanket 2.0, mitten over it 3.0, bubble 3.0 and more |
 
-- **Arm:** `dict(side, a, where, roll, grip)`. `grip=1`: the hand is closed round something. `side="L"` is left in the picture. `a` is `(elbow x, y, wrist x, y, direction of
+- **Trial sound, free:** `windows_voice.py de`, `trial_sounds.py probe-de`, `kit.py voice SCENE`, `kit.py preview SCENE --voice probe-de`,
+  `kit.py film --preview --voice probe-de` → `film.preview.probe-de.mp4`. Sounds are named in the scene: `speech.effect("fx-pop-1", part, second)`,
+  kinds are the functions in `trial_sounds.py`; several seconds: heard every time. His steps: `*WAY.landings(begin, warp)`, two kinds in turn
+  (`step`, `tup`). German or English only, Windows has no Polish voice here. Never for the finished film.
+- **Music, free, own tune:** `trial_music.py de` lays it under the joined preview → `film.preview.de.musik.mp4`. Which mood begins when stands in
+  `episode.json` (`"music": [[scene, part, second, mood], ...]`, `"outside"`: scenes with snow wind). It gets softer under voices. The user compared it
+  with four recorded pieces and wants this one back ("viel zu viel musik", 2026-12-31): little, light tinkling, no full recordings. Never Kevin MacLeod.
+- **Title at the beginning:** `node tools/title/title.cjs EPISODE.json LANGUAGE scenes/<first scene>/title/LANGUAGE` photographs the lettering
+  (font Grandstander, `assets/fonts/`, OFL; second line: `"title_line"` in `episode.json`). `tools/blender/title.py` fades all of it in at once and out
+  again, nothing hops, no sounds (user, 2026-12-31: "alles auf einmal nich so krass"). It comes back for the last two seconds of the film: a comment in the
+  last `scene.py`, `# title: ../<first scene>/title comes back for the last 2.6 s` (0.6 s of that is fading in).
+- **Zzz while he snores** (`zzz.py`): a comment in `scene.py`, `# zzz: 870 455 at 1.8 4.6 7.4` (point beside his head in the room, seconds of the scene). `compose.py`
+  lays the letters over the room and under the camera, no Blender needed.
+- **Sounds** (`trial_sounds.py`): real recordings (CC0) made soft with `band` and `shape`, laid over each other with `together`. `LEVEL` says how loud each kind is;
+  a voice has -17 dB, the music about -35, rustling stays near -30, his steps at -39 (the user wanted them softer three times). Several variations take turns (`VARIED`). User's rules: no tinkling at thought
+  bubbles (only a soft bubble), nothing loud at a jump, steps are real steps in snow, the blanket rustles whenever it moves, a big gesture gets a call ("Hö?!", "Hepp!").
+- **The user's review page:** `review_page.py de` (after `trial_music.py de`) → `anmerken.html` beside the film, opened in the browser. Key N stops the film and takes a
+  note with its time; one fader per group of sounds; "Alles kopieren" goes into the chat. A line "Regler: schritte -4, musik +2" is dB: add it to `"levels"` in
+  `episode.json` (groups in `trial_music.py`: `GROUPS`), then only `trial_music.py de` has to run again. Always hand over a preview with this page.
+- **Every jump has a soft boing** (user): `spring` for single jumps, `bounce` for hopping on the bed. On stairs `stair`: a dull foot on wood, louder than on the floor.
+- **Music stays in the background** (user, 2026-12-31): about 13 dB below the voices also while nobody speaks, and at the start of the film it comes in softly
+  with only the tune and one low note a bar. `kids_check.py` measures it ("music alone"). After a long quiet stretch a voice begins a little softer (`gently`).
+- **Music** (`trial_music.py`): our own little tune, played by single notes of real instruments (Versilian Studios, CC0, `work/audio/music-instruments/`).
+  `PLAYED_BY` says who plays what. Without the files the computed instruments play.
+- **For very small children:** `kids_check.py FILM [work/trial-voices.wav work/trial-music.wav work/trial-spoken.json]` measures flashes, cuts, loudness, sudden jumps,
+  silences, shrill sounds, voices against music. It cannot judge what is shown or said: look at sheets of the film and read the lines, too.
+- **His name in the film is Tuli** (user, 2026-12-30: "Pysio" only works in Polish). In lines that are spoken always Tuli; the label `PYSIO` in the
+  tables, folders and code keep the old name.
+- **Whom it is said to:** he talks to the children ("Komm, lass uns suchen!"). The narrator is a very likeable **grandma**: she talks to HIM and teases him
+  ("Hör mal, Tuli, wo hast du denn deine Möhre gelassen?"), sends him on ("guck doch mal unter dem Feuerwehrauto!") and asks the children for help. Every
+  change of place needs a reason one can hear (here: "Vielleicht schläft deine Möhre ja noch!"), and it is said before he sets off ("Aha! Dann muss ich schnell wieder ins Schlafzimmer!").
+  She never just names what one sees (two lines about the dino were rejected as silly: let the picture and a sound do it).
+- **Grandma from Windows:** Katja, deeper and slower, a little shaky and warm (`WHO`, `COLOUR`, `lively` in `windows_voice.py`): every sentence gets its own tune.
+- **Room for a sentence in between:** `timing.later(table, at, by)` moves everything after `at`; give him something to do in the pause (look at us, look around).
+  German says Möhre, never Karotte. Free recordings: see Sounds above.
+- **A line must be heard when he does it.** If one line tells several things, give it pauses (`HOLD` in `windows_voice.py`), for real recordings, too.
+- **ffmpeg 9.1 can run forever** (three hours lost on 2026-12-29): never `apad` after `amix`, mix in silence of the right length instead
+  (`anullsrc=d=…`); AAC always with `kit.AAC`. "places for light are taken" for minutes without a running Blender means a stuck ffmpeg.
+- **Arm:** `dict(side, a, where, roll, grip, tuck)`. `grip=1`: the hand is closed round something. `tuck=1`: back of the hand to us; always for `NOSE`, `NEAR_N` and `THINK`. `side="L"` is left in the picture. `a` is `(elbow x, y, wrist x, y, direction of
   the mitten x, y)`. `where`: `"back"`, `"mid0"` (comes out from behind the chest, the usual one), `"mid"`, `"front"` (over the scarf),
   `"over"` (over the blanket). How the mitten is rolled follows from the direction of its fingers (`ps.natural`); give `roll`
-  (−1 to 1, 0: thumb to us) only if he holds something. Never set the thumb by hand per moment: that made it flip over.
+  (−1 to 1, from the time of the thumb) only if he holds something. He has no thumb, so nothing on the hand can turn over.
   `"back"` is behind all of him, the best place for arms that only hang down while he sits up.
 - **Feet:** `((x, y, turn), (x, y, turn))`, left and right; standing `((18, 0, 0), (-6, 0, 0))`. A third entry, 0 to 1, puts both stretched out before him (he
   sits). **Buttons:** `(0, 1, 2, 3)`; leave out what the blanket covers.
@@ -95,13 +133,14 @@ PARTS = {"stand": Part(4.0, stand, lambda t: "badezimmer", [(0, FULL), (4, (850,
 | `linger(t, begin, end, more)` | Time for `waddle()` that runs slower between `begin` and `end`, `more` seconds longer in all; add `more` to the length of the part |
 | `Hop(a, b, start, land, size_a, size_b, high=540)` | Hop down from a seat: `.base(t)`, `.size(t)`, `.squash(t)`, `.dip(t)`, `.swing(t)`, `.feet(t)`, `.arms(t)`, `.fly(t)` |
 | `climb(M, q, treads, rail)` | `q` steps up the stairs, from behind; on every step he reaches forward to the rail and pulls himself up. The tables `TREAD` and `RAIL` are in `moves.py` too |
+| `on_step(M, k, treads, t, there, back, talk, up)` | between two `climb`: he stops on step `k`, turns to us, says something, points up the stairs and turns back. Example: scene 01, part `treppe` |
 
 Arm positions, each with `_L` and `_R`: `REST` (sitting), `BEFORE` (one hand passes here on the way to his face and back, with
 `where="front"`), `SIDE` (both arms pass here on the way up or down), `UP`, `OUT`, `CHEEK`, `OPEN` (empty
 mittens), `SHRUG`, `BEG` (asks us), `STAND`, `FLY`. Single ones: `OFF_LC`, `OFF_RC` (beside the cheeks), `NEAR_N`, `NOSE` (nose
-spot), `CHIN`, `POINT_UP`.
+spot), `THINK` (open hand at his cheek), `POINT_UP`.
 
-Sits on the floor: `seated(M, px, py, s, k, arms)` in `props_bubbles.py`. Hops onto the bed, lifts the pillow, holds the carrot: scene
+Sits on the floor: `seated(M, px, py, s, k, arms)` in `props_bubbles.py`. Hops onto the bed, slaps the pillow away: scene
 04 of episode 001.
 
 ## Rooms (`rooms.py`)
@@ -137,10 +176,23 @@ Drawn with `with P.move((0, 0), (x, y), scale=…): name(P, M)`; the scale is me
 
 ## Voices (`speech.py`)
 
-`speech.line(__file__, "08-2", start, guess, part)` for Pysio, `speech.narrator("02-1", part, start)` for the narrator; the name is the
-line in `script.md`. The guess is `[(from, to, sound)]` in seconds after `start`, sounds `a e i o u m`. Without a recording the
-mouth follows the guess, with one and `--voice pl` it follows the voice. Recordings are `voice/<lang>/08-2.mp3`; if ElevenLabs also
+`speech.line(__file__, "08-2", start, part)` for Pysio, `speech.narrator("02-1", part, start)` for the narrator; the name is the
+line in `script.md` (a new line in the middle renumbers the later ones: change the names in `scene.py`, `HOLD` and `FASTER`, too). Without a
+recording the mouth follows a guess from the Polish line, sounds `a e i o u m`, with one and `--voice pl` it follows the voice. Recordings are `voice/<lang>/08-2.mp3`; if ElevenLabs also
 delivers the time of every letter, save that as `08-2.align.json` beside it, then the mouth is more exact.
+**Lips that really fit:** run `hear_letters.py de pl` after every `cut_voices.py`. ElevenLabs only knows when a word begins; this tool learns his voice from all his lines and finds
+every single sound (`"phones"` in `<line>.align.json`). `speech.by_sounds` then gives every sound its shape (`SHAPE`) and the loudness decides how far it opens. Before, the lips were
+shut on 67 % of all m, b, p; now on all of them, 50 ms or longer, and shut in every pause (2026-12-31). More languages together make it better, it is the same voice.
+The preview shows 20 drawings a second while he talks, otherwise 10. Without a line his mouth stays shut (`"smile"`, `"hmm"`): an open one looks as if
+he wanted to say something (user). `"oh"` only in the moment of a fright or an idea. In `voices.<lang>.json` a piece may name another recording as 4th value.
+
+**Bought recordings:** three or four lines in one order, `[long pause]` between them, a direction in brackets before every sentence (`[surprised]`, `[hopeful]`).
+Keep the raw files and the word times in `episodes/<nr>/work/voices-<lang>/` (paid for, not in git). `voices.<lang>.json` says which piece of which recording
+starts when, `cut_voices.py de` makes the files per line, all equally loud. So a longer or shorter voice is fitted to the film without touching `scene.py`.
+Then `hear_letters.py de`, `trial_sounds.py de`, `kit.py voice SCENE`, `kit.py preview SCENE --voice de`, `kit.py film --preview --voice de`, `trial_music.py de`.
+**Another language:** copy `voices.de.json`, cut the new recordings so that every piece starts where the German one starts, then the same commands with `pl`. Only pictures in which he speaks
+are drawn again. **Finished film:** `kit.py clip SCENE --voice de` for all scenes, `kit.py film --voice de`, `trial_music.py de --fine` → `film.de.musik.mp4`.
+Price: ask with `estimate_only` first and add up the estimates; that sum is what the account counted (2026-12-30), not the lower price shown per recording.
 
 ## Old files, not needed for a scene
 

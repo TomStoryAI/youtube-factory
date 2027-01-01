@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Title lettering</title>
+<!-- The title of an episode as an SVG of 1920 x 1080: "Tuli" in big letters, the rest below. Look approved by the user 2026-12-31 (T3).
+     title.cjs opens it as title.html#und%20seine%20M%C3%B6hre and photographs every piece on its own. -->
+<style>
+@font-face{font-family:Grandstander;font-weight:100 900;src:url(../../assets/fonts/grandstander/Grandstander-wght.ttf)}
+html,body{margin:0;background:transparent}svg{display:block;width:1920px;height:1080px}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"></svg>
+<script>
+const INK = '#3b2415', PAPER = '#FFF6DE', NS = 'http://www.w3.org/2000/svg', FONT = 'Grandstander', WEIGHT = 900
+const BIG = ['#DB4530', '#F0B73D', '#4B82C0'], SMALL = ['#4B82C0', '#DB4530', '#3F8A52', '#F0B73D']
+const svg = document.querySelector('svg'), cv = document.createElement('canvas').getContext('2d')
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e }
+const dark = c => { const n = parseInt(c.slice(1), 16); return `rgb(${[n >> 16, n >> 8 & 255, n & 255].map(x => Math.round(x * .72))})` }
+const paper = el('g', {}, svg), things = el('g', {}, svg)          // the paper edge of all pieces lies below all pieces
+window.PIECES = []
+let uid = 0
+
+/** One piece that moves on its own. x, y: the point it stands on. */
+function piece(name, x, y) {
+  const id = window.PIECES.length
+  window.PIECES.push({ name, x: Math.round(x), y: Math.round(y) })
+  return [el('g', { 'data-p': id, 'data-l': 'paper' }, paper), el('g', { 'data-p': id, 'data-l': 'thing' }, things)]
+}
+const outlined = (draw, [back, front], tr, wide, thin) => {
+  for (const [c, w, p] of [[PAPER, wide, back], [INK, thin, front]]) draw(el('g', { transform: tr, fill: c, stroke: c, 'stroke-width': w, 'stroke-linejoin': 'round' }, p))
+}
+
+function word(txt, size, cx, cy, bend, cols, big) {
+  cv.font = `${WEIGHT} ${size}px ${FONT}`
+  const items = [...txt].map(c => { const m = cv.measureText(c); return { c, adv: m.width, up: m.actualBoundingBoxAscent } })
+  if (big) { const i = items[items.length - 1]; i.carrot = true; i.h = items[0].up; i.adv = i.h * .56 }          // the i is the carrot, without green
+  const gap = size * .035, total = items.reduce((s, i) => s + i.adv + gap, -gap), lw = size * .055, later = []
+  let x = -total / 2, n = 0
+  for (const i of items) {
+    const u = x + i.adv / 2, q = u / (total / 2)
+    x += i.adv + gap
+    if (i.c === ' ') continue
+    const ang = Math.atan(2 * bend * q / (total / 2)) * 57.3 + [-3, 2, -1.5, 3][n % 4] * (big ? 1 : .6)
+    const px = cx + u, py = cy + bend * q * q + [0, -.02, .02, -.01][n % 4] * size, tr = `translate(${px} ${py}) rotate(${ang})`
+    if (i.carrot) later.push(() => { carrot(px, py, tr, i.h, lw); head(px, py, ang, tr, i.h, lw) })
+    else letter(i, n, px, py, tr, size, lw, cols[n % cols.length])
+    if (big && !n) later.push(() => tree(px, py, ang, tr, i.up + lw * .85))
+    n++
+  }
+  return later
+}
+
+function letter(i, n, px, py, tr, size, lw, col) {
+  const g = piece(i.c, px, py), W = size * 1.4, id = 'c' + ++uid
+  const glyph = (p, a) => { el('text', { x: -i.adv / 2, y: 0, 'font-family': FONT, 'font-weight': WEIGHT, 'font-size': size, ...a }, p).textContent = i.c }
+  outlined(p => glyph(p, {}), g, tr, lw * 4.6, lw * 1.7)
+  glyph(el('clipPath', { id }, g[1]), {})
+  const f = el('g', { 'clip-path': `url(#${id})` }, el('g', { transform: tr }, g[1]))
+  el('rect', { x: -W, y: -W, width: 2 * W, height: 2 * W, fill: dark(col) }, f)
+  glyph(f, { fill: col, transform: `translate(${-size * .020} ${-size * .026})` })
+  const k = i.up * .20, a = -i.adv * .7, s = i.adv * 1.4 / 4          // snow
+  let d = `M${a} ${-i.up - size} L${a} ${-i.up + k}`
+  for (let j = 0; j < 4; j++) d += ` q ${s / 2} ${k * [.9, .35, 1.0, .5][(j + n) % 4]} ${s} ${k * [.12, -.12, .1, -.1][j]}`
+  d += ` L${a + 4 * s} ${-i.up - size} Z`
+  el('path', { d, fill: '#A9C3DE', transform: `translate(0 ${size * .022})` }, f)
+  el('path', { d, fill: '#FFFEFA' }, f)
+}
+
+function carrot(px, py, tr, h, lw) {
+  const w = h * .40, g = piece('carrot', px, py), W = h * 2, id = 'c' + ++uid
+  const d = `M0 0 C ${-w * .30} ${-h * .05} ${-w * .66} ${-h * .62} ${-w * .60} ${-h * .86} C ${-w * .55} ${-h * 1.02} ${w * .55} ${-h * 1.02} ${w * .60} ${-h * .86} C ${w * .66} ${-h * .62} ${w * .30} ${-h * .05} 0 0 Z`
+  outlined(p => el('path', { d }, p), g, tr, lw * 4.6, lw * 1.7)
+  el('path', { d }, el('clipPath', { id }, g[1]))
+  const f = el('g', { 'clip-path': `url(#${id})` }, el('g', { transform: tr }, g[1]))
+  el('rect', { x: -W, y: -W, width: 2 * W, height: 2 * W, fill: '#D9661B' }, f)
+  el('path', { d, fill: '#F28A2E', transform: `translate(${-h * .045} ${-h * .02})` }, f)
+  for (const [y, a, b] of [[.80, -.20, .02], [.66, .06, .24], [.52, -.17, .01], [.38, .02, .14], [.26, -.08, .03]])
+    el('path', { d: `M${a * h} ${-y * h} q ${(b - a) * h / 2} ${h * .03} ${(b - a) * h} 0`, stroke: '#B94F12', 'stroke-width': h * .018, fill: 'none', 'stroke-linecap': 'round' }, f)
+}
+
+/** The dot of the i: a snowball that wears his hat. */
+function head(px, py, ang, tr, h, lw) {
+  const r = h * .155, y = -h * 1.20, a = ang / 57.3, foot = -h * 1.03
+  const g = piece('head', px - foot * Math.sin(a), py + foot * Math.cos(a))
+  outlined(p => el('circle', { cx: 0, cy: y, r }, p), g, tr, lw * 4.6, lw * 1.7)
+  const f = el('g', { transform: tr }, g[1])
+  el('circle', { cx: 0, cy: y, r, fill: '#C5D6E8' }, f)
+  el('circle', { cx: -r * .16, cy: y - r * .16, r: r * .78, fill: '#FFFDF6' }, f)
+  const at = `${tr} translate(0 ${y - r * .40}) rotate(-7) scale(${(r + lw * .85) * 2.1 / 144})`
+  const D = 'M-62 0 C-66 -58 -34 -92 0 -92 C34 -92 66 -58 62 0 Z', rim = { x: -72, y: -14, width: 144, height: 32, rx: 15 }
+  outlined(p => { el('path', { d: D }, p); el('rect', rim, p); el('circle', { cx: 0, cy: -104, r: 24 }, p) }, g, at, 46, 17)
+  const k = el('g', { transform: at }, g[1]), line = { stroke: '#286234', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }
+  el('path', { d: D, fill: '#3F8A4A' }, k)
+  for (const v of [-40, -20, 0, 20, 40]) el('path', { d: `M${v} -6 Q${v * .9} -56 ${v * .35} -86`, ...line }, k)
+  el('rect', { ...rim, fill: '#56A45E' }, k)
+  for (let v = -56; v <= 56; v += 16) el('path', { d: `M${v} -8 v20`, ...line }, k)
+  el('circle', { cx: 0, cy: -104, r: 24, fill: '#3F8A4A' }, k)
+  el('circle', { cx: -5, cy: -109, r: 15, fill: '#6BB56F' }, k)
+}
+
+/** His Christmas tree, very small, on the bar of the T (user: "nur ganz dezent"). */
+function tree(px, py, ang, tr, up) {
+  const a = ang / 57.3, g = piece('tree', px + up * Math.sin(a), py - up * Math.cos(a)), S = 1.0
+  const at = `${tr} translate(0 ${-up + 5}) rotate(3) scale(${S})`
+  // three tiers with drooping tips, from below: half width, bottom, top
+  const T = [[50, -14, -62], [39, -44, -88], [27, -72, -114]]
+  const tier = ([w, b, t]) => `M0 ${t} C ${-w * .30} ${t + (b - t) * .55} ${-w * .7} ${b - 8} ${-w} ${b} Q ${-w * .72} ${b + 8} ${-w * .5} ${b + 1} Q ${-w * .25} ${b + 9} 0 ${b + 2} Q ${w * .25} ${b + 9} ${w * .5} ${b + 1} Q ${w * .72} ${b + 8} ${w} ${b} C ${w * .7} ${b - 8} ${w * .30} ${t + (b - t) * .55} 0 ${t} Z`
+  const star = r => [...Array(10)].map((_, i) => { const q = i % 2 ? r * .5 : r, v = i * Math.PI / 5; return `${i ? 'L' : 'M'}${q * Math.sin(v)} ${-120 - q * Math.cos(v)}` }).join(' ') + ' Z'
+  outlined(p => { for (const t of T) el('path', { d: tier(t) }, p); el('rect', { x: -8, y: -16, width: 16, height: 16 }, p); el('path', { d: star(15) }, p) }, g, at, 38, 11)
+  const f = el('g', { transform: at }, g[1])
+  el('rect', { x: -8, y: -16, width: 16, height: 18, fill: '#8A5A33' }, f)
+  for (const [i, t] of T.entries()) {
+    const [w, b, top] = t, m = (b - top) * .50
+    el('path', { d: tier(t), fill: ['#2F6B43', '#37794C', '#3F8A52'][i], stroke: '#24523A', 'stroke-width': 2.5 }, f)
+    el('path', { d: `M${-w} ${b} Q ${-w * .72} ${b + 8} ${-w * .5} ${b + 1} C ${-w * .62} ${b - 5} ${-w * .7} ${b - 9} ${-w * .62} ${b - 12} C ${-w * .8} ${b - 6} ${-w * .9} ${b - 3} ${-w} ${b} Z`, fill: '#FFFEFA' }, f)          // a little snow
+    el('path', { d: `M${w} ${b} Q ${w * .72} ${b + 8} ${w * .5} ${b + 1} C ${w * .62} ${b - 5} ${w * .7} ${b - 9} ${w * .62} ${b - 12} C ${w * .8} ${b - 6} ${w * .9} ${b - 3} ${w} ${b} Z`, fill: '#FFFEFA' }, f)
+    if (i < 2) el('path', { d: `M${-w * .42} ${b - m * .62} Q 0 ${b - m * .05} ${w * .40} ${b - m * .72}`, fill: 'none', stroke: '#F0B73D', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, f)
+  }
+  for (const [x, y, c] of [[-15, -19, '#DB4530'], [20, -23, '#4B82C0'], [2, -51, '#DB4530'], [-8, -78, '#F0B73D'], [9, -84, '#4B82C0']]) {
+    el('circle', { cx: x, cy: y, r: 6.2, fill: c, stroke: INK, 'stroke-width': 2 }, f)
+    el('circle', { cx: x - 2, cy: y - 2, r: 1.7, fill: '#FFFEFA' }, f)
+  }
+  el('path', { d: star(15), fill: '#F7C948' }, f)
+}
+
+document.fonts.load(`${WEIGHT} 100px ${FONT}`, 'Tuliö').then(() => {
+  const up = c => { cv.font = `${WEIGHT} 400px ${FONT}`; return cv.measureText(c).actualBoundingBoxAscent }
+  const later = word('Tuli', 400 * 290 / up('T'), 960, 610, 46, BIG, true)
+  word(decodeURIComponent(location.hash.slice(1)) || 'und seine Möhre', 400 * 105 / up('M'), 960, 835, 38, SMALL, false)
+  later.reverse().forEach(f => f())          // carrot, head, then the tree
+  document.body.dataset.ready = document.fonts.check(`${WEIGHT} 100px ${FONT}`) ? 1 : 0
+})
+</script></html>

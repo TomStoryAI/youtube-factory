@@ -24,11 +24,12 @@ def sole(P, M, x, y, rot):
         P.stroke([(x - 30, y + 22), (x, y + 30), (x + 30, y + 22)], 2.6, "#8FAECB", (.1, .1), rough=.2)
 
 
-def seated(M, px, py, s, k, arms, head=.05, shift=(2, 0), face=None, chest=(0, 0), lean=0.0, sq=0.0, swing=0.0, z=1.2):
-    """He sits on the floor at a picture point. k: 0 he still stands .. 1 he sits, both feet stretched towards us."""
-    ac.ground(M, px, py + 6 * s * k, s * mix(1.0, 1.12, k))
+def seated(M, px, py, s, k, arms, head=.05, shift=(2, 0), face=None, chest=(0, 0), lean=0.0, sq=0.0, swing=0.0, z=1.2, hop=0.0):
+    """He sits on the floor at a picture point. k: 0 he still stands .. 1 he sits, both feet stretched towards us. hop: so far he is above the floor;
+    his shadow stays there."""
+    ac.ground(M, px, py + 6 * s * k, s * mix(1.0, 1.12, k), 1 - min(.45, hop / s / 260))
     P = ac.page("sits", z, 59)
-    with P.move(ac.BASE, (px, py - mix(18, 10, k) * s), lean, (s * (1 + .6 * sq), s * (1 - sq))):
+    with P.move(ac.BASE, (px, py - mix(18, 10, k) * s - hop), lean, (s * (1 + .6 * sq), s * (1 - sq))):
         if k < .5:
             P.rng.seed("feet")
             ps.foot(P, M, ps.FOOT_R, (-6, 0), 0)
@@ -41,9 +42,10 @@ def seated(M, px, py, s, k, arms, head=.05, shift=(2, 0), face=None, chest=(0, 0
             P.rng.seed("foot")
             ps.foot(P, M, ps.FOOT_L, (18, 0), 0)
         else:
-            up = min(1.0, .55 + (k - .5) * .9)
-            for x, y, r in ((180, 962, -.18), (582, 968, .20)):
-                with P.move((x, y + 40), scale=up):
+            under = min(1.0, (1 - k) * 2)           # on the way up they come under him and become the feet he stands on
+            under *= under * (3 - 2 * under)
+            for x, y, r, fx, fy in ((180, 962, -.18, 262, 978), (582, 968, .20, 566, 954)):
+                with P.move((x, y), (mix(x, fx, under), mix(y, fy, under)), -r * under, (mix(1.0, 1.10, under), mix(1.0, .60, under))):
                     sole(P, M, x, y, r)
         with P.move((0, 0), (chest[0], 62 * k + chest[1])):
             ps.chest(P, M)
@@ -91,6 +93,10 @@ def cloud(M, k, t, rx, ry, inside=None, at=BUBBLE, tail=TAIL):
                 patch(P, *at, .91 * rx, .885 * ry, M["veil"])          # memories are a little paler
 
 
+# his arm on the right: the shoulder is behind the cup, only forearm and mitten come before it
+DRINKS = dict(s=ps.R, e=(730, 700), w=(612, 706), point=(-.96, -.28), tuck=1.0, size=.92)
+
+
 def juice(P, M, t):
     """Yesterday: a big cup of juice. He nods while he drinks."""
     def cup():
@@ -104,8 +110,8 @@ def juice(P, M, t):
             P.fill(ellipse(x, y, r, r), M["creamt"], grid=4)
         P.stroke([(430, 545), (420, 496), (413, 444)], 10, "#E8604A", (.9, .9), rough=.05)
     n = .02 + .025 * math.sin(t * 5.2)
-    small(P, M, (1318, 578), .49, [], dict(eyes="happy", brows="up", mouth=("talk", 13, 12)), ((18, 0, 0), (-6, 0, 0)), head=n,
-          late=[cup, dict(s=ps.L, e=(146, 716), w=(300, 770), point=(.52, -.85), thumb=-1, size=.92), dict(s=ps.R, e=(692, 716), w=(572, 770), point=(-.50, -.87), thumb=1, size=.92)])
+    small(P, M, (1326, 530), .425, [dict(DRINKS, part="upper")], dict(eyes="happy", brows="up", mouth=("talk", 13, 12)), ((18, 0, 0), (-6, 0, 0)), head=n,
+          late=[cup, dict(s=ps.L, e=(118, 700), w=(262, 706), point=(.96, -.28), tuck=1.0, size=.92), dict(DRINKS, part="fore")])
 
 
 def potty(P, M, t):
@@ -116,18 +122,17 @@ def potty(P, M, t):
         P.stroke([(120, 832), (196, 868), (378, 886), (560, 868), (636, 832)], 26, d.INK, (.8, .8), rough=.04)
         P.stroke([(121, 831), (196, 866), (378, 884), (560, 866), (635, 831)], 16, "#FBE08C", (.8, .8), rough=.05)
     # its back rest first, then he sits in it
-    with P.move(ac.BASE, (1322, 556), 0, .43):
+    at, s = (1330, 512), .40                    # no feet: the user finds them odd, he sits deep in the potty
+    with P.move(ac.BASE, at, 0, s):
         pp.shape(P, M, [(112, 860), (60, 740), (84, 626), (190, 560), (378, 540), (566, 560), (672, 626), (696, 740), (644, 860), (378, 880)], "potty", 8)
-    small(P, M, (1322, 556), .43, [dict(s=ps.L, e=(120, 668), w=(228, 792), point=(.55, .84), thumb=-1, kind="rest"), dict(s=ps.R, e=(652, 664), w=(546, 792), point=(-.5, .87), thumb=1, kind="rest")],
+    small(P, M, at, s, [dict(s=ps.L, e=(120, 668), w=(228, 792), point=(.30, .95), tuck=1.0), dict(s=ps.R, e=(634, 676), w=(546, 792), point=(-.28, .96), tuck=1.0)],
           dict(eyes="happy", brows="up", mouth="laugh"), None, (0, 1, 2), head=-.05 + .03 * math.sin(t * 7), between=pot)
-    P.rng.seed("feet2")
-    with P.move(ac.BASE, (1322, 556), 0, .43):
-        ps.foot(P, M, ps.FOOT_L, (6, 70), .1)
-        ps.foot(P, M, ps.FOOT_R, (-40, 104), .28)
     # one tiny drop and two little giggle lines
     drop = [(1150, 452), (1140, 470), (1143, 484), (1151, 488), (1160, 483), (1162, 470)]
-    pp.shape(P, M, drop, "potty", 4)
+    to = lambda q: (at[0] + (q[0] - 1322) * s / .43, at[1] + (q[1] - 556) * s / .43)
+    pp.shape(P, M, [to(q) for q in drop], "potty", 4)
     for a, b in (((1428, 236), (1452, 222)), ((1436, 262), (1464, 258)), ((1132, 502), (1120, 512)), ((1168, 502), (1180, 511))):
+        a, b = to(a), to(b)
         P.stroke([a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 2), b], 5, ends=(.4, .2))
 
 
@@ -166,10 +171,62 @@ def bathroom(P, M, at, k):
         P.stroke(ellipse(-58, 11, 77, 11, 0, 26), 5, "#FFFDF4", closed=True, rough=.05)
         P.stroke([(-128, 8), (-134, -8), (-124, -14), (-114, -8)], 6, "#C08A2E", (.8, .8), rough=.06)
         for i, c in enumerate(("t_red", "t_yellow", "t_blue", "t_red", "t_yellow")):     # striped mat
-            x = 28 + i * 19
+            x = -10 + i * 19                                                         # right of the tub, well inside the oval rim (at 28 it stuck out)
             pp.plate(P, M, [(x, 74), (x + 19, 73), (x + 17, 92), (x - 3, 93)], c, 2.6, 2, grid=5)
         P.stroke(r, 5.0, closed=True, heavy=.2)
 
 
 def bath(P, M, t):
     bathroom(P, M, (BUBBLE[0], BUBBLE[1] + 2), 1.36)
+
+
+def bedroom(P, M, at, k):
+    """What he thinks of: his whole bedroom, not only the bed (user). Wooden wall, garland, round window with firs, bed with the big pillow
+    (no carrot to be seen!), rug. As big as `bathroom`."""
+    P.rng.seed("bedroom")
+    with P.move((0, 0), at, scale=k):
+        r = ellipse(0, 4, 176, 112, 0, 64)
+        P.fill(r, M["wall"], (-.3, .95), 8)
+        for x, a, b in ((-128, -66, 30), (-74, -92, -40), (-22, -106, -30), (20, -106, 36), (146, 0, 34)):          # boards
+            P.stroke([(x, a), (x + 1.5, (a + b) / 2), (x, b)], 2.0, "#B98A4E", (.4, .4), rough=.2)
+        low = np.array([q for q in r if q[1] > 40])
+        P.fill(np.vstack([[(-166, 41)], low[np.argsort(low[:, 0])], [(166, 41)]]), M["floor"], (0, 1), 8)
+        P.stroke([(-166, 41), (0, 40), (166, 41)], 3.6, ends=(.5, .5))
+        # round window, outside the snow and two firs
+        w = ellipse(94, -40, 35, 36)
+        P.fill(w, M["t_blue_top"], grid=5)
+        P.fill(np.array([q for q in w if q[1] > -25]), M["white"], grid=5)
+        for x, y, s in ((82, -20, .9), (108, -19, .7)):
+            P.fill(np.array([(x - 15 * s, y), (x, y - 38 * s), (x + 15 * s, y)]), M["fir_"], grid=4)
+            P.stroke([(x - 15 * s, y), (x, y - 38 * s), (x + 15 * s, y), (x - 15 * s, y)], 2.6, ends=(.7, .7))
+        P.stroke([(94, -75), (94, -5)], 5, "#8C5A30", (.9, .9))
+        P.stroke([(60, -40), (128, -40)], 5, "#8C5A30", (.9, .9))
+        P.stroke(ellipse(94, -40, 37, 38, 0, 24), 13, d.INK, closed=True, rough=.05)
+        P.stroke(ellipse(94, -40, 37, 38, 0, 24), 8, "#8C5A30", closed=True, rough=.05)
+        # garland under the ceiling
+        P.stroke([(-124, -72), (-70, -76), (-10, -88), (40, -92)], 13, "#3E7A4A", (.7, .7), rough=.35)
+        P.stroke([(-122, -75), (-70, -79), (-10, -91), (38, -95)], 5, "#6FA66B", (.5, .5), rough=.4)
+        for x, y in ((-96, -68), (-42, -76), (14, -84)):
+            P.fill(ellipse(x, y, 5.5, 5.5), M["t_red_top"], grid=3)
+            P.stroke(ellipse(x, y, 5.5, 5.5, 0, 12), 2.4, closed=True)
+        # rug
+        for q, c in ((1, "t_red_top"), (.70, "rug"), (.40, "t_blue_top")):
+            P.fill(ellipse(22, 88, 70 * q, 14 * q), M[c], grid=5)
+            P.stroke(ellipse(22, 88, 70 * q, 14 * q, 0, 26), 3.0, closed=True)
+        # his bed
+        with P.move((0, 0), (-34, 22), scale=.55):
+            plate, shape = pp.plate, pp.shape
+            plate(P, M, [(-176, 60), (-176, -72), (-150, -96), (-118, -72), (-118, 60)], "wood_", 7, 14)
+            shape(P, M, [(-120, 40), (-120, 2), (0, -10), (140, 2), (150, 40), (0, 52)], "enamel", 6)
+            shape(P, M, [(-128, 0), (-122, -52), (-70, -66), (-22, -52), (-16, -10), (-60, 8)], "white", 6.6)
+            P.stroke([(-104, -30), (-82, -38), (-60, -34)], 3.6, "#9FB4BE", (.2, .2))
+            shape(P, M, [(-30, 48), (-34, 4), (10, -26), (80, -22), (142, -8), (152, 40), (60, 60)], "blanket", 6.6)
+            for f in ([(20, -10), (30, 14), (26, 40)], [(84, -10), (92, 14), (88, 38)]):
+                P.stroke(f, 3.8, "#8C7A56", (.4, .1))
+            plate(P, M, [(-176, 74), (-176, 40), (160, 40), (160, 74)], "wood_", 7, 8)
+            plate(P, M, [(140, 84), (140, -30), (156, -46), (184, -30), (184, 84)], "wood_", 7, 12)
+            for x, y in ((-150, -108), (160, -56)):
+                P.fill(ellipse(x, y, 15, 15), M["wood_"], grid=4)
+                P.stroke(ellipse(x, y, 15, 15, 0, 14), 6, closed=True)
+            plate(P, M, [(-172, 92), (-172, 70), (-144, 70), (-144, 92)], "wood_", 6, 5)
+        P.stroke(r, 5.0, closed=True, heavy=.2)

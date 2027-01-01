@@ -1,0 +1,288 @@
+{
+"prompt": "[yawns] Uuuaaa...\n\n[long pause]\n\n[sleepy] Oj... [surprised] Chwileczkę! [worried] Czegoś tu brakuje...\n\n[long pause]\n\n[startled] Hę?! [long pause] [confused] Hm? [long pause] [very surprised] Gdzie jest moja marchewka?!\n\n[long pause]\n\n[hopeful] Widzieliście moją marchewkę?\n\n[long pause]\n\n[curious] Hmm... może jest na górze... [excited] Chodźmy do pokoju zabaw!",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "[yawns]",
+"type": "word",
+"start": 0,
+"end": 0.56
+},
+{
+"text": "Uuuaaa...",
+"type": "word",
+"start": 0.96,
+"end": 2.587
+},
+{
+"text": "[long",
+"type": "word",
+"start": 2.72,
+"end": 2.793
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 2.8,
+"end": 3.28
+},
+{
+"text": "[sleepy]",
+"type": "word",
+"start": 3.52,
+"end": 3.584
+},
+{
+"text": "Oj...",
+"type": "word",
+"start": 3.6,
+"end": 4.88
+},
+{
+"text": "[surprised]",
+"type": "word",
+"start": 4.891,
+"end": 4.949
+},
+{
+"text": "Chwileczkę!",
+"type": "word",
+"start": 4.96,
+"end": 5.92
+},
+{
+"text": "[worried]",
+"type": "word",
+"start": 6.16,
+"end": 6.224
+},
+{
+"text": "Czegoś",
+"type": "word",
+"start": 6.24,
+"end": 6.64
+},
+{
+"text": "tu",
+"type": "word",
+"start": 6.72,
+"end": 6.8
+},
+{
+"text": "brakuje...",
+"type": "word",
+"start": 6.88,
+"end": 7.64
+},
+{
+"text": "[long",
+"type": "word",
+"start": 7.68,
+"end": 7.76
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 8.08,
+"end": 8.413
+},
+{
+"text": "[startled]",
+"type": "word",
+"start": 8.427,
+"end": 8.467
+},
+{
+"text": "Hę?!",
+"type": "word",
+"start": 8.48,
+"end": 8.88
+},
+{
+"text": "[long",
+"type": "word",
+"start": 8.96,
+"end": 9.04
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 9.44,
+"end": 9.88
+},
+{
+"text": "[confused]",
+"type": "word",
+"start": 9.92,
+"end": 10.027
+},
+{
+"text": "Hm?",
+"type": "word",
+"start": 10.053,
+"end": 10.36
+},
+{
+"text": "[long",
+"type": "word",
+"start": 10.4,
+"end": 10.56
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 11,
+"end": 11.456
+},
+{
+"text": "[very",
+"type": "word",
+"start": 11.472,
+"end": 11.504
+},
+{
+"text": "surprised]",
+"type": "word",
+"start": 11.52,
+"end": 11.584
+},
+{
+"text": "Gdzie",
+"type": "word",
+"start": 11.6,
+"end": 11.92
+},
+{
+"text": "jest",
+"type": "word",
+"start": 12,
+"end": 12.24
+},
+{
+"text": "moja",
+"type": "word",
+"start": 12.32,
+"end": 12.48
+},
+{
+"text": "marchewka?!",
+"type": "word",
+"start": 12.56,
+"end": 13.32
+},
+{
+"text": "[long",
+"type": "word",
+"start": 13.36,
+"end": 13.44
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 13.92,
+"end": 14.423
+},
+{
+"text": "[hopeful]",
+"type": "word",
+"start": 14.446,
+"end": 14.537
+},
+{
+"text": "Widzieliście",
+"type": "word",
+"start": 14.56,
+"end": 15.12
+},
+{
+"text": "moją",
+"type": "word",
+"start": 15.2,
+"end": 15.36
+},
+{
+"text": "marchewkę?",
+"type": "word",
+"start": 15.44,
+"end": 16.12
+},
+{
+"text": "[long",
+"type": "word",
+"start": 16.16,
+"end": 16.64
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 16.88,
+"end": 17.24
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 17.36,
+"end": 17.696
+},
+{
+"text": "Hmm...",
+"type": "word",
+"start": 17.808,
+"end": 18.12
+},
+{
+"text": "może",
+"type": "word",
+"start": 18.32,
+"end": 18.56
+},
+{
+"text": "jest",
+"type": "word",
+"start": 18.64,
+"end": 18.88
+},
+{
+"text": "na",
+"type": "word",
+"start": 18.96,
+"end": 19.12
+},
+{
+"text": "górze...",
+"type": "word",
+"start": 19.24,
+"end": 19.92
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 20.16,
+"end": 20.224
+},
+{
+"text": "Chodźmy",
+"type": "word",
+"start": 20.24,
+"end": 20.56
+},
+{
+"text": "do",
+"type": "word",
+"start": 20.64,
+"end": 20.72
+},
+{
+"text": "pokoju",
+"type": "word",
+"start": 20.76,
+"end": 21.12
+},
+{
+"text": "zabaw!",
+"type": "word",
+"start": 21.2,
+"end": 21.92
+}
+]
+}

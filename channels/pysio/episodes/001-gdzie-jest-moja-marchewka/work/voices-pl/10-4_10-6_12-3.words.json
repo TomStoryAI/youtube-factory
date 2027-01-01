@@ -1,0 +1,228 @@
+{
+"prompt": "[warmly] Dzieci, pomóżcie! Gdzie śpi marchewka? [long pause] [delighted] Właśnie! Pod poduszką!\n\n[long pause]\n\n[delighted] Tam jest! Dzień dobry, marchewko!\n\n[long pause]\n\n[warmly] Pa, pa, kochani! [playfully] A ty, Tuli... dziś w nocy marchewka zostaje na buzi!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[warmly]",
+"type": "word",
+"start": 0,
+"end": 0.128
+},
+{
+"text": "Dzieci,",
+"type": "word",
+"start": 0.144,
+"end": 0.68
+},
+{
+"text": "pomóżcie!",
+"type": "word",
+"start": 0.8,
+"end": 1.68
+},
+{
+"text": "Gdzie",
+"type": "word",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "śpi",
+"type": "word",
+"start": 2.2,
+"end": 2.4
+},
+{
+"text": "marchewka?",
+"type": "word",
+"start": 2.44,
+"end": 3.08
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 3.68,
+"end": 4.2
+},
+{
+"text": "[delighted]",
+"type": "word",
+"start": 4.24,
+"end": 4.304
+},
+{
+"text": "Właśnie!",
+"type": "word",
+"start": 4.32,
+"end": 5.24
+},
+{
+"text": "Pod",
+"type": "word",
+"start": 5.36,
+"end": 5.52
+},
+{
+"text": "poduszką!",
+"type": "word",
+"start": 5.6,
+"end": 6.34
+},
+{
+"text": "[long",
+"type": "word",
+"start": 6.36,
+"end": 6.4
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 6.84,
+"end": 7.32
+},
+{
+"text": "[delighted]",
+"type": "word",
+"start": 7.36,
+"end": 7.573
+},
+{
+"text": "Tam",
+"type": "word",
+"start": 7.627,
+"end": 7.68
+},
+{
+"text": "jest!",
+"type": "word",
+"start": 7.76,
+"end": 8.32
+},
+{
+"text": "Dzień",
+"type": "word",
+"start": 8.48,
+"end": 8.68
+},
+{
+"text": "dobry,",
+"type": "word",
+"start": 8.72,
+"end": 9.08
+},
+{
+"text": "marchewko!",
+"type": "word",
+"start": 9.12,
+"end": 9.907
+},
+{
+"text": "[long",
+"type": "word",
+"start": 10.053,
+"end": 10.347
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 10.493,
+"end": 10.651
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 10.663,
+"end": 10.709
+},
+{
+"text": "Pa,",
+"type": "word",
+"start": 10.72,
+"end": 10.933
+},
+{
+"text": "pa,",
+"type": "word",
+"start": 10.987,
+"end": 11.08
+},
+{
+"text": "kochani!",
+"type": "word",
+"start": 11.12,
+"end": 11.88
+},
+{
+"text": "[playfully]",
+"type": "word",
+"start": 12.08,
+"end": 12.133
+},
+{
+"text": "A",
+"type": "word",
+"start": 12.147,
+"end": 12.16
+},
+{
+"text": "ty,",
+"type": "word",
+"start": 12.32,
+"end": 12.52
+},
+{
+"text": "Tuli...",
+"type": "word",
+"start": 12.56,
+"end": 13.16
+},
+{
+"text": "dziś",
+"type": "word",
+"start": 13.36,
+"end": 13.6
+},
+{
+"text": "w",
+"type": "word",
+"start": 13.64,
+"end": 13.68
+},
+{
+"text": "nocy",
+"type": "word",
+"start": 13.76,
+"end": 14.08
+},
+{
+"text": "marchewka",
+"type": "word",
+"start": 14.16,
+"end": 14.72
+},
+{
+"text": "zostaje",
+"type": "word",
+"start": 14.76,
+"end": 15.2
+},
+{
+"text": "na",
+"type": "word",
+"start": 15.28,
+"end": 15.36
+},
+{
+"text": "buzi!",
+"type": "word",
+"start": 15.4,
+"end": 16
+}
+]
+}

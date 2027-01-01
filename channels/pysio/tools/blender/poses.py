@@ -310,11 +310,11 @@ def _snow_arm(c, r, k, elbow, fore_only=False, grid=6.0):
     return v, F, out(whole) * (1 - m) + out(fore) * m
 
 
-def arm(P, M, s, e, w, point, thumb=None, size=.96, kind=None, w0=44, w1=36, roll=None, name=None, grip=0.0, part="all"):
+def arm(P, M, s, e, w, point, thumb=None, size=.96, kind=None, w0=44, w1=36, roll=None, name=None, grip=0.0, part="all", tuck=0.0):
     """Soft tube of snow from shoulder s over elbow e to wrist w; the mitten looks along `point`. roll: see mitten(); None = as it is natural.
 
     It grows out of the chest: at the shoulder there is no line and no shadow. So it can always be painted before the body and never has to change its place.
-    thumb and kind belong to older drawings and change nothing any more: switching them made the mitten flip over. name: which arm it is, for test_moves.py. grip: see mitten()
+    thumb and kind belong to older drawings and change nothing any more: switching them made the mitten flip over. name: which arm it is, for test_moves.py. grip, tuck: see mitten()
 
     part: the scarf hangs over his shoulder but behind his hand. So paint "upper" (the whole arm without mitten), then the scarf, then "fore"
     (from the elbow to the mitten). "all" is for arms that have nothing to do with the scarf.
@@ -369,27 +369,36 @@ def arm(P, M, s, e, w, point, thumb=None, size=.96, kind=None, w0=44, w1=36, rol
     if part == "upper":
         return
     roll, front = roll if isinstance(roll, tuple) else (natural(side, point) if roll is None else roll, True)
-    mitten(P, M, w, point, size, roll, front, side, grip=grip)
+    mitten(P, M, w, point, size, roll, front, side, grip=grip, tuck=tuck)
 
 
 def natural(side, point):
     """How a hand is rolled when nobody thinks about it, -1 .. 1, from the direction of its fingers alone.
 
-    Hanging down the thumb looks to the body, on the way out and up it turns to the top, raised it looks to the head, before
-    the body it lies on top again. In between it passes over the front: a mitten rolls, it never flips over.
+    The thumb keeps to one side of the hand, always: raised it looks to his head, before his body it is BELOW the hand, never on top
+    of it. Hanging down it looks at us, as in acting.hanging(), so nothing turns when he starts or stops walking. A thumb that
+    changes the side of the hand is a twist, however softly it is drawn.
     """
     out = -point[0] if side == "L" else point[0]
     a = math.degrees(math.atan2(out, point[1])) % 360          # 0 down, 90 away from the body, 180 up, 270 before the body
-    return math.sin(math.radians(np.interp(a, [0, 6, 92, 200, 238, 360], [-90, -90, 90, 90, -90, -90])))
+    return math.sin(math.radians(np.interp(a, [0, 110, 250, 360], [10, 90, 90, 10])))
 
 
-def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0):
+THUMB = os.environ.get("PYSIO_THUMB") == "1"          # he has none (user, 2026-12-29): a thumb slides round the hand whenever the hand turns, and that looks like a twist
+
+
+def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0, tuck=0.0):
     """The knitted mitten at the wrist w, fingers along `point`. roll: where the thumb is, 1 .. -1 over the front (or the back).
 
     front: the thumb passes on our side of the hand. parts: "palm" or "thumb" alone, for something that he holds between them.
     roll 1 or -1 is the flat hand, as it lies on a thing. grip 0 .. 1: he closes it, the fingers bend round what he holds and the thumb goes across them.
+    tuck 0 .. 1: the back of his hand looks at us, the thumb folds in and lies behind the palm. For hands at his face: a thumb that
+    stands off there is as big as the fingers and looks like a second thumb.
     """
+    front = front and tuck <= 0
     t = max(-1.0, min(1.0, roll)) * (1 if side == "L" else -1)
+    if not THUMB:                           # the same hand from every side: nothing on it can turn over
+        front, t, parts = True, 0, "palm" if parts == "all" else parts
     f = math.sqrt(1 - t * t)                # how much the thumb points to us (or away)
 
     def thumb():
@@ -397,6 +406,7 @@ def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"
         a, b = np.array((36, 17 * t)), np.array((86 - 4 * f, 63 * t))
         side_ = -1 if t < 0 else 1
         a, b = a + (np.array((34, 30 * side_)) - a) * grip, b + (np.array((80, -10 * side_)) - b) * grip
+        a, b = a + (np.array((40, 4 * side_)) - a) * tuck, b + (np.array((88, 12 * side_)) - b) * tuck
         u = (b - a) / np.linalg.norm(b - a)
         n = np.array([-u[1], u[0]])
         lobe = [a + n * 19, a + (b - a) * .55 + n * 17, b + n * 14 + u * 2, b + n * 8 + u * 13, b + u * 17, b - n * 8 + u * 13, b - n * 14 + u * 2, a + (b - a) * .55 - n * 17, a - n * 19]
@@ -415,12 +425,13 @@ def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all"
                 body = [(p + (u - p) * grip, q + (v - q) * grip) for (p, q), (u, v) in zip(body, fist)]
             P.fill(smooth(body, True), M["red"])
             P.stroke(body, 7.0, closed=True, heavy=.25)
-            if grip > .6:                   # the bent fingers
+            if grip > .6 and THUMB:         # the bent fingers
                 s_ = -1 if t < 0 else 1
                 P.stroke([(60, -44 * s_), (72, -34 * s_), (76, -20 * s_)], 3.2, ends=(.3, .6), rough=.2)
                 P.stroke([(112, -14), (104, -4), (104, 10)], 2.4, ends=(.5, .05), rough=.2)
             else:
-                P.stroke([(104, 30 * -t + m), (118, 22 * -t + m), (126, 6 * -t + m)], 2.4, ends=(.5, .05), rough=.2)
+                q = -t if THUMB else 1 if side == "L" else -1
+                P.stroke([(104, 30 * q + m), (118, 22 * q + m), (126, 6 * q + m)], 2.4, ends=(.5, .05), rough=.2)
         if parts != "palm" and front:
             thumb()
         if parts != "thumb":
@@ -843,3 +854,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

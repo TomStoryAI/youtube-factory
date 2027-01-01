@@ -258,7 +258,8 @@ def scarf(P, M, swing=0.0, turn=0.0):
     """turn: how far he has turned to the right (radians); the hanging ends go round the neck with him."""
     def end(x):
         a0 = math.asin((x - 372) / 168)
-        a = a0 + turn
+        far = 1.0 + (math.pi / 2 - 1.0) * min(1.0, max(0.0, (abs(turn) - 1.5) / .36))          # seen from the side it hangs before his chest and keeps its width; only then it goes round
+        a = max(-far, min(far, a0 + turn))
         return math.cos(a), P.move((x, 500), (372 + 168 * math.sin(a), 500), scale=(max(.02, min(1.0, math.cos(a) / math.cos(a0))), 1))
     P.rng.seed("scarf")
     seen, place = end(356)

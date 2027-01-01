@@ -16,7 +16,7 @@ Around it: wooden blocks, board game (no readable writing), ball, toy dinosaurs,
 - **06A (1:28–1:32, 4 s):** Pysio arrives through the round stair door with a little waddle, stops by the
   rug, looks around with wide eyes, puts a mitten to his chin; he spots the red fire engine.
 - **06B (1:32–1:37, 5 s):** He cups both mittens around his mouth, leans forward and calls the refrain:
-  **PYSIO** PL *„Marchewko, gdzie jesteś?"* 1:32.3–1:34.2 · DE *„Karotte, wo bist du?"* 1:32.3–1:34.4.
+  **PYSIO** PL *„Marchewko, gdzie jesteś?"* 1:32.3–1:34.2 · DE *„Möhre, wo bist du?"* 1:32.3–1:34.4.
   Then he lowers his mittens and looks at the fire engine.
 - **06C (1:37–1:42, 5 s):** He stands beside the red fire engine, takes the ladder with the mitten next to it
   (the other arm hangs at his side) and slowly lifts the rear; the toy engine tilts up with a soft rubbery
@@ -27,22 +27,25 @@ Around it: wooden blocks, board game (no readable writing), ball, toy dinosaurs,
   little sigh, shoulders drop, and lowers the fire engine gently back down (soft thunk).
 - **06E (1:46.5–1:50, 3.5 s):** Pysio looks up toward us; mouth closed, he listens while **NARRATOR**
   asks PL *„Pod wozem strażackim marchewki nie ma. Gdzie jeszcze Pysio jej poszuka?"* 1:45.9–1:50.0 ·
-  DE *„Unter dem Feuerwehrauto ist die Karotte nicht. Wo sucht Pysio noch?"* 1:45.8–1:50.0.
+  DE *„Unter dem Feuerwehrauto ist die Möhre nicht. Wo sucht Pysio noch?"* 1:45.8–1:50.0.
 **Sound:** Soft "tup-tup" arrival; tiny two-note "search" motif under the refrain; fire engine lift
 "squeak"; dinosaur blink "tock"; gentle "aww" trombone under Pysio's line; engine lowered "thunk".
 **No siren, no "Tatü tata".**
 
 | | | planned window |
 |---|---|---|
-| **PYSIO PL** | Marchewko, gdzie jesteś? | 1:32.3–1:34.2 |
-| **PYSIO PL** | Pod wozem strażackim? Nie ma! | 1:43.5–1:45.6 |
-| **NARRATOR PL** | Pod wozem strażackim marchewki nie ma. Gdzie jeszcze Pysio jej poszuka? | 1:45.9–1:50.0 |
-| **PYSIO DE** | Karotte, wo bist du? | 1:32.3–1:34.4 |
-| **PYSIO DE** | Unter dem Feuerwehrauto? Nichts! | 1:43.6–1:45.6 |
-| **NARRATOR DE** | Unter dem Feuerwehrauto ist die Karotte nicht. Wo sucht Pysio noch? | 1:45.8–1:50.0 |
-| **PYSIO EN** | Carrot, where are you? | — |
-| **PYSIO EN** | Under the fire engine? Nothing! | — |
-| **NARRATOR EN** | No carrot under the fire engine. Where else will Pysio look? | — |
+| **NARRATOR PL** | No, to jest pokój zabaw! Tyle zabawek, że nic tu nie można znaleźć! | see scene.py |
+| **NARRATOR DE** | Na, das ist mal ein Spielzimmer! So viel Spielzeug, da findet man ja gar nichts! | see scene.py |
+| **NARRATOR EN** | Now that's a playroom! So many toys, how can you find anything? | see scene.py |
+| **PYSIO PL** | Marchewko, gdzie jesteś? | see scene.py |
+| **PYSIO DE** | Möhre, wo bist du? | see scene.py |
+| **PYSIO EN** | Carrot, where are you? | see scene.py |
+| **NARRATOR PL** | No, Tuli, zajrzyj pod wóz strażacki! | see scene.py |
+| **NARRATOR DE** | Ja, Tuli, guck doch mal unter dem Feuerwehrauto! | see scene.py |
+| **NARRATOR EN** | Go on, Tuli, have a look under the fire engine! | see scene.py |
+| **PYSIO PL** | Ooooj... tu jej chyba nie ma. | see scene.py |
+| **PYSIO DE** | Ooooh... hier ist sie wohl nicht. | see scene.py |
+| **PYSIO EN** | Ooooh... I guess it's not here. | see scene.py |
 
 ---
 
@@ -61,7 +64,7 @@ look up. Above his head soft comic thought bubbles appear.
 - **07D (2:06.5–2:15, 8.5 s):** The bubbles pop at 2:06.5. Eyes go wide; he slaps his forehead with a
   mitten and the idea connects, a bubble shows the bathroom: **PYSIO** PL *„Aha! Łazienka! Wczoraj tam byłem... Może marchewka
   została w łazience?"* 2:07.3–2:11.9 · DE *„Aha! Das Badezimmer! Da war ich gestern... Vielleicht ist
-  meine Karotte dort geblieben?"* 2:07.2–2:12.6. Bright "ding!" at 2:07.5; he hops up, turns and
+  meine Möhre dort geblieben?"* 2:07.2–2:12.6. Bright "ding!" at 2:07.5; he hops up, turns and
   waddle-runs off toward the stair door (down to the bathroom on the ground floor) 2:12.6–2:14.0; hold
   on the empty playroom to 2:15.
 **Sound:** Chin taps (tiny "tock-tock"); slurp; cute "plink" + giggle; pop when bubbles vanish; bright
@@ -69,9 +72,18 @@ look up. Above his head soft comic thought bubbles appear.
 
 | | | planned window |
 |---|---|---|
-| **NARRATOR PL** | Pysio myśli: co ja wczoraj robiłem? Piłem soczek... i zrobiłem siusiu! | 1:51.0–1:58.0 |
-| **PYSIO PL** | Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w łazience? | 2:07.3–2:11.9 |
-| **NARRATOR DE** | Pysio überlegt: Was habe ich gestern gemacht? Saft getrunken... und Pipi gemacht! | 1:51.0–1:58.0 |
-| **PYSIO DE** | Aha! Das Badezimmer! Da war ich gestern... Vielleicht ist meine Karotte dort geblieben? | 2:07.2–2:12.6 |
-| **NARRATOR EN** | Pysio thinks: what did I do yesterday? I drank juice... and I did a wee! | — |
-| **PYSIO EN** | Aha! The bathroom! I was there yesterday... Maybe my carrot stayed there? | — |
+| **NARRATOR PL** | Pomyśl, Tuli. Co robiłeś wczoraj? | see scene.py |
+| **NARRATOR DE** | Überleg mal, Tuli. Was hast du gestern gemacht? | see scene.py |
+| **NARRATOR EN** | Think, Tuli. What did you do yesterday? | see scene.py |
+| **NARRATOR PL** | Piłeś dużo soczku... a potem było siusiu! | see scene.py |
+| **NARRATOR DE** | Ganz viel Saft getrunken... und dann musstest du Pipi! | see scene.py |
+| **NARRATOR EN** | You drank lots of juice... and then you needed a wee! | see scene.py |
+| **PYSIO PL** | Aha! Łazienka! Może jest właśnie tam... Szybko! | see scene.py |
+| **PYSIO DE** | Aha! Das Badezimmer! Vielleicht ist sie ja dort... Schnell hin! | see scene.py |
+| **PYSIO EN** | Aha! The bathroom! Maybe it's there... Quick! | see scene.py |
+| **NARRATOR PL** | Ach, taak! Może marchewka naprawdę tam jest! | see scene.py |
+| **NARRATOR DE** | Ah, jaa! Das kann sein, dass die Möhre da ist! | see scene.py |
+| **NARRATOR EN** | Ah, yes! The carrot could be there! | see scene.py |
+| **PYSIO PL** | Hmm... Hm? | right after 07-1, while he thinks |
+| **PYSIO DE** | Hmm... Hm? | right after 07-1, while he thinks |
+| **PYSIO EN** | Hmm... Hm? | right after 07-1, while he thinks |

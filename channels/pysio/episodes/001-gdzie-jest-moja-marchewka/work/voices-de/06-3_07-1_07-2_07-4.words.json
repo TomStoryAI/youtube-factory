@@ -1,0 +1,282 @@
+{
+"prompt": "[happy] Ja, Tuli, guck doch mal unter dem Feuerwehrauto!\n\n[long pause]\n\n[curious] Überleg mal, Tuli. Was hast du gestern gemacht?\n\n[long pause]\n\n[amused] Ganz viel Saft getrunken... [giggles] und dann musstest du Pipi!\n\n[long pause]\n\n[excited] Ah, jaa! Das kann sein, dass die Möhre da ist!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[happy]",
+"type": "word",
+"start": 0,
+"end": 0.128
+},
+{
+"text": "Ja,",
+"type": "word",
+"start": 0.16,
+"end": 0.48
+},
+{
+"text": "Tuli,",
+"type": "word",
+"start": 0.56,
+"end": 1.28
+},
+{
+"text": "guck",
+"type": "word",
+"start": 1.36,
+"end": 1.52
+},
+{
+"text": "doch",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "mal",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "unter",
+"type": "word",
+"start": 1.96,
+"end": 2.08
+},
+{
+"text": "dem",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "Feuerwehrauto!",
+"type": "word",
+"start": 2.32,
+"end": 3.16
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.2,
+"end": 3.36
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 3.58,
+"end": 4.02
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 4.24,
+"end": 4.288
+},
+{
+"text": "Überleg",
+"type": "word",
+"start": 4.304,
+"end": 4.8
+},
+{
+"text": "mal,",
+"type": "word",
+"start": 4.92,
+"end": 5.08
+},
+{
+"text": "Tuli.",
+"type": "word",
+"start": 5.12,
+"end": 5.76
+},
+{
+"text": "Was",
+"type": "word",
+"start": 6,
+"end": 6.16
+},
+{
+"text": "hast",
+"type": "word",
+"start": 6.213,
+"end": 6.32
+},
+{
+"text": "du",
+"type": "word",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "gestern",
+"type": "word",
+"start": 6.56,
+"end": 6.8
+},
+{
+"text": "gemacht?",
+"type": "word",
+"start": 6.92,
+"end": 7.32
+},
+{
+"text": "[long",
+"type": "word",
+"start": 7.36,
+"end": 7.44
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 7.66,
+"end": 8.1
+},
+{
+"text": "[amused]",
+"type": "word",
+"start": 8.32,
+"end": 8.384
+},
+{
+"text": "Ganz",
+"type": "word",
+"start": 8.4,
+"end": 8.8
+},
+{
+"text": "viel",
+"type": "word",
+"start": 8.88,
+"end": 9.04
+},
+{
+"text": "Saft",
+"type": "word",
+"start": 9.2,
+"end": 9.44
+},
+{
+"text": "getrunken...",
+"type": "word",
+"start": 9.52,
+"end": 10.28
+},
+{
+"text": "[giggles]",
+"type": "word",
+"start": 10.4,
+"end": 10.96
+},
+{
+"text": "und",
+"type": "word",
+"start": 11.04,
+"end": 11.12
+},
+{
+"text": "dann",
+"type": "word",
+"start": 11.2,
+"end": 11.36
+},
+{
+"text": "musstest",
+"type": "word",
+"start": 11.44,
+"end": 11.76
+},
+{
+"text": "du",
+"type": "word",
+"start": 11.84,
+"end": 11.92
+},
+{
+"text": "Pipi!",
+"type": "word",
+"start": 11.96,
+"end": 12.36
+},
+{
+"text": "[long",
+"type": "word",
+"start": 12.4,
+"end": 12.592
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 12.704,
+"end": 12.928
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 13.04,
+"end": 13.104
+},
+{
+"text": "Ah,",
+"type": "word",
+"start": 13.12,
+"end": 13.48
+},
+{
+"text": "jaa!",
+"type": "word",
+"start": 13.6,
+"end": 14.24
+},
+{
+"text": "Das",
+"type": "word",
+"start": 14.4,
+"end": 14.48
+},
+{
+"text": "kann",
+"type": "word",
+"start": 14.56,
+"end": 14.72
+},
+{
+"text": "sein,",
+"type": "word",
+"start": 14.8,
+"end": 15
+},
+{
+"text": "dass",
+"type": "word",
+"start": 15.04,
+"end": 15.2
+},
+{
+"text": "die",
+"type": "word",
+"start": 15.24,
+"end": 15.28
+},
+{
+"text": "Möhre",
+"type": "word",
+"start": 15.36,
+"end": 15.6
+},
+{
+"text": "da",
+"type": "word",
+"start": 15.68,
+"end": 15.84
+},
+{
+"text": "ist!",
+"type": "word",
+"start": 15.92,
+"end": 16.4
+}
+]
+}

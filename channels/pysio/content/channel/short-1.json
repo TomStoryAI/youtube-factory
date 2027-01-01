@@ -1,0 +1,19 @@
+{
+  "de": {
+    "title": "Wo ist meine Möhre?! Seht ihr sie? ⛄🥕 #shorts",
+    "description": "Tulis Nase ist weg! Seht ihr die Möhre schon? Pssst, nicht verraten!\n\nDer ganze Film: „Tuli und seine Möhre“, hier auf dem Kanal.\nhttps://www.youtube.com/watch?v=qAJOo872_CU\n\nEin Film von TomStorAIStudios. Am Computer gezeichnet und animiert, mit Hilfe von KI-Werkzeugen. Die Stimmen sind KI-Stimmen.",
+    "tags": ["Tuli", "Schneemann", "Zeichentrick", "Kinder", "Kinderfilm", "Möhre", "Suchspiel"],
+    "language": "Deutsch",
+    "playlist": "Tuli auf Deutsch",
+    "video": "../../build/shorts/short1.de.60.mp4"
+  },
+  "pl": {
+    "title": "Gdzie jest moja marchewka?! Widzicie ją? ⛄🥕 #shorts",
+    "description": "Tuli nie ma nosa! Widzicie już marchewkę? Ciii, nie zdradzajcie!\n\nCały film: „Tuli i jego marchewka”, tutaj na kanale.\nhttps://www.youtube.com/watch?v=9ps76hTlzzo\n\nFilm studia TomStorAIStudios. Narysowany i animowany na komputerze, z pomocą narzędzi AI. Głosy to głosy AI.",
+    "tags": ["Tuli", "bałwanek", "bajka", "bajki dla dzieci", "kreskówka", "marchewka", "dla dzieci"],
+    "language": "Polnisch",
+    "playlist": "Tuli po polsku",
+    "video": "../../build/shorts/short1.pl.60.mp4"
+  },
+  "settings": { "madeForKids": true, "alteredContent": true, "category": "Film & Animation", "visibility": "public" }
+}

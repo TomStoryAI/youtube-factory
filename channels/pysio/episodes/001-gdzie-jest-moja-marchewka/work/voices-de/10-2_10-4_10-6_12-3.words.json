@@ -1,0 +1,306 @@
+{
+"prompt": "[playful] Eins... zwei... drei... [excited] hopp!\n\n[long pause]\n\n[warmly] Kinder, helft mal! Wo schläft denn die Möhre? [pause] [happy] Genau! Unter dem Kissen!\n\n[long pause]\n\n[excited] Da ist sie! [warmly] Guten Morgen, kleine Möhre!\n\n[long pause]\n\n[warmly] Tschüss, ihr Lieben! [amused] Und Tuli... heute Nacht bleibt die Möhre im Gesicht!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[playful]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "Eins...",
+"type": "word",
+"start": 0.16,
+"end": 1.2
+},
+{
+"text": "zwei...",
+"type": "word",
+"start": 1.24,
+"end": 2.24
+},
+{
+"text": "drei...",
+"type": "word",
+"start": 2.28,
+"end": 3.2
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 3.211,
+"end": 3.257
+},
+{
+"text": "hopp!",
+"type": "word",
+"start": 3.269,
+"end": 3.68
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.707,
+"end": 3.76
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 4,
+"end": 4.48
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 4.72,
+"end": 4.784
+},
+{
+"text": "Kinder,",
+"type": "word",
+"start": 4.8,
+"end": 5.32
+},
+{
+"text": "helft",
+"type": "word",
+"start": 5.44,
+"end": 5.68
+},
+{
+"text": "mal!",
+"type": "word",
+"start": 5.76,
+"end": 6.2
+},
+{
+"text": "Wo",
+"type": "word",
+"start": 6.4,
+"end": 6.48
+},
+{
+"text": "schläft",
+"type": "word",
+"start": 6.56,
+"end": 6.88
+},
+{
+"text": "denn",
+"type": "word",
+"start": 6.933,
+"end": 7.04
+},
+{
+"text": "die",
+"type": "word",
+"start": 7.12,
+"end": 7.2
+},
+{
+"text": "Möhre?",
+"type": "word",
+"start": 7.24,
+"end": 7.92
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 8.24,
+"end": 8.27
+},
+{
+"text": "[happy]",
+"type": "word",
+"start": 8.28,
+"end": 8.31
+},
+{
+"text": "Genau!",
+"type": "word",
+"start": 8.32,
+"end": 9.16
+},
+{
+"text": "Unter",
+"type": "word",
+"start": 9.36,
+"end": 9.6
+},
+{
+"text": "dem",
+"type": "word",
+"start": 9.68,
+"end": 9.76
+},
+{
+"text": "Kissen!",
+"type": "word",
+"start": 9.84,
+"end": 10.28
+},
+{
+"text": "[long",
+"type": "word",
+"start": 10.32,
+"end": 10.4
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 10.44,
+"end": 11
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 11.52,
+"end": 11.68
+},
+{
+"text": "Da",
+"type": "word",
+"start": 11.72,
+"end": 11.76
+},
+{
+"text": "ist",
+"type": "word",
+"start": 11.84,
+"end": 12.08
+},
+{
+"text": "sie!",
+"type": "word",
+"start": 12.16,
+"end": 12.6
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 12.8,
+"end": 12.853
+},
+{
+"text": "Guten",
+"type": "word",
+"start": 12.867,
+"end": 13.12
+},
+{
+"text": "Morgen,",
+"type": "word",
+"start": 13.2,
+"end": 13.48
+},
+{
+"text": "kleine",
+"type": "word",
+"start": 13.52,
+"end": 13.84
+},
+{
+"text": "Möhre!",
+"type": "word",
+"start": 13.92,
+"end": 14.34
+},
+{
+"text": "[long",
+"type": "word",
+"start": 14.36,
+"end": 14.4
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 14.62,
+"end": 15.06
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 15.28,
+"end": 15.326
+},
+{
+"text": "Tschüss,",
+"type": "word",
+"start": 15.337,
+"end": 15.56
+},
+{
+"text": "ihr",
+"type": "word",
+"start": 15.6,
+"end": 15.68
+},
+{
+"text": "Lieben!",
+"type": "word",
+"start": 15.76,
+"end": 16.28
+},
+{
+"text": "[amused]",
+"type": "word",
+"start": 16.48,
+"end": 16.544
+},
+{
+"text": "Und",
+"type": "word",
+"start": 16.56,
+"end": 16.8
+},
+{
+"text": "Tuli...",
+"type": "word",
+"start": 16.88,
+"end": 17.56
+},
+{
+"text": "heute",
+"type": "word",
+"start": 17.6,
+"end": 17.84
+},
+{
+"text": "Nacht",
+"type": "word",
+"start": 17.92,
+"end": 18.24
+},
+{
+"text": "bleibt",
+"type": "word",
+"start": 18.28,
+"end": 18.48
+},
+{
+"text": "die",
+"type": "word",
+"start": 18.56,
+"end": 18.64
+},
+{
+"text": "Möhre",
+"type": "word",
+"start": 18.68,
+"end": 18.96
+},
+{
+"text": "im",
+"type": "word",
+"start": 19.04,
+"end": 19.12
+},
+{
+"text": "Gesicht!",
+"type": "word",
+"start": 19.2,
+"end": 19.84
+}
+]
+}

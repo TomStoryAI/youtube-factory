@@ -83,10 +83,13 @@ class Motion(unittest.TestCase):
     def test_standing_foot_does_not_slide(self):
         for q in range(1, sd.WAY.steps - 2):
             t0 = round((sd.BEGIN + sd.GO + (q + .10) * sd.WAY.time) * RATE) + 1
+            if t0 + 6 >= len(RUN["aufbruch"]):          # the picture cuts to the stairs before he is there
+                break
             foot = "foot R" if q % 2 else "foot L"
             here = [RUN["aufbruch"][n][foot] for n in (t0, t0 + 6)]
             turns = abs(np.diff([np.interp((q + x) * 20, np.arange(len(FACES)), FACES) for x in (0, .8)])[0])          # while he turns, his foot turns on the spot
             self.assertLess(float(np.linalg.norm(here[1] - here[0])), 7 + 60 * turns, f"step {q}: {foot} slides")
+        self.assertGreater(q, 3, "too few steps to tell")
 
     def test_feet_stay_under_the_body(self):
         old = ps.foot

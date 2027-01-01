@@ -1,0 +1,204 @@
+{
+"prompt": "[curious] Hmm... vielleicht ist sie oben... [excited] Auf ins Spielzimmer!\n\n[long pause]\n\n[happy] Komm, lass uns suchen!\n\n[long pause]\n\n[curious] Möhre, wo bist du?\n\n[long pause]\n\n[disappointed] Ooooh... hier ist sie wohl nicht.",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "[curious]",
+"type": "word",
+"start": 0,
+"end": 0.064
+},
+{
+"text": "Hmm...",
+"type": "word",
+"start": 0.08,
+"end": 1.04
+},
+{
+"text": "vielleicht",
+"type": "word",
+"start": 1.12,
+"end": 1.68
+},
+{
+"text": "ist",
+"type": "word",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "sie",
+"type": "word",
+"start": 2,
+"end": 2.24
+},
+{
+"text": "oben...",
+"type": "word",
+"start": 2.32,
+"end": 3
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 3.2,
+"end": 3.264
+},
+{
+"text": "Auf",
+"type": "word",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "ins",
+"type": "word",
+"start": 3.52,
+"end": 3.68
+},
+{
+"text": "Spielzimmer!",
+"type": "word",
+"start": 3.76,
+"end": 4.64
+},
+{
+"text": "[long",
+"type": "word",
+"start": 4.8,
+"end": 4.88
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 5.44,
+"end": 6.013
+},
+{
+"text": "[happy]",
+"type": "word",
+"start": 6.027,
+"end": 6.067
+},
+{
+"text": "Komm,",
+"type": "word",
+"start": 6.08,
+"end": 6.52
+},
+{
+"text": "lass",
+"type": "word",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "uns",
+"type": "word",
+"start": 6.88,
+"end": 7.04
+},
+{
+"text": "suchen!",
+"type": "word",
+"start": 7.12,
+"end": 7.56
+},
+{
+"text": "[long",
+"type": "word",
+"start": 7.6,
+"end": 7.84
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 8.4,
+"end": 8.987
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 9.013,
+"end": 9.093
+},
+{
+"text": "Möhre,",
+"type": "word",
+"start": 9.12,
+"end": 9.96
+},
+{
+"text": "wo",
+"type": "word",
+"start": 10.08,
+"end": 10.24
+},
+{
+"text": "bist",
+"type": "word",
+"start": 10.32,
+"end": 10.64
+},
+{
+"text": "du?",
+"type": "word",
+"start": 10.72,
+"end": 11.08
+},
+{
+"text": "[long",
+"type": "word",
+"start": 11.12,
+"end": 11.28
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 11.88,
+"end": 12.52
+},
+{
+"text": "[disappointed]",
+"type": "word",
+"start": 12.56,
+"end": 12.688
+},
+{
+"text": "Ooooh...",
+"type": "word",
+"start": 12.72,
+"end": 13.56
+},
+{
+"text": "hier",
+"type": "word",
+"start": 13.76,
+"end": 13.92
+},
+{
+"text": "ist",
+"type": "word",
+"start": 14,
+"end": 14.16
+},
+{
+"text": "sie",
+"type": "word",
+"start": 14.24,
+"end": 14.32
+},
+{
+"text": "wohl",
+"type": "word",
+"start": 14.4,
+"end": 14.56
+},
+{
+"text": "nicht.",
+"type": "word",
+"start": 14.64,
+"end": 15.36
+}
+]
+}

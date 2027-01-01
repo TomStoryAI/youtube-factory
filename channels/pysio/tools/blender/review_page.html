@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film ansehen und anmerken</title>
+<style>
+:root { --paper:#f6efdf; --card:#fffaf0; --ink:#33261a; --soft:#75624c; --line:#dccdb0; --red:#b3261e; --green:#2c6e45; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.45 "Segoe UI",system-ui,sans-serif }
+main { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:20px; max-width:1720px; margin:0 auto; padding:16px 20px }
+@media (max-width:1050px) { main { grid-template-columns:minmax(0,1fr) } }
+h1 { font-size:20px; margin:0 0 10px } h2 { font-size:17px; margin:0 0 8px }
+video { width:100%; display:block; border-radius:10px; background:#000; cursor:pointer }
+button { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer }
+button:hover { border-color:var(--soft) } button.main { background:var(--red); border-color:var(--red); color:#fff; font-weight:600 }
+button.on { background:var(--green); border-color:var(--green); color:#fff }
+:focus-visible { outline:3px solid #e0a030; outline-offset:2px }
+section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px }
+#bar { position:relative; height:34px; margin:10px 0 4px; border-radius:8px; overflow:hidden; background:#e9dcc0; cursor:pointer; display:flex }
+#bar .scene { position:absolute; top:0; bottom:0; border-right:2px solid var(--paper); font-size:13px; padding:7px 6px; white-space:nowrap; overflow:hidden; color:var(--soft) }
+#bar .scene.ok { background:#cfe3cf; color:var(--green) }
+#head { position:absolute; top:0; bottom:0; width:3px; background:var(--red); pointer-events:none }
+.mark { position:absolute; bottom:0; width:9px; height:9px; margin-left:-4px; border-radius:50%; background:var(--red); pointer-events:none }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px }
+#time { font-variant-numeric:tabular-nums; min-width:104px; color:var(--soft) }
+#ask { display:none; margin-top:12px; border:2px solid var(--red) } #ask.open { display:block }
+#text { width:100%; font:inherit; padding:9px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink) }
+.hint { color:var(--soft); font-size:14px; margin:6px 0 0 }
+#notes { list-style:none; margin:0; padding:0 } #notes li { display:flex; gap:8px; align-items:flex-start; padding:6px 0; border-top:1px solid var(--line) }
+#notes li:first-child { border-top:0 } #notes .what { flex:1; overflow-wrap:anywhere; padding-top:5px } #notes button { padding:4px 9px; font-variant-numeric:tabular-nums }
+.fader { padding:7px 0; border-top:1px solid var(--line) } .fader:first-of-type { border-top:0 }
+.fader .top { display:flex; justify-content:space-between; gap:8px; font-size:15px } .fader output { color:var(--soft); font-size:14px }
+.fader .line { display:flex; gap:8px; align-items:center } .fader input { flex:1; min-width:0; accent-color:var(--red) }
+.fader button { padding:3px 8px; font-size:13px }
+#result { width:100%; height:120px; font:13px/1.4 Consolas,monospace; margin-top:10px; border:1px solid var(--line); border-radius:8px; padding:8px; background:#fff; color:var(--ink) }
+</style>
+<main>
+<div>
+  <h1 id="title"></h1>
+  <video id="film" muted playsinline preload="auto"></video>
+  <div id="bar"><div id="head"></div></div>
+  <div class="row">
+    <button id="play">Abspielen</button>
+    <button id="note" class="main">Hier anmerken (N)</button>
+    <span id="time"></span>
+    <button id="back">3 s zurück</button>
+    <button id="slow">Langsam, ohne Ton</button>
+    <button id="ok">Diese Szene passt</button>
+  </div>
+  <p class="hint">Leertaste: Pause und weiter. N: anhalten und anmerken. Pfeile: 3 Sekunden vor und zurück.</p>
+  <section id="ask">
+    <h2 id="where"></h2>
+    <input id="text" autocomplete="off" aria-label="Was ist hier?" placeholder="Zum Beispiel: zu laut, zu plötzlich, gefällt mir">
+    <div class="row"><button id="save" class="main">Merken und weitergucken (Enter)</button><button id="cancel">Verwerfen (Esc)</button></div>
+  </section>
+</div>
+<div>
+  <section>
+    <h2>Fertig?</h2>
+    <button id="copy" class="main">Alles kopieren</button>
+    <p class="hint" id="copied">Danach im Chat einfügen. Es wird laufend hier gespeichert, du kannst die Seite schließen.</p>
+    <textarea id="result" readonly aria-label="Was kopiert wird"></textarea>
+  </section>
+  <section><h2>Anmerkungen</h2><ul id="notes"></ul></section>
+  <section><h2>Lautstärke</h2><div id="faders"></div><div class="row"><button id="reset">Alle Regler zurück</button></div></section>
+</div>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent), $ = id => document.getElementById(id), film = $("film");
+const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+const KEY = "tuli-" + D.build;
+let S = { notes: [], db: {}, ok: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")) } catch (e) {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch (e) {} report() };
+$("title").textContent = D.title;
+film.src = D.film;
+const sceneAt = t => [...D.scenes].reverse().find(s => t >= s.from) || D.scenes[0];
+
+// ---------------------------------------------------------------- sound: every group has its own fader, all of it follows the picture
+let ctx, gains = {}, buffers = {}, playing = [], zero = 0, slow = false, only = "", ready;
+const factor = g => only && only !== g ? 0 : 10 ** ((S.db[g] || 0) / 20);
+function prepare() {
+  if (ready) return ready;
+  ctx = new AudioContext({ sampleRate: 48000 });
+  return ready = Promise.all(D.groups.map(async g => {
+    gains[g.id] = ctx.createGain(); gains[g.id].gain.value = factor(g.id); gains[g.id].connect(ctx.destination);
+    const raw = Uint8Array.from(atob(g.sound), c => c.charCodeAt(0));
+    buffers[g.id] = await ctx.decodeAudioData(raw.buffer);
+  }));
+}
+function silence() { playing.forEach(p => { try { p.stop() } catch (e) {} }); playing = [] }
+function follow() {
+  silence();
+  if (film.paused || slow || !ctx || ctx.state !== "running") return;
+  const t = film.currentTime, now = ctx.currentTime + .03;
+  zero = now - t - .03;
+  for (const g of D.groups) for (const [at, from, long] of g.pieces) {
+    if (at + long <= t + .03) continue;
+    const late = Math.max(0, t + .03 - at), src = ctx.createBufferSource();
+    src.buffer = buffers[g.id]; src.connect(gains[g.id]);
+    src.start(zero + at + late, from + late, long - late); playing.push(src);
+  }
+}
+async function play() {
+  await prepare(); await ctx.resume();
+  film.playbackRate = slow ? .4 : 1;
+  await film.play(); follow();
+}
+const toggle = () => film.paused ? play() : film.pause();
+film.addEventListener("playing", follow); film.addEventListener("pause", silence); film.addEventListener("waiting", silence); film.addEventListener("seeking", silence); film.addEventListener("seeked", follow); film.addEventListener("ended", silence);
+setInterval(() => { if (!film.paused && !slow && !film.seeking && playing.length && Math.abs(ctx.currentTime - zero - film.currentTime) > .07) follow() }, 500);
+
+// ---------------------------------------------------------------- faders
+const shows = [], word = db => !db ? "wie jetzt" : db <= -30 ? "aus" : `${Math.abs(db)} ${db < 0 ? "leiser" : "lauter"}`;
+D.groups.forEach(g => {
+  const el = document.createElement("div"); el.className = "fader";
+  el.innerHTML = `<div class="top"><label for="f-${g.id}">${g.name}</label><output></output></div><div class="line"><input type="range" id="f-${g.id}" min="-30" max="10" step="1"><button class="find">Stelle</button><button class="solo">Nur das</button></div>`;
+  const input = el.querySelector("input"), out = el.querySelector("output");
+  const show = () => { input.value = S.db[g.id] || 0; out.textContent = word(S.db[g.id] || 0); if (gains[g.id]) gains[g.id].gain.value = (S.db[g.id] || 0) <= -30 ? 0 : factor(g.id) };
+  input.addEventListener("input", () => { S.db[g.id] = +input.value; if (!S.db[g.id]) delete S.db[g.id]; show(); keep() });
+  el.querySelector(".find").title = "Springt zur nächsten Stelle, an der man das hört";
+  el.querySelector(".find").addEventListener("click", () => { const next = g.heard.find(t => t - 1 > film.currentTime + .2) ?? g.heard[0]; film.currentTime = Math.max(0, next - 1); play() });
+  el.querySelector(".solo").addEventListener("click", () => { only = only === g.id ? "" : g.id; shows.forEach(f => f()); document.querySelectorAll(".solo").forEach(b => b.classList.toggle("on", b === el.querySelector(".solo") && only === g.id)) });
+  $("faders").append(el); shows.push(show);
+});
+$("reset").addEventListener("click", () => { S.db = {}; shows.forEach(f => f()); keep() });
+
+// ---------------------------------------------------------------- scenes, time
+D.scenes.forEach(s => {
+  s.el = document.createElement("div"); s.el.className = "scene"; s.el.textContent = s.name; s.el.title = s.name;
+  s.el.style.left = 100 * s.from / D.seconds + "%"; s.el.style.width = 100 * (s.to - s.from) / D.seconds + "%"; $("bar").insertBefore(s.el, $("head"));
+});
+$("bar").addEventListener("click", e => { const r = $("bar").getBoundingClientRect(); film.currentTime = D.seconds * (e.clientX - r.left) / r.width });
+function tick() {
+  const t = film.currentTime, s = sceneAt(t);
+  $("head").style.left = `calc(${100 * t / D.seconds}% - 1px)`; $("time").textContent = `${clock(t)} von ${clock(D.seconds)}`;
+  $("play").textContent = film.paused ? "Abspielen" : "Pause";
+  $("ok").textContent = `${s.name}: ${S.ok[s.name] ? "passt ✓" : "passt so"}`; $("ok").classList.toggle("on", !!S.ok[s.name]);
+  requestAnimationFrame(tick);
+}
+$("ok").addEventListener("click", () => { const n = sceneAt(film.currentTime).name; if (S.ok[n]) delete S.ok[n]; else S.ok[n] = true; keep(); draw() });
+$("play").addEventListener("click", toggle); film.addEventListener("click", toggle);
+$("back").addEventListener("click", () => film.currentTime = Math.max(0, film.currentTime - 3));
+$("slow").addEventListener("click", () => { slow = !slow; $("slow").classList.toggle("on", slow); film.playbackRate = slow ? .4 : 1; slow ? silence() : follow() });
+
+// ---------------------------------------------------------------- notes
+let at = 0, wasPlaying = false;
+function ask() { wasPlaying = !film.paused; film.pause(); at = film.currentTime; $("where").textContent = `Was ist bei ${clock(at)}?`; $("ask").classList.add("open"); $("text").value = ""; $("text").focus() }
+function close() { $("ask").classList.remove("open"); $("text").blur(); if (wasPlaying) play() }
+function save() { const text = $("text").value.trim(); if (text) { S.notes.push({ at, text }); S.notes.sort((a, b) => a.at - b.at); keep(); draw() } close() }
+$("note").addEventListener("click", ask); $("save").addEventListener("click", save); $("cancel").addEventListener("click", close);
+$("text").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); save() } if (e.key === "Escape") close() });
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input[type=range]") && e.key.startsWith("Arrow") || e.target.matches("#text, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === " ") { e.preventDefault(); if (e.target.matches("button")) e.target.blur(); toggle() }
+  else if (e.key.toLowerCase() === "n") { e.preventDefault(); ask() }
+  else if (e.key === "ArrowLeft") film.currentTime = Math.max(0, film.currentTime - 3);
+  else if (e.key === "ArrowRight") film.currentTime = Math.min(D.seconds, film.currentTime + 3);
+});
+document.addEventListener("keyup", e => { if (e.key === " " && e.target.matches("button")) e.preventDefault() });
+function draw() {
+  $("notes").replaceChildren(...S.notes.map((n, i) => {
+    const li = document.createElement("li"), go = document.createElement("button"), what = document.createElement("span"), away = document.createElement("button");
+    go.textContent = clock(n.at); go.title = "Dorthin springen"; go.onclick = () => film.currentTime = n.at;
+    what.className = "what"; what.textContent = n.text; away.textContent = "Löschen"; away.onclick = () => { S.notes.splice(i, 1); keep(); draw() };
+    li.append(go, what, away); return li;
+  }));
+  if (!S.notes.length) $("notes").innerHTML = '<li class="hint">Noch keine. Drück beim Gucken einfach N.</li>';
+  document.querySelectorAll(".mark").forEach(m => m.remove());
+  S.notes.forEach(n => { const m = document.createElement("div"); m.className = "mark"; m.style.left = 100 * n.at / D.seconds + "%"; $("bar").append(m) });
+  D.scenes.forEach(s => s.el.classList.toggle("ok", !!S.ok[s.name]));
+}
+function report() {
+  const out = [`Durchlauf ${D.build}`];
+  S.notes.forEach(n => out.push(`${clock(n.at)} (${n.at.toFixed(1)} s, ${sceneAt(n.at).name}): ${n.text}`));
+  const db = D.groups.filter(g => S.db[g.id]);
+  if (db.length) out.push("Regler: " + db.map(g => `${g.id} ${S.db[g.id] > 0 ? "+" : ""}${S.db[g.id]}`).join(", "));
+  const ok = D.scenes.filter(s => S.ok[s.name]).map(s => s.name); if (ok.length) out.push("Passt: " + ok.join(", "));
+  if (out.length === 1) out.push("Noch nichts angemerkt.");
+  $("result").value = out.join("\n");
+}
+$("copy").addEventListener("click", () => {
+  $("result").select(); document.execCommand("copy"); navigator.clipboard?.writeText($("result").value).catch(() => {});          // the text stays marked: Ctrl+C works, too
+  $("copied").textContent = "Kopiert. Jetzt im Chat einfügen und abschicken.";
+});
+shows.forEach(f => f()); draw(); report(); tick();
+</script>
+</html>
