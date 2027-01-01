@@ -13,19 +13,19 @@
       {
         "episode": "033",
         "result": "wrong",
-        "final": false
+        "final": true
       }
     ]
   },
   {
     "id": "visible-chain",
     "claim": "A small thing that visibly sets a chain in motion keeps more people.",
-    "from": "018 and 024 were our best 3D films; 026 is a chain too and was only average.",
+    "from": "018 and 024 were our best 3D films; 026 is a chain too. It was called average after a few hours and held after a day.",
     "tests": [
       {
         "episode": "032",
         "result": "holds",
-        "final": false
+        "final": true
       }
     ]
   },
@@ -42,13 +42,13 @@
     "tests": [
       {
         "episode": "029",
-        "result": "wrong",
-        "final": false
+        "result": "open",
+        "final": true
       },
       {
         "episode": "030",
         "result": "wrong",
-        "final": false
+        "final": true
       }
     ]
   },
@@ -65,7 +65,7 @@
       {
         "episode": "030",
         "result": "wrong",
-        "final": false
+        "final": true
       }
     ]
   },
@@ -77,7 +77,7 @@
       {
         "episode": "035",
         "result": "wrong",
-        "final": false
+        "final": true
       }
     ]
   },
@@ -91,7 +91,13 @@
     "id": "calm-face",
     "claim": "A face that does not react while the danger grows keeps people waiting for the one thing that works.",
     "from": "The owner’s cucumber idea; the bored cat is what comments mention most. A guess.",
-    "tests": []
+    "tests": [
+      {
+        "episode": "037",
+        "result": "wrong",
+        "final": false
+      }
+    ]
   },
   {
     "id": "search",
@@ -127,6 +133,12 @@
     "id": "do-not-wake-her",
     "claim": "A huge sleeper carried by many tiny ones who must not wake her keeps people watching.",
     "from": "The ideas round of 2027-01-01. A guess.",
+    "tests": []
+  },
+  {
+    "id": "first-result-in-two-seconds",
+    "claim": "A first result is finished within two seconds and the next, bigger one is already in the picture: that keeps more people.",
+    "from": "Review of 2027-01-01: true for 018, 019, 024, 026 and 032, mostly not for the others. Seen afterwards. Written down before their numbers: 038, 042 and 043 do not do it and should end below 58 %; if two of them hold, this is wrong.",
     "tests": []
   }
 ]

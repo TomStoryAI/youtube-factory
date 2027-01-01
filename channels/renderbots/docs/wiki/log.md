@@ -8,7 +8,9 @@
 
 **Änderung** 035 und 008 sind auf YouTube privat, sie hielten die wenigsten Zuschauer. Gelöscht ist nichts.
 
-**Regel** Will der Mensch nicht gefragt werden, hält `npm run senses -- renderbots 042 --waive "…"` seine Worte fest. Die blinden Runden bleiben Pflicht.
+**Regel** Vor jeder Freigabe sieht jemand, der den Film nicht gebaut hat, jede Sekunde groß an (`npm run senses -- renderbots 042 --eyes bericht.json`). Die blinden Runden sperren nicht mehr: [Film-Pipeline](../../../../wiki/film-pipeline.md).
+
+**Fehler** 042 zurückgezogen, bevor es auf YouTube öffentlich war: Die Pfote verschwand im Ohr der Riesenkatze. Der Erbauer hatte den Bogen für sauber erklärt.
 
 ## 2026-12-31
 

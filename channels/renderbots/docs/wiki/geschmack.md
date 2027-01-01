@@ -14,7 +14,7 @@ sources:
     resource: repo:.claude/skills/viral-film/SKILL.md
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-31T13:40:00Z"
+  at: "2027-01-01T09:39:44Z"
 status: draft
 ---
 
@@ -33,6 +33,8 @@ Seine Worte stehen in `content/taste.json`. Sein Geschmack ist kein Beweis für 
 ## Bild
 
 - Dieselbe Katze in jeder Einstellung, aus unserem Modell. Kein Videomodell für sie.
+- **Auch am eigenen Körper:** In 042 verschwand die Pfote beim Landen im Ohr, „das is schlecht“. Arme und Pfoten deshalb gegen Ohren und Kopf messen, nicht nur gegen Dinge.
+- **Etwas Berühmtes darf umfallen** (042: die Freiheitsstatue), als einzelner Höhepunkt mit Grund, nicht als Kettenreaktion.
 - Kein Körper sieht gequetscht aus, keine Pfote steckt in einem Ding. Jede Berührung aus der Nähe ansehen und messen.
 - Das erste Bild zeigt Einsatz und Bewegung. Nie unter 20 Sekunden.
 - **Anfang groß und eindeutig:** In 037 wählte er unter drei Clips das T-Rex-Maul direkt hinter dem unbewegten Gesicht. Genau von oben sah man nur Köpfe und Rücken.

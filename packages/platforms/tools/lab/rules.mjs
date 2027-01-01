@@ -7,14 +7,20 @@ import { createHash } from 'node:crypto';
 /** A film passes its theory's test when this many percent stayed, and fails it below the second mark. */
 export const HOLDS = 62;
 export const WRONG = 58;
-/** The first reading is a hint, after a day it counts: rates still move by several points in the first hours. */
+/**
+ * The first reading is a hint, after a day it counts. In the first hours the rate reads too low: on 2027-01-01 the order of our
+ * films was right after hours, but almost all rose later, one from "wrong" to "holds". So an early "wrong" needs a lower mark.
+ */
+export const EARLY_WRONG = 50;
 export const EARLY_HOURS = 2;
 export const FINAL_HOURS = 24;
 
 export function judge(stayed, hours) {
   if (!Number.isFinite(stayed) || hours < EARLY_HOURS) return null;
-  const result = stayed >= HOLDS ? 'holds' : stayed <= WRONG ? 'wrong' : 'open';
-  return { result, final: hours >= FINAL_HOURS };
+  const final = hours >= FINAL_HOURS;
+  const result =
+    stayed >= HOLDS ? 'holds' : stayed <= (final ? WRONG : EARLY_WRONG) ? 'wrong' : 'open';
+  return { result, final };
 }
 
 /** Wrong twice: dead. Held three times and at most one miss per three: proven. Everything else stays a guess. */
@@ -61,13 +67,20 @@ export function pickFaults(sheet) {
     : [];
 }
 
-/** The bet names the theory it tests. A dead theory gets no more films. */
-export function betFaults(bet, theories) {
+/** So many points above our own average are hope; more needs a film of ours that already did it. */
+export const HOPE = 10;
+
+/** The bet names the theory it tests. A dead theory gets no more films. `usual`: how many percent stay on average with us. */
+export function betFaults(bet, theories, usual) {
   const bad = [];
   if (!bet?.fresh) bad.push('"fresh": what none of ours had');
   if (!(bet?.views24h > 0)) bad.push('"views24h": what counts as won');
   if (!(bet?.forecast >= 10 && bet.forecast <= 90))
     bad.push('"forecast": how many percent will stay? Written before the release, never changed');
+  else if (bet.forecast > usual + HOPE && !bet.like)
+    bad.push(
+      '"like": which film of ours with the same shape already held that many? Our forecasts were too high, "like our average" was closer',
+    );
   const theory = theories.find((t) => t.id === bet?.theory);
   if (!theory) bad.push(`"theory": one of ${theories.map((t) => t.id).join(', ')}`);
   else if (standing(theory) === 'dead')
@@ -75,20 +88,30 @@ export function betFaults(bet, theories) {
   return bad;
 }
 
-/** Below this link on films we know, the blind jury is asked again. */
+/** Below this link on films we know, a round of the blind jury means nothing at all. */
 export const WEAK = 0.35;
 
 /**
- * The jury has to rank the known films well enough, and the new opening above the bottom third of them. Not higher: it finds
- * losers, but its best third held no more people than its middle one (2026-12-30).
+ * Three questions about the first two seconds, answered from four pictures with the words covered. Our five best wordless films
+ * answer yes three times, the others mostly do not. Seen afterwards (2027-01-01), so it is a strong guess: "experiment" lets a
+ * film out of it. It replaces the blind jury, whose ranking had no link to who stayed on any film since 018.
  */
-export function openingFaults(jury, hash) {
+export const OPENING = {
+  moves: 'Does the cause move by 0.4 s?',
+  finished: 'Is a first result finished by 1.9 s?',
+  next: 'Is the next, bigger thing already in the picture?',
+};
+export function openingFaults(sheet, hash) {
   if (!hash) return ['no work/opening.mp4: the first two seconds, before the rest is built'];
-  if (jury?.opening !== hash) return ['the blind jury has not seen this opening'];
-  if (jury.link < WEAK) return ['the jury was too weak on the films we know: ask again'];
-  if (jury.beaten * 3 < jury.of)
-    return [`better than only ${jury.beaten} of ${jury.of} openings: change it or drop the idea`];
-  return [];
+  if (sheet?.opening !== hash) return ['nobody has looked at the four pictures of this opening'];
+  const open = Object.keys(OPENING).filter((k) => !/^(yes|no), \S/.test(sheet[k] ?? ''));
+  if (open.length)
+    return open.map((k) => `"${k}": "yes, …" or "no, …" and what you see. ${OPENING[k]}`);
+  const no = Object.keys(OPENING).filter((k) => sheet[k].startsWith('no'));
+  if (no.length < 2 || String(sheet.experiment ?? '').length >= 40) return [];
+  return [
+    `${no.join(' and ')}: no. Rebuild the opening, or say in "experiment" what this film tries instead`,
+  ];
 }
 
 /** [name of the fact, lowest, highest, hard?, why] */
@@ -136,11 +159,7 @@ export function filmFaults(facts, levers = []) {
 /** The name of one exact version of a film. The pipeline and the release must build it the same way. */
 export const filmHash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 
-/**
- * Rounds of the blind look-and-sound judge, and how far apart the owner's good and bad films must be in their mean. One round
- * jumps a lot (film 034: look 62, then 31), so all rounds are averaged; none is left out because it does not suit.
- */
-export const ROUNDS = 4;
+/** How far apart the owner's good and bad films must be before a round of the blind judge means anything. */
 export const TELLS = 10;
 const average = (list) => list.reduce((sum, v) => sum + v, 0) / list.length;
 /** Does the judge see (or hear) what the owner sees? */
@@ -158,40 +177,26 @@ export function grade(rows, name) {
   });
   return average(senses);
 }
-/** How far a film has to be on the way from what the owner threw out (0) to what he likes (1), in both senses. */
-export const PASS = 0.75;
+/** A fault this bad stops the film: everybody sees it. */
+export const SEEN_BY_ALL = 3;
+/**
+ * Look and sound of this very file. First the owner: what he calls bad does not go out, what he calls good does.
+ * Otherwise somebody who did not build the film has looked at every second in large pictures ("eyes"), and no grave fault is open.
+ * The blind rounds of Gemini used to decide here; over 34 rounds they did not tell the owner's good films from his bad ones,
+ * and nobody saw the paw that vanished in an ear (042). They stay as a note.
+ */
 export function sensesFaults(sheet, hash) {
-  if (!sheet || sheet.film !== hash) return ['nobody has judged look and sound of this version'];
-  // The owner has seen and heard this very version: his word beats every judge.
-  if (sheet.owner)
-    return ['look', 'sound']
-      .filter((sense) => sheet.owner[sense] !== 'good')
-      .map((sense) =>
-        sheet.owner[sense]
-          ? `${sense}: the owner does not like it. Rebuild it`
-          : `${sense}: the owner has not said anything about it yet. Ask him`,
-      );
-  if (sheet.rounds.length < ROUNDS)
-    return [`look and sound: ${sheet.rounds.length} of ${ROUNDS} rounds judged`];
-  const bad = [];
-  for (const sense of ['look', 'sound']) {
-    const of = (kind) => average(sheet.rounds.map((r) => average([r[sense][kind]].flat())));
-    const [mine, good, poor] = [of('film'), of('good'), of('bad')];
-    if (good - poor < TELLS) {
-      // He said in his own words that nobody has to wait for him. A judge who tells good from bad still stops the film.
-      if (sheet.waived?.said && sheet.waived.at) continue;
-      bad.push(
-        `${sense}: the judge does not see what the owner sees (${good.toFixed(0)} against ${poor.toFixed(0)}), the owner decides`,
-      );
-      continue;
-    }
-    const line = poor + PASS * (good - poor);
-    if (mine < line)
-      bad.push(
-        `${sense}: ${mine.toFixed(0)}, needed ${line.toFixed(0)}. Rebuild it; an opinion does not overrule this`,
-      );
-  }
-  return bad;
+  if (!sheet || sheet.film !== hash) return ['nobody has checked look and sound of this version'];
+  const said = (word) => ['look', 'sound'].filter((sense) => sheet.owner?.[sense] === word);
+  if (said('bad').length)
+    return said('bad').map((sense) => `${sense}: the owner does not like it. Rebuild it`);
+  if (said('good').length === 2) return [];
+  const { by, seconds, open } = sheet.eyes ?? {};
+  if (!by || !(seconds > 0) || !Array.isArray(open))
+    return ['nobody who did not build it has looked at every second of this version'];
+  return open
+    .filter((f) => !(Number.isFinite(f.bad) && f.bad < SEEN_BY_ALL))
+    .map((f) => `${f.second} s: ${f.what}. Rebuild it`);
 }
 
 /** What the council said and what was done with it. */

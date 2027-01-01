@@ -21,9 +21,15 @@ const number = (text) => (text === undefined ? null : Number(text.replace(',', '
 export function parseStay(page) {
   const text = page.replace(/\s*\n\s*/g, ' | ');
   const find = (pattern) => text.match(pattern)?.[1];
+  const stayed = number(
+    find(/([\d.,]+)\s*%\s*\| (?:Bis zum Ende angesehen|Stayed to watch|Viewed)/),
+  );
+  const engaged = number(find(/Engaged Views \| ([\d.,]+)/i)?.replace(/[.,]/g, ''));
   return {
-    stayed: number(find(/([\d.,]+)\s*%\s*\| (?:Bis zum Ende angesehen|Stayed to watch|Viewed)/)),
-    engaged: number(find(/Engaged Views \| ([\d.,]+)/i)?.replace(/[.,]/g, '')),
+    stayed,
+    engaged,
+    /** How many people YouTube has tried the film on, roughly: a small number with a good rate means it is still being tried. */
+    shown: stayed && engaged !== null ? Math.round((100 * engaged) / stayed) : null,
     watched: number(
       find(
         /([\d.,]+)\s*%\s*\| (?:Durchschnittliche Wiedergabedauer in Prozent|Average percentage)/,
@@ -96,10 +102,10 @@ async function main() {
     mkdirSync(dirname(STAY), { recursive: true });
     appendFileSync(STAY, known.map((r) => `${JSON.stringify(r)}\n`).join(''));
   }
-  console.log(' stayed  engaged  watched  film');
+  console.log(' stayed    shown  engaged  watched  film');
   for (const r of rows)
     console.log(
-      `${`${r.stayed ?? '-'}%`.padStart(7)} ${String(r.engaged ?? '-').padStart(8)} ${`${r.watched ?? '-'}%`.padStart(8)}  ${r.episode}`,
+      `${`${r.stayed ?? '-'}%`.padStart(7)} ${String(r.shown ?? '-').padStart(8)} ${String(r.engaged ?? '-').padStart(8)} ${`${r.watched ?? '-'}%`.padStart(8)}  ${r.episode}`,
     );
 }
 

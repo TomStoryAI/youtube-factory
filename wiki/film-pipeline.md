@@ -12,7 +12,7 @@ sources:
     resource: repo:packages/platforms/tools/lab/rules.mjs
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T09:14:44Z"
+  at: "2027-01-01T09:48:25Z"
 status: draft
 ---
 
@@ -28,7 +28,8 @@ jedem Film einen sauberen Test.
 
 - **Liste:** `channels/<kanal>/content/theories.json`. Jede Wette nennt genau eine davon (`theory`).
 - **Marken, vorher fest:** Mindestens 62 % bleiben: hält. Höchstens 58 %: falsch. Dazwischen offen.
-- **Zwei Stunden sind ein Hinweis, 24 Stunden das Urteil.** Die Quote von Folge 026 wanderte zwischen der neunten Stunde und dem nächsten Morgen um mehrere Punkte.
+- **Zwei Stunden sind ein Hinweis, 24 Stunden das Urteil.** Die frühe Quote ordnet die Filme schon richtig, liest sich aber zu niedrig: Fast alle stiegen später, 026 von „falsch“ auf „hält“.
+  Vor 24 Stunden heißt ein Film darum erst ab 50 % abwärts „falsch“, und kein Film wird wegen schwacher Zahlen am ersten Tag heruntergenommen.
 - **Zweimal falsch: tot**, die Pipeline nimmt keine Wette mehr darauf an. **Dreimal gehalten: belegt.** Alles andere bleibt Vermutung.
 
 ## Werden wir besser?
@@ -41,7 +42,21 @@ Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und
 - **Messen:** Unsere Filme streuen so stark, dass man für eine einzelne Eigenschaft rund 25 Filme mit und 25 ohne braucht. „Katze hilft“ oder „Ton hilft“ ist aus 18 Filmen nicht zu lesen.
   Aus den Messwerten von `lab` vorhergesagt, lagen wir sogar weiter daneben als mit dem Durchschnitt.
 
-**Die blinde Jury** (`npm run jury -- renderbots 034` oder `--file anfang.mp4`): Gemini sieht zwei Sekunden aus allen Filmen, nur mit Buchstaben, neu gemischt, und schätzt, wie viele bleiben.
+## Was am 1. Januar 2027 geprüft und geändert wurde
+
+Ein unabhängiger Prüfer hat alle Filme, Runden und Vorhersagen nachgerechnet.
+
+- **Bleiben entscheidet über Aufrufe**, auch ohne unseren stärksten Film. Uhrzeit, Abstand, Titel und Länge zeigen nichts, weder bei uns noch bei 1.397 fremden Shorts.
+- **Die Jury und der blinde Richter sperren nicht mehr.** Bei den Filmen ab 018 hatte die Jury keine Verbindung zur Bleibequote; sie hatte nur gelernt, alte flache Filme von 3D zu trennen.
+  Der Richter unterschied über 34 Runden nicht, was der Mensch mag und was nicht. Beide bleiben als Notiz.
+- **Statt der Jury: drei Fragen an die ersten zwei Sekunden.** Bewegt sich die Ursache bis 0,4 s? Ist ein erstes Ergebnis bis 1,9 s fertig? Ist das nächste, größere Ding schon im Bild?
+  Unsere fünf besten Filme ohne Worte sagen dreimal ja. Das ist im Nachhinein gesehen: Theorie `first-result-in-two-seconds`.
+- **Statt des Richters: fremde Augen.** Jemand, der den Film nicht gebaut hat, sieht jede Sekunde groß an. Anlass war die Pfote, die in 042 im Ohr verschwand.
+- **Vorhersagen starten beim eigenen Durchschnitt.** Wer mehr als 10 Punkte darüber tippt, nennt einen Film von uns, der das mit derselben Form schon geschafft hat.
+- **Fürs Partnerprogramm zählen nur „engaged views“**, rund die Hälfte der öffentlichen Zahl. `npm run boss` rechnet jetzt damit.
+- **Wie viele Filme ein Beweis braucht:** 20 Punkte Unterschied 9 mit und 9 ohne, 10 Punkte 34 und 34.
+
+**Die blinde Jury, jetzt nur noch eine Notiz** (`npm run jury -- renderbots 034` oder `--file anfang.mp4`): Gemini sieht zwei Sekunden aus allen Filmen, nur mit Buchstaben, neu gemischt, und schätzt, wie viele bleiben.
 
 - Zwei Läufe über 18 Filme mit bekannter Quote: Rangverbindung 0,59 und 0,50, durch Zufall in höchstens 2 von 100 Fällen. Das ist das Einzige, was bisher besser war als Raten.
 - **Sie findet Verlierer, keine Gewinner.** Ihr unteres Drittel hielt klar weniger Leute, oberes und mittleres Drittel gleich viele. Darum sperrt die Pipeline nur das untere Drittel, und zwar
@@ -53,7 +68,7 @@ Frage des Menschen vom 30.12.2026. Ehrliche Antwort: **Nichts garantiert es, und
 - Gemini lehnt manchmal ohne Zahl ab („I'm having a hard time“). Das sagt nichts über den Film; `jury` fragt bis zu dreimal.
 
 **Der blinde Richter für Aussehen und Ton** (`npm run senses -- renderbots 034`), nach dem Fehler mit Folge 034 (30.12.2026): Der Film ging mit hässlicher Quetschung und kratzigem Ton
-hinaus und musste nach zwei Stunden wieder herunter. Gemini hatte den Fehler zweimal genannt, der Manager hatte ihn mit einem Rechentest widerlegt. Darum ist das jetzt eine Sperre.
+hinaus und musste nach zwei Stunden wieder herunter. Gemini hatte den Fehler zweimal genannt, der Manager hatte ihn mit einem Rechentest widerlegt. Die Sperre hält seit dem 1. Januar 2027 ein Mensch oder ein fremder Prüfer, nicht mehr der Richter.
 
 - Der Richter sieht von jedem Film die drei schnellsten Momente **in dreifacher Zeitlupe** und dann sechs Sekunden mit Ton, nur mit Buchstaben. Im Standbild sah alles gut aus, in Bewegung nicht.
 - Dabei sind Filme, über die der Mensch selbst geurteilt hat (`content/taste.json`). Erkennt der Richter dessen gute und schlechte über vier Runden im Mittel nicht, entscheidet der Mensch.

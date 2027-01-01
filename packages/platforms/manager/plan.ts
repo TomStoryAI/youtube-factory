@@ -39,7 +39,7 @@ export interface ChannelReport {
   title: string;
   slug: string | null;
   subscribers: number;
-  /** Public counters of the last 90 days. YouTube counts only "qualified" views, which can be fewer. */
+  /** Engaged views of the last 90 days: only these count for the Partner Program. Films without that share yet count in full. */
   shortsViews: number;
   /** Watch hours of long videos of the last year, as far as YouTube Analytics has them. */
   watchHours: number;
@@ -82,7 +82,7 @@ export function report(
   const shorts = open.filter((v) => v.durationSec <= SHORT_SECONDS);
   const shortsViews = shorts
     .filter((v) => age(v) <= 90 * DAY)
-    .reduce((sum, v) => sum + v.liveViews, 0);
+    .reduce((sum, v) => sum + Math.round((v.liveViews * (v.engagedShare ?? 100)) / 100), 0);
   const watchHours =
     open
       .filter((v) => v.durationSec > SHORT_SECONDS && age(v) <= 365 * DAY)

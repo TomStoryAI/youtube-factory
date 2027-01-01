@@ -12,7 +12,7 @@ sources:
     resource: repo:packages/platforms/tools/lab/jury.mjs
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2026-12-30T13:05:00Z"
+  at: "2027-01-01T09:48:25Z"
 status: draft
 ---
 
@@ -28,14 +28,14 @@ P(100.000)    = P(22.000) · g              g = 0,10 unter 1.000 Abos, 0,33 dar�
 P(mind. ein Treffer in n Filmen) = 1 − (1 − P(100.000))^n
 ```
 
-**Ziel: E von mindestens 1,0.** Dort liegt das erste Tor (22.000) nach der Linie bei etwa 50 %. Zum Beispiel bleiben 75 % und sehen im Mittel 135 %. Kein Film von uns war
-bisher dort. Jedes Zehntel mehr bringt rund die Hälfte mehr Aufrufe.
+**Ziel: E von mindestens 1,0.** Dort liegt das erste Tor (22.000) nach der Linie bei etwa 50 %. Zum Beispiel bleiben 75 % und sehen im Mittel 135 %. Folge 032 ging
+mit weniger weit über 100.000: Die Linie ordnet Filme, sie verspricht keine Zahl. Jedes Zehntel mehr bringt rund die Hälfte mehr Aufrufe.
 
 ## Aussehen und Ton
 
 Sie zählen auf zwei Arten (Mensch, 30.12.2026: Bild und Ton gehören in die Rechnung, ob ein Film groß wird):
 
-- **Sperre:** Ohne bestandenen Blindtest gelten die Chancen nicht, und der Film geht nicht hinaus ([Film-Pipeline](/film-pipeline.md)). `npm run formula -- renderbots --film 034` zeigt beides zusammen.
+- **Sperre:** Ohne den Blick fremder Augen auf jede Sekunde gelten die Chancen nicht, und der Film geht nicht hinaus ([Film-Pipeline](/film-pipeline.md)). `npm run formula -- renderbots --film 034` zeigt beides zusammen.
 - **Gewicht:** Die Note verschiebt die Vorhersage erst, wenn sie ungesehene Filme besser vorhersagt als der Durchschnitt. Der Befehl prüft das jedes Mal neu. Stand 30.12.2026: noch kein Gewicht.
   Unser stärkster Film liegt in der Note nur im oberen Drittel. Gutes Handwerk allein macht also keinen Treffer, schlechtes verdirbt ihn.
 

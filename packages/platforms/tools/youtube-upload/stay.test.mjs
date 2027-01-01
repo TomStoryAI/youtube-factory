@@ -6,14 +6,15 @@ import { parseStay, released } from './stay.mjs';
 
 test('the German engagement page gives stay rate, engaged views and watch time', () => {
   const page =
-    'Engaged Views\n19.450\n0:24\nDurchschnittliche Wiedergabedauer\n117\u00a0%\nDurchschnittliche Wiedergabedauer in Prozent\nZuschauerinteraktionen\n67,7\u00a0%\nBis zum Ende angesehen\n32,3\u00a0%\nWeggewischt';
-  expect(parseStay(page)).toEqual({ stayed: 67.7, engaged: 19450, watched: 117 });
+    'Engaged Views\n12.000\n0:24\nDurchschnittliche Wiedergabedauer\n90\u00a0%\nDurchschnittliche Wiedergabedauer in Prozent\nZuschauerinteraktionen\n60,0\u00a0%\nBis zum Ende angesehen\n40,0\u00a0%\nWeggewischt';
+  expect(parseStay(page)).toEqual({ stayed: 60, engaged: 12000, shown: 20000, watched: 90 });
 });
 
 test('what Studio does not know yet is null, never zero', () => {
   expect(parseStay('Die Daten sind noch nicht bereit')).toEqual({
     stayed: null,
     engaged: null,
+    shown: null,
     watched: null,
   });
 });

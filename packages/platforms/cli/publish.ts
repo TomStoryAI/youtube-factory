@@ -9,7 +9,7 @@
  *   npm run episode:release -- --playlists  creates and fills the "playlists" of channel.json
  * A film needs work/bet.json with "fresh", and other ingredients than the channel's last three films.
  * With "covers": true in channel.json a film without work/thumbnail.jpg does not go out.
- * On a channel with content/taste.json the blind judge must have passed look and sound of this very file (npm run senses).
+ * On a channel with content/taste.json somebody who did not build it must have looked at this very file (npm run senses).
  * A film shorter than "minSeconds" of channel.json does not go out.
  * --check stops before anything is sent. --second allows a second film within 20 hours.
  * The owner connects a channel once: npm run youtube:auth -w @youtube-factory/platforms -- <slug>

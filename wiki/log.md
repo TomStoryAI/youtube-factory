@@ -1,5 +1,9 @@
 # Log
 
+## 2027-01-01
+
+**Änderung** [Film-Pipeline](/film-pipeline.md): Jury und blinder Richter sperren nicht mehr, dafür drei Fragen an die ersten zwei Sekunden und fremde Augen auf jede Sekunde; frühe Messungen urteilen milder.
+
 ## 2026-12-31
 
 **Widerlegt** [Release auf drei Plattformen](/multi-platform-release.md): 720p auf Instagram liegt nicht an der Dateigröße, sondern wahrscheinlich an den Aufrufen des Kontos.

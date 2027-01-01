@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * Look and sound, judged blind before a film goes out.
- *   npm run senses -- renderbots 034      one round about a finished film; the pipeline does it with every film
+ * Look and sound of a film before it goes out.
+ *   npm run senses -- renderbots 034 --eyes report.json   what somebody saw who did not build it: { "by", "seconds", "open": [{ "second", "what", "bad" }], "fixed": [] }
+ *   npm run senses -- renderbots 034      one blind round of Gemini, as a note; it decides nothing
  *   npm run senses -- renderbots 034 --look good --sound bad --said "…"   what the owner himself said about this version
- *   npm run senses -- renderbots 034 --waive "…"   the owner does not want to be asked: his own words, no verdict of his
  *   npm run senses -- renderbots --all    one round about all our films, to see what look and sound are worth
  *
  * The judge gets letters only: of every film the three fastest moments close to three times slower, then six seconds with sound.
  * Slowly, because a body that is slammed through a hole looks fine in a still and in a formula, and terrible in motion.
  * Among them are films the owner has judged himself (content/taste.json). A judge who does not tell
- * his good ones from his bad ones over four rounds has no say. Film 034 went out although Gemini had named its fault twice; that is why this is a gate.
+ * his good ones from his bad ones has no say, and over 34 rounds he did not (2027-01-01). Film 034 went out although Gemini had named its fault twice, film 042
+ * with a paw that vanished in an ear: that is why somebody has to look at every second, and why this is a gate.
  * Plain measurements (share of noise, sudden jumps) were tried first on 26 films and did not tell good from bad.
  */
 import { spawnSync } from 'node:child_process';
@@ -207,20 +208,21 @@ function owner(channel, id, { look, sound, said }) {
   console.log(sensesFaults(sheet, hash).join('\n') || 'PASSED: the owner likes it');
 }
 
-/** He waived his verdict. That is no verdict: nothing goes into taste.json, and the rounds of the judge are still needed. */
-function waive(channel, id, said) {
+/** What the eyes saw in this very file. Grave faults that are still open stop the film. */
+function eyes(channel, id, report) {
   const dir = join(ROOT, 'channels', channel, 'episodes');
   const name = readdirSync(dir).find((n) => n.startsWith(`${id}-`));
   if (!name) throw new Error('no such episode');
+  const { by, seconds, open, fixed = [] } = JSON.parse(readFileSync(report, 'utf8'));
   const hash = hashOf(join(dir, name, 'final.mp4'));
   const file = join(dir, name, 'work', 'senses.json');
   const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   const sheet = {
     ...(old.film === hash ? old : { film: hash, rounds: [] }),
-    waived: { said, at: new Date().toISOString() },
+    eyes: { at: new Date().toISOString(), by, seconds, open, fixed },
   };
   writeFileSync(file, `${JSON.stringify(sheet, null, 2)}\n`);
-  console.log(sensesFaults(sheet, hash).join('\n') || 'PASSED: the owner waived his verdict');
+  console.log(sensesFaults(sheet, hash).join('\n') || 'PASSED: no grave fault is open');
 }
 
 function main() {
@@ -231,7 +233,7 @@ function main() {
       look: { type: 'string' },
       sound: { type: 'string' },
       said: { type: 'string' },
-      waive: { type: 'string' },
+      eyes: { type: 'string' },
     },
   });
   const [channel = '', episode = ''] = positionals;
@@ -239,7 +241,7 @@ function main() {
   if (!/^[a-z0-9-]+$/.test(channel) || !(id === '--all' || /^\d{3}$/.test(id)))
     throw new Error('usage: npm run senses -- <channel> <episode>|--all');
   if (values.look || values.sound) return owner(channel, id, values);
-  if (values.waive) return waive(channel, id, values.waive);
+  if (values.eyes) return eyes(channel, id, values.eyes);
   const dir = join(ROOT, 'channels', channel, 'episodes');
   const known = taste(channel);
   for (const kind of ['good', 'bad'])
@@ -292,8 +294,9 @@ function main() {
   console.log(`worst: ${mine.fault}`);
   const sheet = { ...(old.film === hash ? old : {}), film: hash, rounds: [...rounds, entry] };
   writeFileSync(file, `${JSON.stringify(sheet, null, 2)}\n`);
-  const faults = sensesFaults(sheet, hash);
-  console.log(faults.length ? faults.join('\n') : `PASSED after ${sheet.rounds.length} rounds`);
+  console.log(
+    `noted, ${sheet.rounds.length} rounds. This decides nothing; the eyes and the owner do.`,
+  );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

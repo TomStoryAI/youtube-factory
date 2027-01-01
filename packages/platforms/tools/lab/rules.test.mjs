@@ -33,6 +33,9 @@ describe('theories', () => {
   it('are judged by marks that were fixed before', () => {
     expect(judge(62, 3)).toEqual({ result: 'holds', final: false });
     expect(judge(58, 30)).toEqual({ result: 'wrong', final: true });
+    // In the first hours the rate reads too low: a film below the final mark can still end as "holds".
+    expect(judge(55, 6)).toEqual({ result: 'open', final: false });
+    expect(judge(50, 6)).toEqual({ result: 'wrong', final: false });
     expect(judge(60, 30).result).toBe('open');
     expect(judge(70, 1)).toBeNull();
     expect(judge(null, 30)).toBeNull();
@@ -72,6 +75,12 @@ describe('gates', () => {
     expect(betFaults({ ...bet, forecast: undefined }, [t('holds')])[0]).toMatch('forecast');
     expect(betFaults(bet, [t('holds')])).toEqual([]);
     expect(betFaults(bet, [t('wrong', 'wrong')])[0]).toMatch('wrong twice');
+  });
+  it('want an example for a forecast far above our average', () => {
+    const bet = { fresh: 'a', views24h: 5000, theory: 'x', forecast: 60 };
+    expect(betFaults(bet, [t('holds')], 50)).toEqual([]);
+    expect(betFaults({ ...bet, forecast: 61 }, [t('holds')], 50)[0]).toMatch('"like"');
+    expect(betFaults({ ...bet, forecast: 61, like: '018' }, [t('holds')], 50)).toEqual([]);
   });
   it('stop a short, loud or silent film, and only warn about hints', () => {
     const good = {
@@ -127,56 +136,53 @@ describe('the lab', () => {
 });
 
 describe('the opening before the film', () => {
-  const jury = { opening: 'h', beaten: 6, of: 18, link: 0.5 };
-  it('goes on only with an opening above our bottom third', () => {
-    expect(openingFaults(jury, 'h')).toEqual([]);
-    expect(openingFaults({ ...jury, beaten: 5 }, 'h')[0]).toMatch('5 of 18');
+  const sheet = {
+    opening: 'h',
+    moves: 'yes, it tips',
+    finished: 'yes, it lies',
+    next: 'no, empty',
+  };
+  it('goes on with at most one no, or as a named experiment', () => {
+    expect(openingFaults(sheet, 'h')).toEqual([]);
+    const weak = { ...sheet, finished: 'no, it still stands' };
+    expect(openingFaults(weak, 'h')[0]).toMatch('finished and next: no. Rebuild');
+    expect(openingFaults({ ...weak, experiment: 'because' }, 'h')).toHaveLength(1);
+    expect(openingFaults({ ...weak, experiment: 'x'.repeat(40) }, 'h')).toEqual([]);
   });
-  it('does not trust a weak jury, another version or a missing opening', () => {
-    expect(openingFaults({ ...jury, link: 0.2 }, 'h')[0]).toMatch('too weak');
-    expect(openingFaults(jury, 'other')[0]).toMatch('not seen');
+  it('wants to hear what was seen, in this very opening', () => {
+    expect(openingFaults({ ...sheet, moves: 'yes' }, 'h')[0]).toMatch('"moves"');
+    expect(openingFaults(sheet, 'other')[0]).toMatch('nobody has looked');
     expect(openingFaults(undefined, undefined)[0]).toMatch('no work/opening.mp4');
   });
 });
 
 describe('look and sound', () => {
-  const round = (film, good = 80) => {
-    const one = { film, good: [good], bad: [30] };
-    return { look: one, sound: one, fault: 'f' };
-  };
-  it('have to be judged for this very film, in four rounds', () => {
+  const eyes = (open) => ({ film: 'a', rounds: [], eyes: { by: 'checker', seconds: 21, open } });
+  it('need somebody who did not build the film, for this very file', () => {
     expect(sensesFaults(undefined, 'a')).toHaveLength(1);
-    expect(sensesFaults({ film: 'b', rounds: [90, 90, 90, 90].map((x) => round(x)) }, 'a')).toEqual(
-      ['nobody has judged look and sound of this version'],
-    );
-    expect(sensesFaults({ film: 'a', rounds: [round(90), round(90)] }, 'a')[0]).toMatch('2 of 4');
-    expect(sensesFaults({ film: 'a', rounds: [90, 50, 90, 70].map((x) => round(x)) }, 'a')).toEqual(
-      [],
-    );
-  });
-  it('stop a film that is not close to what the owner likes', () => {
-    const faults = sensesFaults({ film: 'a', rounds: [50, 52, 50, 52].map((x) => round(x)) }, 'a');
-    expect(faults[0]).toMatch('look: 51, needed 68. Rebuild');
-  });
-  it('obey the owner, whatever the judge says', () => {
-    const said = (look) => ({ film: 'a', owner: { look, sound: 'good' }, rounds: [] });
-    expect(sensesFaults(said('good'), 'a')).toEqual([]);
-    expect(sensesFaults(said('bad'), 'a')[0]).toMatch('look: the owner does not like it. Rebuild');
-    expect(sensesFaults(said('good'), 'b')).toHaveLength(1);
-  });
-  it('leave it to the owner when the judge is blind for his taste', () => {
-    const faults = sensesFaults(
-      { film: 'a', rounds: [90, 90, 90, 90].map((x) => round(x, 33)) },
-      'a',
-    );
-    expect(faults[0]).toMatch('the owner decides');
-  });
-  it('do not wait for him when he waived it, but still obey a judge who sees what he sees', () => {
+    expect(sensesFaults(eyes([]), 'b')).toHaveLength(1);
+    expect(sensesFaults(eyes([]), 'a')).toEqual([]);
+    expect(sensesFaults(eyes(undefined), 'a')[0]).toMatch('did not build it');
     const waived = { said: 'do not wait for me', at: '2027-01-01' };
-    const four = (x, good) => [x, x, x, x].map((n) => round(n, good));
-    expect(sensesFaults({ film: 'a', waived, rounds: four(50, 33) }, 'a')).toEqual([]);
-    expect(sensesFaults({ film: 'a', waived, rounds: four(50) }, 'a')[0]).toMatch('Rebuild');
-    expect(sensesFaults({ film: 'a', waived, rounds: [round(90, 33)] }, 'a')[0]).toMatch('1 of 4');
+    expect(sensesFaults({ film: 'a', rounds: [], waived }, 'a')).toHaveLength(1);
+  });
+  it('stop a film with a grave open fault, and let small ones pass', () => {
+    const paw = { second: 14, what: 'the paw goes through the ear', bad: 3 };
+    expect(sensesFaults(eyes([paw, { ...paw, bad: 1 }]), 'a')).toEqual([
+      '14 s: the paw goes through the ear. Rebuild it',
+    ]);
+    expect(sensesFaults(eyes([{ ...paw, bad: 2 }]), 'a')).toEqual([]);
+    // A fault nobody has weighed counts as grave.
+    for (const bad of [undefined, null, ''])
+      expect(sensesFaults(eyes([{ ...paw, bad }]), 'a')).toHaveLength(1);
+  });
+  it('obey the owner, whatever the eyes say', () => {
+    const said = (look, sound) => ({ ...eyes([]), owner: { look, sound } });
+    expect(sensesFaults(said('bad', 'good'), 'a')[0]).toMatch('look: the owner does not like it');
+    expect(sensesFaults(said('good', 'good'), 'b')).toHaveLength(1);
+    expect(sensesFaults({ ...said('good', 'good'), eyes: undefined }, 'a')).toEqual([]);
+    // What he did not mention stays open, and the eyes are needed.
+    expect(sensesFaults({ ...said('good'), eyes: undefined }, 'a')).toHaveLength(1);
   });
   it('count only when the judge sees what the owner sees', () => {
     const rows = (good, bad) => [

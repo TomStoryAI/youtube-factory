@@ -22,10 +22,10 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 | idea | you | `ideas.json`: ten ideas with ten mechanisms, each with first second, `stake` in the first picture and surprise |
 | pick | council, then you | both advisers attacked them; `pick` and `why` are written |
 | bet | you | `bet.json`: `idea`, `levers`, `fresh`, `views24h`, `theory` (an id from `content/theories.json`), `forecast` (percent that will stay) |
-| opening | you, then the blind jury | `work/opening.mp4`, two seconds with sound, is not in the bottom third of our openings |
+| opening | you | `work/opening.mp4`, two seconds with sound. The machine lays four pictures side by side; `opening.json` answers three questions: does the cause move by 0.4 s, is a first result finished by 1.9 s, is the next bigger thing in the picture? Two times no: rebuild, or name the `experiment` |
 | build | you | test-first in `tools/<film>/`; the result is `final.mp4` |
 | check | machine | size, length, loudness, treble, loop, first second; hard limits stop, hints warn |
-| senses | machine | the blind judge of look and sound, mean of four rounds: close enough to films the owner likes (`content/taste.json`) |
+| senses | a subagent that did not build it | every second seen in large pictures, no grave fault (3) open: `npm run senses -- <channel> <episode> --eyes report.json`. The owner's word beats it |
 | council | council, then you | they saw this very file; `taken` and `rejected` with reasons are in `council.json` |
 | cover | machine | `thumbnail.jpg` from `cover.json`; look at it |
 | release | machine | public on YouTube (`upload.json`, `upload.md`); a second film within 20 hours needs `--second` and the owner's order |
@@ -34,7 +34,7 @@ Start a film by making `channels/renderbots/episodes/<next number>-<short-title>
 
 ## What the machine cannot do
 
-- **See.** Before `check`, look at a contact sheet of the whole film, and at every contact (squeeze, hit, grip) picture by picture. Measure collisions in the film's own test, but never use the test to argue away what somebody sees.
+- **See.** Before the 4K render, a subagent that did not build the film looks at all of it: sheets of every second, then every contact, limb, ear, nose, letter and shadow enlarged. It lists second, fault, weight 1 to 3 and the smallest fix. On 2027-01-01 it found in three films what their builders had called clean. Measure collisions in the film's own test, but never use the test to argue away what somebody sees.
 - **Compare first pictures.** `learn` prints a sheet with the first second of every film, best one left. Look at it before you write ideas.
 - **Promise.** No stage makes a film go viral. The pipeline makes every film a clean test, so that the next one is better.
 - **Judge late.** Marks are fixed in `packages/platforms/tools/lab/rules.mjs` before any film goes out. Never move them for a film.

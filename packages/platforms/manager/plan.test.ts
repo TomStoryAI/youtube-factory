@@ -60,6 +60,10 @@ describe('report', () => {
     expect(r.shortsViews).toBe(1000);
     expect(r.watchHours).toBe(10);
   });
+  it('counts only engaged views, and all of them while the share is unknown', () => {
+    const r = report(channel([video(48, 1000, { engagedShare: 50 }), video(48, 100)]), NOW);
+    expect(r.shortsViews).toBe(600);
+  });
   it('measures progress by the weakest need', () => {
     const r = report(channel([video(48, 5_000_000)], 100), NOW);
     expect(r.progress).toBeCloseTo(0.1);

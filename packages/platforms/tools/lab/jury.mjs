@@ -189,7 +189,7 @@ function main() {
     console.log(
       `The jury on ${rows.length - fresh.length} films we know: link ${link.toFixed(2)}, luck does that in ${(100 * luck).toFixed(1)} of 100 cases, off by ${miss.toFixed(0)} points.`,
     );
-    if (link < WEAK) console.log('TOO WEAK today: do not decide by it.');
+    if (link < WEAK) console.log('TOO WEAK today: it means nothing.');
     for (const a of answers) {
       const beaten = rows.filter((r) => Number.isFinite(r.stayed) && r.said < a.said).length;
       console.log(
