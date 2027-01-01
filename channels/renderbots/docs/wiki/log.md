@@ -12,6 +12,8 @@
 
 **Fehler** 042 zurückgezogen, bevor es auf YouTube öffentlich war: Die Pfote verschwand im Ohr der Riesenkatze. Der Erbauer hatte den Bogen für sauber erklärt.
 
+**Umbau** 042 bis 044 nach der unabhängigen Prüfung: in 042 fällt jetzt die Freiheitsstatue um, in 044 hat die Katze einen Mund, in 043 trägt der Schwanz jeden Stein.
+
 ## 2026-12-31
 
 **Neu** Folge 041 [Wenn diese Katze einschläft, sinken alle](/deep.md): der Film ist ein Kreis, die Jury hat den Anfang gewählt.

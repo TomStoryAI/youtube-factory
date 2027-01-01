@@ -21,4 +21,8 @@ Folge 044, gebaut mit `node tools/heist/make.mjs`. Sie prüft die Theorie `do-no
 - **Hundert Tiere, ein Körper:** Die Mäuse erstarren, schwitzen, schauen und drehen gemeinsam. So liest man die Menge als eine Figur.
 - **Das Opfer ist der Fahrer.** Mit geschlossenen Augen tippt die Katze die vorderste Maus an und zeigt zum Fisch.
 - **Der Kreis schließt sich an der Haustür:** Nach dem Essen lässt sie sich wieder hinaustragen, das letzte Bild ist das erste.
+- **Ein Ergebnis nach einer Sekunde:** Die vorderste Maus stolpert, das Auge geht auf, sie stellt sich tot. Der Schnitt kommt, solange das Auge noch offen ist, sonst ist die
+  Spannung weg.
+- **Wer frisst, braucht einen Mund.** Ohne ihn fuhr der Fisch durch das Fell. Der Mund ist nur während des Bissens da, sonst bleibt das Gesicht, wie es ist.
+- **Die Nase sitzt im Fell, nicht davor** (`seatNose` in `tools/heist/groom.js`). Von vorn fällt eine schwebende Nase nicht auf, von der Seite sofort.
 - **Zusammenstöße alle 0,1 Sekunden gemessen**, mit einer absichtlich versenkten Katze als Gegenprobe.

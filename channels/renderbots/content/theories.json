@@ -138,7 +138,7 @@
   {
     "id": "first-result-in-two-seconds",
     "claim": "A first result is finished within two seconds and the next, bigger one is already in the picture: that keeps more people.",
-    "from": "Review of 2027-01-01: true for 018, 019, 024, 026 and 032, mostly not for the others. Seen afterwards. Written down before their numbers: 038, 042 and 043 do not do it and should end below 58 %; if two of them hold, this is wrong.",
+    "from": "Review of 2027-01-01: true for 018, 019, 024, 026 and 032, mostly not for the others. Seen afterwards. Written down before their numbers: 038 does not do it and should end below 58 %. 042, 043 and 044 were rebuilt before their release so that they do it and should hold 62 %; if two of these three stay below 58 %, this is wrong.",
     "tests": []
   }
 ]
