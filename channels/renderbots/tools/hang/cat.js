@@ -4,7 +4,7 @@ import { furry } from '/domino/cat.js';
 import { groom } from '/kit/groom.js';
 import { clamp, v } from '/kit/studio.js';
 import { sleeper } from '/nap/cat.js';
-import { limb, NECK, pads, arm as thickness } from './body.mjs';
+import { bowed, isFree, limb, NECK, neckOf, pads, sleeve, arm as thickness } from './body.mjs';
 import { DROP } from './model.mjs';
 
 const NOSE = 'e8707a';
@@ -103,29 +103,33 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
     return o;
   };
   const arms = [-1, 1].map((side) => {
-    const sleeve = tailOf(
-      limb(HOLD, side).points,
-      // It ends inside her, round and closed.
-      (u) => thickness(u) * Math.sqrt(Math.min(1, (1.0001 - u) * 9)),
-      // Plain, with two soft stripes near the shoulder: nobody may take it for a tail.
-      (u) =>
-        base
-          .clone()
-          .lerp(
-            stripe,
-            0.45 * Math.max(...[0.66, 0.82].map((x) => Math.exp(-(((u - x) / 0.028) ** 2)))),
-          )
-          .lerp(white, near(0.17, 0.12, u)),
-      {
-        long: size(90),
-        around: size(24),
-        hair: 0.02 / fine,
-        dense: 240 * fine,
-        layers: rough ? 7 : 16,
-        root: 0.7,
-      },
-    );
-    all.add(sleeve.skin);
+    // Two sleeves, and only one of them is there: the long one up behind her head, and the short one of a free arm.
+    const sewn = (shares, thick, white_, marks, long) =>
+      tailOf(
+        limb(shares, side).points,
+        // It ends inside her, round and closed.
+        (u) => thick(u) * Math.sqrt(Math.min(1, (1.0001 - u) * 9)),
+        // Plain, with two soft stripes near the shoulder: nobody may take it for a tail.
+        (u) =>
+          base
+            .clone()
+            .lerp(
+              stripe,
+              0.45 * Math.max(...marks.map((x) => Math.exp(-(((u - x) / (0.2 * white_)) ** 2)))),
+            )
+            .lerp(white, near(1.17 * white_, 0.83 * white_, u)),
+        {
+          long: size(long),
+          around: size(24),
+          hair: 0.02 / fine,
+          dense: 240 * fine,
+          layers: rough ? 7 : 16,
+          root: 0.7,
+        },
+      );
+    const up = sewn(HOLD, thickness, 0.145, [0.66, 0.82], 90);
+    const free = sewn({ wide: 1 }, sleeve, 0.29, [0.6, 0.78], 60);
+    all.add(up.skin, free.skin);
     const paw = new THREE.Group();
     all.add(paw);
     const parts = pads(side).map(({ size: s }, i) => {
@@ -143,10 +147,13 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
     });
     return {
       paw,
-      skin: sleeve.skin,
-      pose(shares, open) {
-        const { points, turn } = limb(shares, side);
-        sleeve.lay(points);
+      skins: [up.skin, free.skin],
+      pose(shares, open, stance) {
+        const { points, turn } = limb(shares, side, stance);
+        const does = isFree(shares);
+        up.skin.visible = !does;
+        free.skin.visible = does;
+        (does ? free : up).lay(points);
         paw.position.copy(points[0]);
         paw.rotation.set(...turn);
         for (const [i, { at, size: s, tilt }] of pads(side, open).entries()) {
@@ -257,6 +264,7 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
   const bent = HANGS.map((p) => p.clone());
   /**
    * lid: 0 wide open, 1 shut. head: [turn, nod, tilt]. kick: what each leg does, 1 pulled up. swish: how far the tail swings.
+   * stance: { bow } how far she leans to the right, over her right foot, and lift: how far the other one is off the street.
    * up: 0 the tail hangs, 1 it stands up beside her. arms, open: what each arm does and how far its toes are spread (body.mjs).
    */
   const pose = ({
@@ -269,7 +277,12 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
     arms: does = [HOLD, HOLD],
     open = [0, 0],
     toes = 0.55,
+    stance = {},
   }) => {
+    const { bow = 0, lift = 0 } = stance;
+    rump.position.set(...bowed([0, -DROP, 0], bow));
+    rump.rotation.z = -bow;
+    neck.position.copy(neckOf(head));
     look(lid);
     for (const o of model.shells) o.children[1].visible = lid > 0.66;
     // A shut lid must not look like an egg that somebody has glued on.
@@ -281,10 +294,13 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
       hip.rotation.x = -1.1 * kick[i];
       shin.rotation.x = kick[i] > 0 ? 1.2 * kick[i] : 0.4 * kick[i];
       foot.rotation.x = toes;
+      // The foot she stands on stays flat, the other one goes out to the side.
+      hip.rotation.z = i ? 0 : -0.75 * lift;
+      foot.rotation.z = i ? bow : 0.3 * lift;
     }
     for (const [i, e] of eyes.entries())
       e.rotation.set(0.1 + gaze[1], (i ? 1 : -1) * 0.13 + gaze[0], 0);
-    for (const [i, a] of arms.entries()) a.pose(does[i], open[i]);
+    for (const [i, a] of arms.entries()) a.pose(does[i], open[i], stance);
     HANGS.forEach((p, i) => {
       const k = i / 4;
       bent[i].set(

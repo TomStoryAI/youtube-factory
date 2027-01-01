@@ -151,16 +151,14 @@ export function liberty() {
   );
   const eyes = [-1, 1].map((k) => {
     const eye = new THREE.Group();
+    const pupil = mesh(ball(0.0036, 0, 0, 0.0029, 1, 1, 0.5), std('#173a30', { roughness: 0.3 }));
     eye.position.set(k * 0.0145, 0.0035, 0.0345);
-    eye.add(
-      mesh(ball(0.0068, 0, 0, 0, 1.1, 1, 0.5), std('#eafff4', { roughness: 0.3 })),
-      mesh(ball(0.0036, 0, 0, 0.0029, 1, 1, 0.5), std('#173a30', { roughness: 0.3 })),
-    );
+    eye.add(mesh(ball(0.0068, 0, 0, 0, 1.1, 1, 0.5), std('#eafff4', { roughness: 0.3 })), pupil);
     const brow = mesh(box(0.016, 0.0036, 0.005, 0.0015), deep);
     brow.position.set(k * 0.0145, 0.0155, 0.037);
     brow.rotation.z = -k * 0.12;
     head.add(eye, brow);
-    return { eye, brow };
+    return { eye, brow, pupil };
   });
   head.add(mesh(ring(0.0435, 0.0068, 0, 0.022, 0), green));
   for (let i = 0; i < 7; i++) {
@@ -244,10 +242,13 @@ export function liberty() {
   tablet.rotation.set(-0.16, 0.42, -0.14);
   lady.add(tablet);
   block.add(lady);
-  /** Who comes last sits here, on her side. */
-  const seat = new THREE.Object3D();
-  seat.position.set(0.082, 0.285 + 0.1, 0.01);
-  block.add(seat);
+  /** Two places for a pigeon: in her crown, and, when she lies, on the end of her base. */
+  const crown = new THREE.Object3D();
+  crown.position.set(0, 0.048, -0.022);
+  head.add(crown);
+  const end = new THREE.Object3D();
+  end.position.set(BASE.half, 0.035, 0.02);
+  block.add(end);
 
   // It turns about one of its lower edges.
   const edge = new THREE.Group();
@@ -256,26 +257,29 @@ export function liberty() {
   return {
     all,
     falls: edge,
-    seat,
-    /** lean: how far she leans, to the left if positive. alarm: 0 calm, 1 eyes wide open. t lets the flame burn. */
-    pose({ lean, alarm, t }) {
+    crown,
+    end,
+    /** lean: how far she leans, to the left if positive. alarm: 0 calm, 1 eyes wide open. up: her eyes look up. t lets the flame burn. */
+    pose({ lean, alarm, up = 0, dip = 0, t }) {
       const side = lean > 0 ? -1 : 1;
       edge.position.set(side * BASE.half, BASE.y, 0);
+      all.position.y = -dip;
       block.position.x = -side * BASE.half;
       edge.rotation.z = lean;
       // Fire goes up, whatever she does.
       flame.rotation.z = -lean * 0.86 + 0.12 * Math.sin(t * 11);
       flame.scale.set(1, 1 + 0.16 * Math.sin(t * 17) + 0.07 * Math.sin(t * 29), 1);
-      for (const [i, { eye, brow }] of eyes.entries()) {
+      for (const [i, { eye, brow, pupil }] of eyes.entries()) {
+        pupil.position.y = 0.0042 * up;
         eye.scale.set(1 + 0.25 * alarm, 0.55 + 0.85 * alarm, 1);
-        brow.position.y = 0.0135 + 0.0065 * alarm;
+        brow.position.y = 0.0135 + 0.0065 * alarm + 0.002 * up;
         brow.rotation.z = (i ? -1 : 1) * (0.12 - 0.35 * alarm);
       }
     },
   };
 }
 
-/** Soft dust: round clouds that rise, spread and get thin. Each puff: { at, from, size, way }. */
+/** Soft dust: round clouds that rise, spread and get thin. Each puff: { at, from, size, way, long }, long: how many seconds one sees it. */
 export function dust(puffs) {
   const c = document.createElement('canvas');
   c.width = c.height = 128;
@@ -303,8 +307,8 @@ export function dust(puffs) {
   return {
     all,
     pose(t) {
-      for (const { o, at: p, from, size, way } of list) {
-        const d = (t - from) / 2.2;
+      for (const { o, at: p, from, size, way, long = 2.2 } of list) {
+        const d = (t - from) / long;
         o.visible = d > 0 && d < 1;
         if (!o.visible) continue;
         const k = 1 - (1 - d) ** 3;

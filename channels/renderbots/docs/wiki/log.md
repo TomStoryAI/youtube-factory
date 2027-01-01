@@ -16,6 +16,8 @@
 
 **Release** 044, 042 und 043 auf YouTube und TikTok für den 2. Januar um 15, 18 und 21 Uhr eingeplant, auf Wunsch des Menschen nicht mehr am 1. Januar.
 
+**Umbau** 042 zum dritten Mal: Der freie Arm war so lang wie ein Schlauch und ist jetzt halb so lang, und die Freiheitsstatue steht wieder auf, weil sich ihre Taube auf den Sockel setzt ([Warum lässt sie nicht los?](/hang.md)).
+
 ## 2026-12-31
 
 **Neu** Folge 041 [Wenn diese Katze einschläft, sinken alle](/deep.md): der Film ist ein Kreis, die Jury hat den Anfang gewählt.

@@ -17,52 +17,91 @@ const SHOULDER = [0.12, -0.92, -0.06];
 export const LONG = 1.04;
 /** Up behind her head. */
 const UP = [0.25, 0, -1];
+/**
+ * An arm that holds nothing is seen from the paw to the shoulder below her cheek, so it is a short one: thick at the shoulder, thin
+ * at the wrist, in one soft bow. The long one above goes up behind her head, where nobody sees how long it is.
+ */
+const FREE = [0.135, -0.95, 0.09];
+export const SHORT = 0.52;
+/** From the shoulder to the paw when it swings: nearly straight. */
+const FAR = 0.475;
+export const sleeve = (u) => 0.046 + 0.04 * u ** 1.25;
+/** When she leans to the side she turns about her right foot; bow is the angle. */
+export const FOOT = [0.115, -1.335 - DROP];
+export const bowed = ([x, y, z], bow = 0) => {
+  const [c, s] = [Math.cos(bow), Math.sin(bow)];
+  const [a, b] = [x - FOOT[0], y - FOOT[1]];
+  return [FOOT[0] + a * c + b * s, FOOT[1] - a * s + b * c, z];
+};
 /** One fist over the other, as on a rope: what she holds runs through both, between the palm and the toes. */
 const FIST = { at: [0.02, 0.06, -0.058], left: [0.02, -0.062, -0.058], elbow: UP, turn: [0, 0, 0] };
 /**
  * What the right paw does; the left one is its mirror, unless it has a place of its own. at: where it is; elbow: to which side the
- * elbow points; turn: [nod, turn, tilt].
+ * elbow points; turn: [nod, turn, tilt]; free: with the short arm.
  */
 const POSES = {
   hold: FIST,
-  // On the way out and back: high over the tip of her ear, then far outside of it, with the elbow beside her and not behind her cheek.
-  high: { at: [0.68, -0.14, 0.04], elbow: [1, -0.3, 0], turn: [0, 0.1, -0.3] },
-  wide: { at: [0.71, -0.33, 0.2], elbow: [0.6, -1, 0], turn: [0, 0.5, -0.3] },
-  // Short of what she is about to stop, below its raised arm.
-  side: { at: [0.56, -0.7, 0.6], elbow: [0.3, -1, 0], turn: [0, 0.9, -0.4] },
-  // Pulled back from it, so that it can fall past in front of the arm.
-  back: { at: [0.6, -0.7, 0.27], elbow: [0.5, -1, -0.1], turn: [0, 0.6, -0.4] },
-  // Flung down by the jerk when the tail stops her.
-  flung: { at: [0.82, -0.62, 0.22], elbow: [0.5, -1, 0], turn: [0, 0.5, -0.75] },
-  // Flat against something that leans towards her.
-  stop: { at: [0.755, -0.77, 0.48], elbow: [0, -1, -0.4], turn: [0, 1.2, -0.5] },
   // Empty: it opens, it stretches after what is gone, it waits for the jump.
   opens: { at: [0.03, -0.075, -0.03], elbow: UP, turn: [0, 0, 0] },
   reach: { at: [0.025, 0.085, -0.02], elbow: UP, turn: [0, 0, 0] },
   empty: { at: [0.13, 0.06, 0], elbow: UP, turn: [0, 0, -0.2] },
+  // Beside her belly, before it reaches out.
+  rest: { free: true, at: [0.29, -1.42, 0.17], elbow: [1, 0.2, 0], turn: [0, 0.5, -1.6] },
+  // Short of what she is about to stop.
+  side: { free: true, at: [0.6, -0.98, 0.34], elbow: [0.1, -1, 0], turn: [0, 0.9, -0.7] },
+  // Flat against something that leans towards her: state(t) says where that is.
+  stop: { free: true, at: [0.64, -0.83, 0.36], elbow: [0.1, -1, 0], turn: [0, 1.1, -0.45] },
+  // How it lies while her short sleeve gets its fur (cat.js).
+  wide: { free: true, at: [0.575, -0.8, 0.2], elbow: [0.3, -1, 0], turn: [0, 0.5, -0.6] },
+  // Nothing in it: it hangs from the shoulder and swings; state(t) says how high. The elbow stays below, or the arm is a trunk.
+  swings: { free: true, elbow: [0.1, -1, 0], turn: [0, 0.5, -0.85] },
 };
+export const isFree = (shares) => Object.keys(shares).some((name) => POSES[name]?.free);
 
-/** shares: how much of each pose, for example { hold: 0.3, out: 0.7 }. side: -1 left, 1 right. */
-export function limb(shares, side) {
+/**
+ * shares: how much of each pose, for example { hold: 0.3, opens: 0.7 }. side: -1 left, 1 right. bow: how far she leans; hand: where
+ * the thing is that she stops; angle: how high an arm that swings is over the shoulder.
+ */
+export function limb(shares, side, { bow = 0, hand: there, angle = 0 } = {}) {
   // Points instead of shares: an arm of one's own, for a test.
   if (Array.isArray(shares)) return { points: shares.map((p) => p.clone()), turn: [0, 0, 0] };
+  const of = (name, what) => {
+    if (what !== 'at') return POSES[name][what];
+    if (name === 'swings') {
+      const [x, y, z] = bowed(FREE, bow);
+      return [x + FAR * Math.cos(angle), y + FAR * Math.sin(angle), z + 0.06];
+    }
+    return (name === 'stop' && there) || (side < 0 && POSES[name].left) || POSES[name].at;
+  };
   const blend = (what) =>
     [0, 1, 2].map((i) =>
-      Object.entries(shares).reduce((sum, [name, k]) => sum + k * of(POSES[name], what)[i], 0),
+      Object.entries(shares).reduce((sum, [name, k]) => sum + k * of(name, what)[i], 0),
     );
-  const of = (pose, what) => (what === 'at' && side < 0 && pose.left) || pose[what];
-  const [hand, root] = [v(...blend('at')), v(...SHOULDER)];
-  const way = root.clone().sub(hand);
-  const far = Math.min(way.length(), LONG * 0.999);
+  const free = isFree(shares);
+  const from = free ? FREE : SHOULDER;
+  const root = bowed([side * from[0], from[1], from[2]], bow);
+  root[0] *= side;
+  const [hand, shoulder] = [v(...blend('at')), v(...root)];
+  const way = shoulder.clone().sub(hand);
+  const far = way.length();
   way.normalize();
   const out = v(...blend('elbow'));
   out.addScaledVector(way, -out.dot(way)).normalize();
-  // Two bones of the same length; the elbow is round.
+  const points = free ? soft(hand, shoulder, far, out) : bones(hand, shoulder, far, way, out);
+  for (const p of points) p.x *= side;
+  const [nod, turn, tilt] = blend('turn');
+  // A paw goes on where its arm points.
+  const over = (shares.swings ?? 0) * angle;
+  return { points, turn: [nod, side * turn, side * (tilt + over)] };
+}
+/** Two bones of the same length; the elbow is round. */
+function bones(hand, root, long, way, out) {
+  const far = Math.min(long, LONG * 0.999);
   const elbow = hand
     .clone()
     .addScaledVector(way, far / 2)
     .addScaledVector(out, Math.sqrt((LONG / 2) ** 2 - (far / 2) ** 2));
-  const points = [
+  return [
     hand,
     hand.clone().lerp(elbow, 0.45),
     hand.clone().lerp(elbow, 0.85),
@@ -70,9 +109,16 @@ export function limb(shares, side) {
     root.clone().lerp(elbow, 0.45),
     root,
   ];
-  for (const p of points) p.x *= side;
-  const [nod, turn, tilt] = blend('turn');
-  return { points, turn: [nod, side * turn, side * tilt] };
+}
+/** One bow, as deep as the length of the arm asks for. */
+function soft(hand, root, far, out) {
+  const deep = Math.sqrt(Math.max(0.0008, (3 * far * (SHORT - far)) / 8));
+  return [0, 0.2, 0.4, 0.6, 0.8, 1].map((k) =>
+    hand
+      .clone()
+      .lerp(root, k)
+      .addScaledVector(out, 4 * deep * k * (1 - k)),
+  );
 }
 const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 /** Each part of a paw, seen from its own middle: the palm and three toes. open: 0 a fist, 1 toes spread like a fan. */
@@ -92,8 +138,9 @@ export const pads = (side, open = 0) => [
 
 const DIRS = Array.from({ length: 8 }, (_, i) => (i / 8) * Math.PI * 2);
 /** Points on the skin of one arm with its paw: { p, u }; u is 0 in the paw and 1 in the shoulder. */
-export function skinOf(shares, side, open = 0) {
-  const { points, turn } = limb(shares, side);
+export function skinOf(shares, side, open = 0, stance = {}) {
+  const { points, turn } = limb(shares, side, stance);
+  const thick = isFree(shares) ? sleeve : arm;
   const curve = new THREE.CatmullRomCurve3(points);
   const out = [];
   for (let i = 0; i <= 16; i++) {
@@ -106,8 +153,8 @@ export function skinOf(shares, side, open = 0) {
         u: i / 16,
         p: c
           .clone()
-          .addScaledVector(a, Math.cos(d) * arm(i / 16))
-          .addScaledVector(b, Math.sin(d) * arm(i / 16)),
+          .addScaledVector(a, Math.cos(d) * thick(i / 16))
+          .addScaledVector(b, Math.sin(d) * thick(i / 16)),
       });
   }
   const spin = new THREE.Euler(...turn);
@@ -142,6 +189,8 @@ const EARS = [-1, 1].map((side) =>
     )
     .invert(),
 );
+/** head: [turn, nod, tilt, how far it is to the side]. */
+export const neckOf = (head) => v(NECK[0] + (head[3] ?? 0), NECK[1], NECK[2]);
 /** Where the tips of her ears are. */
 export const EAR_TIPS = (head) => {
   const turn = new THREE.Euler(head[1], head[0], head[2], 'YXZ');
@@ -151,13 +200,13 @@ export const EAR_TIPS = (head) => {
       .multiplyScalar(FACE.scale)
       .add(v(...FACE.at))
       .applyEuler(turn)
-      .add(v(...NECK)),
+      .add(neckOf(head)),
   );
 };
 /** Says of any point in her measure whether it is in an ear or in the head, hair included. */
 export function skull(head) {
   const neck = new THREE.Matrix4().compose(
-    v(...NECK),
+    neckOf(head),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(head[1], head[0], head[2], 'YXZ')),
     v(1, 1, 1),
   );
@@ -187,13 +236,13 @@ export function skull(head) {
   };
 }
 /** What of her arms is where it must not be, and what an ear or the head hides from the camera at `eye`; [] is good. */
-export function clashes({ head, arms, open = [0, 0] }, eye, seen = () => true) {
+export function clashes({ head, arms, open = [0, 0], stance }, eye, seen = () => true) {
   const hits = new Set();
   const inside = skull(head);
   const [step, at] = [v(0, 0, 0), v(0, 0, 0)];
   for (const [i, shares] of arms.entries()) {
     const name = i ? 'right arm' : 'left arm';
-    for (const { p, u } of skinOf(shares, i ? 1 : -1, open[i])) {
+    for (const { p, u } of skinOf(shares, i ? 1 : -1, open[i], stance)) {
       const hit = inside(p);
       if (hit) hits.add(`${name} in ${hit}`);
       // An arm may pass behind her head; a hand never does.
@@ -224,7 +273,7 @@ export function earOf(head, i) {
           .multiplyScalar(FACE.scale)
           .add(v(...FACE.at))
           .applyEuler(turn)
-          .add(v(...NECK)),
+          .add(neckOf(head)),
       );
   }
   return out;

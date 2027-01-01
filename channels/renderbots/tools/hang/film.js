@@ -5,7 +5,7 @@ import { ORANGE, STRIPE } from '/domino/cat.js';
 import { makeCity } from '/domino/city.js';
 import { makeGround } from '/domino/ground.js';
 import { groom } from '/kit/groom.js';
-import { clamp, hash, show, studio, v } from '/kit/studio.js';
+import { clamp, hash, show, smooth, studio, v } from '/kit/studio.js';
 import { COATS } from '/nap/cat.js';
 import { hanger, tailOf } from './cat.js';
 import { dust, liberty, pigeon } from './liberty.js';
@@ -151,12 +151,22 @@ const clouds = dust([
   ...Array.from({ length: 34 }, (_, i) => {
     const side = i % 2 ? 1 : -1;
     return {
-      at: [0.98 - 1.2 * hash(i, 7), 0, BASE.z + side * 0.07],
+      at: [0.86 - 1.1 * hash(i, 7), 0, BASE.z + side * 0.07],
       from: T.thump - 0.03 + 0.05 * hash(i, 9),
       size: 0.17 + 0.13 * hash(i),
+      // Gone when the pigeon comes.
+      long: 1.05,
       way: [0.3 * (hash(i, 2) - 0.6), 0.07 + 0.12 * hash(i, 4), side * (0.1 + 0.24 * hash(i, 5))],
     };
   }),
+  // The small one under the end of her base, when the pigeon sits down.
+  ...Array.from({ length: 9 }, (_, i) => ({
+    at: [0.93 + 0.03 * hash(i, 3), BASE.y, BASE.z + 0.17],
+    from: T.bird + 0.01 * (i % 3),
+    size: 0.11 + 0.06 * hash(i, 1),
+    way: [0.2 * (i / 8 - 0.4), 0.03 + 0.06 * hash(i, 4), 0.07],
+    long: 0.7,
+  })),
 ]);
 stage.add(clouds.all);
 const bird = pigeon();
@@ -222,6 +232,7 @@ function place(t) {
   lady.pose(q.lady);
   clouds.pose(t);
   for (const o of contact) o.material.opacity = clamp(1 - Math.max(0, q.grip[1] - STAND) / 0.12);
+  contact[0].material.opacity *= 1 - 0.8 * (q.giant.stance.lift ?? 0);
   landing(t);
   // The butterfly sits on the horn of the moon.
   butterfly.all.visible = Boolean(q.butterfly);
@@ -252,21 +263,40 @@ function place(t) {
     fov: c.fov,
   };
 }
-/** The pigeon comes down in a wide bow and sits on the lady's raised arm. */
+/**
+ * The pigeon lives in the lady's crown. The giant's landing scares it away; when it comes back its crown lies on the street, so it
+ * sits down on the end of the base, and that little weight is enough to put the lady on her feet.
+ */
 function landing(t) {
-  const k = clamp((t - T.bird + 1.15) / 1.15);
-  bird.all.visible = k > 0;
+  const flees = clamp((t - T.land - 0.06) / 0.9);
+  const comes = clamp((t - T.bird + 0.8) / 0.8);
+  const leaps = clamp((t - T.over + 0.45) / (T.crown - T.over + 0.45));
+  bird.all.visible = flees < 1 || comes > 0;
   if (!bird.all.visible) return;
   stage.updateMatrixWorld(true);
-  const seat = stage.worldToLocal(lady.seat.getWorldPosition(v()));
-  const far = (1 - k) ** 1.6;
-  bird.all.position.copy(seat).add(v(-1.1 * far, 0.75 * far, 0.5 * far));
-  bird.all.rotation.y = 0.35 * (1 - k) - 1.05 * k;
-  const sits = t - T.bird;
+  const seat = (o) => stage.worldToLocal(o.getWorldPosition(v()));
+  const at = bird.all.position;
+  let turns = 1.2;
+  if (flees < 1) at.copy(seat(lady.crown)).add(v(1.5 * flees ** 1.5, 0.9 * flees, 0.5 * flees));
+  else if (leaps > 0) {
+    at.copy(seat(lady.end)).lerp(seat(lady.crown), smooth(0, 1, leaps));
+    // Up on her outer side, and down from above.
+    at.y += 0.5 * Math.sin(Math.PI * leaps ** 0.8);
+    at.x += 0.15 * Math.sin(Math.PI * leaps ** 0.9);
+    // Past the tips of her crown.
+    at.x += 0.09 * Math.sin(Math.PI * clamp((leaps - 0.2) / 0.36)) ** 2;
+    turns = 3 - 1.8 * smooth(0.2, 1, leaps);
+  } else {
+    const far = (1 - comes) ** 1.3;
+    at.copy(seat(lady.end)).add(v(0.5 * far, 1.0 * far, 0.35 * far));
+    turns = 3;
+  }
+  bird.all.rotation.y = -turns;
+  const sits = t - (leaps > 0 ? T.crown : T.bird);
   bird.pose({
-    flies: k < 1,
+    flies: (flees > 0 && flees < 1) || (flees === 1 && comes < 1) || (leaps > 0 && leaps < 1),
     flap: Math.sin(t * 34) * 0.9,
-    look: sits > 0.35 ? -0.7 * clamp((sits - 0.35) * 9) + 1.3 * clamp((sits - 1) * 9) : 0,
+    look: leaps === 1 ? 0.6 * clamp((sits - 0.3) * 9) - 1.1 * clamp((sits - 0.9) * 9) : 0,
     nod: sits > 0 ? -0.3 * Math.exp(-sits * 6) : 0,
   });
 }
@@ -301,16 +331,16 @@ window.measure = () => {
     );
     out.gaps.push(`${t.toFixed(2)} wool ${(near - WOOL * TINY).toFixed(3)}`);
   }
-  for (let t = T.land; t < T.bird; t += 0.1) {
+  for (let t = T.land; t < T.stands; t += 0.1) {
     place(t);
     scene.updateMatrixWorld(true);
     const she = points(lady.falls, 60);
     const stop = giant.arms[1].paw;
     const paw = points(stop, 90);
-    stop.visible = giant.arms[1].skin.visible = false;
+    stop.visible = giant.arms[1].skins[1].visible = false;
     const rest = points(giant.all, 90);
-    stop.visible = giant.arms[1].skin.visible = true;
-    const arm_ = points(giant.arms[1].skin, 600);
+    stop.visible = giant.arms[1].skins[1].visible = true;
+    const arm_ = points(giant.arms[1].skins[1], 600);
     out.gaps.push(
       `${t.toFixed(1)} body ${least(she, rest).toFixed(3)} arm ${least(she, arm_).toFixed(3)} paw ${least(she, paw).toFixed(3)} low ${Math.min(...she.map((p_) => p_.y)).toFixed(3)}`,
     );

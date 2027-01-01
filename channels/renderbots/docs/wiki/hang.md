@@ -33,6 +33,15 @@ Folge 042, gebaut mit `node tools/hang/make.mjs`. Verwandte von [Folge 032](nap.
   sieht beide an und lässt die Statue fallen. Vorher ließ sie ohne sichtbaren Grund los, und niemand verstand es.
 - **Arme hinter dem Kopf, nie daneben.** Zuerst ging die Pfote durch das Ohr, danach standen die Arme wie Henkel ab. Jetzt kommen beide hinter dem Kopf zwischen den Ohren hoch.
   Gemessen wird im Raum und im Bild der Kamera: Auch ein Arm, der nur hinter dem Ohr vorbeizieht, sieht auf dem Standbild aus, als käme er aus dem Ohr.
+- **Ein Arm ist so lang, wie man ihn sieht.** Hinter dem Kopf braucht der Arm mehr als eine Körperhöhe, und niemand merkt es. Derselbe Arm frei neben dem Körper sah
+  aus wie ein Schlauch; der Besitzer nannte ihn „weirdly long“. Jetzt gibt es zwei: den langen für oben und einen halb so langen mit dicker Schulter, schmalem Handgelenk
+  und einem einzigen weichen Bogen. Getauscht wird nur, wenn beide außerhalb des Bildes wären. Ein Test misst Länge, engsten Bogen und die Zahl der Biegungen.
+- **Ein Arm schwingt, er springt nicht von Haltung zu Haltung.** Zwischen Haltungen mit Ellbogen unten und oben klappte er in zwei Bildern um wie ein Rüssel. Beim freien Arm
+  ist jetzt nur der Winkel an der Schulter eine Kurve, der Ellbogen hängt immer unten. Ein Test geht Bild für Bild durch: kein Punkt zu schnell, der Bogen wechselt nie die Seite.
+- **Sie greift mit dem ganzen Körper.** Statt den Arm zu strecken, steht die Statue näher, neigt sich weiter, und die Katze lehnt sich mit der Hüfte hinaus, ein Fuß in der Luft.
+  Die Pfote gibt beim Auffangen kurz nach, dadurch spürt man das Gewicht. Wo die Pfote liegt, rechnet das Modell aus der Neigung der Statue, nicht aus einer festen Haltung.
+- **Die Statue steht wieder auf.** Ihre Taube wohnt in der Krone, flieht beim Aufprall und setzt sich später auf das Ende des Sockels; das reicht wie bei einer Wippe. Damit man die Ursache sieht, ruht vorher die Kamera, der Staub ist weg, und die Fackel springt im selben Moment hoch. So geht
+  nichts kaputt, die Schleife schließt sich wirklich, und das Kleinste bewegt noch einmal das Größte.
 - **Ein Griff geht um etwas herum.** Der Schwanz läuft durch beide Fäuste und hängt unten heraus. Daneben gelegt sah er geklebt aus.
 - **Der Erbauer sieht seine eigenen Fehler nicht.** Er hatte die Pfote im Ohr für sauber erklärt. Seitdem sieht jemand anderes jeden Film Bild für Bild an.
 - **Gesicht vor Höhe:** Von unten sah man am Ende nur ihr Kinn. Leicht von oben sieht man Augen, Stadt und Tiefe zugleich.

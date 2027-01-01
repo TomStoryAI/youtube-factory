@@ -200,14 +200,40 @@ export function compose(purr, style = 'dream') {
   put(flump(36, 1.5, 0.018), T.thump, 0.4, 0.12, 0.35);
   put(flump(47, 1, 0.025), T.thump + 0.05, 0.22, -0.12, 0.4);
   put(hush(1.9), T.thump + 0.03, 0.95, 0, 0.35);
-  // Who comes last, sits down and says so.
   // The wool hops away.
   all([64, 62], (m, i) => put(popp(m, 0.07), T.thump + 0.52 * (i + 1), 0.13 - 0.03 * i, -0.2, 0.4));
-  put(popp(69, 0.1), T.bird + 0.35, 0.16, 0.25, 0.35);
-  put(popp(66, 0.13), T.bird + 0.55, 0.16, 0.25, 0.35);
-  // 9. Up again, with everything under her; the last bar asks for the first.
+  // 9. A pigeon sits down, the big stone gives a little ... and up she swings: the slide goes up this time.
+  put(popp(76, 0.06), T.bird, 0.2, 0.4, 0.35);
+  put(S.note(72, 1.2), T.bird + 0.02, 0.2, 0.35, 0.45);
+  // Tok: her base goes down a little, and the torch jumps up.
+  put(popp(60, 0.09), T.bird + 0.03, 0.26, 0.35, 0.3);
+  put(flump(52, 0.4, 0.04), T.bird + 0.05, 0.24, 0.35, 0.3);
+  put(S.deep(43, 1), T.bird + 0.04, 0.32, 0.35, 0.3);
+  put(S.bed([58, 62, 65], T.stands - T.bird + 0.4), T.bird - 0.1, S.bedGain, 0, 0.55);
+  whoosh(T.up + 0.1, 1, 1, 1.5);
+  all([53, 55, 57, 60, 62, 65, 67, 69, 72, 74, 77], (m, i) =>
+    put(
+      S.note(m, 1.3),
+      T.up + 0.08 + 0.78 * (i / 11) ** 0.75,
+      0.17 + 0.003 * i,
+      0.05 * i - 0.2,
+      0.45,
+    ),
+  );
+  // Her base is down again, and she rocks: to, fro, and still, a softer cushion each time.
+  all([-0.23, 0.24, 0.63], (d, i) => {
+    put(flump(44 + 3 * i, 0.7 - 0.15 * i, 0.03), T.over + d, 0.28 - 0.07 * i, 0.15, 0.3);
+    put(S.deep([41, 48, 45][i], 1), T.over + d, 0.3 - 0.05 * i, 0.15, 0.3);
+    put(S.note([72, 69, 70][i], 1), T.over + d + 0.1, 0.2 - 0.03 * i, 0.15, 0.45);
+  });
+  // The pigeon is home and says so.
+  all([65, 69, 72, 77], (m, i) => put(S.note(m, 2), T.crown + 0.05 * i, 0.23, 0.1 * i, 0.55));
+  put(popp(69, 0.1), T.crown + 0.28, 0.16, 0.25, 0.35);
+  put(popp(66, 0.13), T.crown + 0.5, 0.16, 0.25, 0.35);
+  // 10. Up again, with everything under her; the last bar asks for the first.
   whoosh(T.off + 0.2, 1.8, 1, 2.4);
-  rock(T.off + 0.15, SECONDS - 2, B);
+  rock(T.off + 0.15, T.bird - 0.1, B);
+  rock(T.stands + 0.15, SECONDS - 2, F);
   rock(SECONDS - 2, SECONDS - 0.05, C);
   put(hum(purr, SECONDS - T.off - 1, 1.1), T.off + 0.9, 0.11, 0, 0.05);
   return mix();
