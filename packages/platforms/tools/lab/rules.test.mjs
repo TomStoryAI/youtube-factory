@@ -171,6 +171,13 @@ describe('look and sound', () => {
     );
     expect(faults[0]).toMatch('the owner decides');
   });
+  it('do not wait for him when he waived it, but still obey a judge who sees what he sees', () => {
+    const waived = { said: 'do not wait for me', at: '2027-01-01' };
+    const four = (x, good) => [x, x, x, x].map((n) => round(n, good));
+    expect(sensesFaults({ film: 'a', waived, rounds: four(50, 33) }, 'a')).toEqual([]);
+    expect(sensesFaults({ film: 'a', waived, rounds: four(50) }, 'a')[0]).toMatch('Rebuild');
+    expect(sensesFaults({ film: 'a', waived, rounds: [round(90, 33)] }, 'a')[0]).toMatch('1 of 4');
+  });
   it('count only when the judge sees what the owner sees', () => {
     const rows = (good, bad) => [
       { name: 'x', owner: {}, look: 55, sound: 80 },

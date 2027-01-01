@@ -3,6 +3,7 @@
  * Look and sound, judged blind before a film goes out.
  *   npm run senses -- renderbots 034      one round about a finished film; the pipeline does it with every film
  *   npm run senses -- renderbots 034 --look good --sound bad --said "…"   what the owner himself said about this version
+ *   npm run senses -- renderbots 034 --waive "…"   the owner does not want to be asked: his own words, no verdict of his
  *   npm run senses -- renderbots --all    one round about all our films, to see what look and sound are worth
  *
  * The judge gets letters only: of every film the three fastest moments close to three times slower, then six seconds with sound.
@@ -206,6 +207,22 @@ function owner(channel, id, { look, sound, said }) {
   console.log(sensesFaults(sheet, hash).join('\n') || 'PASSED: the owner likes it');
 }
 
+/** He waived his verdict. That is no verdict: nothing goes into taste.json, and the rounds of the judge are still needed. */
+function waive(channel, id, said) {
+  const dir = join(ROOT, 'channels', channel, 'episodes');
+  const name = readdirSync(dir).find((n) => n.startsWith(`${id}-`));
+  if (!name) throw new Error('no such episode');
+  const hash = hashOf(join(dir, name, 'final.mp4'));
+  const file = join(dir, name, 'work', 'senses.json');
+  const old = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const sheet = {
+    ...(old.film === hash ? old : { film: hash, rounds: [] }),
+    waived: { said, at: new Date().toISOString() },
+  };
+  writeFileSync(file, `${JSON.stringify(sheet, null, 2)}\n`);
+  console.log(sensesFaults(sheet, hash).join('\n') || 'PASSED: the owner waived his verdict');
+}
+
 function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -214,6 +231,7 @@ function main() {
       look: { type: 'string' },
       sound: { type: 'string' },
       said: { type: 'string' },
+      waive: { type: 'string' },
     },
   });
   const [channel = '', episode = ''] = positionals;
@@ -221,6 +239,7 @@ function main() {
   if (!/^[a-z0-9-]+$/.test(channel) || !(id === '--all' || /^\d{3}$/.test(id)))
     throw new Error('usage: npm run senses -- <channel> <episode>|--all');
   if (values.look || values.sound) return owner(channel, id, values);
+  if (values.waive) return waive(channel, id, values.waive);
   const dir = join(ROOT, 'channels', channel, 'episodes');
   const known = taste(channel);
   for (const kind of ['good', 'bad'])

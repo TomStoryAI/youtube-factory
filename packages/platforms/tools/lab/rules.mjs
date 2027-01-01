@@ -178,6 +178,8 @@ export function sensesFaults(sheet, hash) {
     const of = (kind) => average(sheet.rounds.map((r) => average([r[sense][kind]].flat())));
     const [mine, good, poor] = [of('film'), of('good'), of('bad')];
     if (good - poor < TELLS) {
+      // He said in his own words that nobody has to wait for him. A judge who tells good from bad still stops the film.
+      if (sheet.waived?.said && sheet.waived.at) continue;
       bad.push(
         `${sense}: the judge does not see what the owner sees (${good.toFixed(0)} against ${poor.toFixed(0)}), the owner decides`,
       );
