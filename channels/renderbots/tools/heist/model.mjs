@@ -85,15 +85,15 @@ export const LIES = 0.98;
 export const SPEED = 2.6;
 /** The cow chews, sees who is coming, and the flower falls out of her mouth. Seconds from her first picture. */
 export const AMAZED = { sees: 0.62, gapes: 0.82, drops: 1.0, lands: 1.45 };
-/** The fork: her tail comes up, taps twice, points at the board and stays there; then everybody turns. */
+/** The fork: they run to the right, where FAR AWAY points. One tap on the first one, and they bump to a stop. Her tail knocks twice on the board with the fish; then everybody turns to the left. */
 export const FORK = {
-  veer: 6.2,
-  up: 7.35,
-  tap: [7.9, 8.22],
-  stop: 7.95,
-  point: 8.5,
-  turn: 9.7,
-  off: 9.8,
+  up: 7.0,
+  tap: 7.6,
+  raise: 7.95,
+  knock: [8.5, 8.84],
+  heads: 9.3,
+  turn: 9.6,
+  off: 10.05,
 };
 /** The stall: they stand, both eyes open, the tail fetches a fish. Her mouth opens, in it goes, full cheeks, one gulp, out come the bones; after the wink the tail throws them away. */
 export const STALL = {
@@ -118,6 +118,8 @@ export const ROAD = { from: 46, to: 59 };
 export const TAXI = { x: 4.6, z: 52.6 };
 export const GUARD = { x: 3.65, z: 52.9, y: 0.85 };
 export const POST = { x: 0.1, z: 79.9 };
+/** The board with the fish: its middle beside the post, its front, and where the tail knocks. In the measure of the post. */
+export const BOARD = { x: -0.18, y: 1.33, front: 0.215, knock: [-0.7, 1.26] };
 export const CRATE = { x: [-1.72, -1.04], z: [-0.15, 0.75], top: 0.42 };
 export const COUNTER = -2.3;
 
@@ -125,8 +127,9 @@ export const COUNTER = -2.3;
 const START = {
   cow: [0, 17.9],
   road: [0, 51.1],
-  fork: [-0.55, 81.5],
-  stall: [0, 109.1],
+  fork: [-1.2, 80.07],
+  // With the count of their steps, so that what comes before can change and the tune from here on does not.
+  stall: [0, 109.1, 38.829519],
 };
 /** Out of the door they gather way, so that the last run ends as fast as the first one begins. */
 const dash = (t) => lerp(1.5, SPEED, smooth(T.again, T.again + 1.5, t));
@@ -145,8 +148,8 @@ const speed = (t) => {
   if (t < T.fork) return 1.35;
   if (t < T.stall)
     return (
-      1.45 * (1 - smooth(FORK.stop - 0.1, FORK.stop + 0.15, t)) +
-      2.6 * smooth(FORK.off, FORK.off + 0.45, t)
+      1.05 * (1 - smooth(FORK.tap - 0.03, FORK.tap + 0.1, t)) +
+      1.9 * smooth(FORK.off, FORK.off + 0.4, t)
     );
   if (t < T.pat) return 2 * (1 - smooth(T.stall + 0.2, STALL.stop, t));
   return t < T.again ? 0 : dash(t);
@@ -154,9 +157,9 @@ const speed = (t) => {
 const turned = (t) =>
   t < T.fork || t >= T.stall
     ? 0
-    : 0.15 +
-      0.4 * smooth(FORK.veer, FORK.veer + 0.9, t) -
-      1.75 * smooth(FORK.turn, FORK.turn + 0.75, t);
+    : 1.15 -
+      0.55 * smooth(FORK.tap - 0.45, FORK.tap + 0.02, t) -
+      2.1 * smooth(FORK.turn, FORK.turn + 0.92, t);
 /** Steps a second: small ones on tiptoe, long ones when they run. */
 const patter = (t) => {
   const s = speed(t);
@@ -170,7 +173,7 @@ const TABLE = (() => {
   for (let i = 0; i <= SECONDS * FINE + 1; i++) {
     const t = i / FINE;
     for (const [name, at] of begins)
-      if (START[name] && Math.abs(t - at) < 0.5 / FINE) [x, z] = START[name];
+      if (START[name] && Math.abs(t - at) < 0.5 / FINE) [x, z, n] = [...START[name], n].slice(0, 3);
     rows.push([x, z, n]);
     const mid = t + 0.5 / FINE;
     x += (speed(mid) * Math.sin(turned(mid))) / FINE;
@@ -199,9 +202,12 @@ export const TAIL = {
   rest: [...ROOT, [-0.5, 0.085, 0.2], [-0.435, 0.082, 0.315], [-0.34, 0.08, 0.4]],
   up: [...ROOT, [-0.64, 0.24, 0.16], [-0.76, 0.56, 0.3], [-0.72, 0.9, 0.42]],
   over: [...ROOT, [-0.63, 0.22, 0.28], [-0.56, 0.48, 0.74], [-0.335, 0.37, 1.18]],
+  // The run-up for the one big tap.
+  high: [...ROOT, [-0.68, 0.27, 0.12], [-0.83, 0.57, 0.26], [-0.92, 0.88, 0.44]],
   tap: [...ROOT, [-0.63, 0.2, 0.28], [-0.55, 0.42, 0.74], [-0.335, 0.095, 1.28]],
-  // At the board with the fish, high over her own ears.
-  sign: [...ROOT, [-0.66, 0.28, 0.12], [-0.84, 0.72, 0.2], [-1.06, 1.2, 0.26]],
+  // Behind her back, up to the board with the fish: before the knock, and at the wood.
+  ready: [...ROOT, [-0.68, 0.3, -0.12], [-0.68, 0.86, -0.48], [-0.38, 1.215, -0.81]],
+  knock: [...ROOT, [-0.68, 0.3, -0.12], [-0.62, 0.9, -0.58], [-0.24, 1.27, -0.975]],
   left: [...ROOT, [-0.64, 0.24, 0.14], [-0.82, 0.5, 0.26], [-1.28, 0.6, 0.34]],
   dip: [...ROOT, [-0.66, 0.3, 0.12], [-0.92, 0.72, 0.2], [-1.34, 0.56, 0.3]],
   lift: [...ROOT, [-0.66, 0.3, 0.14], [-0.84, 0.78, 0.36], [-1.08, 1.02, 0.56]],
@@ -235,13 +241,17 @@ function tail(t) {
   if (t < T.stall)
     return path(t, [
       [0, 'rest'],
-      [FORK.up, 'over', 0.5],
-      [FORK.tap[0] - 0.1, 'tap', 0.12],
-      [FORK.tap[0] + 0.06, 'over', 0.12],
-      [FORK.tap[1] - 0.12, 'tap', 0.12],
-      [FORK.tap[1] + 0.05, 'over', 0.15],
-      [FORK.point, 'sign', 0.3],
-      [FORK.turn + 0.1, 'left', 0.4],
+      [FORK.up, 'high', 0.4],
+      [FORK.tap - 0.18, 'tap', 0.2],
+      // Back out to the side, never over her face.
+      [FORK.tap + 0.07, 'left', 0.26],
+      [FORK.raise, 'ready', 0.4],
+      ...FORK.knock.flatMap((at) => [
+        [at - 0.1, 'knock', 0.1],
+        [at + 0.03, 'ready', 0.13],
+      ]),
+      [FORK.turn, 'left', 0.4],
+      [FORK.off, 'ahead', 0.4],
     ]);
   if (t < T.pat) {
     const p = path(t, [
@@ -295,9 +305,7 @@ function fright(t) {
   if (t < T.cow) return smooth(PEEK + 0.06, FREEZE, t);
   if (t < T.fork) return 0.15;
   if (t < T.stall)
-    return (
-      0.2 + 0.6 * smooth(FORK.tap[0], FORK.tap[0] + 0.1, t) * (1 - smooth(FORK.turn, FORK.off, t))
-    );
+    return 0.2 + 0.6 * smooth(FORK.tap, FORK.tap + 0.1, t) * (1 - smooth(FORK.turn, FORK.off, t));
   if (t < T.pat)
     return (
       0.15 +
@@ -315,8 +323,9 @@ function gaze(t, tip) {
   if (t < T.fork) return [[0.9, 0.5, 3], 0.4];
   if (t < T.stall)
     return [
-      tip,
-      smooth(FORK.tap[0] - 0.1, FORK.tap[0] + 0.1, t) * (1 - smooth(FORK.off, FORK.off + 0.3, t)),
+      // From the board to where it points.
+      mix(tip, [-3, 0.25, 0.9], smooth(FORK.heads, FORK.heads + 0.2, t)),
+      smooth(FORK.tap - 0.02, FORK.tap + 0.12, t) * (1 - smooth(FORK.off + 0.2, FORK.off + 0.6, t)),
     ];
   if (t < STALL.dip) return [her, smooth(STALL.awake, STALL.awake + 0.15, t)];
   if (t < T.again) return [tip, smooth(STALL.dip, STALL.dip + 0.2, t)];
@@ -367,7 +376,7 @@ const nose = (t, z) => ({
   reach: 4.5,
   middle: [0, 0.3, z - 0.2],
 });
-function shot(t, x, z) {
+function shot(t, z) {
   if (t < T.cow) return nose(t, z);
   if (t >= T.again) return nose(t - SECONDS, z);
   if (t < T.road) {
@@ -397,22 +406,16 @@ function shot(t, x, z) {
     };
   }
   if (t < T.stall) {
-    const k = smooth(T.fork, FORK.up + 0.4, t);
-    const end = smooth(FORK.turn, T.stall, t);
-    // It goes along with her until she turns; then they leave the picture.
-    const mid = t < FORK.turn ? x : Math.max(x, 0.1);
+    // Close, and nearly still: they come into the picture from the left and leave it there.
+    const k = smooth(T.fork, FORK.tap, t);
     return {
-      from: [0.3 * mid - 0.1, 0.95, 88.3 + 1.65 * k],
-      look: [
-        0.75 * mid + 0.2 - 0.28 * k - 0.2 * smooth(FORK.tap[1], FORK.point + 0.1, t) - 0.35 * end,
-        0.95 - 0.06 * k,
-        84.8,
-      ],
-      focus: [0, 0.5, z + 0.5],
-      open: 0.014,
-      fov: 36,
+      from: [0.04, 0.86, POST.z + 5.05 - 0.2 * k],
+      look: [0.03, 0.84, POST.z + 0.1],
+      focus: [0, 0.6, POST.z + 0.9],
+      open: 0.007,
+      fov: 42,
       reach: 5,
-      middle: [0, 0.6, 84.5],
+      middle: [0, 0.6, POST.z + 0.9],
     };
   }
   if (t < T.pat) {
@@ -466,16 +469,20 @@ export function state(time) {
       ? smooth(LIES - 0.26, LIES, t) +
         (t > LIES ? 0.05 * Math.sin((t - LIES) * 26) * Math.exp(-(t - LIES) * 9) : 0)
       : 0;
+  const forked = t >= FORK.tap && t < FORK.turn ? t - FORK.tap : null;
   const teeter =
     t < T.cow
       ? 0.3 * smooth(0.02, 0.13, t) * (1 - smooth(0.16, 0.32, t)) +
         0.5 * smooth(FREEZE + 0.02, FREEZE + 0.18, t) * (1 - smooth(LIES - 0.2, LIES, t))
-      : 0;
-  const jolt =
-    t >= FREEZE && t < T.cow ? Math.sin((t - FREEZE) * 24) * Math.exp(-(t - FREEZE) * 7) : 0;
+      : // The tap makes him nod.
+        forked === null
+        ? 0
+        : 0.16 * smooth(0, 0.05, forked) * (1 - smooth(0.1, 0.3, forked));
+  const halt = t >= FREEZE && t < T.cow ? t - FREEZE : forked;
+  const jolt = halt === null ? 0 : Math.sin(halt * 24) * Math.exp(-halt * 7);
   const patted =
     t > T.fork
-      ? [...FORK.tap, ...PAT.tap].reduce(
+      ? [FORK.tap, ...PAT.tap].reduce(
           (a, at) => Math.max(a, 1 - smooth(0.04, 0.16, Math.abs(t - at))),
           0,
         )
@@ -497,6 +504,19 @@ export function state(time) {
     fish: fish(t, line.at(-1)),
     hero: { slip, teeter, flat, patted },
     jolt,
+    // Since the tap: who runs behind bumps into who stands in front.
+    forked,
+    // The mice turn halfway to see the board, and then to where it points, before the whole troop turns.
+    heads:
+      t > T.fork && t < T.stall
+        ? (0.5 * smooth(FORK.raise, FORK.knock[0] - 0.1, t) +
+            0.5 * smooth(FORK.heads, FORK.heads + 0.22, t)) *
+          (1 - smooth(FORK.turn + 0.2, FORK.turn + 0.7, t))
+        : 0,
+    wobble: FORK.knock.reduce((a, at) => {
+      const u = t - at;
+      return u > 0 && t < T.stall ? a + 0.085 * Math.sin(u * 25) * Math.exp(-u * 5) : a;
+    }, 0),
     sweat:
       t < T.cow
         ? smooth(FREEZE, FREEZE + 0.1, t)
@@ -519,13 +539,30 @@ export function state(time) {
           (1 - smooth(PAT.shut, PAT.shut + 0.3, t)),
     ],
     ...bite(t),
-    shot: shot(t, x, z),
+    shot: shot(t, z),
   };
+}
+/** Where a mouse runs, in the measure of the troop: nearly always its own place. */
+export function spot(m, s) {
+  let [x, z] = [m.x, m.z + (m.hero ? 0.13 * s.hero.slip : 0)];
+  if (!(s.t >= T.fork && s.t < T.stall)) return [x, z];
+  if (s.forked !== null && !m.under && !m.hero) {
+    const u = s.forked - 0.07 * (1.06 - m.z);
+    z += 0.045 * smooth(0, 0.07, u) * (1 - smooth(0.12, 0.4, u));
+  }
+  // They flow round the post like water.
+  const [c, k] = [Math.cos(s.turn), Math.sin(s.turn)];
+  const [dx, dz] = [POST.x - s.x, POST.z - s.z];
+  const [px, pz] = [dx * c - dz * k, dx * k + dz * c];
+  const far = Math.hypot(x - px, z - pz);
+  const [room, wide] = [0.2, 0.44];
+  if (far >= wide) return [x, z];
+  const on = (room + far * (1 - room / wide)) / Math.max(far, 1e-6);
+  return [px + (x - px) * on, pz + (z - pz) * on];
 }
 /** Where a mouse is in the scene, without the trembling. */
 export function place(m, s) {
-  const on = m.hero ? 0.13 * s.hero.slip : 0;
-  const [x, z] = [m.x, m.z + on];
+  const [x, z] = spot(m, s);
   return [
     s.x + x * Math.cos(s.turn) + z * Math.sin(s.turn),
     s.z - x * Math.sin(s.turn) + z * Math.cos(s.turn),

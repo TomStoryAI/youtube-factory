@@ -170,13 +170,25 @@ export function compose(purr, style = 'funny') {
     put(horn([57, 61], at < 1 ? 0.13 : 0.2), T.road + at, 0.075, 0.4, 0.35);
   }
   // 4. Far away! The tune is sure of itself, until somebody taps on a shoulder.
-  sneak(T.fork, FORK.tap[0] - 0.12, SNEAK, { loud: 0.32 });
+  sneak(T.fork, FORK.tap - 0.05, SNEAK, { loud: 0.32 });
   swish(FORK.up, [57, 61, 64, 67], [-0.3, 0]);
-  tap(FORK.tap[0], 69);
-  tap(FORK.tap[1], 69);
-  swish(FORK.point - 0.05, [64, 69, 73, 76], [0, -0.6], 0.24);
-  put(S.long(81, 1.2), FORK.point + 0.22, 0.17, -0.5, 0.5);
+  // One big one, and everybody bumps into the one in front.
+  tap(FORK.tap, 57);
+  put(flump(50, 0.3, 0.05), FORK.tap, 0.3, 0.05, 0.25);
+  for (let i = 0; i < 7; i++)
+    put(popp(66 - i, 0.05), FORK.tap + 0.09 + 0.04 * i, 0.15 - 0.014 * i, side(i), 0.25);
+  swish(FORK.raise, [62, 66, 69], [0, -0.3], 0.18);
+  // Knock, knock: a board of soft wood, and it goes on rocking.
+  for (const [i, at] of FORK.knock.entries()) {
+    put(PLAYED.marimba(50 + 3 * i, 0.5), at, 0.42, -0.25, 0.25);
+    put(PLAYED.marimba(62 + 3 * i, 0.3), at, 0.2, -0.25, 0.25);
+    put(popp(55, 0.05), at, 0.34, -0.25, 0.2);
+    for (const n of [1, 2]) put(PLAYED.marimba(45, 0.2), at + 0.125 * n, 0.09 / n, -0.25, 0.25);
+  }
+  put(S.long(81, 1.2), FORK.knock[1] + 0.22, 0.17, -0.4, 0.5);
+  all([76, 73, 69], (m, i) => put(S.long(m, 0.6), FORK.heads + 0.05 * i, 0.12, -0.2 * i, 0.4));
   put(flump(54, 0.4, 0.05), FORK.turn + 0.1, 0.28, -0.2, 0.3);
+  feet(FORK.turn + 0.05, FORK.off);
   sneak(FORK.off, T.stall, COW, { root: 53, loud: 0.34 });
   // 5. The stall. Both eyes, and a chord that has known it all the time.
   sneak(T.stall, STALL.stop - 0.1, STREET, { root: 55, loud: 0.26 });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BOARD,
   COUNTER,
   CRATE,
   FORK,
@@ -46,14 +47,7 @@ describe('a hundred mice and a cat', () => {
     });
   });
   it('stands still when they freeze, when she taps and at the stall', () => {
-    for (const t of [
-      FREEZE + 0.3,
-      T.cow - 0.1,
-      FORK.point + 0.2,
-      STALL.awake,
-      STALL.gone,
-      PAT.tap[1],
-    ])
+    for (const t of [FREEZE + 0.3, T.cow - 0.1, FORK.knock[0], STALL.awake, STALL.gone, PAT.tap[1]])
       expect(state(t).speed).toBeLessThan(0.01);
   });
   it('has its first result within 1.9 s, and the next danger still looks at him', () => {
@@ -74,18 +68,26 @@ describe('a hundred mice and a cat', () => {
     });
     for (const lid of state(STALL.awake + 0.4).lids) expect(lid).toBeLessThan(0.1);
   });
-  it('points at the board for more than half a second, and there they go', () => {
-    const s = state(FORK.point + 0.35);
-    expect(s.tip[0]).toBeLessThan(-0.9);
-    expect(s.tip[1]).toBeGreaterThan(1.1);
-    for (const t of [FORK.point + 0.5, FORK.point + 0.9, FORK.turn - 0.01]) {
-      expect(far(state(t).tip, s.tip), `tip at ${t}`).toBeLessThan(0.01);
-      expect(state(t).turn).toBe(s.turn);
+  it('runs to the right until she taps, knocks twice at the board, and there they go to the left', () => {
+    const [from, to] = [state(T.fork), state(FORK.tap + 0.15)];
+    expect(to.x - from.x).toBeGreaterThan(1);
+    for (const at of FORK.knock) {
+      const s = state(at);
+      const [x, y, z] = s.tip;
+      const tip = [
+        s.x + x * Math.cos(s.turn) + z * Math.sin(s.turn) - POST.x,
+        y,
+        s.z - x * Math.sin(s.turn) + z * Math.cos(s.turn) - POST.z,
+      ];
+      // The soft tip is pressed against the front of the board, on its empty end.
+      expect(far(tip, [...BOARD.knock, BOARD.front + 0.07]), `knock at ${at}`).toBeLessThan(0.03);
+      expect(Math.abs(state(at + 0.06).wobble)).toBeGreaterThan(0.04);
     }
-    expect(state(FORK.tap[0] - 0.2).turn).toBeGreaterThan(0.3);
+    expect(Math.abs(state(FORK.heads + 0.3).wobble)).toBeLessThan(0.02);
+    expect(state(FORK.turn - 0.05).heads).toBeGreaterThan(0.9);
     const end = state(T.stall - 0.05);
-    expect(end.turn).toBeLessThan(-1);
-    expect(end.x).toBeLessThan(s.x - 1.5);
+    expect(end.turn).toBeLessThan(-0.9);
+    expect(end.x).toBeLessThan(to.x - 1.1);
   });
   it('runs into nothing', () => {
     // One list and one look at it: a hundred thousand single expectations are slow.

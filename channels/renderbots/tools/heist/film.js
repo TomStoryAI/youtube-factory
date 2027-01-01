@@ -11,6 +11,7 @@ import { FACE, groom, MOUTH, seatNose, skinAt } from './groom.js';
 import { crowd } from './mice.js';
 import {
   AMAZED,
+  BOARD,
   CARRIED,
   COUNTER,
   COW,
@@ -28,7 +29,8 @@ import {
   SECONDS,
   STALL,
   smooth,
-  place as spot,
+  spot,
+  place as stand,
   state,
   T,
   TAIL,
@@ -337,7 +339,7 @@ guard.holder.position.set(GUARD.x, GUARD.y, GUARD.z);
 guard.holder.rotation.y = -Math.PI / 2 + 0.3;
 const drum = podium(GUARD.y);
 drum.position.set(GUARD.x, 0, GUARD.z);
-const post = signpost();
+const [post, rocks] = signpost();
 post.position.set(POST.x, 0, POST.z);
 const shop = stall();
 shop.position.set(-0.1, 0, 110 + COUNTER);
@@ -459,7 +461,8 @@ function place(t) {
     // From the side, the far one would stick out past her face.
     const eye = shells[i].getWorldPosition(v());
     const out = eye.clone().sub(face.getWorldPosition(v())).normalize();
-    line.visible = lid > 0.9 && out.dot(eyes.clone().sub(eye).normalize()) > 0.15;
+    const seen = out.dot(eyes.clone().sub(eye).normalize());
+    line.visible = lid > 0.55 && seen > (t >= T.fork && t < T.stall ? 0.3 : 0.15);
     // The line of the lashes stays on top of the fur.
     line.scale.y = 1.24 / (1 - 0.4 * lid * lid);
     // A shut eye lies flat in the fur; each one for itself, because she opens them one by one.
@@ -474,6 +477,7 @@ function place(t) {
   mouth.visible = s.gape > 0.02;
   mouth.scale.set(0.55 + 0.45 * s.gape, Math.max(0.01, s.gape), 1);
   tail.lay(s.tail);
+  rocks.rotation.z = s.wobble;
   prey.visible = Boolean(s.fish) && !s.fish.bare && !s.fish.inside;
   bones.visible = Boolean(s.fish?.bare) && !s.fish.inside;
   if (s.fish) {
@@ -499,18 +503,28 @@ function place(t) {
   bones.quaternion.copy(prey.quaternion);
   for (const m of MICE) {
     const hero = m.hero ? s.hero : null;
+    const [x, along] = spot(m, s);
     const z =
-      m.z +
+      along +
       (m.under
         ? 0
         : 0.03 * Math.sin(t * 5 + m.i) * run * (t < T.cow || t > T.again ? 1 : 0.6) +
-          0.02 * s.jolt) +
-      (hero ? 0.13 * hero.slip : 0);
-    const eyes = see(s, m.x, z);
+          0.02 * s.jolt);
+    const eyes = see(s, x, z);
+    // What is behind them they see out of the corner of an eye: the board above, then the way to the left.
+    if (s.heads) {
+      const k = Math.min(1, 2 * s.heads);
+      const left = clamp(2 * s.heads - 1);
+      eyes[0] = lerp(eyes[0], -0.45, k);
+      eyes[1] = lerp(eyes[1], 0.55 - 0.45 * left, k);
+    }
     mice.pose(m.i, {
-      x: m.x,
+      x,
       z,
-      turn: m.under ? 0 : 0.1 * (hash(m.i, 12) - 0.5),
+      // Who has room turns his whole head, one after the other.
+      turn: m.under
+        ? 0
+        : 0.1 * (hash(m.i, 12) - 0.5) - (m.z > -0.6 ? 0.9 + 0.15 * hash(m.i, 13) : 0) * s.heads,
       scale: M * m.size,
       // Who cannot stop runs on the spot.
       stride:
@@ -663,7 +677,7 @@ function ruler(sink, until) {
     points += body.length + whip.length;
     for (const m of MICE) {
       const big = M * m.size;
-      const z = m.z + (m.hero ? 0.13 * s.hero.slip : 0);
+      const [x, z] = spot(m, s);
       for (const [name, a] of Object.entries(parts(m)))
         for (const [list, skin] of [
           [out.mice, body],
@@ -671,9 +685,9 @@ function ruler(sink, until) {
         ]) {
           let deep = 0;
           for (const q of skin) {
-            if (q.y > 0.17 || Math.abs(q.x - m.x) > 0.1 || Math.abs(q.z - z) > 0.16) continue;
+            if (q.y > 0.17 || Math.abs(q.x - x) > 0.1 || Math.abs(q.z - z) > 0.16) continue;
             const k = Math.hypot(
-              ((q.x - m.x) / big - a[0]) / a[3],
+              ((q.x - x) / big - a[0]) / a[3],
               (q.y / big - a[1]) / a[4],
               ((q.z - z) / big - a[2]) / a[5],
             );
@@ -684,7 +698,7 @@ function ruler(sink, until) {
     }
     // The tail against the cat's own face, and the mice against what stands about.
     for (const m of MICE) {
-      const [x, z] = spot(m, s);
+      const [x, z] = stand(m, s);
       const r = 0.11;
       for (const [name, px, pz, pr] of [
         ['post', POST.x, POST.z, 0.07],
@@ -697,6 +711,30 @@ function ruler(sink, until) {
         ['taxi', TAXI.x - 0.3, 20, 48, 57],
       ])
         note(out.props, Math.min(x + r - a, b - x + r, z + r - c, d - z + r), at, m.i, name);
+    }
+    if (t >= T.fork && t < T.stall) {
+      // Her tail against the post and the boards, in the measure of the post.
+      const near = [0, 0];
+      tail.all.visible = false;
+      const all = skinOf(cat.holder, [], 3);
+      tail.all.visible = true;
+      for (const [list, skin] of [
+        [0, whip],
+        [1, all],
+      ])
+        for (const q of skin) {
+          const p = post.worldToLocal(stage.localToWorld(q.clone()));
+          const wood = 0.065 - Math.hypot(p.x, p.z);
+          if (p.y < 2.1) near[list] = Math.max(near[list], wood);
+          rocks.worldToLocal(post.localToWorld(p));
+          if (Math.abs(p.x - BOARD.x) < 0.75 && Math.abs(p.y) < 0.19)
+            near[list] = Math.max(
+              near[list],
+              Math.min(p.z - BOARD.front + 0.065, BOARD.front - p.z),
+            );
+        }
+      note(out.props, near[0], at, 'tail in the sign');
+      note(out.props, near[1], at, 'cat in the sign');
     }
     const head = [];
     face.traverse((q) => {

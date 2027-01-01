@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ball, box, group, mesh, one, paint, pipe, std } from '/kit/solids.js';
 import { hash, v } from '/kit/studio.js';
+import { BOARD } from './model.mjs';
 
 const tinted = (g, colour) => {
   const c = new THREE.Color(colour);
@@ -246,7 +247,7 @@ const write = (text, from, to) => (g) => {
   WORDS[text] = [(from + to - wide) / 2, (from + to + wide) / 2];
   g.fillText(text, (from + to) / 2, 86);
 };
-/** Two boards on a post: the one the mice want, and the one she wants. */
+/** Two boards on a post: the one the mice want, and the one she wants. The second one hangs on a nail and rocks. */
 export function signpost() {
   const far = arrow('#3c6fb8', 1, write('FAR AWAY', 40, 560));
   const food = arrow('#e2673d', -1, (g) => {
@@ -262,17 +263,26 @@ export function signpost() {
     g.arc(100, 70, 9, 0, 7);
     g.fill();
   });
-  far.position.set(0.22, 2.42, 0.06);
-  food.position.set(-0.22, 1.86, 0.06);
+  const size = 0.82;
+  for (const o of [far, food]) o.scale.setScalar(size);
+  // The front of an arrow is 0.065 in front of its middle.
+  const deep = BOARD.front - 0.065 * size;
+  far.position.set(0.11, BOARD.y + 0.46, deep);
+  food.position.set(BOARD.x, 0, deep);
   far.rotation.z = 0.03;
-  food.rotation.z = 0.04;
+  food.rotation.z = 0.03;
+  const rocks = group(food);
+  rocks.position.y = BOARD.y;
   const wood = std('#8a5a33', { roughness: 0.8 });
-  return group(
-    mesh(pipe(0.06, 0.07, 2.8, 0, 1.4, 0), wood),
-    mesh(ball(0.1, 0, 2.84, 0), wood),
+  const blocks = [0, 0.46].map((y) => box(0.1, 0.14, deep, 0.01, 0, BOARD.y + y, deep / 2));
+  const all = group(
+    mesh(pipe(0.05, 0.06, 2.06, 0, 1.03, 0), wood),
+    mesh(ball(0.085, 0, 2.1, 0), wood),
+    mesh(one(blocks), wood),
     far,
-    food,
+    rocks,
   );
+  return [all, rocks];
 }
 /** A round tree out of a picture book. */
 export function tree(i) {

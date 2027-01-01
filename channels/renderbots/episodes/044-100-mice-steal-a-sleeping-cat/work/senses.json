@@ -1,0 +1,65 @@
+{
+  "film": "969a16cb83e11643",
+  "rounds": [],
+  "eyes": {
+    "at": "2027-01-01T12:40:15.168Z",
+    "by": "independent visual check",
+    "seconds": 21.2,
+    "open": [
+      {
+        "second": 1.5,
+        "what": "Mouse on his back (1.0 to 1.9 s) rests on his head, the back half of his body seems to float a little above the ground; the lower ear is seen from its edge and looks like a dark thorn",
+        "bad": 1
+      },
+      {
+        "second": 5.3,
+        "what": "Gaps between mouse groups, the front mice walk apart in two neat rows; also 9.9 s and 13.2 to 17.3 s on the left",
+        "bad": 1
+      },
+      {
+        "second": 5.3,
+        "what": "Far ear looks like a thin horn from above",
+        "bad": 1
+      },
+      {
+        "second": 9.2,
+        "what": "Almost nothing moves for 0.9 s while the tail points, 8.8 to 9.7 s",
+        "bad": 1
+      },
+      {
+        "second": 10.15,
+        "what": "Line of the far closed eye reaches the edge of the face and is half see-through for a moment before it is gone, under 0.1 s",
+        "bad": 1
+      },
+      {
+        "second": 11.05,
+        "what": "Mice under the cat still line up in rows, their eyes form light chains",
+        "bad": 1
+      },
+      {
+        "second": 12.05,
+        "what": "While the eyes open the black lid line is gone for about three frames and two plain orange domes show; same in the wink at 16.6 s",
+        "bad": 1
+      },
+      {
+        "second": 21,
+        "what": "Faint blocks and stripes in the plain brown doorway, last second; could get stronger when the platform compresses the film again",
+        "bad": 1
+      }
+    ],
+    "fixed": [
+      "Mouse lies with belly and feet up, no ear cut off by the ground (1.0 to 1.9 s)",
+      "Cut to the cow at 1.9 s with the eye open, no eyelid dome there any more",
+      "Blue fish is in the crate from its first picture (13.3 s) and is pulled out without a jump",
+      "Tail lets go after the bite and leaves the face (15.0 to 15.8 s), cheeks are full, tip no longer melts into the muzzle",
+      "Far eye line no longer sticks out beside the nose",
+      "Hamster's raised paw has an arm and is beside his head, both eyes free (3.7 to 6.2 s)",
+      "Car light glow on the bumper is soft (4.55 s)",
+      "Nose sits on the muzzle at the crossing and the signpost",
+      "Letters in FAR AWAY are complete until the picture edge cuts them, fish picture does not touch the F of FISH",
+      "Fish goes into an open mouth, bones come out of an open mouth",
+      "Bones leave the picture with the tail before the cut",
+      "Daisy stem sits in the corner of the cow's mouth"
+    ]
+  }
+}

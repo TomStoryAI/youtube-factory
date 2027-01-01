@@ -2,7 +2,7 @@
 
 YouTube: `work/upload.json`, sent with `npm run episode:release -- 044`. TikTok with `npm run episode:tiktok -- 044`.
 
-**Pinned comment (by hand):** When did you notice she was awake? 🐟
+**Pinned comment (by hand):** Who was really leading whom? 🐟
 
 ## TikTok
 
