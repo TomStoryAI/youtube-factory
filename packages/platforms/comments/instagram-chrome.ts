@@ -7,6 +7,7 @@ import type { CommentsPlatformStats, OpenComment } from '../stats/types';
  * page links to itself (/c/<id>/), so a comment is found by its ID and never by its text.
  */
 const MAX_REELS = 24;
+export const FOLDED = /(Antwort(en)? ansehen|View .*repl)/i;
 const AT_ONCE = 4;
 const SITE = 'https://www.instagram.com';
 
@@ -95,11 +96,31 @@ async function withChrome<T>(port: string, work: (open: () => Promise<Page>) => 
 }
 
 async function readCells(page: Page): Promise<Cell[]> {
-  return page.evaluate(() =>
+  const cells = await page.evaluate(() =>
     Object.values((window as unknown as { __igCells: () => Record<string, Cell> }).__igCells()).map(
       ({ id, parent, author, text, at }) => ({ id, parent, author, text, at }),
     ),
   );
+  return linkReplies(cells);
+}
+
+/**
+ * Since 2027-01 a reply has the address of a comment of its own. It still stands below the comment it answers and starts
+ * with the name of somebody in that thread, so that is how it finds its parent. Expects the order of the page.
+ */
+export function linkReplies(cells: Cell[]): Cell[] {
+  let top: Cell | undefined;
+  let names = new Set<string>();
+  return cells.map((cell) => {
+    const name = /^@([\w.]+)/.exec(cell.text)?.[1].replace(/\.+$/, '').toLowerCase();
+    const parent = cell.parent || (top && name && names.has(name) ? top.id : '');
+    if (!parent) {
+      top = cell;
+      names = new Set();
+    }
+    names.add(cell.author.toLowerCase());
+    return { ...cell, parent };
+  });
 }
 
 /** Open means: written by somebody else, and none of our replies stands below it. */
@@ -107,6 +128,33 @@ export function openCells(cells: Cell[], account: string): Cell[] {
   const own = (cell: Cell) => cell.author.toLowerCase() === account.toLowerCase();
   const answered = new Set(cells.filter((c) => c.parent && own(c)).map((c) => c.parent));
   return cells.filter((c) => !c.parent && c.author && c.text && !own(c) && !answered.has(c.id));
+}
+
+/** Our reply below this comment, or undefined. Instagram puts the name of the viewer in front of it. */
+export function ownReply(
+  cells: Cell[],
+  account: string,
+  commentId: string,
+  text: string,
+): Cell | undefined {
+  const plain = (value: string) => value.replace(/\s+/g, ' ').trim();
+  return cells.find(
+    (c) =>
+      c.parent === commentId &&
+      c.author.toLowerCase() === account.toLowerCase() &&
+      plain(c.text).endsWith(plain(text)),
+  );
+}
+
+/** Replies are folded in, and their button ("1 Antwort ansehen") comes later than the comments. */
+async function unfoldReplies(page: Page): Promise<void> {
+  const buttons = page.getByRole('button', { name: FOLDED });
+  await buttons
+    .first()
+    .waitFor({ timeout: 3000 })
+    .catch(() => undefined);
+  for (const button of await buttons.all()) await button.click().catch(() => undefined);
+  await page.waitForTimeout(1500);
 }
 
 /** Instagram sends /reel/<code>/ to a viewer without comments; /p/<code>/ is the same post with them (seen on 2026-12-30). */
@@ -165,12 +213,8 @@ export async function collectInstagramChromeComments(options: {
           try {
             await page.goto(postPage(code), { waitUntil: 'domcontentloaded' });
             await page.waitForSelector('a[href*="/c/"]', { timeout: 8000 }).catch(() => undefined);
-            // Replies are folded in; without opening them an answered comment would look open.
-            for (const button of await page
-              .getByRole('button', { name: /(Antworten ansehen|View .*repl)/i })
-              .all())
-              await button.click().catch(() => undefined);
-            await page.waitForTimeout(1000);
+            // Without opening the replies an answered comment would look open.
+            await unfoldReplies(page);
             const cells = await readCells(page);
             if (cells.length === 0 && (commentCount(description) ?? 0) > 0)
               warnings.push(`Reel ${code}: comments could not be read`);
@@ -257,15 +301,28 @@ export async function postInstagramChromeReply(
       await box.fill('');
       return '';
     }
-    const answer = page.waitForResponse(
-      (res) =>
-        res.request().method() === 'POST' &&
-        /\/comments\/\d+\/add\/|\/graphql\//.test(res.url()) &&
-        (res.request().postData() ?? '').includes(comment.id),
-    );
+    const answer = page
+      .waitForResponse(
+        (res) =>
+          res.request().method() === 'POST' &&
+          /\/comments\/\d+\/add\/|\/graphql\//.test(res.url()) &&
+          (res.request().postData() ?? '').includes(comment.id),
+      )
+      .catch(() => null);
     options.onSending?.();
     await send.click();
     const response = await answer;
+    if (!response) {
+      // Instagram does not always say so (seen on 2027-01-01): then the page itself has to show the reply.
+      await page.goto(postPage(comment.commentUrl.split('/p/')[1].split('/')[0]), {
+        waitUntil: 'domcontentloaded',
+      });
+      await page.waitForSelector(`a[href*="/c/${comment.id}"]`).catch(() => undefined);
+      await unfoldReplies(page);
+      const shown = ownReply(await readCells(page), options.account, comment.id, text);
+      if (shown) return shown.id;
+      throw new Error('Instagram: no answer, and the reply is not on the page');
+    }
     const body = await response.text();
     if (!response.ok() || /"status":\s*"fail"|"errors":\s*\[/.test(body))
       throw new Error(`Instagram API ${response.status()}: the reply was not accepted`);
