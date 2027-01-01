@@ -42,3 +42,4 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Vier Filme an einem Tag](memes.md) - Folgen 036 bis 039: eine Linie, ein Gesicht, ein Spiel, ein Zähler rückwärts, dazu der Baukasten
 * [Arena](arena.md) - Bots gegen Physik: Aufgaben prüfen, Fallen, Ablauf für neue Folgen
 * [Log](log.md) - Chronik (neueste Einträge oben)
+* [Vier stumme Filme, die rühren sollen](tears.md) - Prototypen in Blender: Blume, Schatten, Ball, Neun Leben

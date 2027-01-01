@@ -2,6 +2,10 @@
 
 ## 2027-01-01
 
+**Release** 045 [Zwei Schatten](/tears.md) am 1. Januar, auf Wunsch des Menschen und gegen die Stimme des Rats: unser erster trauriger Film.
+
+**Fehler** [Vier stumme Filme](/tears.md): Die Hand des Alten steckte in seinem Körper. Arm neu gestellt, neue Prüfung `arms.py`.
+
 **Release** 038 [Welches davon ist die Katze?](/memes.md) sofort auf YouTube, TikTok und Instagram, auf Wunsch des Menschen statt am 2. Januar.
 
 **Neu** Folgen 042 bis 044: [Warum lässt sie nicht los?](/hang.md), [Wer bewegt die Steine?](/roll.md), [Hundert Mäuse](/heist.md).

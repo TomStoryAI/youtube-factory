@@ -140,5 +140,11 @@
     "claim": "A first result is finished within two seconds and the next, bigger one is already in the picture: that keeps more people.",
     "from": "Review of 2027-01-01: true for 018, 019, 024, 026 and 032, mostly not for the others. Seen afterwards. Written down before their numbers: 038 does not do it and should end below 58 %. 042, 043 and 044 were rebuilt before their release so that they do it and should hold 62 %; if two of these three stay below 58 %, this is wrong.",
     "tests": []
+  },
+  {
+    "id": "quiet-tears",
+    "claim": "A quiet, sad story of 50 seconds without a joke keeps people as well as our funny films.",
+    "from": "The owner's own story, 2027-01-01. The council voted against it, the owner loves it. A guess.",
+    "tests": []
   }
 ]
