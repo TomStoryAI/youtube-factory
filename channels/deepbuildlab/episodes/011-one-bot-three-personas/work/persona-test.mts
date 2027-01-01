@@ -7,9 +7,9 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { closedArgs, closedEnv } from '../../../../../packages/platforms/comments/haiku';
-import { claudePath } from '../../../../../packages/platforms/comments/helper';
-import { buildSystemPrompt, readDraft } from '../../../../../packages/platforms/comments/suggest';
+import { closedArgs, closedEnv } from '@youtube-factory/platforms/comments/haiku';
+import { claudePath } from '@youtube-factory/platforms/comments/helper';
+import { buildSystemPrompt, readDraft } from '@youtube-factory/platforms/comments/suggest';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..', '..', '..', '..');
