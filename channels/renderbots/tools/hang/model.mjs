@@ -170,6 +170,10 @@ export const arms = (t) => [
     [T.drops, 'stop'],
     [T.drops + 0.2, 'back'],
     [T.drops + 0.6, 'wide'],
+    // The jerk swings it once.
+    [T.catch + 0.02, 'wide'],
+    [T.catch + 0.2, 'flung'],
+    [T.catch + 0.55, 'wide'],
     // One paw is enough to catch the tail. The other one goes back up when her head is out of the picture.
     [T.bird + 0.1, 'wide'],
     [T.bird + 0.5, 'high'],
@@ -188,7 +192,8 @@ const spread = (t) => [
           smooth(T.seen + 0.56, T.seen + 0.66, t) *
           (1 - smooth(T.seen + 0.74, T.seen + 0.86, t))) *
       (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
-  smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.bird + 0.75, T.bird + 0.9, t)),
+  smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.bird + 0.75, T.bird + 0.9, t)) +
+    0.3 * smooth(T.catch, T.catch + 0.14, t) * (1 - smooth(T.catch + 0.3, T.catch + 0.7, t)),
 ];
 
 /** The big swing that saves the sleeper: to and fro under the moon. */
@@ -327,7 +332,7 @@ const SHOTS = {
   swing: { S: 0.6, from: [0.2, -0.7, 2.95], look: [0.02, -0.55, 0], open: 0.005, fov: 56 },
   rock: { S: 0.25, from: [-0.16, 0.12, 1.2], look: [0, -0.2, 0.05], open: 0.012, fov: 54 },
   feet: { S: 0.6, from: [0.15, -0.45, 3.35], look: [0.44, -0.66, 0.2], open: 0.006, fov: 55 },
-  tips: { S: 0.42, from: [0.86, -0.5, 2.5], look: [1.02, -0.78, 0.5], open: 0.007, fov: 44 },
+  tips: { S: 0.42, from: [0.79, -0.5, 2.5], look: [0.95, -0.78, 0.5], open: 0.007, fov: 44 },
   slips: { S: 0.5, from: [0.15, -0.14, 2.85], look: [0.41, -0.25, 0.1], open: 0.006, fov: 56 },
   misses: { S: 0.44, from: [0.3, 0.22, 2.4], look: [0.4, -0.06, 0], open: 0.007, fov: 62 },
   lies: { S: 0.55, from: [0.25, -0.75, 3.3], look: [0.33, -0.75, 0.2], open: 0.006, fov: 57 },

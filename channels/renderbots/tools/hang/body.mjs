@@ -32,6 +32,8 @@ const POSES = {
   side: { at: [0.56, -0.7, 0.6], elbow: [0.3, -1, 0], turn: [0, 0.9, -0.4] },
   // Pulled back from it, so that it can fall past in front of the arm.
   back: { at: [0.6, -0.7, 0.27], elbow: [0.5, -1, -0.1], turn: [0, 0.6, -0.4] },
+  // Flung down by the jerk when the tail stops her.
+  flung: { at: [0.82, -0.62, 0.22], elbow: [0.5, -1, 0], turn: [0, 0.5, -0.75] },
   // Flat against something that leans towards her.
   stop: { at: [0.755, -0.77, 0.48], elbow: [0, -1, -0.4], turn: [0, 1.2, -0.5] },
   // Empty: it opens, it stretches after what is gone, it waits for the jump.
