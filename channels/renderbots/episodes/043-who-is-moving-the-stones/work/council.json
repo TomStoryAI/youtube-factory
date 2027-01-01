@@ -12,10 +12,18 @@
     "Dark dots in the white fur and bald lids in 4K: skin in the colour of the hair, and only the line of the shut eye (look at the 4K film)",
     "The ball floated above her fur, the fall was full of clouds, and the cut was almost white: it now lies in the fur, measured in the test, the clouds are few, and a stone hides the cut (independent check of the pictures)",
     "The ball rolled through the nose of the giant: it now touches it, the nose twitches, and the ball hops over it (second independent check)",
-    "The tail explained too little: its white tip now also pushes the late stone and the last one, and lifts the stone that hides the cut (second independent check)"
+    "The tail explained too little: its white tip now also pushes the late stone and the last one, and lifts the stone that hides the cut (second independent check)",
+    "The tail hint and the payoff must be longer and clearer: tail under three stones, hop over the nose twice as high (both rounds)"
   ],
   "rejected": [
     "The ending is a broken edit: the order of events stays, fall, fur, face, nose, path, because it is logical; only what she does in it was missing",
-    "Lay the stones in front of her nose flat on the grass: they hover above it like all stones of the film, and their shadows now show that clearly"
-  ]
+    "Lay the stones in front of her nose flat on the grass: they hover above it like all stones of the film, and their shadows now show that clearly",
+    "No fur, no hop over the nose, no ball on the face, no sound (Gemini on the finished file): all of it is in the pictures between 14.5 and 19.3 s, checked picture by picture by somebody who did not build the film, and the sound is at -18 LUFS; Gemini only looks at about one picture a second"
+  ],
+  "film": {
+    "at": "2027-01-01T14:42:14.248Z",
+    "seen": [
+      "5c412b9b1768825d"
+    ]
+  }
 }

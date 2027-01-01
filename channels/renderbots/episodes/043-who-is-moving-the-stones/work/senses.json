@@ -1,0 +1,92 @@
+{
+  "film": "5c412b9b1768825d",
+  "rounds": [],
+  "eyes": {
+    "at": "2027-01-01T14:42:14.046Z",
+    "by": "independent visual check",
+    "seconds": 20.4,
+    "open": [
+      {
+        "second": 5,
+        "what": "Stones still fly alone with no tail, 0.2-2.0 and 4.9-9.9. The tail is now seen at 2.1-2.7, 3.5-3.85 and 11.2-11.9, so the idea is clear without it",
+        "bad": 1
+      },
+      {
+        "second": 16,
+        "what": "the shadow of the lying stone on the tail is a small dark red patch that looks like a hole, 15.93-16.1 and 16.7-16.9",
+        "bad": 1
+      },
+      {
+        "second": 3.75,
+        "what": "The late stone seems to cut into the waiting stone at its right corner, 3.67-3.85 (unsure, may only be behind it)",
+        "bad": 1
+      },
+      {
+        "second": 1.73,
+        "what": "Fifth stone slides into its neighbour for 2 pictures (carried over from an earlier check, not enlarged this time)",
+        "bad": 1
+      },
+      {
+        "second": 14.8,
+        "what": "Thin gap between ball and fur on the back, 14.65-15.1",
+        "bad": 1
+      },
+      {
+        "second": 16.3,
+        "what": "The giant's closed eyes are thick black bars with crumbled ends, 15.5-19.5",
+        "bad": 1
+      },
+      {
+        "second": 16.3,
+        "what": "Stones at rest hang above the grass, clearest the single one before the left paw, 15.5-18.1 (on purpose)",
+        "bad": 1
+      },
+      {
+        "second": 16.3,
+        "what": "The giant's paws have no arms, the right one is grey-blue and seems to hover",
+        "bad": 1
+      },
+      {
+        "second": 10.25,
+        "what": "Hops hang about a quarter of a ball high, 10.15-11.3",
+        "bad": 1
+      },
+      {
+        "second": 12.2,
+        "what": "About 0.7 s with little movement before the fall, 11.9-12.6",
+        "bad": 1
+      },
+      {
+        "second": 0.9,
+        "what": "Smeared stones close to the camera, grey block 1.0-1.2, also 4.5-5.0",
+        "bad": 1
+      },
+      {
+        "second": 17.8,
+        "what": "Ball slightly egg-shaped while it slides down the forehead, 17.7-17.9, about 10 percent taller than wide",
+        "bad": 1
+      },
+      {
+        "second": 18.9,
+        "what": "The kitten's whiskers show a comb pattern in fast moments, 14.5, 15.1, 17.7-18.1, 18.7-19.2",
+        "bad": 1
+      }
+    ],
+    "fixed": [
+      "Ball no longer goes through the nose: it stops above it, hops, and falls in front of it, 18.15-19.0 checked picture by picture",
+      "Nose stays in the face: it wiggles left and right by about a third of its own width, 18.27-18.5, and ends where it started",
+      "Slow second over the forehead is gone: the ball slides down in about half a second",
+      "Late stone: tail catches it from below and pushes it under the ball, 3.5-3.85",
+      "Last stone: tail holds it from 11.2 to 11.7 and then leaves downwards",
+      "Carried stones on the grass pass over the laid stones with air, no cut corner seen, 15.6-17.7",
+      "Last stone is thrown by the tail: tail waits with it from 18.1, throws from 19.6, fur visible until about 19.85",
+      "Ball touches the fur at 14.5 and on the forehead, lands cleanly on the first stone at 19.27",
+      "Loop: last and first picture match, no white flash",
+      "Hop over the nose is now about a third of the ball high (before about a fifth) and easy to read; the ball touches the nose from above, rises, and falls in front of it, nothing cuts through, 18.1-19.3",
+      "The nose twitch is bigger: the nose swells by about a fifth and swings left and right, stays in the face and goes back to its size, 18.25-18.9",
+      "Tail tip stays round and furry when it lets go of a stone, no folded paper look any more, 16.1-16.3 and 16.87-17.1",
+      "No white hairs through the top of the carried stone: enlarged at 15.92-16.05 and 16.69-16.82; at 17.47 only seen in the smaller sheet",
+      "Last stone keeps moving while it fills the picture (about 6 pictures, 20.10-20.18) and gets faster evenly, no stop any more"
+    ]
+  }
+}
