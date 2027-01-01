@@ -192,7 +192,7 @@ export function way(t) {
   return [x, z, t >= T.again ? n - TABLE.at(-2)[2] : n];
 }
 
-/** The tail, in the measure of her lying body: from the root to the tip. Only the front half moves. */
+/** The tail, in the measure of her lying body: from the root to the tip. Only the front half moves, but for the one that trails behind her. */
 const ROOT = [
   [0.12, 0.09, -0.4],
   [-0.3, 0.09, -0.4],
@@ -219,6 +219,16 @@ export const TAIL = {
   side: [...ROOT, [-0.68, 0.28, 0.24], [-0.94, 0.56, 0.6], [-0.74, 0.62, 1.06]],
   show: [...ROOT, [-0.64, 0.26, 0.16], [-0.94, 0.78, 0.4], [-0.68, 1.04, 0.66]],
   ahead: [...ROOT, [-0.63, 0.22, 0.28], [-0.66, 0.52, 0.62], [-0.52, 0.62, 1.2]],
+  // Low round her bottom while she turns, so close that the post has room; then behind her while she runs.
+  low: [...ROOT, [-0.6, 0.16, -0.36], [-0.48, 0.22, -0.6], [-0.2, 0.24, -0.72]],
+  trail: [
+    [0.12, 0.09, -0.4],
+    [-0.08, 0.13, -0.56],
+    [-0.26, 0.2, -0.74],
+    [-0.36, 0.25, -0.93],
+    [-0.38, 0.35, -1.13],
+    [-0.34, 0.5, -1.28],
+  ],
 };
 const path = (t, keys) => {
   let now = TAIL[keys[0][1]];
@@ -250,8 +260,8 @@ function tail(t) {
         [at - 0.1, 'knock', 0.1],
         [at + 0.03, 'ready', 0.13],
       ]),
-      [FORK.turn, 'left', 0.4],
-      [FORK.off, 'ahead', 0.4],
+      [FORK.turn, 'low', 0.32],
+      [FORK.off + 0.15, 'trail', 0.4],
     ]);
   if (t < T.pat) {
     const p = path(t, [

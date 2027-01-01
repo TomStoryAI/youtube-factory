@@ -57,6 +57,20 @@ describe('a hundred mice and a cat', () => {
     expect(state(T.cow - 0.01).lids[1]).toBeLessThan(0.3);
     expect(T.cow).toBeLessThanOrEqual(1.9);
   });
+  it('keeps the tail behind her while she turns to the left, never over or beside her face', () => {
+    every(1 / 60, (t) => {
+      if (t < FORK.turn + 0.25 || t >= T.stall) return;
+      const s = state(t);
+      // The camera looks along the road, so this is how far to the right something is in the picture.
+      const right = ([x, , z]) => x * Math.cos(s.turn) + z * Math.sin(s.turn);
+      const nose = right([0, 0, 0.6]);
+      for (const p of s.tail) {
+        expect(p[2], `in front of her shoulders at ${t}`).toBeLessThan(0);
+        if (p[1] > 0.36) expect(right(p), `up beside her face at ${t}`).toBeGreaterThan(nose + 0.6);
+        if (t > FORK.off + 0.15) expect(right(p), `before her nose at ${t}`).toBeGreaterThan(nose);
+      }
+    });
+  });
   it('has the fish in the crate before the tail takes it', () => {
     const [a, b] = [state(STALL.take - 0.001), state(STALL.take)].map((s) => s.fish.at);
     expect(Math.hypot(...a.map((x, i) => x - b[i]))).toBeLessThan(0.01);
