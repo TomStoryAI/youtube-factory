@@ -233,20 +233,24 @@ const arrow = (colour, k, draw) => {
   face.castShadow = false;
   return group(board, face);
 };
-const write =
-  (text, x = 300) =>
-  (g) => {
-    g.fillStyle = '#fffaf0';
-    g.font = '900 112px "Arial Rounded MT Bold", Arial, sans-serif';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText(text, x, 86);
-  };
+/** From where to where each word reaches on its board of 600. */
+export const WORDS = {};
+const write = (text, from, to) => (g) => {
+  const font = (size) => `900 ${size}px "Arial Rounded MT Bold", Arial, sans-serif`;
+  g.fillStyle = '#fffaf0';
+  g.font = font(100);
+  g.font = font(Math.min(108, (100 * (to - from)) / g.measureText(text).width));
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  const wide = g.measureText(text).width;
+  WORDS[text] = [(from + to - wide) / 2, (from + to + wide) / 2];
+  g.fillText(text, (from + to) / 2, 86);
+};
 /** Two boards on a post: the one the mice want, and the one she wants. */
 export function signpost() {
-  const far = arrow('#3c6fb8', 1, write('FAR AWAY'));
+  const far = arrow('#3c6fb8', 1, write('FAR AWAY', 40, 560));
   const food = arrow('#e2673d', -1, (g) => {
-    write('FISH', 385)(g);
+    write('FISH', 300, 555)(g);
     g.beginPath();
     g.ellipse(140, 80, 72, 38, 0, 0, 7);
     g.moveTo(198, 80);

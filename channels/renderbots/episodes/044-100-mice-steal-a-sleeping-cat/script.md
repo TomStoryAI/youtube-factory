@@ -1,16 +1,16 @@
 # 100 Mice Steal a Sleeping Cat 🐭
 
-9:16, 21.6 s, 4K, no voice. The only words are on a signpost.
+9:16, 21.2 s, 4K, no voice. The only words are on a signpost.
 
 | Time | Picture | Sound |
 | --- | --- | --- |
-| 0.0–2.5 | The front door. She glides towards us on a hundred running mice. One eye opens, all freeze and sweat, the one in front cannot stop and tips over his nose. The eye shuts, on tiptoe | Plucked tiptoe with every step, then silence and one harp note |
-| 2.5–5.1 | The garden fence. A cow forgets to chew. The sleeping cat waves to her with the tip of her tail | Two chews, a slide up, three small waves |
-| 5.1–7.8 | The crossing. A hamster on a drum stops a yellow car, its lights blink twice | The tune a step higher, a soft engine, two blinks |
-| 7.8–12.3 | The signpost: FAR AWAY to one side, FISH to the other. They turn to FAR AWAY. Her eyes stay shut, the tail comes up, taps the first mouse twice and points the other way. Everybody looks, everybody turns | The tune breaks off, tap, tap, a slide to the side |
-| 12.3–17.9 | The fish stall. Both eyes open and she looks at us. The tail fetches a fish, it goes in whole and comes out as bones. She winks | A soft cushion, a warm chord, gulp, a real purr |
-| 17.9–19.6 | Eyes shut. The tail pats the first mouse and points ahead | Two taps, a slide up |
-| 19.6–21.6 | Out of the front door, once more, straight into the first picture | The tune asks for its beginning |
+| 0.0–2.2 | The front door. She rocks towards us on a hundred running mice. The one in front trips and squeaks, one eye opens at 0.3 s, all freeze and sweat. He slides over his nose and lies on his back at 1.0 s, playing dead. The eye opens wider | Plucked tiptoe and hundreds of tiny feet, a squeak, then silence, a harp note, a soft thud, a higher note |
+| 2.2–4.0 | The garden fence. They carry her past us from left to right. The cow chews a daisy, sees the cat, stops with her mouth open, the daisy falls out. The sleeping cat waves with the tip of her tail | Four small crunches, a pop, four notes down, a soft thud |
+| 4.0–6.5 | The crossing, from above. They carry her over the stripes, out of one side and into the other. Behind them a hamster on a drum stops a yellow car, its lights blink twice | The tune a step higher, a soft engine, two toots of a small horn far away |
+| 6.5–11.3 | The signpost: FAR AWAY to one side, FISH to the other. They turn to FAR AWAY at once. Her eyes stay shut, the tail comes up, taps the first mouse twice and points up at the board with the fish, for nine tenths of a second. Everybody looks at the tip, everybody turns and leaves the picture where the board points | The tune breaks off, tap, tap, a slide up, a thud, the tune again |
+| 11.3–17.55 | The fish stall. Both eyes open once and look at us. The tail fetches a fish, her mouth opens, in it goes, full cheeks, one gulp, and out come the bones. She winks, and the tail throws the bones away | A soft cushion, a warm chord, a pop, three crunches, a deep gulp, a pop, a slide up, a real purr |
+| 17.55–19.2 | Eyes shut. The tail pats the first mouse and points ahead | Two taps, a slide up |
+| 19.2–21.2 | Out of the front door, once more, straight into the first picture | The door, and the tune asks for its beginning |
 
 **The surprise:** The one who is stolen is the one who drives.
 

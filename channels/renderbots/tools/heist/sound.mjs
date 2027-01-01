@@ -3,9 +3,43 @@
  * Four ways to play it: 'funny' plucked strings, 'dream' a harp, 'calm' wood and a clock, 'box' a music box.
  */
 import { PLAYED, play, strings } from '../kit/real.mjs';
-import { air, all, desk, flump, pad, popp, VOICES } from '../kit/voices.mjs';
-import { FORK, FREEZE, GO, PAT, PEEK, SECONDS, SHUT, STALL, T, way } from './model.mjs';
+import { air, all, desk, flump, midi, pad, popp, shape, VOICES } from '../kit/voices.mjs';
+import {
+  AMAZED,
+  FORK,
+  FREEZE,
+  GO,
+  hash,
+  LIES,
+  PAT,
+  PEEK,
+  SECONDS,
+  SHUT,
+  STALL,
+  T,
+  way,
+} from './model.mjs';
 
+/** A small horn behind a closed window: a few low partials, soft at both ends. */
+const horn = (notes, seconds) =>
+  shape(
+    seconds,
+    (t) =>
+      notes.reduce(
+        (a, m) =>
+          a + [1, 0.45, 0.16].reduce((b, g, i) => b + g * Math.sin(TAU * midi(m) * (i + 1) * t), 0),
+        0,
+      ) *
+      Math.min(1, t * 28) *
+      Math.min(1, (seconds - t) * 16),
+  );
+/** Something crisp between closed teeth. */
+const crunch = (seconds, colour) =>
+  air(
+    seconds,
+    () => colour,
+    (u) => Math.min(1, u * 14) * Math.exp(-5 * u) * (0.55 + 0.45 * Math.sin(u * 47)),
+  );
 const loud = (pair, k) => pair.map((side) => side.map((x) => k * x));
 const harp = (m, s = 1.4) => loud(PLAYED.harp(m, s), 1.9);
 const STYLES = {
@@ -39,6 +73,7 @@ const STYLES = {
     bedGain: 0.03,
   },
 };
+const TAU = Math.PI * 2;
 /** The tune of the thieves, D minor, one note for each half step of theirs; 0 is a rest. */
 const SNEAK = [62, 0, 65, 64, 62, 0, 57, 0, 62, 64, 65, 67, 69, 0, 65, 0];
 const COW = [65, 0, 69, 67, 65, 0, 60, 0, 65, 67, 69, 70, 72, 0, 69, 0];
@@ -48,15 +83,29 @@ export function compose(purr, style = 'funny') {
   const { put, hum, mix } = desk(SECONDS);
   const S = STYLES[style];
   const side = (i) => (i % 2 ? 0.24 : -0.24);
+  /** Four hundred little feet: soft ticks without a beat, spread over the whole width. */
+  const feet = (from, to, g = 1) => {
+    for (let t = from, i = 0; t < to; i++) {
+      put(
+        popp(57 + 9 * hash(i, from), 0.022),
+        t,
+        g * (0.028 + 0.03 * hash(i, 2)),
+        1.2 * (hash(i, 3) - 0.5),
+        0.15,
+      );
+      t += 0.018 + 0.03 * hash(i, 4);
+    }
+  };
   /** Steps of wood between two moments, in the time of their real feet, with the tune on top. */
-  const sneak = (from, to, tune, { root = 50, feet = 1, loud: g = 0.3 } = {}) => {
+  const sneak = (from, to, tune, { root = 50, loud: g = 0.3 } = {}) => {
+    feet(from, to);
     let last = Math.floor(way(from)[2] * 2);
     let i = 0;
     for (let t = from; t < to; t += 1 / 480) {
       const n = Math.floor(way(t)[2] * 2);
       if (n === last) continue;
       last = n;
-      put(PLAYED.marimba(i % 2 ? 57 : 50, 0.4), t, 0.1 * feet, side(i), 0.2);
+      put(PLAYED.marimba(i % 2 ? 57 : 50, 0.4), t, 0.1, side(i), 0.2);
       const m = tune[i % tune.length];
       if (m) put(S.note(m), t, g, -side(i) * 0.7, 0.35);
       if (i % 4 === 0) put(S.deep(root - 12 + (i % 8 ? 7 : 0)), t, 0.3, 0, 0.2);
@@ -88,12 +137,16 @@ export function compose(purr, style = 'funny') {
     );
   };
   const tap = (at, m) => {
-    put(popp(m, 0.06), at, 0.28, -0.2, 0.25);
+    put(popp(m, 0.06), at, 0.36, -0.2, 0.25);
     put(PLAYED.marimba(m, 0.5), at, 0.26, -0.2, 0.3);
   };
 
   // 1. They run. One eye: nobody breathes. Only the one in front cannot stop.
   sneak(0, FREEZE - 0.03, SNEAK, { loud: 0.32 });
+  // He trips and squeaks; later he falls over.
+  put(popp(79, 0.07), 0.1, 0.2, -0.1, 0.25);
+  put(popp(55, 0.1), LIES - 0.03, 0.32, 0, 0.25);
+  put(S.long(77, 1.2), LIES + 0.24, 0.16, 0.15, 0.55);
   put(S.long(74, 1.6), PEEK + 0.1, 0.2, 0.15, 0.5);
   put(S.long(68, 1.6), FREEZE + 0.05, 0.22, -0.1, 0.5);
   for (let i = 0; i < 5; i++)
@@ -109,10 +162,13 @@ export function compose(purr, style = 'funny') {
   // 2. The cow chews, and then she does not.
   sneak(T.cow, T.road, COW, { root: 53 });
   put(S.bed([57, 60, 65], T.road - T.cow), T.cow, S.bedGain, 0, 0.5);
-  for (const at of [0.1, 0.38]) put(popp(50, 0.09), T.cow + at, 0.2, 0.35, 0.2);
-  put(flump(58, 0.3, 0.04), T.cow + 0.66, 0.22, 0.35, 0.25);
-  swish(3.1, [65, 69, 72, 77]);
-  all([3.62, 3.86, 4.1], (at, i) => put(S.long(i % 2 ? 81 : 77, 0.7), at, 0.13, -0.35, 0.5));
+  for (const at of [0.06, 0.24, 0.41, 0.58]) put(crunch(0.13, 0.09), T.cow + at, 2, 0.3, 0.15);
+  // Her mouth falls open, and after it the flower.
+  put(popp(52, 0.1), T.cow + AMAZED.gapes, 0.3, 0.3, 0.25);
+  all([81, 77, 74, 69], (m, i) =>
+    put(S.long(m, 0.7), T.cow + AMAZED.drops + 0.1 * i, 0.15, 0.3 - 0.06 * i, 0.45),
+  );
+  put(flump(62, 0.25, 0.05), T.cow + AMAZED.lands, 0.24, 0.1, 0.25);
   // 3. The street: a warm engine waits, two blinks of its lights.
   sneak(T.road, T.fork, STREET, { root: 55 });
   put(
@@ -127,8 +183,7 @@ export function compose(purr, style = 'funny') {
     0.1,
   );
   for (const at of [0.9, 1.25]) {
-    put(S.long(69, 0.5), T.road + at, 0.16, 0.4, 0.4);
-    put(S.long(74, 0.5), T.road + at, 0.14, 0.4, 0.4);
+    put(horn([57, 61], at < 1 ? 0.13 : 0.2), T.road + at, 0.075, 0.4, 0.35);
   }
   // 4. Far away! The tune is sure of itself, until somebody taps on a shoulder.
   sneak(T.fork, FORK.tap[0] - 0.12, SNEAK, { loud: 0.32 });
@@ -146,20 +201,24 @@ export function compose(purr, style = 'funny') {
     put(S.long(m, 2.2), STALL.awake + 0.02 + 0.035 * i, 0.24, -0.25 + 0.1 * i, 0.5),
   );
   put(S.bed([57, 62, 66], T.pat - STALL.awake), STALL.awake, S.bedGain * 1.2, 0, 0.6);
-  for (const at of [14.15, 14.24]) put(popp(76, 0.035), at, 0.08, 0, 0.2);
-  swish(13.55, [62, 66, 69]);
+  swish(STALL.up, [62, 66, 69]);
   swish(STALL.dip, [74, 71, 69, 66, 62], [-0.2, -0.7]);
   put(popp(57, 0.09), STALL.take, 0.3, -0.6, 0.25);
   swish(STALL.take + 0.3, [66, 69, 74, 78], [-0.6, 0]);
   // In it goes, out come the bones.
-  put(popp(52, 0.11), STALL.mouth + 0.1, 0.34, 0, 0.2);
-  for (const [i, at] of [0.28, 0.4, 0.52].entries())
-    put(popp(60 + i, 0.05), STALL.mouth + at, 0.13, 0.05, 0.2);
+  put(popp(57, 0.09), STALL.open + 0.04, 0.24, 0, 0.25);
+  put(popp(50, 0.12), STALL.mouth + 0.12, 0.34, 0, 0.2);
+  put(popp(40, 0.2), STALL.gulp + 0.04, 0.5, 0, 0.2);
+  for (const [i, at] of [0.06, 0.19, 0.32].entries())
+    put(crunch(0.14, 0.11 - 0.01 * i), STALL.shut + at, 7, 0.05, 0.15);
+  put(popp(69, 0.08), STALL.gone + 0.02, 0.36, -0.15, 0.3);
   swish(STALL.gone - 0.05, [81, 78, 74, 78, 81], [0, -0.6], 0.15, 0.045);
   all([74, 78, 81], (m, i) =>
     put(PLAYED.marimba(m, 0.4), STALL.gone + 0.12 + 0.07 * i, 0.15, -0.4, 0.3),
   );
   // The wink, and a real purr.
+  // Away with the bones.
+  swish(STALL.toss, [74, 78, 81, 86], [-0.4, -0.8], 0.12, 0.04);
   put(S.long(78, 1.6), STALL.wink + 0.05, 0.22, 0.2, 0.55);
   put(S.long(86, 1.6), STALL.wink + 0.14, 0.14, 0.25, 0.55);
   put(hum(purr, T.again + 0.6 - STALL.gone, 1.05), STALL.gone + 0.2, 0.15, 0, 0.06);

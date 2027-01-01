@@ -148,7 +148,7 @@ export function compose(purr, style = 'dream') {
   put(S.note(72), T.land + 0.72, 0.2, 0, 0.5);
   put(flump(60, 0.3, 0.03), T.land + 1.06, 0.1, 0, 0.3);
   put(hum(purr, SECONDS - 0.5 - T.land, 1.1), T.land + 0.15, 0.18, 0, 0.06);
-  bed([53, 60, 65], T.land, T.nose + 0.3);
+  bed([53, 60, 65], T.land, T.nose + 0.9);
   // 9. That is who it was: her tail lays stone after stone, with the same notes and the same knocks as in the beginning.
   LAYS.forEach((at, i) => {
     put(S.note(noteOf(i + 1)), at, 0.24, 0.2 - 0.2 * i, 0.45);
@@ -159,7 +159,7 @@ export function compose(purr, style = 'dream') {
   put(S.note(53), LAYS[0], 0.2, 0, 0.45);
   put(S.note(57), LAYS[2], 0.2, 0, 0.45);
   // 10. Over her nose, and down on the path.
-  all([77, 76, 74, 72, 69, 67], (m, i) => put(S.note(m), T.nose + 0.62 + 0.14 * i, 0.17, 0, 0.5));
+  all([77, 76, 74, 72, 69, 67], (m, i) => put(S.note(m), T.nose + 1.25 + 0.14 * i, 0.17, 0, 0.5));
   put(S.note(72, 2), T.save, 0.26, 0, 0.5);
   put(S.note(60, 2), T.save, 0.22, 0, 0.5);
   tap(T.save, 0);

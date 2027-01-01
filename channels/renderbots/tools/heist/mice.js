@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { furry, wet } from '/domino/cat.js';
 import { ball, std } from '/kit/solids.js';
 import { clamp, v } from '/kit/studio.js';
+import { SKIN } from './groom.js';
 
 const near = (a, b, k) => clamp((k - a) / (b - a));
 const GREY = new THREE.Color('#d2ccc8');
@@ -18,6 +19,7 @@ const COATS = ['#b9b6c4', '#b9b6c4', '#a5a3b3', '#c69f7c', '#fbf3ea'].map(
 function crowdFur(g, paint, many, opts) {
   const one = furry(g, paint, opts);
   const [skin, shells] = one.children;
+  skin.material.color.copy(SKIN);
   const layers = shells.count;
   const old = shells.material.onBeforeCompile;
   shells.material.onBeforeCompile = (s) => {
@@ -171,6 +173,7 @@ export function crowd(many) {
         ears: down = 0,
         shake = 0,
         tip = 0,
+        flat = 0,
         sweat = 0,
         clock = 0,
         happy = 0,
@@ -178,8 +181,13 @@ export function crowd(many) {
     ) {
       const w = stride * Math.PI * 2;
       // Who tips over his nose stands on his front feet.
-      o.position.set(x + shake, y + 0.36 * scale * Math.sin(tip), z);
-      o.rotation.set(tip, turn, 0, 'YXZ');
+      // Neither his front feet nor his nose go into the stone.
+      const high = Math.max(0.47 * Math.sin(tip), 1.12 * Math.sin(tip) - 0.3 * Math.cos(tip), 0);
+      // He rolls around his middle, onto his back with his feet up.
+      const roll = 2.5 * flat;
+      const lift = 0.41 * (1 - Math.cos(roll)) + 0.13 * Math.sin(Math.min(roll, Math.PI / 2));
+      o.position.set(x + shake + scale * 0.41 * Math.sin(roll), y + scale * (high + lift), z);
+      o.rotation.set(tip, turn, roll, 'YXZ');
       o.scale.setScalar(scale);
       o.updateMatrix();
       const hop = run * 0.03 * Math.sin(2 * w);

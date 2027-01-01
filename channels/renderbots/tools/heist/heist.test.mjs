@@ -3,9 +3,12 @@ import {
   COUNTER,
   CRATE,
   FORK,
+  FREEZE,
+  GO,
   GUARD,
   HERO,
   MICE,
+  PAT,
   POST,
   place,
   SECONDS,
@@ -44,8 +47,14 @@ describe('a hundred mice and a cat', () => {
     });
   });
   it('stands still when they freeze, when she taps and at the stall', () => {
-    for (const t of [1.2, 1.5, FORK.point + 0.2, STALL.awake, 16, 18.5])
+    for (const t of [FREEZE + 0.3, GO - 0.1, FORK.point + 0.2, STALL.awake, STALL.gone, PAT.tap[1]])
       expect(state(t).speed).toBeLessThan(0.01);
+  });
+  it('has its first result within 1.9 s, and the next danger still looks at him', () => {
+    expect(state(0.4).lids[1]).toBeLessThan(0.65);
+    expect(state(1).hero.flat).toBeGreaterThan(0.9);
+    expect(state(1.9).hero.flat).toBeGreaterThan(0.9);
+    expect(state(1.9).lids[1]).toBeLessThan(0.3);
   });
   it('keeps her eyes shut while she steers, and both open at the stall', () => {
     every(0.05, (t) => {
@@ -53,28 +62,44 @@ describe('a hundred mice and a cat', () => {
     });
     for (const lid of state(STALL.awake + 0.4).lids) expect(lid).toBeLessThan(0.1);
   });
-  it('points to her right, and there they go', () => {
+  it('points at the board for more than half a second, and there they go', () => {
     const s = state(FORK.point + 0.35);
-    expect(s.tip[0]).toBeLessThan(-1);
+    expect(s.tip[0]).toBeLessThan(-0.9);
+    expect(s.tip[1]).toBeGreaterThan(1.1);
+    for (const t of [FORK.point + 0.5, FORK.point + 0.9, FORK.turn - 0.01]) {
+      expect(far(state(t).tip, s.tip), `tip at ${t}`).toBeLessThan(0.01);
+      expect(state(t).turn).toBe(s.turn);
+    }
     expect(state(FORK.tap[0] - 0.2).turn).toBeGreaterThan(0.3);
-    expect(state(T.stall - 0.1).turn).toBeLessThan(-0.5);
+    const end = state(T.stall - 0.05);
+    expect(end.turn).toBeLessThan(-1);
+    expect(end.x).toBeLessThan(s.x - 1.5);
   });
   it('runs into nothing', () => {
+    // One list and one look at it: a hundred thousand single expectations are slow.
+    const hits = [];
     every(0.05, (t) => {
       const s = state(t);
       for (const m of MICE) {
         const [x, z] = place(m, s);
-        for (const [what, r] of [
-          [POST, 0.07],
-          [GUARD, 0.34],
-        ])
-          expect(Math.hypot(x - what.x, z - what.z), `at ${t}`).toBeGreaterThan(r + 0.11);
-        if (t >= T.stall && t < T.again) {
-          expect(z, `counter at ${t}`).toBeGreaterThan(110 + COUNTER + 0.15);
-          expect(x > CRATE.x[1] + 0.06 || z < 110 + CRATE.z[0] - 0.1, `crate at ${t}`).toBe(true);
-        }
+        if (!(Math.hypot(x - POST.x, z - POST.z) > 0.07 + 0.11)) hits.push(`post at ${t}`);
+        if (!(Math.hypot(x - GUARD.x, z - GUARD.z) > 0.34 + 0.11)) hits.push(`drum at ${t}`);
+        if (t < T.stall || t >= T.again) continue;
+        if (!(z > 110 + COUNTER + 0.15)) hits.push(`counter at ${t}`);
+        if (!(x > CRATE.x[1] + 0.06 || z < 110 + CRATE.z[0] - 0.1)) hits.push(`crate at ${t}`);
       }
     });
+    expect(hits).toEqual([]);
+  });
+  it('carries her from one side to the other past the cow and over the crossing', () => {
+    for (const [from, to] of [
+      [T.cow, T.road],
+      [T.road, T.fork],
+    ]) {
+      const [a, b] = [state(from + 0.001), state(to - 0.01)];
+      expect(b.z - a.z).toBeGreaterThan(2.5);
+      expect(far(a.shot.from, b.shot.from)).toBeLessThan(0.01);
+    }
   });
   it('ends as it begins', () => {
     const [a, b] = [state(0), state(SECONDS)];

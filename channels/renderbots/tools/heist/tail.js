@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { furry, ORANGE, STRIPE, WHITE } from '/domino/cat.js';
 import { clamp, v } from '/kit/studio.js';
+import { ROOT } from './groom.js';
 
 const near = (a, b, k) => clamp((k - a) / (b - a));
 const [LONG, ROUND, WIDE] = [70, 20, 0.062];
@@ -34,7 +35,7 @@ export function steering(rest) {
   lay(rest);
   g.setAttribute('rest', at.clone());
   const coat = new Float32Array(at.count * 2);
-  for (let i = 0; i < coat.length; i += 2) [coat[i], coat[i + 1]] = [1, 0.5];
+  for (let i = 0; i < coat.length; i += 2) [coat[i], coat[i + 1]] = [1, ROOT];
   g.setAttribute('coat', new THREE.BufferAttribute(coat, 2));
   const tube = furry(
     g,

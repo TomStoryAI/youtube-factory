@@ -7,14 +7,18 @@ import { box, group, mesh, one, std } from '/kit/solids.js';
 import { hash, show, studio, v } from '/kit/studio.js';
 import { makeHamster } from '/wheel/hamster.js';
 import { wholeCow } from '/zoo/cow.js';
+import { FACE, groom, MOUTH, seatNose, skinAt } from './groom.js';
 import { crowd } from './mice.js';
 import {
+  AMAZED,
   CARRIED,
   COUNTER,
   COW,
   CRATE,
   clamp,
+  FREEZE,
   GUARD,
+  lerp,
   M,
   METRE,
   MICE,
@@ -22,6 +26,7 @@ import {
   POST,
   ROAD,
   SECONDS,
+  STALL,
   smooth,
   place as spot,
   state,
@@ -29,7 +34,7 @@ import {
   TAIL,
   TAXI,
 } from './model.mjs';
-import { crate, oneFish, podium, signpost, skeleton, stall, tree } from './sets.js';
+import { crate, oneFish, podium, signpost, skeleton, stall, tree, WORDS } from './sets.js';
 import { steering } from './tail.js';
 
 const s = studio({ fine: 2, more: { logarithmicDepthBuffer: true } });
@@ -282,6 +287,36 @@ const cow = wholeCow();
 cow.holder.scale.setScalar(3);
 cow.holder.position.set(COW.x, 0, COW.z);
 cow.holder.rotation.y = -Math.PI / 2;
+// A mouth that can fall open, and what she was chewing.
+const maw = mesh(new THREE.SphereGeometry(1, 32, 24), std('#5a2030', { roughness: 0.5 }));
+const tongue = mesh(new THREE.SphereGeometry(1, 24, 16), std('#e8707a', { roughness: 0.4 }));
+const snout = cow.holder.children[1].children[0];
+snout.add(maw, tongue);
+const daisy = group(
+  mesh(
+    one(
+      Array.from({ length: 9 }, (_, i) =>
+        new THREE.SphereGeometry(1, 14, 10)
+          .scale(0.055, 0.11, 0.022)
+          .translate(0, 0.14, 0)
+          .rotateZ((i * Math.PI * 2) / 9),
+      ),
+    ),
+    std('#fffdf6', { roughness: 0.6 }),
+  ),
+  mesh(
+    new THREE.SphereGeometry(1, 20, 14).scale(0.085, 0.085, 0.05).translate(0, 0, 0.02),
+    std('#ffc62e', { roughness: 0.6 }),
+  ),
+);
+/** Its stalk ends in the corner of her mouth. */
+const STALK = 0.42;
+const stalk = mesh(
+  new THREE.CylinderGeometry(0.022, 0.022, STALK, 8).translate(0, -STALK / 2, -0.02),
+  std('#4d8a37', { roughness: 0.8 }),
+);
+daisy.add(stalk);
+scape.add(daisy);
 const cab = taxi();
 cab.scale.setScalar(4);
 cab.rotation.y = Math.PI;
@@ -297,9 +332,9 @@ const lamps = new THREE.Mesh(
 );
 lamps.position.set(TAXI.x, 0, TAXI.z);
 const guard = makeHamster();
-guard.holder.scale.setScalar(0.72);
+guard.holder.scale.setScalar(0.95);
 guard.holder.position.set(GUARD.x, GUARD.y, GUARD.z);
-guard.holder.rotation.y = -Math.PI / 2 + 0.25;
+guard.holder.rotation.y = -Math.PI / 2 + 0.3;
 const drum = podium(GUARD.y);
 drum.position.set(GUARD.x, 0, GUARD.z);
 const post = signpost();
@@ -338,10 +373,54 @@ prey.scale.setScalar(1.15);
 const bones = skeleton();
 bones.scale.setScalar(1.15);
 lying.add(tail.all, prey, bones);
+const skull = face.children[0];
+groom(
+  cat.holder,
+  skull,
+  balls.map((o) => o.position),
+  shells.map((o) => o.children[0].children[1]),
+);
+const noseGap = seatNose(face, skull);
+// From above, a flat ear is a spike.
+for (const o of face.children)
+  if (o.isGroup && o.children[0]?.geometry?.type === 'ConeGeometry') o.scale.z = 1.7;
+/** A mouth, which the kit's cat does not have: she needs it for one bite. */
+const mouth = new THREE.Group();
+mouth.position.set(MOUTH.x, MOUTH.y, skinAt(skull, MOUTH.x, MOUTH.y));
+mouth.rotation.x = 0.3;
+mouth.add(
+  mesh(
+    new THREE.SphereGeometry(1, 40, 28).scale(MOUTH.wide, MOUTH.high, 0.0036),
+    std('#4a1626', { roughness: 0.6 }),
+  ),
+  mesh(
+    new THREE.SphereGeometry(1, 28, 20)
+      .scale(MOUTH.wide * 0.62, MOUTH.high * 0.42, 0.0024)
+      .translate(0, -MOUTH.high * 0.5, 0.0019),
+    std('#f0808c', { roughness: 0.45 }),
+  ),
+);
+face.add(mouth);
+/** Nothing of the fish is drawn behind her lips. */
+const lips = new THREE.Plane();
+renderer.localClippingEnabled = true;
+for (const o of [prey, bones])
+  o.traverse((q) => {
+    if (!q.isMesh) return;
+    q.material.clippingPlanes = [lips];
+    q.material.clipShadows = true;
+  });
 const mice = crowd(MICE.length);
 stage.add(mice.all);
 
-const [UP, ACROSS, spin] = [v(0, 1, 0), v(1, 0, 0), new THREE.Quaternion()];
+const UP = v(0, 1, 0);
+const [basis, hangs, bitten] = [
+  new THREE.Matrix4(),
+  new THREE.Quaternion(),
+  new THREE.Quaternion(),
+];
+/** How she gets the fish: from her right and a little from the front, in the measure of her body. */
+const BITE = v(0.66, -0.06, -0.75).normalize();
 const see = (s, x, z) => {
   const [dx, dy, dz] = [s.look[0] - x, s.look[1] - 0.07, s.look[2] - z];
   // Who stands in front of her rolls his eyes up and back, as far as eyes can go.
@@ -355,15 +434,20 @@ function place(t) {
   const { run, steps: n, fear } = s;
   stage.position.copy(turn([s.x, 0, s.z]));
   stage.rotation.y = Math.PI / 2 + s.turn;
-  const bob = 0.006 * run * Math.sin(n * Math.PI * 4);
-  cat.holder.position.set(0, CARRIED + Math.max(0, bob), 0.028 * s.jolt);
-  cat.holder.rotation.set(0.018 * s.jolt, 0, run * 0.012 * Math.sin(n * Math.PI * 2));
-  const chew = s.chew * Math.sin(t * 21);
+  // She rocks like a boat: from side to side in four steps, up and down in two. What is low rests on them, so she never sinks in.
+  const rock = 0.04 * run * Math.sin((n * Math.PI) / 2);
+  const bob = 0.024 * run * (0.5 - 0.5 * Math.cos(n * Math.PI));
+  cat.holder.position.set(-0.35 * rock, CARRIED + bob + 0.3 * Math.abs(rock), 0.028 * s.jolt);
+  cat.holder.rotation.set(0.018 * s.jolt, 0, rock);
   cat.pose({
     down: 1,
     lid: 1,
     low: 1,
-    head: [s.head[0], s.head[1] + 0.022 * chew, s.head[2] + 0.02 * Math.sin(n * Math.PI * 2) * run],
+    head: [
+      s.head[0],
+      s.head[1] + 0.05 * s.gape + 0.03 * s.puff - 0.07 * s.gulp,
+      s.head[2] + 0.7 * rock,
+    ],
     breath: Math.sin((t / SECONDS) * Math.PI * 2 * 9),
   });
   s.lids.forEach((lid, i) => {
@@ -376,21 +460,33 @@ function place(t) {
     for (const o of [shells[i], balls[i]])
       o.scale.z = (0.8 - 0.12 * lid * lid) * 0.72 * (1 - 0.4 * lid * lid);
   });
+  FACE.gape.value = s.gape;
+  FACE.puff.value = s.puff;
+  FACE.shut.value.set(...s.lids);
+  mouth.visible = s.gape > 0.02;
+  mouth.scale.set(0.55 + 0.45 * s.gape, Math.max(0.01, s.gape), 1);
   tail.lay(s.tail);
-  prey.visible = Boolean(s.fish) && !s.fish.bare;
-  bones.visible = Boolean(s.fish?.bare);
+  prey.visible = Boolean(s.fish) && !s.fish.bare && !s.fish.inside;
+  bones.visible = Boolean(s.fish?.bare) && !s.fish.inside;
   if (s.fish) {
     prey.position.set(...s.fish.at);
     // Its flat side is towards us.
     const k = s.fish.turn;
-    prey.quaternion
-      .setFromAxisAngle(UP, -1.3 * k + 1.07 * s.fish.in)
-      .multiply(spin.setFromAxisAngle(ACROSS, (Math.PI / 2) * k))
-      .multiply(spin.setFromAxisAngle(UP, Math.PI / 2 - 0.25 + (Math.PI / 2 + 0.25) * k));
+    hangs.setFromAxisAngle(UP, Math.PI / 2 - 0.25);
+    const along = BITE.clone().negate();
+    const flat = along.clone().cross(UP).normalize();
+    basis.makeBasis(flat, along, flat.clone().cross(along));
+    bitten.setFromRotationMatrix(basis);
+    prey.quaternion.slerpQuaternions(hangs, bitten, k);
+    prey.rotateX(-s.fish.spin);
+    prey.scale.set(1.15 - 0.3 * k, 1.2, 1.15 - 0.42 * k);
+    bones.scale.copy(prey.scale);
+    stage.updateWorldMatrix(true, true);
+    const at = mouth.getWorldPosition(v());
+    // A little behind them, so that the lips themselves draw the edge.
+    along.transformDirection(lying.matrixWorld);
+    lips.setFromNormalAndCoplanarPoint(along, at.addScaledVector(along, -0.1));
   }
-  // What is in her mouth already does not stick out on the other side.
-  const deep = s.fish?.in ?? 0;
-  for (const o of [prey, bones]) o.scale.set(1.2 - 0.45 * deep, 1.2 - 0.7 * deep, 1.1 - 0.4 * deep);
   bones.position.copy(prey.position);
   bones.quaternion.copy(prey.quaternion);
   for (const m of MICE) {
@@ -409,16 +505,25 @@ function place(t) {
       turn: m.under ? 0 : 0.1 * (hash(m.i, 12) - 0.5),
       scale: M * m.size,
       // Who cannot stop runs on the spot.
-      stride: n + m.step + (hero ? 3.2 * hero.slip * (1 - smooth(1.1, 1.3, t)) * (t - 0.78) : 0),
-      run: hero ? Math.max(run, hero.slip * (1 - smooth(1.1, 1.3, t))) : m.under ? 0.85 * run : run,
+      stride:
+        n +
+        m.step +
+        (hero ? 3.2 * hero.slip * (1 - smooth(FREEZE + 0.32, FREEZE + 0.52, t)) * (t - FREEZE) : 0),
+      run: hero
+        ? Math.max(run, hero.slip * (1 - smooth(FREEZE + 0.32, FREEZE + 0.52, t)))
+        : m.under
+          ? 0.85 * run
+          : run,
       fear: hero?.patted ? fear * (1 - hero.patted) : fear,
+      // Who lies on his back stares at us.
       see: [
         eyes[0] + 0.28 * (1 - s.see) * Math.sin(t * 7 + m.i * 2.1) * run,
         eyes[1] + 0.1 * (1 - s.see),
-      ],
+      ].map((a) => a * (1 - (hero?.flat ?? 0))),
       ears: m.flat ? 1 : hero ? Math.max(0.35 * fear, 0.9 * hero.patted) : 0.35 * fear,
       shake: fear * 0.0016 * Math.sin((t + 0.02 * hash(m.i, 11)) * 95 + m.i * 2),
       tip: hero ? hero.teeter : 0,
+      flat: hero ? hero.flat : 0,
       sweat: m.hero || (!m.under && m.z > 0.7 && m.i % 2) ? s.sweat : 0,
       clock: t,
       happy: hero && t > PAT.tap[0] - 0.05 && t < T.again ? 0.5 : 0,
@@ -427,15 +532,43 @@ function place(t) {
   mice.done();
   // The cow forgets to chew.
   const c = t - T.cow;
-  const amazed = smooth(0.5, 0.75, c);
+  const amazed = smooth(AMAZED.sees, AMAZED.sees + 0.14, c);
+  const gape = smooth(AMAZED.gapes, AMAZED.gapes + 0.13, c);
   cow.holder.visible = t < T.road || t >= T.again;
   cow.pose({
-    chew: 1.7 * Math.min(c, 0.62),
+    chew: 2.9 * Math.min(c, AMAZED.sees + 0.07),
     nod: 0.42,
-    turn: 0.1 + 0.4 * smooth(0, 2.6, c),
-    look: [-0.1 + 0.2 * smooth(0, 2.6, c), -0.35],
+    turn: 0.3 + 0.35 * smooth(0.3, 1.8, c),
+    look: [-0.1 + 0.2 * smooth(0.3, 1.8, c), -0.35],
     lid: 0.45 - 0.45 * amazed,
   });
+  const munch = (1 - amazed) * Math.sin(c * 2.9 * Math.PI * 2);
+  maw.position.set(0.03 * munch, -0.2 - 0.03 * gape, 0.395);
+  maw.rotation.x = 0.5;
+  maw.scale.set(0.12 + 0.01 * gape, 0.014 + 0.085 * gape, 0.06);
+  tongue.position.set(0, -0.265, 0.4);
+  tongue.scale.set(0.07, 0.03, 0.055).multiplyScalar(Math.max(0.001, gape));
+  // The flower hangs out of the corner of her mouth; then it turns over once and lies on the path.
+  daisy.visible = cow.holder.visible;
+  if (daisy.visible) {
+    cow.holder.updateWorldMatrix(true, true);
+    const drop = clamp((c - AMAZED.drops) / (AMAZED.lands - AMAZED.drops));
+    const corner = scape.worldToLocal(snout.localToWorld(v(0.1 + 0.03 * munch, -0.215, 0.42)));
+    // Along the stalk, and where the blossom looks: at us.
+    const stem = v(-0.12, -0.28 + 0.12 * munch, 0.95).normalize();
+    const faces = v(-0.82, -0.1, 0.57);
+    const across = stem.clone().cross(faces).normalize();
+    basis.makeBasis(across, stem, across.clone().cross(stem));
+    const hold = corner.addScaledVector(stem, 1.25 * (STALK - 0.05));
+    daisy.position.set(
+      lerp(hold.x, 1.75, drop),
+      lerp(hold.y, 0.07, drop * drop),
+      hold.z + 0.3 * drop,
+    );
+    daisy.quaternion.setFromRotationMatrix(basis);
+    daisy.rotateZ(-5.5 * drop);
+    daisy.scale.setScalar(1.25);
+  }
   // They have only just come out again: the door is still swinging.
   const d = t - T.again;
   leaf.rotation.y =
@@ -471,7 +604,17 @@ function place(t) {
 window.measure = () => {
   // The ruler itself is tried out first: a cat who sinks by 3 hundredths has to be noticed.
   const sunk = ruler(0.03, 0.05);
-  return { ...ruler(0, SECONDS), control: sunk.body.many };
+  place(STALL.mouth);
+  scene.updateMatrixWorld(true);
+  const at = lying.worldToLocal(mouth.getWorldPosition(v())).toArray();
+  return {
+    ...ruler(0, SECONDS),
+    control: sunk.body.many,
+    // Above 0 the nose floats. The words have to stay between 20 and 580.
+    noseGap: noseGap(),
+    words: WORDS,
+    mouth: at.map((x) => +x.toFixed(3)),
+  };
 };
 function ruler(sink, until) {
   const out = { mice: [], props: [], tail: [], sets: [] };

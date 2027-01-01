@@ -169,7 +169,7 @@ export function flight(n, u) {
   if (below(n)) {
     const near = n > LAST;
     const k = near ? smooth(0.1, 0.86, u) : smooth(0.2, 0.8, u);
-    const deep = near ? 0.75 : 1.0;
+    const deep = near ? 0.5 : 1.0;
     const dip = smooth(0, 0.26, u) * (1 - smooth(0.7, near ? 0.94 : 1, u));
     return {
       x: lerp(a.x, b.x, k),
@@ -361,7 +361,7 @@ const LONG = (() => {
 })();
 const OFFNOSE = T.save - LONG;
 /** So long it rolls over her forehead and her nose. */
-const DOWN = 1.05;
+const DOWN = 1.7;
 T.nose = OFFNOSE - DOWN;
 /** The path in front of her nose is the path of the beginning: this far away from it. */
 const AWAY = [
@@ -393,7 +393,7 @@ export function ball(t) {
     const d = (t - H0) % HOP;
     // Uneven stones under a hop are taken along at its two ends.
     const gave = lerp(gives(Math.floor(along(t)), t), 0, smooth(0, 0.1, d));
-    const g = (8 * 0.42) / HOP ** 2;
+    const g = (8 * 0.36) / HOP ** 2;
     return { at: [q.at[0], LASTING.y + R + gave + (g * d * (HOP - d)) / 2, q.at[2]], yaw: q.yaw };
   }
   if (t < T.fall) {
@@ -433,7 +433,7 @@ export function ball(t) {
     const z =
       t < T.nose
         ? REST - (REST - 0.3) * Math.exp(-(d - 1.06) * 5) * Math.cos((d - 1.06) * 4)
-        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 2;
+        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 1.8;
     return { at: onGiant(z, over(z), t), yaw: 0 };
   }
   if (t < T.save) {
@@ -488,7 +488,7 @@ const LAID = [
 /** Two beats of the beginning for every stone: slow enough to follow each of them. */
 const BEAT = (2 * PITCH) / SPEED;
 const FLY = 0.56;
-T.lays = T.land + 0.85;
+T.lays = T.land + 1.05;
 const laidAt = (i) => T.lays + FLY + i * BEAT;
 /** When the three are there. */
 export const LAYS = [0, 1, 2].map(laidAt);
@@ -623,11 +623,20 @@ const SHOTS = {
   },
   row: {
     from: [-2.5, 4, 12.6],
-    look: [2.8, -0.5, 0],
+    look: [2.6, -0.5, 0],
     fov: 54,
     open: 0.006,
     yaw: -0.1,
     reach: 11,
+  },
+  // On the way to the side, so that the ball stays in the picture.
+  turn: {
+    from: [2.6, 3, 7],
+    look: [0.7, 0.3, 0],
+    fov: 54,
+    open: 0.008,
+    yaw: 0.6,
+    reach: 10,
   },
   brink: {
     from: [2.6, 1.0, 4.8],
@@ -671,7 +680,8 @@ const SHOTS = {
 /** [when it is there, how long the way took, shot] */
 const CUTS = [
   [-1, 0, 'open'],
-  [1.85, 0.75, 'row'],
+  [1.5, 0.5, 'turn'],
+  [1.9, 0.75, 'row'],
   [BRINK - 0.22, 0.62, 'brink'],
   [T.stairs + 0.5, 0.9, 'steps'],
   [T.fewer + 1.3, 1.0, 'few'],
@@ -679,7 +689,7 @@ const CUTS = [
   [T.wait + 0.3, 0.85, 'wait'],
   [T.fall + 0.35, 0.75, 'fall'],
   [T.land + 0.25, 0.9, 'land'],
-  [T.lays + 0.3, 0.85, 'face'],
+  [T.lays + 0.1, 0.85, 'face'],
   [T.cut - 0.06, 0.95, 'open'],
 ];
 const ease = (k) => k * k * k * (k * (k * 6 - 15) + 10);
