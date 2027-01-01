@@ -285,9 +285,16 @@ try {
   // 2. Hand the MP4 to the file input via CDP (Playwright's setInputFiles
   // refuses files > 50 MB over CDP).
   const cdp = await context.newCDPSession(page);
-  const evalHandle = await cdp.send('Runtime.evaluate', {
-    expression: `Array.from(document.querySelectorAll('input[type=file]')).find((el) => (el.accept || '').includes('video/mp4'))`,
-  });
+  const findInput = () =>
+    cdp.send('Runtime.evaluate', {
+      expression: `Array.from(document.querySelectorAll('input[type=file]')).find((el) => (el.accept || '').includes('video/mp4'))`,
+    });
+  // The post window shows a spinner for some seconds before the field is there.
+  let evalHandle = await findInput();
+  for (let i = 0; i < 40 && !evalHandle.result?.objectId; i += 1) {
+    await sleep(500);
+    evalHandle = await findInput();
+  }
   if (!evalHandle.result?.objectId) fail('video file input not found in composer');
   await cdp.send('DOM.setFileInputFiles', {
     files: [videoFile],
