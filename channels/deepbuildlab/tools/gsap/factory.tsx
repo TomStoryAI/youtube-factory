@@ -60,11 +60,14 @@ export function stage(
     shift,
     second = undefined,
     captions = undefined,
+    opening = undefined,
   }: {
     shift: (s: number[]) => number;
     second?: (cue) => Record<number, number>;
     /** The recorded words; without them a cue is a guess. */
     captions?: { tokens: { startMs: number }[] }[];
+    /** The film starts with an event: the first headline waits until this moment, and the last line has none. */
+    opening?: number;
   },
 ) {
   const L = plan.targetDuration;
@@ -141,7 +144,9 @@ export function stage(
     });
   }
 
+  const behind = el(root, full);
   const eye = el(root, `${full}perspective:2100px;perspective-origin:540px 960px`);
+  const before3d = el(root, full);
   // Below pixel 1560 and at the right edge the apps lay their own text and buttons over the film.
   const sway = el(eye, 'left:540px;top:960px;width:0;height:0;transform-style:preserve-3d');
   const world = el(sway, 'left:0;top:0;width:0;height:0;transform-style:preserve-3d');
@@ -219,6 +224,20 @@ export function stage(
     }
   };
 
+  /** A flat picture over the whole screen, behind the world or in front of it. */
+  const layer = (spans, html, css = '', front = true) =>
+    seen(el(front ? before3d : behind, `${full}${css}`, html), ...spans);
+  /** The whole world jumps for a moment: something heavy has landed. */
+  const quake = (t, by = 26) => {
+    for (const [late, y, long] of [
+      [0, by, 0.04],
+      [0.04, -by * 0.55, 0.07],
+      [0.11, by * 0.25, 0.07],
+      [0.18, 0, 0.1],
+    ])
+      go(world, t + late, { y }, long, 'sine.inOut');
+  };
+
   const words = document.createElement('canvas');
   words.width = W;
   words.height = H;
@@ -228,8 +247,9 @@ export function stage(
   const late = second?.(cue) ?? {};
   // The last headline has to stand still before the film starts over.
   const last = Math.min(s[spoken.length - 1] + 0.02, L - 0.85);
-  const heads = spoken.map((x, i) => ({
-    from: i === 0 ? -3 : i === spoken.length - 1 ? last : s[i] + 0.02,
+  const titled = opening === undefined ? spoken : spoken.slice(0, -1);
+  const heads = titled.map((x, i) => ({
+    from: i === 0 ? (opening ?? -3) : i === spoken.length - 1 ? last : s[i] + 0.02,
     to: i === spoken.length - 1 ? L + 9 : Math.min(end(i), last) - 0.42,
     lines: x.scene.props.lines,
     source: x.scene.props.source,
@@ -298,6 +318,8 @@ export function stage(
     robot,
     human,
     rings,
+    layer,
+    quake,
     extras,
     pose,
   };

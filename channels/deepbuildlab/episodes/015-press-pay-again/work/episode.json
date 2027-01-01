@@ -44,12 +44,12 @@
       "sfx": [
         {
           "file": "public/episodes/015-press-pay-again/work/audio/sfx/button-click.mp3",
-          "at": 0.42,
+          "at": 0.03,
           "gainDb": -14
         },
         {
           "file": "public/episodes/015-press-pay-again/work/audio/sfx/glass-slam.mp3",
-          "at": 1.5,
+          "at": 1.06,
           "gainDb": -17
         }
       ]

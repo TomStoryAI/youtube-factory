@@ -8,7 +8,7 @@
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | I can't ship my code until I beat the boss. | Can't ship until / I beat the boss | The boss stands on the button "Ship it" and pushes the diver back |
+| 01 | I can't ship my code until I beat the boss. | Can't ship until / I beat the boss | The diver jumps for the button "Ship it", the boss crashes down on it, the diver flies against the screen, which cracks. Red light |
 | 02 | My AI wrote it. So the boss asks me one question: why is it built like this? | One question: / why? | WHY? in large letters |
 | 03 | Tests check the code. They don't check you. | Tests check code. / Not you. | Green ticks on the code, a question mark over the diver |
 | 04 | That gap has a name: comprehension debt. | That gap is called / comprehension debt | The term large |
@@ -18,9 +18,11 @@
 | 08 | Matt Pocock's grilling questions your plan before the build. This asks once more, before the merge. | Grill the plan. / Fight the change | Plan, grilling, build, boss fight, merge as one path |
 | 09 | The rule: if you can't say why, don't ship it. | The rule / to copy | The rule large and still |
 | 10 | It's one short text file, and it's free. | One text file, / free to copy | The text file with its address |
-| 11 | And | Can't ship until / I beat the boss | The boss again |
+| 11 | And | - | The jump again, just before the crash |
 
 The last line runs into the first.
+
+**The opening** was rebuilt on 2027-01-01: something happens in the first second that works without sound and without English; the headline follows it.
 
 **The message:** grilling makes sure the agent understands you before it builds. The boss fight makes sure you understand the agent before you merge.
 

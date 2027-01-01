@@ -6,7 +6,7 @@
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | One comment. And the AI plans four programs to answer it. | 1 comment. / 4 programs. | Four machines come down on one small comment |
+| 01 | One comment. And the AI plans four programs to answer it. | 1 comment. / 4 programs. | A diver holds one small comment. Four machines crash down on him, one after the other, and the happy robot lands on top |
 | 02 | All we wanted was a little help with the comments on our videos. | All we wanted: / a little help | A diver with one comment in the hand |
 | 03 | It added a database. And a timer. | Plus a database / and a timer | Database and Timer join the pile |
 | 04 | We asked: should we put it all in Docker? It said yes. | Docker too? / "Yes." | A container closes around everything. The robot is happy |
@@ -15,9 +15,11 @@
 | 07 | The big plan was gone. We already had a page with a Send button. We repaired that, the same evening. | We had a page. / We repaired it | The pile sinks. One small page with a Send button stays, a wrench turns |
 | 08 | Developers call it YAGNI: you aren't gonna need it. | YAGNI: you aren't / gonna need it | The four letters, each with its word |
 | 09 | Copy these two questions. Ask them before the AI builds. | Ask this before / the AI builds | The two questions, still, for a screenshot |
-| 10 | Or you get | 1 comment. / 4 programs. | The four machines again |
+| 10 | Or you get | - | The diver with his comment again, just before the first one lands |
 
 The last line runs into the first.
+
+**The opening** was rebuilt on 2027-01-01: something happens in the first second that works without sound and without English; the headline follows it.
 
 **The message:** an AI answers the question you ask. Ask for a system and you get one, even if you need a page.
 

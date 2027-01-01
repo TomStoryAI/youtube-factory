@@ -26,7 +26,7 @@ export const seconds = plan.targetDuration;
 const middle = 'left:0;right:0;text-align:center';
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { captions, opening: 1.45, shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
 
   /* 1: the payment freezes with your finger over the button. The last line ends in this first picture. */
@@ -52,10 +52,11 @@ export function film(root, { episode }) {
     side: P.rust,
     front: text(0, 38, 126, 'PAY', { css: middle }),
   });
-  const frozen = cue(0, 'freezes');
+  const press = 0.06;
+  const frozen = 1.1;
   f.extras.push((t) => {
     const run = t > s[2] ? 0 : Math.min(t, frozen);
-    ring.style.transform = `rotate(${(run * TAU * 0.9 * 57.3).toFixed(1)}deg)`;
+    ring.style.transform = `rotate(${(run * TAU * 1.6 * 57.3).toFixed(1)}deg)`;
   });
   /* Ice over the glass: the picture says "frozen" without a word. */
   const ice = inside(phone, 0, 0, 112);
@@ -64,32 +65,76 @@ export function film(root, { episode }) {
     `left:-330px;top:-500px;width:660px;height:1000px;border-radius:80px;overflow:hidden;background:${P.shallow}8c`,
     `<svg viewBox="0 0 660 1000" width="660" height="1000"><g fill="none" stroke="${P.foam}" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"><path d="M0 130 L150 210 L240 90 L330 0 M150 210 L190 380 L60 470 L0 460 M190 380 L330 430 M660 250 L540 330 L560 470 L660 540 M540 330 L430 240 L470 0 M0 820 L140 760 L230 880 L210 1000 M140 760 L110 640 M660 800 L520 780 L430 900 L450 1000"/></g><g fill="${P.foam}" opacity=".8"><path d="M0 0 H300 L150 60 L70 190 L0 260 Z M660 1000 H330 L470 940 L580 800 L660 740 Z M660 0 V170 L590 80 L480 0 Z M0 1000 V800 L70 900 L190 1000 Z"/></g></svg>`,
   );
-  const me = human(
-    {
-      ...{ x: 245, y: 390, z: 260, scale: 1, tilt: -8, armFront: 105, armBack: 40, kick: 0.4 },
-      ...{ flip: true, mood: 'strain' },
-    },
-    HOOK,
+  const HAND = { x: 245, y: 352, z: 260, tilt: -8, armFront: 94, armBack: 40, kick: 0.4 };
+  const me = human({ ...HAND, scale: 1, flip: true, mood: 'happy' }, HOOK);
+  go(me, 0, { y: 372, armFront: 88 }, press, 'power2.in');
+  put(pay, 0, { z: 46 });
+  go(pay, 0.02, { z: 18 }, press, 'power1.in');
+  go(pay, press + 0.1, { z: 70 }, 0.3, 'back.out(3)');
+  f.quake(press, 24);
+  rings(press, { x: -140, y: 360, z: 170, size: 6 });
+  /* The money leaves the diver's pocket, note by note, until everything freezes in mid-air. */
+  const notes = [0, 1, 2, 3, 4, 5, 6].map((i) => {
+    const note = group([-1, s[1] + 0.3]);
+    slab(note, 300, 158, 18, P.kelp, {
+      radius: 20,
+      side: P.abyss,
+      front: `<div style="position:absolute;inset:10px;border:6px solid ${P.foam};border-radius:14px;opacity:.55"></div>${text(0, 14, 104, '$', { color: P.foam, css: middle })}`,
+    });
+    const from = { x: 480, y: 520, z: 200, scale: 0.6, rotationZ: -50 };
+    const over = { x: 360 - i * 32, y: -330 + i * 40, z: 420, scale: 1.25, rotationZ: 24 - i * 9 };
+    const into = { x: -140, y: -110, z: 150, scale: 0.25, rotationZ: 140 };
+    gsap.set(note, { ...from, opacity: 0 });
+    const at = press + 0.02 + i * 0.13;
+    const path = gsap.timeline({ paused: true });
+    path
+      .set(note, { ...from, opacity: 1 }, 0)
+      .to(note, { ...over, duration: 0.34, ease: 'power2.out' }, 0)
+      .to(note, { ...into, duration: 0.34, ease: 'power2.in' }, 0.34)
+      .set(note, { opacity: 0 }, 0.68);
+    return { note, at, path };
+  });
+  f.extras.push((t) => {
+    for (const { note, at, path } of notes) {
+      if (t < at || t > s[1] + 0.3) {
+        note.style.opacity = '0';
+        continue;
+      }
+      path.seek(Math.min(t, frozen) - at, false);
+      const fall = Math.max(0, t - 2.35);
+      if (fall > 0)
+        note.style.transform += ` translate3d(0, ${(fall * fall * 2600).toFixed(1)}px, 0)`;
+    }
+  });
+  /* The frost runs over the whole picture, not only over the phone. */
+  const cold = f.layer(
+    [[frozen - 0.05, s[1] + 0.9]],
+    '',
+    `background:linear-gradient(180deg, ${P.reef}, ${P.lagoon} 38%, ${P.shallow})`,
+    false,
   );
-  const press = 0.45;
-  go(me, 0, { y: 350, armFront: 92 }, press, 'power2.in');
-  go(pay, press, { z: 24 }, 0.08, 'power1.in');
-  go(pay, press + 0.12, { z: 70 }, 0.3, 'back.out(3)');
-  rings(press, { x: -140, y: 360, z: 170, size: 5 });
-  go(me, press + 0.2, { y: 390, armFront: 125 }, 0.5, soft);
-  put(ice, 0, { opacity: 0.0 });
-  put(ice, -1, { opacity: 1 });
-  go(ice, frozen - 0.1, { opacity: 1 }, 0.25, 'power3.out');
-  // The ice melts into the first picture, so the seam is not seen.
-  go(ice, L - 0.35, { opacity: 0 }, 0.35, soft);
-  rings(frozen, { x: -140, y: 60, z: 190, size: 6, color: P.foam });
+  gsap.set(cold, { opacity: 0 });
+  go(cold, frozen, { opacity: 0.85 }, 0.1, 'power2.out');
+  go(cold, s[1] - 0.1, { opacity: 0 }, 0.7, soft);
+  const frost = f.layer(
+    [[frozen - 0.05, s[1] + 0.5]],
+    `<svg viewBox="0 0 1080 1920" width="1080" height="1920"><g fill="${P.foam}" stroke="${P.shallow}" stroke-width="7" stroke-linejoin="round"><path d="M-20 -20 H470 L360 70 L270 35 L200 150 L120 110 L75 205 L40 190 L45 420 L-20 560 Z"/><path d="M1100 -20 H700 L790 50 L850 20 L910 130 L985 100 L970 280 L1040 250 L1020 500 L1100 590 Z"/><path d="M-20 1940 H470 L380 1850 L290 1885 L230 1750 L130 1790 L140 1600 L55 1640 L60 1420 L-20 1330 Z"/><path d="M1100 1940 H640 L720 1860 L810 1890 L870 1760 L960 1800 L955 1620 L1035 1650 L1025 1440 L1100 1350 Z"/></g></svg>`,
+  );
+  gsap.set(frost, { opacity: 0, scale: 1.35, transformOrigin: '540px 960px' });
+  go(frost, frozen, { opacity: 0.94, scale: 1 }, 0.16, 'power4.out');
+  go(frost, s[1] - 0.15, { opacity: 0, scale: 1.3 }, 0.45, 'power2.in');
+  gsap.set(ice, { opacity: 0 });
+  go(ice, frozen, { opacity: 1 }, 0.08, 'power3.out');
+  f.quake(frozen, 34);
+  put(me, frozen, { mood: 'strain', armFront: 105, kick: 0 });
+  /* The hand hangs over the button: press again? */
+  go(me, 1.9, { y: 320, kick: 0.4 }, 0.3, soft);
   const again = cue(0, 'again');
   for (const [at, y] of [
-    [again - 0.9, 345],
-    [again - 0.45, 400],
-    [again, 350],
+    [again - 0.45, 385],
+    [again, 335],
   ])
-    go(me, at, { y, armFront: 105 }, 0.4, soft);
+    go(me, at, { y }, 0.4, soft);
 
   /* 2: two receipts for one order */
   const bill = (at, x, y, turn, color, note) => {
@@ -110,8 +155,11 @@ export function film(root, { episode }) {
   go(me, s[2] - 0.4, { x: 1500 }, 0.45, 'power2.in');
   put(phone, s[2] + 1, { x: -1500 });
   go(phone, s[10] - 0.45, { x: -140 }, 0.45, 'power3.out');
-  put(me, s[10] - 0.46, { x: 1500, y: 390, armFront: 105 });
-  go(me, s[10] - 0.45, { x: 245 }, 0.45, 'power3.out');
+  /* The film ends just before the next press: no ice, no money, a happy diver. */
+  put(ice, s[2] + 1, { opacity: 0 });
+  put(pay, s[2] + 1, { z: 46 });
+  put(me, s[10] - 0.46, { ...HAND, x: 1500, mood: 'happy' });
+  go(me, s[10] - 0.45, { x: HAND.x }, 0.45, 'power3.out');
 
   /* 6 and 7: first the number goes on the list, then the reply may leave */
   const LIST: [number, number] = [s[5] - 0.4, s[7] + 0.4];

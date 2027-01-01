@@ -8,7 +8,7 @@
 
 | # | Voice | On screen | Picture |
 |---|---|---|---|
-| 01 | You press Pay. The screen freezes. Do you press it again? | Payment frozen. / Press again? | The diver presses Pay, the screen turns to ice, the hand hangs over the button |
+| 01 | You press Pay. The screen freezes. Do you press it again? | Payment frozen. / Press again? | The diver presses Pay, the money flies to the phone, then everything freezes in mid-air, the whole picture too |
 | 02 | If you do, you may pay twice. | Press again: / pay twice? | Two receipts fly out: paid, paid again |
 | 03 | Programs get stuck like that too. Our AI helper posts a reply for us, and the line goes dead. | A reply goes out. / The line dies. | A reply leaves the robot on a cable, the cable goes dark |
 | 04 | Did the answer arrive? The helper can't know. | Did it arrive? / It can't know | A question mark where the reply should land |
@@ -18,9 +18,11 @@
 | 08 | We cut the line forty times and pressed Send again. Without the list, forty people got two answers. With it, nobody. | Without: 40 twice / With the list: 0 | 40 dots fill up one by one: red without the list, green with it |
 | 09 | The name for it: idempotency. Do it twice, it counts once. | Idempotency: / twice counts once | The word large, a button pressed twice, the counter stays at 1 |
 | 10 | The rule: write it down first. Then do it. | The rule / to copy | The rule large and still |
-| 11 | So | Payment frozen. / Press again? | The frozen payment again |
+| 11 | So | - | The phone again, just before the press |
 
 The last line runs into the first.
+
+**The opening** was rebuilt on 2027-01-01: something happens in the first second that works without sound and without English; the headline follows it.
 
 **The message:** when you don't know whether something worked, trying again can do damage. Give every action a number and write it down before you act.
 

@@ -28,7 +28,7 @@ const middle = 'left:0;right:0;text-align:center';
 const NAMES = ['Collector', 'Writer', 'Dashboard', 'Poster'];
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { captions, shift: (s) => s[4] + 1.4 });
+  const f = stage(root, plan, episode, { captions, opening: 1.55, shift: (s) => s[4] + 1.4 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
   /** One program of the plan: a heavy block with a turning wheel. */
   const machine = (box, name, x, y, w = 480, h = 250, color: string = P.orange) => {
@@ -49,69 +49,85 @@ export function film(root, { episode }) {
     return node;
   };
 
-  /* 1: one small comment, and four machines come down on it. The last line ends in this first picture. */
+  /* 1: a diver with one small comment, and four machines come down on him. The last line ends in the picture just before that. */
   const HOOK: [number, number][] = [
     [-1, s[1] + 0.5],
     [s[9] - 0.5, L + 1],
   ];
-  const big = group(...HOOK);
-  const spots = [
-    [-262, -350],
-    [262, -350],
-    [-262, -75],
-    [262, -75],
-  ];
-  const all = NAMES.map((name, i) => machine(big, name, spots[i][0], spots[i][1]));
+  /* Everything hangs in one rig, so the picture can start close and pull back while the pile grows. */
+  const rig = group(...HOOK);
+  const CLOSE = { x: 0, y: -40, scale: 1.3 };
+  const FAR = { x: 0, y: 112, scale: 0.8 };
+  gsap.set(rig, CLOSE);
+  const HIGH = [380, 175, -30, -235];
+  const LANDS = [0.24, 0.56, 0.86, 1.14];
+  const START = [-250, -900, -1250, -1600];
+  const all = NAMES.map((name, i) => machine(rig, name, 0, START[i], 900, 200));
+  const one = inside(rig, 0, 0, 190);
+  slab(one, 250, 150, 30, P.foam, {
+    radius: 50,
+    side: P.shallow,
+    front: `<svg viewBox="0 0 250 150" width="250" height="150"><path d="M125 122 C60 82 62 34 96 32 C112 31 122 42 125 52 C128 42 138 31 154 32 C188 34 190 82 125 122 Z" fill="${P.coral}"/></svg>`,
+  });
+  const HOLD = { x: 205, y: 150, z: 190, rotationZ: 6, scale: 1, scaleY: 1 };
+  gsap.set(one, HOLD);
+  const STAND = { x: -60, y: 130, z: 120, scale: 1, tilt: 0, armFront: 100, armBack: 30 };
+  const me = human({ ...STAND, kick: 0.2, mood: 'happy' }, HOOK, { parent: rig });
+  const bot = robot(
+    { x: 0, y: -2100, z: 60, scale: 0.95, armFront: 150, armBack: 150, kick: 0.3, mood: 'happy' },
+    HOOK,
+    { parent: rig },
+  );
+  /* The first one flattens him; only the helmet and a hand look out from under the pile. */
+  put(me, LANDS[0] - 0.06, { mood: 'strain' });
+  go(
+    me,
+    LANDS[0] - 0.06,
+    { x: 515, y: 400, z: -40, tilt: 84, scale: 1, armFront: 150, armBack: 20, kick: 0.9 },
+    0.12,
+    'power3.out',
+  );
+  go(
+    one,
+    LANDS[0] - 0.04,
+    { x: -500, y: 425, z: -40, rotationZ: -24, scale: 0.9 },
+    0.3,
+    'power3.out',
+  );
+  all.forEach((node, i) => {
+    const at = LANDS[i];
+    const drop = i ? 0.26 : at;
+    put(node, 0, { rotationZ: i % 2 ? 5 : -5 });
+    go(node, at - drop, { y: HIGH[i], rotationZ: i % 2 ? 1.6 : -1.6 }, drop, 'power2.in');
+    f.quake(at, i ? 24 : 44);
+    for (const below of all.slice(0, i + 1)) {
+      go(below, at, { scaleY: 0.86 }, 0.05, 'power2.out');
+      go(below, at + 0.05, { scaleY: 1 }, 0.16, 'back.out(3)');
+    }
+    for (const armFront of [165, 125])
+      go(me, at + (armFront > 150 ? 0 : 0.12), { armFront }, 0.12, soft);
+  });
+  go(rig, LANDS[0] + 0.05, FAR, LANDS[3] - LANDS[0] + 0.15, 'power2.out');
+  rings(LANDS[0], { y: 420, z: 200, size: 7 });
+  go(bot, 1.2, { y: -590 }, 0.28, 'power2.in');
+  go(bot, 1.48, { y: -560 }, 0.06, 'power2.out');
+  go(bot, 1.54, { y: -580 }, 0.2, soft);
   const four = cue(0, 'four');
   all.forEach((node, i) => {
-    put(node, 0, { y: spots[i][1] - (i < 2 ? 0 : 40), rotationZ: i % 2 ? 2 : -2 });
-    go(node, 0.02 + i * 0.12, { y: spots[i][1], rotationZ: 0 }, 0.35, 'power3.in');
-    go(node, four + i * 0.11, { z: 130 }, 0.12, 'power2.out');
-    go(node, four + i * 0.11 + 0.13, { z: 40 }, 0.3, soft);
+    go(node, four + i * 0.13, { z: 130 }, 0.12, 'power2.out');
+    go(node, four + i * 0.13 + 0.14, { z: 40 }, 0.3, soft);
   });
-  // They lift again before the film starts over, so the seam is not seen.
+  go(rig, s[1] - 0.4, { x: -1700 }, 0.45, 'power2.in');
+  /* Back to the quiet moment before the first one lands. */
+  const back = s[9] - 0.5;
+  put(rig, back, { ...CLOSE, x: 2000 });
   all.forEach((node, i) => {
-    go(node, L - 0.3, { y: spots[i][1] - (i < 2 ? 0 : 40), rotationZ: i % 2 ? 2 : -2 }, 0.3, soft);
+    put(node, back, { y: START[i], rotationZ: i % 2 ? 5 : -5 });
   });
-  rings(0.75, { y: -60, z: 120, size: 6 });
-  const one = group(...HOOK);
-  slab(one, 700, 184, 36, P.foam, {
-    radius: 60,
-    side: P.shallow,
-    front: remark('@viewer', 'How long did it take?', P.kelp).replace(
-      '84px;font:800 58px',
-      '84px;font:800 50px',
-    ),
-  });
-  gsap.set(one, { x: 20, y: 175, z: 150 });
-  const me = human(
-    {
-      x: 360,
-      y: 450,
-      z: 220,
-      scale: 0.95,
-      tilt: 6,
-      armFront: 140,
-      armBack: 140,
-      kick: 0.4,
-      flip: true,
-      mood: 'strain',
-    },
-    HOOK,
-  );
-  const bot = robot(
-    { x: -340, y: 430, z: 220, scale: 1.05, armFront: 120, armBack: 120, kick: 0.3, mood: 'happy' },
-    HOOK,
-  );
-  for (const thing of [big, one]) {
-    go(thing, s[1] - 0.4, { x: -1600 }, 0.45, 'power2.in');
-    put(thing, s[9] - 0.5, { x: 1700 });
-    go(thing, s[9] - 0.4, { x: thing === one ? 20 : 0 }, 0.4, 'power3.out');
-  }
-  go(me, s[1] - 0.4, { x: 1500 }, 0.45, 'power2.in');
-  go(bot, s[1] - 0.4, { x: -1500 }, 0.45, 'power2.in');
-  go(me, s[9] - 0.4, { x: 360 }, 0.4, 'power3.out');
-  go(bot, s[9] - 0.4, { x: -340 }, 0.4, 'power3.out');
+  put(one, back, HOLD);
+  put(me, back, { ...STAND, kick: 0.2, mood: 'happy' });
+  put(bot, back, { y: -2100 });
+  go(rig, back + 0.05, { x: 0 }, 0.42, 'power3.out');
 
   /* 3 and 4: database, timer, and a container around everything */
   const PLAN: [number, number] = [s[2] - 0.4, s[5] + 0.4];

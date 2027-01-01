@@ -55,7 +55,7 @@ const Horns = ({ p }) => {
 };
 
 export function film(root, { episode }) {
-  const f = stage(root, plan, episode, { captions, shift: (s) => s[2] + 1.2 });
+  const f = stage(root, plan, episode, { captions, opening: 1.05, shift: (s) => s[2] + 1.2 });
   const { s, L, cue, group, go, put, robot, human, rings } = f;
   /** The boss's bar, as in a game. Returns the red part, so that a hit can make it shorter. */
   const life = (spans, y) => {
@@ -84,63 +84,85 @@ export function film(root, { episode }) {
     return box;
   };
 
-  /* 1 and 2: the boss stands between you and the button. The last line ends in this first picture. */
+  /* 1: the diver jumps for the button, the boss comes down on it, and the diver flies against the screen.
+     The last line ends in the picture just before that. */
   const HOOK: [number, number][] = [
     [-1, s[2] + 0.5],
     [s[10] - 0.5, L + 1],
   ];
-  const { box: bar } = life(HOOK, -410);
-  const boss = robot(
-    {
-      x: 0,
-      y: -30,
-      z: 40,
-      scale: 1.75,
-      angry: true,
-      armFront: 70,
-      armBack: 70,
-      kick: 0.15,
-      mood: 'calm',
-    },
+  const alarm = f.layer(
     HOOK,
-    { extra: (p) => <Horns p={p} /> },
+    '',
+    `background:radial-gradient(circle at 50% 62%, ${P.coral}, ${P.rust} 38%, ${P.abyss} 92%)`,
+    false,
   );
-  const ship = group(...HOOK);
-  slab(ship, 560, 180, 60, P.kelp, {
-    radius: 90,
-    side: P.abyss,
-    front: text(0, 24, 108, 'SHIP IT', { color: P.foam, css: middle }),
+  const ABOVE = { x: 60, y: -400, z: 40, tilt: -7, armFront: 110, armBack: 110 };
+  const JUMP = { x: -300, y: 70, z: 200, scale: 0.95, tilt: 34, armFront: 100, armBack: -30 };
+  const boss = robot({ ...ABOVE, scale: 1.75, angry: true, kick: 0.15, mood: 'calm' }, HOOK, {
+    extra: (p) => <Horns p={p} />,
   });
-  gsap.set(ship, { x: 0, y: 530, z: 0 });
-  const me = human(
-    {
-      x: -390,
-      y: 440,
-      z: 260,
-      scale: 0.8,
-      tilt: 8,
-      armFront: 60,
-      armBack: 30,
-      kick: 0.7,
-      mood: 'strain',
-    },
-    HOOK,
+  const ship = group(...HOOK);
+  slab(ship, 760, 230, 80, P.kelp, {
+    radius: 115,
+    side: P.abyss,
+    front: text(0, 30, 138, 'SHIP IT', { color: P.foam, css: middle }),
+  });
+  gsap.set(ship, { x: 40, y: 480, z: 0 });
+  const me = human({ ...JUMP, kick: 0.9, mood: 'happy' }, HOOK);
+  const land = 0.3;
+  const splat = land + 0.27;
+  go(me, 0, { x: -170, y: 175, tilt: 42 }, land, 'power1.in');
+  go(boss, 0.02, { x: 40, y: -55, tilt: 0, armFront: 60, armBack: 60 }, land - 0.02, 'power3.in');
+  go(ship, land, { y: 540, scaleY: 0.62 }, 0.06, 'power2.out');
+  go(ship, land + 0.06, { y: 500, scaleY: 1 }, 0.4, 'back.out(2.4)');
+  go(boss, land, { y: -25 }, 0.06, 'power2.out');
+  go(boss, land + 0.06, { y: -55 }, 0.3, soft);
+  f.quake(land, 46);
+  rings(land, { x: 40, y: 430, z: 120, size: 7, color: P.sun });
+  put(me, land, { mood: 'strain' });
+  go(
+    me,
+    land,
+    { x: 20, y: -150, z: 560, scale: 2.25, tilt: -14, armFront: 128, armBack: -128 },
+    splat - land,
+    'power2.in',
   );
-  go(me, 0, { x: -290, armFront: 20 }, 0.8, 'power3.in');
-  go(boss, 0.5, { armBack: 15 }, 0.3, 'power3.in');
-  rings(0.82, { x: -190, y: 400, z: 240, size: 5, color: P.coral });
-  go(me, 0.84, { x: -420, y: 470, tilt: -16, armFront: 140 }, 0.5, 'power3.out');
+  /* The screen itself cracks where the helmet hits it. */
+  const crack = f.layer(
+    [[splat - 0.02, 2.4]],
+    `<svg viewBox="0 0 1080 1920" width="1080" height="1920"><g fill="none" stroke="${P.foam}" stroke-linejoin="round" stroke-linecap="round" stroke-width="9"><path d="M560 830 L420 640 L300 560 L120 330 M560 830 L660 610 L640 430 L760 190 M560 830 L800 760 L900 640 L1080 560 M560 830 L830 940 L960 1100 L1080 1130 M560 830 L640 1060 L600 1230 L700 1480 M560 830 L380 1000 L330 1180 L150 1390 M560 830 L300 830 L170 760 L0 790"/><path stroke-width="5" opacity=".55" d="M420 640 L660 610 L800 760 L830 940 L640 1060 L380 1000 L300 830 Z M300 560 L640 430 L900 640 L960 1100 L600 1230 L330 1180 L170 760 Z"/></g></svg>`,
+  );
+  gsap.set(crack, { opacity: 0, transformOrigin: '560px 830px', scale: 0.6 });
+  go(crack, splat, { opacity: 1, scale: 1 }, 0.07, 'power3.out');
+  go(crack, 0.95, { opacity: 0.4 }, 0.3, soft);
+  go(crack, 1.95, { opacity: 0 }, 0.35, soft);
+  f.quake(splat, 30);
+  go(me, splat, { scale: 2.05 }, 0.07, 'power2.out');
+  go(me, splat + 0.07, { scale: 2.15 }, 0.15, soft);
+  go(me, splat + 0.3, { y: 120, tilt: -22 }, 1.05, 'power2.in');
+  go(me, 1.92, { y: 1700, tilt: -50 }, 0.4, 'power2.in');
+  go(alarm, 1.9, { opacity: 0 }, 0.7, soft);
+
+  /* 2: the boss keeps the button and asks */
+  const { box: bar } = life([[1.5, s[2] + 0.5]], -410);
+  gsap.set(bar, { y: -1500 });
+  go(bar, 1.75, { y: -410 }, 0.45, 'power3.out');
+  put(me, 2.4, { x: -1400, y: 470, z: 260, scale: 0.8, tilt: 8, armFront: 120, kick: 0.5 });
+  go(me, s[1] + 0.1, { x: -400 }, 0.5, 'power3.out');
   const why = bubble([[s[1], s[2] + 0.5]], 640, 300, ['WHY?'], 220, P.sun);
   gsap.set(why, { x: 60, y: 330, z: 330, scale: 0, rotationZ: -8 });
   go(why, cue(1, 'why') - 0.15, { scale: 1, rotationZ: -4 }, 0.35, 'back.out(1.6)');
   for (const thing of [bar, ship, why]) go(thing, s[2] - 0.4, { x: 1700 }, 0.45, 'power2.in');
   go(boss, s[2] - 0.4, { x: 1700 }, 0.45, 'power2.in');
   go(me, s[2] - 0.4, { x: -1500 }, 0.45, 'power2.in');
-  go(bar, s[10] - 0.45, { x: 0 }, 0.4, 'power3.out');
-  go(ship, s[10] - 0.45, { x: 0 }, 0.4, 'power3.out');
-  go(boss, s[10] - 0.45, { x: 0, armBack: 70 }, 0.4, 'power3.out');
-  put(me, s[10] - 0.5, { y: 440, tilt: 8, armFront: 60 });
-  go(me, s[10] - 0.45, { x: -390 }, 0.4, 'power3.out');
+  /* Back to the jump: everything stands as in the first picture. */
+  put(boss, s[10] - 0.5, { ...ABOVE, x: 1700 });
+  go(boss, s[10] - 0.45, { x: ABOVE.x }, 0.4, 'power3.out');
+  put(ship, s[10] - 0.5, { x: 1700, y: 480 });
+  go(ship, s[10] - 0.45, { x: 40 }, 0.4, 'power3.out');
+  put(me, s[10] - 0.5, { ...JUMP, x: -1500, kick: 0.9, mood: 'happy' });
+  go(me, s[10] - 0.45, { x: JUMP.x }, 0.4, 'power3.out');
+  go(alarm, s[10] - 0.45, { opacity: 1 }, 0.4, soft);
 
   /* 5 to 7: the real question, an answer that only hits, and the one that wins */
   const FIGHT: [number, number] = [s[4] - 0.4, s[7] + 0.4];

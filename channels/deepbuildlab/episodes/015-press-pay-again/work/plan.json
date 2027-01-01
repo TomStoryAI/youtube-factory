@@ -43,12 +43,12 @@
       "sfx": [
         {
           "cue": "button-click",
-          "at": "+0.42",
+          "at": "+0.03",
           "gainDb": -14
         },
         {
           "cue": "glass-slam",
-          "at": "+1.50",
+          "at": "+1.06",
           "gainDb": -17
         }
       ]
