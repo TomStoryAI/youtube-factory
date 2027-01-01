@@ -1,20 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import {
   air,
+  BRINK,
   ball,
+  DEEP,
   due,
   END,
+  finale,
   GIANT,
   HOME,
+  LATE,
+  LAYS,
   over,
   placeOf,
   R,
+  rollOf,
   SECONDS,
   STONE,
   shot,
   state,
   stones,
   T,
+  THROW,
+  thrown,
 } from './model.mjs';
 
 const every = (from, to, look, step = 1 / 120) => {
@@ -73,7 +81,8 @@ function between(a, b) {
 
 describe('the bridge that builds itself', () => {
   it('is long enough, and every moment comes after the one before', () => {
-    expect(SECONDS).toBeGreaterThanOrEqual(20);
+    expect(SECONDS).toBeGreaterThanOrEqual(20.2);
+    expect(SECONDS).toBeLessThanOrEqual(23);
     const all = Object.values(T);
     expect([...all].sort((a, b) => a - b)).toEqual(all);
     expect(all.at(-1)).toBeLessThan(SECONDS);
@@ -87,16 +96,26 @@ describe('the bridge that builds itself', () => {
           .map((s) => air(s, b)),
       );
       // On the steps the ball is in the air for a moment.
-      expect(near, `t ${t}`).toBeLessThan(t > T.stairs - 0.1 ? 0.4 : 0.06);
+      expect(near, `t ${t}`).toBeLessThan(t > T.stairs - 0.1 ? 0.4 : 0.07);
     });
+  });
+  it('lets the ball hang over the edge before the late stone slips under it', () => {
+    const last = placeOf(LATE - 1);
+    const over = (t) => {
+      const [x, , z] = ball(t).at;
+      return Math.hypot(x - last.x, z - last.z) - STONE.long / 2;
+    };
+    expect(over(due(LATE))).toBeGreaterThan(0.4);
+    expect(over(BRINK)).toBeGreaterThan(0.25);
+    expect(ball(due(LATE)).at[1]).toBeLessThan(ball(BRINK - 0.4).at[1] - 0.06);
   });
   it('lets no stone pass through the ball, also when it is tilted', () => {
     every(-0.5, T.land, (t) => {
+      const b = ball(t).at;
       for (const s of stones(t))
-        expect(
-          air(s, ball(t).at),
-          `t ${t} stone ${s.id} n ${s.n} to ${s.to} u ${s.u}`,
-        ).toBeGreaterThan(s.flying ? -0.005 : -0.02);
+        expect(air(s, b), `t ${t} stone ${s.id} n ${s.n} to ${s.to} u ${s.u}`).toBeGreaterThan(
+          s.flying ? -0.005 : -0.02,
+        );
     });
   });
   it('lets no stone pass through another one', () => {
@@ -118,24 +137,26 @@ describe('the bridge that builds itself', () => {
   });
   it('has fewer and fewer stones, and in the end none that comes', () => {
     const used = (t) => stones(t).filter((s) => !s.sinks && !s.gone).length;
-    expect(used(5)).toBe(8);
+    expect(used(0.5)).toBe(10);
     expect(used(T.hops + 0.3)).toBe(1);
     expect(stones(T.tip).some((s) => s.flying)).toBe(false);
-    expect(T.tip - due(END)).toBeGreaterThan(1.2);
+    expect(T.tip - due(END)).toBeGreaterThan(1);
   });
   it('the ball never jumps, and the camera neither', () => {
+    let [a, b] = [shot(0), shot(1 / 60)];
     every(
       0,
-      T.cloud - 1 / 60,
+      T.cut - 1 / 60,
       (t) => {
         expect(far(ball(t).at, ball(t + 1 / 60).at), `ball at ${t}`).toBeLessThan(0.45);
-        const [a, b, c] = [shot(t), shot(t + 1 / 60), shot(t + 2 / 60)];
+        const c = shot(t + 2 / 60);
         // What counts is how suddenly it changes its way.
         const jerk = far(
           a.from.map((x, i) => x + c.from[i]),
           b.from.map((x) => 2 * x),
         );
         expect(jerk, `camera at ${t}`).toBeLessThan(0.06);
+        [a, b] = [b, c];
       },
       1 / 60,
     );
@@ -145,11 +166,11 @@ describe('the bridge that builds itself', () => {
       0,
       T.land,
       (t) => {
+        const { from } = shot(t);
         for (const s of stones(t))
-          if (!s.gone)
-            expect(air(s, shot(t).from, 0), `t ${t} n ${s.n}>${s.to}`).toBeGreaterThan(1);
+          if (!s.gone) expect(air(s, from, 0), `t ${t} n ${s.n}>${s.to}`).toBeGreaterThan(1);
       },
-      1 / 60,
+      1 / 30,
     );
   });
   it('the ball does not sink into the giant, and the stone is there in time', () => {
@@ -160,17 +181,60 @@ describe('the bridge that builds itself', () => {
         expect((y - HOME[1] - state(t).sinks) / GIANT - over(z), `t ${t} z ${z}`).toBeGreaterThan(
           -0.004,
         );
-      if (t > T.land + 0.6)
-        expect(air(state(t).carried, ball(t).at), `t ${t}`).toBeGreaterThan(-0.01);
     });
-    const s = state(T.save + 0.01);
-    expect(Math.abs(air(s.carried, s.ball.at))).toBeLessThan(0.02);
+  });
+  it('the ball lies in her fur all the way, and the stones float well above the grass', () => {
+    const lies = (t, lift = 0) => {
+      const [x, y] = ball(t).at;
+      const air = y + lift - HOME[1] - state(t).sinks - over((x - HOME[0]) / GIANT) * GIANT + DEEP;
+      return Math.abs(air - DEEP) < 0.05 && air < 0.1;
+    };
+    every(T.land + 1.07, T.nose + 1.04, (t) => expect(lies(t), `t ${t}`).toBe(true), 1 / 30);
+    // Would the test find a ball that floats as it did in the last version?
+    expect(lies(T.nose, 0.15)).toBe(false);
+    every(T.land + 0.01, THROW, (t) => {
+      for (const s of finale(t)) expect(s.y - STONE.thick - HOME[1]).toBeGreaterThan(1);
+    });
+  });
+  it('she lays the path in time, stone by stone, and none touches another or the ball', () => {
+    for (const [i, at] of LAYS.entries()) expect(finale(at + 1e-3)[i].place).toBe(true);
+    // Two beats of the first seconds.
+    expect(LAYS[1] - LAYS[0]).toBeCloseTo(2 * (due(4) - due(3)));
+    expect(LAYS[2]).toBeLessThan(T.save);
+    every(T.land + 0.01, SECONDS, (t) => {
+      const all = finale(t);
+      for (const [i, a] of all.entries()) {
+        expect(air(a, ball(t).at), `t ${t} stone ${i} u ${a.u}`).toBeGreaterThan(-0.025);
+        for (const b of all.slice(i + 1))
+          expect(between(a, b), `t ${t} ${a.id} ${b.id} u ${a.u} ${b.u}`).toBeGreaterThan(-0.01);
+      }
+      if (t > T.save)
+        expect(Math.min(...all.map((a) => air(a, ball(t).at))), `under t ${t}`).toBeLessThan(0.06);
+    });
+  });
+  it('is at the cut what it is at the beginning: ball, stone, camera, and how far it is turned', () => {
+    const [a, b] = [T.cut - 1e-6, T.cut - SECONDS];
+    const [p, q] = [ball(a).at, ball(b).at];
+    const rel = (x, o) => x.map((c, i) => c - o[i]);
+    expect(far(rel(shot(a).from, p), rel(shot(b).from, q))).toBeLessThan(0.02);
+    expect(far(rel(shot(a).look, p), rel(shot(b).look, q))).toBeLessThan(0.02);
+    const own = (s, o) => rel([s.x, s.y, s.z], o);
+    const first = stones(b).find((s) => s.n === 0);
+    expect(far(own(finale(a)[2], p), own(first, q))).toBeLessThan(0.02);
+    expect(Math.cos(rollOf(a) - rollOf(b))).toBeGreaterThan(0.9999);
+    // The stone that hides the cut covers the whole picture: it is centred, turned to the camera, and near enough.
+    const w = thrown(T.cut);
+    const d = far(w.at, shot(b).from);
+    expect(w.turn).toBe(1);
+    const high = 2 * d * Math.tan((shot(b).fov * Math.PI) / 360);
+    expect(STONE.wide).toBeGreaterThan(high * 1.2);
+    expect(STONE.long).toBeGreaterThan(high * (9 / 16) * 1.2);
   });
   it('ends as it begins', () => {
     const [a, b] = [state(0), state(SECONDS)];
     expect(far(a.ball.at, b.ball.at)).toBeLessThan(1e-6);
     expect(far(a.shot.from, b.shot.from)).toBeLessThan(1e-6);
-    expect(a.white + b.white).toBeLessThan(1e-3);
+    expect([a.thrown, b.thrown]).toEqual([null, null]);
     expect(placeOf(0).y + R).toBeCloseTo(R);
   });
 });

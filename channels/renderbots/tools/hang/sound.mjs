@@ -2,7 +2,7 @@
  * Four ways to play it: 'dream' harp and strings, 'calm' wood and a clock, 'box' a music box, 'funny' plucked strings on tiptoe. */
 import { PLAYED, play, strings } from '../kit/real.mjs';
 import { air, all, desk, flump, pad, popp, VOICES } from '../kit/voices.mjs';
-import { SECONDS, T } from './model.mjs';
+import { LOST, SECONDS, T } from './model.mjs';
 
 const loud = (pair, k) => pair.map((side) => side.map((x) => k * x));
 const STYLES = {
@@ -76,18 +76,30 @@ export function compose(purr, style = 'dream') {
     put(wind, from + long * 0.3, g, side * 0.7, 0.35);
   };
 
-  // 1. The first note is there with the first picture, then she slips, and the eyes grow.
-  put(S.bed([53, 60, 65], 2.6), 0, S.bedGain, 0, 0.5);
+  /** Dust: a breath that gets quieter. */
+  const hush = (long) =>
+    air(
+      long,
+      (u) => 0.05 * (1 - 0.6 * u),
+      (u) => Math.min(1, u * 14) * (1 - Math.min(1, u)) ** 2,
+    );
+
+  // 1. The first note is there with the first picture, she slips, and the wool rolls off the moon.
+  put(S.bed([53, 60, 65], 2.2), 0, S.bedGain, 0, 0.5);
   put(S.note(65), 0, 0.3, -0.2, 0.45);
-  put(S.note(72), 0.14, 0.26, 0.2, 0.45);
-  slip(T.slip, [84, 81, 77, 74, 72, 69]);
-  all([0.95, 1.2, 1.45, 1.7, 1.95, 2.2], (at, i) =>
-    put(S.note(F.notes[i]), at, 0.27, i % 2 ? 0.2 : -0.2, 0.45),
+  slip(T.slip + 0.02, [84, 81, 77, 74]);
+  // It falls: one string after the other, always faster, and always further down.
+  const fall = LOST.lands - LOST.falls;
+  all([86, 84, 81, 79, 77, 74, 72, 69, 67, 65, 62], (m, i) =>
+    put(S.note(m, 1), LOST.falls + fall * (i / 11) ** 0.8, 0.24 - 0.008 * i, 0.3 - 0.03 * i, 0.4),
   );
-  put(popp(70, 0.05), 1.02, 0.1, 0.2, 0.3);
+  // So far below that one only just hears it.
+  put(flump(58, 0.35, 0.05), LOST.lands, 0.26, 0.25, 0.45);
+  put(S.note(53, 1.8), LOST.lands, 0.3, 0.1, 0.5);
+  put(popp(60, 0.07), LOST.lands + 0.45, 0.12, 0.3, 0.45);
   // 2. So that is where she hangs. Her legs look for the town.
-  whoosh(1.9, 1.2, 1, 1.1);
-  rock(2.4, T.sits - 0.1, Dm);
+  whoosh(0.75, 1.1, 1, 1.1);
+  rock(1.95, T.sits - 0.1, Dm);
   // 3. Small wings: high notes that do not know where to go, then they sit, and that is enough.
   for (let i = 0; i < 9; i++) {
     const u = i / 9;
@@ -130,8 +142,8 @@ export function compose(purr, style = 'dream') {
   );
   put(S.deep(41, 1.6), T.save - 0.1, 0.34, 0, 0.3);
   // 6. Cradle and purr: the whole song for the first time, and the town comes up.
-  rock(T.save, T.save + 1.75, F);
-  rock(T.save + 1.75, T.land - 0.05, C);
+  rock(T.save, T.save + 1.5, F);
+  rock(T.save + 1.5, T.land - 0.05, C);
   put(hum(purr, T.land + 1.6 - T.save, 1.1), T.save + 0.3, 0.17, 0, 0.06);
   // 7. Ground. Two big soft feet.
   put(flump(42, 0.9, 0.02), T.land, 0.3, -0.15, 0.3);
@@ -140,23 +152,44 @@ export function compose(purr, style = 'dream') {
     put(S.note(m, 2), T.land + 0.05 + 0.06 * i, 0.25, 0.13 * i - 0.2, 0.55),
   );
   put(S.deep(41, 1.8), T.land, 0.34, 0, 0.3);
-  put(S.bed([57, 60, 65], T.rise - T.land + 0.3), T.land, S.bedGain, 0, 0.6);
-  all([60, 65, 69, 72], (m, i) =>
-    put(S.note(m), T.land + 0.75 + 0.25 * i, 0.22, i % 2 ? 0.2 : -0.2, 0.5),
+  put(S.bed([57, 60, 65], 1.1), T.land, S.bedGain, 0, 0.6);
+  put(hush(1), T.land, 0.7, 0, 0.3);
+  // The lady beside her: to and fro on deep strings, a little lower each time.
+  all([43, 41, 44], (m, i) => put(S.deep(m, 1), T.land + 0.26 + 0.25 * i, 0.3, 0.45, 0.35));
+  // She leans: slowly down, far to the right.
+  put(S.bed([44, 50, 56], 1.3), T.tips, S.bedGain * 1.2, 0.3, 0.6);
+  all([62, 61, 59, 58, 56, 55], (m, i) =>
+    put(S.note(m, 1.4), T.tips + 0.14 + 0.15 * i, 0.22, 0.2 + 0.05 * i, 0.5),
   );
-  // She lets go: one paw, and nothing happens yet.
-  put(popp(62, 0.07), T.open + 0.05, 0.22, 0.3, 0.3);
+  put(S.deep(38, 1.4), T.tips + 0.16, 0.34, 0.3, 0.3);
+  put(popp(62, 0.07), T.open, 0.2, 0.1, 0.3);
+  // A paw, and everything is good.
+  put(flump(66, 0.4, 0.05), T.held - 0.06, 0.34, 0.35, 0.25);
+  all([53, 60, 65, 69], (m, i) =>
+    put(S.note(m, 1.8), T.held + 0.02 + 0.06 * i, 0.25, 0.3 - 0.1 * i, 0.5),
+  );
   // 8. And the moon goes up by itself: step by step, a question without an answer.
   all([60, 62, 64, 67, 69, 70, 72, 74, 76], (m, i) =>
-    put(S.note(m), T.rise + 0.12 + 0.2 * i, 0.2 + 0.01 * i, 0, 0.5),
+    put(S.note(m), T.rise + 0.16 + 0.18 * i, 0.2 + 0.01 * i, 0, 0.5),
   );
   put(S.deep(36, 1.4), T.seen, 0.34, 0, 0.3);
   put(popp(74, 0.05), T.seen + 0.04, 0.16, -0.15, 0.3);
+  // One look to the side: her or the moon?
+  put(S.deep(43, 0.9), T.seen + 0.56, 0.3, 0.3, 0.3);
+  put(S.deep(48, 0.9), T.drops, 0.3, -0.1, 0.3);
   // She jumps, and has it.
   whoosh(T.catch - 0.4, 0.6, 0, 2.2);
   put(flump(56, 0.35, 0.05), T.catch, 0.45, 0, 0.25);
   put(S.note(65, 2), T.catch, 0.3, -0.1, 0.5);
   put(S.note(72, 2), T.catch + 0.07, 0.28, 0.1, 0.5);
+  // The lady lies down: three steps down, a very big cushion, and the dust.
+  all([50, 46, 43], (m, i) => put(S.note(m, 1.2), T.thump - 0.36 + 0.12 * i, 0.22, 0.25, 0.45));
+  put(flump(36, 1.5, 0.018), T.thump, 0.4, 0.12, 0.35);
+  put(flump(47, 1, 0.025), T.thump + 0.05, 0.22, -0.12, 0.4);
+  put(hush(1.9), T.thump + 0.03, 0.95, 0, 0.35);
+  // Who comes last, sits down and says so.
+  put(popp(69, 0.1), T.bird + 0.35, 0.16, 0.25, 0.35);
+  put(popp(66, 0.13), T.bird + 0.55, 0.16, 0.25, 0.35);
   // 9. Up again, with everything under her; the last bar asks for the first.
   whoosh(T.off + 0.2, 1.8, 1, 2.4);
   rock(T.off + 0.15, SECONDS - 2, B);

@@ -1,22 +1,27 @@
 # Why Won't She Let Go? 🌙
 
-9:16, 20.8 s, 4K, no voice, no words on the picture.
+9:16, 21.0 s, 4K, no voice, no words on the picture. Second version: in the first one her free paw went through her ear.
 
 | Time | Picture | Sound |
 | --- | --- | --- |
-| 0.0–2.0 | A tiny kitten sleeps on the moon, its tail in the paws of a giant cat. The tail slips, her eyes grow, her legs kick | Two harp notes, then quickly down the strings |
-| 2.0–4.2 | The camera falls back: she hangs over the whole town | Wind, a cradle song begins |
-| 4.2–6.5 | A butterfly sits down on the horn of the moon. She holds a hundred metres of cat, but this is too much: it tips, the kitten slides | High notes that look for a place, a small tap, slowly down the harp |
-| 6.5–9.0 | She swings a hundred metres to one side and back, and rocks the kitten into the middle again | Two big soft winds, the harp down and up |
-| 9.0–12.3 | She rocks the cradle, the moon sinks | The whole song, a real purr |
-| 12.3–13.9 | Her feet touch the street. Eyes shut: safe | Two big cushions, the keynote |
-| 13.9–16.4 | She opens one paw, and the moon goes up without her, with the kitten | A scale that climbs and does not end |
-| 16.4–20.8 | She jumps and catches the tail, and is pulled up over the roofs, to the first picture | Wind, a catch, the song asks for its beginning |
+| 0.0–1.9 | A giant cat hangs by the tail of a tiny kitten that sleeps on the moon. The tail slips, the moon jolts, a ball of wool rolls off, falls past her nose and lands far below beside the Statue of Liberty | Two harp notes, then down the strings with the wool, a very small thud |
+| 1.9–3.4 | So that is how high it is. A butterfly comes | A cradle song begins |
+| 3.4–5.0 | It sits down on the horn of the moon. She holds a hundred metres of cat, but this is too much: the moon tips, the kitten slides | A small tap, slowly down the harp |
+| 5.0–7.4 | She swings to one side and back, and rocks the kitten into the middle again | Two big soft winds, the harp down and up |
+| 7.4–10.2 | The moon sinks, the town comes up, the famous lady stands beside her | The whole song, a real purr |
+| 10.2–12.2 | Two soft feet. The thud makes the lady wobble, and she leans over. One paw lets go of the tail and stops her | Two cushions, three deep strings to and fro, slowly down, a soft catch |
+| 12.2–14.35 | Saved! But the tail slips out of the other paw. Toes spread, eyes wide: the moon leaves with the kitten. She looks at the lady, she looks at the moon | A scale that climbs and does not end |
+| 14.35–15.75 | She lets the lady go, jumps and has the tail. The lady lies down under her feet | Wind, a catch, a very big cushion, dust |
+| 15.75–18.7 | The torch still burns. A pigeon sits down on the lady | Two small coos |
+| 18.7–21.0 | Up again to the first picture | The song asks for its beginning |
 
-**The surprise:** The one who seems to be saved is the one who saves.
+**The surprise:** The one who seems to be saved is the one who saves, and she cannot save both.
 
 **What is real:** Nothing, it is a sketch with a written ending.
 
-**What this film tests:** `hanging-on`. Fixed before the release: at least 62 % stay holds, at most 58 % is wrong. Own forecast 62 %.
+**What this film tests:** `hanging-on`. Fixed before the release of the first version: at least 62 % stay holds, at most 58 % is wrong. Own forecast 62 %.
+
+**What is measured:** `npx vitest run tools/hang` looks every 0.05 s whether an arm, a paw or a toe is in an ear or in the head, or a hand is hidden behind one
+of them, and proves it with a paw that is put into the ear on purpose. `node tools/hang/render.mjs hang measure` finds the gaps to the houses, the lady and the wool.
 
 Build in `channels/renderbots`: `node tools/hang/make.mjs`, then copy `build/race/hang/final.mp4` here.

@@ -1,23 +1,25 @@
 # Who Is Moving the Stones? 🐾
 
-9:16, 22.45 s, 4K, no voice, no words on the picture.
+9:16, 20.4 s, 4K, no voice, no words on the picture.
 
 | Time | Picture | Sound |
 | --- | --- | --- |
-| 0.0–2.0 | A kitten sleeps in a glass ball that rolls off the last stone over an abyss. The next stone lands just in time, and again | One harp note for every stone that lands |
-| 2.0–4.5 | From the side: eight stones, and the last one always flies to the front. At 3.3 an orange tail tip lifts one of them, for half a second | The cradle song, a breath of wind, two quick soft notes |
-| 4.5–7.0 | The path bends to the left and back, she leans into it | The song goes on |
-| 7.0–9.8 | Seven steps down | The notes step down too |
-| 9.8–12.0 | Some stones are not fetched any more and sink. Five, three, two | Less and less under the tune |
-| 12.0–13.8 | One stone is left. The ball hops, and the stone slips below it to the front, three times | Three single notes |
-| 13.8–15.2 | The ball lies on the last stone, rolls to the edge, back, and to the edge. No stone comes | Nothing |
-| 15.2–17.2 | She goes over the edge and falls through the clouds, upright, asleep | One low note, slowly down the whole harp |
-| 17.2–18.4 | She lands in deep orange fur and bounces softly | A big cushion, a real purr |
-| 18.4–20.7 | The face of a giant cat, asleep. The tip of her tail carries a stone and tosses it up | The same notes as the stones |
-| 20.7–21.5 | The ball rolls down her nose, and the stone is there, just in time | A short run, the keynote |
-| 21.5–22.45 | The tail lifts both up into a white cloud, and behind it is the first picture | Four notes that ask for the first |
+| 0.0–1.2 | A kitten sleeps in a glass ball that already hangs half over the last stone, and below it is nothing. At 0.4 a stone slips under it. At once the stone behind it breaks away and falls | One harp note and one warm stone knock for every stone that lands, soft wind for the one that falls |
+| 1.2–2.0 | From the side: three stones more, and then a gap of two stones. The path goes on behind it | The notes come faster |
+| 2.0–2.8 | A striped orange tail comes up from below with a stone on its tip, lays it into the gap and is gone | A breath of wind, two quick soft notes, note and knock |
+| 2.8–4.2 | The ball hangs over the edge again and tips, she stretches a paw and turns over in her sleep, and the stone slips under her at 3.7 | The song holds its breath, then note and knock |
+| 4.2–5.6 | On over the two stones that have been waiting there. The last stone always flies to the front | The song goes on |
+| 5.6–8.0 | Seven steps down. Some stones are not fetched any more and sink | The notes step down too |
+| 8.0–10.0 | Fewer and fewer stones | Less and less under the tune |
+| 10.0–11.5 | One stone is left. The ball hops, and the stone slips below it to the front, three times | Three single notes |
+| 11.5–12.6 | The ball lies on the last stone, rolls to the edge, back, and to the edge. No stone comes | Nothing |
+| 12.6–14.5 | She goes over the edge and falls past a few clouds, upright, asleep | One low note, soft wind, slowly down the whole harp |
+| 14.5–15.3 | She lands in deep orange fur and bounces softly | A soft cushion, a real purr |
+| 15.3–17.5 | The face of a giant cat, asleep. The tip of her tail takes stone after stone and lays a straight path in front of her nose, in the rhythm of the beginning | The first three notes of the film, with the same knocks |
+| 17.5–19.3 | The ball rolls over her forehead and down her nose onto the path | A short run, the keynote |
+| 19.3–20.4 | It rolls on to the edge while the camera comes close. The tail throws the fourth stone past the camera, and behind it the first picture is there again | Two soft notes, a breath of wind; the first chord is already there |
 
-**The surprise:** Nobody is looking after her. The giant moves the stones in her sleep.
+**The surprise:** Nobody is looking after her. The giant moves the stones in her sleep, and at the end one sees her do it.
 
 **What is real:** Nothing, it is a sketch with a written ending.
 

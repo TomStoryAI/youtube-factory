@@ -1,5 +1,9 @@
 {
   "film": "179f91b3d9e77d33",
+  "owner": {
+    "look": "bad",
+    "said": "Das video mit der großen katze die landet muss nochmal neu gebaut werden weil die tatze im ohr verschwindet das is schlecht."
+  },
   "rounds": [
     {
       "at": "2027-01-01T08:21:33.690Z",
@@ -161,9 +165,5 @@
         "counts": false
       }
     }
-  ],
-  "waived": {
-    "said": "do not wait for human approval instead optimize for views",
-    "at": "2027-01-01T08:36:08.476Z"
-  }
+  ]
 }

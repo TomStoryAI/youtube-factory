@@ -46,6 +46,24 @@ export function moon() {
   return group(o);
 }
 
+/** A ball of wool with radius 1: threads in all directions and one loose end. */
+export function woolball() {
+  const red = new THREE.MeshPhysicalMaterial({ color: '#e23b52', roughness: 0.9, sheen: 0.6 });
+  const rose = new THREE.MeshPhysicalMaterial({ color: '#f0647a', roughness: 0.9, sheen: 0.6 });
+  const all = group(new THREE.Mesh(new THREE.SphereGeometry(0.93, 32, 24), red));
+  const way = new THREE.Vector3();
+  for (let i = 0; i < 42; i++) {
+    const big = 0.55 + 0.4 * Math.abs(Math.sin(i * 2.1));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(big, 0.06, 7, 48), i % 2 ? red : rose);
+    way.set(Math.sin(i * 1.3), Math.cos(i * 2.7), Math.sin(i * 0.9 + 1)).normalize();
+    ring.quaternion.setFromUnitVectors(v(0, 0, 1), way);
+    ring.position.copy(way).multiplyScalar(Math.sqrt(0.97 ** 2 - big ** 2));
+    all.add(ring);
+  }
+  for (const o of all.children) o.castShadow = o.receiveShadow = true;
+  return all;
+}
+
 /** A butterfly in heights of the sleeper: two wings of two leaves each, a little body. It looks up at the lens. */
 export function flutterer() {
   const all = new THREE.Group();
@@ -124,7 +142,9 @@ export function heaven(sun, haze) {
         vec3 c=mix(haze, vec3(.46,.66,.95), smoothstep(-.02,.2,y)); c=mix(c, vec3(.16,.40,.84), smoothstep(.15,.7,y));
         float s=max(dot(e,sun),0.); c+=vec3(1.,.7,.4)*pow(s,8.)*.22;
         float cl=smoothstep(.5,.76,fbm(e.xz/(y+.18)*1.4+3.))*smoothstep(.03,.2,y);
-        c=mix(c, vec3(1.12,.98,.92), cl*.8); gl_FragColor=vec4(c,1.); }`,
+        c=mix(c, vec3(1.12,.98,.92), cl*.8);
+        // A little noise, or the even blue shows steps.
+        c*=1.+.02*(h(gl_FragCoord.xy)-.5); gl_FragColor=vec4(c,1.); }`,
     }),
   );
   sky.frustumCulled = false;

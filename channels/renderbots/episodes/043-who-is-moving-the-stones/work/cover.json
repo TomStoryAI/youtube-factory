@@ -1,5 +1,5 @@
 {
-  "from": "clean:roll:0.35",
+  "from": "clean:roll:0.2",
   "crop": [
     0,
     0,

@@ -11,7 +11,7 @@ const noise = (x, y) => {
   return lerp(lerp(hash(i, j), hash(i + 1, j), f), lerp(hash(i, j + 1), hash(i + 1, j + 1), f), g);
 };
 
-/** Clear in the middle, bright at the rim. Paw prints are etched into it: they show that it rolls. */
+/** Clear in the middle, bright at the rim. Paw prints all around and two dashed bands of colour show that it rolls. */
 export function glass() {
   const skin = (side) => {
     const m = new THREE.MeshPhysicalMaterial({
@@ -38,7 +38,7 @@ export function glass() {
   const front = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), skin(THREE.FrontSide));
   back.renderOrder = 1;
   front.renderOrder = 5;
-  // Two rows of paw prints on the far side, so that none covers her face; the axis of the ball is z.
+  // All around the ball, and fainter on the near side, so that one always sees her face; the axis of the ball is z.
   const prints = new THREE.Group();
   const c = document.createElement('canvas');
   c.width = c.height = 256;
@@ -65,9 +65,21 @@ export function glass() {
     depthWrite: false,
     side: THREE.DoubleSide,
   });
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    const row = i % 2 ? -0.42 : -0.95;
+  const fainter = (m, near) => {
+    m.onBeforeCompile = (s) => {
+      s.fragmentShader = s.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `if (gl_FrontFacing) diffuseColor.a *= mix(.8, ${near.toFixed(2)}, smoothstep(.62, .92, abs(dot(normalize(normal), normalize(vViewPosition)))));
+        #include <opaque_fragment>`,
+      );
+    };
+    m.customProgramCacheKey = () => `near${near}`;
+  };
+  fainter(etched, 0.22);
+  const COUNT = 18;
+  for (let i = 0; i < COUNT; i++) {
+    const a = i * Math.PI * (3 - Math.sqrt(5));
+    const row = Math.asin(clamp(((i + 0.5) / COUNT) * 2 - 1, -0.94, 0.94));
     // A small piece of the ball itself, so that the print lies on the glass.
     const piece = new THREE.PlaneGeometry(0.34, 0.34, 8, 8);
     const at = piece.attributes.position;
@@ -84,6 +96,29 @@ export function glass() {
     print.renderOrder = 6;
     prints.add(print);
   }
+  for (const [side, colours] of [
+    [1, ['#2fc4b2', '#ffd05a']],
+    [-1, ['#ffd05a', '#2fc4b2']],
+  ])
+    for (let i = 0; i < 6; i++) {
+      const m = new THREE.MeshStandardMaterial({
+        color: colours[i % 2],
+        transparent: true,
+        opacity: 0.62,
+        roughness: 0.4,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      });
+      fainter(m, 0.2);
+      const at = Math.PI / 2 - side * 0.66;
+      const dash = new THREE.Mesh(
+        new THREE.SphereGeometry(R * 1.003, 24, 4, (i / 6) * Math.PI * 2, 0.72, at - 0.05, 0.1),
+        m,
+      );
+      dash.rotation.x = Math.PI / 2;
+      dash.renderOrder = 6;
+      prints.add(dash);
+    }
   return { back, front, prints };
 }
 
@@ -258,7 +293,6 @@ export function canyon(mist) {
           vertexColors: true,
           roughness: 0.95,
           side: THREE.DoubleSide,
-          flatShading: true,
         }),
       ),
     );
@@ -334,25 +368,34 @@ export function clouds(home) {
         rotation: (hash(n, 9) - 0.5) * 0.5,
       }),
     );
-    s.position.set(
-      lerp(-200, 160, hash(n, 5)),
-      lerp(-70, -120, hash(n, 6)),
-      (hash(n, 7) - 0.5) * 40,
-    );
-    s.scale.set(16 + 14 * hash(n, 8), 8 + 5 * hash(n, 4), 1);
+    const [x, y] = [lerp(-200, 160, hash(n, 5)), lerp(-70, -120, hash(n, 6))];
+    // So small that it ends before the rock: a cloud that is cut off by a wall has a hard edge.
+    const wide = 14 + 10 * hash(n, 8);
+    const room = (side) =>
+      Math.min(
+        ...[-12, -6, 0, 6, 12].flatMap((d) => [-5, 0, 5].map((h) => wall(x + d, y + h, side))),
+      ) -
+      wide / 2;
+    const [left, right] = [-room(-1), room(1)];
+    s.position.set(x, y, left < right ? lerp(left, right, hash(n, 7)) : (left + right) / 2);
+    s.scale.set(wide, 7 + 4 * hash(n, 4), 1);
     all.add(s);
   }
-  for (let n = 0; n < 46; n++) {
+  // What she falls through: a few separate pieces, and for a moment a thick one, behind which the meadow appears.
+  for (let n = 0; n < 34; n++) {
     const s = new THREE.Sprite(all.children[n % 60].material.clone());
     const a = hash(n, 21) * Math.PI * 2;
-    const far = 4 + 20 * hash(n, 22);
+    const thick = n < 18;
+    const far = thick ? 3 + 16 * hash(n, 22) : 4 + 9 * hash(n, 22);
     s.position.set(
       home[0] + 1 + Math.cos(a) * far,
-      home[1] + 19.5 + 3 * hash(n, 23),
+      home[1] + (thick ? 19.5 + 3 * hash(n, 23) : 12 + 14 * hash(n, 23)),
       home[2] + Math.sin(a) * far,
     );
-    s.scale.set(9 + 7 * hash(n, 24), 5 + 3 * hash(n, 25), 1);
+    const size = thick ? 1 : 0.42;
+    s.scale.set(size * (9 + 7 * hash(n, 24)), size * (5 + 3 * hash(n, 25)), 1);
     s.userData.veil = true;
+    s.userData.thick = thick;
     all.add(s);
   }
   return all;

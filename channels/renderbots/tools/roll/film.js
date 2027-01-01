@@ -1,9 +1,10 @@
 /** Film 043: the bridge that builds itself. */
 import * as THREE from 'three';
 import { anyCat } from '/bed/cats.js';
-import { ORANGE, STRIPE, WHITE } from '/domino/cat.js';
+import { furry, ORANGE, STRIPE, WHITE } from '/domino/cat.js';
 import { clamp, hash, show, studio, v } from '/kit/studio.js';
 import { apart } from '/kit/touch.js';
+import { groom, ROOT } from './groom.js';
 import {
   due,
   END,
@@ -56,7 +57,7 @@ const nest = new THREE.Group();
 nest.add(pad, kitten.holder);
 ball.add(back, nest, front, prints);
 scene.add(ball);
-const slabs = Array.from({ length: 8 }, (_, i) => {
+const slabs = Array.from({ length: 10 }, (_, i) => {
   const o = slab(i);
   scene.add(o);
   return o;
@@ -85,13 +86,11 @@ const tail = tailOf(
     (1 + 0.15 * (1 - u)),
   (u) =>
     ORANGE.clone()
-      .lerp(STRIPE, clamp((Math.sin(u * 62) - 0.1) / 0.6) * 0.8)
-      .lerp(WHITE, clamp((u - 0.89) / 0.015)),
-  { long: 260, around: 40, hair: 0.17, dense: 24, layers: 18 },
+      .lerp(STRIPE, clamp((Math.sin(u * 62) + 0.05) / 0.4) * 0.95)
+      .lerp(WHITE, clamp((u - 0.945) / 0.012)),
+  { long: 260, around: 40, hair: 0.17, dense: 24, layers: 18, root: ROOT },
 );
 scene.add(tail.skin);
-const fetched = slab(3);
-scene.add(fetched);
 
 /** Shut lids lie flat in the fur, otherwise they look like balls that somebody has glued on. */
 const flatter = (cat, k) => {
@@ -110,6 +109,49 @@ const flatter = (cat, k) => {
 };
 flatter(kitten, 0.88);
 flatter(giant, 0.78);
+for (const cat of [kitten, giant]) {
+  groom(cat.holder, null, []);
+}
+/** The eye is shut in all pictures: what one sees is its line in the fur, and no bare lid. */
+for (const cat of [kitten, giant]) {
+  const eyes = [];
+  cat.neck.traverse((o) => {
+    if (o.children.length === 2 && o.children[1].geometry?.type === 'TorusGeometry') eyes.push(o);
+  });
+  for (const shell of eyes) {
+    shell.children[0].visible = false;
+    for (const o of shell.parent.children)
+      if (o !== shell && o.isMesh && o.position.distanceTo(shell.position) < 1e-6)
+        o.visible = false;
+  }
+}
+/** Three toes on every paw in front; without them the paws of the giant look like eggs. */
+const pawsOf = (cat) =>
+  cat.holder.children[0].children[1].children.filter((o) => o.position.z > 0.4);
+for (const [cat, fine] of [
+  [kitten, 1],
+  [giant, 2.6],
+])
+  for (const paw of pawsOf(cat).slice(0, 2))
+    for (const k of [-1, 0, 1]) {
+      const egg = new THREE.SphereGeometry(1, 30, 22).scale(0.027, 0.034, 0.036);
+      const toe = furry(egg, () => WHITE.clone(), {
+        long: 0.02 / fine,
+        dense: 330 * fine,
+        layers: 12,
+        root: 0.7,
+      });
+      toe.position.set(k * 0.037, -0.008, 0.062 - 0.012 * Math.abs(k));
+      groom(toe, null, []);
+      paw.add(toe);
+    }
+/** The paw that she stretches in her sleep. */
+const stretched = kitten.holder.children[0].children[1].children[2];
+const atRest = stretched.position.clone();
+/** The stone that flies past the camera and hides the cut. */
+const passing = slab(1);
+scene.add(passing);
+const [facing, axes] = [new THREE.Quaternion(), new THREE.Matrix4()];
 const lay = (o, q) => {
   o.position.set(q.x, q.y, q.z);
   o.rotation.set(q.bank, q.yaw, q.pitch, 'YXZ');
@@ -121,8 +163,13 @@ function place(time) {
     slabs[i].visible = !p.hidden;
     lay(slabs[i], p);
   });
-  fetched.visible = Boolean(q.carried);
-  if (q.carried) lay(fetched, q.carried);
+  passing.visible = Boolean(q.thrown);
+  if (q.thrown) {
+    const [y, z] = [v(...q.thrown.f).negate(), v(...q.thrown.up)];
+    facing.setFromRotationMatrix(axes.makeBasis(v().crossVectors(y, z), y, z));
+    passing.quaternion.identity().slerp(facing, q.thrown.turn);
+    passing.position.set(...q.thrown.at);
+  }
   tail.skin.visible = Boolean(q.tail);
   if (q.tail) tail.lay(q.tail.map((p) => v(...p)));
   giant.holder.visible = rock.visible = q.giant;
@@ -134,9 +181,25 @@ function place(time) {
   ball.position.set(...q.ball.at);
   ball.rotation.y = q.ball.yaw;
   prints.rotation.z = -q.roll;
+  const { paw, turn, tips } = q.dreams;
   // She stays upright, whatever the ball does, and leans a little into the bends.
-  nest.rotation.set(0.03 * Math.sin(t * 3.1) + q.lean, c.yaw, 0.045 * Math.sin(t * 2.3 + 1), 'XYZ');
-  kitten.pose({ down: 1, lid: 1, low: 0.75, head: [0, 0.04, 0.09], breath: Math.sin(beat * 9) });
+  nest.rotation.set(
+    0.03 * Math.sin(beat * 11) + q.lean,
+    c.yaw,
+    0.045 * Math.sin(beat * 8 + 1) - 0.17 * tips,
+    'XYZ',
+  );
+  // She turns over in her sleep and stretches a paw, and never wakes up.
+  kitten.holder.rotation.y = 0.3 * turn;
+  kitten.pose({
+    down: 1,
+    lid: 1,
+    low: 0.75,
+    head: [0.22 * turn, 0.04 + 0.05 * paw, 0.09 - 0.26 * turn],
+    breath: Math.sin(beat * 9),
+  });
+  stretched.position.copy(atRest).add(v(0.07 * paw, 0.14 * paw, 0.19 * paw));
+  stretched.rotation.x = -0.5 * paw;
   const m = new THREE.Matrix4();
   let n = 0;
   const first = [...Array(END + 1).keys()]
@@ -162,7 +225,11 @@ function place(time) {
   // A cloud that is too near would hide everything.
   for (const o of sea.children)
     if (o.userData.veil) {
-      o.material.opacity = 0.8 * q.veil * clamp((o.position.distanceTo(from) - 5) / 6);
+      o.material.opacity =
+        0.85 *
+        q.veil *
+        (o.userData.thick ? q.thick : q.bare) *
+        clamp((o.position.distanceTo(from) - 5) / 6);
       o.visible = o.material.opacity > 0.01;
     }
   middle.copy(look);
@@ -177,23 +244,57 @@ function place(time) {
   };
 }
 
-/** The picture goes white like in a cloud, from the edges to the middle and back. */
-function over(g, time) {
-  const a = state(time).white;
-  if (a <= 0) return;
-  const f = g.createRadialGradient(540, 900, 0, 540, 900, 1250);
-  f.addColorStop(0, `rgba(255,248,242,${clamp(a * 1.9 - 0.9)})`);
-  f.addColorStop(1, `rgba(255,248,242,${clamp(a * 1.9)})`);
-  g.fillStyle = f;
-  g.fillRect(0, 0, 1080, 1920);
-}
+/** All triangles of the giant near the way of the ball. */
+const hide = () => {
+  const list = [];
+  giant.holder.updateWorldMatrix(true, true);
+  giant.holder.traverseVisible((o) => {
+    if (!o.isMesh || o.isInstancedMesh) return;
+    const { index, attributes } = o.geometry;
+    const at = attributes.position;
+    const p = (i) =>
+      v()
+        .fromBufferAttribute(at, index ? index.getX(i) : i)
+        .applyMatrix4(o.matrixWorld);
+    for (let i = 0; i < (index ?? at).count; i += 3) {
+      const t = new THREE.Triangle(p(i), p(i + 1), p(i + 2));
+      const mid = t.getMidpoint(v());
+      if (Math.abs(mid.z - HOME[2]) < 1.8 && mid.y > HOME[1] + 2) list.push([t, mid]);
+    }
+  });
+  return list;
+};
+const near = v();
+/** Air between a ball at p and her skin; below zero it sits in it. */
+const gap = (skin, p) => {
+  let least = 9;
+  for (const [t, mid] of skin)
+    if (mid.distanceTo(p) < least + R + 1)
+      least = Math.min(least, t.closestPointToPoint(p, near).distanceTo(p) - R);
+  return least;
+};
+/** The lowest way of the ball's middle over her, where it just touches her skin. */
+window.surface = () => {
+  place(T.land + 1.2);
+  giant.holder.position.y = HOME[1];
+  const skin = hide();
+  return Array.from({ length: 54 }, (_, i) => {
+    const p = v(HOME[0] + (-0.36 + 0.02 * i) * GIANT, HOME[1] + 15, HOME[2]);
+    while (p.y > HOME[1] && gap(skin, p) > 0.1) p.y -= 0.05;
+    while (p.y > HOME[1] && gap(skin, p) > 0) p.y -= 0.004;
+    return Number(((p.y - HOME[1]) / GIANT).toFixed(4));
+  });
+};
 
 /** Air between the skins, through the whole film. */
 window.measure = () => {
   const p = v();
   const out = {
+    surface: window.surface().join(),
     glassToKitten: 9,
-    giantToBall: [9],
+    ballInFur: [9, 0, -9, 0],
+    lifted: 0,
+    stoneToGround: [9],
     tailToStone: [9],
     tailToBall: [9],
     tailToGiant: [9],
@@ -206,7 +307,7 @@ window.measure = () => {
   const shell = new THREE.Group();
   shell.add(front.clone());
   scene.add(shell);
-  for (const t of [0.5, 5.4, 8, 15.5, 17.4, 21]) {
+  for (const t of [0.1, 0.5, 2, 3.6, 3.9, 4.3, 4.8, 9, 14, 15.5, 19.8]) {
     place(t);
     ball.updateWorldMatrix(true, true);
     kitten.holder.traverseVisible((o) => {
@@ -219,6 +320,23 @@ window.measure = () => {
     });
   }
   const few = { most: 1500 };
+  // While she rolls over the giant: the deepest and the highest moment, and the same once more with a ball that is held up a little.
+  {
+    place(T.land + 1.2);
+    giant.holder.position.y = HOME[1];
+    const skin = hide();
+    const q = v();
+    for (let t = T.land + 1.1; t < T.nose + 1.04; t += 0.04) {
+      place(t);
+      q.copy(ball.position);
+      q.y -= state(t).sinks;
+      const d = Number(gap(skin, q).toFixed(3));
+      if (d < out.ballInFur[0]) out.ballInFur.splice(0, 2, d, Number(t.toFixed(2)));
+      if (d > out.ballInFur[2]) out.ballInFur.splice(2, 2, d, Number(t.toFixed(2)));
+      q.y += 0.3;
+      out.lifted = Math.max(out.lifted, Number(gap(skin, q).toFixed(3)));
+    }
+  }
   // The root of the tail is inside the giant; what counts is the rest of it.
   const g = tail.skin.children[0].geometry.attributes.position;
   const free = (from) => {
@@ -227,19 +345,20 @@ window.measure = () => {
       list.push(v().fromBufferAttribute(g, i));
     return list;
   };
-  for (let t = T.hint - 0.2; t < 4.3; t += 0.06) {
+  for (let t = T.hint - 0.3; t < T.hint + 1.6; t += 0.05) {
     place(t);
     if (!tail.skin.visible) continue;
     for (const o of slabs) least('tailToPath', apart(tail.skin, o, few), t);
     for (const q of free(0.2)) least('tailToBall', q.distanceTo(ball.position) - R, t);
   }
-  for (let t = T.land; t < T.cloud; t += 0.1) {
+  for (let t = T.land; t < T.cut; t += 0.1) {
     place(t);
-    shell.position.copy(ball.position);
-    least('giantToBall', apart(giant.holder, shell, { most: 2500 }), t);
-    if (!fetched.visible) continue;
-    least('tailToStone', apart(tail.skin, fetched, few), t);
-    least('stoneToGiant', apart(fetched, giant.holder, few), t);
+    for (const o of slabs) {
+      if (!o.visible) continue;
+      least('tailToStone', apart(tail.skin, o, few), t);
+      least('stoneToGround', o.position.y - STONE.thick - HOME[1], t);
+      least('stoneToGiant', apart(o, giant.holder, few), t);
+    }
     for (const q of free(0.3)) least('tailToBall', q.distanceTo(ball.position) - R, t);
     const box = new THREE.Group();
     const some = new THREE.BufferGeometry().setFromPoints(free(0.32));
@@ -248,4 +367,4 @@ window.measure = () => {
   }
   return out;
 };
-show({ studio: s, SECONDS, lights, place, over, near: 0.05, far: 1e5, samples: 16 });
+show({ studio: s, SECONDS, lights, place, near: 0.05, far: 1e5, samples: 16 });

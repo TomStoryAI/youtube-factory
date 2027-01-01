@@ -20,84 +20,148 @@ export const keys = (t, list) => {
 export const R = 0.98;
 export const LIE = 0.27;
 /** A stone: along the path, across it, thick; PITCH from one to the next. */
-export const STONE = { long: 1.42, wide: 1.9, thick: 0.36 };
+export const STONE = { long: 1.36, wide: 1.9, thick: 0.36 };
 export const PITCH = 1.5;
 export const COUNT = 8;
-export const SPEED = 3.5;
+export const SPEED = 3.9;
 /** So long before the ball would fall, the next stone is there. */
 export const JUST = 0.075;
-const START = PITCH / 2 - 0.62;
 const G = 12;
 
-// ---- The path: straight, a bend to the left and back, seven steps down, and at the end three long hops.
+// ---- The path: straight, seven steps down, and at the end three long hops.
 const STEP = 0.34;
-export const STAIRS = [17, 23];
+export const STAIRS = [13, 19];
 /** From here on only one stone is left, and the ball has to hop. */
-export const LAST = 28;
-export const END = 31;
-const turnOf = (n) => (n >= 11 && n <= 13 ? 0.17 : n >= 14 && n <= 16 ? -0.17 : 0);
-const wayOf = (n) => (n > LAST ? 2.4 : n >= 11 && n <= 17 ? 1.63 : PITCH);
+export const LAST = 24;
+export const END = 27;
+const wayOf = (n) => (n > LAST ? 2.1 : PITCH);
 const PLACES = new Map();
 for (let n = -60; n <= 0; n++) PLACES.set(n, { x: n * PITCH, y: 0, z: 0, yaw: 0 });
 for (let n = 1; n <= END; n++) {
   const p = PLACES.get(n - 1);
-  const yaw = p.yaw + turnOf(n);
-  const a = (p.yaw + yaw) / 2;
   const y = p.y - (n >= STAIRS[0] && n <= STAIRS[1] ? STEP : 0);
-  PLACES.set(n, { x: p.x + wayOf(n) * Math.cos(a), y, z: p.z - wayOf(n) * Math.sin(a), yaw });
+  PLACES.set(n, { x: p.x + wayOf(n), y, z: 0, yaw: 0 });
 }
 export const placeOf = (n) => PLACES.get(n);
+/** Two stones come almost too late: the ball already hangs over the edge, and nearly stands still there.
+ * hang: where between n - 1 and n it is slowest, spare: how long after that the stone is there, low: how deep it comes in under the ball. */
+const LATES = [
+  { n: 1, hang: 0.733, long: 1.2, deep: 0.95, spare: 0.2, low: 0.2 },
+  { n: 8, hang: 0.655, long: 1.3, deep: 0.94, spare: 0.25, low: 0.19 },
+];
+/** The film begins while the ball already hangs over the first edge: this is when it is slowest. */
+const OPENS = 0.2;
+/** Where the ball would be at 0 without these moments. */
+const START = LATES[0].hang * PITCH - SPEED * (OPENS - (LATES[0].deep * LATES[0].long) / 4);
+let lost = 0;
+for (const l of LATES) {
+  l.at = ((l.n - 1 + l.hang) * PITCH - START) / SPEED + lost + (l.deep * l.long) / 4;
+  lost += (l.deep * l.long) / 2;
+}
+const lateOf = (n) => LATES.find((l) => l.n === n);
+export const FIRST = LATES[0].n;
+export const LATE = LATES[1].n;
+/** When the ball is slowest. */
+export const BRINK = LATES[1].at;
+/** The time that the ball would have needed without these moments. */
+const even = (t) =>
+  LATES.reduce((p, { at, long, deep }) => {
+    const d = clamp(t - at + long / 2, 0, long);
+    return p - deep * (d / 2 - (long * Math.sin((2 * Math.PI * d) / long)) / (4 * Math.PI));
+  }, t);
+const when = (p) => {
+  let [a, b] = [p, p + lost];
+  for (let i = 0; i < 40; i++) {
+    const m = (a + b) / 2;
+    if (even(m) < p) a = m;
+    else b = m;
+  }
+  return b;
+};
 /** When the ball is exactly between n - 1 and n, and when stone n has to be there. */
-const cross = (n) => ((n - 0.5) * PITCH - START) / SPEED;
+export const cross = (n) => when(((n - 0.5) * PITCH - START) / SPEED);
 
 // ---- The film.
-export const HOP = 0.62;
-const H0 = (LAST * PITCH - START) / SPEED;
+export const HOP = 0.5;
+const H0 = when((LAST * PITCH - START) / SPEED);
+/** The film ends while the ball rolls over place 0 of its own beginning. */
+export const SECONDS = 20.4;
+const HOLD = (2 * PITCH + START) / SPEED;
+const SILENCE = 1.05;
 export const T = {
-  hint: 3.1, // a tail tip behind a stone
-  bend: 4.45,
+  hint: 0, // her tail lays one of them; set below
+  brink: BRINK,
   stairs: cross(STAIRS[0]),
-  fewer: cross(20),
+  fewer: cross(16),
   hops: H0,
   wait: H0 + 3 * HOP, // the ball lies on the last stone, and no other comes
-  tip: H0 + 3 * HOP + 1.42,
-  fall: H0 + 3 * HOP + 1.9,
-  land: H0 + 3 * HOP + 3.35,
-  rest: H0 + 3 * HOP + 4.7,
-  toss: 19.1,
-  nose: 19.95,
-  save: 0, // the stone is there again; set below
-  cloud: 21.95,
+  tip: H0 + 3 * HOP + SILENCE,
+  fall: H0 + 3 * HOP + SILENCE + 0.48,
+  land: H0 + 3 * HOP + SILENCE + 1.93,
+  lays: 0, // her tail begins to lay a path; set below
+  nose: 0, // the ball rolls off her head; set below
+  save: SECONDS - HOLD, // it is on the path again
+  cut: SECONDS - 0.25, // a stone flies past the camera, and behind it is the first picture
 };
-export const SECONDS = 22.45;
-export const due = (n) => (n <= LAST ? cross(n) - JUST : H0 + (n - LAST) * HOP - 0.05);
+/** Two come quickly, and then her tail has time for a single one, the first in a wide gap. */
+const QUICK = { 5: 1.64, 6: 1.81 };
+/** Two stones that wait on the far side of the gap from the beginning. */
+export const WAITING = [9, 10];
+const SPARE = { 7: 0.03, 11: 0.04, 12: 0.06 };
+export const due = (n) =>
+  WAITING.includes(n)
+    ? -99
+    : lateOf(n)
+      ? lateOf(n).at + lateOf(n).spare
+      : QUICK[n]
+        ? QUICK[n]
+        : n <= LAST
+          ? cross(n) - (SPARE[n] ?? JUST)
+          : H0 + (n - LAST) * HOP - 0.05;
 
 // ---- The stones. Which one serves place n: the one that lay at place `from(n)`. Some are left behind, so they get fewer and fewer.
 const FROM = {
-  19: 12,
-  20: 14,
-  21: 15,
-  22: 17,
-  23: 18,
-  24: 20,
-  25: 22,
-  26: 23,
-  27: 25,
-  28: 26,
-  29: 28,
-  30: 29,
-  31: 30,
+  7: 2,
+  8: -1,
+  11: 1,
+  12: 3,
+  13: 4,
+  14: 5,
+  15: 8,
+  16: 10,
+  17: 11,
+  18: 13,
+  19: 14,
+  20: 16,
+  21: 18,
+  22: 19,
+  23: 21,
+  24: 22,
+  25: 24,
+  26: 25,
+  27: 26,
 };
 const from = (n) => FROM[n] ?? n - COUNT;
-const idOf = (n) => (n in FROM ? idOf(FROM[n]) : ((n % COUNT) + COUNT) % COUNT);
-const LISTS = Array.from({ length: COUNT }, () => []);
+const idOf = (n) =>
+  n in FROM
+    ? idOf(FROM[n])
+    : WAITING.includes(n)
+      ? COUNT + WAITING.indexOf(n)
+      : ((n % COUNT) + COUNT) % COUNT;
+const LISTS = Array.from({ length: COUNT + WAITING.length }, () => []);
 for (let n = -40; n <= END; n++) LISTS[idOf(n)].push(n);
+/** This one is laid by her tail, and one sees it. */
+export const SHOWN = 7;
+/** The stone that breaks away behind the ball, and when. */
+const LOST = 0;
+export const BREAKS = 0.5;
 const flightOf = (n) => {
   const c = n - from(n);
-  return n > LAST ? 0.53 : [0, 0, 0.33, 0.47, 0.62, 0.7, 0.76, 0.78, 0.78][c];
+  if (n === SHOWN) return 1;
+  return n > LAST ? 0.43 : [0, 0, 0.3, 0.43, 0.56, 0.64, 0.7, 0.74, 0.74][Math.min(c, 8)];
 };
 /** In front of whom it flies: place n gets its stone from the side, or from below when there is no time for that. */
-const below = (n) => n >= 24;
+const below = (n) => n >= 20;
 
 /** Where a stone is on its way to place n, u from 0 to 1. */
 export function flight(n, u) {
@@ -117,12 +181,27 @@ export function flight(n, u) {
       u,
     };
   }
-  const side = ((from(n) % 2) + 2) % 2 ? 1 : -1;
-  const out = side * 3.3 * smooth(0, 0.22, u) * (1 - smooth(0.76, 1, u));
+  if (n === SHOWN) {
+    // Beside and below the path, so that one sees all of the stone and who carries it.
+    const q = arc(a, b, 1, u, 2.5, 0);
+    const k = smooth(0.14, 0.78, u);
+    return {
+      ...q,
+      y: lerp(a.y, b.y, k) - 1.5 * smooth(0.1, 0.34, u) * (1 - smooth(0.66, 0.98, u)),
+      bank: 0,
+      u,
+    };
+  }
+  const side = !lateOf(n) && ((from(n) % 2) + 2) % 2 ? 1 : -1;
+  return { ...arc(a, b, side, u), u };
+}
+/** The way of a stone from a to b: out to the side, up, forward, and in from below. */
+function arc(a, b, side, u, wide = 3.3, tall = 0.95) {
+  const out = side * wide * smooth(0, 0.22, u) * (1 - smooth(0.76, 1, u));
   const k = smooth(0.14, 0.78, u);
   const yaw = lerp(a.yaw, b.yaw, k);
   const up =
-    0.95 * Math.sin(Math.PI * clamp(u / 0.66)) ** 1.4 -
+    tall * Math.sin(Math.PI * clamp(u / 0.66)) ** 1.4 -
     0.62 * Math.sin(Math.PI * clamp((u - 0.6) / 0.4));
   return {
     x: lerp(a.x, b.x, k) + out * Math.sin(yaw),
@@ -131,16 +210,18 @@ export function flight(n, u) {
     yaw,
     bank: -side * 0.42 * Math.sin(Math.PI * clamp(u / 0.8)),
     pitch: 0,
-    u,
   };
 }
 /** Where the ball is along the path, in places. */
-const along = (t) => (t < H0 ? (START + SPEED * t) / PITCH : LAST + (t - H0) / HOP);
+const along = (t) => (t < H0 ? (START + SPEED * even(t)) / PITCH : LAST + (t - H0) / HOP);
 /** A stone gives way a little when it arrives, and under the ball: somebody below it has to carry that. */
 function gives(n, t) {
   const d = Math.max(0, t - due(n));
   const on = Math.exp(-((((along(t) - n) * PITCH) / 0.8) ** 2));
-  return -0.05 * on - 0.07 * Math.sin(d * 16) * Math.exp(-d * 7);
+  // The late one comes in under the hanging ball and lifts it again.
+  const late = lateOf(n);
+  const low = late ? -late.low * (1 - smooth(0, 0.34, d)) : 0;
+  return low - 0.05 * on - 0.07 * Math.sin(d * 16) * Math.exp(-d * 7);
 }
 const unused = (n) => !LISTS[idOf(n)].includes(n) || LISTS[idOf(n)].at(-1) === n;
 /** All stones at a moment. */
@@ -175,10 +256,19 @@ export function stones(t) {
     };
     // Nobody fetches it any more: it sinks into the clouds.
     if (unused(n) && n < END) {
-      const d = Math.max(0, t - cross(n + 1) - 0.25);
-      q.y -= 2.2 * d * d;
-      q.pitch = 0.25 * d * d;
-      q.bank = (id % 2 ? 0.2 : -0.2) * d * d;
+      const d = Math.max(
+        0,
+        t - (n === LOST ? BREAKS : Math.max(cross(n + 1) + 0.25, due(n + 1) + 0.12)),
+      );
+      q.y -= (n === LOST ? 9 : 2.2) * d * d;
+      if (n === LOST) {
+        // It slides out to the side: in the first shot one sees it fall.
+        q.z += 2.1 * d;
+        q.bank = 1.9 * d;
+      } else {
+        q.pitch = 0.25 * d * d;
+        q.bank = (id % 2 ? 0.2 : -0.2) * d * d;
+      }
       q.gone = d > 3;
       q.sinks = d > 0;
     }
@@ -230,18 +320,20 @@ const falling = (d) => [
 
 // ---- The giant. GIANT is her height when she sits; she lies with her face along the path.
 export const GIANT = 16;
+/** So far above her skin the ball rolls: she sinks through the fur and lies on it softly. */
+export const DEEP = -0.03;
 /** Lowest way of the ball's middle over her back, her head and her nose, in her own measure; measured on her skin, every 0.02. */
 const OVER = [
-  0.6153, 0.6345, 0.6501, 0.6631, 0.674, 0.6833, 0.6924, 0.7001, 0.7065, 0.7117, 0.716, 0.7194,
-  0.7222, 0.7248, 0.7267, 0.728, 0.7288, 0.7291, 0.7292, 0.7291, 0.7288, 0.728, 0.7267, 0.7248,
-  0.7222, 0.7194, 0.716, 0.7117, 0.7244, 0.7355, 0.7448, 0.7538, 0.7608, 0.7661, 0.7697, 0.7725,
-  0.7745, 0.775, 0.7739, 0.7712, 0.7684, 0.7642, 0.7582, 0.7504, 0.7411, 0.7313, 0.7192, 0.7044,
-  0.6863, 0.6663, 0.6437, 0.614, 0.5702, 0.5133,
+  0.6016, 0.6206, 0.6365, 0.6502, 0.662, 0.6721, 0.6807, 0.6885, 0.695, 0.7005, 0.7049, 0.7087,
+  0.7116, 0.714, 0.7156, 0.7169, 0.7176, 0.7181, 0.7181, 0.7181, 0.7176, 0.7169, 0.7156, 0.714,
+  0.7116, 0.7087, 0.7049, 0.7005, 0.7112, 0.7234, 0.7335, 0.7421, 0.7491, 0.7546, 0.759, 0.7619,
+  0.7635, 0.764, 0.763, 0.7609, 0.7575, 0.7527, 0.7466, 0.739, 0.7296, 0.7187, 0.7057, 0.6906,
+  0.6725, 0.6511, 0.6251, 0.5916, 0.5436, 0.4944,
 ];
 export const over = (z) => {
   const s = clamp((z + 0.36) / 0.02, 0, OVER.length - 1.001);
   const i = Math.floor(s);
-  return lerp(OVER[i], OVER[i + 1], s - i);
+  return lerp(OVER[i], OVER[i + 1], s - i) + DEEP / GIANT;
 };
 const TOUCH = -0.08;
 const LAND = falling(T.land - T.fall);
@@ -261,18 +353,24 @@ const BOUNCES = [
 const REST = 0.385;
 const LEAVE = 0.62;
 const V = [4.7, -5.2];
-/** The height of the stone that catches her under the nose. */
-const CATCH = 0.34;
+/** The height of the path that catches her under the nose. */
+const CATCH = (2.7 + R) / GIANT;
 const LONG = (() => {
   const h = (over(LEAVE) - CATCH) * GIANT;
   return (V[1] + Math.sqrt(V[1] ** 2 + 2 * G2 * h)) / G2;
 })();
-const OFFNOSE = T.nose + 0.62;
-T.save = OFFNOSE + LONG;
-const UNDER = [LEAVE + (V[0] * LONG) / GIANT, CATCH - R / GIANT, 0];
-/** The tail lifts stone and ball up into the clouds. */
-const lifted = (t) =>
-  13 * clamp((t - T.save - 0.12) / 1.1) ** 2 - 0.35 * Math.sin(Math.PI * clamp((t - T.save) / 0.3));
+const OFFNOSE = T.save - LONG;
+/** So long it rolls over her forehead and her nose. */
+const DOWN = 1.05;
+T.nose = OFFNOSE - DOWN;
+/** The path in front of her nose is the path of the beginning: this far away from it. */
+const AWAY = [
+  HOME[0] + LEAVE * GIANT + V[0] * LONG + 2 * PITCH + 0.24,
+  HOME[1] + CATCH * GIANT - R,
+  HOME[2],
+];
+/** The first stone gives way when she comes down on it. */
+const caught = (t) => -0.14 * Math.sin(Math.PI * clamp((t - T.save) / 0.26));
 
 export function ball(t) {
   if (t < T.wait) {
@@ -281,17 +379,21 @@ export function ball(t) {
       let y = q.at[1] + q.gave + R;
       // On the steps it also rolls over the edges of two stones.
       const n = Math.floor(along(t) + 0.5);
-      if (n >= STAIRS[0])
-        for (const m of [n - 1, n]) {
-          const out = Math.max(0, Math.abs(q.at[0] - placeOf(m).x) - STONE.long / 2);
-          if (out < R) y = Math.max(y, placeOf(m).y + gives(m, t) + Math.sqrt(R * R - out * out));
-        }
+      const on = (m) => {
+        const p = placeOf(m);
+        const out = Math.max(0, Math.hypot(q.at[0] - p.x, q.at[2] - p.z) - STONE.long / 2);
+        return out < R && t >= due(m) ? p.y + gives(m, t) + Math.sqrt(R * R - out * out) : -99;
+      };
+      const s = along(t);
+      const late = lateOf(Math.ceil(s));
+      if (late) y = Math.max(on(late.n - 1), on(late.n));
+      if (n >= STAIRS[0]) y = Math.max(y, on(n - 1), on(n));
       return { at: [q.at[0], y, q.at[2]], yaw: q.yaw };
     }
     const d = (t - H0) % HOP;
     // Uneven stones under a hop are taken along at its two ends.
     const gave = lerp(gives(Math.floor(along(t)), t), 0, smooth(0, 0.1, d));
-    const g = (8 * 0.72) / HOP ** 2;
+    const g = (8 * 0.42) / HOP ** 2;
     return { at: [q.at[0], LASTING.y + R + gave + (g * d * (HOP - d)) / 2, q.at[2]], yaw: q.yaw };
   }
   if (t < T.fall) {
@@ -299,11 +401,11 @@ export function ball(t) {
     const long = T.tip - T.wait;
     // It rolls on, slower and slower, comes back a little, and then it goes over the edge.
     const x =
-      d < 0.62
-        ? 0.5 * Math.sin((d / 0.62) * (Math.PI / 2)) * 1
+      d < 0.45
+        ? 0.48 * Math.sin((d / 0.45) * (Math.PI / 2))
         : keys(d, [
-            [0.62, 0.5],
-            [0.98, 0.2],
+            [0.45, 0.48],
+            [0.74, 0.22],
             [long, 0.71],
           ]);
     const gave = gives(END, t) * (1 - smooth(long - 0.1, long + 0.1, d));
@@ -331,7 +433,7 @@ export function ball(t) {
     const z =
       t < T.nose
         ? REST - (REST - 0.3) * Math.exp(-(d - 1.06) * 5) * Math.cos((d - 1.06) * 4)
-        : REST + (LEAVE - REST) * clamp((t - T.nose) / 0.62) ** 2;
+        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 2;
     return { at: onGiant(z, over(z), t), yaw: 0 };
   }
   if (t < T.save) {
@@ -345,12 +447,11 @@ export function ball(t) {
       yaw: 0,
     };
   }
+  // From here on everything is as it was before the first picture.
+  const first = ball(t - SECONDS).at;
+  const fast = -0.24 * Math.exp(-5 * (t - T.save));
   return {
-    at: [
-      HOME[0] + UNDER[0] * GIANT + 0.25 * smooth(T.save, T.save + 0.8, t),
-      HOME[1] + UNDER[1] * GIANT + R + lifted(t),
-      HOME[2],
-    ],
+    at: [AWAY[0] + first[0] + fast, AWAY[1] + first[1] + caught(t), AWAY[2] + first[2]],
     yaw: 0,
   };
 }
@@ -370,95 +471,170 @@ const rolled = (t) => {
   const s = clamp((t + 1) * 120, 0, WAY.length - 1.001);
   return lerp(WAY[Math.floor(s)], WAY[Math.floor(s) + 1], s % 1);
 };
+/** In the air it turns so much more that it comes to the end exactly as it begins. */
+const MORE = (() => {
+  const d = (rolled(T.cut - SECONDS) - rolled(T.cut)) / R / (2 * Math.PI);
+  return (d - Math.round(d)) * 2 * Math.PI;
+})();
+export const rollOf = (t) => rolled(t) / R + MORE * smooth(T.fall, T.land, t);
 
 // ---- The tail of the giant.
-/** The stone that she carries on the tip of her tail at the end. */
-export function carried(t) {
-  if (t < T.land + 0.5) return null;
-  const k = smooth(T.nose + 0.05, T.save - 0.12, t);
-  const high = [0.84, 0.64, 0.29];
-  const at = mix(high, UNDER, k);
-  // It comes up beside her face, and hops on the tip, as all of them have done before.
-  const rise = 7 * (1 - smooth(T.land + 0.7, T.land + 1.6, t));
-  const d = clamp((t - T.toss) / 0.56);
-  const hop = 1.5 * 4 * d * (1 - d);
-  const wink = -0.3 * Math.sin(Math.PI * clamp((t - T.toss + 0.22) / 0.22));
-  const up = (t > T.save ? lifted(t) : 0) - rise;
-  const p = [HOME[0] + at[0] * GIANT, HOME[1] + at[1] * GIANT + up + wink, HOME[2] + at[2] * GIANT];
-  return {
-    id: 3,
-    x: p[0],
-    y: p[1] + hop,
-    z: p[2],
-    yaw: 0.9 * Math.sin(Math.PI * d) * 0.3,
-    bank: 0,
-    pitch: 0,
-    tip: p,
-  };
+/** Stones that hover beside her cheek, the nearest first, and the places where she lays them: [id, place]. */
+const LAID = [
+  [6, -2],
+  [7, -1],
+  [0, 0],
+];
+/** Two beats of the beginning for every stone: slow enough to follow each of them. */
+const BEAT = (2 * PITCH) / SPEED;
+const FLY = 0.56;
+T.lays = T.land + 0.85;
+const laidAt = (i) => T.lays + FLY + i * BEAT;
+/** When the three are there. */
+export const LAYS = [0, 1, 2].map(laidAt);
+/** The fourth one she throws past the camera. */
+export const THROW = T.cut - 0.5;
+const inFront = (n) => ({ x: AWAY[0] + n * PITCH, y: AWAY[1], z: AWAY[2], yaw: 0 });
+/** A second row beside the path. */
+const beside = (i) => ({
+  x: inFront(-2).x - 0.2 + 1.6 * i,
+  y: AWAY[1] - 0.3,
+  z: HOME[2] + 3.1,
+  yaw: 0,
+});
+/** The stones at the end, and who of them she has on the tip of her tail. */
+export function finale(t) {
+  if (t < T.land) return [];
+  const list = LAID.map(([id, n], i) => {
+    const u = clamp((t - laidAt(i) + FLY) / FLY);
+    const [a, b] = [beside(i), inFront(n)];
+    const d = Math.max(0, t - laidAt(i));
+    const q = arc(a, b, 1, u, 0, 1.5);
+    const waits = 0.1 * Math.sin(t * 2.2 + i) * (1 - smooth(0, 0.3, u));
+    q.y += waits + gives(n, t - SECONDS) * smooth(0.85, 1, u);
+    if (d > 0) q.y -= 0.07 * Math.sin(d * 16) * Math.exp(-d * 7);
+    if (i < 2) q.y += caught(t) * (i ? 0.75 : 1);
+    return { id, n, place: u >= 1, flying: u > 0 && u < 1, ...q, u };
+  });
+  const q = { ...beside(-1), bank: 0, pitch: 0 };
+  q.y += 0.1 * Math.sin(t * 2.2 + 3) + 2.4 * smooth(0, 0.3, t - THROW) ** 2;
+  if (t < THROW + 0.16) list.push({ id: 1, n: 1, place: false, flying: false, ...q, u: 0 });
+  return list;
 }
-export const TAIL = { thick: 0.85, gap: -0.07 };
+/** The stone that flies past the camera: where it is, and how far it is turned to it. It covers the whole picture at the cut. */
+export function thrown(time) {
+  const d = time - T.cut;
+  if (time < THROW + 0.16 || d > 0.14) return null;
+  const c = shot(d >= 0 ? time - SECONDS : time);
+  const unit = (p) => p.map((x) => x / Math.hypot(...p));
+  const f = unit(c.look.map((x, i) => x - c.from[i]));
+  const r = unit([-f[2], 0, f[0]]);
+  const up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const lens = c.from.map((x, i) => x + 1.15 * f[i] + 11 * d * r[i] + 4 * d * up[i]);
+  const k = smooth(THROW + 0.16, T.cut - 0.05, time);
+  const q = beside(-1);
+  q.y += 0.1 * Math.sin((THROW + 0.16) * 2.2 + 3) + 2.4 * smooth(0, 0.3, 0.16) ** 2;
+  return { at: mix([q.x, q.y, q.z], lens, k), turn: smooth(0, 0.8, k), f, up };
+}
+/** Where the tip of her tail is: under the stone that she moves, and quickly back to the next. */
+function tip(t) {
+  const under = (i, x) => {
+    const q = finale(x)[i];
+    return [q.x, q.y - STONE.thick - TAIL.gap, q.z];
+  };
+  const HELD = 0.9 * FLY;
+  const go = (i) => (i === 3 ? THROW : laidAt(i) - FLY);
+  const back = (from, to, a, b) => {
+    // It leaves as fast as the stone that it has laid.
+    const p = from(a);
+    const before = from(a - 0.01);
+    const end = to(b);
+    const k = clamp((t - a) / (b - a));
+    return p.map((c, i) => {
+      const fast = ((c - before[i]) / 0.01) * (b - a) * 0.7;
+      const h = c + (end[i] - c) * k * k * (3 - 2 * k) + fast * k * (1 - k) ** 2;
+      return h - (i === 1 ? 1.6 * (k * (1 - k)) ** 1.2 : 0);
+    });
+  };
+  for (let i = 0; i < 4; i++) {
+    const hold = go(i) + (i === 3 ? 0.14 : HELD);
+    if (t > hold) continue;
+    if (i === 0 || t >= go(i)) return under(i, t);
+    const from = go(i - 1) + HELD;
+    return back(
+      (x) => under(i - 1, x),
+      (x) => under(i, x),
+      from,
+      Math.min(go(i), from + 0.6),
+    );
+  }
+  // And down again after the throw.
+  const q = under(3, THROW + 0.14);
+  return [
+    q[0],
+    q[1] + 0.5 * smooth(0, 0.1, t - THROW - 0.14) - 0.9 * smooth(0.1, 0.6, t - THROW - 0.14),
+    q[2],
+  ];
+}
+export const TAIL = { thick: 0.58, gap: -0.07 };
 /** Points of the tail from its root to its tip, or null. */
 export function tail(t) {
-  const c = carried(t);
-  const low = STONE.thick + TAIL.gap;
-  if (c) {
-    const [x, y, z] = c.tip;
+  if (t > T.land) {
     const g = (a, b, d) => [HOME[0] + a * GIANT, HOME[1] + b * GIANT, HOME[2] + d * GIANT];
-    const top = y - low;
-    const foot = HOME[1] + 1.1;
+    const foot = HOME[1] + TAIL.thick + 0.25;
+    // The tip is quick, and the rest of the tail follows it.
+    const [a, b, c, d] = [0, 0.02, 0.06, 0.12].map((x) => tip(Math.max(T.land + 0.001, t - x)));
     return [
       g(-0.3, 0.09, 0.3),
       g(0, 0.07, 0.62),
-      g(0.45, 0.07, 0.72),
-      [
-        lerp(HOME[0] + 0.86 * GIANT, x + 1, 0.5),
-        foot + 0.1,
-        lerp(HOME[2] + 0.58 * GIANT, z + 2, 0.45),
-      ],
-      [x + 0.9, lerp(foot, top, 0.42), z + 0.5],
-      [x + 0.25, lerp(foot, top, 0.76), z + 0.1],
-      [x, top, z],
+      g(0.3, 0.07, 0.74),
+      [lerp(HOME[0] + 0.6 * GIANT, d[0], 0.3), foot, lerp(HOME[2] + 0.62 * GIANT, d[2] + 3, 0.4)],
+      [c[0] - 0.7, lerp(foot, c[1], 0.3), c[2] + 1.8],
+      [b[0] - 0.2, lerp(foot, b[1], 0.72), b[2] + 0.35],
+      a,
     ];
   }
-  // Only once, early, and half hidden: who is it that carries the stones?
-  const n = 10;
+  const low = STONE.thick + TAIL.gap;
+  // Only once, early: her tail does what it does at the end.
+  const n = SHOWN;
   const u = (t - due(n) + flightOf(n)) / flightOf(n);
-  if (u < 0 || u > 1.25) return null;
+  if (u < -0.3 || u > 1.5) return null;
   const q = flight(n, clamp(u));
-  const k = smooth(0.06, 0.26, u) * (1 - smooth(0.5, 0.82, u));
-  const x = q.x - 0.4 * (1 - k);
-  const z = Math.min(q.z, -2.6) - 0.6 * (1 - k);
-  const y = lerp(-12, q.y - low - 0.1, k);
+  const k = smooth(-0.3, 0, u) * (1 - smooth(1.02, 1.45, u));
+  const y = lerp(-9, q.y - low + gives(n, t) * smooth(0.85, 1, u), k);
+  const z = q.z - 1.5 * (1 - k);
   return [0, 1, 2, 3, 4, 5, 6].map((i) => {
     const d = (6 - i) / 6;
-    return [x - 4 * d * d + 1.6 * Math.sin(d * 7) * d, y - 34 * d, z - 8 * d];
+    return [q.x - 9 * d * d - 2.2 * Math.sin(7 * d) * (1 - d), y - 30 * d ** 1.15, z - 9 * d * d];
   });
 }
+
+T.hint = due(SHOWN) - flightOf(SHOWN);
 
 // ---- The camera. Places are seen from the ball's lowest point, in the direction of the path, or from the giant.
 const SHOTS = {
   open: {
     from: [4.0, 2.45, 1.15],
-    look: [0.35, 0.5, 0.02],
+    look: [0.35, 0.5, 0.2],
     fov: 54,
     open: 0.01,
     yaw: 1.22,
     reach: 9,
   },
   row: {
-    from: [4.3, 5.4, 6.6],
-    look: [-1.3, 0.1, -0.5],
+    from: [-2.5, 4, 12.6],
+    look: [2.8, -0.5, 0],
     fov: 54,
     open: 0.006,
-    yaw: 0.6,
+    yaw: -0.1,
     reach: 11,
   },
-  bend: {
-    from: [-3.9, 3.5, 2.7],
-    look: [1.15, 0.25, -0.1],
-    fov: 56,
-    open: 0.008,
-    yaw: -0.7,
+  brink: {
+    from: [2.6, 1.0, 4.8],
+    look: [0.28, 0.3, 0],
+    fov: 54,
+    open: 0.01,
+    yaw: 0.5,
     reach: 9,
   },
   steps: {
@@ -475,8 +651,8 @@ const SHOTS = {
   fall: { from: [3.0, 3.5, 3.9], look: [0.1, -0.2, 0], fov: 56, open: 0.008, yaw: 0.75, reach: 11 },
   land: {
     giant: true,
-    from: [0.52, 0.98, 0.42],
-    look: [0.06, 0.7, 0],
+    from: [0.3, 0.98, 0.6],
+    look: [0.06, 0.72, 0],
     fov: 56,
     open: 0.01,
     yaw: 0.85,
@@ -484,35 +660,27 @@ const SHOTS = {
   },
   face: {
     giant: true,
-    from: [2.06, 0.78, 0.17],
-    look: [0.36, 0.53, 0.075],
+    from: [1.5, 0.72, 0.3],
+    look: [0.82, 0.275, 0.065],
     fov: 50,
     open: 0.02,
-    yaw: 1.5,
-    reach: 19,
-  },
-  save: {
-    from: [5.0, 2.3, 1.9],
-    look: [0.0, 0.75, 0.02],
-    fov: 54,
-    open: 0.01,
-    yaw: 1.2,
-    reach: 12,
+    yaw: 1.3,
+    reach: 15,
   },
 };
 /** [when it is there, how long the way took, shot] */
 const CUTS = [
   [-1, 0, 'open'],
-  [2.95, 0.95, 'row'],
-  [5.5, 1.0, 'bend'],
-  [T.stairs + 0.65, 1.0, 'steps'],
-  [T.fewer + 1.5, 1.1, 'few'],
+  [1.85, 0.75, 'row'],
+  [BRINK - 0.22, 0.62, 'brink'],
+  [T.stairs + 0.5, 0.9, 'steps'],
+  [T.fewer + 1.3, 1.0, 'few'],
   [T.hops + 0.35, 0.9, 'hops'],
   [T.wait + 0.3, 0.85, 'wait'],
   [T.fall + 0.35, 0.75, 'fall'],
-  [T.land + 0.38, 0.95, 'land'],
-  [T.land + 1.4, 0.95, 'face'],
-  [T.save + 0.02, 0.75, 'save'],
+  [T.land + 0.25, 0.9, 'land'],
+  [T.lays + 0.3, 0.85, 'face'],
+  [T.cut - 0.06, 0.95, 'open'],
 ];
 const ease = (k) => k * k * k * (k * (k * 6 - 15) + 10);
 const mean = (t, wide, f) => {
@@ -525,6 +693,10 @@ const calm = (t) =>
     if (x < H0) {
       const q = rolling(x);
       return [...q.at, q.yaw];
+    }
+    if (x > T.save) {
+      const p = rolling(x - SECONDS).at;
+      return [p[0] + AWAY[0], p[1] + AWAY[1], p[2] + AWAY[2], 0];
     }
     const q = ball(x);
     // While the ball waits the camera stays with the stone: one sees how near the edge is.
@@ -565,28 +737,41 @@ export function shot(t) {
   return c;
 }
 
-/** White all over the picture while the film goes back to its beginning. */
-export const white = (t) =>
-  smooth(T.cloud - 0.42, T.cloud - 0.06, t) * (1 - smooth(T.cloud + 0.02, T.cloud + 0.42, t));
+/** How she sleeps: when the ball hangs over the edge she stretches a paw and turns over, and later back again. */
+const dreams = (t) => ({
+  tips: LATES.reduce((s, { n, at, low }) => {
+    const there = due(n);
+    return s + 5 * low * smooth(at - 0.3, there, t) * (1 - smooth(there + 0.02, there + 0.5, t));
+  }, 0),
+  paw: smooth(BRINK - 0.3, BRINK + 0.15, t) * (1 - smooth(BRINK + 0.75, BRINK + 1.3, t)),
+  turn: smooth(BRINK - 0.05, BRINK + 0.75, t) * (1 - smooth(T.fall + 0.2, T.land - 0.2, t)),
+});
 export function state(time) {
-  // Behind the cloud lies the first picture, a moment before it begins.
-  const t = time >= T.cloud ? time - SECONDS : time;
-  const b = ball(t);
+  // Behind the stone lies the first picture, a moment before it begins.
+  const t = time >= T.cut ? time - SECONDS : time;
   const late = t > T.land;
-  const all = stones(t).map((q) => ({ ...q, hidden: Boolean(q.gone) || late }));
+  const end = finale(t);
+  const all = stones(t).map((q) => ({
+    ...q,
+    hidden: Boolean(q.gone) || late,
+    ...end.find((p) => p.id === q.id),
+  }));
+  for (const q of all) if (end.some((p) => p.id === q.id)) q.hidden = false;
   return {
     t,
-    ball: b,
-    roll: rolled(t) / R,
+    ball: ball(t),
+    roll: rollOf(t),
     lean: 0.9 * (course(t + 0.15) - course(t - 0.15)),
+    dreams: dreams(t),
     stones: all,
-    carried: carried(t),
     tail: tail(t),
     giant: t > T.fall - 0.1,
     veil: smooth(T.tip, T.fall, t),
+    thick: 1 - smooth(T.fall + 0.2, T.fall + 0.5, t),
+    bare: 1 - smooth(T.land, T.land + 0.4, t),
     sinks: sinks(t),
     shot: shot(t),
-    white: white(time),
+    thrown: thrown(time),
   };
 }
 /** The ball as seen from a stone: middle of the ball in the stone's own directions. */

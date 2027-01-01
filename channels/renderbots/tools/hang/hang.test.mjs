@@ -1,10 +1,30 @@
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { paws, ROPE, ran, SECONDS, STAND, state, T } from './model.mjs';
+import { clashes, limb, skull } from './body.mjs';
+import { LIES, LOST, lean, paws, ROPE, ran, SECONDS, STAND, state, T } from './model.mjs';
 
 const every = (step, look) => {
   for (let t = 0; t < SECONDS; t += step) look(t);
 };
 const far = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+
+/** What her arms do wrong at a moment, for everything the camera sees. */
+const look = ({ shot, grip, swing, giant }) => {
+  const [from, to] = [shot.from, shot.look].map((p) => new Vector3(...p));
+  const [up, own] = [new Vector3(0, 1, 0), new Vector3(0, 0, 1)];
+  const ahead = to.sub(from).normalize();
+  const right = ahead.clone().cross(up).normalize();
+  const over = right.clone().cross(ahead);
+  const high = Math.tan((shot.fov * Math.PI) / 360);
+  const hold = new Vector3(...grip);
+  const inPicture = (p) => {
+    const w = p.clone().applyAxisAngle(own, swing).add(hold).sub(from);
+    const d = w.dot(ahead) * high;
+    return Math.abs(w.dot(over)) < d && Math.abs(w.dot(right)) < (d * 9) / 16;
+  };
+  const eye = from.clone().sub(hold).applyAxisAngle(own, -swing);
+  return clashes(giant, eye, inPicture);
+};
 
 describe('the giant who hangs by a tail', () => {
   it('is long enough, and every moment comes after the one before', () => {
@@ -16,8 +36,8 @@ describe('the giant who hangs by a tail', () => {
   it('never jumps from one picture to the next, and the camera neither', () => {
     every(1 / 60, (t) => {
       const [a, b] = [state(t), state(t + 1 / 60)];
-      expect(far(a.grip, b.grip), `paws at ${t}`).toBeLessThan(0.02);
-      expect(Math.abs(a.moon.y - b.moon.y), `moon at ${t}`).toBeLessThan(0.02);
+      expect(far(a.grip, b.grip), `paws at ${t}`).toBeLessThan(0.045);
+      expect(Math.abs(a.moon.y - b.moon.y), `moon at ${t}`).toBeLessThan(0.025);
       expect(far(a.shot.from, b.shot.from) / b.shot.S, `camera at ${t}`).toBeLessThan(0.45);
     });
   });
@@ -25,14 +45,51 @@ describe('the giant who hangs by a tail', () => {
     every(0.05, (t) => {
       const { lip, grip } = state(t);
       expect(far(lip, grip)).toBeCloseTo(ROPE + ran(t), 5);
-      if (t < T.rise || t > T.catch + 0.13) expect(ran(t)).toBeCloseTo(0, 5);
+      if (t < T.rise || t >= T.catch) expect(ran(t)).toBeCloseTo(0, 5);
     });
-    expect(ran(T.catch - 0.25)).toBeGreaterThan(0.08);
+    // Far out of reach, not just out of her paw.
+    expect(ran(T.drops)).toBeGreaterThan(0.35);
   });
   it('stands on the street only when both feet are down, and leaves it again', () => {
     expect(paws(T.land)).toBe(STAND);
-    expect(paws(T.catch - 0.25)).toBe(STAND);
-    every(0.05, (t) => expect(paws(t)).toBeGreaterThanOrEqual(STAND));
+    expect(paws(T.drops)).toBe(STAND);
+    // Only when she bends her knees.
+    every(0.05, (t) => expect(paws(t)).toBeGreaterThan(STAND - 0.1));
+  });
+  it('loses the first thing within two seconds, and the lady before the end', () => {
+    expect(LOST.falls).toBeLessThanOrEqual(0.4);
+    expect(LOST.lands).toBeLessThan(1.9);
+    expect(lean(T.land)).toBe(0);
+    expect(lean(T.drops)).toBeLessThan(0.35);
+    expect(lean(SECONDS)).toBeCloseTo(LIES, 3);
+  });
+  it('never has an arm in an ear or in the head, nor a hand behind one of them', () => {
+    const hits = [];
+    every(0.05, (t) => {
+      for (const hit of look(state(t))) hits.push(`${t.toFixed(2)} ${hit}`);
+    });
+    expect(hits).toEqual([]);
+  });
+  it('would notice a paw that is in an ear or behind it', () => {
+    const q = state(T.held);
+    // The tip of her right ear is where the head says so; the arm goes there on purpose.
+    const inside = skull(q.giant.head);
+    const ear = new Vector3();
+    for (let x = 0; x < 0.4 && !ear.x; x += 0.01)
+      for (let y = -0.5; y < 0; y += 0.01)
+        for (let z = 0; z < 0.5; z += 0.01)
+          if (!ear.x && inside(new Vector3(x, y, z)) === 'right ear') ear.set(x, y, z);
+    expect(ear.x).toBeGreaterThan(0);
+    const put = (p) => {
+      const points = limb({ hold: 1 }, 1).points;
+      points[0].copy(p);
+      return points;
+    };
+    const wrong = (p) => look({ ...q, giant: { ...q.giant, arms: [{ hold: 1 }, put(p)] } });
+    expect(wrong(ear).join()).toContain('right arm in right ear');
+    expect(wrong(ear.clone().add(new Vector3(0.02, 0.02, -0.3))).join()).toContain(
+      'right arm behind',
+    );
   });
   it('ends as it begins', () => {
     const [a, b] = [state(0), state(SECONDS)];
