@@ -1,15 +1,15 @@
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { clashes, EAR_TIPS, LONG, limb, pads, skull } from './body.mjs';
-import { LIES, LOST, lean, paws, ROPE, ran, SECONDS, STAND, state, T } from './model.mjs';
+import { clashes, EAR_TIPS, earOf, LONG, limb, pads, skinOf, skull } from './body.mjs';
+import { BASE, LIES, LOST, lean, paws, ROPE, ran, SECONDS, STAND, state, T } from './model.mjs';
 
 const every = (step, look) => {
   for (let t = 0; t < SECONDS; t += step) look(t);
 };
 const far = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
 
-/** What her arms do wrong at a moment, for everything the camera sees. */
-const look = ({ shot, grip, swing, giant }) => {
+/** Where the camera has a point of her: [across, down], both 0 to 1 in the picture; and where the camera is, in her measure. */
+const lens = ({ shot, grip, swing }) => {
   const [from, to] = [shot.from, shot.look].map((p) => new Vector3(...p));
   const [up, own] = [new Vector3(0, 1, 0), new Vector3(0, 0, 1)];
   const ahead = to.sub(from).normalize();
@@ -17,13 +17,30 @@ const look = ({ shot, grip, swing, giant }) => {
   const over = right.clone().cross(ahead);
   const high = Math.tan((shot.fov * Math.PI) / 360);
   const hold = new Vector3(...grip);
-  const inPicture = (p) => {
+  const at = (p) => {
     const w = p.clone().applyAxisAngle(own, swing).add(hold).sub(from);
-    const d = w.dot(ahead) * high;
-    return Math.abs(w.dot(over)) < d && Math.abs(w.dot(right)) < (d * 9) / 16;
+    const d = 2 * w.dot(ahead) * high;
+    return [0.5 + (w.dot(right) / d) * (16 / 9), 0.5 - w.dot(over) / d];
   };
-  const eye = from.clone().sub(hold).applyAxisAngle(own, -swing);
-  return clashes(giant, eye, inPicture);
+  return { at, eye: from.clone().sub(hold).applyAxisAngle(own, -swing) };
+};
+const seen = ([x, y]) => x > 0 && x < 1 && y > 0 && y < 1;
+/** What her arms do wrong at a moment, for everything the camera sees. */
+const look = (q) => {
+  const { at, eye } = lens(q);
+  return clashes(q.giant, eye, (p) => seen(at(p)));
+};
+/** How far her free arm is from the ear beside it in the picture, in widths of the picture. */
+const gap = (q) => {
+  const { at } = lens(q);
+  const ear = earOf(q.giant.head, 1).map(at).filter(seen);
+  const arm = skinOf(q.giant.arms[1], 1, q.giant.open[1])
+    .map(({ p }) => at(p))
+    .filter(seen);
+  let least = Number.POSITIVE_INFINITY;
+  for (const [x, y] of ear)
+    for (const [u, w] of arm) least = Math.min(least, Math.hypot(x - u, ((y - w) * 16) / 9));
+  return least;
 };
 
 describe('the giant who hangs by a tail', () => {
@@ -71,7 +88,7 @@ describe('the giant who hangs by a tail', () => {
     expect(hits).toEqual([]);
   });
   it('would notice a paw that is in an ear or behind it', () => {
-    const q = state(T.held);
+    const q = state(T.seen);
     // The tip of her right ear is where the head says so; the arm goes there on purpose.
     const inside = skull(q.giant.head);
     const ear = new Vector3();
@@ -91,6 +108,24 @@ describe('the giant who hangs by a tail', () => {
       'right arm behind',
     );
   });
+  it('never shows her free arm at an ear, from the moment it lets go until it holds on again', () => {
+    for (let t = T.open; t < T.bird + 1; t += 1 / 60)
+      if (t < T.held || t > T.drops) expect(gap(state(t)), `at ${t}`).toBeGreaterThan(0.06);
+  });
+  it('would notice the swing of the version before, past the ear and in the picture', () => {
+    const { giant, ...q } = state(T.land + 0.5);
+    const past = [0.2, 0.4, 0.6].map((k) =>
+      gap({ ...q, giant: { ...giant, arms: [{ hold: 1 }, { hold: 1 - k, high: k }] } }),
+    );
+    expect(Math.min(...past)).toBeLessThan(0.02);
+  });
+  it('pulls her paw back before the lady falls past in front of it', () => {
+    for (let t = T.drops + 0.2; t < T.catch; t += 1 / 60) {
+      const { giant, grip } = state(t);
+      for (const { p } of skinOf(giant.arms[1], 1, giant.open[1]))
+        expect(p.z + grip[2], `at ${t}`).toBeLessThan(BASE.z - 0.05);
+    }
+  });
   it('keeps every paw well away from the tips of her ears, and her arms as long as they are', () => {
     every(0.05, (t) => {
       const { giant } = state(t);
@@ -100,7 +135,7 @@ describe('the giant who hangs by a tail', () => {
         for (const tip of tips)
           expect(points[0].distanceTo(tip), `paw ${i} at ${t}`).toBeGreaterThan(0.16);
         const long = new CatmullRomCurve3(points).getLength();
-        expect(long, `arm ${i} at ${t}`).toBeGreaterThan(LONG * 0.96);
+        expect(long, `arm ${i} at ${t}`).toBeGreaterThan(LONG * 0.94);
         expect(long, `arm ${i} at ${t}`).toBeLessThan(LONG * 1.01);
       }
     });

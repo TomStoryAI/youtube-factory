@@ -28,6 +28,10 @@ const POSES = {
   // On the way out and back: high over the tip of her ear, then far outside of it, with the elbow beside her and not behind her cheek.
   high: { at: [0.68, -0.14, 0.04], elbow: [1, -0.3, 0], turn: [0, 0.1, -0.3] },
   wide: { at: [0.71, -0.33, 0.2], elbow: [0.6, -1, 0], turn: [0, 0.5, -0.3] },
+  // Short of what she is about to stop, below its raised arm.
+  side: { at: [0.56, -0.7, 0.6], elbow: [0.3, -1, 0], turn: [0, 0.9, -0.4] },
+  // Pulled back from it, so that it can fall past in front of the arm.
+  back: { at: [0.6, -0.7, 0.27], elbow: [0.5, -1, -0.1], turn: [0, 0.6, -0.4] },
   // Flat against something that leans towards her.
   stop: { at: [0.755, -0.77, 0.48], elbow: [0, -1, -0.4], turn: [0, 1.2, -0.5] },
   // Empty: it opens, it stretches after what is gone, it waits for the jump.
@@ -203,4 +207,23 @@ export function clashes({ head, arms, open = [0, 0] }, eye, seen = () => true) {
     }
   }
   return [...hits];
+}
+
+/** Points on the skin of an ear, hair included: 0 the left one, 1 the right one. */
+export function earOf(head, i) {
+  const turn = new THREE.Euler(head[1], head[0], head[2], 'YXZ');
+  const out = [];
+  for (const y of [0, 0.008, 0.016, 0.024, 0.031]) {
+    const r = 0.0145 * (1 - y / 0.031) + 0.0028;
+    for (const d of DIRS)
+      out.push(
+        v(Math.cos(d) * r, y, Math.sin(d) * r * 0.5)
+          .applyMatrix4(EARS[i].clone().invert())
+          .multiplyScalar(FACE.scale)
+          .add(v(...FACE.at))
+          .applyEuler(turn)
+          .add(v(...NECK)),
+      );
+  }
+  return out;
 }

@@ -162,14 +162,18 @@ export const arms = (t) => [
     [T.catch, 'hold'],
   ]),
   between(t, [
+    // It passes her ear while the camera looks at the lady, and comes into the picture from the side, in front of her.
     [T.open + 0.02, 'hold'],
-    [T.open + 0.24, 'high'],
-    [T.open + 0.46, 'wide'],
+    [T.open + 0.2, 'high'],
+    [T.open + 0.42, 'side'],
     [T.held, 'stop'],
     [T.drops, 'stop'],
-    [T.drops + 0.24, 'wide'],
-    [T.drops + 0.54, 'high'],
-    [T.catch, 'hold'],
+    [T.drops + 0.2, 'back'],
+    [T.drops + 0.6, 'wide'],
+    // One paw is enough to catch the tail. The other one goes back up when her head is out of the picture.
+    [T.bird + 0.1, 'wide'],
+    [T.bird + 0.5, 'high'],
+    [T.bird + 0.9, 'hold'],
   ]),
 ];
 /** How far the toes of each paw are spread. */
@@ -184,7 +188,7 @@ const spread = (t) => [
           smooth(T.seen + 0.56, T.seen + 0.66, t) *
           (1 - smooth(T.seen + 0.74, T.seen + 0.86, t))) *
       (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
-  smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
+  smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.bird + 0.75, T.bird + 0.9, t)),
 ];
 
 /** The big swing that saves the sleeper: to and fro under the moon. */
@@ -323,9 +327,9 @@ const SHOTS = {
   swing: { S: 0.6, from: [0.2, -0.7, 2.95], look: [0.02, -0.55, 0], open: 0.005, fov: 56 },
   rock: { S: 0.25, from: [-0.16, 0.12, 1.2], look: [0, -0.2, 0.05], open: 0.012, fov: 54 },
   feet: { S: 0.6, from: [0.15, -0.45, 3.35], look: [0.44, -0.66, 0.2], open: 0.006, fov: 55 },
-  tips: { S: 0.55, from: [0.2, -0.45, 2.9], look: [0.41, -0.62, 0.2], open: 0.006, fov: 55 },
+  tips: { S: 0.42, from: [0.86, -0.5, 2.5], look: [1.02, -0.78, 0.5], open: 0.007, fov: 44 },
   slips: { S: 0.5, from: [0.15, -0.14, 2.85], look: [0.41, -0.25, 0.1], open: 0.006, fov: 56 },
-  misses: { S: 0.42, from: [0.2, 0.22, 2.1], look: [0.32, -0.06, 0], open: 0.007, fov: 62 },
+  misses: { S: 0.44, from: [0.3, 0.22, 2.4], look: [0.4, -0.06, 0], open: 0.007, fov: 62 },
   lies: { S: 0.55, from: [0.25, -0.75, 3.3], look: [0.33, -0.75, 0.2], open: 0.006, fov: 57 },
   bird: { S: 0.35, from: [0.05, -1.15, 2.3], look: [0.28, -1.36, 0.4], open: 0.007, fov: 50 },
 };
@@ -339,7 +343,7 @@ const CUTS = [
   [T.horn + 1.0, 0.75, 'swing'],
   [T.save + 0.75, 0.8, 'rock'],
   [T.land - 0.85, 1.25, 'feet'],
-  [T.tips + 0.5, 0.9, 'tips'],
+  [T.open + 0.05, 0.5, 'tips'],
   [T.rise + 0.5, 0.75, 'slips'],
   [T.seen + 0.35, 0.6, 'misses'],
   [T.drops + 0.5, 0.55, 'slips'],

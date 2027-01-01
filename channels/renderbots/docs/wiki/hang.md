@@ -10,7 +10,7 @@ sources:
     resource: repo:channels/renderbots/tools/hang/model.mjs
 generated:
   by: claude-code/claude-opus-5-6
-  at: "2027-01-01T07:30:00Z"
+  at: "2027-01-01T13:25:00Z"
 status: draft
 ---
 
@@ -25,6 +25,12 @@ Folge 042, gebaut mit `node tools/hang/make.mjs`. Verwandte von [Folge 032](nap.
   und jetzt hat er eine Folge: hundert Meter Katze hält der Mond aus, den Schmetterling nicht.
 - **Eine Wende braucht Luft.** Der Schwanz rutscht ganz aus der Pfote, mit sichtbarem Abstand, und sie muss springen. Ein kleines Stück las niemand als Flucht.
 - **Schwanz zum Biegen:** `hose()` legt ein Rohr durch Punkte und lässt es jedes Bild neu biegen; die Haare merken sich ihren Platz (`bends` in `furry`).
-- **Kürzeres Fell der Riesin:** Bei `fine` über 1 schwebt die Nase vor dem Gesicht, sie muss näher heran. Von vorn sieht man das nicht, von unten sofort.
+- **Feinheit 1,6 beim Fell der Riesin.** Feiner sah sie aus wie Filz. Bei `fine` über 1 schwebt die Nase vor dem Gesicht, sie muss näher heran. Von vorn sieht man das nicht, von unten sofort.
+- **Am Boden braucht sie eine Wahl.** Die Freiheitsstatue kippt, sie fängt sie mit der freien Pfote, da rutscht der Schwanz aus der anderen. Sie greift ins Leere,
+  sieht beide an und lässt die Statue fallen. Vorher ließ sie ohne sichtbaren Grund los, und niemand verstand es.
+- **Arme hinter dem Kopf, nie daneben.** Zuerst ging die Pfote durch das Ohr, danach standen die Arme wie Henkel ab. Jetzt kommen beide hinter dem Kopf zwischen den Ohren hoch.
+  Gemessen wird im Raum und im Bild der Kamera: Auch ein Arm, der nur hinter dem Ohr vorbeizieht, sieht auf dem Standbild aus, als käme er aus dem Ohr.
+- **Ein Griff geht um etwas herum.** Der Schwanz läuft durch beide Fäuste und hängt unten heraus. Daneben gelegt sah er geklebt aus.
+- **Der Erbauer sieht seine eigenen Fehler nicht.** Er hatte die Pfote im Ohr für sauber erklärt. Seitdem sieht jemand anderes jeden Film Bild für Bild an.
 - **Gesicht vor Höhe:** Von unten sah man am Ende nur ihr Kinn. Leicht von oben sieht man Augen, Stadt und Tiefe zugleich.
 - **Die blinde Jury** sah an diesem Tag in keiner Runde, was unsere bekannten Filme wert sind (sechs Runden, 0,18 bis 0,29, nötig sind 0,35). Dann entscheidet der Blick auf die Bilder nebeneinander.
