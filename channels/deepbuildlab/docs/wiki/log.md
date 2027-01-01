@@ -1,5 +1,19 @@
 # Log
 
+## 2027-01-01
+
+**Neue Anfänge** 013 bis 015 beginnen jetzt mit einem Ereignis, das ohne Ton und ohne Englisch wirkt: Der Boss kracht auf den Knopf und der Taucher gegen die Scheibe (rotes Licht),
+vier Maschinen begraben einen Kommentar, das Geld friert in der Luft ein. Die Überschrift kommt erst nach 1 bis 1,5 Sekunden (`opening` in `stage()`), die letzte Zeile hat keine mehr. Stimme
+unverändert. Vom Menschen freigegeben („Replies and films“). Ob es wirkt, zeigt die Wiedergabezeit im Vergleich zu 010 bis 012.
+
+**Geplante Filme tauschen** Zuerst den neuen Film für dieselbe Minute planen, dann den alten entfernen, so fällt kein Termin aus. YouTube: den alten über die API auf privat ohne `publishAt` setzen,
+nichts löschen. TikTok: im Studio kann man einen geplanten Beitrag nur löschen; alt und neu an der ID unterscheiden, der Text ist gleich. Vorher die alte Datei sichern, `final.mp4` wird überschrieben.
+Instagram (Meta): „In Entwürfe verschieben“ geht bei Reels nicht, der Beitrag bleibt als „Veröffentlichen fehlgeschlagen“ stehen; es bleibt nur „Reel löschen“. Welches Reel das alte ist, zeigt nur die
+Detailansicht mit ID und erstem Bild, das Vorschaubild der Liste nicht. Bei 015 stand im YouTube Studio die Frage „Upload abbrechen“ im Weg: „Schließen“ wählen und den Entwurf zu Ende planen.
+
+**Merken** Den Film nicht rechnen lassen, während Chrome etwas lesen oder senden soll: Bei voller Auslastung antwortet Chrome nicht rechtzeitig, und eine gesendete Antwort sieht wie ein Fehler aus. Erst nachsehen, nie
+einfach noch einmal senden.
+
 ## 2026-12-31
 
 **Reichweite** Warum TikTok und Instagram uns kaum zeigen. TikTok: Alle neun Filme, die am 25.12. hochgeladen wurden (Tag der Kontoeröffnung, beide Kanäle), stehen bei 0, egal wann sie erschienen.

@@ -1,7 +1,7 @@
 {
   "episodeId": "015",
-  "videoId": "TaSpQcjJZBM",
-  "url": "https://www.youtube.com/shorts/TaSpQcjJZBM",
+  "videoId": "qYSkwueHq5U",
+  "url": "https://www.youtube.com/shorts/qYSkwueHq5U",
   "title": "Your Payment Froze. Press Again?",
   "visibility": "scheduled",
   "publishAt": "2027-01-01T21:00:00+01:00",
@@ -11,13 +11,6 @@
     "date": "01.01.2027 Geplant"
   },
   "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
-  "releasedAt": "2026-12-31T14:33:11.526Z",
-  "oembedTitle": null,
-  "apiStatus": {
-    "privacyStatus": "private",
-    "uploadStatus": "processed",
-    "processingStatus": "succeeded",
-    "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
-    "publishedAt": "2026-12-31T14:30:27Z"
-  }
+  "releasedAt": "2027-01-01T08:29:19.924Z",
+  "oembedTitle": null
 }
