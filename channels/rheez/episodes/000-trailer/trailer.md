@@ -1,52 +1,40 @@
 # Rheez: the trailer
 
 Change, add or delete any line, then save. Notes are welcome: start them with +
-81 seconds, 60 pictures a second, full 16:9 picture without black bars. The trailer is its own film. The episode is in script.md.
+Trailer 27: 67 seconds, 60 pictures a second, full 16:9 picture without black bars. The trailer is its own film. The episode is in script.md.
 
-> Space. Nothing else. Far away five monks begin to sing, very low.
+> Space. Nothing else. Far away monks begin to sing, very low.
 
 RHEEZ: They say the deep goes on forever.
 
-> All claws lie flat on the bronze. The one farthest from us lifts, taps, and lies flat again. The monks stop at once, their echo too. Then they start anew: the red planet, most of it in the night. We fly low over its canyons, and the sun breaks out along the horizon.
+> His hand lies on the bronze. Only the first finger lifts and taps. The monks stop at once. Then they start anew: the red planet, the sun breaks out along the horizon.
 
 RHEEZ: Millions of light years, drowned in total darkness.
 
-> The middle claw taps. Silence, then the monks again. We look up, the red planet is already there behind it. The belly of his ship slides over us, close, heavy and scarred: railguns, rockets, rivets. The guns glow, cold gas leaks out of the valves, the red light of the planet lies on the metal. The engines pass over our head, their fire floods the picture, sparks fall, and it flies away towards the planet.
+> Only the second finger taps. Silence, then the monks again. The belly of his ship slides over us, close, heavy and scarred.
 
 RHEEZ: I have looked. And it is still too small to get lost in.
 
-> As soon as he has finished his line: the third tap, with the near claw, harder, dust jumps up. Now the monks stay silent for good. Then darkness. An old tube light flickers on beside him, then a warm lamp, and in their light his eye opens. It is the eye on the left of the picture. It stays open, it never blinks. Only the eye, nothing else of him.
+> Over the ship the low music from the beginning goes on, no new singing. Only the third finger taps, harder. The music goes on right until his next line. Lamps light up around him, his eye opens and stays open. The hair of his mane moves a little.
 
 RHEEZ: I have to look even deeper.
 
-+ All his lines now have the chosen voice (voice.md).
+> We fall into the pupil, and the music starts. Deep in the pupil the two fleets already wait, and we fall right into them.
 
-> Swoosh: we fall into the pupil, and now the music starts.
+> The war, very fast, every cut on the beat. All guns fire beams that burn on, no single shots. The two fleets; a cruiser from the side; a gun tower. Rich aliens at their feast. Two cruisers crash into each other. Money goes to Rheez. A swarm of fighters. A father holds his child, for a moment it is quieter. Then guns, wrecks, the chase.
 
-> The war, 10 seconds, every cut on the beat (128 a minute): desolate, cold space techno with a real orchestra and choir above it. Only ships. Every laser moves: ours are amber, theirs are cold blue, they light up the steel and throw sparks where they hit. The two fleets open fire. A fighter is hunted over the deck of a cruiser and rushes right at us. A gun turret fires, a burning fighter dives past it. His ship between two cruisers. He hunts a burning enemy through a canyon of steel, it is torn apart. Both fleets, a cruiser breaks.
+> His ship hunts an enemy through a canyon of steel, straight into our lens. His beams hit it, it explodes. Out of the fire comes his ship, guns burning, and banks hard to one side, then to the other.
 
-> Out of the same eye, in one straight line without a cut: pupil, eye, face. Silence. He mourns: wet eyes, hanging ears, one tear runs down his cheek. Only his heart and one cello.
-
-> His ship wakes up. He sits in front of us, both rings of light around his wrists, the computer in the wall behind him. He lifts his head and becomes hard.
-
-> One calm move of the camera from his front to his side, never behind his back. The window slides into the picture, a huge dark asteroid behind it. Both rings and the computer stay in sight.
-
-> The sun creeps over the asteroid, warm light falls into the cockpit. The strings open.
-
-> Close: his hand on the controls, the ring around his wrist, the bright asteroid in the window.
-
-> The computer: a thin glowing line in a band of black crystal in the bronze wall. It moves when it speaks.
+> The fire dies behind him. Without a cut he levels out and glides dark and silent towards us, the same ship, only stars around it. Lamp after lamp comes on while we fly up to it and in through the front window. Inside it is nearly dark and we take our time: for eight seconds we glide slowly on to him. He looks away. Button after button starts to glow, he turns his head to us and opens his eyes, the rings of light close around his wrists, the warm lamp over him comes up, last the line of the computer. A line of light runs down the picture and opens it into the split screen: "Destination?"
 
 COMPUTER: Destination?
 
-> Very close, only his face. He says nothing. Three notes of a cello, his heart. The camera creeps towards him, and his word comes in the same shot, without a cut.
-
-> Total calm. In front of him again, very close, cold.
+> The split screen of trailer 19, unchanged: the railgun loads on one side, his face on the other. He breathes out. Everything is quiet.
 
 RHEEZ: VIOLENCE.
 
-> He says it in the same close-up. No fist, no hammering. Right after the word: his ship from the front, both guns flare up on the beat, the barrels kick back, the shots fly past us. From behind him: three double shots into the asteroid, with the third one it bursts, and he flies right through the fire in the middle.
+> Under three seconds: his ship comes straight at us, both railguns fire past the lens, he roars by. From behind: his beams hit the asteroid and it breaks into pieces. He banks between the pieces and dives into the middle of the explosion, until the fire closes around him and everything is light.
 
-> The title: RHEEZ. Under it only the line of the computer. It moves.
+> On the hit of the music the title already stands in this light: RHEEZ. Under it only the line of the computer.
 
 COMPUTER: Violence is not a destination.

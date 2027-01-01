@@ -304,8 +304,12 @@ const title = (x, voice) => {
   const z = 1 + x * 0.018, y = vein.getContext("2d"), end = 200 + 900 * (1 - (1 - Math.min(1, x / 0.9)) ** 3);
   y.globalCompositeOperation = "source-over"; y.clearRect(0, 0, 1280, 720); y.drawImage(word, 0, 0); y.globalCompositeOperation = "source-atop";
   for (const [w, c] of [[8, "rgba(0,0,0,.75)"], [22 + voice * 34, `rgba(60,150,255,${0.2 + voice * 0.12})`], [14 + voice * 8, `rgba(60,150,255,${0.12 + voice * 0.2})`], [5 + voice * 3, "rgba(90,180,255,.9)"], [2 + voice * 3, "#d8efff"]]) { y.lineWidth = w; y.strokeStyle = c; y.beginPath(); for (let q = 200; q <= (w === 8 ? 1100 : end); q += 10) y.lineTo(q, 398 - (q - 200) * 0.045 + Math.sin(q * 0.021) * 5); y.stroke(); }
-  out.save(); out.translate(W / 2, H / 2); out.scale(z, z); out.translate(-W / 2, -H / 2); out.drawImage(vein, 0, 0);
-  const on = step(1.5, 2.1, x) * (1 - step(4.5, 5.3, x)); // the computer's line under his name, it moves when he talks
+  const left = (1 - Math.min(1, x / 2.2)) ** 2.2; // he flew into the light behind the asteroid: it dies away like fire behind his name
+  if (left > 0.002) { const fire = (q) => { const v = left * q; return `rgb(${[1.9, 1.05, 0.62].map((c, n) => Math.round(255 * Math.min(1, (v * c) ** [0.75, 1.15, 1.7][n]))).join()})`; }, r = 500 + 900 * left, glow = out.createRadialGradient(W / 2, H * 0.47, 0, W / 2, H * 0.47, r); for (let q = 0; q <= 16; q++) { const u = q / 16; glow.addColorStop(u, fire((1 - u * u) ** 2.2)); } out.globalCompositeOperation = "lighter"; out.fillStyle = glow; out.fillRect(0, 0, W, H); out.globalCompositeOperation = "source-over"; }
+  const flash = Math.max(0, 1 - x / 0.3) ** 1.4; if (flash > 0) { out.globalAlpha = flash; out.fillStyle = "#fff4de"; out.fillRect(0, 0, W, H); out.globalAlpha = 1; }
+  // trailer 22: the picture is all light, and on the hit his name already stands in it
+  out.save(); out.translate(W / 2, H / 2); out.scale(z, z); out.translate(-W / 2, -H / 2); out.globalAlpha = Math.min(1, 0.45 + x / 0.12); out.drawImage(vein, 0, 0); out.globalAlpha = 1;
+  const on = step(3.8, 4.3, x) * (1 - step(6.9, 7.7, x)); // the computer's line under his name, it moves when he talks
   if (on > 0) for (const [w, c, h] of [[16, "rgba(255,205,140,.10)", 1], [7, "rgba(255,215,160,.22)", 1], [2, "#fff4e0", 1], [1.2, "rgba(255,225,180,.45)", -0.7]]) { out.globalAlpha = on; out.lineWidth = w; out.strokeStyle = c; out.beginPath(); for (let q = -400; q <= 400; q += 3) { const u = q / 400, k = (1 - u * u) ** 1.6, y0 = Math.sin(q * 0.043 + x * 12) * 0.42 + Math.sin(q * 0.079 - x * 19) * 0.3 + Math.sin(q * 0.143 + x * 27) * 0.2; out.lineTo(W / 2 + q * mix(0.15, 1, on), 505 + y0 * k * (voice * 40 + 0.8) * h); } out.stroke(); }
   out.globalAlpha = 1; out.restore();
 };

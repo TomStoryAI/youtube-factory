@@ -74,7 +74,7 @@ if (limit) {
   let sum = 0; for (let i = 0; i < N; i++) { sum += gain[i] - (i >= AHEAD ? gain[i - AHEAD] : 1 * (i < AHEAD ? 0 : 0)); const v = sum / Math.min(i + 1, AHEAD); squeeze[i] = Math.min(v, need[i] * 1.12); for (const k of [0, 1]) out[k][i] *= Math.min(v, need[i] * 1.12); }
 }
 const wav = Buffer.alloc(44 + N * 4); wav.write("RIFF", 0); wav.writeUInt32LE(36 + N * 4, 4); wav.write("WAVEfmt ", 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(2, 22); wav.writeUInt32LE(RATE, 24); wav.writeUInt32LE(RATE * 4, 28); wav.writeUInt16LE(4, 32); wav.writeUInt16LE(16, 34); wav.write("data", 36); wav.writeUInt32LE(N * 4, 40);
-for (let i = 0; i < N; i++) for (const k of [0, 1]) wav.writeInt16LE(Math.round((limit ? Math.max(-0.97, Math.min(0.97, out[k][i] * 1.16)) : Math.tanh(out[k][i] * 1.15) * 0.93) * 32767 * Math.min(1, (N - i) / 9600)), 44 + i * 4 + k * 2);
+for (let i = 0; i < N; i++) for (const k of [0, 1]) wav.writeInt16LE(Math.round((limit ? Math.max(-0.97, Math.min(0.97, out[k][i] * 1.03)) : Math.tanh(out[k][i] * 1.15) * 0.93) * 32767 * Math.min(1, (N - i) / 9600)), 44 + i * 4 + k * 2);
 mkdirSync(path.join(import.meta.dirname, "out"), { recursive: true }); writeFileSync(path.join(import.meta.dirname, `out/${name}`), wav);
 const db = (a, z, x = out[0]) => { let e = 0; for (let i = Math.floor(a * RATE); i < Math.floor(z * RATE); i++) e += x[i] ** 2; return (10 * Math.log10(e / ((z - a) * RATE) + 1e-12)).toFixed(0); };
 const held = (a, z) => { let s = 0, k = 0; for (let i = Math.floor(a * RATE); i < Math.floor(z * RATE); i += 16) { s += squeeze[i]; k++; } return (20 * Math.log10(s / k)).toFixed(1); };
