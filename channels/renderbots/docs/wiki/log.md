@@ -14,6 +14,8 @@
 
 **Umbau** 042 bis 044 nach der unabhängigen Prüfung: in 042 fällt jetzt die Freiheitsstatue um, in 044 hat die Katze einen Mund, in 043 trägt der Schwanz jeden Stein.
 
+**Release** 044, 042 und 043 auf YouTube und TikTok für den 2. Januar um 15, 18 und 21 Uhr eingeplant, auf Wunsch des Menschen nicht mehr am 1. Januar.
+
 ## 2026-12-31
 
 **Neu** Folge 041 [Wenn diese Katze einschläft, sinken alle](/deep.md): der Film ist ein Kreis, die Jury hat den Anfang gewählt.

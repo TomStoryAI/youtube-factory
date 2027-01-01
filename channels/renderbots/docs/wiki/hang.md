@@ -26,6 +26,9 @@ Folge 042, gebaut mit `node tools/hang/make.mjs`. Verwandte von [Folge 032](nap.
 - **Eine Wende braucht Luft.** Der Schwanz rutscht ganz aus der Pfote, mit sichtbarem Abstand, und sie muss springen. Ein kleines Stück las niemand als Flucht.
 - **Schwanz zum Biegen:** `hose()` legt ein Rohr durch Punkte und lässt es jedes Bild neu biegen; die Haare merken sich ihren Platz (`bends` in `furry`).
 - **Feinheit 1,6 beim Fell der Riesin.** Feiner sah sie aus wie Filz. Bei `fine` über 1 schwebt die Nase vor dem Gesicht, sie muss näher heran. Von vorn sieht man das nicht, von unten sofort.
+- **Der Wendepunkt gehört groß ins Bild.** Im weiten Bild war der dünne Schwanz vor den Häusern auf dem Handy kaum zu sehen, und ein Berater hielt das Abrutschen für
+  gar nicht gezeigt. Jetzt fährt die Kamera nah an die Pfote, und die Lücke steht vor dem Himmel. Wichtige Momente immer auch in Handygröße prüfen.
+- **Von unten wird eine weiße Brust zum Maul.** Das Kätzchen legt in der Nahaufnahme das Kinn auf die Pfoten; an der Haltung gedreht, nicht an der Farbe.
 - **Am Boden braucht sie eine Wahl.** Die Freiheitsstatue kippt, sie fängt sie mit der freien Pfote, da rutscht der Schwanz aus der anderen. Sie greift ins Leere,
   sieht beide an und lässt die Statue fallen. Vorher ließ sie ohne sichtbaren Grund los, und niemand verstand es.
 - **Arme hinter dem Kopf, nie daneben.** Zuerst ging die Pfote durch das Ohr, danach standen die Arme wie Henkel ab. Jetzt kommen beide hinter dem Kopf zwischen den Ohren hoch.

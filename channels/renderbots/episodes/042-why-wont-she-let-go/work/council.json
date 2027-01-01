@@ -9,7 +9,9 @@
     "Something very famous could fall over (the owner): the Statue of Liberty gives her the reason to let go",
     "Flat end of the tail, feet that hover, a fist that never opens, a white line under the chin, her own tail missing (independent visual check): all rebuilt",
     "A first finished result within two seconds, with the bigger one already in the picture (review of all our films): the ball of wool falls past her to the lady",
-    "Nothing in the finished film is bad enough to hold it back (Gemini, finished film); ChatGPT could not see it, picture limit"
+    "Nothing in the finished film is bad enough to hold it back (Gemini, finished film); ChatGPT could not see it, picture limit",
+    "Nobody notices that the tail slips out of her paw (Gemini on the finished file): new close-up of paw and tail at 12.8 to 13.5 s, and the gap stays against the sky",
+    "Pinned comment: Would you drop the statue for the kitten?"
   ],
   "rejected": [
     "The danger that runs backwards from big to small (Gemini): crushed cats, and too close to 032",
@@ -18,12 +20,15 @@
     "“No whooshes, no catch” in the sound (Gemini, preview): they are there; made louder instead of adding more",
     "The tail goes through the moon (Gemini, finished film): it lies in front of it, looked at in the 4K pictures",
     "The moon hovers instead of flying off (Gemini, finished film): the gap is wider than in the preview and she has to jump; a further flight would take the kitten out of the picture",
-    "Grainy fur (Gemini, finished film): it is the look of 032, our best film"
+    "Grainy fur (Gemini, finished film): it is the look of 032, our best film",
+    "Arms stretch like rubber: wanted, she is a cartoon cat, and no arm crosses an ear any more",
+    "A voice at 0 s: there is none, the whole sound is made by our own code",
+    "Hold the film: the reason changes with every look, and the independent check of every second says go"
   ],
   "film": {
-    "at": "2027-01-01T08:17:54.176Z",
+    "at": "2027-01-01T14:56:42.244Z",
     "seen": [
-      "179f91b3d9e77d33"
+      "8d5e3a1d6a120ed4"
     ]
   }
 }
