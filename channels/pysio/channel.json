@@ -6,6 +6,7 @@
   "bio": "Animated stories of every kind.",
   "description": "Animated stories of every kind.\n\nTomStorAIStudios is a small animation studio. Some of our films are for little children, some are trailers and stories for everybody else. Each series has its own playlist.\n\nDeutsch: Trickfilme aus einem kleinen Studio. Für Kinder gibt es Tuli, den kleinen Schneemann: Playlist „Tuli auf Deutsch“.\nPolski: Filmy animowane z małego studia. Dla dzieci jest Tuli, mały bałwanek: playlista „Tuli po polsku“.\n\nOur films are made on the computer with the help of AI tools, and we say so under each film.",
   "cdpPort": 9233,
+  "ownPipeline": true,
   "youtube": {
     "channelId": "UCNWzFt6lQv9jYdnCzhqrwVg",
     "handle": "@TomStorAIStudios",

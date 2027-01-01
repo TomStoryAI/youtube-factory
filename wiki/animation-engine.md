@@ -72,4 +72,4 @@ Filme. Welcher Look wozu passt: [Look auswählen](/look-auswahl.md).
 - **Alte Bilder:** Clips mit 30 fps passen nicht mehr. Blender-Skripte lehnen sie ab, bis man mit `--fresh` neu rendert.
 - **Stop-Motion** geht weiter: `npm run animation -- <kanal> --poses 12`. Die Kamera bleibt bei 60.
 - **Zwei Renderings gleichzeitig** brachten Chrome mit 16 GB RAM zum Absturz. Folgen nacheinander bauen.
-- Pysio hat eine eigene Blender-Pipeline und ist nicht dabei.
+- Pysio hat eine eigene Blender-Pipeline und ist nicht dabei (`"ownPipeline": true` in `channel.json`).

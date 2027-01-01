@@ -6,6 +6,7 @@ import {
   DEFAULT_ANIMATION,
   ENGINE_IDS,
   engineOf,
+  hasOwnPipeline,
   isEngine,
   loadAnimation,
   missingFiles,
@@ -35,7 +36,7 @@ function overview(): void {
   for (const slug of readdirSync(CHANNELS).sort()) {
     if (!existsSync(join(CHANNELS, slug, 'channel.json'))) continue;
     if (!existsSync(join(CHANNELS, slug, ANIMATION_FILE))) {
-      row([slug, 'missing', '-', '-']);
+      row([slug, hasOwnPipeline(join(CHANNELS, slug)) ? 'its own tools' : 'missing', '-', '-']);
       continue;
     }
     const { engine, fps, poses, episodes } = loadAnimation(join(CHANNELS, slug));
@@ -61,6 +62,7 @@ function change(args: string[]): void {
   if (!/^[a-z0-9-]+$/.test(slug) || !existsSync(join(root, 'channel.json'))) {
     throw new Error(`no channel "${slug}" in channels/`);
   }
+  if (hasOwnPipeline(root)) throw new Error(`${slug} makes its films with its own tools`);
   if (episode !== undefined && !/^\d{3}$/.test(episode)) {
     throw new Error(`--episode needs a number like 006, got "${episode}"`);
   }

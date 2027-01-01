@@ -6,14 +6,17 @@ import {
   ENGINE_IDS,
   engineFor,
   engineOf,
+  hasOwnPipeline,
   loadAnimation,
   missingFiles,
   parseAnimation,
 } from './config';
 
 const repo = resolve(import.meta.dirname, '../../..');
-const channels = readdirSync(join(repo, 'channels')).filter((slug) =>
-  existsSync(join(repo, 'channels', slug, 'channel.json')),
+const channels = readdirSync(join(repo, 'channels')).filter(
+  (slug) =>
+    existsSync(join(repo, 'channels', slug, 'channel.json')) &&
+    !hasOwnPipeline(join(repo, 'channels', slug)),
 );
 
 describe('parseAnimation', () => {
@@ -69,6 +72,13 @@ describe('the channels of this repo', () => {
       expect(scripts['episode:animate']).toContain('cli/episode-animate.ts');
     },
   );
+
+  it('leaves out only the channels that say they have their own tools', () => {
+    expect(hasOwnPipeline(join(repo, 'channels/pysio'))).toBe(true);
+    expect(hasOwnPipeline(join(repo, 'channels/renderbots'))).toBe(false);
+    expect(channels).not.toContain('pysio');
+    expect(channels.length).toBeGreaterThan(5);
+  });
 
   it.each([
     ['p5', 'tools/p5/e001.js'],

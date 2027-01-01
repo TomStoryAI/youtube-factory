@@ -177,6 +177,11 @@ export function parseAnimation(input: unknown, source = ANIMATION_FILE): Animati
   return animation;
 }
 
+/** `"ownPipeline": true` in channel.json: the channel makes its films with its own tools, without settings file and episode:animate. */
+export function hasOwnPipeline(root: string): boolean {
+  return JSON.parse(readFileSync(join(root, 'channel.json'), 'utf8')).ownPipeline === true;
+}
+
 export function loadAnimation(root = '.'): AnimationConfig {
   const file = join(root, ANIMATION_FILE);
   if (!existsSync(file)) {
