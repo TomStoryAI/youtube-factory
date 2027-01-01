@@ -1,104 +1,173 @@
 // Writes out/trailer.wav. Outside in space there is only his voice. The war and his shot have the music, the cockpit is quiet.
+// The techno, the monks and the lasers, guns, engines and explosions on top are made with ElevenLabs for this film (ELEVEN=folder, never in this repo).
+// Under them: recordings of the Sonniss GDC 2026 bundle (free inside films, never to be put into this repo) and a real orchestra (orchestra.mjs). The melody is our own.
+import { readdirSync } from "node:fs";
+import path from "node:path";
 import { band } from "./band.mjs";
-import { BEAT, BLAST, CLAMPS, DROP, HUSH, FALL, FAST, FIST, LOCK, SPLIT, WAKE, at, cuts, power, seconds, talk, taps } from "./trailer-film.mjs";
+import { orchestra } from "./orchestra.mjs";
+import { BEAMS, BEAT, BREATH, BURN, BURST, DROP, FALL, FULL, HITS, QUIET, WAKES, at, cuts, seconds, talk, taps } from "./trailer-film.mjs";
 import { RATE } from "./voices.mjs";
-const { T, rnd, put, env, saw, drum, bell, air, choir, dry, room, wet, finish, OH, AH } = band(seconds);
-const cut = (name) => cuts.find((c) => c.name === name);
-// the ship from inside: a deep hum
-for (const name of ["claws1", "claws2", "claws3", "calm", "out", "dial", "side", "ask", "mood"]) {
-  const { start, end } = cut(name), len = end - start;
-  for (let i = 0; i < len * RATE; i++) { const t = start + i / RATE; put(room, Math.floor(start * RATE) + i, (Math.sin(T * 46 * t) * 0.6 + Math.sin(T * 55.3 * t) * 0.4 + Math.sin(T * 92.5 * t) * 0.18 * (1 + 0.4 * Math.sin(t * 0.9))) * 0.036 * env(i / RATE, len, name === "calm" ? 1.6 : 0.02, 0.02), 0); }
-  air(start, len, 190, 250, 0.022, name === "calm" ? 1.6 : 0.03, 0.03);
-}
-/** a claw on bronze: a hard tick, a short ring, a little weight */
-function claw(t, gain, pan) {
-  const modes = [[1870, 1, 38], [2930, 0.6, 52], [4610, 0.35, 80], [710, 0.5, 30]].map(([f, g, d]) => [f * (1 + rnd() * 0.03), g, d]); let low = 0;
-  for (let i = 0, from = Math.floor(t * RATE); i < 0.35 * RATE; i++) { const x = i / RATE, n = rnd(); low += 0.2 * (n - low); let y = n * Math.exp(-x * 900) * 0.8 + low * Math.exp(-x * 60) * 0.5 + Math.sin(T * 118 * x) * Math.exp(-x * 26) * 0.7; for (const [f, g, d] of modes) y += Math.sin(T * f * x) * g * 0.22 * Math.exp(-x * d); put(dry, from + i, y * gain, pan); put(wet, from + i, y * gain * 0.3, pan); }
-}
-claw(at("claws1") + taps[0][1], 1.5, 0.3); claw(at("claws2") + taps[1][1] - cut("claws2").from, 1.7, 0); claw(at("claws3") + taps[2][1] - cut("claws3").from, 2, -0.1);
-const heart = (t, g) => { drum(t, g, 40, 0.7); drum(t + 0.27, g * 0.6, 38, 0.6); };
-/** a big throat: roars from low to lower */
-function roar(t, len, gain) { let p = 0, a = 0, b = 0, c = 0, d = 0; for (let i = 0, from = Math.floor(t * RATE); i < len * RATE; i++) { const x = i / RATE, f = 86 - 34 * (x / len) + 9 * Math.sin(x * 31); p = (p + f / RATE) % 1; const n = rnd(), src = (p * 2 - 1) * 0.7 + n * 0.5, g1 = 2 * Math.sin((Math.PI * (520 - 160 * (x / len))) / RATE), g2 = 2 * Math.sin((Math.PI * 1250) / RATE); a += g1 * b; b += g1 * (src - a - 0.35 * b); c += g2 * d; d += g2 * (src - c - 0.4 * d); const v = Math.tanh((b * 0.8 + d * 0.35) * (0.7 + 0.5 * Math.sin(T * 24 * x)) * 1.6) * gain * env(x, len, 0.05, len * 0.5); put(dry, from + i, v, 0); put(wet, from + i, v * 0.4, 0); } }
-/** the music of the war: one hard beat, three, three, two, faster and faster. hot is where in its build-up it starts */
-const STEP = 0.25;
-function battle(from, to, hot = 0, level = () => 1) {
-  for (let t = from, k = 0; t < to - 0.01; t += STEP, k++) {
-    const e = k % 8, up = hot + (1 - hot) * ((t - from) / (to - from)), note = [26, 26, 26, 29, 26, 26, 31, 24][e], hard = e === 0 || e === 3 || e === 6, g = level(t);
-    saw(t, 0.22, note, (hard ? 1.5 : 0.8) * g, 900 + 1900 * up, 0.006, 0.08, dry); saw(t, 0.2, note + 12, (hard ? 0.7 : 0.4) * (0.5 + up) * g, 1800, 0.006, 0.08, dry);
-    if (hard) drum(t, (0.95 + 0.3 * up) * g, e === 0 ? 40 : 46, 0.9); else drum(t, 0.4 * g, 92, 0.25); if (up > 0.55) drum(t + STEP / 2, 0.4 * g, 110, 0.2);
-  }
-}
-/** techno: kick on every beat, hat between, a dry pulse of low notes, a clap on two and four. level(t): 0 to 1, open(t): how bright */
-function techno(from, to, level, open = level) {
-  for (let t = from, k = Math.round((from - at("war2")) / (BEAT / 4)); t < to - 0.01; t += BEAT / 4, k++) {
-    const e = ((k % 16) + 16) % 16, g = level(t), o = open(t);
-    if (e % 4 === 0) { drum(t, 0.85 * g, 49, 0.32); if (o > 0.5) air(t, 0.015, 5200, 2600, 0.35 * g * o, 0.001, 0.012, dry); }
-    if (e % 4 === 2 && o > 0.2) air(t, 0.055, 8200, 9400, 0.17 * g * o, 0.002, 0.045, dry);
-    if (o > 0.6 && e % 2 === 1) air(t, 0.03, 9000, 9800, 0.07 * g * o, 0.002, 0.025, dry);
-    if (o > 0.7 && e % 8 === 4) air(t, 0.16, 1900, 1500, 0.40 * g * o, 0.002, 0.14, dry);
-    if (e % 4 !== 0) saw(t, 0.11, [38, 38, 50, 38, 38, 41, 38, 50, 38, 38, 50, 45, 38, 41, 48, 50][e], 0.75 * g, 160 + 2300 * o * o + 500 * o * Math.sin(k * 0.4), 0.003, 0.05, dry);
-  }
-}
-/** a small choir: mixed voices in harmony, a new chord every bar */
-const BARS = [[62, 65, 69, 74], [58, 65, 70, 74], [60, 64, 67, 72], [57, 64, 69, 73]];
-function singers(from, to, level, vowel = AH) { for (let t = from, k = 0; t < to - 0.05; t += 4 * BEAT, k++) { const len = Math.min(4 * BEAT + 0.25, to - t + 0.1); BARS[k % 4].forEach((n, i) => choir(t - 0.06, len, n, level(t) * (i === 3 ? 0.75 : 1), vowel, 0.18, 0.28)); } }
+const desk = band(seconds), { T, rnd, put, env, saw, drum, bell, air, choir, dry, room, wet, finish, OH, AH } = desk, { play, sample } = orchestra(desk);
+const cut = (name) => cuts.find((c) => c.name === name), P = "VSCO 1 Percussion/", M = P + "varMetal/", D = P + "drums/bass/", K = "Percussion/Timpani/";
 const ramp = (a, b, x, y) => (t) => x + (y - x) * Math.min(1, Math.max(0, (t - a) / (b - a)));
-const chord = (t, len, notes, gain = 0.7) => notes.forEach((n) => saw(t, len, n, t > DROP ? gain * 0.5 : gain, 1700, 0.03, 0.08));
-/** a railgun that fills up: a whine that climbs, a dull beat for every clamp */
-function whine(from, len, level) { let p1 = 0, p2 = 0; for (let i = 0, k = Math.floor(from * RATE); i < len * RATE; i++) { const x = i / RATE, p = level(x); p1 += (T * (95 + 230 * p * p)) / RATE; p2 += (T * (380 + 1500 * p * p + 14 * Math.sin(x * 11))) / RATE; const v = ((Math.sin(p1) + 0.5 * Math.sin(p1 * 2.01) + 0.3 * Math.sin(p1 * 3)) * 0.06 + Math.sin(p2) * (0.7 + 0.3 * Math.sin(p1 / 9)) * 0.018) * (0.3 + 1.3 * p * p) * env(x, len, 0.02, 0.05); put(room, k + i, v, 0); put(wet, k + i, v * 0.4, 0); } }
+
+/** the recordings of the war go straight to the ear, past the music */
+/** for measuring: MUSIC=0 leaves voice and effects, NOISE=0 leaves voice and music */
+const MUSIC = Number(process.env.MUSIC ?? 1), NOISE = Number(process.env.NOISE ?? 1);
+/** in the two fast parts the effects make room, so the machine and the orchestra come through */
+const space = (t) => NOISE * ((t >= at("fleet") - 0.01 && t < at("calm")) || (t >= DROP - 0.01 && t < at("title") - 0.01) ? 0.90 : 1);
+const FX = process.env.SOUNDS ?? "C:/Programmierung/wan/download-sonniss/sounds", files = readdirSync(FX), near = orchestra({ put, dry: room, wet: room }), hall = orchestra(desk);
+const fx = (start, t, o = {}) => { const f = files.find((n) => n.startsWith(start)); if (!f) throw new Error(`no recording ${start}`); o = { ...o, gain: o.gain * space(t) }; near.sample(path.join(FX, f), t, { far: 0, ...o }); if (o.echo) hall.sample(path.join(FX, f), t, { ...o, gain: o.gain * o.echo, far: 1 }); };
+
+/** the takes made for this film. What is short and hard gets its own room */
+const TAKES = process.env.ELEVEN ?? "C:/Programmierung/wan/eleven18", el = (name, t, o = {}) => { const file = path.join(TAKES, name + ".wav"); o = { ...o, gain: o.gain * (o.music ?? space(t)) }; near.sample(file, t, { far: 0, ...o }); if (o.echo) hall.sample(file, t, { ...o, gain: o.gain * o.echo, far: 1 }); };
+/** the machine: a take from its second cue on, exactly on the beat. All of them run at 128 */
+const machine = (name, t, len, cue, gain, o = {}) => el(name, t, { gain: gain * 1.20, music: MUSIC, cue, len, a: 0.003, r: 0.02, ...o });
+
+// ---------- his ship and his hand ----------
+/** the ship from inside: a deep hum with slow beats in it */
+for (const name of ["claws1", "claws2", "claws3"]) hum(cut(name).start, cut(name).end, 1, 0.02, 0.02);
+hum(at("calm") + WAKES.guns * BEAT, at("split"), 0.5, 1.8, 0.12); hum(at("split") - 0.1, at("split") + QUIET, 0.9, 0.12, 0.5); // outside there is nothing
+ hum(at("split") + QUIET - 0.6, DROP, 0.16, 0.6, 0.06); // nearly nothing is left under his word
+function hum(start, end, g, a, r) { const len = end - start; for (let i = 0, k = Math.floor(start * RATE); i < len * RATE; i++) { const t = start + i / RATE; put(room, k + i, (Math.sin(T * 46 * t) * 0.6 + Math.sin(T * 55.3 * t) * 0.4 + Math.sin(T * 92.5 * t) * 0.18 * (1 + 0.4 * Math.sin(t * 0.9))) * 0.034 * g * env(i / RATE, len, a, r), 0); } air(start, len, 190, 250, 0.02 * g, a, r); }
+for (const name of ["claws1", "claws2", "claws3"]) fx("Roomtone Space Ship", cut(name).start, { gain: 0.05, cue: 20, len: cut(name).end - cut(name).start, a: 0.02, r: 0.02 });
+fx("Roomtone Space Ship", at("calm") + 3.0, { gain: 0.12, cue: 10, len: 24 * BEAT - 3.0, a: 0.6, r: 0.1 }); fx("Roomtone Space Ship", at("split") - 0.1, { gain: 0.12, cue: 14, len: QUIET, a: 0.1, r: 0.8 }); // the calm: real air of a real room
+/** a heavy claw on a bronze table: the tick of the horn, the ring of the metal, the weight of the hand */
+function claw(t, g, pan = 0, far = 0.25) {
+  sample(M + "various/brake_mp.wav", t, { gain: 0.30 * g, speed: 0.72, len: 0.5, r: 0.45, pan, far, dark: 5200 });
+  sample(M + "various/cowbell_mf_1.wav", t, { gain: 0.10 * g, speed: 1.9, len: 0.05, r: 0.045, pan, far: 0.15 });
+  sample(D + "bdrum_muted_mp_1.wav", t, { gain: 0.34 * g, speed: 1.5, len: 0.35, r: 0.3, pan: pan * 0.4, far, dark: 700 });
+  for (let i = 0, from = Math.floor(t * RATE); i < 0.03 * RATE; i++) { const x = i / RATE; put(dry, from + i, rnd() * Math.exp(-x * 700) * 0.42 * g, pan); }
+}
+/** one single claw falls, one single clank. Every time another one, a little deeper */
+taps.forEach(([name, x, hard], i) => { const t = at(name) + x; claw(t, [1.15, 1.2, 1.3][i] * hard, [-0.35, -0.05, 0.25][i]); sample(M + "various/brake_mp.wav", t, { gain: 0.16 * hard, speed: [0.55, 0.5, 0.45][i], len: 1.1, r: 1.0, pan: [-0.35, -0.05, 0.25][i], far: 0.6, dark: 3000 }); });
+// the monks far away, under his voice. The first two claws cut them off. Over the ship no new singing starts: the low music from the beginning goes on.
+// The third claw strikes alone, the music breathes in again and goes on right until he says that he has to look even deeper
+const clank = taps.map(([name, x]) => at(name) + x), LOW = 2 ** (-2 / 12);
+[[0.1, clank[0], 1.0], [at("world") + 0.1, clank[1], 7.6], [at("ship") + 0.1, clank[2], 0.9], [clank[2] + 0.16, at("close") + 0.47, 0.9 + (clank[2] + 0.06 - at("ship")) * LOW, 0.30, 0.05, 2.1]].forEach(([t, end, cue, a = 0.9, r = 0.012, loud = 1]) => { el("monk1", t, { music: MUSIC, gain: 0.26 * loud, speed: LOW, cue, len: end - t, a, r }); hall.sample(path.join(TAKES, "monk1.wav"), t, { gain: 0.065 * loud, speed: LOW, cue, len: end - t, a, r, far: 1 }); });
+const heart = (t, g) => { sample(D + "bdrum_muted_mp_1.wav", t, { gain: 0.5 * g, speed: 0.8, len: 0.6, r: 0.4, far: 0.2, dark: 260 }); sample(D + "bdrum_muted_mp_2.wav", t + 0.27, { gain: 0.32 * g, speed: 0.76, len: 0.6, r: 0.4, far: 0.2, dark: 240 }); };
+
+// ---------- the orchestra ----------
+const big = (t, g) => { sample(D + "bdrum_fff_1.wav", t, { gain: 0.85 * g, speed: 0.84, far: 0.45 }); sample(K + "Timpani1_Hit_v3_rr1_Sum.wav", t, { gain: 0.5 * g, far: 0.5 }); };
+const kettle = (t, g, k = 0) => sample(K + `Timpani${1 + (k % 2)}_Hit_v3_rr${1 + (k % 2)}_Sum.wav`, t, { gain: 0.55 * g, far: 0.5, len: 1.2, r: 0.4 });
+const crash = (t, g, speed = 1) => sample(M + "Cymbals/clash/crash_hit_fff_loose.wav", t, { gain: 0.30 * g, speed, far: 0.5 });
+/** long chords: low brass under strings */
+function chord(t, len, [low, ...rest], g, { a = 0.05, r = 0.35, brass = 1, force = 0.8 } = {}) {
+  play("bass", t, len, low, 0.42 * g, { a, r, pan: 0.4, force }); play("cello", t, len, low + 12, 0.36 * g, { a, r, pan: 0.25, force });
+  if (brass) { play("tuba", t, len, low, 0.34 * g * brass, { a, r, pan: 0.2, force }); play("trombone", t, len, low + 12, 0.30 * g * brass, { a, r, pan: 0.3, force }); }
+  rest.forEach((n, i) => { play(["viola", "violin", "violin"][i % 3], t, len, n, 0.26 * g, { a, r, pan: [0.05, -0.35, -0.5][i % 3], force }); if (brass) play(["trombone", "horn", "horn"][i % 3], t, len, n, 0.22 * g * brass, { a, r, pan: [0.3, -0.2, -0.1][i % 3], force }); });
+}
+/** the theme of Rheez: a fifth that wants to go home and never does. [note, beats] */
+const theme = (t0, notes, g, who = [["horn", 1, -0.2]], o = {}) => { let t = t0; for (const [n, b] of notes) { if (n) for (const [w, h, pan, up = 0] of who) play(w, t, b * BEAT + 0.10, n + up, 0.42 * g * h, { force: 0.95, a: 0.02, r: 0.14, pan, far: 0.55, ...o }); t += b * BEAT; } };
+const singers = (t, len, notes, g, vowel = AH, a = 0.12, r = 0.3) => notes.forEach((n, i) => choir(t - 0.06, len, n, g * (i === notes.length - 1 ? 0.8 : 1), vowel, a, r));
 
 // his eye opens in silence, there is only his voice. The music starts when we fall into his eye
-const fall = at("close") + FALL, war = at("war2");
-drum(fall, 1.3, 32, 2); drum(fall + 0.01, 0.6, 58, 0.9); saw(fall, war - fall, 26, 1.1, 500, 0.02, 0.02); techno(war - 2 * BEAT, war, ramp(fall, war, 0.2, 0.4), ramp(fall, war, 0, 0.2)); [62, 69].forEach((n) => choir(fall, war - fall, n, 0.35, AH, 0.9, 0.05));
-air(fall - 0.2, war - fall + 0.2, 180, 5200, 0.4, 1.35, 0.01, dry); saw(fall, war - fall, 38, 0.8, 2400, 1.2, 0.01);
-// out of the pupil: war
-drum(war, 1.2, 30, 2.6); drum(war + 0.01, 0.6, 60, 1.2); air(war, 1.6, 5200, 500, 0.3, 0.004, 1.5, dry); const storm = at("war8"), last = at("war9"), out0 = at("calm"), wake0 = at("out");
-// one long build-up from the first war scene to his word. It never stops
-const rise = ramp(war, out0, 0.42, 0.72); battle(war, out0, 0, rise); techno(war, out0, ramp(war, out0, 0.30, 0.75), ramp(war, out0, 0.15, 0.7)); singers(war + 8 * BEAT, out0, ramp(war + 8 * BEAT, out0, 0.16, 0.46));
-// out of his eye it is calm: the beat is only a pulse far behind the wall. When his ship wakes up it opens again until he speaks
-techno(out0, wake0, () => 0.30, () => 0.02); singers(out0, wake0, () => 0.09, OH);
-const mood = at("mood"), sad = mood + 2;
-techno(wake0, mood, ramp(wake0, mood, 0.45, 0.68), ramp(wake0, mood, 0.05, 0.32)); singers(wake0, mood, ramp(wake0, mood, 0.14, 0.26), OH);
-// very close, he is sad: the beat steps far back, two single voices, his heart. Then his anger climbs and the beat climbs with it
-techno(mood, HUSH - 0.9, ramp(sad, HUSH - 0.9, 0.24, 0.84), ramp(sad, HUSH - 0.9, 0.0, 0.50)); singers(mood, HUSH - 0.2, ramp(sad, HUSH, 0.10, 0.44), OH);
-for (const [t, len, n] of [[0.2, 1.3, 69], [1.4, 1.2, 65], [2.5, 1.9, 62]]) choir(mood + t, len, n, 0.30, OH, 0.25, 0.5);
-for (const [t, g] of [[0.7, 0.45], [2, 0.45], [3.2, 0.55], [4.1, 0.65]]) heart(mood + t, g);
-for (let t = HUSH - 0.9, k = 0; t < HUSH - 0.1; k++) { const u = (t - HUSH + 0.9) / 0.9; drum(t, 0.34 + 0.4 * u, 60 + 50 * u, 0.16); air(t, 0.05, 1800, 2600, 0.10 + 0.22 * u, 0.002, 0.04, dry); t += u < 0.5 ? BEAT / 4 : BEAT / 8; }
-air(HUSH - 4, 3.95, 220, 6400, 0.34, 3.8, 0.03, dry); saw(HUSH - 4, 3.95, 38, 0.5, 2200, 3.8, 0.03);
-// total calm: one far, deep hum of the ship, his word, and nothing else
-for (let i = 0, k = Math.floor(HUSH * RATE), len = FIST; i < len * RATE; i++) { const x = i / RATE; put(room, k + i, Math.sin(T * 46 * x) * 0.012 * env(x, len, 0.5, 0.15), 0); }
-for (const [name, notes] of [["war2", [38, 45]], ["war4", [38, 45, 53]], ["war5", [46, 53]], ["war6", [48, 55]], ["war7", [50, 56]], ["war8", [50, 57]], ["war9", [53, 60]]]) { const c = cut(name); drum(c.start, 0.8 * rise(c.start) + 0.1, 33, 1.4); chord(c.start, c.end - c.start, notes, 0.7 * rise(c.start)); air(c.start, 0.5, 6000, 1500, 0.14, 0.004, 0.45, dry); }
-for (const [name, t] of [["war4", 0.8], ["war6", 0.25], ["war6", 0.85], ["war7", 0.3], ["war8", 0.25], ["war8", 1]]) { drum(at(name) + t, 0.9, 44, 1); air(at(name) + t, 0.9, 1800, 200, 0.35, 0.01, 0.8, dry); }
-for (let i = 0; i < 9; i++) bell(at("war5") + 0.05 + i * 0.095, 91 + ((i * 7) % 11), 0.05, 0.5, 0.3 - i * 0.05); // coins
-for (const t of [0.1, 0.45]) air(at("war6") + t, 0.5, 2600, 300, 0.3, 0.01, 0.4, dry); air(at("war7"), 1, 500, 3800, 0.3, 0.7, 0.1, dry);
-// the big cruisers roll in: a deep rumble you feel more than hear
-saw(at("war2"), 1.5, 26, 1.5, 420, 0.12, 0.3, dry); saw(at("war2"), 1.5, 33, 1.0, 520, 0.12, 0.3, dry); air(at("war2"), 1.5, 160, 420, 0.8, 0.2, 0.3, dry); drum(at("war2"), 0.8, 36, 1.4);
-// his guns over the city and over the hull of the cruiser, then two fleets fire at each other
-for (const t of [at("war6") + 0.2, at("war6") + 0.8, at("war7") + 0.05, at("war7") + 0.55]) { air(t, 0.3, 6800, 900, 0.45, 0.003, 0.27, dry); drum(t, 0.7, 70, 0.4); }
-for (let i = 0; i < 12; i++) air(storm + 0.05 + i * 0.14, 0.11, i % 2 ? 4200 : 2800, 600, 0.28, 0.003, 0.09, dry);
-air(storm, 1.75, 400, 5200, 0.22, 1.65, 0.03, dry);
-// the soldier and the child: the guns of Rheez fill up
-drum(last, 0.9, 30, 1.6); whine(last, 1, (x) => 0.25 + 0.6 * x); heart(last + 0.3, 0.6);
-// back out of his eye: all of it is sucked away, his cockpit is quiet
-const quiet = at("calm"), out = at("out"); air(quiet, 1.7, 2600, 90, 0.32, 0.01, 1.5, dry);
-for (let i = 0, from = Math.floor(quiet * RATE); i < 3.2 * RATE; i++) { const x = i / RATE; put(room, from + i, Math.sin(T * 3150 * x) * 0.010 * Math.exp(-x * 1.3), 0.1); } // the ears still ring
-air(quiet + 1.0, 1.1, 380, 560, 0.05, 0.8, 0.25); air(quiet + 2.2, 1.7, 480, 200, 0.11, 0.35, 1.2); heart(quiet + 0.9, 0.32); heart(quiet + 2.3, 0.26);
-/** the computer comes alive: glass, and a fine spark that runs along the traces */
+const fall = at("close") + FALL, war = at("fleet"), out = at("calm");
+big(fall, 0.9); chord(fall, war - fall, [26, 50, 57], 0.7, { a: 0.02, r: 0.03, brass: 0.7 }); singers(fall, war - fall, [50, 57, 62], 0.55, AH, 0.8, 0.04);
+sample(M + "Cymbals/susp/susp_hit_softmall_roll2_cresc.wav", fall - 0.1, { gain: 0.35, len: war - fall + 0.1, r: 0.03 }); sample(K + "Rolls/Timpani1_Roll_v5_rr1_Sum.wav", fall, { gain: 0.4, len: war - fall, a: 0.9, r: 0.03 });
+air(fall - 0.2, war - fall + 0.2, 180, 5200, 0.34, 1.35, 0.01, dry); saw(fall, war - fall, 38, 0.6, 2200, 1.2, 0.01);
+machine("deep1", fall, war - fall, 30 - (war - fall), 0.7, { a: 0.4 });
+// ---------- the war: 24 beats of cold, fast space techno, louder than everything else. Horns and choir stand far behind it ----------
+// only while the father holds his child the machine steps back: a low beat, a choir, his heart
+const wt = (b) => war + b * BEAT, kid = at("father"), back = at("clash"), beatsTo = (a, b) => b - a;
+// one piece from the first beat to the last, never a jump to another place. Only its loudness changes, and the hats go on under the father
+const run = (name, a, z, cue, g, r = 0.05) => machine(name, a - 0.03, z - a + 0.06, cue - 0.03, g, { a: 0.06, r });
+run("deep1-hot", war, kid, 30, 0.95); run("tech2-top", war, kid, 15, 0.50); run("epic2-top", wt(6), kid, 22.5 + 6 * BEAT, 0.42);
+run("deep1-hot", kid, back, 30 + 12 * BEAT, 0.62); run("tech2-top", kid, back, 15 + 12 * BEAT, 0.24); singers(kid, 2 * BEAT, [50, 57, 65, 69], 0.75, OH, 0.05, 0.12); heart(kid + 0.02, 1.1); heart(kid + BEAT, 0.9); play("violin", kid, 2 * BEAT, 77, 0.30, { force: 0.5, a: 0.05, r: 0.2, pan: -0.3, far: 0.7 });
+run("deep1-hot", back, out, 30 + 14 * BEAT, 0.98, 0.10); run("epic2-top", back, out, 22.5 + 14 * BEAT, 0.6, 0.10); run("tech2-top", back, out, 15 + 14 * BEAT, 0.45, 0.10); el("hit2", back, { gain: 0.6, len: 1, r: 0.5 });
+[[26, 50, 57, 62], [26, 50, 57, 65], [26, 53, 58, 65], [26, 50, 58, 67], [26, 53, 57, 69], [26, 57, 62, 69]].forEach((c, i) => { chord(wt(i * 4), 4 * BEAT + 0.05, c, i === 3 ? 0.3 : 0.44 + 0.05 * i); if (i > 1) singers(wt(i * 4), 4 * BEAT + 0.15, c.slice(1), 0.30 + 0.05 * i); });
+theme(war, [[62, 2], [69, 4], [67, 1], [65, 1], [70, 3], [69, 1], [0, 2], [65, 1], [67, 1], [69, 3], [74, 3], [72, 1.9]], 1.0, [["horn", 1, -0.25], ["trombone", 0.55, 0.3, -12]]);
+fx("DSGNBram____Cinematic Horn Braam_ Epic_ Cinematic_ Dark_ Instrument_ Huge-67", war, { gain: 0.34, cue: 5.2, len: 2.6, r: 1.0 }); el("hit3", war, { gain: 0.7, len: 3, r: 1 });
+fx("DSGNBram____Cinematic Horn Braam_ Epic_ Cinematic_ Dark_ Instrument_ Huge-67", at("hunt"), { gain: 0.36, cue: 5.2, speed: 1.0, len: 2.0, r: 0.6 }); el("hit1", at("hunt"), { gain: 0.6, len: 2, r: 1 });
+/** an explosion recorded close by, made as big as a ship: crack, body, floor */
+const BANGS = [9.05, 8.0, 11.08, 5.5, 4.32, 10.05]; let bangs = 0;
+function boom(t, g, pan = 0, slow = 0.62) { const k = bangs++, cue = BANGS[k % BANGS.length]; el(["boom2", "boom3", "boom1"][k % 3], t, { gain: 0.52 * g, speed: 0.72 + 0.4 * slow, len: 3, r: 1.2, pan, echo: 0.35 }); fx("13 Fireworks_powerful", t, { gain: 0.26 * g, cue, speed: slow, len: 1.3, r: 0.8, pan: -pan, echo: 0.3 }); fx("EffectiveTrailer_Booms_Vol2_075", t, { gain: 0.34 * g, len: 1.1, r: 0.7 }); }
+/** a gun tower as big as a house */
+function cannon(t, g, pan = 0, speed = 1) { el("turret2", t, { gain: 0.62 * g, speed, len: 1.6, r: 0.8, pan, echo: 0.4 }); el("turret1", t, { gain: 0.45 * g, speed: 0.8 * speed, len: 1.4, r: 0.8, pan: -pan }); fx("METLImpt_METAL SWING HIT", t, { gain: 0.26 * g, cue: 0.36, speed: 0.72 * speed, len: 0.5, r: 0.35, pan }); }
+/** a beam that burns as long as we see it: the crack when it lights, the roar while it stands. Ours is warm and rough, theirs cold and thin */
+let lit = 0; function beam(t, len, who, g, pan = 0) {
+  const k = lit++; if (who === "cold") { el(k % 2 ? "cold2" : "cold4", t, { gain: 0.44 * g, len: len + 0.12, r: 0.14, pan, echo: 0.3 }); return; }
+  el("laser1", t, { gain: 0.26 * g, speed: 0.7, len: 0.4, r: 0.3, pan }); el("beam3", t, { gain: 0.46 * g, cue: 0.36, len: len + 0.10, a: 0.004, r: 0.12, pan, echo: 0.3 }); el(k % 2 ? "beam1" : "beam4", t, { gain: 0.36 * g, cue: k % 2 ? 0.15 : 0.31, speed: 0.9, len: len + 0.14, a: 0.004, r: 0.16, pan: -pan }); saw(t, len, 55, 0.16 * g, 900, 0.01, 0.06);
+}
+let shots = 0;
+/** far away the others shoot too */
+const farfire = (t, g, pan) => el(["burst3", "burst2"][shots++ % 2], t, { gain: 0.20 * g, speed: 0.95, len: 1.6, r: 0.5, pan, echo: 0.8, dark: 6000 });
+/** a jet rushes past the ear from one side to the other */
+let jets = 0; const PASS = [["jet3", 1.40], ["jet2", 1.67], ["jet1", 2.10]], flyby = (t, g, pan = 0, speed = 1) => { const [name, top] = PASS[jets++ % 3], lead = Math.min(0.9, t); el(name, t - lead, { gain: 0.42 * g, cue: top - lead * speed, speed, len: 1.9, a: 0.15, r: 0.8, pan, echo: 0.25 }); fx("AEROJet_Blast Off", t - 0.6, { gain: 0.34 * g, cue: 7.1 - 0.6 * 0.9, speed: 0.9, len: 1.9, a: 0.35, r: 1.0, pan: -pan }); };
+for (const [name, b, g] of HITS) name === "guns" || name === "guns2" || name === "side" ? cannon(at(name) + b * BEAT, 0.95 * g, b % 2 ? 0.35 : -0.2, 0.78) : boom(at(name) + b * BEAT, 0.85 * g, ((b * 7) % 3) * 0.3 - 0.3);
+for (const [name, b, len, who, pan, g] of BEAMS) beam(at(name) + b * BEAT, len, who, g, pan);
+flyby(at("fleet") + 0.6, 0.8, -0.5, 0.9); flyby(at("side") + 1.1, 0.9, 0.6); flyby(at("swarm") + 0.3, 1.2, -0.6, 1.1); flyby(at("chase") + 0.3, 1.1, -0.3, 1.1); flyby(at("hunt") + 0.35, 1.2, 0.5, 1.0); flyby(at("hunt") + 1.0, 1.2, -0.5, 1.1); flyby(at("boom") + 0.62, 1.3, 0.2, 0.9); // he comes straight through the fire
+flyby(at("boom") + 0.30, 1.0, -0.6, 1.15); fx("Woosh Debris", at("boom") + 0.45, { gain: 0.35, speed: 0.95, pan: 0.5 });
+for (const [name, b, pan] of [["fleet", 0, 0.6], ["side", 0.5, -0.6], ["ram", 0, 0.5], ["clash", 0, -0.3], ["hunt", 0.5, 0.6]]) farfire(at(name) + b * BEAT, 0.8, pan);
+fx("Woosh Debris", at("chase") + BEAT * 1.5, { gain: 0.4, speed: 0.8 }); fx("Woosh Debris", at("ram") + 0.05, { gain: 0.45, speed: 0.9 }); el("rock3", at("ram") - 0.3, { gain: 0.4, len: 1.2, r: 0.4 });
+// the rich drink to the war: one clear glass. The gold falls into his hand
+el("glass1", at("rich") + 0.12, { gain: 0.62, len: 1.6, r: 0.8, echo: 0.3 }); el("glass4", at("rich") + 0.13, { gain: 0.34, len: 1.4, r: 0.8, pan: 0.3 }); el("coin4", at("money") - 0.06, { gain: 0.80, cue: 0.50, len: 1.1, a: 0.01, r: 0.25, pan: 0.15, echo: 0.2 }); el("coin2", at("money") + 0.1, { gain: 0.60, cue: 0.60, len: 0.95, a: 0.02, r: 0.25, pan: -0.25 });
+// behind their thick window the cruiser bursts: only the low part comes through
+boom(at("rich") + 0.10, 0.9, -0.3, 0.6); el("boom3", at("rich") + 0.12, { gain: 0.45, speed: 0.72, len: 1.6, r: 0.8, pan: -0.3 });
+// the hunted ship screams into the lens and blows up in our face
+const face = at("boom"); el("crash3", face + 0.10 - 1.36, { gain: 0.80, len: 2.2, r: 0.5, echo: 0.3 }); el("crash4", face + 0.06 - 1.22, { gain: 0.45, len: 1.9, r: 0.4, pan: 0.4 }); boom(face + 0.02, 1.3, 0, 0.5); el("boom3", face + 0.05, { gain: 0.6, speed: 0.6, len: out - face, r: 0.05 }); el("fire2", face + 0.35 - 0.6, { gain: 0.6, cue: 0.79, len: 1.0, a: 0.1, r: 0.05 });
+sample(M + "Cymbals/susp/susp_hit_softmall_roll2_cresc.wav", face - 2.2, { gain: 0.45, len: 2.2, r: 0.02 }); for (let k = 0; k < 8; k++) kettle(face - 2 * BEAT + (k * BEAT) / 4, 0.4 + k * 0.07, k);
+
+// back out of his eye: all of it is sucked away. Silence. The ears still ring. He mourns: only his heart, then one cello
+air(out, 1.5, 2600, 90, 0.13, 0.01, 1.4, dry);
+for (let i = 0, from = Math.floor(out * RATE); i < 1.6 * RATE; i++) { const x = i / RATE; put(room, from + i, Math.sin(T * 3150 * x) * 0.008 * Math.exp(-x * 1.3), 0.1); }
+// the last of the fire dies in his pupil, dull as if from another room
+el("fire3", out, { gain: 0.42, cue: 1.2, len: 1.0, a: 0.01, r: 0.9, dark: 620 }); heart(out + 0.62, 0.6); play("cello", out + 0.55, 1.4, 57, 0.15, { force: 0, a: 0.4, r: 0.7, pan: 0.15, far: 0.85 });
+// his ship hangs there dark and wakes up slowly: a low string and far voices swell under it, every lamp has its own hit, each one deeper. Then we are inside, he turns to us, the controls start
+const wake = (b) => out + b * BEAT, wEnd = at("split");
+/** a held note, bow after bow: every bow takes over from the one before without a gap */
+const held = (who, from, to, n, g, o) => { const L = 3.4, k = Math.max(1, Math.round((to - from) / L)), l = (to - from) / k; for (let i = 0; i < k; i++) play(who, from + i * l, l + 0.7, n, g, { force: 0.4, r: 0.75, far: 0.7, ...o, a: i ? 0.7 : 1.4 }); };
+held("bass", wake(1.5), wEnd, 26, 0.045, { force: 0.5, pan: 0.3, far: 0.6 }); held("cello", wake(3), wEnd, 38, 0.04, { pan: 0.2 }); held("cello", wake(9), wEnd, 45, 0.036, { pan: -0.2 });
+singers(wake(2.5), wake(14) - wake(2.5) + 0.4, [50, 57], 0.032, OH, 1.8, 0.9); singers(wake(14), wEnd - wake(14) + 0.1, [50, 57, 62], 0.040, OH, 1.2, 0.4);
+// he is alone with it: one cello, four slow notes that want to go home and never do. Under them his heart
+[[8.5, 4, 53], [12.2, 4, 57], [16, 3.4, 55], [19.2, 4.2, 52]].forEach(([b, l, n]) => play("cello", wake(b), l * BEAT + 0.35, n, 0.085, { force: 0.3, a: 0.45, r: 0.7, pan: 0.1, far: 0.75 })); for (const b of [8, 11, 15.5, 18.5, 22]) heart(wake(b), 0.34);
+/** one lamp: a relay as big as a door, a floor under it */
+const lamp = (t, g, pan, deep) => { fx("MECHLtch_Click Deep", t, { gain: 0.34 * g, speed: deep, pan, echo: 0.5 }); el("turret3", t, { gain: 0.10 * g, speed: 0.8 * deep, len: 0.5, r: 0.35, pan }); drum(t, 0.22 * g, 31 - 5 * g, 2); sample(D + "bdrum_muted_mp_1.wav", t, { gain: 0.26 * g, speed: 0.8, len: 0.9, r: 0.6, far: 0.5, dark: 320 }); };
+lamp(wake(WAKES.lamps), 0.65, -0.5, 0.95); lamp(wake(WAKES.slits), 0.75, 0.4, 0.85); lamp(wake(WAKES.guns), 0.90, -0.4, 0.70); lamp(wake(WAKES.engines), 1.15, 0.0, 0.55);
+big(wake(WAKES.engines), 0.26); el("fire2", wake(WAKES.engines) - 0.1, { gain: 0.24, cue: 0.69, len: 1.5, a: 0.12, r: 0.9, dark: 3500 }); el("power2", wake(WAKES.engines) - 0.1, { gain: 0.17, cue: 1.2, len: 1.6, a: 0.2, r: 0.9 }); fx("AEROJet_Blast Off", wake(WAKES.engines), { gain: 0.13, cue: 6.9, speed: 0.75, len: 1.7, a: 0.15, r: 1.1 });
+// inside: button after button from his side to him, then the rings close around his wrists
+for (let i = 0; i < 17; i++) { const t = wake(WAKES.panels) + 0.1 + i * 0.15 + ((i * 7) % 5) * 0.022; fx("MECHLtch_Click Deep", t, { gain: 0.09 + 0.004 * i, speed: 1.35 + (i % 4) * 0.12, len: 0.2, r: 0.12, pan: -0.7 + i * 0.03, echo: 0.3 }); if (i % 2) bell(t, 74 + ((i * 5) % 12), 0.010, 0.3, -0.5); }
+lamp(wake(WAKES.panels), 0.7, -0.5, 0.8); lamp(wake(WAKES.warm), 0.95, 0.45, 0.55); lamp(wake(WAKES.rings), 1.05, 0.1, 0.6); big(wake(WAKES.rings), 0.22); el("power2", wake(WAKES.rings) - 0.05, { gain: 0.24, cue: 1.2, len: 1.0, a: 0.04, r: 0.6 }); fx("ELECArc_ArcPowerUp", wake(WAKES.rings), { gain: 0.13, cue: 3.0, len: 0.8, a: 0.02, r: 0.5 });
+// the computer wakes while the ship flares up
+/** the computer comes alive: glass, and a fine spark that runs along the band */
 const alive = (t, g) => { bell(t, 81, 0.045 * g, 1.6, 0.3); bell(t + 0.11, 86, 0.035 * g, 1.6, 0.35); for (let i = 0; i < 14; i++) bell(t + 0.15 + i * 0.045, 93 + ((i * 5) % 12), 0.008 * g, 0.25, 0.5 - i * 0.07); };
-// his ship wakes up: a switch for every light, a hum that rises, the rings under his claws, the target is locked
-for (let i = 0; i < 9; i++) { const t = out + WAKE + i * 0.1875; claw(t, 0.16 + 0.02 * i, (i % 2 ? 1 : -1) * 0.5); bell(t, 74 + ((i * 5) % 12), 0.018, 0.5, i % 2 ? 0.4 : -0.4); }
-for (let i = 0, k = Math.floor((out + WAKE) * RATE), p = 0; i < 6 * RATE; i++) { const x = i / RATE; p += (T * (58 + 52 * Math.min(1, x / 1.6))) / RATE; put(room, k + i, (Math.sin(p) + 0.4 * Math.sin(p * 2) + 0.2 * Math.sin(p * 3.01)) * 0.028 * env(x, 6, 1.2, 0.6), 0); }
-for (const t of [0, 0.12]) bell(at("side") + LOCK + t, 88, 0.06, 0.5, -0.4); drum(at("side") + LOCK, 0.4, 55, 0.4); alive(at("ask") + 0.05, 0.7);
-// after his word the railguns flare up at once, and the music of the war is back
-const hit = at("strike") + FIST, bang = at("break") + SPLIT, name = at("title");
-drum(hit, 0.4, 33, 1.6); air(hit, 0.6, 6400, 3000, 0.2, 0.005, 0.5, dry);
-drum(DROP, 1.9, 31, 2.2); drum(DROP + 0.01, 1, 58, 0.9); air(DROP, 1.1, 7200, 1200, 0.4, 0.002, 1, dry); battle(DROP, name, 0.9, () => 1.05); techno(DROP, name, () => 1.15, () => 1); singers(DROP, name, () => 0.62); chord(at("gun"), at("fire") - at("gun"), [40, 47, 52], 0.5); chord(at("fire"), at("break") - at("fire"), [41, 46, 53], 0.8); chord(at("break"), SPLIT, [43, 50, 55], 0.9); chord(bang, 1.8, [38, 45, 50, 57], 0.95); chord(bang + 1.8, name - bang - 1.8, [41, 48, 53, 58], 0.9);
-// the railgun fills up, and it fires
-const load = at("gun"), shot = at("gun") + BLAST; whine(load, shot - load, (x) => power(x * FAST) * 0.72); CLAMPS.forEach((c, i) => drum(load + c / FAST, 0.5 + i * 0.06, 44 + i * 4, 0.25)); air(load, shot - load, 260, 6800, 0.45, shot - load - 0.06, 0.02, dry);
-drum(shot, 1, 46, 1.2); drum(shot + 0.02, 0.6, 78, 0.5); air(shot, 1.3, 5200, 800, 0.34, 0.002, 1.4, dry); claw(shot, 0.9, 0);
-drum(bang, 1.8, 27, 3.4); drum(bang + 0.03, 0.9, 48, 2); drum(bang + 0.12, 0.8, 36, 2.4); air(bang, 0.35, 7800, 2400, 0.6, 0.002, 0.33, dry); air(bang, 3.2, 1500, 90, 1.1, 0.004, 3, dry); air(bang + 0.05, 5, 420, 60, 0.9, 0.03, 4.6, wet); saw(bang, 2.6, 20, 1.4, 900, 0.004, 2.5, dry);
-for (let i = 0; i < 26; i++) claw(bang + 0.25 + (i / 26) ** 1.6 * 2.1, 0.28 * (1 - i / 34), rnd() * 0.9);
-// his name: the last hit. Then only the small voice
-drum(name, 1.8, 31, 3); drum(name + 0.01, 1, 58, 1.2); for (const [n, g] of [[26, 1.5], [38, 1.1], [45, 0.8], [50, 0.7], [57, 0.4]]) saw(name, 2.2, n, g, 1500, 0.01, 2); alive(name + 1.7, 0.7); drum(name + 4.4, 0.9, 30, 1);
-const silent = cuts.filter((c) => ["space", "world", "ship"].includes(c.name));
-finish({ name: "trailer.wav", cuts, talk, quiet: (t) => silent.some((c) => t >= c.start - 0.004 && t < c.end - 0.004), voicesOnly: process.argv[2] });
+alive(wake(WAKES.line), 0.9);
+// the splitscreen. Left: clamps lock, the rails fill with current, louder and higher. Right: he. Then he breathes out, and with his breath everything goes quiet
+const split = at("split"), full = split + FULL;
+air(split - 0.12, 0.35, 700, 3800, 0.10, 0.1, 0.2); [0.15, 0.62, 1.08, 1.5, 1.88, 2.22, 2.52].forEach((x, i) => { fx("MECHLtch_Click Deep", split + x, { gain: 0.24 + 0.02 * i, speed: 0.75 + i * 0.05, pan: -0.5, echo: 0.4 }); el("turret3", split + x, { gain: 0.07 + 0.01 * i, speed: 1.5 + i * 0.08, len: 0.3, r: 0.2, pan: -0.5 }); });
+el("charge2", split, { gain: 0.26, cue: 1.9, len: FULL + 0.25, a: 0.1, r: 0.45, pan: -0.35, echo: 0.3 }); el("charge3", full - 1.75, { gain: 0.50, cue: 4.34 - 1.75, len: 2.1, a: 0.3, r: 0.45, pan: -0.35, echo: 0.35 }); el("charge1", split, { gain: 0.22, cue: 1.6, len: FULL + 0.25, a: 0.4, r: 0.45, pan: -0.2 });
+fx("ELECArc_ArcPowerUp", split + 0.3, { gain: 0.10, cue: 2.2, len: 2.4, a: 0.5, r: 0.8, pan: -0.5 });
+el("breath2", split + BREATH, { gain: 0.33, cue: 1.05, len: 1.12, a: 0.12, r: 0.6, pan: 0.15 }); heart(split + 0.5, 0.5); heart(split + 1.6, 0.6); heart(split + 2.65, 0.8);
+// "Violence." in total calm. Only a thin whine of the full gun creeps up under its last half and is cut off by the shot
+el("charge3", DROP - 0.95, { gain: 0.16, cue: 4.34 - 0.95, len: 0.95, a: 0.7, r: 0.004, pan: -0.35 });
+
+// ---------- after his word: two rails of fire launch, the asteroid bursts, he flies along them into the light. 6 beats, the machine at its hardest ----------
+const bang = DROP + BURST * BEAT, name = at("title"), dt = (b) => DROP + b * BEAT;
+big(DROP, 1.1); crash(DROP, 1.0, 0.8); el("hit3", DROP, { gain: 0.9, len: 2.8, r: 1.0 }); fx("EffectiveTrailer_Booms_Vol2_011", DROP, { gain: 0.5, len: 2.6, r: 1.2 }); fx("DSGNBram____Cinematic Horn Braam_ Epic_ Cinematic_ Dark_ Instrument_ Huge-32", DROP, { gain: 0.40, cue: 6.9, len: 2.2, r: 0.7 });
+// the same piece of the machine that runs on under his name, so nothing breaks at the title
+const END = name + 8 * BEAT; machine("epic2-hot", DROP, END - DROP + 0.25, 37.5 - (name - DROP), 0.96, { r: 0.28 }); machine("tech2-top", DROP, name - DROP + 0.04, 37.5 - (name - DROP), 0.6, { r: 0.08 }); machine("tech1-top", dt(2), 3.8 * BEAT, 33.75, 0.35);
+[[26, 50, 57, 62], [26, 53, 58, 65], [26, 53, 57, 69]].forEach((c, i) => { const len = 2 * BEAT; chord(dt(i * 2), len + 0.06, c, 0.70, { a: 0.012, r: 0.15, force: 1 }); singers(dt(i * 2), len + 0.10, c.slice(1), 0.55); big(dt(i * 2), 0.7); });
+theme(DROP, [[62, 1], [69, 2], [70, 1], [72, 1], [74, 1]], 1.1, [["horn", 1, -0.25], ["trumpet", 0.5, -0.05], ["trombone", 0.7, 0.3, -12]]);
+/** the railgun: a crack like a whip, a beam that burns, a floor that shakes */
+const rail = (t, g, pan) => { el("laser3", t, { gain: 0.62 * g, speed: 0.72, len: 1.2, r: 0.6, pan, echo: 0.4 }); el("rail1", t, { gain: 0.50 * g, len: 2.2, r: 1.0, pan: -pan, echo: 0.3 }); el("laser1", t, { gain: 0.30 * g, speed: 0.6, len: 1.0, r: 0.5, pan }); el("turret2", t, { gain: 0.34 * g, speed: 0.75, len: 1.2, r: 0.8 }); el("hit2", t, { gain: 0.5 * g, len: 0.9, r: 0.5 }); };
+rail(DROP, 1.15, -0.3); rail(dt(1), 0.8, 0.45); rail(dt(1.48), 0.75, -0.45);
+// the rails burn on without a pause until he is in the light: fire that rushes past both ears
+for (let t = DROP, k = 0; t < dt(BURN) - 0.3; t += 1.1, k++) { const len = Math.min(1.5, dt(BURN) - t), o = { len, a: k ? 0.3 : 0.004, r: 0.35 }; el("beam3", t, { gain: 0.44, cue: 0.36, pan: k % 2 ? 0.45 : -0.45, echo: 0.25, ...o }); el("beam1", t, { gain: 0.34, cue: 0.45, speed: 0.92, pan: k % 2 ? -0.45 : 0.45, ...o }); }
+saw(DROP, BURN * BEAT, 55, 0.2, 1100, 0.01, 0.25); el("fire2", DROP - 0.05, { gain: 0.5, cue: 0.69, len: 1.0, a: 0.03, r: 0.5, pan: 0.3 });
+// it bursts: thunder that struck right beside the microphone, stone, fire
+boom(bang, 1.4, 0, 0.5); el("boom3", bang, { gain: 0.8, speed: 0.6, len: name - bang, r: 0.6 }); el("rock3", bang - 0.32, { gain: 0.7, len: 2.5, r: 0.6 }); fx("STORM_Texas", bang, { gain: 0.45, cue: 3.28, speed: 0.72, len: 2.2, r: 0.8, echo: 0.3 }); fx("EffectiveTrailer_Booms_Vol2_214", bang, { gain: 0.55, len: 2.2, r: 0.9 }); fx("Woosh Debris", bang + 0.1, { gain: 0.42, speed: 0.7 }); sample(M + "Gong/gong_hit_fff.wav", bang, { gain: 0.4, speed: 0.42, far: 0.6, len: 2.2, r: 0.8 });
+// he hits the throttle and shoots off along the rails, the fire closes around us
+flyby(dt(1), 1.7, 0.1, 0.9); flyby(dt(3.1), 0.9, -0.5, 1.1); el("fire3", dt(2.2), { gain: 0.75, cue: 0.99, len: 1.7, a: 0.3, r: 0.2, echo: 0.2 }); boom(dt(3), 0.6, -0.6, 0.7); boom(dt(3.75), 0.7, 0.6, 0.65); boom(dt(4.7), 1.0, 0, 0.55); fx("Woosh Debris", dt(2.7), { gain: 0.4, speed: 0.9, pan: 0.5 }); el("rock3", dt(4) - 0.32, { gain: 0.5, len: 1.2, r: 0.1 });
+// everything is pulled into one point, without a gap before his name
+fx("Transition Braam Slow", name - 2.0, { gain: 0.26, cue: 0.5, len: 2.03, r: 0.05 }); sample(M + "Cymbals/susp/susp_hit_softmall_roll2_cresc.wav", name - 2.27, { gain: 0.5, len: 2.30, r: 0.05 });
+// his name: the last hit, an open fifth. Then only the small voice
+fx("EffectiveTrailer_Booms_Vol2_011", name, { gain: 0.75, len: 5.4, r: 3 }); fx("DSGNBram____Cinematic Horn Braam_ Epic_ Cinematic_ Dark_ Instrument_ Huge-32", name, { gain: 0.30, cue: 6.9, speed: 0.89, len: 3.2, r: 2 }); big(name, 1.4); crash(name, 1.2, 0.7); sample(M + "Gong/gong_hit_ff.wav", name, { gain: 0.4, speed: 0.6, far: 0.7, len: 5, r: 3 }); drum(name, 1.4, 31, 3);
+chord(name, 2.8, [26, 50, 57, 62], 0.85, { a: 0.012, r: 2.0, force: 1 }); play("horn", name, 2.8, 69, 0.38, { force: 1, a: 0.02, r: 2.0, pan: -0.25 }); singers(name, 2.8, [50, 57, 62, 69], 0.5, AH, 0.1, 1.9);
+// the machine runs on under his name, two bars, then it breaks off and only the small voice is left
+machine("tech2-top", name - 0.04, 8 * BEAT + 0.29, 37.5 - 0.04, 0.42, { a: 0.08, r: 0.28 }); el("hit1", name + 8 * BEAT, { gain: 0.7, len: 3.5, r: 2 }); big(name + 8 * BEAT, 0.9);
+alive(name + 3.95, 0.7); // the end takes its time: one low string, far voices, his heart gets slower
+play("cello", name + 6.5, 3.2, 38, 0.2, { force: 0, a: 0.5, r: 1.6, far: 0.8 }); play("bass", name + 6.5, 3.2, 26, 0.2, { force: 0.2, a: 0.8, r: 1.6, far: 0.7 }); singers(name + 6.7, 2.9, [50, 57], 0.16, OH, 0.9, 1.6); heart(name + 7.0, 0.8); heart(name + 8.05, 0.7); heart(name + 9.25, 0.55);
+/** how loud the music is. It glides from one loudness to the next, over as many seconds as the last number says: a step would be a hiccup */
+const LEVELS = [[0, 2.7, 0], [at("close") + 0.5, 1.2, 0.5], [at("fleet"), 0.30, 0.05], [at("calm") + 0.3, 1.9, 0.5], [at("split"), 1.35, 0.9], [DROP, 0.42, 0.01], [at("title"), 0.48, 0.3]];
+const level = (t) => { let v = LEVELS[0][1]; for (const [x, to, slow] of LEVELS.slice(1)) { const q = slow ? Math.min(1, Math.max(0, (t - x) / slow + (slow < 0.06 ? 1 : 0.5))) : Number(t >= x); v = v * (to / v) ** (q * q * (3 - 2 * q)); } return v; };
+finish({ name: process.env.OUT ?? "trailer.wav", cuts, talk, voicesOnly: process.argv[2], limit: true, music: (t) => MUSIC * level(t) });

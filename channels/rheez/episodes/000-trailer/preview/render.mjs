@@ -32,7 +32,7 @@ const open = async () => {
   const broken = new Promise((_, no) => page.on("pageerror", (e) => { errors.push(e.message); no(e); })); broken.catch(() => {});
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await Promise.race([broken, page.waitForFunction(() => window.ready, null, { timeout: 40000 })]).catch(() => { throw new Error(errors.join("\n") || "page not ready"); });
-  return { clean: () => page.evaluate(() => { window.clean = true; }), at: async (t) => Buffer.from(await page.evaluate((x) => window.picture(x), t), "base64") };
+  return { clean: () => page.evaluate(() => { window.clean = true; }), close: () => page.close(), at: async (t) => { try { return Buffer.from(await page.evaluate((x) => window.picture(x), t), "base64"); } catch (e) { throw new Error(`second ${t}: ${e.message}`); } } };
 };
 try {
   if (job === "starts") { // name=second,…: clean first pictures for a video model, only what is between the bars. OUT=folder
@@ -43,11 +43,14 @@ try {
     for (const [i, t] of times.entries()) parts.push({ input: await sharp(await page.at(t)).resize(w, h).toBuffer(), left: (i % cols) * w, top: Math.floor(i / cols) * h });
     await sharp({ create: { width: cols * w, height: Math.ceil(times.length / cols) * h, channels: 3, background: "#222" } }).composite(parts).jpeg({ quality: 90 }).toFile(path.join(out, "stills.jpg"));
   } else {
-    const began = Date.now(), pages = await Promise.all(Array.from({ length: PAGES }, open)), rate = Number(process.env.RATE) || FPS, total = Math.round((Number(process.env.UNTIL) || seconds) * rate), file = process.env.FILE ?? path.join(out, `rheez-${which}.mp4`); // RATE: pictures a second, UNTIL: stop there
+    const began = Date.now(); let pages = await Promise.all(Array.from({ length: PAGES }, open)); const rate = Number(process.env.RATE) || FPS, total = Math.round((Number(process.env.UNTIL) || seconds) * rate), file = process.env.FILE ?? path.join(out, `rheez-${which}.mp4`); // RATE: pictures a second, UNTIL: stop there
     const ffmpeg = path.join(here, "../../../../../node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe");
-    const f = spawn(ffmpeg, ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(rate), "-i", "-", "-i", path.join(out, which === "preview" ? "sound.wav" : `${which}.wav`), "-c:v", "libx264", "-preset", "veryfast", "-crf", process.env.CRF ?? "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
+    const f = spawn(ffmpeg, ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(rate), "-i", "-", "-i", path.join(out, which === "preview" ? "sound.wav" : `${which}.wav`), "-c:v", "libx264", "-preset", "veryfast", "-crf", process.env.CRF ?? "21", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "320k", "-shortest", "-movflags", "+faststart", file], { stdio: ["pipe", "inherit", "inherit"] });
     const done = new Promise((ok, no) => f.on("close", (c) => (c ? no(new Error(`ffmpeg stopped with ${c}`)) : ok())));
-    for (let i = 0; i < total; i += PAGES) for (const b of await Promise.all(pages.map((p, k) => (i + k < total ? p.at((i + k) / rate) : null)))) if (b && !f.stdin.write(b)) await new Promise((d) => f.stdin.once("drain", d));
+    for (let i = Math.round((Number(process.env.SINCE) || 0) * rate); i < total; i += PAGES) { // SINCE: start there, to draw one scene again
+      if (i && i % 500 === 0) { await Promise.all(pages.map((p) => p.close())); pages = await Promise.all(Array.from({ length: PAGES }, open)); console.log(`${i} of ${total} pictures`); } // Chrome keeps every loaded picture until the page closes and then refuses new ones
+      for (const b of await Promise.all(pages.map((p, k) => (i + k < total ? p.at((i + k) / rate) : null)))) if (b && !f.stdin.write(b)) await new Promise((d) => f.stdin.once("drain", d));
+    }
     f.stdin.end(); await done;
     console.log({ pictures: total, seconds: total / rate, took: Math.round((Date.now() - began) / 1000) });
   }
