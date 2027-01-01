@@ -2,6 +2,8 @@
 
 ## 2027-01-01
 
+**Korrektur** [Release auf drei Plattformen](/multi-platform-release.md): Instagram lässt sich doch planen, in der Meta Business Suite; das KI-Label wird danach nachgetragen.
+
 **Änderung** [Film-Pipeline](/film-pipeline.md): Jury und blinder Richter sperren nicht mehr, dafür drei Fragen an die ersten zwei Sekunden und fremde Augen auf jede Sekunde; frühe Messungen urteilen milder.
 
 ## 2026-12-31

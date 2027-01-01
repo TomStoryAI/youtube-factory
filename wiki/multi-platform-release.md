@@ -41,8 +41,10 @@ alle 3 sources."
   `content/instagram/history.jsonl`, TikTok aus `content/tiktok/history.jsonl`.
 - **Später heißt: auf der Plattform planen, nie mit einem wartenden Programm auf dem Computer** (Mensch, 29.12.2026: „you can just
   schedule them in youtube"). YouTube: in `work/upload.json` `"visibility": "scheduled"` und `"publishAt"` mit Zeitzone, mindestens
-  30 Minuten voraus. TikTok: `npm run episode:tiktok -- <id> --at <ISO-Zeit>`, Minuten in Fünferschritten. Instagram im Browser kann
-  nicht planen, dort bleibt nur das Posten zur Zeit selbst.
+  30 Minuten voraus. TikTok: `npm run episode:tiktok -- <id> --at <ISO-Zeit>`, Minuten in Fünferschritten. Instagram: nicht auf
+  instagram.com, aber in der **Meta Business Suite** (`business.facebook.com/latest/reels_composer`, einmal „Weiter mit Instagram“ anmelden):
+  Video, Text, „Weiter“ bis „Teilen“, „Planen“, Datum und Uhrzeit, „Plan“; danach die Liste „Geplant“ neu laden. Ein **KI-Label gibt es dort
+  nicht**; es wird nach dem Erscheinen auf instagram.com über „…“ > „Bearbeiten“ nachgetragen. In der Bildunterschrift steht es von Anfang an.
 - **Keine Doppel-Uploads:** Die Tools verweigern erneute Uploads; `--force`
   nur auf ausdrückliche Anweisung.
 
