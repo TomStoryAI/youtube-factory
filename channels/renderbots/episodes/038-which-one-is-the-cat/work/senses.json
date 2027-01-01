@@ -1,9 +1,8 @@
 {
   "film": "7680cd7f8f59142f",
-  "owner": {
-    "look": "good",
-    "sound": "good",
-    "said": "Ich will, dass du das Rätselspiel mit der katze wo [der Hamster] das dreht mit 4 runden JETZT SOFORT AUF ALLEN PLATFORMEN RELEAST"
-  },
-  "rounds": []
+  "rounds": [],
+  "waived": {
+    "said": "Ich will, dass du das Rätselspiel mit der katze wo [der Hamster] das dreht mit 4 runden JETZT SOFORT AUF ALLEN PLATFORMEN RELEAST",
+    "at": "2027-01-01T08:45:13.155Z"
+  }
 }
