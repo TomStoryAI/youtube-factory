@@ -11,7 +11,8 @@
     "A first finished result within two seconds, with the bigger one already in the picture (review of all our films): the ball of wool falls past her to the lady",
     "Nothing in the finished film is bad enough to hold it back (Gemini, finished film); ChatGPT could not see it, picture limit",
     "Nobody notices that the tail slips out of her paw (Gemini on the finished file): new close-up of paw and tail at 12.8 to 13.5 s, and the gap stays against the sky",
-    "Pinned comment: Would you drop the statue for the kitten?"
+    "Pinned comment: Would you drop the statue for the kitten?",
+    "Arms stretch like rubber (Gemini, earlier version, then the owner): the free arm is half as long now and the body leans"
   ],
   "rejected": [
     "The danger that runs backwards from big to small (Gemini): crushed cats, and too close to 032",
@@ -23,12 +24,15 @@
     "Grainy fur (Gemini, finished film): it is the look of 032, our best film",
     "Arms stretch like rubber: wanted, she is a cartoon cat, and no arm crosses an ear any more",
     "A voice at 0 s: there is none, the whole sound is made by our own code",
-    "Hold the film: the reason changes with every look, and the independent check of every second says go"
+    "Hold the film: the reason changes with every look, and the independent check of every second says go",
+    "The cat never lets go and never jumps (Gemini on the third version): both are in the pictures between 14.2 and 14.8 s",
+    "No sound but music: steps, slam, slide and pigeon have their own sounds, kept soft on purpose",
+    "To be watched in the numbers: both rounds of Gemini call 3 to 8 s slow"
   ],
   "film": {
-    "at": "2027-01-01T14:56:42.244Z",
+    "at": "2027-01-01T17:02:51.640Z",
     "seen": [
-      "8d5e3a1d6a120ed4"
+      "180db72fd7f0c5d5"
     ]
   }
 }

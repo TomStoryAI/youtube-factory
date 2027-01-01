@@ -1,110 +1,57 @@
 {
-  "film": "8d5e3a1d6a120ed4",
+  "film": "180db72fd7f0c5d5",
   "rounds": [],
   "eyes": {
-    "at": "2027-01-01T14:56:41.552Z",
+    "at": "2027-01-01T17:02:50.481Z",
     "by": "independent visual check",
-    "seconds": 20.6,
+    "seconds": 21.9,
     "open": [
       {
-        "second": 0.42,
-        "what": "The ball of wool drops in front of the moon's horn instead of rolling over its tip (0.38 to 0.45 s)",
+        "second": 12.1,
+        "what": "Raised holding arm looks longer than the free arm and comes up behind the head (carried over)",
         "bad": 1
       },
       {
-        "second": 1.5,
-        "what": "The lady is cut off by the right edge while the wool lands (1.2 to 1.9 s)",
+        "second": 14.75,
+        "what": "Paw passes behind the lady's raised arm and crown, 14.70 to 14.78, only covered",
         "bad": 1
       },
       {
-        "second": 11.05,
-        "what": "Main question, strictly taken: the raised arms come up behind the head with no shoulder, and the inner edge of an ear covers a little of the arm at its foot. Clearest at 7.9 s on the left and 11.05 to 11.17 s on the right. The paws stay far above and nothing cuts through",
+        "second": 15.1,
+        "what": "Torch flame passes in front of the cat's foot, no cutting seen",
         "bad": 1
       },
       {
-        "second": 12.5,
-        "what": "Half closed eyelids stand out as round domes, with fur (12.35 to 12.7 s)",
+        "second": 15.9,
+        "what": "Whiskers cross the eyes when the cat looks up, 15.7 to 16.0, again about 20.3 to 20.7",
         "bad": 1
       },
       {
-        "second": 13.1,
-        "what": "A pink toe pad looks out at the top of the closed fist, and white hairs stick through the pink pads when the paw opens (12.9 to 13.5 s)",
+        "second": 16.8,
+        "what": "Cat's body without head and the held out arm stay at the top edge, 16.3 to 17.4, last orange rest until about 17.8",
         "bad": 1
       },
       {
-        "second": 13.1,
-        "what": "The kitten's whiskers show a fine comb pattern while the moon rises (12.9 to 13.4 s), only seen enlarged",
+        "second": 17.75,
+        "what": "Pigeon is cut a little by the right edge, 17.6 to 17.85; its wing tip touches a crown spike in the picture at about 17.85 (carried over)",
         "bad": 1
       },
       {
-        "second": 13.6,
-        "what": "Two fast camera moves close together, up at 12.55 to 12.8 s and down at 13.45 to 13.7 s, cat and lady are smeared for a moment; the moon stays in the picture, so the eye keeps its place",
-        "bad": 1
-      },
-      {
-        "second": 13.9,
-        "what": "When the kitten is small in the picture, the white chest under its lifted head can still look like an open mouth (5.5 s and 13.75 to 15.2 s); the close-up is fixed",
-        "bad": 1
-      },
-      {
-        "second": 14,
-        "what": "Small orange gap inside the lid ring of the eyes when she looks up (13.95 to 16.3 s and 19.4 to 19.6 s)",
-        "bad": 1
-      },
-      {
-        "second": 14,
-        "what": "Her own tail is cut by the left edge (12.5 to 12.6 s and 13.7 to 15.1 s)",
-        "bad": 1
-      },
-      {
-        "second": 14.35,
-        "what": "After letting go the paw swings up behind the lady's arm and torch (14.3 to 14.45 s); it is only covered, nothing cuts through",
-        "bad": 1
-      },
-      {
-        "second": 15.6,
-        "what": "After its swing the right arm stays raised and nearly still until it leaves the picture, a little like waving (15.3 to 16.5 s)",
-        "bad": 1
-      },
-      {
-        "second": 15.6,
-        "what": "One or two whiskers run across the lower part of the eyes (15.6 to 16.3 s and 19.3 to 19.5 s)",
-        "bad": 1
-      },
-      {
-        "second": 16.1,
-        "what": "The pigeon is about as big as a small house, so the city looks like a toy (15.9 to 19 s)",
-        "bad": 1
-      },
-      {
-        "second": 17.3,
-        "what": "Pink stain on the road beside the torch (16.8 to 18.5 s)",
-        "bad": 1
-      },
-      {
-        "second": 17.3,
-        "what": "Of the cat only two feet hang at the top edge for more than a second (16.8 to 18.2 s)",
+        "second": 20.5,
+        "what": "Wool ball is back on the moon without a reason",
         "bad": 1
       }
     ],
     "fixed": [
-      "The free arm no longer passes behind an ear, both swings (11.0 to 15.2 s)",
-      "The free arm no longer grows out of the cheek, the join at the body can be seen (12.3 to 15.2 s)",
-      "The thumb no longer jumps from behind the lady's arm to the front, the paw arrives in front of it (11.85 to 12.0 s)",
-      "The camera follows her look to the lady and back (11.05 to 12.45 s)",
-      "One paw catches the tail, the tail lies in the open paw and the toes close around it (14.6 to 14.8 s)",
-      "Tail of the kitten runs inside the fist and its end hangs out below",
-      "Wool lands near the middle with a clear ring of dust (1.5 to 1.8 s)",
-      "The lady falls at once after the paw lets go",
-      "First and last picture match",
-      "On its way to the lady the paw stays clearly in the picture at the left edge (11.6 to 11.85 s)",
-      "After the catch the free arm swings down and back up once, so it no longer looks frozen (14.7 to 15.3 s)",
-      "The arm leaves through the top edge, clear of head and ear (16.4 to 16.6 s); its way back to the tail is never in the picture, and both paws hold the tail again when they appear (19.4 s)",
-      "The slip can be read at phone size: tail slides up out of the fist, gap against the sky, toes shut on nothing, open paw reaches after it (12.8 to 13.5 s)",
-      "The reason for letting the lady go can be read: tail is gone, look at the lady, look at the moon, let go (13.7 to 14.2 s)",
-      "The catch is clean: tail lies in the open paw, toes close around it, its end hangs out below (14.65 to 14.85 s)",
-      "Close-up of the kitten: chin lies just above the paws, closed eyes and nose can be seen, it reads as a sleeping cat and no longer as an open mouth (12.5 to 13.6 s)",
-      "The head sinks and lifts again without a jump, hidden by the fast camera moves (about 12.35 to 12.65 s and 13.5 to 13.95 s); nothing cuts through"
+      "Free arm is about half as long and matches the other limbs",
+      "Elbow no longer flips, it stays on the lower side",
+      "Free arm swings slowly instead of standing still",
+      "No paw in or behind ear, cheek or head",
+      "Pigeon lands, base dips with dust, lady rises at once: the reason can be read",
+      "Pigeon keeps more distance from the lady's head",
+      "Seams at 14, 16 and 18 s: no jump in place, colour or light",
+      "Other 2-second seams: no jump seen",
+      "Last and first picture match by eye"
     ]
   }
 }

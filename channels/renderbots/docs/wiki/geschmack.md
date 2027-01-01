@@ -34,6 +34,7 @@ Seine Worte stehen in `content/taste.json`. Sein Geschmack ist kein Beweis für 
 
 - Dieselbe Katze in jeder Einstellung, aus unserem Modell. Kein Videomodell für sie.
 - **Auch am eigenen Körper:** In 042 verschwand die Pfote beim Landen im Ohr, „das is schlecht“. Arme und Pfoten deshalb gegen Ohren und Kopf messen, nicht nur gegen Dinge.
+- **Glieder behalten ihre natürliche Länge:** Der Arm zur Freiheitsstatue war „WEIRDLY LONG“. Wer etwas weit weg erreichen will, lehnt sich hin; gestreckt wird nichts.
 - **Etwas Berühmtes darf umfallen** (042: die Freiheitsstatue), als einzelner Höhepunkt mit Grund, nicht als Kettenreaktion.
 - Kein Körper sieht gequetscht aus, keine Pfote steckt in einem Ding. Jede Berührung aus der Nähe ansehen und messen.
 - Das erste Bild zeigt Einsatz und Bewegung. Nie unter 20 Sekunden.
