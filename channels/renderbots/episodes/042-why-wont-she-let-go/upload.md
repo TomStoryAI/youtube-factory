@@ -2,7 +2,7 @@
 
 YouTube: `work/upload.json`, sent with `npm run episode:release -- 042`. TikTok with `npm run episode:tiktok -- 042`.
 
-**Pinned comment (by hand):** So… who was holding who? 🌙
+**Pinned comment (by hand):** Would you drop the statue for the kitten? 🗽🐱
 
 ## TikTok
 

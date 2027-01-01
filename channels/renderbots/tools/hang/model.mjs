@@ -88,8 +88,10 @@ const GAP = 0.72;
 export const risen = (t) => {
   const u = clamp((t - T.rise) / (T.catch - T.rise));
   const w = clamp((t - T.catch - 0.1) / (SECONDS - T.catch - 0.1));
-  // It pulls away with her: slow, fast, and at the height of the first picture it stands still.
-  return GAP * (1.6 * u ** 1.6 - 0.6 * u ** 3) + (HIGH - STAND - GAP) * (w * w * (3 - 2 * w));
+  // Slow while the tail slips through her paw, then quickly away; later with her, and at the height of the first picture it stands still.
+  return (
+    GAP * (0.88 * smooth(0.12, 0.75, u) + 0.12 * u) + (HIGH - STAND - GAP) * (w * w * (3 - 2 * w))
+  );
 };
 /** How deep she goes before she jumps: 0 stands, 1 knees up to her belly. */
 export const crouch = (t) =>
@@ -153,9 +155,9 @@ const between = (t, list) => {
 export const arms = (t) => [
   between(t, [
     [0, 'hold'],
-    [T.seen, 'hold'],
-    [T.seen + 0.16, 'opens'],
-    [T.seen + 0.7, 'reach'],
+    [T.seen + 0.2, 'hold'],
+    [T.seen + 0.32, 'opens'],
+    [T.seen + 0.8, 'reach'],
     [T.drops + 0.06, 'reach'],
     [T.drops + 0.3, 'empty'],
     [T.catch - 0.2, 'empty'],
@@ -184,13 +186,10 @@ export const arms = (t) => [
 const spread = (t) => [
   // Her hold gets weak, a little first; when the end is through, the paw is empty.
   0.16 * smooth(T.rise - 0.15, T.rise, t) * (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)) +
+    // It shuts on nothing, and only then it opens wide.
     0.84 *
-      smooth(T.seen + 0.02, T.seen + 0.16, t) *
-      // It shuts on nothing.
-      (1 -
-        0.9 *
-          smooth(T.seen + 0.56, T.seen + 0.66, t) *
-          (1 - smooth(T.seen + 0.74, T.seen + 0.86, t))) *
+      (0.3 * smooth(T.seen - 0.12, T.seen, t) * (1 - smooth(T.seen + 0.04, T.seen + 0.12, t)) +
+        smooth(T.seen + 0.2, T.seen + 0.34, t)) *
       (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
   smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.bird + 0.75, T.bird + 0.9, t)) +
     0.3 * smooth(T.catch, T.catch + 0.14, t) * (1 - smooth(T.catch + 0.3, T.catch + 0.7, t)),
@@ -334,7 +333,9 @@ const SHOTS = {
   feet: { S: 0.6, from: [0.15, -0.45, 3.35], look: [0.44, -0.66, 0.2], open: 0.006, fov: 55 },
   tips: { S: 0.42, from: [0.79, -0.5, 2.5], look: [0.95, -0.78, 0.5], open: 0.007, fov: 44 },
   slips: { S: 0.5, from: [0.15, -0.14, 2.85], look: [0.41, -0.25, 0.1], open: 0.006, fov: 56 },
-  misses: { S: 0.44, from: [0.3, 0.22, 2.4], look: [0.4, -0.06, 0], open: 0.007, fov: 62 },
+  // From below, with the sky behind the end of the tail.
+  gone: { S: 0.14, from: [-0.1, -0.2, 1.1], look: [0.02, 0.19, 0], open: 0.01, fov: 39 },
+  misses: { S: 0.44, from: [0.3, -0.5, 2.5], look: [0.38, -0.06, 0], open: 0.007, fov: 60 },
   lies: { S: 0.55, from: [0.25, -0.75, 3.3], look: [0.33, -0.75, 0.2], open: 0.006, fov: 57 },
   bird: { S: 0.35, from: [0.05, -1.15, 2.3], look: [0.28, -1.36, 0.4], open: 0.007, fov: 50 },
 };
@@ -350,7 +351,8 @@ const CUTS = [
   [T.land - 0.85, 1.25, 'feet'],
   [T.open + 0.05, 0.5, 'tips'],
   [T.rise + 0.5, 0.75, 'slips'],
-  [T.seen + 0.35, 0.6, 'misses'],
+  [T.seen - 0.08, 0.5, 'gone'],
+  [T.seen + 0.8, 0.4, 'misses'],
   [T.drops + 0.5, 0.55, 'slips'],
   [T.thump + 0.05, 0.7, 'lies'],
   [T.bird + 0.2, 1, 'bird'],
@@ -446,7 +448,7 @@ export function state(time) {
     [T.seen + 0.62, -0.62],
     [T.seen + 0.76, -0.08],
     [T.drops - 0.08, -0.08],
-    [T.drops + 0.1, -0.5],
+    [T.drops + 0.1, -0.34],
     // Seen from so far below, a head bent right back looks squashed, and her whiskers cross her eyes.
     [T.catch, -0.16],
     [T.off, -0.1],

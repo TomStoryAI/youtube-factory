@@ -169,14 +169,25 @@ export function compose(purr, style = 'dream') {
     put(S.note(m, 1.8), T.held + 0.02 + 0.06 * i, 0.25, 0.3 - 0.1 * i, 0.5),
   );
   // 8. And the moon goes up by itself: step by step, a question without an answer.
-  all([60, 62, 64, 67, 69, 70, 72, 74, 76], (m, i) =>
+  all([60, 62, 64, 67, 69], (m, i) =>
     put(S.note(m), T.rise + 0.16 + 0.18 * i, 0.2 + 0.01 * i, 0, 0.5),
   );
+  all([70, 72, 74, 76], (m, i) =>
+    put(S.note(m), T.seen + 0.52 + 0.17 * i, 0.25 + 0.01 * i, 0, 0.5),
+  );
+  // The end of the tail goes through her paw, and the harp says oh.
+  const through = air(
+    0.42,
+    (u) => 0.05 + 0.05 * u,
+    (u) => Math.sin(Math.PI * Math.min(1, u)) ** 1.3,
+  );
+  put(through, T.seen - 0.3, 1.1, -0.1, 0.25);
+  all([72, 67], (m, i) => put(S.note(m, 1.5), T.seen + 0.12 + 0.17 * i, 0.27, -0.1, 0.5));
   put(S.deep(36, 1.4), T.seen, 0.34, 0, 0.3);
-  put(popp(74, 0.05), T.seen + 0.04, 0.16, -0.15, 0.3);
+  put(popp(74, 0.05), T.seen + 0.06, 0.16, -0.15, 0.3);
+  // Her paw opens, and there is nothing in it.
+  put(popp(67, 0.06), T.seen + 0.3, 0.16, -0.15, 0.3);
   // One look to the side: her or the moon?
-  // Her paw shuts on nothing.
-  put(popp(67, 0.06), T.seen + 0.62, 0.16, -0.15, 0.3);
   put(S.deep(43, 0.9), T.seen + 0.68, 0.3, 0.3, 0.3);
   put(S.deep(48, 0.9), T.drops, 0.3, -0.1, 0.3);
   // She jumps, and has it.

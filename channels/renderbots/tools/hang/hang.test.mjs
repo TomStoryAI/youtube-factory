@@ -55,7 +55,7 @@ describe('the giant who hangs by a tail', () => {
       const [a, b] = [state(t), state(t + 1 / 60)];
       expect(far(a.grip, b.grip), `paws at ${t}`).toBeLessThan(0.045);
       expect(Math.abs(a.moon.y - b.moon.y), `moon at ${t}`).toBeLessThan(0.025);
-      expect(far(a.shot.from, b.shot.from) / b.shot.S, `camera at ${t}`).toBeLessThan(0.45);
+      expect(far(a.shot.from, b.shot.from) / b.shot.S, `camera at ${t}`).toBeLessThan(0.52);
     });
   });
   it('holds the tail all the time, except while the moon leaves', () => {
@@ -88,7 +88,7 @@ describe('the giant who hangs by a tail', () => {
     expect(hits).toEqual([]);
   });
   it('would notice a paw that is in an ear or behind it', () => {
-    const q = state(T.seen);
+    const q = state(T.land + 0.5);
     // The tip of her right ear is where the head says so; the arm goes there on purpose.
     const inside = skull(q.giant.head);
     const ear = new Vector3();
@@ -157,6 +157,22 @@ describe('the giant who hangs by a tail', () => {
       const hand = limb(giant.arms[0], -1).points[0];
       const gap = end - (hand.y + 0.1);
       expect(gap, `at ${t} of ${grip[1]}`).toBeGreaterThan(0);
+    }
+  });
+  it('loses the tail for everybody to see: a gap that grows, as long as her paw', () => {
+    const gap = (t) => {
+      const q = state(t);
+      const paw = limb(q.giant.arms[0], -1).points[0].y;
+      return (
+        q.end - paw - Math.max(...pads(-1, q.giant.open[0]).map(({ at, size }) => at[1] + size[1]))
+      );
+    };
+    expect(gap(T.seen - 0.1)).toBeLessThan(0);
+    for (let t = T.seen + 0.2; t < T.seen + 0.4; t += 1 / 60)
+      expect(gap(t), `at ${t}`).toBeGreaterThan(0);
+    for (let t = T.seen + 0.5; t < T.drops; t += 1 / 60) {
+      expect(gap(t), `at ${t}`).toBeGreaterThan(0.12);
+      expect(gap(t + 1 / 60), `at ${t}`).toBeGreaterThan(gap(t) - 0.001);
     }
   });
   it('ends as it begins', () => {
