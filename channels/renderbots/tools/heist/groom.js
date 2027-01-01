@@ -56,7 +56,7 @@ export function groom(all, skull, eyes, lids = []) {
           .replace('#include <common>', '#include <common>\nuniform float puff;')
           .replace(
             '#include <begin_vertex>',
-            `#include <begin_vertex>${CHEEKS}\ntransformed += normal * .0085 * full;`,
+            `#include <begin_vertex>${CHEEKS}\ntransformed += normal * .015 * full;`,
           );
       };
       skin.material.customProgramCacheKey = () => 'cheeks';
@@ -97,7 +97,7 @@ export function groom(all, skull, eyes, lids = []) {
         vTrim = position.z < 0. ? 1. : min(min(${free.join(', ')}), smoothstep(gape * .85, gape * 1.25 + .001, lips));
         // No hair across the nose either.
         if (position.z > 0.) vTrim = min(vTrim, smoothstep(.95, 1.7, length((position.xy - vec2(0., -.0045)) / vec2(.0036, .0025))));${CHEEKS}
-        vec3 transformed = normal * .0085 * full +`,
+        vec3 transformed = normal * .015 * full +`,
       );
       swap('vertexShader', '* hairs * vShell;', '* hairs * vTrim * vShell;');
       swap('fragmentShader', '#include <common>', '#include <common>\nvarying float vTrim;');

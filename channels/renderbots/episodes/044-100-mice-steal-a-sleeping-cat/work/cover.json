@@ -1,5 +1,5 @@
 {
-  "from": "clean:heist:12.8",
+  "from": "clean:heist:12.5",
   "crop": [
     0,
     0,

@@ -75,13 +75,11 @@ export const MICE = (() => {
 })();
 
 /** When each scene begins. */
-export const T = { door: 0, cow: 2.2, road: 4.0, fork: 6.5, stall: 11.3, pat: 17.55, again: 19.2 };
+export const T = { door: 0, cow: 1.9, road: 3.7, fork: 6.2, stall: 11.0, pat: 17.55, again: 19.2 };
 export const SECONDS = 21.2;
-/** The opening: they run, one eye opens, everybody freezes, it shuts, they go on tiptoe. */
+/** The opening: they run, one eye opens, everybody freezes. It is still open at the cut. */
 export const PEEK = 0.28;
 export const FREEZE = 0.44;
-export const SHUT = 1.92;
-export const GO = 2.04;
 /** From here on the one in front lies on his back: the first result, before the second second is over. */
 export const LIES = 0.98;
 export const SPEED = 2.6;
@@ -89,25 +87,25 @@ export const SPEED = 2.6;
 export const AMAZED = { sees: 0.62, gapes: 0.82, drops: 1.0, lands: 1.45 };
 /** The fork: her tail comes up, taps twice, points at the board and stays there; then everybody turns. */
 export const FORK = {
-  veer: 6.5,
-  up: 7.65,
-  tap: [8.2, 8.52],
-  stop: 8.25,
-  point: 8.8,
-  turn: 10.0,
-  off: 10.1,
+  veer: 6.2,
+  up: 7.35,
+  tap: [7.9, 8.22],
+  stop: 7.95,
+  point: 8.5,
+  turn: 9.7,
+  off: 9.8,
 };
 /** The stall: they stand, both eyes open, the tail fetches a fish. Her mouth opens, in it goes, full cheeks, one gulp, out come the bones; after the wink the tail throws them away. */
 export const STALL = {
-  stop: 12.0,
-  awake: 12.3,
-  up: 12.95,
-  dip: 13.6,
-  take: 14.2,
-  open: 14.72,
-  mouth: 15.0,
-  shut: 15.24,
-  gulp: 15.68,
+  stop: 11.7,
+  awake: 12.0,
+  up: 12.65,
+  dip: 13.3,
+  take: 13.9,
+  open: 14.42,
+  mouth: 14.7,
+  shut: 14.94,
+  gulp: 15.52,
   gone: 15.95,
   wink: 16.5,
   toss: 17.15,
@@ -141,9 +139,7 @@ START.again = [
 ];
 const speed = (t) => {
   if (t < T.cow) {
-    if (t < FREEZE) return SPEED;
-    if (t < GO) return 1.55 * Math.exp(-(t - FREEZE) * 22);
-    return 1.5 * smooth(GO, GO + 0.25, t);
+    return t < FREEZE ? SPEED : 1.55 * Math.exp(-(t - FREEZE) * 22);
   }
   if (t < T.road) return 1.5;
   if (t < T.fork) return 1.35;
@@ -211,6 +207,8 @@ export const TAIL = {
   lift: [...ROOT, [-0.66, 0.3, 0.14], [-0.84, 0.78, 0.36], [-1.08, 1.02, 0.56]],
   mouth: [...ROOT, [-0.65, 0.26, 0.26], [-0.88, 0.42, 0.7], [-0.4, 0.425, 1.09]],
   deep: [...ROOT, [-0.65, 0.26, 0.26], [-0.72, 0.4, 0.78], [-0.155, 0.4, 0.855]],
+  // Out of the way, so that the full cheeks are seen.
+  away: [...ROOT, [-0.65, 0.26, 0.26], [-0.98, 0.42, 0.5], [-1.0, 0.5, 0.88]],
   fling: [...ROOT, [-0.64, 0.26, 0.16], [-0.9, 0.72, 0.3], [-1.2, 0.95, 0.42]],
   side: [...ROOT, [-0.68, 0.28, 0.24], [-0.94, 0.56, 0.6], [-0.74, 0.62, 1.06]],
   show: [...ROOT, [-0.64, 0.26, 0.16], [-0.94, 0.78, 0.4], [-0.68, 1.04, 0.66]],
@@ -253,6 +251,8 @@ function tail(t) {
       [STALL.take, 'lift', 0.35],
       [STALL.take + 0.32, 'mouth', 0.4],
       [STALL.mouth, 'deep', 0.26],
+      [STALL.shut + 0.02, 'away', 0.18],
+      [STALL.gone - 0.26, 'deep', 0.2],
       [STALL.gone, 'mouth', 0.2],
       [STALL.gone + 0.17, 'side', 0.2],
       [STALL.gone + 0.3, 'show', 0.3],
@@ -276,8 +276,7 @@ function tail(t) {
 function lids(t) {
   // Half open first; when he lies there, she looks closer.
   const gap = 0.7 * smooth(PEEK, PEEK + 0.14, t) + 0.2 * smooth(LIES + 0.2, LIES + 0.34, t);
-  const peek = 1 - gap * (1 - smooth(SHUT, SHUT + 0.16, t));
-  if (t < T.cow) return [1, peek];
+  if (t < T.cow) return [1, 1 - gap];
   if (t < T.stall || t >= T.again) return [1, 1];
   const open = smooth(STALL.awake, STALL.awake + 0.16, t);
   const enjoy =
@@ -293,7 +292,7 @@ function lids(t) {
 }
 /** 1 while nobody dares to breathe. */
 function fright(t) {
-  if (t < T.cow) return smooth(PEEK + 0.06, FREEZE, t) * (1 - 0.35 * smooth(GO, GO + 0.3, t));
+  if (t < T.cow) return smooth(PEEK + 0.06, FREEZE, t);
   if (t < T.fork) return 0.15;
   if (t < T.stall)
     return (
@@ -311,8 +310,7 @@ function fright(t) {
 /** What the mice look at, in the measure of the troop: null is straight ahead. k: how much. */
 function gaze(t, tip) {
   const her = [0, 0.75, 0.6];
-  if (t < T.cow)
-    return [her, smooth(PEEK + 0.06, FREEZE, t) * (1 - 0.6 * smooth(GO + 0.1, GO + 0.4, t))];
+  if (t < T.cow) return [her, smooth(PEEK + 0.06, FREEZE, t)];
   if (t < T.road) return [[3.5, 3, 1.5], smooth(T.cow + 0.35, T.cow + 0.6, t)];
   if (t < T.fork) return [[0.9, 0.5, 3], 0.4];
   if (t < T.stall)
@@ -326,7 +324,12 @@ function gaze(t, tip) {
 }
 /** The fish hangs on the tip of her tail. turn: 0 hangs down, 1 nose to her mouth; bare: only the bones are left. Measure of her body. */
 function fish(t, tip) {
-  if (t < STALL.take || t >= T.pat) return null;
+  if (t < T.stall || t >= T.pat) return null;
+  // It lies in the crate from the first picture on, and the crate stands while they still run.
+  if (t < STALL.take) {
+    const [x, y, z] = tail(STALL.take).at(-1);
+    return { at: [x, y - 0.045, z + way(STALL.take)[1] - way(t)[1]], turn: 0, spin: 0 };
+  }
   const turn =
     smooth(STALL.take + 0.26, STALL.take + 0.7, t) *
     (1 - smooth(STALL.gone + 0.2, STALL.gone + 0.5, t));
@@ -413,9 +416,13 @@ function shot(t, x, z) {
     };
   }
   if (t < T.pat) {
-    const back = smooth(13.05, 13.9, t) * (1 - 0.6 * smooth(14.4, 15.0, t));
+    const back =
+      smooth(STALL.up + 0.1, STALL.up + 0.95, t) *
+      (1 - 0.6 * smooth(STALL.take + 0.2, STALL.take + 0.8, t));
     // While the tail is at the crate the picture is wider, so that both her ears stay inside.
-    const wide = smooth(13.05, 13.9, t) * (1 - smooth(14.4, 15.0, t));
+    const wide =
+      smooth(STALL.up + 0.1, STALL.up + 0.95, t) *
+      (1 - smooth(STALL.take + 0.2, STALL.take + 0.8, t));
     const close = smooth(STALL.stop, STALL.awake + 0.25, t);
     return {
       from: [
@@ -453,10 +460,10 @@ export function state(time) {
   const tip = line.at(-1).map((a, i) => a * 0.92 + (i === 1 ? CARRIED : 0));
   const [target, how] = gaze(t, tip);
   // The one in front trips, and that wakes her. He cannot stop either: he slides on, over his nose, and plays dead.
-  const slip = t < T.cow ? smooth(FREEZE, FREEZE + 0.16, t) * (1 - smooth(GO, T.cow, t)) : 0;
+  const slip = t < T.cow ? smooth(FREEZE, FREEZE + 0.16, t) : 0;
   const flat =
     t < T.cow
-      ? smooth(LIES - 0.26, LIES, t) * (1 - smooth(GO, T.cow - 0.02, t)) +
+      ? smooth(LIES - 0.26, LIES, t) +
         (t > LIES ? 0.05 * Math.sin((t - LIES) * 26) * Math.exp(-(t - LIES) * 9) : 0)
       : 0;
   const teeter =
@@ -492,7 +499,7 @@ export function state(time) {
     jolt,
     sweat:
       t < T.cow
-        ? smooth(FREEZE, FREEZE + 0.1, t) * (1 - smooth(GO + 0.2, GO + 0.5, t))
+        ? smooth(FREEZE, FREEZE + 0.1, t)
         : t > T.stall && t < T.pat
           ? smooth(STALL.awake + 0.1, STALL.awake + 0.25, t) *
             (1 - smooth(STALL.gone, STALL.gone + 0.3, t))
@@ -501,6 +508,8 @@ export function state(time) {
       // On the crossing towards the camera: from behind, her far ear is only a spike.
       t >= T.road && t < T.fork ? -0.5 : -0.1,
       0.02 +
+        // Slowly she bends over the one who plays dead.
+        (t < T.cow ? 0.12 * smooth(LIES + 0.15, T.cow + 0.1, t) : 0) +
         0.07 *
           smooth(STALL.awake, STALL.awake + 0.25, t) *
           (1 - smooth(PAT.shut, PAT.shut + 0.3, t)),

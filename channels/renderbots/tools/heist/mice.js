@@ -183,11 +183,17 @@ export function crowd(many) {
       // Who tips over his nose stands on his front feet.
       // Neither his front feet nor his nose go into the stone.
       const high = Math.max(0.47 * Math.sin(tip), 1.12 * Math.sin(tip) - 0.3 * Math.cos(tip), 0);
-      // He rolls around his middle, onto his back with his feet up.
-      const roll = 2.5 * flat;
-      const lift = 0.41 * (1 - Math.cos(roll)) + 0.13 * Math.sin(Math.min(roll, Math.PI / 2));
-      o.position.set(x + shake + scale * 0.41 * Math.sin(roll), y + scale * (high + lift), z);
-      o.rotation.set(tip, turn, roll, 'YXZ');
+      // He rolls around his middle and lies across on his back: belly and feet up, ears folded.
+      const roll = 2.75 * flat;
+      const across = turn - 0.95 * flat;
+      const lift = 0.41 * (1 - Math.cos(roll)) + 0.14 * Math.sin(roll);
+      const side = scale * 0.41 * Math.sin(roll);
+      o.position.set(
+        x + shake + side * Math.cos(across),
+        y + scale * (high + lift),
+        z - side * Math.sin(across),
+      );
+      o.rotation.set(tip, across, roll, 'YXZ');
       o.scale.setScalar(scale);
       o.updateMatrix();
       const hop = run * 0.03 * Math.sin(2 * w);
@@ -246,7 +252,7 @@ export function crowd(many) {
           foot,
           4 * i + n,
           fx,
-          0.055 + run * 0.17 * Math.max(0, Math.sin(a)),
+          0.055 + 0.055 * flat + run * 0.17 * Math.max(0, Math.sin(a)),
           fz + run * 0.26 * Math.cos(a) + 0.05,
           run * 0.6 * Math.max(0, Math.sin(a)),
         );

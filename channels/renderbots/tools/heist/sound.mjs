@@ -4,21 +4,7 @@
  */
 import { PLAYED, play, strings } from '../kit/real.mjs';
 import { air, all, desk, flump, midi, pad, popp, shape, VOICES } from '../kit/voices.mjs';
-import {
-  AMAZED,
-  FORK,
-  FREEZE,
-  GO,
-  hash,
-  LIES,
-  PAT,
-  PEEK,
-  SECONDS,
-  SHUT,
-  STALL,
-  T,
-  way,
-} from './model.mjs';
+import { AMAZED, FORK, FREEZE, hash, LIES, PAT, PEEK, SECONDS, STALL, T, way } from './model.mjs';
 
 /** A small horn behind a closed window: a few low partials, soft at both ends. */
 const horn = (notes, seconds) =>
@@ -157,8 +143,6 @@ export function compose(purr, style = 'funny') {
       -0.3,
       0.2,
     );
-  put(S.long(50, 1.4), SHUT + 0.02, 0.28, 0, 0.45);
-  sneak(GO, T.cow, SNEAK.slice(8), { loud: 0.26 });
   // 2. The cow chews, and then she does not.
   sneak(T.cow, T.road, COW, { root: 53 });
   put(S.bed([57, 60, 65], T.road - T.cow), T.cow, S.bedGain, 0, 0.5);

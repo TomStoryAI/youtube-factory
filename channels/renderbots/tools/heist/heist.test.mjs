@@ -4,7 +4,6 @@ import {
   CRATE,
   FORK,
   FREEZE,
-  GO,
   GUARD,
   HERO,
   MICE,
@@ -47,14 +46,27 @@ describe('a hundred mice and a cat', () => {
     });
   });
   it('stands still when they freeze, when she taps and at the stall', () => {
-    for (const t of [FREEZE + 0.3, GO - 0.1, FORK.point + 0.2, STALL.awake, STALL.gone, PAT.tap[1]])
+    for (const t of [
+      FREEZE + 0.3,
+      T.cow - 0.1,
+      FORK.point + 0.2,
+      STALL.awake,
+      STALL.gone,
+      PAT.tap[1],
+    ])
       expect(state(t).speed).toBeLessThan(0.01);
   });
   it('has its first result within 1.9 s, and the next danger still looks at him', () => {
     expect(state(0.4).lids[1]).toBeLessThan(0.65);
     expect(state(1).hero.flat).toBeGreaterThan(0.9);
-    expect(state(1.9).hero.flat).toBeGreaterThan(0.9);
-    expect(state(1.9).lids[1]).toBeLessThan(0.3);
+    expect(state(T.cow - 0.01).hero.flat).toBeGreaterThan(0.9);
+    expect(state(T.cow - 0.01).lids[1]).toBeLessThan(0.3);
+    expect(T.cow).toBeLessThanOrEqual(1.9);
+  });
+  it('has the fish in the crate before the tail takes it', () => {
+    const [a, b] = [state(STALL.take - 0.001), state(STALL.take)].map((s) => s.fish.at);
+    expect(Math.hypot(...a.map((x, i) => x - b[i]))).toBeLessThan(0.01);
+    expect(state(T.stall).fish).not.toBeNull();
   });
   it('keeps her eyes shut while she steers, and both open at the stall', () => {
     every(0.05, (t) => {

@@ -381,6 +381,7 @@ groom(
   shells.map((o) => o.children[0].children[1]),
 );
 const noseGap = seatNose(face, skull);
+const whiskers = face.children.filter((o) => o.isMesh && o.geometry.type === 'TubeGeometry');
 // From above, a flat ear is a spike.
 for (const o of face.children)
   if (o.isGroup && o.children[0]?.geometry?.type === 'ConeGeometry') o.scale.z = 1.7;
@@ -450,10 +451,15 @@ function place(t) {
     ],
     breath: Math.sin((t / SECONDS) * Math.PI * 2 * 9),
   });
+  stage.updateWorldMatrix(true, true);
+  const eyes = turn(s.shot.from);
   s.lids.forEach((lid, i) => {
     const [l, line] = shells[i].children;
     l.rotation.x = -1.78 + 2.41 * lid;
-    line.visible = lid > 0.9;
+    // From the side, the far one would stick out past her face.
+    const eye = shells[i].getWorldPosition(v());
+    const out = eye.clone().sub(face.getWorldPosition(v())).normalize();
+    line.visible = lid > 0.9 && out.dot(eyes.clone().sub(eye).normalize()) > 0.15;
     // The line of the lashes stays on top of the fur.
     line.scale.y = 1.24 / (1 - 0.4 * lid * lid);
     // A shut eye lies flat in the fur; each one for itself, because she opens them one by one.
@@ -462,6 +468,8 @@ function place(t) {
   });
   FACE.gape.value = s.gape;
   FACE.puff.value = s.puff;
+  // Full cheeks push the whiskers forward.
+  for (const o of whiskers) o.position.z = 0.014 * s.puff;
   FACE.shut.value.set(...s.lids);
   mouth.visible = s.gape > 0.02;
   mouth.scale.set(0.55 + 0.45 * s.gape, Math.max(0.01, s.gape), 1);
@@ -519,8 +527,12 @@ function place(t) {
       see: [
         eyes[0] + 0.28 * (1 - s.see) * Math.sin(t * 7 + m.i * 2.1) * run,
         eyes[1] + 0.1 * (1 - s.see),
-      ].map((a) => a * (1 - (hero?.flat ?? 0))),
-      ears: m.flat ? 1 : hero ? Math.max(0.35 * fear, 0.9 * hero.patted) : 0.35 * fear,
+      ].map((a, k) => lerp(a, [-0.6, 0][k], clamp(hero?.flat ?? 0))),
+      ears: m.flat
+        ? 1
+        : hero
+          ? Math.max(0.35 * fear, 0.9 * hero.patted, 0.5 * hero.flat)
+          : 0.35 * fear,
       shake: fear * 0.0016 * Math.sin((t + 0.02 * hash(m.i, 11)) * 95 + m.i * 2),
       tip: hero ? hero.teeter : 0,
       flat: hero ? hero.flat : 0,
@@ -576,7 +588,7 @@ function place(t) {
     (d < 0 ? 0 : 1.05 * Math.exp(-3.4 * d) * Math.cos(5.2 * d) * (1 - smooth(1.5, 1.95, d)));
   const r = t - T.road;
   guard.pose({
-    hand: [-0.36, 0.74 + 0.03 * Math.sin(r * 9), 0.52],
+    hand: [-0.6, 0.76 + 0.03 * Math.sin(r * 9), 0.34],
     turn: [0.25 * Math.sin(r * 2.4), 0.05],
     shut: smooth(1.35, 1.42, r) * (1 - smooth(1.5, 1.57, r)),
   });
