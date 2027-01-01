@@ -1,6 +1,6 @@
 /**
- * Where the arms of the giant are, and where her head and her ears are. Arms go round the outside of the head, never behind an ear,
- * so a paw can leave and come back without passing one. In her own measure: the paws hold on at the origin, she looks along +z.
+ * Where the arms of the giant are, and where her head and her ears are. Arms go up behind the head; a paw is always high over
+ * the ears or far outside of them. In her own measure: the paws hold on at the origin, she looks along +z.
  */
 import * as THREE from 'three';
 import { DROP } from './model.mjs';
@@ -9,106 +9,77 @@ const v = (x, y, z) => new THREE.Vector3(x, y, z);
 export const NECK = [0, -0.5 - DROP, 0.265];
 /** From the measure of the kit's head into hers. */
 const FACE = { at: [0, 0.1, 0.03], scale: 7.2 };
-/** How far each paw is from the middle of what it holds. */
-export const GRIP = 0.0535;
 /** Half the thickness of an arm; u runs from the paw to the shoulder. */
 export const arm = (u) => 0.045 + 0.033 * u;
 
-/** From the paw to the shoulder, for the right arm; the left one is its mirror. */
+/** Where the right arm begins, and how long it is: the same in every picture. */
+const SHOULDER = [0.12, -0.92, -0.06];
+export const LONG = 1.04;
+/** Up behind her head. */
+const UP = [0.25, 0, -1];
+/** One fist over the other, as on a rope: what she holds runs through both, between the palm and the toes. */
+const FIST = { at: [0.02, 0.06, -0.058], left: [0.02, -0.062, -0.058], elbow: UP, turn: [0, 0, 0] };
+/**
+ * What the right paw does; the left one is its mirror, unless it has a place of its own. at: where it is; elbow: to which side the
+ * elbow points; turn: [nod, turn, tilt].
+ */
 const POSES = {
-  // All her weight on them: as straight as the head between them allows.
-  hang: [
-    [GRIP + 0.006, -0.012, 0],
-    [0.21, -0.075, 0.04],
-    [0.395, -0.27, 0.09],
-    [0.485, -0.57, 0.08],
-    [0.37, -0.87, 0],
-    [0.1, -0.95, 0.02],
-  ],
-  // She stands: elbows out.
-  hold: [
-    [GRIP + 0.006, -0.012, 0],
-    [0.215, -0.06, 0.05],
-    [0.43, -0.235, 0.15],
-    [0.51, -0.53, 0.12],
-    [0.37, -0.85, 0],
-    [0.1, -0.95, 0.02],
-  ],
-  // On the way out and back: high over everything.
-  out: [
-    [0.48, 0.02, 0.2],
-    [0.53, -0.13, 0.18],
-    [0.57, -0.33, 0.14],
-    [0.55, -0.57, 0.06],
-    [0.38, -0.83, -0.01],
-    [0.1, -0.95, 0.02],
-  ],
-  // In front of her chest, on the way to the side.
-  tuck: [
-    [0.58, -0.56, 0.4],
-    [0.58, -0.72, 0.34],
-    [0.53, -0.86, 0.25],
-    [0.42, -0.95, 0.14],
-    [0.28, -0.97, 0.07],
-    [0.1, -0.95, 0.02],
-  ],
+  hold: FIST,
+  // On the way out and back: high over the tip of her ear, then far outside of it, with the elbow beside her and not behind her cheek.
+  high: { at: [0.68, -0.14, 0.04], elbow: [1, -0.3, 0], turn: [0, 0.1, -0.3] },
+  wide: { at: [0.71, -0.33, 0.2], elbow: [0.6, -1, 0], turn: [0, 0.5, -0.3] },
   // Flat against something that leans towards her.
-  stop: [
-    [0.755, -0.77, 0.48],
-    [0.665, -0.85, 0.43],
-    [0.55, -0.94, 0.33],
-    [0.41, -1.0, 0.2],
-    [0.27, -1.0, 0.1],
-    [0.1, -0.95, 0.02],
-  ],
-  // Empty, and it cannot believe it.
-  empty: [
-    [0.17, 0.09, 0.07],
-    [0.31, 0.01, 0.1],
-    [0.45, -0.18, 0.15],
-    [0.51, -0.52, 0.12],
-    [0.37, -0.85, 0],
-    [0.1, -0.95, 0.02],
-  ],
-};
-/** How each paw is turned in these poses: [nod, turn, tilt] for the right one. */
-const TURNS = {
-  hang: [0, 0, 0],
-  hold: [0, 0, 0],
-  out: [0, 0.35, -0.35],
-  tuck: [0, 0.7, -0.4],
-  stop: [0, 1.2, -0.5],
-  empty: [0, 0, -0.35],
+  stop: { at: [0.755, -0.77, 0.48], elbow: [0, -1, -0.4], turn: [0, 1.2, -0.5] },
+  // Empty: it opens, it stretches after what is gone, it waits for the jump.
+  opens: { at: [0.03, -0.075, -0.03], elbow: UP, turn: [0, 0, 0] },
+  reach: { at: [0.025, 0.085, -0.02], elbow: UP, turn: [0, 0, 0] },
+  empty: { at: [0.13, 0.06, 0], elbow: UP, turn: [0, 0, -0.2] },
 };
 
 /** shares: how much of each pose, for example { hold: 0.3, out: 0.7 }. side: -1 left, 1 right. */
 export function limb(shares, side) {
   // Points instead of shares: an arm of one's own, for a test.
   if (Array.isArray(shares)) return { points: shares.map((p) => p.clone()), turn: [0, 0, 0] };
-  const blend = (table, i, j) =>
-    Object.entries(shares).reduce(
-      (sum, [name, k]) => sum + k * (j === undefined ? table[name][i] : table[name][i][j]),
-      0,
+  const blend = (what) =>
+    [0, 1, 2].map((i) =>
+      Object.entries(shares).reduce((sum, [name, k]) => sum + k * of(POSES[name], what)[i], 0),
     );
-  return {
-    points: POSES.hold.map((_, i) =>
-      v(side * blend(POSES, i, 0), blend(POSES, i, 1), blend(POSES, i, 2)),
-    ),
-    turn: [blend(TURNS, 0), side * blend(TURNS, 1), side * blend(TURNS, 2)],
-  };
+  const of = (pose, what) => (what === 'at' && side < 0 && pose.left) || pose[what];
+  const [hand, root] = [v(...blend('at')), v(...SHOULDER)];
+  const way = root.clone().sub(hand);
+  const far = Math.min(way.length(), LONG * 0.999);
+  way.normalize();
+  const out = v(...blend('elbow'));
+  out.addScaledVector(way, -out.dot(way)).normalize();
+  // Two bones of the same length; the elbow is round.
+  const elbow = hand
+    .clone()
+    .addScaledVector(way, far / 2)
+    .addScaledVector(out, Math.sqrt((LONG / 2) ** 2 - (far / 2) ** 2));
+  const points = [
+    hand,
+    hand.clone().lerp(elbow, 0.45),
+    hand.clone().lerp(elbow, 0.85),
+    root.clone().lerp(elbow, 0.85),
+    root.clone().lerp(elbow, 0.45),
+    root,
+  ];
+  for (const p of points) p.x *= side;
+  const [nod, turn, tilt] = blend('turn');
+  return { points, turn: [nod, side * turn, side * tilt] };
 }
 const mix = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 /** Each part of a paw, seen from its own middle: the palm and three toes. open: 0 a fist, 1 toes spread like a fan. */
 export const pads = (side, open = 0) => [
-  { at: [0, 0, 0], size: [0.05, 0.062, mix([0.066], [0.046], open)[0]], tilt: 0 },
+  { at: [0, 0, 0], size: [0.05, 0.062, 0.048], tilt: 0 },
   ...[-1, 0, 1].map((n) => ({
-    // Shut, the toes of both paws close in front of what she holds, like the teeth of a zip.
+    // Shut, the toes close in front of what she holds.
     at: mix(
-      [-side * 0.021, 0.002 + 0.032 * n - (side > 0 ? 0.017 : 0), 0.05],
+      [-side * 0.016, 0.002 + 0.034 * n, 0.084],
       [-side * 0.041 * n, 0.068 - 0.018 * n * n, 0.018],
       open,
     ),
-    size: mix([0.031, 0.0175, 0.026], [0.021, 0.035, 0.024], open),
+    size: mix([0.041, 0.0185, 0.024], [0.021, 0.035, 0.024], open),
     tilt: side * 0.5 * n * open,
   })),
 ];
@@ -165,6 +136,18 @@ const EARS = [-1, 1].map((side) =>
     )
     .invert(),
 );
+/** Where the tips of her ears are. */
+export const EAR_TIPS = (head) => {
+  const turn = new THREE.Euler(head[1], head[0], head[2], 'YXZ');
+  return EARS.map((m) =>
+    v(0, 0.031, 0)
+      .applyMatrix4(m.clone().invert())
+      .multiplyScalar(FACE.scale)
+      .add(v(...FACE.at))
+      .applyEuler(turn)
+      .add(v(...NECK)),
+  );
+};
 /** Says of any point in her measure whether it is in an ear or in the head, hair included. */
 export function skull(head) {
   const neck = new THREE.Matrix4().compose(
@@ -181,6 +164,8 @@ export function skull(head) {
   const [q, e] = [v(0, 0, 0), v(0, 0, 0)];
   return (p) => {
     q.copy(p).applyMatrix4(back);
+    // Far from all of it, as most points are.
+    if (q.lengthSq() > 0.07 ** 2) return '';
     for (const [i, m] of EARS.entries()) {
       e.copy(q).applyMatrix4(m);
       const r = 0.0145 * (1 - e.y / 0.031) + 0.0028;
@@ -205,8 +190,8 @@ export function clashes({ head, arms, open = [0, 0] }, eye, seen = () => true) {
     for (const { p, u } of skinOf(shares, i ? 1 : -1, open[i])) {
       const hit = inside(p);
       if (hit) hits.add(`${name} in ${hit}`);
-      // The upper arm may come out from behind a cheek; a hand and a forearm are always seen.
-      if (!eye || u > 0.45 || !seen(p)) continue;
+      // An arm may pass behind her head; a hand never does.
+      if (!eye || u > 0.1 || !seen(p)) continue;
       step.copy(eye).sub(p).setLength(0.035);
       at.copy(p);
       for (let n = 0; n < 24; n++) {

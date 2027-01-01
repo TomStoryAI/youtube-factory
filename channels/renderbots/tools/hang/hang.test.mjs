@@ -1,6 +1,6 @@
-import { Vector3 } from 'three';
+import { CatmullRomCurve3, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { clashes, limb, skull } from './body.mjs';
+import { clashes, EAR_TIPS, LONG, limb, pads, skull } from './body.mjs';
 import { LIES, LOST, lean, paws, ROPE, ran, SECONDS, STAND, state, T } from './model.mjs';
 
 const every = (step, look) => {
@@ -90,6 +90,39 @@ describe('the giant who hangs by a tail', () => {
     expect(wrong(ear.clone().add(new Vector3(0.02, 0.02, -0.3))).join()).toContain(
       'right arm behind',
     );
+  });
+  it('keeps every paw well away from the tips of her ears, and her arms as long as they are', () => {
+    every(0.05, (t) => {
+      const { giant } = state(t);
+      const tips = EAR_TIPS(giant.head);
+      for (const [i, shares] of giant.arms.entries()) {
+        const { points } = limb(shares, i ? 1 : -1);
+        for (const tip of tips)
+          expect(points[0].distanceTo(tip), `paw ${i} at ${t}`).toBeGreaterThan(0.16);
+        const long = new CatmullRomCurve3(points).getLength();
+        expect(long, `arm ${i} at ${t}`).toBeGreaterThan(LONG * 0.96);
+        expect(long, `arm ${i} at ${t}`).toBeLessThan(LONG * 1.01);
+      }
+    });
+  });
+  it('has the tail inside her fists, behind the toes and before the palm', () => {
+    for (const side of [-1, 1]) {
+      const [hand] = limb({ hold: 1 }, side).points;
+      const [palm, ...toes] = pads(side);
+      expect(hand.z + palm.size[2]).toBeLessThan(0);
+      for (const { at, size } of toes) {
+        expect(hand.z + at[2] - size[2]).toBeGreaterThan(-0.002);
+        expect(Math.abs(hand.x + at[0]) + 0.01).toBeLessThan(size[0]);
+      }
+    }
+  });
+  it('reaches for the end of the tail and is always a little too late', () => {
+    for (let t = T.seen + 0.2; t < T.drops; t += 0.05) {
+      const { giant, end, grip } = state(t);
+      const hand = limb(giant.arms[0], -1).points[0];
+      const gap = end - (hand.y + 0.1);
+      expect(gap, `at ${t} of ${grip[1]}`).toBeGreaterThan(0);
+    }
   });
   it('ends as it begins', () => {
     const [a, b] = [state(0), state(SECONDS)];

@@ -175,7 +175,9 @@ export function compose(purr, style = 'dream') {
   put(S.deep(36, 1.4), T.seen, 0.34, 0, 0.3);
   put(popp(74, 0.05), T.seen + 0.04, 0.16, -0.15, 0.3);
   // One look to the side: her or the moon?
-  put(S.deep(43, 0.9), T.seen + 0.56, 0.3, 0.3, 0.3);
+  // Her paw shuts on nothing.
+  put(popp(67, 0.06), T.seen + 0.62, 0.16, -0.15, 0.3);
+  put(S.deep(43, 0.9), T.seen + 0.68, 0.3, 0.3, 0.3);
   put(S.deep(48, 0.9), T.drops, 0.3, -0.1, 0.3);
   // She jumps, and has it.
   whoosh(T.catch - 0.4, 0.6, 0, 2.2);
@@ -188,6 +190,8 @@ export function compose(purr, style = 'dream') {
   put(flump(47, 1, 0.025), T.thump + 0.05, 0.22, -0.12, 0.4);
   put(hush(1.9), T.thump + 0.03, 0.95, 0, 0.35);
   // Who comes last, sits down and says so.
+  // The wool hops away.
+  all([64, 62], (m, i) => put(popp(m, 0.07), T.thump + 0.52 * (i + 1), 0.13 - 0.03 * i, -0.2, 0.4));
   put(popp(69, 0.1), T.bird + 0.35, 0.16, 0.25, 0.35);
   put(popp(66, 0.13), T.bird + 0.55, 0.16, 0.25, 0.35);
   // 9. Up again, with everything under her; the last bar asks for the first.

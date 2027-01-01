@@ -80,7 +80,7 @@ stage.rotation.y = -Math.PI / 2;
 world.add(stage);
 
 // ---- The giant.
-const giant = hanger(COATS[0], { fine: 2.6 });
+const giant = hanger(COATS[0], { fine: 1.6 });
 const hold = new THREE.Group();
 hold.add(giant.all);
 stage.add(hold);
@@ -130,13 +130,13 @@ const ball = woolball();
 ball.scale.setScalar(WOOL * TINY);
 stage.add(ball);
 const clouds = dust([
-  ...Array.from({ length: 9 }, (_, i) => {
-    const a = (i / 9) * Math.PI * 2;
+  ...Array.from({ length: 18 }, (_, i) => {
+    const a = (i / 18) * Math.PI * 2;
     return {
       at: LOST.at,
       from: LOST.lands,
-      size: 0.12 + 0.05 * hash(i, 8),
-      way: [0.16 * Math.cos(a), 0.05, 0.16 * Math.sin(a)],
+      size: 0.17 + 0.09 * hash(i, 8),
+      way: [0.3 * Math.cos(a), 0.05 + 0.08 * hash(i, 6), 0.3 * Math.sin(a)],
     };
   }),
   ...Array.from({ length: 16 }, (_, i) => {

@@ -107,7 +107,15 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
       limb(HOLD, side).points,
       // It ends inside her, round and closed.
       (u) => thickness(u) * Math.sqrt(Math.min(1, (1.0001 - u) * 9)),
-      (u) => stripes(u * 27).lerp(white, near(0.17, 0.12, u)),
+      // Plain, with two soft stripes near the shoulder: nobody may take it for a tail.
+      (u) =>
+        base
+          .clone()
+          .lerp(
+            stripe,
+            0.45 * Math.max(...[0.66, 0.82].map((x) => Math.exp(-(((u - x) / 0.028) ** 2)))),
+          )
+          .lerp(white, near(0.17, 0.12, u)),
       {
         long: size(90),
         around: size(24),
@@ -159,7 +167,7 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
   });
 
   // ---- Trunk, legs.
-  const trunk = add(rump, spheres(0.185, 0.37, 0.17, size(84)), (p) =>
+  const trunk = add(rump, spheres(0.205, 0.37, 0.19, size(84)), (p) =>
     stripes(p.y * 32 + Math.sin(p.x * 13) * 1.3).lerp(
       white,
       near(0.04, 0.1, p.z) * (1 - near(0.07, 0.13, Math.abs(p.x))),
@@ -214,8 +222,38 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
   // Her hair is shorter than that of a kitten, so the nose has to come closer.
   if (fine > 1)
     neck.children[0].children.find((o) => o.material?.color?.getHexString() === NOSE).position.z =
-      -0.0042;
+      -0.0068 * (1 - 1 / fine);
   all.add(neck);
+  for (const { children } of model.shells) {
+    const [lid, smile] = children;
+    // The line of a shut eye lies over her longer hair.
+    smile.scale.y = 1.4;
+    // Short straight hairs on a ball show the grid they are sown in.
+    const old = lid.children[1];
+    const hair = furry(old.children[0].geometry, () => base.clone().lerp(stripe, 0.12), {
+      long: 0.0027 / fine,
+      dense: 1700 * fine,
+      layers: rough ? 5 : 14,
+      droop: 0.5,
+      root: 0.62,
+    });
+    lid.remove(old);
+    lid.children.splice(1, 0, hair);
+    hair.parent = lid;
+  }
+  // The ball is black beside the iris, which shows as a rim when she looks up or down: an iris as big as the eye.
+  for (const eye of eyes) {
+    const size = 0.01125;
+    const cap = new THREE.SphereGeometry(size, 64, 40, 0, Math.PI * 2, 0, 1.75);
+    const at = cap.attributes.position;
+    for (let i = 0; i < at.count; i++) {
+      const [x, z] = [at.getX(i), at.getZ(i)];
+      const r = Math.hypot(x, z) || 1;
+      const k = at.getY(i) < 0 ? 0.4 : Math.min(0.4, (r / (size * Math.sin(1.05))) * 0.5);
+      cap.attributes.uv.setXY(i, 0.5 + (x / r) * k, 0.5 - (z / r) * k);
+    }
+    eye.children[0].geometry = cap.rotateX(Math.PI / 2);
+  }
   const bent = HANGS.map((p) => p.clone());
   /**
    * lid: 0 wide open, 1 shut. head: [turn, nod, tilt]. kick: what each leg does, 1 pulled up. swish: how far the tail swings.
@@ -233,6 +271,7 @@ export function hanger(coat, { fine = 1, rough = false } = {}) {
     toes = 0.55,
   }) => {
     look(lid);
+    for (const o of model.shells) o.children[1].visible = lid > 0.66;
     // A shut lid must not look like an egg that somebody has glued on.
     for (const o of [...eyes, ...model.shells]) o.scale.z *= 1 - 0.4 * lid * lid;
     // The ball turns below the flat lid, so it has to be as small as the lid is flat, or it comes out at the corner.

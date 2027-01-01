@@ -37,11 +37,11 @@ export const onMoon = (moon, [x, y, z = 0]) => [
   TINY * z,
 ];
 /** From the front edge of the moon down to her paws, and how much of the tail is inside and below them. */
-export const ROPE = 0.1;
-export const END = 0.125;
+export const ROPE = 0.145;
+export const END = 0.185;
 
 // ---- What happens when.
-export const SECONDS = 21;
+export const SECONDS = 20.6;
 export const T = {
   slip: 0.1,
   fly: 2.5, // the butterfly comes
@@ -51,14 +51,14 @@ export const T = {
   land: 10.2, // the thud makes the famous lady wobble
   tips: 11.15, // and now she leans over
   open: 11.35, // one paw lets go of the tail
-  held: 12.2, // and stops her
-  rise: 12.6, // the tail slips out of the other paw
-  seen: 13.4, // the giant sees it
-  drops: 14.35, // one of the two it must be
-  catch: 15.15,
-  off: 15.45,
-  thump: 15.75,
-  bird: 17.3,
+  held: 12.05, // and stops her
+  rise: 12.2, // the tail slips out of the other paw
+  seen: 13.0, // the giant sees it, and her paw comes too late
+  drops: 13.95, // one of the two it must be
+  catch: 14.75,
+  off: 15.05,
+  thump: 15.35,
+  bird: 16.9,
 };
 /** Her paws are so high when she stands. */
 export const STAND = 1.335 + DROP;
@@ -124,7 +124,7 @@ export const ran = (t) => (t < T.rise || t >= T.catch ? 0 : STAND + risen(t) - p
 
 /** How far the lady leans, to the giant if positive. */
 export function lean(t) {
-  const hit = clamp((t - T.drops - 0.05) / (T.thump - T.drops - 0.05));
+  const hit = clamp((t - T.drops) / (T.thump - T.drops));
   const rests = Math.max(0, t - T.thump);
   return (
     keys(t, [
@@ -137,7 +137,7 @@ export function lean(t) {
       [T.held, HELD + 0.02],
       [T.held + 0.25, HELD],
     ]) +
-    (LIES - HELD) * hit ** 2.3 -
+    (LIES - HELD) * hit ** 1.8 -
     0.07 * Math.abs(Math.sin(rests * 9)) * Math.exp(-rests * 5)
   );
 }
@@ -152,37 +152,38 @@ const between = (t, list) => {
 /** What each arm does: shares of the poses in body.mjs, [left, right]. */
 export const arms = (t) => [
   between(t, [
-    [T.land - 1.9, 'hang'],
-    [T.land - 1, 'hold'],
+    [0, 'hold'],
     [T.seen, 'hold'],
-    [T.seen + 0.24, 'empty'],
-    [T.seen + 0.44, 'hold'],
-    [T.seen + 0.66, 'empty'],
-    [T.drops + 0.28, 'empty'],
+    [T.seen + 0.16, 'opens'],
+    [T.seen + 0.7, 'reach'],
+    [T.drops + 0.06, 'reach'],
+    [T.drops + 0.3, 'empty'],
+    [T.catch - 0.2, 'empty'],
     [T.catch, 'hold'],
-    [T.bird, 'hold'],
-    [T.bird + 1.4, 'hang'],
   ]),
   between(t, [
-    [T.land - 1.9, 'hang'],
-    [T.land - 1, 'hold'],
-    [T.open + 0.05, 'hold'],
-    [T.open + 0.32, 'out'],
-    [T.open + 0.58, 'tuck'],
+    [T.open + 0.02, 'hold'],
+    [T.open + 0.24, 'high'],
+    [T.open + 0.46, 'wide'],
     [T.held, 'stop'],
     [T.drops, 'stop'],
-    [T.drops + 0.22, 'tuck'],
-    [T.drops + 0.5, 'out'],
+    [T.drops + 0.24, 'wide'],
+    [T.drops + 0.54, 'high'],
     [T.catch, 'hold'],
-    [T.bird, 'hold'],
-    [T.bird + 1.4, 'hang'],
   ]),
 ];
 /** How far the toes of each paw are spread. */
 const spread = (t) => [
   // Her hold gets weak, a little first; when the end is through, the paw is empty.
   0.16 * smooth(T.rise - 0.15, T.rise, t) * (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)) +
-    0.84 * smooth(T.seen + 0.02, T.seen + 0.2, t) * (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
+    0.84 *
+      smooth(T.seen + 0.02, T.seen + 0.16, t) *
+      // It shuts on nothing.
+      (1 -
+        0.9 *
+          smooth(T.seen + 0.56, T.seen + 0.66, t) *
+          (1 - smooth(T.seen + 0.74, T.seen + 0.86, t))) *
+      (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
   smooth(T.open - 0.16, T.open + 0.02, t) * (1 - smooth(T.catch - 0.1, T.catch + 0.06, t)),
 ];
 
@@ -277,9 +278,9 @@ function hangs(t) {
 
 // ---- The ball of wool that lies beside the sleeper: the first thing that is lost.
 /** Its radius in heights of the sleeper. */
-export const WOOL = 0.36;
+export const WOOL = 0.46;
 /** It rolls, it falls, it lands; later, when nobody looks, it lies on the moon again. */
-export const LOST = { rolls: 0.14, falls: 0.38, lands: 1.62, back: 18.4, at: [0.64, 0, 0.27] };
+export const LOST = { rolls: 0.14, falls: 0.38, lands: 1.5, back: 18.2, at: [0.3, 0, 0.95] };
 /** Where its middle is in the world, how far it has turned, and how flat the landing makes it. */
 function wool(t, moon) {
   const lies = (u, m) => {
@@ -294,21 +295,28 @@ function wool(t, moon) {
   const from = lies(0.95, hangs(LOST.falls).moon);
   const r = WOOL * TINY;
   const d = Math.max(0, t - LOST.lands);
-  const hop = 0.1 * Math.abs(Math.sin(d * 7)) * Math.exp(-d * 3.2);
+  const hop = 0.3 * Math.abs(Math.sin(d * 5.5)) * Math.exp(-d * 2.6);
+  // The lady's fall makes it jump, and it rolls away.
+  const e = Math.max(0, t - T.thump);
+  const gone = 1 - Math.exp(-e * 0.9);
   return {
     at: [
-      from[0] + (LOST.at[0] - from[0]) * k * k + 0.05 * (1 - Math.exp(-d * 2)),
-      from[1] + (r - from[1]) * (0.1 * k + 0.9 * k * k) + hop,
-      // Well in front of her arm and her face on its way.
-      LOST.at[2] * k + 2.5 * k * (1 - k),
+      from[0] + (LOST.at[0] - from[0]) * k * k + 0.08 * (1 - Math.exp(-d * 2)) - 1.7 * gone,
+      from[1] +
+        (r - from[1]) * (0.1 * k + 0.9 * k * k) +
+        hop +
+        0.24 * Math.abs(Math.sin(e * 6)) * Math.exp(-e * 2.4),
+      // Well in front of her face on its way.
+      LOST.at[2] * k + 1.9 * k * (1 - k) + 0.25 * gone,
     ],
-    turn: -4 - 9 * k - 4 * (1 - Math.exp(-d * 2)),
+    turn: -4 - 9 * k - 4 * (1 - Math.exp(-d * 2)) + 24 * gone,
   };
 }
 
 // ---- The camera. Places are seen from her paws.
 const SHOTS = {
   moon: { S: 0.2, from: [0.12, 0.34, 0.9], look: [0, -0.13, 0.06], open: 0.014, fov: 56 },
+  falls: { S: 0.42, from: [0.2, -1.3, 2.9], look: [0.54, -2.92, 0.75], open: 0.006, fov: 40 },
   whole: { S: 0.6, from: [-0.75, 0.55, 2.7], look: [0.3, -0.9, 0.1], open: 0.006, fov: 55 },
   sits: { S: 0.16, from: [0.08, 0.27, 1.0], look: [0.01, -0.16, 0.07], open: 0.015, fov: 56 },
   horn: { S: 0.18, from: [-0.1, 0.2, 1.12], look: [0.02, -0.14, 0.05], open: 0.014, fov: 56 },
@@ -317,20 +325,24 @@ const SHOTS = {
   feet: { S: 0.6, from: [0.15, -0.45, 3.35], look: [0.44, -0.66, 0.2], open: 0.006, fov: 55 },
   tips: { S: 0.55, from: [0.2, -0.45, 2.9], look: [0.41, -0.62, 0.2], open: 0.006, fov: 55 },
   slips: { S: 0.5, from: [0.15, -0.14, 2.85], look: [0.41, -0.25, 0.1], open: 0.006, fov: 56 },
+  misses: { S: 0.42, from: [0.2, 0.22, 2.1], look: [0.32, -0.06, 0], open: 0.007, fov: 62 },
   lies: { S: 0.55, from: [0.25, -0.75, 3.3], look: [0.33, -0.75, 0.2], open: 0.006, fov: 57 },
   bird: { S: 0.35, from: [0.05, -1.15, 2.3], look: [0.28, -1.36, 0.4], open: 0.007, fov: 50 },
 };
 /** [when it is there, how long the way took, shot] */
 const CUTS = [
   [0, 0, 'moon'],
-  [1.75, 1.15, 'whole'],
-  [T.sits - 0.3, 0.85, 'sits'],
+  [1.5, 1.05, 'falls'],
+  [2.65, 0.9, 'whole'],
+  [T.sits - 0.1, 0.85, 'sits'],
   [T.horn - 0.1, 1.0, 'horn'],
   [T.horn + 1.0, 0.75, 'swing'],
   [T.save + 0.75, 0.8, 'rock'],
   [T.land - 0.85, 1.25, 'feet'],
   [T.tips + 0.5, 0.9, 'tips'],
-  [T.rise + 0.55, 0.75, 'slips'],
+  [T.rise + 0.5, 0.75, 'slips'],
+  [T.seen + 0.35, 0.6, 'misses'],
+  [T.drops + 0.5, 0.55, 'slips'],
   [T.thump + 0.05, 0.7, 'lies'],
   [T.bird + 0.2, 1, 'bird'],
   [SECONDS, 2.3, 'moon'],
@@ -381,7 +393,7 @@ export function state(time) {
   // She looks at the lady beside her.
   const aside =
     smooth(T.land + 0.74, T.land + 0.95, t) * (1 - smooth(T.seen - 0.14, T.seen + 0.06, t)) +
-    smooth(T.seen + 0.5, T.seen + 0.62, t) * (1 - smooth(T.drops - 0.14, T.drops, t));
+    smooth(T.seen + 0.64, T.seen + 0.74, t) * (1 - smooth(T.drops - 0.08, T.drops + 0.04, t));
   // Her eyes go down with the wool.
   const loss = smooth(0.45, 0.75, t) * (1 - smooth(1.75, 2.1, t));
   const b = butterfly(t);
@@ -411,9 +423,9 @@ export function state(time) {
     [2.3, -0.7],
     [T.sits - 0.4, -0.8],
     [T.horn, -0.75],
-    [T.horn + 1, -0.52],
-    [T.save, -0.52],
-    [T.save + 0.8, -0.62],
+    [T.horn + 1, -0.3],
+    [T.save, -0.32],
+    [T.save + 0.8, -0.58],
     [T.land - 0.8, -0.5],
     [T.land - 0.05, 0.3],
     [T.land + 0.2, 0.25],
@@ -422,13 +434,18 @@ export function state(time) {
     [T.held, 0.06],
     [T.seen - 0.2, 0.02],
     [T.seen + 0.06, -0.62],
-    [T.seen + 0.48, -0.62],
-    [T.seen + 0.64, -0.08],
-    [T.drops - 0.16, -0.08],
-    [T.drops + 0.04, -0.6],
-    [T.off, -0.6],
-    [T.off + 0.4, -0.35],
-    [T.bird, -0.35],
+    [T.seen + 0.62, -0.62],
+    [T.seen + 0.76, -0.08],
+    [T.drops - 0.08, -0.08],
+    [T.drops + 0.1, -0.5],
+    // Seen from so far below, a head bent right back looks squashed, and her whiskers cross her eyes.
+    [T.catch, -0.16],
+    [T.off, -0.1],
+    [T.off + 0.4, -0.12],
+    [T.bird - 0.8, -0.12],
+    // Seen from below, her forehead must not hide her paw.
+    [T.bird - 0.5, -0.38],
+    [T.bird, -0.5],
     [T.bird + 0.8, -0.5],
     [SECONDS, -0.8],
   ]);
