@@ -204,22 +204,22 @@ describe('the bridge that builds itself', () => {
   });
   it('the ball touches her nose from above and hops over it, and is never in it', () => {
     const gap = (t, [x, y] = ball(t).at) => {
-      const n = twitch(t);
+      const n = twitch(t).nose;
       const from = [
         x - HOME[0] - NOSE.at[0] * GIANT - n[0],
         y - HOME[1] - sinks(t) - NOSE.at[1] * GIANT - n[1],
       ];
-      return Math.hypot(...from) - R - NOSE.r;
+      return Math.hypot(...from) - R - NOSE.r * (1 + n[3]);
     };
     every(T.nose, T.save, (t) => expect(gap(t), `t ${t}`).toBeGreaterThan(0), 1 / 240);
     expect(gap(T.boop)).toBeLessThan(0.02);
-    // A soft hop: higher than where it touched, by less than half a ball.
+    // A round hop, a good third of the ball high.
     let top = 0;
     every(T.boop, T.save, (t) => {
       top = Math.max(top, ball(t).at[1] - ball(T.boop).at[1]);
     });
-    expect(top).toBeGreaterThan(0.25);
-    expect(top).toBeLessThan(R / 2);
+    expect(top).toBeGreaterThan(0.33 * 2 * R);
+    expect(top).toBeLessThan(R);
     // Without the hop it went through her nose: would the test find that?
     const e = 0.28;
     const old = [
@@ -227,7 +227,7 @@ describe('the bridge that builds itself', () => {
       HOME[1] + over(0.66) * GIANT - 6.5 * e - 7 * e * e,
     ];
     expect(gap(T.save - 0.1, old)).toBeLessThan(-0.3);
-    expect(far(twitch(T.save), [0, 0, 0])).toBeLessThan(0.02);
+    expect(far(twitch(T.save).nose, [0, 0, 0, 0])).toBeLessThan(0.02);
   });
   it('shows the white tip under the stones that she brings, and nothing when none comes', () => {
     for (const n of [SHOWN, LATE, END])
@@ -254,8 +254,8 @@ describe('the bridge that builds itself', () => {
       const c = new Vector3(...ball(t).at).sub(new Vector3(...w.at)).applyQuaternion(q);
       const near = { x: 0, y: 0, z: 0, yaw: 0, bank: 0, pitch: 0 };
       expect(air(near, c.toArray()), `t ${t}`).toBeGreaterThan(0.05);
-      if (t < T.cut - 0.25)
-        expect(far(tail(t).at(-1), w.at), `tail ${t}`).toBeLessThan(STONE.thick + 0.02);
+      if (t < THROW + 0.56)
+        expect(far(tail(t).at(-1), w.at), `tail ${t}`).toBeLessThan(STONE.thick + 0.62);
     });
   });
   it('she lays the path in time, stone by stone, and none touches another or the ball', () => {
@@ -288,6 +288,10 @@ describe('the bridge that builds itself', () => {
     const w = thrown(T.cut);
     const d = far(w.at, shot(b).from);
     expect(w.turn).toBe(1);
+    // It is never at rest before the cut, and not suddenly fast behind it.
+    const way = (t) =>
+      far(rel(thrown(t).at, shot(t).from), rel(thrown(t - 1 / 60).at, shot(t - 1 / 60).from));
+    every(T.cut - 0.3, T.cut, (t) => expect(way(t), `t ${t}`).toBeGreaterThan(0.05), 1 / 60);
     const high = 2 * d * Math.tan((shot(b).fov * Math.PI) / 360);
     expect(STONE.wide).toBeGreaterThan(high * 1.2);
     expect(STONE.long).toBeGreaterThan(high * (9 / 16) * 1.2);

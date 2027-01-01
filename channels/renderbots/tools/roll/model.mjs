@@ -376,16 +376,15 @@ const LEAVE = (() => {
   }
   return a;
 })();
-/** The nose throws it up again, just enough for a small hop over it. */
-const V = [2.65, 3.1];
+/** The nose throws it up again, for a round hop over it. */
+const V = [2.65, 5.1];
 /** So long it lies on the nose, which gives way and comes back. */
 const PRESS = 0.13;
 /** The height of the path that catches her under the nose. */
 const CATCH = (2.7 + R) / GIANT;
-const LONG = (() => {
-  const h = (over(LEAVE) - CATCH) * GIANT;
-  return (V[1] + Math.sqrt(V[1] ** 2 + 2 * G2 * h)) / G2;
-})();
+/** So long the hop takes, and how strongly it is pulled down so that it then lies on the path. */
+const LONG = 1.030305623068;
+const PULL = (2 * (V[1] * LONG + (over(LEAVE) - CATCH) * GIANT)) / LONG ** 2;
 const OFFNOSE = T.save - LONG;
 T.boop = OFFNOSE - PRESS;
 /** So long it rolls over her forehead, faster and faster. */
@@ -417,17 +416,16 @@ const COMES = (() => {
 })();
 /** How far ball and nose give way together, [forward, up]. */
 const press = (u) => COMES.map((v, i) => PRESS * (v * u * (1 - u) ** 2 - V[i] * u * u * (1 - u)));
-/** What the nose does: it gives way, and when the ball is off it twitches once. [forward, up, to the side] */
+/** What the nose does: it gives way, and when the ball is off it twitches. [forward, up, to the side, how much bigger], and the whiskers. */
 export function twitch(t) {
-  if (t < T.boop) return [0, 0, 0];
-  if (t < OFFNOSE) return [...press((t - T.boop) / PRESS), 0];
   const d = t - OFFNOSE;
-  const fades = Math.exp(-d * 6.5);
-  return [
-    0,
-    -0.05 * Math.sin(d * 30) * fades,
-    0.28 * Math.sin(d * 40) * fades * smooth(0, 0.06, d),
-  ];
+  if (d < 0)
+    return { nose: [...(t < T.boop ? [0, 0] : press((t - T.boop) / PRESS)), 0, 0], hairs: 0 };
+  const on = smooth(0, 0.14, d) * (1 - smooth(0.42, 0.72, d));
+  return {
+    nose: [0, on * (0.07 + 0.06 * Math.sin(d * 27)), 0.24 * on * Math.sin(d * 27), 0.2 * on],
+    hairs: on * (0.05 + 0.06 * Math.sin(d * 27)),
+  };
 }
 /** The path in front of her nose is the path of the beginning: this far away from it. */
 const AWAY = [
@@ -512,7 +510,7 @@ export function ball(t) {
     return {
       at: [
         HOME[0] + LEAVE * GIANT + V[0] * e,
-        HOME[1] + over(LEAVE) * GIANT + V[1] * e - (G2 * e * e) / 2 + sinks(t),
+        HOME[1] + over(LEAVE) * GIANT + V[1] * e - (PULL * e * e) / 2 + sinks(t),
         HOME[2],
       ],
       yaw: 0,
@@ -606,8 +604,13 @@ const TOSS = [
   [-0.62, -0.74, -0.34, 8.8],
   [-0.46, -0.8, -0.38, 5],
   [-0.25, -0.66, -0.34, 3.2],
-  [-0.05, 0, 0, 1.15],
-  [0.2, 0, 0, 1.15],
+  // It never stops: on its way through the picture it hides the cut.
+  [-0.06, -0.95, -0.02, 1.2],
+  [0, 0, 0.02, 1.13],
+  [0.05, 1.3, 0.1, 1.13],
+  [0.1, 3.2, 0.3, 1.15],
+  [0.15, 5.4, 0.5, 1.15],
+  [0.2, 7.6, 0.7, 1.15],
 ];
 const toss = (d) => {
   const i = clamp(TOSS.findIndex(([at]) => at > d) - 1, 0, TOSS.length - 2);
@@ -639,8 +642,7 @@ export function thrown(time) {
   const up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
   const [x, y, far] = toss(d);
   const high = far * Math.tan((c.fov * Math.PI) / 360);
-  // At the cut it is on its way out of the picture.
-  const [right, above] = [(x * high * 9) / 16 + 11 * Math.max(0, d), y * high + 4 * Math.max(0, d)];
+  const [right, above] = [(x * high * 9) / 16, y * high];
   const at = c.from.map((p, i) => p + far * f[i] + right * r[i] + above * up[i]);
   const q = fourth(time);
   return {
@@ -650,11 +652,13 @@ export function thrown(time) {
     up,
   };
 }
+/** At the end the stone lies on top of the tail: so far below it is the middle. The fur gives way a little. */
+const CARRIES = 0.6;
 /** So long she has the fourth stone on the tip of her tail. */
-const TOSSED = 0.64;
+const TOSSED = 0.58;
 /** Where the tip of her tail is: under the stone that she moves, and quickly back to the next. */
 function tip(t) {
-  const low = STONE.thick + TAIL.gap;
+  const low = STONE.thick + CARRIES;
   const under = (i, x) => {
     const w = i === 3 && thrown(x);
     if (w) {
@@ -694,8 +698,8 @@ function tip(t) {
   // And down again after the throw.
   const [q, before] = [0, 0.01].map((x) => under(3, THROW + TOSSED - x));
   const d = t - THROW - TOSSED;
-  const slower = (1 - Math.exp(-d * 9)) / 9;
-  return q.map((c, i) => c + ((c - before[i]) / 0.01) * slower - (i === 1 ? 6 * d * d : 0));
+  const slower = (1 - Math.exp(-d * 16)) / 16;
+  return q.map((c, i) => c + ((c - before[i]) / 0.01) * slower - (i === 1 ? 9 * d * d : 0));
 }
 export const TAIL = { thick: 0.58, gap: -0.07 };
 /** Points of the tail from its root to its tip, or null. */
@@ -704,14 +708,18 @@ export function tail(t) {
     const g = (a, b, d) => [HOME[0] + a * GIANT, HOME[1] + b * GIANT, HOME[2] + d * GIANT];
     const foot = HOME[1] + TAIL.thick + 0.25;
     // The tip is quick, and the rest of the tail follows it.
-    const [a, b, c, d] = [0, 0.02, 0.06, 0.12].map((x) => tip(Math.max(T.land + 0.001, t - x)));
+    const [a, c, d] = [0, 0.03, 0.09].map((x) => tip(Math.max(T.land + 0.001, t - x)));
+    const knee = [c[0] - 0.9, lerp(foot, c[1], 0.45), c[2] + 2.2];
+    // No sharp bend near the tip: there the tail would fold.
+    const near = mix(a, knee, 0.45);
+    near[1] = lerp(a[1], near[1], 0.6);
     return [
       g(-0.3, 0.09, 0.3),
       g(0, 0.07, 0.62),
       g(0.3, 0.07, 0.74),
       [lerp(HOME[0] + 0.6 * GIANT, d[0], 0.3), foot, lerp(HOME[2] + 0.62 * GIANT, d[2] + 3, 0.4)],
-      [c[0] - 0.7, lerp(foot, c[1], 0.3), c[2] + 1.8],
-      [b[0] - 0.2, lerp(foot, b[1], 0.72), b[2] + 0.35],
+      knee,
+      near,
       a,
     ];
   }
@@ -920,7 +928,7 @@ export function state(time) {
     thick: 1 - smooth(T.fall + 0.2, T.fall + 0.5, t),
     bare: 1 - smooth(T.land, T.land + 0.4, t),
     sinks: sinks(t),
-    nose: twitch(t),
+    twitch: twitch(t),
     shot: shot(t),
     thrown: thrown(time),
   };

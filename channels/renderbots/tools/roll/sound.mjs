@@ -171,7 +171,7 @@ export function compose(purr, style = 'dream') {
   });
   put(S.note(53), LAYS[0], 0.2, 0, 0.45);
   put(S.note(57), LAYS[2], 0.2, 0, 0.45);
-  // 10. Down to her nose, a soft boing, and in a small bow over it on the path.
+  // 10. Down to her nose, a soft boing, and in a high bow over it on the path.
   all([77, 76, 74], (m, i) => put(S.note(m), T.boop - 0.33 + 0.11 * i, 0.15, 0, 0.5));
   put(boing(57), T.boop, 0.26, 0, 0.15);
   put(flump(84, 0.2, 0.03), T.boop, 0.14, 0, 0.1);

@@ -16,7 +16,7 @@
 | 12.6–14.5 | She goes over the edge and falls past a few clouds, upright, asleep | One low note, soft wind, slowly down the whole harp |
 | 14.5–15.3 | She lands in deep orange fur and bounces softly | A soft cushion, a real purr |
 | 15.3–17.8 | The face of a giant cat, asleep. The tip of her tail takes stone after stone and lays a straight path in front of her nose, in the rhythm of the beginning | The first three notes of the film, with the same knocks |
-| 17.7–19.3 | The camera looks up a little. The ball rolls down her forehead and touches the top of her nose at 18.1. The nose gives way and twitches once, and the ball hops over it in a small bow and lands on the path | Three quick notes, a soft boing, two notes up and four down, the keynote |
+| 17.7–19.3 | The camera looks up a little. The ball rolls down her forehead and touches the top of her nose at 18.1. The nose gives way and twitches with the whiskers, and the ball hops over it in a high bow and lands on the path | Three quick notes, a soft boing, two notes up and four down, the keynote |
 | 19.3–20.4 | It rolls on to the edge while the camera comes close. The tail lifts the fourth stone past the ball to the camera, and behind it the first picture is there again | Two soft notes, a breath of wind; the first chord is already there |
 
 **The surprise:** Nobody is looking after her. The giant moves the stones in her sleep, and at the end one sees her do it.

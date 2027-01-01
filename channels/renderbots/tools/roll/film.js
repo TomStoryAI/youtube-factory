@@ -153,6 +153,10 @@ giant.neck.traverse((o) => {
   if (o.material?.clearcoat > 0 && o.material.color.getHexString() === 'e8707a') nose = o;
 });
 const noseSize = nose.getWorldScale(v()).x;
+nose.geometry.computeBoundingSphere();
+const noseAt = nose.geometry.boundingSphere.center.clone();
+const whiskers = nose.parent.children.filter((o) => o.geometry?.type === 'TubeGeometry');
+if (whiskers.length !== 8) throw new Error(`${whiskers.length} whiskers`);
 /** The paw that she stretches in her sleep. */
 const stretched = kitten.holder.children[0].children[1].children[2];
 const atRest = stretched.position.clone();
@@ -186,8 +190,12 @@ function place(time) {
   giant.pose({ down: 1, lid: 1, low: 0.9, head: [0, 0.02, 0], breath: 0 });
 
   {
-    const [forward, up, side] = q.nose;
-    nose.position.set(-side / noseSize, up / noseSize, forward / noseSize);
+    const [forward, up, side, more] = q.twitch.nose;
+    nose.scale.setScalar(1 + more);
+    nose.position
+      .set(-side / noseSize, up / noseSize, forward / noseSize)
+      .addScaledVector(noseAt, -more);
+    for (const [i, o] of whiskers.entries()) o.rotation.z = (i < 4 ? -1 : 1) * q.twitch.hairs;
   }
 
   const c = q.shot;
