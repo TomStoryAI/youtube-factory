@@ -1,3 +1,4 @@
+import { Matrix4, Quaternion, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import {
   air,
@@ -11,18 +12,23 @@ import {
   HOME,
   LATE,
   LAYS,
+  NOSE,
   over,
   placeOf,
   R,
   rollOf,
   SECONDS,
+  SHOWN,
   STONE,
   shot,
+  sinks,
   state,
   stones,
   T,
   THROW,
+  tail,
   thrown,
+  twitch,
 } from './model.mjs';
 
 const every = (from, to, look, step = 1 / 120) => {
@@ -174,13 +180,13 @@ describe('the bridge that builds itself', () => {
     );
   });
   it('the ball does not sink into the giant, and the stone is there in time', () => {
-    every(T.land, T.save, (t) => {
+    every(T.land, T.boop, (t) => {
       const [x, y] = ball(t).at;
       const z = (x - HOME[0]) / GIANT;
-      if (z < 0.69)
-        expect((y - HOME[1] - state(t).sinks) / GIANT - over(z), `t ${t} z ${z}`).toBeGreaterThan(
-          -0.004,
-        );
+
+      expect((y - HOME[1] - state(t).sinks) / GIANT - over(z), `t ${t} z ${z}`).toBeGreaterThan(
+        -0.004,
+      );
     });
   });
   it('the ball lies in her fur all the way, and the stones float well above the grass', () => {
@@ -189,11 +195,67 @@ describe('the bridge that builds itself', () => {
       const air = y + lift - HOME[1] - state(t).sinks - over((x - HOME[0]) / GIANT) * GIANT + DEEP;
       return Math.abs(air - DEEP) < 0.05 && air < 0.1;
     };
-    every(T.land + 1.07, T.nose + 1.04, (t) => expect(lies(t), `t ${t}`).toBe(true), 1 / 30);
+    every(T.land + 1.07, T.boop, (t) => expect(lies(t), `t ${t}`).toBe(true), 1 / 30);
     // Would the test find a ball that floats as it did in the last version?
     expect(lies(T.nose, 0.15)).toBe(false);
     every(T.land + 0.01, THROW, (t) => {
       for (const s of finale(t)) expect(s.y - STONE.thick - HOME[1]).toBeGreaterThan(1);
+    });
+  });
+  it('the ball touches her nose from above and hops over it, and is never in it', () => {
+    const gap = (t, [x, y] = ball(t).at) => {
+      const n = twitch(t);
+      const from = [
+        x - HOME[0] - NOSE.at[0] * GIANT - n[0],
+        y - HOME[1] - sinks(t) - NOSE.at[1] * GIANT - n[1],
+      ];
+      return Math.hypot(...from) - R - NOSE.r;
+    };
+    every(T.nose, T.save, (t) => expect(gap(t), `t ${t}`).toBeGreaterThan(0), 1 / 240);
+    expect(gap(T.boop)).toBeLessThan(0.02);
+    // A soft hop: higher than where it touched, by less than half a ball.
+    let top = 0;
+    every(T.boop, T.save, (t) => {
+      top = Math.max(top, ball(t).at[1] - ball(T.boop).at[1]);
+    });
+    expect(top).toBeGreaterThan(0.25);
+    expect(top).toBeLessThan(R / 2);
+    // Without the hop it went through her nose: would the test find that?
+    const e = 0.28;
+    const old = [
+      HOME[0] + 0.66 * GIANT + 3 * e,
+      HOME[1] + over(0.66) * GIANT - 6.5 * e - 7 * e * e,
+    ];
+    expect(gap(T.save - 0.1, old)).toBeLessThan(-0.3);
+    expect(far(twitch(T.save), [0, 0, 0])).toBeLessThan(0.02);
+  });
+  it('shows the white tip under the stones that she brings, and nothing when none comes', () => {
+    for (const n of [SHOWN, LATE, END])
+      for (const t of [due(n) - 0.1, due(n)]) {
+        const q = stones(t).find((s) => (s.to ?? s.n) === n);
+        const tip = tail(t).at(-1);
+        expect(far(tip, [q.x, q.y, q.z]), `n ${n} t ${t}`).toBeLessThan(STONE.thick + 0.02);
+      }
+    every(T.wait + 0.5, T.land, (t) => expect(tail(t)).toBe(null));
+  });
+  it('she lifts the last stone past the ball to the camera, with her tail under it', () => {
+    every(THROW, T.cut, (t) => {
+      const w = thrown(t);
+      const y = new Vector3(...w.f).negate();
+      const z = new Vector3(...w.up);
+      const q = new Quaternion()
+        .slerp(
+          new Quaternion().setFromRotationMatrix(
+            new Matrix4().makeBasis(new Vector3().crossVectors(y, z), y, z),
+          ),
+          w.turn,
+        )
+        .invert();
+      const c = new Vector3(...ball(t).at).sub(new Vector3(...w.at)).applyQuaternion(q);
+      const near = { x: 0, y: 0, z: 0, yaw: 0, bank: 0, pitch: 0 };
+      expect(air(near, c.toArray()), `t ${t}`).toBeGreaterThan(0.05);
+      if (t < T.cut - 0.25)
+        expect(far(tail(t).at(-1), w.at), `tail ${t}`).toBeLessThan(STONE.thick + 0.02);
     });
   });
   it('she lays the path in time, stone by stone, and none touches another or the ball', () => {

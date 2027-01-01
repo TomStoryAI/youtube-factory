@@ -99,7 +99,8 @@ export const T = {
   fall: H0 + 3 * HOP + SILENCE + 0.48,
   land: H0 + 3 * HOP + SILENCE + 1.93,
   lays: 0, // her tail begins to lay a path; set below
-  nose: 0, // the ball rolls off her head; set below
+  nose: 0, // the ball begins to roll over her forehead; set below
+  boop: 0, // it touches her nose; set below
   save: SECONDS - HOLD, // it is on the path again
   cut: SECONDS - 0.25, // a stone flies past the camera, and behind it is the first picture
 };
@@ -193,7 +194,18 @@ export function flight(n, u) {
     };
   }
   const side = !lateOf(n) && ((from(n) % 2) + 2) % 2 ? 1 : -1;
-  return { ...arc(a, b, side, u), u };
+  const q = { ...arc(a, b, side, u), u };
+  if (n !== LATE) return q;
+  // The big one comes out of the depth between the two stones, and her tail pushes it.
+  const k = smooth(0.46, 0.76, u);
+  const up = -1.9 * (1 - smooth(0.72, 1, u));
+  return {
+    ...q,
+    x: lerp(q.x, b.x, k),
+    y: lerp(q.y, b.y + up, k),
+    z: lerp(q.z, b.z, smooth(0.46, 0.84, u)),
+    bank: q.bank * (1 - k),
+  };
 }
 /** The way of a stone from a to b: out to the side, up, forward, and in from below. */
 function arc(a, b, side, u, wide = 3.3, tall = 0.95) {
@@ -351,8 +363,23 @@ const BOUNCES = [
   [0.17, 0.3, 0.72, 1.06],
 ];
 const REST = 0.385;
-const LEAVE = 0.66;
-const V = [3, -6.5];
+/** Her nose in her own measure: its middle, and in units how thick it is, seen from the side. */
+export const NOSE = { at: [0.7207, 0.4181], r: 0.293 };
+/** Here the ball lies on her face and touches the top of the nose. */
+const LEAVE = (() => {
+  let [a, b] = [0.66, 0.7];
+  for (let i = 0; i < 30; i++) {
+    const m = (a + b) / 2;
+    const d = Math.hypot(m - NOSE.at[0], over(m) - NOSE.at[1]) * GIANT - R - NOSE.r;
+    if (d > 0.002) a = m;
+    else b = m;
+  }
+  return a;
+})();
+/** The nose throws it up again, just enough for a small hop over it. */
+const V = [2.65, 3.1];
+/** So long it lies on the nose, which gives way and comes back. */
+const PRESS = 0.13;
 /** The height of the path that catches her under the nose. */
 const CATCH = (2.7 + R) / GIANT;
 const LONG = (() => {
@@ -360,9 +387,48 @@ const LONG = (() => {
   return (V[1] + Math.sqrt(V[1] ** 2 + 2 * G2 * h)) / G2;
 })();
 const OFFNOSE = T.save - LONG;
-/** So long it rolls over her forehead and her nose. */
-const DOWN = 1.7;
-T.nose = OFFNOSE - DOWN;
+T.boop = OFFNOSE - PRESS;
+/** So long it rolls over her forehead, faster and faster. */
+const DOWN = 1.3;
+const FASTER = 1.5;
+T.nose = T.boop - DOWN;
+/** The way over her forehead, in equal steps of z: how long it is up to there. */
+const FACE = (() => {
+  const list = [0];
+  const step = (LEAVE - REST) / 200;
+  for (let i = 1; i <= 200; i++) {
+    const z = REST + i * step;
+    list.push(list[i - 1] + Math.hypot(step, over(z) - over(z - step)) * GIANT);
+  }
+  return list;
+})();
+const faceAt = (k) => {
+  const s = k * FACE.at(-1);
+  let i = 0;
+  while (i < 199 && FACE[i + 1] < s) i++;
+  return REST + ((i + (s - FACE[i]) / (FACE[i + 1] - FACE[i])) / 200) * (LEAVE - REST);
+};
+/** How fast it comes onto the nose. */
+const COMES = (() => {
+  const d = 0.004;
+  const v = (FASTER * FACE.at(-1)) / DOWN;
+  const way = [d, over(LEAVE) - over(LEAVE - d)];
+  return way.map((x) => (v * x) / Math.hypot(...way));
+})();
+/** How far ball and nose give way together, [forward, up]. */
+const press = (u) => COMES.map((v, i) => PRESS * (v * u * (1 - u) ** 2 - V[i] * u * u * (1 - u)));
+/** What the nose does: it gives way, and when the ball is off it twitches once. [forward, up, to the side] */
+export function twitch(t) {
+  if (t < T.boop) return [0, 0, 0];
+  if (t < OFFNOSE) return [...press((t - T.boop) / PRESS), 0];
+  const d = t - OFFNOSE;
+  const fades = Math.exp(-d * 6.5);
+  return [
+    0,
+    -0.05 * Math.sin(d * 30) * fades,
+    0.28 * Math.sin(d * 40) * fades * smooth(0, 0.06, d),
+  ];
+}
 /** The path in front of her nose is the path of the beginning: this far away from it. */
 const AWAY = [
   HOME[0] + LEAVE * GIANT + V[0] * LONG + 2 * PITCH + 0.24,
@@ -429,12 +495,17 @@ export function ball(t) {
         yaw: 0,
       };
     }
-  if (t < OFFNOSE) {
+  if (t < T.boop) {
     const z =
       t < T.nose
         ? REST - (REST - 0.3) * Math.exp(-(d - 1.06) * 5) * Math.cos((d - 1.06) * 4)
-        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 1.2;
+        : faceAt(clamp((t - T.nose) / DOWN) ** FASTER);
     return { at: onGiant(z, over(z), t), yaw: 0 };
+  }
+  if (t < OFFNOSE) {
+    const [x, y] = press((t - T.boop) / PRESS);
+    const at = onGiant(LEAVE, over(LEAVE), t);
+    return { at: [at[0] + x, at[1] + y, at[2]], yaw: 0 };
   }
   if (t < T.save) {
     const e = t - OFFNOSE;
@@ -493,7 +564,7 @@ const laidAt = (i) => T.lays + FLY + i * BEAT;
 /** When the three are there. */
 export const LAYS = [0, 1, 2].map(laidAt);
 /** The fourth one she throws past the camera. */
-export const THROW = T.cut - 0.5;
+export const THROW = T.cut - 0.87;
 const inFront = (n) => ({ x: AWAY[0] + n * PITCH, y: AWAY[1], z: AWAY[2], yaw: 0 });
 /** A second row beside the path. */
 const beside = (i) => ({
@@ -510,37 +581,89 @@ export function finale(t) {
     const [a, b] = [beside(i), inFront(n)];
     const d = Math.max(0, t - laidAt(i));
     const q = arc(a, b, 1, u, 0, 1.5);
+    // It passes the stone before it with more air, and then slides up to it.
+    q.x += 0.4 * smooth(0.2, 0.46, u) * (1 - smooth(0.74, 0.98, u));
     const waits = 0.1 * Math.sin(t * 2.2 + i) * (1 - smooth(0, 0.3, u));
     q.y += waits + gives(n, t - SECONDS) * smooth(0.85, 1, u);
     if (d > 0) q.y -= 0.07 * Math.sin(d * 16) * Math.exp(-d * 7);
     if (i < 2) q.y += caught(t) * (i ? 0.75 : 1);
     return { id, n, place: u >= 1, flying: u > 0 && u < 1, ...q, u };
   });
-  const q = { ...beside(-1), bank: 0, pitch: 0 };
-  q.y += 0.1 * Math.sin(t * 2.2 + 3) + 2.4 * smooth(0, 0.3, t - THROW) ** 2;
-  if (t < THROW + 0.16) list.push({ id: 1, n: 1, place: false, flying: false, ...q, u: 0 });
+  if (t < THROW)
+    list.push({
+      ...{ id: 1, n: 1, place: false, flying: false, bank: 0, pitch: 0, u: 0 },
+      ...fourth(t),
+    });
   return list;
 }
+const fourth = (t) => {
+  const q = beside(-1);
+  return { ...q, y: q.y + 0.1 * Math.sin(t * 2.2 + 3) };
+};
+/** Its way to the camera, as the camera sees it: [seconds before the cut, right, up (1 is the edge of the picture), how far away]. */
+const TOSS = [
+  [-0.87, -0.51, -0.38, 14],
+  [-0.62, -0.74, -0.34, 8.8],
+  [-0.46, -0.8, -0.38, 5],
+  [-0.25, -0.66, -0.34, 3.2],
+  [-0.05, 0, 0, 1.15],
+  [0.2, 0, 0, 1.15],
+];
+const toss = (d) => {
+  const i = clamp(TOSS.findIndex(([at]) => at > d) - 1, 0, TOSS.length - 2);
+  const at = (j) => TOSS[clamp(j, 0, TOSS.length - 1)];
+  const [a, b] = [at(i), at(i + 1)];
+  const k = clamp((d - a[0]) / (b[0] - a[0]));
+  // Through every point without a corner.
+  const fast = (j, f) =>
+    j <= 0 || j >= TOSS.length - 2
+      ? 0
+      : (at(j + 1)[f] - at(j - 1)[f]) / (at(j + 1)[0] - at(j - 1)[0]);
+  return [1, 2, 3].map((f) => {
+    const long = b[0] - a[0];
+    return (
+      a[f] * (1 + 2 * k) * (1 - k) ** 2 +
+      b[f] * k * k * (3 - 2 * k) +
+      long * (fast(i, f) * k * (1 - k) ** 2 - fast(i + 1, f) * k * k * (1 - k))
+    );
+  });
+};
 /** The stone that flies past the camera: where it is, and how far it is turned to it. It covers the whole picture at the cut. */
 export function thrown(time) {
   const d = time - T.cut;
-  if (time < THROW + 0.16 || d > 0.14) return null;
+  if (time < THROW || d > 0.14) return null;
   const c = shot(d >= 0 ? time - SECONDS : time);
   const unit = (p) => p.map((x) => x / Math.hypot(...p));
   const f = unit(c.look.map((x, i) => x - c.from[i]));
   const r = unit([-f[2], 0, f[0]]);
   const up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
-  const lens = c.from.map((x, i) => x + 1.15 * f[i] + 11 * d * r[i] + 4 * d * up[i]);
-  const k = smooth(THROW + 0.16, T.cut - 0.05, time);
-  const q = beside(-1);
-  q.y += 0.1 * Math.sin((THROW + 0.16) * 2.2 + 3) + 2.4 * smooth(0, 0.3, 0.16) ** 2;
-  return { at: mix([q.x, q.y, q.z], lens, k), turn: smooth(0, 0.8, k), f, up };
+  const [x, y, far] = toss(d);
+  const high = far * Math.tan((c.fov * Math.PI) / 360);
+  // At the cut it is on its way out of the picture.
+  const [right, above] = [(x * high * 9) / 16 + 11 * Math.max(0, d), y * high + 4 * Math.max(0, d)];
+  const at = c.from.map((p, i) => p + far * f[i] + right * r[i] + above * up[i]);
+  const q = fourth(time);
+  return {
+    at: mix([q.x, q.y, q.z], at, smooth(0, 0.25, time - THROW)),
+    turn: smooth(-0.42, -0.08, d),
+    f,
+    up,
+  };
 }
+/** So long she has the fourth stone on the tip of her tail. */
+const TOSSED = 0.64;
 /** Where the tip of her tail is: under the stone that she moves, and quickly back to the next. */
 function tip(t) {
+  const low = STONE.thick + TAIL.gap;
   const under = (i, x) => {
+    const w = i === 3 && thrown(x);
+    if (w) {
+      // Below it, also when it is already turned to the camera.
+      const down = mix([0, -1, 0], w.f, w.turn);
+      return w.at.map((c, j) => c + (low * down[j]) / Math.hypot(...down));
+    }
     const q = finale(x)[i];
-    return [q.x, q.y - STONE.thick - TAIL.gap, q.z];
+    return [q.x, q.y - low, q.z];
   };
   const HELD = 0.9 * FLY;
   const go = (i) => (i === 3 ? THROW : laidAt(i) - FLY);
@@ -557,7 +680,7 @@ function tip(t) {
     });
   };
   for (let i = 0; i < 4; i++) {
-    const hold = go(i) + (i === 3 ? 0.14 : HELD);
+    const hold = go(i) + (i === 3 ? TOSSED : HELD);
     if (t > hold) continue;
     if (i === 0 || t >= go(i)) return under(i, t);
     const from = go(i - 1) + HELD;
@@ -569,12 +692,10 @@ function tip(t) {
     );
   }
   // And down again after the throw.
-  const q = under(3, THROW + 0.14);
-  return [
-    q[0],
-    q[1] + 0.5 * smooth(0, 0.1, t - THROW - 0.14) - 0.9 * smooth(0.1, 0.6, t - THROW - 0.14),
-    q[2],
-  ];
+  const [q, before] = [0, 0.01].map((x) => under(3, THROW + TOSSED - x));
+  const d = t - THROW - TOSSED;
+  const slower = (1 - Math.exp(-d * 9)) / 9;
+  return q.map((c, i) => c + ((c - before[i]) / 0.01) * slower - (i === 1 ? 6 * d * d : 0));
 }
 export const TAIL = { thick: 0.58, gap: -0.07 };
 /** Points of the tail from its root to its tip, or null. */
@@ -595,19 +716,27 @@ export function tail(t) {
     ];
   }
   const low = STONE.thick + TAIL.gap;
-  // Only once, early: her tail does what it does at the end.
-  const n = SHOWN;
-  const u = (t - due(n) + flightOf(n)) / flightOf(n);
-  if (u < -0.3 || u > 1.5) return null;
-  const q = flight(n, clamp(u));
-  const k = smooth(-0.3, 0, u) * (1 - smooth(1.02, 1.45, u));
-  const y = lerp(-9, q.y - low + gives(n, t) * smooth(0.85, 1, u), k);
+  // Three times, early, late and at the last stone: her tail does what it does at the end.
+  const one = HINTS.find(({ n, comes, goes }) => t > due(n) + comes && t < due(n) + goes);
+  if (!one) return null;
+  const { n, comes, there, stays, goes } = one;
+  const d = t - due(n);
+  const u = clamp(1 + d / flightOf(n));
+  const q = flight(n, u);
+  const k = smooth(comes, there, d) * (1 - smooth(stays, goes, d));
+  const y = lerp(-9 + q.y, q.y - low + gives(n, t) * smooth(0.85, 1, u), k);
   const z = q.z - 1.5 * (1 - k);
   return [0, 1, 2, 3, 4, 5, 6].map((i) => {
-    const d = (6 - i) / 6;
-    return [q.x - 9 * d * d - 2.2 * Math.sin(7 * d) * (1 - d), y - 30 * d ** 1.15, z - 9 * d * d];
+    const e = (6 - i) / 6;
+    return [q.x - 9 * e * e - 2.2 * Math.sin(7 * e) * (1 - e), y - 30 * e ** 1.15, z - 9 * e * e];
   });
 }
+/** When one sees her tail under stone n, in seconds after the stone is there: it comes up, is under it, lets go, is gone. */
+export const HINTS = [
+  { n: SHOWN, comes: -1.3, there: -1, stays: 0.02, goes: 0.45 },
+  { n: LATE, comes: -0.38, there: -0.16, stays: 0.1, goes: 0.55 },
+  { n: END, comes: -0.5, there: -0.2, stays: 0.06, goes: 0.5 },
+];
 
 T.hint = due(SHOWN) - flightOf(SHOWN);
 
@@ -700,7 +829,7 @@ const CUTS = [
   [T.fall + 0.35, 0.75, 'fall'],
   [T.land + 0.25, 0.9, 'land'],
   [T.lays + 0.1, 0.85, 'face'],
-  [LAYS[2] + 0.55, 0.75, 'nose'],
+  [LAYS[2] + 0.42, 0.75, 'nose'],
   [T.cut - 0.06, 0.95, 'open'],
 ];
 const ease = (k) => k * k * k * (k * (k * 6 - 15) + 10);
@@ -791,6 +920,7 @@ export function state(time) {
     thick: 1 - smooth(T.fall + 0.2, T.fall + 0.5, t),
     bare: 1 - smooth(T.land, T.land + 0.4, t),
     sinks: sinks(t),
+    nose: twitch(t),
     shot: shot(t),
     thrown: thrown(time),
   };

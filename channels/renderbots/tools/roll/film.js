@@ -9,6 +9,7 @@ import {
   due,
   END,
   GIANT,
+  HINTS,
   HOME,
   LIE,
   placeOf,
@@ -18,6 +19,7 @@ import {
   state,
   T,
   TAIL,
+  THROW,
 } from './model.mjs';
 import { tailOf } from './tail.js';
 import { bed, canyon, clouds, cushion, glass, heaven, slab } from './things.js';
@@ -145,6 +147,12 @@ for (const [cat, fine] of [
       groom(toe, null, []);
       paw.add(toe);
     }
+/** The giant's nose, the only smooth pink thing in her face. */
+let nose = null;
+giant.neck.traverse((o) => {
+  if (o.material?.clearcoat > 0 && o.material.color.getHexString() === 'e8707a') nose = o;
+});
+const noseSize = nose.getWorldScale(v()).x;
 /** The paw that she stretches in her sleep. */
 const stretched = kitten.holder.children[0].children[1].children[2];
 const atRest = stretched.position.clone();
@@ -176,6 +184,11 @@ function place(time) {
   const beat = (t / SECONDS) * Math.PI * 2;
   giant.holder.position.set(HOME[0], HOME[1] + q.sinks, HOME[2]);
   giant.pose({ down: 1, lid: 1, low: 0.9, head: [0, 0.02, 0], breath: 0 });
+
+  {
+    const [forward, up, side] = q.nose;
+    nose.position.set(-side / noseSize, up / noseSize, forward / noseSize);
+  }
 
   const c = q.shot;
   ball.position.set(...q.ball.at);
@@ -293,6 +306,9 @@ window.measure = () => {
     surface: window.surface().join(),
     glassToKitten: 9,
     ballInFur: [9, 0, -9, 0],
+    ballToNose: [9],
+    stoneToBall: [9],
+    stoneToStone: [9],
     lifted: 0,
     stoneToGround: [9],
     tailToStone: [9],
@@ -326,7 +342,7 @@ window.measure = () => {
     giant.holder.position.y = HOME[1];
     const skin = hide();
     const q = v();
-    for (let t = T.land + 1.1; t < T.nose + 1.04; t += 0.04) {
+    for (let t = T.land + 1.1; t < T.boop; t += 0.04) {
       place(t);
       q.copy(ball.position);
       q.y -= state(t).sinks;
@@ -345,15 +361,42 @@ window.measure = () => {
       list.push(v().fromBufferAttribute(g, i));
     return list;
   };
-  for (let t = T.hint - 0.3; t < T.hint + 1.6; t += 0.05) {
+  for (const { n, comes, goes } of HINTS)
+    for (let t = due(n) + comes + 0.01; t < due(n) + goes; t += 0.05) {
+      place(t);
+      for (const o of slabs) if (o.visible) least('tailToPath', apart(tail.skin, o, few), t);
+      for (const q of free(0.2)) least('tailToBall', q.distanceTo(ball.position) - R, t);
+    }
+  // Her nose, point by point, while the ball is on it and above it.
+  const pink = nose.geometry.attributes.position;
+  for (let t = T.boop - 0.2; t < T.save; t += 1 / 60) {
     place(t);
-    if (!tail.skin.visible) continue;
-    for (const o of slabs) least('tailToPath', apart(tail.skin, o, few), t);
-    for (const q of free(0.2)) least('tailToBall', q.distanceTo(ball.position) - R, t);
+    nose.updateWorldMatrix(true, false);
+    for (let i = 0; i < pink.count; i++)
+      least(
+        'ballToNose',
+        p.fromBufferAttribute(pink, i).applyMatrix4(nose.matrixWorld).distanceTo(ball.position) - R,
+        t,
+      );
+  }
+  // The stone that she throws: it may touch neither the ball nor the path.
+  const points = passing.children[0]?.geometry ?? passing.geometry;
+  for (let t = THROW; t < T.cut; t += 1 / 60) {
+    place(t);
+    passing.updateWorldMatrix(true, true);
+    const at = points.attributes.position;
+    for (let i = 0; i < at.count; i += 2)
+      least(
+        'stoneToBall',
+        p.fromBufferAttribute(at, i).applyMatrix4(passing.matrixWorld).distanceTo(ball.position) -
+          R,
+        t,
+      );
+    for (const o of slabs) if (o.visible) least('stoneToStone', apart(passing, o, few), t);
   }
   for (let t = T.land; t < T.cut; t += 0.1) {
     place(t);
-    for (const o of slabs) {
+    for (const o of [...slabs, passing]) {
       if (!o.visible) continue;
       least('tailToStone', apart(tail.skin, o, few), t);
       least('stoneToGround', o.position.y - STONE.thick - HOME[1], t);
