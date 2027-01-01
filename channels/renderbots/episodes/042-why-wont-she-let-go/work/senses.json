@@ -1,0 +1,169 @@
+{
+  "film": "179f91b3d9e77d33",
+  "rounds": [
+    {
+      "at": "2027-01-01T08:21:33.690Z",
+      "fault": "giant cat fur blurs and stretches near the city",
+      "look": {
+        "film": 37,
+        "good": [
+          58,
+          74,
+          24,
+          79,
+          51,
+          69,
+          63
+        ],
+        "bad": [
+          41,
+          66,
+          29,
+          35,
+          27
+        ],
+        "counts": true
+      },
+      "sound": {
+        "film": 59,
+        "good": [
+          67,
+          34,
+          64,
+          47
+        ],
+        "bad": [
+          42,
+          36,
+          44,
+          46
+        ],
+        "counts": true
+      }
+    },
+    {
+      "at": "2027-01-01T08:25:56.463Z",
+      "fault": "giant cat arms detach sharply from the shoulders",
+      "look": {
+        "film": 24,
+        "good": [
+          38,
+          31,
+          40,
+          33,
+          28,
+          58,
+          45
+        ],
+        "bad": [
+          42,
+          46,
+          39,
+          43,
+          36
+        ],
+        "counts": false
+      },
+      "sound": {
+        "film": 47,
+        "good": [
+          53,
+          43,
+          67,
+          57
+        ],
+        "bad": [
+          58,
+          60,
+          46,
+          52
+        ],
+        "counts": false
+      }
+    },
+    {
+      "at": "2027-01-01T08:31:24.722Z",
+      "fault": "cat body stays rigid during steep dive",
+      "look": {
+        "film": 59,
+        "good": [
+          76,
+          64,
+          32,
+          55,
+          36,
+          41,
+          65
+        ],
+        "bad": [
+          38,
+          51,
+          28,
+          31,
+          53
+        ],
+        "counts": true
+      },
+      "sound": {
+        "film": 69,
+        "good": [
+          62,
+          35,
+          33,
+          77
+        ],
+        "bad": [
+          52,
+          29,
+          71,
+          37
+        ],
+        "counts": false
+      }
+    },
+    {
+      "at": "2027-01-01T08:35:43.786Z",
+      "fault": "crisp collisions and funny, well-timed audio",
+      "look": {
+        "film": 91,
+        "good": [
+          52,
+          41,
+          86,
+          28,
+          61,
+          38,
+          83
+        ],
+        "bad": [
+          34,
+          79,
+          57,
+          45,
+          77
+        ],
+        "counts": false
+      },
+      "sound": {
+        "film": 85,
+        "good": [
+          44,
+          64,
+          29,
+          77
+        ],
+        "bad": [
+          55,
+          49,
+          39,
+          73
+        ],
+        "counts": false
+      }
+    }
+  ],
+  "waived": {
+    "said": "do not wait for human approval instead optimize for views",
+    "at": "2027-01-01T08:36:08.476Z"
+  }
+}

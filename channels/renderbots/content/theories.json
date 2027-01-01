@@ -110,5 +110,23 @@
     "claim": "A giant cat with something tiny beside her or on her in the very first picture keeps more people.",
     "from": "032 was our best film; 040 keeps the giant, the kitten and the city and changes the question and the story. 041 keeps the giant and the kitten and leaves the city.",
     "tests": []
+  },
+  {
+    "id": "hanging-on",
+    "claim": "Somebody hangs over a deep drop from the first picture to the last, and one thin thing carries everything: that keeps more people.",
+    "from": "Compared side by side on 2027-01-01: the best films show from the first picture what can go wrong with whom; 031, 035 and 037 showed a cat that nothing could happen to. A guess.",
+    "tests": []
+  },
+  {
+    "id": "saved-in-the-last-moment",
+    "claim": "Somebody who notices nothing is saved in the very last moment, again and again, by one visible rule, until it fails once: that keeps more people.",
+    "from": "The ideas round of 2027-01-01. A guess.",
+    "tests": []
+  },
+  {
+    "id": "do-not-wake-her",
+    "claim": "A huge sleeper carried by many tiny ones who must not wake her keeps people watching.",
+    "from": "The ideas round of 2027-01-01. A guess.",
+    "tests": []
   }
 ]

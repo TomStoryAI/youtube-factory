@@ -1,5 +1,15 @@
 # Log
 
+## 2027-01-01
+
+**Release** 038 [Welches davon ist die Katze?](/memes.md) sofort auf YouTube, TikTok und Instagram, auf Wunsch des Menschen statt am 2. Januar.
+
+**Neu** Folgen 042 bis 044: [Warum lässt sie nicht los?](/hang.md), [Wer bewegt die Steine?](/roll.md), [Hundert Mäuse](/heist.md).
+
+**Änderung** 035 und 008 sind auf YouTube privat, sie hielten die wenigsten Zuschauer. Gelöscht ist nichts.
+
+**Regel** Will der Mensch nicht gefragt werden, hält `npm run senses -- renderbots 042 --waive "…"` seine Worte fest. Die blinden Runden bleiben Pflicht.
+
 ## 2026-12-31
 
 **Neu** Folge 041 [Wenn diese Katze einschläft, sinken alle](/deep.md): der Film ist ein Kreis, die Jury hat den Anfang gewählt.

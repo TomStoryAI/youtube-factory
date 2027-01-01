@@ -1,0 +1,12 @@
+{
+  "from": "clean:roll:0.35",
+  "crop": [
+    0,
+    0,
+    1080
+  ],
+  "words": [
+    "WHO MOVES",
+    "THEM?"
+  ]
+}

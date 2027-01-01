@@ -1,0 +1,86 @@
+{
+  "ideas": [
+    {
+      "name": "Why won't she let go?",
+      "mechanism": "who carries whom turns out to be the other way round",
+      "first": "A giant cat hangs over the city by the tail of a tiny kitten that sleeps on the moon, and the tail slips",
+      "stake": "A hundred metres of cat fall on the town, and the kitten off the moon",
+      "surprise": "She gets down safely and could let go, but then the moon would fly away with the kitten: she has been holding the kitten all the time",
+      "like": "relative of 032, one ingredient changed: the tiny one and the giant hold each other instead of knocking each other over"
+    },
+    {
+      "name": "Can a kitten stop a 100-metre cat?",
+      "mechanism": "a catastrophe runs from big to small and gets weaker",
+      "first": "A giant cat tips over towards a row of ever smaller cats, at the front a kitten",
+      "stake": "The kitten will be buried",
+      "surprise": "What reaches the kitten is a tap on the nose; it sneezes and the whole row sits up again",
+      "like": "relative of 032, one ingredient changed: the direction"
+    },
+    {
+      "name": "Can a kitten make a 100-metre cat yawn?",
+      "mechanism": "something catching jumps from face to face, also to the viewer",
+      "first": "A kitten desperately holds back a yawn in front of a row of faces",
+      "stake": "If the giant yawns, everything is sucked in",
+      "surprise": "The giant resists, and the viewer yawns",
+      "like": "relative of 032, one ingredient changed: a yawn instead of a bump"
+    },
+    {
+      "name": "The snail under the piano",
+      "mechanism": "the slowest runner against a deadline",
+      "first": "A snail crawls under a swinging grand piano, a strand of the rope snaps",
+      "stake": "The snail is flattened",
+      "surprise": "It is out at last, and turns round because it forgot its salad leaf",
+      "like": "no cat; suspense that needs no words"
+    },
+    {
+      "name": "Who is moving the stones?",
+      "mechanism": "the same rescue in the last moment, until it fails once",
+      "first": "A kitten sleeps in a glass ball that rolls off the last stone over an abyss, and the next stone lands just in time",
+      "stake": "The kitten falls into the canyon, and she does not even know",
+      "surprise": "A sleeping giant cat has moved the stones with the tip of her tail, in her dream: nobody was watching at all",
+      "like": "marble runs; our cat in the place of the marble"
+    },
+    {
+      "name": "Ten ducklings and the waterfall",
+      "mechanism": "a danger that was read wrongly",
+      "first": "Ten ducklings drift towards the edge of a waterfall",
+      "stake": "All of them go over",
+      "surprise": "It is the overflow of a garden bath, two centimetres high, and the last one is afraid anyway",
+      "like": "no cat; baby animals"
+    },
+    {
+      "name": "100 mice steal a sleeping cat",
+      "mechanism": "a kidnapping with the roles reversed",
+      "first": "A sleeping cat glides through the street on a hundred mice, towards a rocket",
+      "stake": "If she wakes, they are all lunch",
+      "surprise": "She has been awake all the time and steers them with her tail",
+      "like": "cat and mouse, heist films"
+    },
+    {
+      "name": "The cat in the hourglass",
+      "mechanism": "time itself buries the hero",
+      "first": "Sand pours on a cat in the upper half, she sinks",
+      "stake": "She disappears through the hole",
+      "surprise": "Cats are liquid: she flows through before the sand",
+      "like": "cats are liquid"
+    },
+    {
+      "name": "Steal the fish from under her nose",
+      "mechanism": "sneaking past a sleeper",
+      "first": "A kitten on tiptoe on the whiskers of a giant, one eye opens",
+      "stake": "She wakes up",
+      "surprise": "The giant was keeping the fish for the kitten",
+      "like": "red light, green light"
+    },
+    {
+      "name": "One seat too few",
+      "mechanism": "a game in which one drops out in each round",
+      "first": "Six cats race round five boxes, the music stops",
+      "stake": "Who gets no box?",
+      "surprise": "The last two sit in the same tiny box",
+      "like": "musical chairs, cats and boxes"
+    }
+  ],
+  "pick": "Who is moving the stones?",
+  "why": "The ten ideas of 042, and the second one that is built from them. Danger and movement are in the first picture, the rule is understood after two stones, and it can be told without words. The marble became our kitten, and the open question (who does this?) gets an answer that is hinted at after three seconds."
+}

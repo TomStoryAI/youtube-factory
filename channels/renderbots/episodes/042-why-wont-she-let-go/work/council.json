@@ -1,0 +1,25 @@
+{
+  "taken": [
+    "Show the giant in the first picture, not at the end of a long way up (independent reader)",
+    "Two cats instead of a chain of seven: the viewer has one thing to follow (independent reader, ChatGPT)",
+    "Ask early who holds whom (independent reader)",
+    "The butterfly on the nose looked like a broken blue picture, and the seconds around it were dead (Gemini, preview): it sits on the horn of the moon now, and its weight tips the whole moon",
+    "The moon hardly flew away (Gemini, preview): the tail now slips right out of her paw, with air between them, and she has to jump",
+    "Nothing in the finished film is bad enough to hold it back (Gemini, finished film); ChatGPT could not see it, picture limit"
+  ],
+  "rejected": [
+    "The danger that runs backwards from big to small (Gemini): crushed cats, and too close to 032",
+    "One note for every cat (our own first plan): it was the joke of 031",
+    "Cut everything between second 4 and 10 (Gemini, preview): a film of eleven seconds is below the limit of the owner",
+    "“No whooshes, no catch” in the sound (Gemini, preview): they are there; made louder instead of adding more",
+    "The tail goes through the moon (Gemini, finished film): it lies in front of it, looked at in the 4K pictures",
+    "The moon hovers instead of flying off (Gemini, finished film): the gap is wider than in the preview and she has to jump; a further flight would take the kitten out of the picture",
+    "Grainy fur (Gemini, finished film): it is the look of 032, our best film"
+  ],
+  "film": {
+    "at": "2027-01-01T08:17:54.176Z",
+    "seen": [
+      "179f91b3d9e77d33"
+    ]
+  }
+}

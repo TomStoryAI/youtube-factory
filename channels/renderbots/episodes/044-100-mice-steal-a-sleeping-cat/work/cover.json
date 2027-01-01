@@ -1,0 +1,9 @@
+{
+  "from": "clean:heist:13.9",
+  "crop": [
+    0,
+    0,
+    1080
+  ],
+  "words": ["100 MICE", "1 CAT"]
+}

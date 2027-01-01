@@ -32,6 +32,9 @@ Geteiltes Wissen: [YouTube Factory Wiki](../../../../wiki/index.md).
 * [Schlafende Katzen als Dominosteine](nap.md) - Folge 032: Reihe aus Katzen, Wiegenlied im Takt der Stöße, Schleife durch das Fell
 * [Wo schläft eine Riesenkatze?](bed.md) - Folge 040: die Riesin aus 032 sucht ein Bett, Größenwitz mit der Nasenspitze
 * [Wenn diese Katze einschläft, sinken alle](deep.md) - Folge 041: aufgeschnittenes Meer, Insel auf Schildkröte auf Riesenkatze
+* [Warum lässt sie nicht los?](hang.md) - Folge 042: Riesin hängt am Schwanz eines Kätzchens auf dem Mond, das erste Bild bedeutet am Ende das Gegenteil
+* [Wer bewegt die Steine?](roll.md) - Folge 043: Kätzchen in der Glaskugel, eine Regel, die einmal versagt
+* [Hundert Mäuse klauen eine schlafende Katze](heist.md) - Folge 044: das Opfer lenkt die Diebe zum Fisch
 * [Popcorn spielt Grieg](pop.md) - Folge 033: ohne Katze, jeder Knall eine Note, Physik für 1.351 Stücke, leiser Anfang
 * [Die Katze und das Loch](door.md) - Folge 034: feste Katze durch zu kleine Löcher, Quetschung im Shader, Blick durch die offene Tür
 * [Wan 2.2 auf diesem Rechner](wan.md) - für die Katze abgelehnt: sie sah in jeder Einstellung anders aus; was sonst gilt
