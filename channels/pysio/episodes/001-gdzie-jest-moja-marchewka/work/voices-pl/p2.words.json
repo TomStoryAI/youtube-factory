@@ -1,0 +1,42 @@
+{
+"prompt": "[happy] Moja marchewka! Mój nosek wrócił!",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "[happy]",
+"type": "word",
+"start": 0,
+"end": 0.064
+},
+{
+"text": "Moja",
+"type": "word",
+"start": 0.08,
+"end": 0.4
+},
+{
+"text": "marchewka!",
+"type": "word",
+"start": 0.48,
+"end": 1.44
+},
+{
+"text": "Mój",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "nosek",
+"type": "word",
+"start": 2,
+"end": 2.4
+},
+{
+"text": "wrócił!",
+"type": "word",
+"start": 2.48,
+"end": 3.36
+}
+]
+}

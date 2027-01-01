@@ -2,7 +2,7 @@
 import dataclasses
 import typing
 
-RATE = 30                               # pictures per second. After a change render the camera paths of the rooms again (plate_move.py, plate_playroom.py)
+RATE = 60                               # pictures per second (user's wish, 2026-12-30; 30 before). After a change render the camera paths of the rooms again (plate_move.py, plate_playroom.py)
 BED_GLIDE = 2.5                         # seconds the camera needs from the wide view of the bedroom to the bed
 FULL = (960, 540, 1.0)                  # camera: middle x, middle y, zoom
 

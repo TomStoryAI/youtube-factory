@@ -1,0 +1,48 @@
+{
+"prompt": "W wielkiej, wielkiej choince mieszka mały bałwanek.",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "W",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "wielkiej,",
+"type": "word",
+"start": 0.32,
+"end": 0.96
+},
+{
+"text": "wielkiej",
+"type": "word",
+"start": 1,
+"end": 1.48
+},
+{
+"text": "choince",
+"type": "word",
+"start": 1.52,
+"end": 2.24
+},
+{
+"text": "mieszka",
+"type": "word",
+"start": 2.56,
+"end": 2.96
+},
+{
+"text": "mały",
+"type": "word",
+"start": 3.12,
+"end": 3.44
+},
+{
+"text": "bałwanek.",
+"type": "word",
+"start": 3.52,
+"end": 4.4
+}
+]
+}

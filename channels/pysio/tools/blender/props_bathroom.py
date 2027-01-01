@@ -85,10 +85,15 @@ def tap(P, M):
     P.stroke([(-348, -432), (-318, -434), (-288, -432)], 10, "#E8BC5C", (.8, .8), rough=.05)
 
 
+MOUTH, INTO = -347, -268                    # lower edge of the tap; there a drop meets the water in the tub
+
+
 def water_drop(P, M, k):
     """k 0..1 it grows at the tap, 1..2 it falls into the tub."""
     r = 9 * min(1.0, k)
-    y = -342 + (0 if k < 1 else 84 * (k - 1) ** 2)
+    y = MOUTH + 1.7 * r                         # it hangs under the mouth of the tap, never over it (user)
+    if k > 1:
+        y += (INTO - y) * (k - 1) ** 2
     if r > 1.5:
         shape(P, M, [(-268, y - 1.7 * r), (-268 - .8 * r, y + .1 * r), (-268 - .5 * r, y + r), (-268 + .5 * r, y + r), (-268 + .8 * r, y + .1 * r)], "drop", 3.4, grid=3)
 
@@ -284,23 +289,3 @@ def dripping(M, view, k):
     P = ac.page("drop", -.5)
     with P.move((0, 0), (x, y), scale=TUB_U * q):
         water_drop(P, M, k)
-
-
-# ------------------------------------------------------------------ what he thinks of: his bed
-def bed_dream(P, M, at, s):
-    """His bed with the big pillow (no carrot to be seen!), about 360 x 230."""
-    P.rng.seed("beddream")
-    with P.move((0, 0), at, scale=s):
-        plate(P, M, [(-176, 60), (-176, -72), (-150, -96), (-118, -72), (-118, 60)], "wood_", 6, 14)
-        shape(P, M, [(-120, 40), (-120, 2), (0, -10), (140, 2), (150, 40), (0, 52)], "enamel", 5)
-        shape(P, M, [(-128, 0), (-122, -52), (-70, -66), (-22, -52), (-16, -10), (-60, 8)], "white", 5.6)
-        P.stroke([(-104, -30), (-82, -38), (-60, -34)], 3, "#9FB4BE", (.2, .2))
-        shape(P, M, [(-30, 48), (-34, 4), (10, -26), (80, -22), (142, -8), (152, 40), (60, 60)], "blanket", 5.6)
-        for f in ([(20, -10), (30, 14), (26, 40)], [(84, -10), (92, 14), (88, 38)]):
-            P.stroke(f, 3.2, "#8C7A56", (.4, .1))
-        plate(P, M, [(-176, 74), (-176, 40), (160, 40), (160, 74)], "wood_", 6, 8)
-        plate(P, M, [(140, 84), (140, -30), (156, -46), (184, -30), (184, 84)], "wood_", 6, 12)
-        for x, y in ((-150, -108), (160, -56)):
-            P.fill(ellipse(x, y, 15, 15), M["wood_"], grid=4)
-            P.stroke(ellipse(x, y, 15, 15, 0, 14), 5, closed=True)
-        plate(P, M, [(-172, 92), (-172, 70), (-144, 70), (-144, 92)], "wood_", 5, 5)

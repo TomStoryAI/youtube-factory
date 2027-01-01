@@ -1,0 +1,336 @@
+{
+"prompt": "[warmly] No, to jest pokój zabaw! [chuckles] Tyle zabawek, że nic tu nie można znaleźć!\n\n[long pause]\n\n[encouraging] No, Tuli, zajrzyj pod wóz strażacki!\n\n[long pause]\n\n[thoughtful] Pomyśl, Tuli. [short pause] Co robiłeś wczoraj?\n\n[long pause]\n\n[warmly] Piłeś dużo soczku... [mischievously] a potem było siusiu!\n\n[long pause]\n\n[delighted] Ach, taak! Może marchewka naprawdę tam jest!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[warmly]",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "No,",
+"type": "word",
+"start": 0.24,
+"end": 0.76
+},
+{
+"text": "to",
+"type": "word",
+"start": 0.88,
+"end": 0.96
+},
+{
+"text": "jest",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "pokój",
+"type": "word",
+"start": 1.36,
+"end": 1.68
+},
+{
+"text": "zabaw!",
+"type": "word",
+"start": 1.76,
+"end": 2.36
+},
+{
+"text": "[chuckles]",
+"type": "word",
+"start": 2.48,
+"end": 3.2
+},
+{
+"text": "Tyle",
+"type": "word",
+"start": 3.24,
+"end": 3.44
+},
+{
+"text": "zabawek,",
+"type": "word",
+"start": 3.52,
+"end": 4.053
+},
+{
+"text": "że",
+"type": "word",
+"start": 4.107,
+"end": 4.16
+},
+{
+"text": "nic",
+"type": "word",
+"start": 4.24,
+"end": 4.48
+},
+{
+"text": "tu",
+"type": "word",
+"start": 4.56,
+"end": 4.64
+},
+{
+"text": "nie",
+"type": "word",
+"start": 4.72,
+"end": 4.8
+},
+{
+"text": "można",
+"type": "word",
+"start": 4.84,
+"end": 5.04
+},
+{
+"text": "znaleźć!",
+"type": "word",
+"start": 5.12,
+"end": 5.733
+},
+{
+"text": "[long",
+"type": "word",
+"start": 5.76,
+"end": 6.133
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 6.427,
+"end": 6.8
+},
+{
+"text": "[encouraging]",
+"type": "word",
+"start": 6.88,
+"end": 7.051
+},
+{
+"text": "No,",
+"type": "word",
+"start": 7.086,
+"end": 7.2
+},
+{
+"text": "Tuli,",
+"type": "word",
+"start": 7.28,
+"end": 7.8
+},
+{
+"text": "zajrzyj",
+"type": "word",
+"start": 8,
+"end": 8.32
+},
+{
+"text": "pod",
+"type": "word",
+"start": 8.4,
+"end": 8.48
+},
+{
+"text": "wóz",
+"type": "word",
+"start": 8.56,
+"end": 8.72
+},
+{
+"text": "strażacki!",
+"type": "word",
+"start": 8.8,
+"end": 9.6
+},
+{
+"text": "[long",
+"type": "word",
+"start": 9.76,
+"end": 10.08
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 10.24,
+"end": 10.44
+},
+{
+"text": "[thoughtful]",
+"type": "word",
+"start": 10.48,
+"end": 10.533
+},
+{
+"text": "Pomyśl,",
+"type": "word",
+"start": 10.547,
+"end": 11.08
+},
+{
+"text": "Tuli.",
+"type": "word",
+"start": 11.12,
+"end": 11.84
+},
+{
+"text": "[short",
+"type": "word",
+"start": 12.16,
+"end": 12.187
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 12.2,
+"end": 12.227
+},
+{
+"text": "Co",
+"type": "word",
+"start": 12.24,
+"end": 12.32
+},
+{
+"text": "robiłeś",
+"type": "word",
+"start": 12.4,
+"end": 12.72
+},
+{
+"text": "wczoraj?",
+"type": "word",
+"start": 12.8,
+"end": 13.3
+},
+{
+"text": "[long",
+"type": "word",
+"start": 13.32,
+"end": 13.36
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 13.84,
+"end": 14.34
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 14.36,
+"end": 14.44
+},
+{
+"text": "Piłeś",
+"type": "word",
+"start": 14.46,
+"end": 14.72
+},
+{
+"text": "dużo",
+"type": "word",
+"start": 14.8,
+"end": 15.04
+},
+{
+"text": "soczku...",
+"type": "word",
+"start": 15.12,
+"end": 15.84
+},
+{
+"text": "[mischievously]",
+"type": "word",
+"start": 16,
+"end": 16.069
+},
+{
+"text": "a",
+"type": "word",
+"start": 16.08,
+"end": 16.16
+},
+{
+"text": "potem",
+"type": "word",
+"start": 16.32,
+"end": 16.72
+},
+{
+"text": "było",
+"type": "word",
+"start": 16.8,
+"end": 17.04
+},
+{
+"text": "siusiu!",
+"type": "word",
+"start": 17.12,
+"end": 17.72
+},
+{
+"text": "[long",
+"type": "word",
+"start": 17.76,
+"end": 17.84
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 18.16,
+"end": 18.503
+},
+{
+"text": "[delighted]",
+"type": "word",
+"start": 18.526,
+"end": 18.617
+},
+{
+"text": "Ach,",
+"type": "word",
+"start": 18.64,
+"end": 19.08
+},
+{
+"text": "taak!",
+"type": "word",
+"start": 19.12,
+"end": 20.04
+},
+{
+"text": "Może",
+"type": "word",
+"start": 20.08,
+"end": 20.24
+},
+{
+"text": "marchewka",
+"type": "word",
+"start": 20.32,
+"end": 20.8
+},
+{
+"text": "naprawdę",
+"type": "word",
+"start": 20.92,
+"end": 21.36
+},
+{
+"text": "tam",
+"type": "word",
+"start": 21.44,
+"end": 21.52
+},
+{
+"text": "jest!",
+"type": "word",
+"start": 21.6,
+"end": 22.16
+}
+]
+}

@@ -4,9 +4,11 @@ Pysio is a small, lovable snowman who lives in a round cottage inside a giant Ch
 He is curious, cheerful, a little scatterbrained, and he talks directly to the viewer like a
 friend. For a 2-year-old he is the child in the story: small, safe, funny, never mocked.
 
-> **Name:** **Pysio** (Polish; pronounced *PIH-shoh*). Dictation/Whisper may write *Pico*,
-> *Pitcher* or *Picher* — always the same snowman, always spelled **Pysio** in scripts,
-> subtitles and prompts.
+> **Name in the films since 2026-12-30: Tuli** (chosen by the user, same spelling in Polish, German and English; from Polish *tulić*,
+> to cuddle). Spoken lines, titles and subtitles say Tuli. Folders, code and older documents still say Pysio, the working name.
+>
+> **Old name:** **Pysio** (Polish; pronounced *PIH-shoh*). Dictation/Whisper may write *Pico*,
+> *Pitcher* or *Picher* — always the same snowman.
 
 ## Visual reference (style target)
 
@@ -121,7 +123,7 @@ laugh, arms up) · `carrotBoop` (stick the nose back on, wiggle it) · `wave` ·
 
 Pysio speaks in Polish and German (English deferred for v1) with a bright, curious, playful
 child-like voice. Key lines are short and musical; his refrain „Marchewko, gdzie jesteś?" /
-„Karotte, wo bist du?" is said with the same rhythm every time.
+„Möhre, wo bist du?" is said with the same rhythm every time.
 
 ## Episode 001 story corrections (2026-12-18)
 

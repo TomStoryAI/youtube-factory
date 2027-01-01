@@ -1,0 +1,210 @@
+{
+"prompt": "[excited] Aha! Das Badezimmer! [hopeful] Vielleicht ist sie ja dort... [excited] Schnell hin!\n\n[long pause]\n\n[playful] Möhre, wo bist du?\n\n[long pause]\n\n[surprised] Ooooh, nur die Ente! [disappointed] Hier ist die Möhre auch nicht.",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.137
+},
+{
+"text": "Aha!",
+"type": "word",
+"start": 0.171,
+"end": 0.56
+},
+{
+"text": "Das",
+"type": "word",
+"start": 0.64,
+"end": 1.2
+},
+{
+"text": "Badezimmer!",
+"type": "word",
+"start": 1.28,
+"end": 2.2
+},
+{
+"text": "[hopeful]",
+"type": "word",
+"start": 2.4,
+"end": 2.464
+},
+{
+"text": "Vielleicht",
+"type": "word",
+"start": 2.48,
+"end": 2.88
+},
+{
+"text": "ist",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "sie",
+"type": "word",
+"start": 3.16,
+"end": 3.2
+},
+{
+"text": "ja",
+"type": "word",
+"start": 3.32,
+"end": 3.44
+},
+{
+"text": "dort...",
+"type": "word",
+"start": 3.48,
+"end": 4
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 4.16,
+"end": 4.224
+},
+{
+"text": "Schnell",
+"type": "word",
+"start": 4.24,
+"end": 4.48
+},
+{
+"text": "hin!",
+"type": "word",
+"start": 4.56,
+"end": 5.04
+},
+{
+"text": "[long",
+"type": "word",
+"start": 5.2,
+"end": 5.573
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 5.867,
+"end": 6.24
+},
+{
+"text": "[playful]",
+"type": "word",
+"start": 6.32,
+"end": 6.427
+},
+{
+"text": "Möhre,",
+"type": "word",
+"start": 6.453,
+"end": 7.28
+},
+{
+"text": "wo",
+"type": "word",
+"start": 7.44,
+"end": 7.68
+},
+{
+"text": "bist",
+"type": "word",
+"start": 7.76,
+"end": 8.08
+},
+{
+"text": "du?",
+"type": "word",
+"start": 8.16,
+"end": 8.52
+},
+{
+"text": "[long",
+"type": "word",
+"start": 8.56,
+"end": 8.64
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 9.16,
+"end": 9.72
+},
+{
+"text": "[surprised]",
+"type": "word",
+"start": 9.76,
+"end": 9.893
+},
+{
+"text": "Ooooh,",
+"type": "word",
+"start": 9.92,
+"end": 10.64
+},
+{
+"text": "nur",
+"type": "word",
+"start": 10.72,
+"end": 10.88
+},
+{
+"text": "die",
+"type": "word",
+"start": 10.96,
+"end": 11.12
+},
+{
+"text": "Ente!",
+"type": "word",
+"start": 11.2,
+"end": 12.04
+},
+{
+"text": "[disappointed]",
+"type": "word",
+"start": 12.32,
+"end": 12.448
+},
+{
+"text": "Hier",
+"type": "word",
+"start": 12.48,
+"end": 12.64
+},
+{
+"text": "ist",
+"type": "word",
+"start": 12.72,
+"end": 12.8
+},
+{
+"text": "die",
+"type": "word",
+"start": 12.88,
+"end": 12.96
+},
+{
+"text": "Möhre",
+"type": "word",
+"start": 13.04,
+"end": 13.36
+},
+{
+"text": "auch",
+"type": "word",
+"start": 13.44,
+"end": 13.68
+},
+{
+"text": "nicht.",
+"type": "word",
+"start": 13.76,
+"end": 14.4
+}
+]
+}

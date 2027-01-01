@@ -1,0 +1,210 @@
+{
+"prompt": "[surprised] Ojej, coś się tam rusza! [curious] Czy to marchewka?\n\n[long pause]\n\n[chuckles] Hihi! Może twoja marchewka jeszcze śpi!\n\n[long pause]\n\n[excited] Szybko, obudź tego śpiocha!\n\n[long pause]\n\n[counting playfully] Raz... dwa... trzy... hop!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[surprised]",
+"type": "word",
+"start": 0,
+"end": 0.069
+},
+{
+"text": "Ojej,",
+"type": "word",
+"start": 0.08,
+"end": 0.8
+},
+{
+"text": "coś",
+"type": "word",
+"start": 0.96,
+"end": 1.2
+},
+{
+"text": "się",
+"type": "word",
+"start": 1.24,
+"end": 1.36
+},
+{
+"text": "tam",
+"type": "word",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "rusza!",
+"type": "word",
+"start": 1.64,
+"end": 2.2
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 2.48,
+"end": 2.52
+},
+{
+"text": "Czy",
+"type": "word",
+"start": 2.533,
+"end": 2.56
+},
+{
+"text": "to",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "marchewka?",
+"type": "word",
+"start": 2.8,
+"end": 3.4
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 4,
+"end": 4.52
+},
+{
+"text": "[chuckles]",
+"type": "word",
+"start": 4.56,
+"end": 4.8
+},
+{
+"text": "Hihi!",
+"type": "word",
+"start": 4.88,
+"end": 5.24
+},
+{
+"text": "Może",
+"type": "word",
+"start": 5.44,
+"end": 5.68
+},
+{
+"text": "twoja",
+"type": "word",
+"start": 5.76,
+"end": 6
+},
+{
+"text": "marchewka",
+"type": "word",
+"start": 6.08,
+"end": 6.56
+},
+{
+"text": "jeszcze",
+"type": "word",
+"start": 6.64,
+"end": 6.88
+},
+{
+"text": "śpi!",
+"type": "word",
+"start": 6.96,
+"end": 7.32
+},
+{
+"text": "[long",
+"type": "word",
+"start": 7.36,
+"end": 7.68
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 7.92,
+"end": 8.24
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 8.32,
+"end": 8.373
+},
+{
+"text": "Szybko,",
+"type": "word",
+"start": 8.387,
+"end": 8.96
+},
+{
+"text": "obudź",
+"type": "word",
+"start": 9.12,
+"end": 9.4
+},
+{
+"text": "tego",
+"type": "word",
+"start": 9.44,
+"end": 9.6
+},
+{
+"text": "śpiocha!",
+"type": "word",
+"start": 9.68,
+"end": 10.187
+},
+{
+"text": "[long",
+"type": "word",
+"start": 10.213,
+"end": 10.32
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 10.6,
+"end": 10.898
+},
+{
+"text": "[counting",
+"type": "word",
+"start": 10.916,
+"end": 10.951
+},
+{
+"text": "playfully]",
+"type": "word",
+"start": 10.969,
+"end": 11.022
+},
+{
+"text": "Raz...",
+"type": "word",
+"start": 11.04,
+"end": 11.76
+},
+{
+"text": "dwa...",
+"type": "word",
+"start": 11.92,
+"end": 12.6
+},
+{
+"text": "trzy...",
+"type": "word",
+"start": 12.8,
+"end": 13.48
+},
+{
+"text": "hop!",
+"type": "word",
+"start": 13.6,
+"end": 14.16
+}
+]
+}

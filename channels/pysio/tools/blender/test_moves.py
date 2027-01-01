@@ -45,13 +45,19 @@ plain_arm, plain_mitten, plain_head, plain_turned = ps.arm, ps.mitten, ps.head, 
 WHO = [None]
 
 
-def arm(P, M, s, *a, **k):
+def arm(P, M, s, e, w, *a, **k):
     WHO[0] = None if P.name == "bubble" else k.get("name") or ("L" if s is ps.L else "R")
-    return plain_arm(P, M, s, *a, **k)
+    if WHO[0]:
+        x, y = np.subtract(e, s), np.subtract(w, e)
+        LOG[-1]["elbow " + WHO[0]] = np.arctan2(x[0] * y[1] - x[1] * y[0], x @ y)
+    return plain_arm(P, M, s, e, w, *a, **k)
 
 
-def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0):
+def mitten(P, M, w, point, size=1.0, roll=1.0, front=True, side="L", parts="all", grip=0.0, tuck=0.0):
     if WHO[0] and P.name != "bubble":
+        v = P.T[:2, :2] @ np.asarray(point, float)
+        LOG[-1]["hand turn " + WHO[0]] = np.arctan2(v[1], v[0])
+    if WHO[0] and P.name != "bubble" and tuck < .5 and ps.THUMB:          # a thumb that is tucked away cannot be seen turning
         t = max(-1, min(1, roll)) * (1 if side == "L" else -1)
         LOG[-1]["thumb " + WHO[0]] = np.arctan2(t, (1 - t * t) ** .5 * (1 if front else -1))
 
@@ -124,6 +130,24 @@ for name, p in scene.PARTS.items():
                     d = abs((q[k] - old[k] + np.pi) % (2 * np.pi) - np.pi)
                     if d > (.62 if k == "turn" else 1.45) * SLOWER:
                         bad.append(f"{name} {n / RATE:.2f} s: {k} jumps by {np.degrees(d):.0f} degrees")
+# A twist: within a fifth of a second the thumb goes round the hand, or the elbow folds through to the other side. Each picture alone looks fine.
+SHORT = round(RATE / 5)
+TWIST = {"thumb": 85, "elbow": 150, "hand turn": 125}          # hand turn: the direction of the fingers
+for name, log in RUN.items():
+    for kind, limit in TWIST.items():
+        for side in "LR":
+            k, last = f"{kind} {side}", -99
+            if (name, k) in getattr(scene, "QUICK", ()):
+                continue
+            for n in range(SHORT, len(log)):
+                p, q = log[n - SHORT], log[n]
+                if k not in p or k not in q or abs(q.get("turn", 0) - p.get("turn", 0)) > .25:          # while he turns round we see his hands from another side
+                    continue
+                d = float(np.degrees(abs((q[k] - p[k] + np.pi) % (2 * np.pi) - np.pi)))
+                if d > limit:
+                    if n - last > SHORT:
+                        bad.append(f"{name} {(n - SHORT) / RATE:.2f} s: {k} twists by {d:.0f} degrees in {SHORT / RATE:.1f} s")
+                    last = n
 bad += MIXED.values()
 names = list(scene.PARTS)
 for x, y in zip(names, names[1:]):

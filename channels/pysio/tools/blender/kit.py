@@ -28,6 +28,7 @@ from PIL import Image
 
 import guard
 import script as sc
+import zzz
 from parts import RATE
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -37,13 +38,16 @@ WORKERS = guard.HEAVY.places            # how many run at once on this computer 
 HEAP = 90                               # pictures per Blender at most: it never grows big, and small jobs get their turn in between
 DRAWS = ("acting", "drawn_pysio", "glide", "glide_playroom", "inkdraw", "moves", "paintkit", "parts", "poses", "props", "rooms", "speech", "timing")          # what a picture depends on
 QUALITY = {"fine": dict(size=[2400, 1350], samples=32, target=[1920, 1080], every=1, crf=15),
-           "rough": dict(size=[960, 540], samples=6, target=[960, 540], every=3, crf=22)}
+           "rough": dict(size=[960, 540], samples=6, target=[960, 540], every=RATE // 10, crf=22)}
+
+# "fast": the usual way of the AAC encoder in ffmpeg 9.1 never ends with some sounds (short effects, 2026-12-29)
+AAC = ["-c:a", "aac", "-aac_coder", "fast", "-ac", "2", "-b:a", "192k"]
 
 
 def mark(*files):
     h = hashlib.sha1()
     for f in files:
-        h.update(f.name.encode() + f.read_bytes())
+        h.update(f.encode() if isinstance(f, str) else f.name.encode() + f.read_bytes())
     return h.hexdigest()[:16]
 
 
@@ -85,13 +89,17 @@ class Scene:
         os.environ["PYSIO_VOICE"] = self.voice
 
     # ---------------------------------------------------------- which pictures
+    def guess(self):
+        """The Polish lines: his mouth follows them as long as there is no recording. Other words in script.md change no picture."""
+        return json.dumps([(q["name"], q["text"]) for q in sc.lines(self.dir / "script.md") if q["lang"] == "pl"])
+
     def plan(self, names=()):
         """Fingerprints of all pictures; asked again only if a script or a recording has changed."""
         self.prepare()
         sounds = sorted((self.dir / "voice" / self.voice).glob("*.json")) if self.voice else []
-        m = mark(*(HERE / f"{n}.py" for n in DRAWS), *sorted(HERE.glob("props_*.py")), self.code, *sounds)
+        m = mark(*(HERE / f"{n}.py" for n in DRAWS), *sorted(HERE.glob("props_*.py")), self.code, self.guess(), *sounds)
         needs = re.findall(r"^# needs: (.+)$", self.code.read_text(encoding="utf8"), re.M)          # files, seen from the folder of the scene
-        own = mark(*(HERE / f"{n}.py" for n in ("inkdraw", "paintkit", "parts", "timing")), self.code, *(self.dir / n for line in needs for n in line.split()))
+        own = mark(*(HERE / f"{n}.py" for n in ("inkdraw", "paintkit", "parts", "timing")), self.code, self.guess(), *(self.dir / n for line in needs for n in line.split()))
         f = self.build / f"plan.{self.voice or 'stumm'}.json"
         if f.exists():
             old = json.loads(f.read_text(encoding="utf8"))
@@ -108,9 +116,20 @@ class Scene:
             o.unlink()
         for name, p in got["parts"].items():
             if p["whole"]:                              # draws everything itself: the code is its fingerprint
-                p["pictures"] = [[None, f"{own}-{name}-{n:04d}", False] for n in range(len(p["pictures"]))]
+                said = [(a, b, mark(f)[:8]) for a, b, f in self.spoken(got["cues"], name)]          # only while he speaks a picture depends on the recording: all others serve every language
+                p["pictures"] = [[None, f"{own}-{name}-{n:04d}" + "".join(f"-{m}" for a, b, m in said if a - .2 <= n / RATE <= b + .2), False] for n in range(len(p["pictures"]))]
         f.write_text(json.dumps(got), encoding="utf8")
         return got
+
+    def spoken(self, cues, part):
+        """[(from, to, file)] of the lines he speaks on the clock of this part."""
+        who = {q["name"] for q in sc.lines(self.dir / "script.md") if q["who"] == "PYSIO"}
+        out = []
+        for name, (p, at) in cues.items():
+            f = self.dir / "voice" / self.voice / f"{name}.json"
+            if self.voice and p == part and name in who and f.exists():
+                out.append((at, at + json.loads(f.read_text(encoding="utf8"))["seconds"], f))
+        return out
 
     def ask(self, what):
         o = self.build / "names.json"
@@ -156,6 +175,20 @@ class Scene:
                 break
             before += len(d["pictures"]) / RATE
         used = {r[0] for r in p["pictures"]}
+        title = self.dir / "title" / (self.voice or "pl")          # from tools/title/title.cjs; only the first scene of a film has one
+        if not before and (title / "title.json").exists():
+            more.update(title=str(title), title_mark=mark(HERE / "title.py", *sorted(title.glob("*.*"))))
+        code, last = self.code.read_text(encoding="utf8"), part == list(plan["parts"])[-1]
+        again = re.search(r"^# title: (\S+) comes back for the last ([\d.]+) s", code, re.M)          # the end of the film
+        if again and last:
+            title = self.dir / again[1] / (self.voice or "pl")
+            more.update(title=str(title), title_begin=len(p["pictures"]) / RATE - float(again[2]), title_mark=mark(HERE / "title.py", *sorted(title.glob("*.*"))))
+        snore = re.search(r"^# zzz: (\d+) (\d+) at ([\d. ]+)$", code, re.M)          # see zzz.py; seconds of the scene
+        if snore:
+            starts = [round(float(v) - before, 3) for v in snore[3].split()]
+            starts = [a for a in starts if a < len(p["pictures"]) / RATE and a + zzz.END > 0]
+            if starts:
+                more.update(zzz=[[int(snore[1]), int(snore[2])], starts], zzz_mark=mark(HERE / "zzz.py"))
         return dict(pictures=p["pictures"], camera=p["camera"], camera_from=p["camera_from"], whole=p["whole"], snow_from=before, views={k: v for k, v in plan["views"].items() if k in used}, size=q["size"], target=q["target"],
                     crf=q["crf"], rim=str(SETS / "rim.png"), rooms=str(SETS / f"layers-{q['size'][0]}"), figures=str(self.build / f"pysio-{q['size'][0]}"), **more)
 
@@ -164,6 +197,12 @@ class Scene:
         f.write_text(json.dumps(job), encoding="utf8")
         guard.run([sys.executable, HERE / "compose.py", f], guard.LIGHT, check=True)
 
+    def shown(self, plan, part, every):
+        """Which picture the preview shows, half an `every` at a time: while he talks a new one each time, or else his lips do not fit the words."""
+        half, last = every // 2, len(plan["parts"][part]["pictures"]) - 1
+        spans = [(a * RATE - every, b * RATE + every) for a, b, _ in self.spoken(plan["cues"], part)]
+        return [min(last, n if any(a <= n <= b for a, b in spans) else n // every * every) for n in range(0, -(-(last + 1) // every) * every, half)]
+
     # ---------------------------------------------------------- clips and sheets
     def clip(self, names, quality):
         q = QUALITY[quality]
@@ -171,14 +210,15 @@ class Scene:
         plan = self.plan()
         names = names or list(plan["parts"])
         t1 = time.time()
-        drawn, rooms = self.render(plan, {n: list(range(0, len(plan["parts"][n]["pictures"]), q["every"])) for n in names}, q)
+        show = {n: self.shown(plan, n, q["every"]) if self.voice and q["every"] > 1 else None for n in names}
+        drawn, rooms = self.render(plan, {n: sorted(set(show[n])) if show[n] else list(range(0, len(plan["parts"][n]["pictures"]), q["every"])) for n in names}, q)
         t2 = time.time()
         # a part whose pictures and camera are the same as last time keeps its clip
         jobs, clips = [], []
         code = mark(HERE / "compose.py", HERE / "timing.py")
         for n in names:
             out = self.build / f"{quality}-{n}{'.' + self.voice if self.voice else ''}.mp4"
-            job = self.part_job(plan, n, q, clip=str(out), every=q["every"])
+            job = self.part_job(plan, n, q, clip=str(out), every=q["every"], **(dict(show=show[n]) if show[n] else {}))
             sign = hashlib.sha1((code + json.dumps(job, sort_keys=True)).encode()).hexdigest()
             note = out.with_suffix(".sign")
             clips.append(out)
@@ -194,7 +234,7 @@ class Scene:
         if len(names) < len(plan["parts"]):
             target = target.with_name(f"{target.stem}-{'-'.join(names)}.mp4")
         new = self.build / "joined.mp4"
-        self.join(clips, new, plan if len(names) == len(plan["parts"]) else None)
+        self.join(clips, new, plan if len(names) == len(plan["parts"]) else None, q["every"])
         if target.exists() and not short and target.read_bytes() != new.read_bytes():
             old = self.dir / "old"
             old.mkdir(exist_ok=True)
@@ -204,32 +244,39 @@ class Scene:
         print(f"ok {target}\n   {drawn} pictures drawn, {rooms} room views, {len(jobs)} of {len(names)} parts put together | plan {t1 - t0:.0f} s, drawing {t2 - t1:.0f} s, joining {time.time() - t2:.0f} s")
         return target
 
-    def join(self, clips, target, plan):
+    def join(self, clips, target, plan, every=1):
         todo = self.build / "join.txt"
         todo.write_text("".join(f"file '{c.as_posix()}'\n" for c in clips), encoding="utf8")
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(todo)]
-        said = self.recordings(plan) if plan and self.voice else []
+        said = self.recordings(plan, every) if plan and self.voice else []
         if not said:
             guard.run(cmd + ["-c", "copy", "-movflags", "+faststart", str(target)], guard.LIGHT, check=True)
             return
-        seconds = sum(len(p["pictures"]) for p in plan["parts"].values()) / RATE
+        seconds = sum(self.lasts(p, every) for p in plan["parts"].values())
         mix_ = "".join(f"[{i + 1}]aresample=48000,adelay={round(at * 1000)}:all=1[v{i}];" for i, (_, at) in enumerate(said))
         for f, _ in said:
             cmd += ["-i", str(f)]
-        cmd += ["-filter_complex", f"{mix_}{''.join(f'[v{i}]' for i in range(len(said)))}amix=inputs={len(said)}:normalize=0,apad,atrim=0:{seconds:.4f}[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        # silence as long as the scene is mixed in; "apad" after amix never ends in ffmpeg 9.1 (2026-12-29)
+        cmd += ["-filter_complex", f"{mix_}anullsrc=r=48000:cl=stereo:d={seconds:.4f}[still];[still]{''.join(f'[v{i}]' for i in range(len(said)))}amix=inputs={len(said) + 1}:normalize=0,atrim=0:{seconds:.4f}[a]", "-map", "0:v", "-map", "[a]", "-c:v", "copy", *AAC,
                 "-movflags", "+faststart", str(target)]
         guard.run(cmd, guard.LIGHT, check=True)
 
-    def recordings(self, plan):
-        """[(file, second in the scene)] of all lines that have a recording."""
+    @staticmethod
+    def lasts(part, every):
+        """Seconds of a part in the film. The preview shows only ten drawings a second: a part may last a little longer there."""
+        return -(-len(part["pictures"]) // every) * every / RATE
+
+    def recordings(self, plan, every=1):
+        """[(file, second in the scene)] of all lines and sounds that have a recording."""
         start, t = {}, 0.0
         for name, p in plan["parts"].items():
-            start[name], t = t, t + len(p["pictures"]) / RATE
+            start[name], t = t, t + self.lasts(p, every)
         out = []
         for name, (part, at) in plan["cues"].items():
             f = next(iter(sorted((self.dir / "voice" / self.voice).glob(f"{name}.*[!n]"))), None)
             if f:
-                out.append((f, start[part] + at))
+                files = [f] + sorted(f.parent.glob(f"{name}~*.wav"))          # variations of a sound take turns: no two steps alike
+                out += [(files[i % len(files)], start[part] + x) for i, x in enumerate(at if isinstance(at, list) else [at])]
         return out
 
     def stills(self, out, cols, specs, quality):
@@ -265,13 +312,13 @@ class Episode:
         raise SystemExit(f"no scene {name}: {[s['folder'] for s in self.info['scenes']]}")
 
     def film(self, voice, rough):
-        name = "preview.mp4" if rough else f"clip.{voice}.mp4" if voice else "clip.mp4"
+        name = f"{'preview' if rough else 'clip'}{'.' + voice if voice else ''}.mp4"
         clips, melt = [], []
         for s in self.info["scenes"]:
             d = self.dir / "scenes" / s["folder"]
             c = d / name
             if not c.exists() and voice:
-                c = d / "clip.mp4"
+                c = d / ("preview.mp4" if rough else "clip.mp4")
             if c.exists():
                 clips.append(c)
                 melt.append(s.get("dissolve", 0))
@@ -284,7 +331,7 @@ class Episode:
         have = [self.probe(c) for c in clips]
         for i, (sec, sound) in enumerate(have):
             f += f"[{i}:v]settb=1/{RATE},setpts=N,scale={size[0]}:{size[1]}[v{i}];"
-            f += (f"[{i}:a]aresample=48000[a{i}];" if sound else f"anullsrc=r=48000:cl=stereo,atrim=0:{sec:.4f}[a{i}];") if voice else ""
+            f += (f"anullsrc=r=48000:cl=stereo:d={sec:.4f}[q{i}];[q{i}][{i}:a]amix=inputs=2:normalize=0,atrim=0:{sec:.4f}[a{i}];" if sound else f"anullsrc=r=48000:cl=stereo:d={sec:.4f}[a{i}];") if voice else ""
         v, a, at = "[v0]", "[a0]", have[0][0]
         for i in range(1, len(clips)):
             m = melt[i - 1]
@@ -295,8 +342,8 @@ class Episode:
                 f += f"{v}[v{i}]concat=n=2:v=1:a=0,settb=1/{RATE},setpts=N[x{i}];"
                 f += f"{a}[a{i}]concat=n=2:v=0:a=1[y{i}];" if voice else ""
             v, a, at = f"[x{i}]", f"[y{i}]", at + have[i][0] - m
-        out = self.dir / ("film.preview.mp4" if rough else f"film.{voice or 'stumm'}.mp4")
-        cmd += ["-filter_complex", f.rstrip(";"), "-map", v] + (["-map", a, "-c:a", "aac", "-b:a", "192k"] if voice else [])
+        out = self.dir / (f"film.preview{'.' + voice if voice else ''}.mp4" if rough else f"film.{voice or 'stumm'}.mp4")
+        cmd += ["-filter_complex", f.rstrip(";"), "-map", v] + (["-map", a, *AAC] if voice else [])
         guard.run(cmd + ["-r", str(RATE), "-c:v", "libx264", "-crf", "22" if rough else "15", "-preset", "fast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], guard.LIGHT._replace(cpu=50), check=True)
         print(f"ok {out}  {at:.1f} s, {len(clips)} scenes")
 

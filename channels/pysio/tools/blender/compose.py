@@ -16,6 +16,8 @@ from PIL import Image, ImageDraw
 
 from parts import RATE
 from timing import tr
+import zzz
+from title import Title
 
 _v = np.arange(256) / 255
 TO_LIGHT = np.where(_v <= .04045, _v / 12.92, ((_v + .055) / 1.055) ** 2.4).astype(np.float32)
@@ -106,9 +108,22 @@ class Part:
         self.size, self.out = tuple(job["size"]), tuple(job["target"])
         self.rim = Image.open(job["rim"]).convert("RGBA").resize(self.out, Image.LANCZOS)
         self.rooms, self.figures = pathlib.Path(job["rooms"]), pathlib.Path(job["figures"])
+        self.title = Title(job["title"], self.out, job.get("title_begin")) if job.get("title") else None
         self.room = functools.lru_cache(2)(lambda v: Room(self.rooms, self.j["views"][v]["finger"], self.j["views"][v]["window"], self.size))
 
     def picture(self, n):
+        return self.finish(self.inside(n), n / RATE)
+
+    def finish(self, im, t):
+        """The title at the beginning and the end of the film, and the paper border."""
+        if self.title and self.title.there(t):
+            im = self.title.over(im, t)
+        else:
+            im = im.copy()
+        im.paste(self.rim, (0, 0), self.rim)
+        return im
+
+    def inside(self, n):
         view, finger, under = self.j["pictures"][n]
         t = n / RATE
         if self.j["whole"]:
@@ -123,17 +138,27 @@ class Part:
                 elif name in room.layer:
                     room.layer[name].over(pic)
             im = Image.fromarray(TO_PIXEL[(np.clip(pic, 0, 1) * 8191 + .5).astype(np.uint16)])
+        if self.j.get("zzz"):
+            spot, starts = self.j["zzz"]
+            im = zzz.over(im, t, spot, starts)
         k = im.width / 1920
-        im = im.resize(self.out, Image.LANCZOS, box=tuple(v * k for v in window_of(self.j["camera"], t + self.j["camera_from"])))
-        im.paste(self.rim, (0, 0), self.rim)
-        return im
+        return im.resize(self.out, Image.LANCZOS, box=tuple(v * k for v in window_of(self.j["camera"], t + self.j["camera_from"])))
 
-    def clip(self, path, every):
+    def clip(self, path, every, show=None):
+        """show: the numbers of the pictures, two for every `every` (kit.py, shown); else every `every`th. A title moves at full RATE, in the preview too."""
+        many = every // (2 if show else 1) if self.title else 1          # so many pictures of the clip for one drawn picture
         tmp = pathlib.Path(path).with_suffix(".part.mp4")
-        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.out[0]}x{self.out[1]}", "-r", str(RATE // every), "-i", "-", "-r", str(RATE), "-c:v", "libx264",
+        p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.out[0]}x{self.out[1]}", "-r", str(RATE // every * (2 if show else 1) * many), "-i", "-", "-r", str(RATE), "-c:v", "libx264",
                               "-crf", str(self.j["crf"]), "-preset", "fast", "-threads", "2", "-pix_fmt", "yuv420p", "-video_track_timescale", "15360", str(tmp)], stdin=subprocess.PIPE)
-        for n in range(0, len(self.j["pictures"]), every):
-            p.stdin.write(self.picture(n).tobytes())
+        old = pic = None
+        at = 0
+        for n in show or range(0, len(self.j["pictures"]), every):
+            if n != old:
+                old, im = n, self.inside(n)
+                pic = self.finish(im, n / RATE).tobytes()
+            for _ in range(many):
+                p.stdin.write(self.finish(im, at / RATE).tobytes() if many > 1 and self.title.there(at / RATE) else pic)
+                at += 1
         p.stdin.close()
         if p.wait():
             raise SystemExit(f"ffmpeg failed: {path}")
@@ -147,4 +172,4 @@ if __name__ == "__main__":
         for n, path in job["stills"]:
             part.picture(n).save(path)
     else:
-        part.clip(job["clip"], job["every"])
+        part.clip(job["clip"], job["every"], job.get("show"))

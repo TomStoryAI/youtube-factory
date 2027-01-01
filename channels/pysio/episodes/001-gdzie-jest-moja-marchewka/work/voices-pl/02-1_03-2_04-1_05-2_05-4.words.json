@@ -1,0 +1,270 @@
+{
+"prompt": "[whispers] Ciiii... [short pause] Tuli już się budzi. Popatrzcie!\n\n[long pause]\n\n[warmly] Dzień dobry, śpiochu!\n\n[long pause]\n\n[surprised] Ojej! [curious] Powiedz no, Tuli, gdzie zostawiłeś swoją marchewkę?\n\n[long pause]\n\n[happy] I hop, z łóżka!\n\n[long pause]\n\n[playfully] Hop, hop, hop, po schodkach w górę!",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[whispers]",
+"type": "word",
+"start": 0,
+"end": 0.267
+},
+{
+"text": "Ciiii...",
+"type": "word",
+"start": 0.32,
+"end": 1.04
+},
+{
+"text": "[short",
+"type": "word",
+"start": 1.6,
+"end": 1.627
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 1.64,
+"end": 1.667
+},
+{
+"text": "Tuli",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "już",
+"type": "word",
+"start": 1.96,
+"end": 2.08
+},
+{
+"text": "się",
+"type": "word",
+"start": 2.12,
+"end": 2.24
+},
+{
+"text": "budzi.",
+"type": "word",
+"start": 2.36,
+"end": 2.8
+},
+{
+"text": "Popatrzcie!",
+"type": "word",
+"start": 2.96,
+"end": 3.64
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.68,
+"end": 3.872
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 3.984,
+"end": 4.208
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 4.32,
+"end": 4.6
+},
+{
+"text": "Dzień",
+"type": "word",
+"start": 4.64,
+"end": 4.88
+},
+{
+"text": "dobry,",
+"type": "word",
+"start": 4.96,
+"end": 5.32
+},
+{
+"text": "śpiochu!",
+"type": "word",
+"start": 5.36,
+"end": 5.96
+},
+{
+"text": "[long",
+"type": "word",
+"start": 6,
+"end": 6.24
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 6.44,
+"end": 6.68
+},
+{
+"text": "[surprised]",
+"type": "word",
+"start": 6.72,
+"end": 6.834
+},
+{
+"text": "Ojej!",
+"type": "word",
+"start": 6.857,
+"end": 7.48
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 7.6,
+"end": 7.88
+},
+{
+"text": "Powiedz",
+"type": "word",
+"start": 7.92,
+"end": 8.2
+},
+{
+"text": "no,",
+"type": "word",
+"start": 8.24,
+"end": 8.36
+},
+{
+"text": "Tuli,",
+"type": "word",
+"start": 8.4,
+"end": 8.84
+},
+{
+"text": "gdzie",
+"type": "word",
+"start": 9.04,
+"end": 9.2
+},
+{
+"text": "zostawiłeś",
+"type": "word",
+"start": 9.24,
+"end": 9.84
+},
+{
+"text": "swoją",
+"type": "word",
+"start": 9.88,
+"end": 10.08
+},
+{
+"text": "marchewkę?",
+"type": "word",
+"start": 10.16,
+"end": 10.76
+},
+{
+"text": "[long",
+"type": "word",
+"start": 10.8,
+"end": 10.88
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 11.2,
+"end": 11.56
+},
+{
+"text": "[happy]",
+"type": "word",
+"start": 11.6,
+"end": 11.72
+},
+{
+"text": "I",
+"type": "word",
+"start": 11.76,
+"end": 11.84
+},
+{
+"text": "hop,",
+"type": "word",
+"start": 12,
+"end": 12.44
+},
+{
+"text": "z",
+"type": "word",
+"start": 12.56,
+"end": 12.64
+},
+{
+"text": "łóżka!",
+"type": "word",
+"start": 12.68,
+"end": 13.16
+},
+{
+"text": "[long",
+"type": "word",
+"start": 13.2,
+"end": 13.28
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 13.56,
+"end": 13.88
+},
+{
+"text": "[playfully]",
+"type": "word",
+"start": 13.92,
+"end": 13.984
+},
+{
+"text": "Hop,",
+"type": "word",
+"start": 14,
+"end": 14.28
+},
+{
+"text": "hop,",
+"type": "word",
+"start": 14.32,
+"end": 14.667
+},
+{
+"text": "hop,",
+"type": "word",
+"start": 14.773,
+"end": 14.96
+},
+{
+"text": "po",
+"type": "word",
+"start": 15.04,
+"end": 15.12
+},
+{
+"text": "schodkach",
+"type": "word",
+"start": 15.28,
+"end": 15.76
+},
+{
+"text": "w",
+"type": "word",
+"start": 15.84,
+"end": 15.88
+},
+{
+"text": "górę!",
+"type": "word",
+"start": 15.92,
+"end": 16.48
+}
+]
+}

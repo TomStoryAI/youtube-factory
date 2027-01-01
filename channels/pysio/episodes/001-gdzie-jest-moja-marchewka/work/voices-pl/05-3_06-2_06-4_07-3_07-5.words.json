@@ -1,0 +1,228 @@
+{
+"prompt": "[happy] Chodźcie, poszukajmy razem!\n\n[long pause]\n\n[curious] Marchewko, gdzie jesteś?\n\n[long pause]\n\n[disappointed] Ooooj... tu jej chyba nie ma.\n\n[long pause]\n\n[excited] Aha! Łazienka! [hopeful] Może jest właśnie tam... [excited] Szybko!\n\n[long pause]\n\n[thinking] Hmm... [curious] Hm?",
+"voice": "D2z0vTYS2LVarc0bUt1u",
+"words": [
+{
+"text": "[happy]",
+"type": "word",
+"start": 0,
+"end": 0.064
+},
+{
+"text": "Chodźcie,",
+"type": "word",
+"start": 0.08,
+"end": 0.68
+},
+{
+"text": "poszukajmy",
+"type": "word",
+"start": 0.8,
+"end": 1.36
+},
+{
+"text": "razem!",
+"type": "word",
+"start": 1.44,
+"end": 1.96
+},
+{
+"text": "[long",
+"type": "word",
+"start": 2,
+"end": 2.24
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 2.56,
+"end": 2.907
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 2.933,
+"end": 3.013
+},
+{
+"text": "Marchewko,",
+"type": "word",
+"start": 3.04,
+"end": 4.04
+},
+{
+"text": "gdzie",
+"type": "word",
+"start": 4.16,
+"end": 4.4
+},
+{
+"text": "jesteś?",
+"type": "word",
+"start": 4.48,
+"end": 5.24
+},
+{
+"text": "[long",
+"type": "word",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 5.84,
+"end": 6.36
+},
+{
+"text": "[disappointed]",
+"type": "word",
+"start": 6.4,
+"end": 6.528
+},
+{
+"text": "Ooooj...",
+"type": "word",
+"start": 6.56,
+"end": 7.48
+},
+{
+"text": "tu",
+"type": "word",
+"start": 7.68,
+"end": 7.84
+},
+{
+"text": "jej",
+"type": "word",
+"start": 7.96,
+"end": 8.08
+},
+{
+"text": "chyba",
+"type": "word",
+"start": 8.16,
+"end": 8.4
+},
+{
+"text": "nie",
+"type": "word",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "ma.",
+"type": "word",
+"start": 8.72,
+"end": 9.06
+},
+{
+"text": "[long",
+"type": "word",
+"start": 9.08,
+"end": 9.12
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 9.6,
+"end": 10.12
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 10.16,
+"end": 10.224
+},
+{
+"text": "Aha!",
+"type": "word",
+"start": 10.24,
+"end": 10.96
+},
+{
+"text": "Łazienka!",
+"type": "word",
+"start": 11.12,
+"end": 12.08
+},
+{
+"text": "[hopeful]",
+"type": "word",
+"start": 12.24,
+"end": 12.368
+},
+{
+"text": "Może",
+"type": "word",
+"start": 12.4,
+"end": 12.64
+},
+{
+"text": "jest",
+"type": "word",
+"start": 12.72,
+"end": 12.88
+},
+{
+"text": "właśnie",
+"type": "word",
+"start": 12.96,
+"end": 13.36
+},
+{
+"text": "tam...",
+"type": "word",
+"start": 13.44,
+"end": 13.92
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 14.08,
+"end": 14.144
+},
+{
+"text": "Szybko!",
+"type": "word",
+"start": 14.16,
+"end": 14.76
+},
+{
+"text": "[long",
+"type": "word",
+"start": 14.8,
+"end": 14.88
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 15.36,
+"end": 15.86
+},
+{
+"text": "[thinking]",
+"type": "word",
+"start": 15.88,
+"end": 15.96
+},
+{
+"text": "Hmm...",
+"type": "word",
+"start": 16,
+"end": 16.96
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 17.2,
+"end": 17.26
+},
+{
+"text": "Hm?",
+"type": "word",
+"start": 17.28,
+"end": 17.84
+}
+]
+}

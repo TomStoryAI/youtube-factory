@@ -1,0 +1,192 @@
+{
+"prompt": "[whispers] Psssst... [short pause] Tuli wacht auf. Schaut mal!\n\n[long pause]\n\n[warmly] Guten Morgen, du Schlafmütze!\n\n[long pause]\n\n[surprised] Nanu! [curious] Hör mal, Tuli, wo hast du denn deine Möhre gelassen?",
+"voice": "VNHNa6nN6yJdVF3YRyuF",
+"words": [
+{
+"text": "[whispers]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "Psssst...",
+"type": "word",
+"start": 0.08,
+"end": 0.68
+},
+{
+"text": "[short",
+"type": "word",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 1.08,
+"end": 1.44
+},
+{
+"text": "Tuli",
+"type": "word",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "wacht",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "auf.",
+"type": "word",
+"start": 2.08,
+"end": 2.6
+},
+{
+"text": "Schaut",
+"type": "word",
+"start": 2.8,
+"end": 3.04
+},
+{
+"text": "mal!",
+"type": "word",
+"start": 3.12,
+"end": 3.4
+},
+{
+"text": "[long",
+"type": "word",
+"start": 3.44,
+"end": 3.6
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 3.96,
+"end": 4.354
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 4.389,
+"end": 4.526
+},
+{
+"text": "Guten",
+"type": "word",
+"start": 4.56,
+"end": 4.8
+},
+{
+"text": "Morgen,",
+"type": "word",
+"start": 4.88,
+"end": 5.24
+},
+{
+"text": "du",
+"type": "word",
+"start": 5.28,
+"end": 5.36
+},
+{
+"text": "Schlafmütze!",
+"type": "word",
+"start": 5.44,
+"end": 6.26
+},
+{
+"text": "[long",
+"type": "word",
+"start": 6.28,
+"end": 6.32
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 6.64,
+"end": 7.04
+},
+{
+"text": "[surprised]",
+"type": "word",
+"start": 7.12,
+"end": 7.187
+},
+{
+"text": "Nanu!",
+"type": "word",
+"start": 7.2,
+"end": 8
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 8.24,
+"end": 8.3
+},
+{
+"text": "Hör",
+"type": "word",
+"start": 8.32,
+"end": 8.4
+},
+{
+"text": "mal,",
+"type": "word",
+"start": 8.48,
+"end": 8.667
+},
+{
+"text": "Tuli,",
+"type": "word",
+"start": 8.693,
+"end": 9.36
+},
+{
+"text": "wo",
+"type": "word",
+"start": 9.44,
+"end": 9.52
+},
+{
+"text": "hast",
+"type": "word",
+"start": 9.573,
+"end": 9.68
+},
+{
+"text": "du",
+"type": "word",
+"start": 9.72,
+"end": 9.76
+},
+{
+"text": "denn",
+"type": "word",
+"start": 9.813,
+"end": 9.92
+},
+{
+"text": "deine",
+"type": "word",
+"start": 9.96,
+"end": 10.16
+},
+{
+"text": "Möhre",
+"type": "word",
+"start": 10.24,
+"end": 10.56
+},
+{
+"text": "gelassen?",
+"type": "word",
+"start": 10.64,
+"end": 11.36
+}
+]
+}

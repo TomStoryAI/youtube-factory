@@ -10,24 +10,24 @@ Episode 001, Beats 02, 03, 04, 05, geplant 0:14–1:28. Regeln für alle Szenen:
 pine garland with cones, hanging lantern, big round window with snowy firs and morning sun. On the left:
 small wooden bed with cream blanket and enormous fluffy white pillow. **Pysio is fast asleep**, blanket
 up to his chin, green bobble hat showing, eyes closed, noseless face relaxed. Under the left edge of
-the pillow — a **little orange carrot tip with green tops peeks out**, small but clearly visible. On the
+the pillow — a **little orange carrot (without green) peeks out**, small but clearly visible. On the
 floor: green toy dinosaur, scattered coloured building bricks, a red ride-on car, round woven
 rug. He wears his red scarf in bed; it shows between chin and blanket. Right: the round open doorway to the winding stairs (which lead **up** to the playroom and down to
 the ground floor).
 **Camera & timing:**
 - 0:14–0:20 — Slow, gentle drift across the room toward the bed. Pysio breathes slowly; the blanket rises
   and falls. Snowflakes pass the window; dust motes glitter in the sunbeam.
-- 0:20–0:26 — The drift settles on the pillow and holds. **The orange carrot tip with green tops** peeks
-  out from under the left edge of the pillow; it stays clearly readable 0:20.2–0:26.0. Soft "ting" at 0:20.5.
+- 0:20–0:26 — The drift settles on the pillow and holds. **The orange carrot** peeks
+  out from under the left edge of the pillow; it stays clearly readable 0:20.2–0:26.0. Two quiet harp strings at 0:20.5.
 - 0:26–0:30 — The camera drifts back to sleeping Pysio and holds. One mitten twitches; a tiny sleepy
   squeak; he hugs the blanket tighter.
-**Sound:** Quiet morning room tone; soft breathing; music thins to a few music-box notes; soft "ting".
+**Sound:** Quiet morning room tone; soft breathing; music thins to a few notes; two quiet harp strings.
 
 | | | planned window |
 |---|---|---|
-| **NARRATOR PL** | Pysio jeszcze śpi. Ciii... A co to wystaje spod poduszki? Zapamiętaj to sobie! | 0:15.0–0:25.0 |
-| **NARRATOR DE** | Pysio schläft noch. Pssst... Was schaut denn da unter dem Kissen hervor? Merk dir das gut! | 0:15.0–0:25.3 |
-| **NARRATOR EN** | Pysio is still asleep. Shhh... What's peeking out from under the pillow? Remember that! | — |
+| **NARRATOR PL** | Ciiii... Tuli już się budzi. Popatrzcie! | see scene.py |
+| **NARRATOR DE** | Psssst... Tuli wacht auf. Schaut mal! | see scene.py |
+| **NARRATOR EN** | Shhhh... Tuli is waking up. Look! | see scene.py |
 
 ---
 
@@ -61,12 +61,18 @@ then a questioning plucked note under Pysio's line.
 
 | | | planned window |
 |---|---|---|
-| **NARRATOR PL** | Pysio budzi się. Przeciąga się... i dotyka swojej twarzy. | 0:31.2–0:36.0 |
-| **NARRATOR DE** | Pysio wacht auf. Er streckt sich... und berührt sein Gesicht. | 0:31.0–0:36.2 |
-| **PYSIO PL** | Hm? ... Gdzie jest moja marchewka?! | 0:48.3–0:51.8 |
-| **PYSIO DE** | Hm? ... Wo ist meine Karotte?! | 0:48.4–0:51.8 |
-| **NARRATOR EN** | Pysio wakes up. He stretches... and touches his face. | — |
-| **PYSIO EN** | Hm? ... Where is my carrot?! | — |
+| **PYSIO PL** | Uuuaaa... | see scene.py |
+| **PYSIO DE** | Uuuuh... | see scene.py |
+| **PYSIO EN** | Aaaah... | see scene.py |
+| **NARRATOR PL** | Dzień dobry, śpiochu! | see scene.py |
+| **NARRATOR DE** | Guten Morgen, du Schlafmütze! | see scene.py |
+| **NARRATOR EN** | Good morning, sleepyhead! | see scene.py |
+| **PYSIO PL** | Oj... Chwileczkę! Czegoś tu brakuje... | see scene.py |
+| **PYSIO DE** | Oh... Moment! Da fehlt was... | see scene.py |
+| **PYSIO EN** | Oh... wait! Something is missing... | see scene.py |
+| **PYSIO PL** | Hę?! ... Hm? ... Gdzie jest moja marchewka?! | see scene.py |
+| **PYSIO DE** | Hö?! ... Hm? ... Wo ist meine Möhre?! | see scene.py |
+| **PYSIO EN** | Huh?! ... Hm? ... Where is my carrot?! | see scene.py |
 
 ---
 
@@ -89,19 +95,22 @@ out of focus: the bed with the big pillow (**no carrot visible here**), garland,
   *„Hmm... vielleicht ist sie oben? In meinem Spielzimmer!"* (1:07.0–1:09.8). The bubble pops at 1:11.0; he turns
   eagerly toward the round stair door, ready to go. Camera gently pulls back.
 **Sound:** Soft footsteps / "boing" as he comes close; questioning rising violin pizzicato under Pysio's
-line; cheerful answering phrase under the narrator; bright little "ding" on the idea bubble.
+line; cheerful answering phrase under the narrator; a soft bubble sound on the idea bubble, no bell (user).
 
 | | | planned window |
 |---|---|---|
-| **PYSIO PL** | Czy wy widzieliście moją marchewkę?! | 0:56.5–0:59.8 |
-| **NARRATOR PL** | Rozejrzyjmy się razem! | 1:03.0–1:05.3 |
-| **PYSIO PL** | Hmm... może jest na górze? W moim pokoju zabaw! | 1:07.0–1:09.8 |
-| **PYSIO DE** | Habt ihr meine Karotte gesehen?! | 0:56.6–0:59.7 |
-| **NARRATOR DE** | Lasst uns zusammen suchen! | 1:03.0–1:05.0 |
-| **PYSIO DE** | Hmm... vielleicht ist sie oben? In meinem Spielzimmer! | 1:07.0–1:09.8 |
-| **PYSIO EN** | Have you seen my carrot?! | — |
-| **NARRATOR EN** | Let's look together! | — |
-| **PYSIO EN** | Hmm... maybe it's upstairs? In my playroom! | — |
+| **NARRATOR PL** | Ojej! Powiedz no, Tuli... gdzie zostawiłeś swoją marchewkę? | see scene.py |
+| **NARRATOR DE** | Nanu! Hör mal, Tuli, wo hast du denn deine Möhre gelassen? | see scene.py |
+| **NARRATOR EN** | Oh dear! Tell me, Tuli... where did you leave your carrot? | see scene.py |
+| **PYSIO PL** | Widzieliście moją marchewkę? | see scene.py |
+| **PYSIO DE** | Habt ihr meine Möhre gesehen? | see scene.py |
+| **PYSIO EN** | Have you seen my carrot? | see scene.py |
+| **NARRATOR PL** | Hihi! Dzieci, już ją widzicie? Nie zdradzajcie! | see scene.py |
+| **NARRATOR DE** | Hihi! Kinder, habt ihr sie schon entdeckt? Nicht verraten! | see scene.py |
+| **NARRATOR EN** | Hee hee! Children, have you spotted it? Don't tell! | see scene.py |
+| **PYSIO PL** | Hmm... może jest na górze... Chodźmy do pokoju zabaw! | see scene.py |
+| **PYSIO DE** | Hmm... vielleicht ist sie oben... Auf ins Spielzimmer! | see scene.py |
+| **PYSIO EN** | Hmm... maybe it's upstairs... Off to the playroom! | see scene.py |
 
 ---
 
@@ -111,23 +120,29 @@ line; cheerful answering phrase under the narrator; bright little "ding" on the 
 angled toward the door / up the stairs; **the bed and pillow are NOT in frame and no carrot is visible
 anywhere in this beat.**
 **Shots & timing:**
-- **05A (1:12–1:16.5, 4.5 s):** Pysio hops off the bed (soft landing), takes two waddling steps toward the
-  round stair doorway. Camera sits on the door side of the room, so the bed/pillow stay out of frame.
+- **05A (about 11 s, short):** Pysio hops off the bed (soft landing), takes a few waddling steps toward the
+  round stair doorway; then the picture cuts to the stairs. Camera sits on the door side of the room, so the bed/pillow stay out of frame.
   **NARRATOR** PL 1:12.8–1:17.8 · DE 1:12.8–1:17.2 (he goes **up** to his playroom).
-- **05B (1:16.5–1:20.5, 4 s):** At the doorway Pysio half-turns back, one mitten raised: **PYSIO**
-  *„Idę szukać!"* 1:18.3–1:19.8 · *„Ich suche sie!"* 1:18.0–1:19.7. Then he steps through to the stairs.
+- **05B:** On the stairs, on the third step, he stops, turns round to us, points up the stairs and says: „Komm, lass uns suchen!“ Then he turns
+  back and climbs on.
 - **05C (1:20.5–1:28, 7.5 s):** Stairwell, camera looking **up** the winding stairs (away from the
   bedroom — no bed, no carrot): lanterns, pine garlands, round window, handrail. Pysio climbs step by
   step **upward**, one mitten on the handrail, scarf and bobble bouncing softly; soft "tup" on each
   step. He reaches the upper landing and the round door to the playroom; ends at 1:28.
-**Sound:** Soft hop off the bed; waddly footsteps; gentle rising "hm-hm" in the music; steady soft wooden
+**Sound:** "Hepp!" and a rustle when he pulls the blanket away; soft hop off the bed; quiet steps in snow; gentle rising "hm-hm" in the music; steady soft wooden
 steps going up.
 
 | | | planned window |
 |---|---|---|
-| **NARRATOR PL** | Pysio wstaje i idzie po schodach na górę — do swojego pokoju zabaw. | 1:12.8–1:17.8 |
-| **PYSIO PL** | Idę szukać! | 1:18.3–1:19.8 |
-| **NARRATOR DE** | Pysio steht auf und geht die Treppe hinauf — in sein Spielzimmer. | 1:12.8–1:17.2 |
-| **PYSIO DE** | Ich suche sie! | 1:18.0–1:19.7 |
-| **NARRATOR EN** | Pysio gets up and goes up the stairs — to his playroom. | — |
-| **PYSIO EN** | I'm going to find it! | — |
+| **PYSIO PL** | Hep! | see scene.py |
+| **PYSIO DE** | Hepp! | see scene.py |
+| **PYSIO EN** | Hup! | see scene.py |
+| **NARRATOR PL** | I hop, z łóżka! | see scene.py |
+| **NARRATOR DE** | Und hopp, raus aus dem Bett! | see scene.py |
+| **NARRATOR EN** | And hop, out of bed! | see scene.py |
+| **PYSIO PL** | Chodźcie, poszukajmy razem! | see scene.py |
+| **PYSIO DE** | Komm, lass uns suchen! | see scene.py |
+| **PYSIO EN** | Come on, let's look together! | see scene.py |
+| **NARRATOR PL** | Hop, hop, hop, po schodkach w górę! | see scene.py |
+| **NARRATOR DE** | Hopp, hopp, hopp, die Treppe hoch! | see scene.py |
+| **NARRATOR EN** | Hop, hop, hop, up the stairs! | see scene.py |

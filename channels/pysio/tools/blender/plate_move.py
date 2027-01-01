@@ -1,6 +1,6 @@
 """The room filmed by a camera that glides from the wide view to the bed: still pictures plus their masks, one for every picture of the film.
 
-blender -b scene_bedroom.blend -P plate_move.py -- OUTDIR first last
+blender -b scene_bedroom.blend -P plate_move.py -- OUTDIR first last [step]        (pictures that exist are kept; 0 0 writes only cams.json)
 Picture 0 is the view `room`, picture LAST the view `bed` (plate_views.py). Without Pysio, blanket, toys and carrot.
 NNN_room.png the picture, NNN_window / NNN_front / NNN_pillow.png raw masks (white on black), cams.json the cameras.
 masks_ready.py turns the raw masks into the see-through pictures that scene_drawn.py loads.
@@ -22,7 +22,7 @@ LAST = round(BED_GLIDE * RATE)
 AWAY = ("Pysio_", "Dino", "Block", "Roof", "Pawn", "Board", "Fields", "Blanket", "Flake", "Carrot")
 
 a = sys.argv[sys.argv.index("--") + 1:]
-out, first, last = os.path.abspath(a[0]), int(a[1]), int(a[2])
+out, first, last, step = os.path.abspath(a[0]), int(a[1]), int(a[2]), int((a + [1])[3])
 sc = bpy.context.scene
 
 ends = []
@@ -55,10 +55,14 @@ if first == 0:
 
 
 def film(kind):
-    for i in range(first, last + 1):
+    for i in range(first, last + 1, step):
+        path, tmp = (os.path.join(out, f"{i:03d}_{kind}{end}.png") for end in ("", ".part"))
+        if os.path.exists(path):
+            continue
         place(i)
-        sc.render.filepath = os.path.join(out, f"{i:03d}_{kind}.png")
+        sc.render.filepath = tmp
         bpy.ops.render.render(write_still=True)
+        os.replace(tmp, path)
 
 
 for o in sc.objects:

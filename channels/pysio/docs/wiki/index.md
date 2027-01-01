@@ -16,4 +16,6 @@ Plattformen, Context-Sparen) liegt im [YouTube-Factory-Wiki](../../../../wiki/in
 * [Szenen-Baukasten](scene-kit.md) - Nachschlagen statt Code lesen: Bewegungen, Armhaltungen, Gesichter, Räume, Requisiten, Stimmen
 * [Räume bauen](blender-rooms.md) - Nur für ein neues Zimmer
 * [Produktions-Pipeline](production-pipeline.md) - Entscheidungslog; Geschichte, für die Arbeit nicht nötig
+* [Von den besten Kinder-Kanälen](top-kanaele.md) - Kleine Sorgen in 26 s, Lieder auf Polnisch
+* [Festivals und Fernsehen](festivals-and-tv.md) - Offene Festivals 2027 mit Fristen, Regeln zu YouTube und KI, Wege zu Sendern
 * [Log](log.md) - Chronik dieses Wikis

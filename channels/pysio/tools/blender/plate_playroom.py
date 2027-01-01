@@ -1,6 +1,6 @@
 """Renders the playroom along the path of the gliding camera; pictures that exist are kept.
 
-blender -b --factory-startup -P plate_playroom.py -- FIRST STEP        every STEP-th picture from FIRST (three at a time: 0 3, 1 3, 2 3)
+blender -b --factory-startup -P plate_playroom.py -- FIRST STEP [FOLDER]        every STEP-th picture from FIRST (three at a time: 0 3, 1 3, 2 3)
 Writes sets/spielzimmer/glide/NNN_room.png and NNN_window.png (white where the window is open).
 """
 import os
@@ -28,7 +28,10 @@ def shoot(sc, i, kind):
 
 
 def main():
-    first, step = [int(v) for v in sys.argv[sys.argv.index("--") + 1:][:2]]
+    global OUT
+    a = sys.argv[sys.argv.index("--") + 1:]
+    first, step = int(a[0]), int(a[1])
+    OUT = pathlib.Path(a[2]) if a[2:] else OUT
     OUT.mkdir(parents=True, exist_ok=True)
     mine = list(range(first, len(gp.VIEWS), step))
     sc = sp.build()

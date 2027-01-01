@@ -60,10 +60,10 @@ class Body:
         return (*e, *w, point[0] * c - point[1] * s, point[0] * s + point[1] * c)
 
 
-def _arm(P, M, side, a, roll=None, grip=0.0, thin=1.0, part="all"):
+def _arm(P, M, side, a, roll=None, grip=0.0, thin=1.0, part="all", tuck=0.0):
     s = ps.L if side == "L" else ps.R
     s = 378 + (s[0] - 378) * thin, 700 + (s[1] - 700) * thin          # the shoulder stays on the chest while that is thin
-    ps.arm(P, M, s, a[:2], a[2:4], a[4:], roll=roll, grip=grip, name=side, part=part)
+    ps.arm(P, M, s, a[:2], a[2:4], a[4:], roll=roll, grip=grip, name=side, part=part, tuck=tuck)
 
 
 def _ball(P, M, draw, centre, k):
@@ -74,7 +74,7 @@ def _ball(P, M, draw, centre, k):
 def _put(P, M, arms, where, thin=1.0, part="all"):
     for a in arms:
         if a["where"] == where:
-            _arm(P, M, a["side"], a["a"], a.get("roll"), a.get("grip", 0.0), thin, part)
+            _arm(P, M, a["side"], a["a"], a.get("roll"), a.get("grip", 0.0), thin, part, a.get("tuck", 0.0))
 
 
 BEFORE = ("mid0", "mid", "front")         # arms that are before his chest; the same today
@@ -180,14 +180,23 @@ def hanging(side, phi, swing=0.0, out=1.0):
     return s, (e[0], e[1], w[0], w[1], *u), (t, tz > 0), s[2]
 
 
+def arms_with(look):
+    """Where his arms are while his head looks to `look`. Head and hat change from the side to the back at 108 degrees; then the arm
+    near to us must have gone past his middle already, else it lies on his back like a third arm."""
+    a = abs(math.degrees(look))
+    w = max(0.0, min(12.0, a, 180 - a))                         # rounded corners: else the arms change their speed from one picture to the next
+    return math.copysign(math.radians(np.mean(np.interp(a + w * np.linspace(-1, 1, 9), [0, 60, 84, 108, 126, 180], [0, 60, 77, 119, 140, 180]))), look)
+
+
 FAR = -30                               # a shoulder so far behind his middle belongs to the arm that his body hides
 
 
-def turned(M, body, phi, swing=(0, 0), out=(1, 1), head=0.0, shift=(0, 0), face=None, feet=((0, 0, 0), (0, 0, 0)), scarf=0.0, z=0.0, seed=1, bob=0.0, look=None, hold=None, ahead=()):
+def turned(M, body, phi, swing=(0, 0), out=(1, 1), head=0.0, shift=(0, 0), face=None, feet=((0, 0, 0), (0, 0, 0)), scarf=0.0, z=0.0, seed=1, bob=0.0, look=None, hold=None, ahead=(), arms_at=None):
     """He stands or walks, turned by phi (radians): 0 to us, + to the right, pi seen from behind. All in between is drawn too.
 
     swing, out: (arm L, arm R), see hanging(). look: the same as phi for his head, which may be ahead of the body.
     feet: ((x, y, turn), ...) of foot L and R from the place under him. hold: {side: (arm, roll, how much)} for a mitten that holds something.
+    arms_at: the same as phi for his arms, see arms_with().
     ahead: sides whose arm reaches out before him; seen from behind his body hides a part of it.
     L is the arm on the left of the picture while he looks at us; from behind it is on the right.
     """
@@ -195,7 +204,7 @@ def turned(M, body, phi, swing=(0, 0), out=(1, 1), head=0.0, shift=(0, 0), face=
     P = page("fig", z, seed)
     arms = []
     for side, sw, o in (("L", swing[0], out[0]), ("R", swing[1], out[1])):
-        s, a, roll, near = hanging(side, phi, sw, o)
+        s, a, roll, near = hanging(side, phi if arms_at is None else arms_at, sw, o)
         if hold and side in hold:
             b, r, k = hold[side]
             a = mix(a, b, k)
@@ -282,35 +291,9 @@ def blanket(M, outline, folds, hem=None, z=2.0, w=1.0):
 
 
 # ------------------------------------------------------------------ the carrot
-def carrot(P, M, part="all"):
-    """The lovely carrot. Its crown is at (0, 0), the tip points to the right; 205 long, 92 thick, with a bushy green tuft. part: "root" or "tuft" alone."""
+def carrot(P, M):
+    """The lovely carrot. Its crown is at (0, 0), the tip points to the right; 205 long, 92 thick. It has no green: the green could not stay on when it is his nose."""
     P.rng.seed("lovely")
-    for a, ln, mat in ((-54, 62, "leafdark"), (50, 60, "leafdark"), (-28, 82, "leaf"), (26, 80, "leaf"), (-1, 94, "leaflight")):
-        if part == "root":
-            break
-        a = math.radians(180 + a)
-        d, n = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)])
-        bend = P.rng.uniform(-9, 9)
-
-        def on(t, d=d, n=n, ln=ln, bend=bend):
-            return d * ln * t + n * bend * math.sin(math.pi * t)
-        P.stroke([on(0), on(.35), on(.7), on(.95)], 5.4, "#2F642C", (.9, .3), rough=.12)
-        for t, w in ((.34, 15), (.55, 17), (.76, 14)):
-            for sg in (-1, 1):
-                o = on(t)
-                tip = o + n * sg * w * 1.45 + d * w * .95
-                m = (o + tip) / 2
-                side = np.array([-(tip - o)[1], (tip - o)[0]]) * .30
-                leaf = [o, m - side, tip, m + side]
-                P.fill(smooth(leaf, True, 2), M[mat], (-.4, .9), 3)
-                P.stroke(leaf, 3.4, closed=True, rough=.12)
-        o, tip = on(.80), on(1.12)
-        side = n * 11
-        leaf = [o, (o + tip) / 2 - side, tip, (o + tip) / 2 + side]
-        P.fill(smooth(leaf, True, 2), M[mat], (-.4, .9), 3)
-        P.stroke(leaf, 3.4, closed=True, rough=.12)
-    if part == "tuft":
-        return
     b = [(-7, 0), (0, -27), (18, -43), (52, -46), (98, -37), (144, -22), (184, -6), (205, 7), (188, 15), (146, 25), (100, 37), (54, 46), (18, 42), (-1, 26)]
     P.fill(smooth(b, True), M["carrot"], (-.25, .97))
     P.stroke([(20, -31), (54, -34), (92, -27)], 9, "#FDB968", (.1, .1), rough=.15)
@@ -324,7 +307,7 @@ def carrot(P, M, part="all"):
 def hidden_carrot(M, at, s):
     """Peeks out from under the pillow; the pillow lies on top as its own layer."""
     P = page("hidden", -.97, 44)
-    ps.patch(P, at[0] + 12 * s, at[1] + 44 * s, 84 * s, 15 * s, M["underneath"])
+    ps.patch(P, at[0] + 104 * s, at[1] + 40 * s, 84 * s, 14 * s, M["underneath"])
     with P.move((0, 0), at, -.09, s):
         carrot(P, M)
 
@@ -350,7 +333,7 @@ def bubble(M, kind, k, t):
 
 def burst(M, c, r, k):
     """The bubble pops: a few short strokes fly outwards. k runs from 0 to 1."""
-    P = page("burst", 3.0, 27)
+    P = page("burst", -.3, 27)          # behind him: no white strokes across his mitten
     for i in range(9):
         a = i * 2 * math.pi / 9 + .2
         p, q = r * (.62 + .45 * k), r * (.62 + .45 * k) + 46 * (1 - k)

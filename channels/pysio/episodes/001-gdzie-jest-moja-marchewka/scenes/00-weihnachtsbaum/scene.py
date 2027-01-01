@@ -18,11 +18,13 @@ import numpy as np
 import drawn_pysio as dp
 import inkdraw as d
 import poses as ps
+import speech
 from inkdraw import INK, Page, blob, ellipse, patch, smooth, wash
 from paintkit import lin
 from parts import Part
 
-LENGTH = 12.5
+HOLD = 4.8                              # the title (tools/blender/title.py) over the whole tree; then the camera sets off
+LENGTH = HOLD + 12.5
 WIN = (960.0, 640.0)                    # middle of the bedroom window
 START, ZOOM = .90, 7.6                 # camera at the beginning (star clear of the paper border) and at the end
 NEAR = 1 / ZOOM                         # one unit of the last picture
@@ -738,7 +740,7 @@ def ramp(u, a=.20):
 
 def view(t):
     """Middle of the picture and zoom at time t."""
-    e = ramp(t / LENGTH)
+    e = ramp((t - HOLD) / (LENGTH - HOLD))
     z = START * math.exp(math.log(ZOOM / START) * e)
     off = 100.0 * (1 - e)                         # the window glides into the middle of the picture
     return WIN[0], WIN[1] - off / z, z
@@ -818,4 +820,5 @@ def draw(t, M):
     snow(M, t, (x, y), z)
 
 
+speech.narrator("01-1", "baum", HOLD + 2.5)
 PARTS = {"baum": Part(LENGTH, draw, still=still)}

@@ -8,6 +8,7 @@ import re
 
 import speech
 
+NAME = "Tuli"                               # what he is called in the films
 HEAD = {"pl": ("Odcinek", "Tekst mówiony (PL)"), "de": ("Folge", "Sprechtext (DE)"), "en": ("Episode", "Spoken text (EN)")}
 
 
@@ -31,7 +32,7 @@ def write_texts(episode, info):
     rows = [q for s in info["scenes"] for q in lines(episode / "scenes" / s["folder"] / "script.md")]
     for lang in ("pl", "de", "en"):
         own = [q for q in rows if q["lang"] == lang]
-        head = f"# Pysio — {HEAD[lang][0]} {info['number']}: {info['title'][lang]} — {HEAD[lang][1]}\n\n<!-- Written by `kit.py texts` from scenes/*/script.md. Change the text there, not here. -->\n\n"
+        head = f"# {NAME} — {HEAD[lang][0]} {info['number']}: {info['title'][lang]} — {HEAD[lang][1]}\n\n<!-- Written by `kit.py texts` from scenes/*/script.md. Change the text there, not here. -->\n\n"
         with open(episode / f"spoken.{lang}.md", "w", encoding="utf8", newline="\n") as f:
             f.write(head + "".join(f"{q['who']}: {q['text']}\n" for q in own))
         print(f"ok spoken.{lang}.md, {len(own)} lines")
@@ -43,7 +44,9 @@ def listen_all(scene):
     for rec in sorted((scene / "voice").glob("*/*")):
         if rec.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
             continue
-        key = (rec.parent.name, rec.stem)
+        if rec.stem.startswith("fx-"):
+            continue
+        key = (rec.parent.name.split("-")[-1], rec.stem)          # "probe-de": trial voices
         if key not in text:
             print("   no such line in script.md:", rec)
             continue

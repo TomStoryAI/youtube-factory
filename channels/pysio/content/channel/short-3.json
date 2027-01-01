@@ -1,0 +1,25 @@
+{
+  "de": {
+    "title": "Wo schläft die Möhre? Helft Tuli suchen! 🥕⛄",
+    "description": "Tuli hat überall gesucht. Wo schläft denn die Möhre? Seht ihr sie schon?\n\nDer ganze Film: „Tuli und seine Möhre“, hier auf dem Kanal.\nhttps://www.youtube.com/watch?v=qAJOo872_CU\n\nEin Film von TomStorAIStudios. Am Computer gezeichnet und animiert, mit Hilfe von KI-Werkzeugen. Die Stimmen sind KI-Stimmen.",
+    "tags": ["Tuli", "Schneemann", "Zeichentrick", "Kinder", "Kinderfilm", "Möhre", "Suchspiel"],
+    "language": "Deutsch",
+    "playlist": "Tuli auf Deutsch",
+    "video": "../../build/shorts/short3.de.60.mp4"
+  },
+  "pl": {
+    "title": "Gdzie śpi marchewka? Pomóżcie Tuliemu! 🥕⛄",
+    "description": "Tuli szukał już wszędzie. Gdzie śpi marchewka? Widzicie ją?\n\nCały film: „Tuli i jego marchewka”, tutaj na kanale.\nhttps://www.youtube.com/watch?v=9ps76hTlzzo\n\nFilm studia TomStorAIStudios. Narysowany i animowany na komputerze, z pomocą narzędzi AI. Głosy to głosy AI.",
+    "tags": ["Tuli", "bałwanek", "bajka", "bajki dla dzieci", "kreskówka", "marchewka", "dla dzieci"],
+    "language": "Polnisch",
+    "playlist": "Tuli po polsku",
+    "video": "../../build/shorts/short3.pl.60.mp4"
+  },
+  "settings": {
+    "madeForKids": true,
+    "alteredContent": true,
+    "category": "Film & Animation",
+    "visibility": "scheduled",
+    "publishAt": "2027-01-03T17:00:00+01:00"
+  }
+}

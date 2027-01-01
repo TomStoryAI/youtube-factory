@@ -1,6 +1,6 @@
 """The rooms of the house as layers, shared by every scene that plays in them. Runs inside Blender.
 
-A view has a name, e.g. "schlafzimmer/075" (picture of the gliding camera, 0 wide .. glide.LAST at the bed), "treppe", "treppe_zu",
+A view has a name, e.g. "schlafzimmer/150" (picture of the gliding camera, 0 wide .. glide.LAST at the bed), "treppe", "treppe_zu",
 "schlafzimmer/leer" (at the bed, without pillow and carrot: the scene draws them itself),
 "spielzimmer/072" (picture of glide_playroom.py), "badezimmer".
 build(name, M) sets up the pieces and says which layer they belong to:
@@ -29,7 +29,7 @@ from timing import ease, mix
 SETS = pathlib.Path(__file__).resolve().parents[2] / "sets"
 LAYERS = ("back", "room", "near", "front")
 
-G_WINDOW, G_CARROT = Point(ac.WINDOW["room"][:2], ac.WINDOW["bed"][:2]), Point((516, 560), (552, 683))
+G_WINDOW, G_CARROT = Point(ac.WINDOW["room"][:2], ac.WINDOW["bed"][:2]), Point((486, 563), (512, 687))
 
 
 def load(path, data=False):

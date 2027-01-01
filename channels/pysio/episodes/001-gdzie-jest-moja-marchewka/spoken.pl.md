@@ -1,26 +1,43 @@
-# Pysio — Odcinek 001: Gdzie jest moja marchewka? — Tekst mówiony (PL)
+# Tuli — Odcinek 001: Gdzie jest moja marchewka? — Tekst mówiony (PL)
 
 <!-- Written by `kit.py texts` from scenes/*/script.md. Change the text there, not here. -->
 
-NARRATOR: W wielkim, wielkim drzewie — w choince — mieszka mały bałwanek. Ma na imię Pysio.
-NARRATOR: Pysio jeszcze śpi. Ciii... A co to wystaje spod poduszki? Zapamiętaj to sobie!
-NARRATOR: Pysio budzi się. Przeciąga się... i dotyka swojej twarzy.
-PYSIO: Hm? ... Gdzie jest moja marchewka?!
-PYSIO: Czy wy widzieliście moją marchewkę?!
-NARRATOR: Rozejrzyjmy się razem!
-PYSIO: Hmm... może jest na górze? W moim pokoju zabaw!
-NARRATOR: Pysio wstaje i idzie po schodach na górę — do swojego pokoju zabaw.
-PYSIO: Idę szukać!
+NARRATOR: W wielkiej, wielkiej choince mieszka mały bałwanek.
+NARRATOR: Ciiii... Tuli już się budzi. Popatrzcie!
+PYSIO: Uuuaaa...
+NARRATOR: Dzień dobry, śpiochu!
+PYSIO: Oj... Chwileczkę! Czegoś tu brakuje...
+PYSIO: Hę?! ... Hm? ... Gdzie jest moja marchewka?!
+NARRATOR: Ojej! Powiedz no, Tuli... gdzie zostawiłeś swoją marchewkę?
+PYSIO: Widzieliście moją marchewkę?
+NARRATOR: Hihi! Dzieci, już ją widzicie? Nie zdradzajcie!
+PYSIO: Hmm... może jest na górze... Chodźmy do pokoju zabaw!
+PYSIO: Hep!
+NARRATOR: I hop, z łóżka!
+PYSIO: Chodźcie, poszukajmy razem!
+NARRATOR: Hop, hop, hop, po schodkach w górę!
+NARRATOR: No, to jest pokój zabaw! Tyle zabawek, że nic tu nie można znaleźć!
 PYSIO: Marchewko, gdzie jesteś?
-PYSIO: Pod wozem strażackim? Nie ma!
-NARRATOR: Pod wozem strażackim marchewki nie ma. Gdzie jeszcze Pysio jej poszuka?
-NARRATOR: Pysio myśli: co ja wczoraj robiłem? Piłem soczek... i zrobiłem siusiu!
-PYSIO: Aha! Łazienka! Wczoraj tam byłem... Może marchewka została w łazience?
+NARRATOR: No, Tuli, zajrzyj pod wóz strażacki!
+PYSIO: Ooooj... tu jej chyba nie ma.
+NARRATOR: Pomyśl, Tuli. Co robiłeś wczoraj?
+NARRATOR: Piłeś dużo soczku... a potem było siusiu!
+PYSIO: Aha! Łazienka! Może jest właśnie tam... Szybko!
+NARRATOR: Ach, taak! Może marchewka naprawdę tam jest!
+PYSIO: Hmm... Hm?
 PYSIO: Marchewko, gdzie jesteś?
-PYSIO: Pod dywanikiem? Kaczuszka!
-PYSIO: Czekaj... gdzie jeszcze nie szukałem? W moim łóżku!
-PYSIO: Musi tu być... Przecież musi tu być! Gdzie jest moja marchewka?
-NARRATOR: Pysio podnosi poduszkę... TAM JEST! Marchewka była pod poduszką przez cały czas!
-PYSIO: Moja marchewka! Była tutaj cały czas!
-PYSIO: Dziękuję! Pa, pa!
-NARRATOR: Pysio ma swój nosek na miejscu. Do zobaczenia następnym razem!
+NARRATOR: Ojej, coś się tam rusza! Czy to marchewka?
+PYSIO: Oooo, tylko kaczuszka! Tu też nie ma marchewki.
+NARRATOR: Hihi! Może twoja marchewka jeszcze śpi!
+PYSIO: Naprawdę myślisz, że ona jeszcze śpi? Aha! To muszę szybko wracać do sypialni!
+NARRATOR: Szybko, obudź tego śpiocha!
+NARRATOR: Raz... dwa... trzy... hop!
+PYSIO: Przecież musi tu być! Gdzie jest moja marchewka?
+NARRATOR: Dzieci, pomóżcie! Gdzie śpi marchewka? Właśnie! Pod poduszką!
+PYSIO: Pod poduszką?
+NARRATOR: Tam jest! Dzień dobry, marchewko!
+PYSIO: Hihihi!
+NARRATOR: Hurra! Brawo, dzieci!
+PYSIO: Moja marchewka! Mój nosek wrócił!
+PYSIO: Dziękuję za pomoc! Pa, pa!
+NARRATOR: Pa, pa, kochani! A ty, Tuli... dziś w nocy marchewka zostaje na buzi!
