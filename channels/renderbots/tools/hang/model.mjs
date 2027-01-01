@@ -480,11 +480,18 @@ export function state(time) {
     arms: arms(t),
     open: spread(t),
   };
+  // Seen from below, the white of its chest looks like an open mouth: there the chin lies on the paws.
+  const chin =
+    smooth(T.rise + 0.05, T.rise + 0.65, t) * (1 - smooth(T.seen + 0.5, T.seen + 0.98, t));
   const kitten = {
     down: 1,
     lid: 1,
-    low: 1,
-    head: [0.05, 0.1, 0.14 - 0.1 * ring(t - T.slip, 9, 3) - 0.12 * ring(t - T.sits - 0.1, 7, 1.6)],
+    low: 1 + 0.1 * chin,
+    head: [
+      0.05,
+      0.1 - 0.6 * chin,
+      0.14 - 0.1 * ring(t - T.slip, 9, 3) - 0.12 * ring(t - T.sits - 0.1, 7, 1.6),
+    ],
     breath: Math.sin(beat * 10),
   };
   return {
