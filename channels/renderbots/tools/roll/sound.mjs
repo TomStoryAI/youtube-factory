@@ -159,7 +159,7 @@ export function compose(purr, style = 'dream') {
   put(S.note(53), LAYS[0], 0.2, 0, 0.45);
   put(S.note(57), LAYS[2], 0.2, 0, 0.45);
   // 10. Over her nose, and down on the path.
-  all([77, 76, 74, 72, 69, 67], (m, i) => put(S.note(m), T.nose + 1.25 + 0.14 * i, 0.17, 0, 0.5));
+  all([77, 76, 74, 72, 69, 67], (m, i) => put(S.note(m), T.nose + 0.98 + 0.14 * i, 0.17, 0, 0.5));
   put(S.note(72, 2), T.save, 0.26, 0, 0.5);
   put(S.note(60, 2), T.save, 0.22, 0, 0.5);
   tap(T.save, 0);

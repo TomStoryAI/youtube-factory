@@ -351,8 +351,8 @@ const BOUNCES = [
   [0.17, 0.3, 0.72, 1.06],
 ];
 const REST = 0.385;
-const LEAVE = 0.62;
-const V = [4.7, -5.2];
+const LEAVE = 0.66;
+const V = [3, -6.5];
 /** The height of the path that catches her under the nose. */
 const CATCH = (2.7 + R) / GIANT;
 const LONG = (() => {
@@ -433,7 +433,7 @@ export function ball(t) {
     const z =
       t < T.nose
         ? REST - (REST - 0.3) * Math.exp(-(d - 1.06) * 5) * Math.cos((d - 1.06) * 4)
-        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 1.8;
+        : REST + (LEAVE - REST) * clamp((t - T.nose) / DOWN) ** 1.2;
     return { at: onGiant(z, over(z), t), yaw: 0 };
   }
   if (t < T.save) {
@@ -667,6 +667,16 @@ const SHOTS = {
     yaw: 0.85,
     reach: 14,
   },
+  // A look up: there she comes, over the forehead.
+  nose: {
+    giant: true,
+    from: [1.5, 0.76, 0.3],
+    look: [0.8, 0.375, 0.06],
+    fov: 59,
+    open: 0.02,
+    yaw: 1.3,
+    reach: 15,
+  },
   face: {
     giant: true,
     from: [1.5, 0.72, 0.3],
@@ -690,6 +700,7 @@ const CUTS = [
   [T.fall + 0.35, 0.75, 'fall'],
   [T.land + 0.25, 0.9, 'land'],
   [T.lays + 0.1, 0.85, 'face'],
+  [LAYS[2] + 0.55, 0.75, 'nose'],
   [T.cut - 0.06, 0.95, 'open'],
 ];
 const ease = (k) => k * k * k * (k * (k * 6 - 15) + 10);
