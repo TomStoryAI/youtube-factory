@@ -7,18 +7,21 @@
     "The eyes at the stall open once and stay open, no blink (Gemini, preview)",
     "Small sounds on top of the tune: feet, a far horn, taps, a crunch, a pop (Gemini, preview)",
     "Nobody sees clearly enough that she steers (Gemini and ChatGPT, finished film): the signpost scene is rebuilt closer, with one big tap and a knock on the FISH board",
-    "Pinned comment: Who was really leading whom? (ChatGPT)"
+    "Pinned comment: Who was really leading whom? (ChatGPT)",
+    "Both advisers agree after the rebuilt signpost scene: no mistake that holds the film"
   ],
   "rejected": [
     "A paw that does the work: the tail does everything, that is the joke",
     "No clear bite and no wink (Gemini): both are plain in the pictures at 14.6 and 16.7 s",
-    "The eye is open in the first picture (ChatGPT, from a contact sheet): both eyes are shut until 0.3 s"
+    "The eye is open in the first picture (ChatGPT, from a contact sheet): both eyes are shut until 0.3 s",
+    "Fish to bones without a bite, tail through the mice (Gemini): the open mouth and the bite are in the pictures from 14.4 to 15.2 s, and the measure finds no touch of tail and mice",
+    "Her eye must stay shut in the opening (ChatGPT, 24 stills): it is shut in the first picture, and the eye that opens at 0.3 s is the hook of the film"
   ],
   "note": "What Gemini said was passed on by the manager. Hair across the eyes and dark skin between the hairs were found by the manager in the cover.",
   "film": {
-    "at": "2027-01-01T12:40:15.379Z",
+    "at": "2027-01-01T14:05:51.130Z",
     "seen": [
-      "969a16cb83e11643"
+      "97559ba5877d268e"
     ]
   }
 }
