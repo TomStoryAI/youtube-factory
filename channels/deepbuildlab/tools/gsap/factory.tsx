@@ -61,6 +61,7 @@ export function stage(
     second = undefined,
     captions = undefined,
     opening = undefined,
+    bare = [],
   }: {
     shift: (s: number[]) => number;
     second?: (cue) => Record<number, number>;
@@ -68,6 +69,8 @@ export function stage(
     captions?: { tokens: { startMs: number }[] }[];
     /** The film starts with an event: the first headline waits until this moment, and the last line has none. */
     opening?: number;
+    /** Lines without a headline, because the picture itself carries the words. */
+    bare?: number[];
   },
 ) {
   const L = plan.targetDuration;
@@ -248,13 +251,14 @@ export function stage(
   // The last headline has to stand still before the film starts over.
   const last = Math.min(s[spoken.length - 1] + 0.02, L - 0.85);
   const titled = opening === undefined ? spoken : spoken.slice(0, -1);
-  const heads = titled.map((x, i) => ({
+  const all = titled.map((x, i) => ({
     from: i === 0 ? (opening ?? -3) : i === spoken.length - 1 ? last : s[i] + 0.02,
     to: i === spoken.length - 1 ? L + 9 : Math.min(end(i), last) - 0.42,
     lines: x.scene.props.lines,
     source: x.scene.props.source,
     second: late[i],
   }));
+  const heads = all.filter((_, i) => !bare.includes(i));
   /** Caption pages of at most 22 characters, only while there is no voice. */
   const pages = episode
     ? []
@@ -347,7 +351,14 @@ export function address({ group, go }, from, to, words) {
   go(link, to - 0.5, { y: 1300 }, 0.45, 'power2.in');
 }
 /** The rule to copy, large and still for a screenshot; lines three and four stand on yellow. */
-export function ruleCard(f, from, to, lines: string[], words) {
+export function ruleCard(
+  f,
+  from,
+  to,
+  lines: string[],
+  words,
+  { size = 124, color = P.abyss as string } = {},
+) {
   const { group, go, robot, put } = f;
   const card = group([from - 0.4, to + 0.2]);
   slab(card, 960, 640, 60, P.foam, {
@@ -355,8 +366,8 @@ export function ruleCard(f, from, to, lines: string[], words) {
     front: lines
       .map((line, i) =>
         i < 2
-          ? text(64, 44 + i * 138, 124, line)
-          : `<div style="position:absolute;left:44px;top:${50 + i * 138}px;height:134px;border-radius:18px;background:${P.sun};padding:0 20px;font:800 124px/126px ${DISPLAY};color:${P.abyss};white-space:nowrap">${line}</div>`,
+          ? text(64, 44 + i * 138, size, line)
+          : `<div style="position:absolute;left:44px;top:${50 + i * 138}px;height:134px;border-radius:18px;background:${P.sun};padding:0 20px;font:800 ${size}px/126px ${DISPLAY};color:${i === 3 ? color : P.abyss};white-space:nowrap">${line}</div>`,
       )
       .join(''),
   });

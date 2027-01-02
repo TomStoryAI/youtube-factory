@@ -18,5 +18,6 @@ die nötigen Seiten lesen.
 * [DeepSeek gegen Claude: Anteile messen](modell-anteile-messen.md) - Antworten und Listenpreis aus der eigenen History, Zählfallen, Grenzen
 * [Messungen der Folgen 003 bis 005](messungen-folgen-003-005.md) - Startkontext, KI-Reviews, Opus als Chef von DeepSeek
 * [Format: Factory story](format-factory-story.md) - Wie die Factory entsteht, was half und was nicht; Zielgruppe und Aufbau ab Folge 007
+* [Formula: habit, lie, scene, try, twist](formel.md) - Ideen bewerten und Filme aufbauen, Bruch bei Sekunde 4, Test der Formel
 * [Schnitt und Ton](schnitt-und-ton.md) - Untertitel aus ElevenLabs-Wortzeiten, Länge für die Schleife, Sounds ohne ElevenLabs
 * [Log](log.md) - Chronik des Kanal-Wikis (neueste Einträge oben)

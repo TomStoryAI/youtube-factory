@@ -1,0 +1,428 @@
+{
+  "id": "017",
+  "title": "Your AI Graded Its Own Homework",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "vo": "public/episodes/017-graded-its-own-homework/work/audio/vo/vo.mp3",
+  "music": {
+    "file": "public/episodes/017-graded-its-own-homework/work/audio/music/lab-pulse.mp3",
+    "gainDb": -18
+  },
+  "shots": [
+    {
+      "id": "01",
+      "start": 0,
+      "end": 3.958,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Your AI",
+            "graded itself"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "opening": true
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/stamp.mp3",
+          "at": 0.26,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "start": 3.958,
+      "end": 6.848,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Safety rule:",
+            "no links"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/tiles-drop.mp3",
+          "at": 6.328,
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "start": 6.848,
+      "end": 9.851,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "13 tests.",
+            "Still green."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "04",
+      "start": 9.851,
+      "end": 13.378,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Same author.",
+            "Same blind spot."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "05",
+      "start": 13.378,
+      "end": 17.118,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "1. Break",
+            "one line"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "06",
+      "start": 17.118,
+      "end": 18.688,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "2. Run",
+            "your tests"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/button-click.mp3",
+          "at": 17.268,
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "start": 18.688,
+      "end": 22.481,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "3. Still green?",
+            "Nobody watches."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "08",
+      "start": 22.481,
+      "end": 24.955,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Mutation",
+            "testing"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "09",
+      "start": 24.955,
+      "end": 30.338,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "4 bugs in.",
+            "3 caught."
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/pop.mp3",
+          "at": 28.995,
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "start": 30.338,
+      "end": 33.308,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Bug number 4",
+            "answers twice"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      },
+      "sfx": [
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/comment-lands.mp3",
+          "at": 31.138,
+          "gainDb": -15
+        },
+        {
+          "file": "public/episodes/017-graded-its-own-homework/work/audio/sfx/comment-lands.mp3",
+          "at": 31.778,
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "start": 33.308,
+      "end": 38.078,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "12",
+      "start": 38.078,
+      "end": 39,
+      "motion": {
+        "type": "static"
+      },
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "lines": [
+            "Because",
+            "-"
+          ],
+          "highlightIndex": 1,
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "captionsFile": "episodes/017-graded-its-own-homework/work/captions.json"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "We Attacked Our AI 42 Times. Wrong Target.",
+  "description": "We attacked our own AI 42 times. It never worked. The weak spot was somewhere else: our first Send button.\n\nOur AI writes replies to YouTube comments. We had rules for them: no links, no phone numbers. But the button never checked the rules. We tested it with nine bad replies, and all nine got out.\n\nThe idea behind the fix is called a trust boundary: the place where something untrusted becomes trusted. Everything gets checked before it crosses. The AI's reply, and a human's reply too.\n\nThe rule: don't just guard the AI. Guard the border.\n\nGood to know:\n- 42 tries are no proof that an AI can't be tricked. That's the point: the check has to hold even if it is.\n- The nine bad replies were a test on our own computer. Nothing went to a real viewer.\n- All comments in the film are made up.\n\nThe code: https://github.com/TomStoryAI/comment-agent\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic or OpenAI.\n\n#Programming #AIAgents #Shorts",
+  "tags": [
+    "trust boundary",
+    "AI agents",
+    "prompt injection",
+    "AI security",
+    "software engineering",
+    "programming explained",
+    "secure coding",
+    "learn to code",
+    "Claude Code",
+    "open source",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "private",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

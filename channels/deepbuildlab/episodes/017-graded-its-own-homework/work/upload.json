@@ -1,0 +1,25 @@
+{
+  "title": "Your AI Graded Its Own Homework",
+  "description": "Your AI wrote the code. Then it wrote the tests. So it graded its own homework.\n\nWe tried to catch that in our own project. An AI had written a safety rule, \"no links in replies\", and the tests for it. We sawed off most of the rule. All 13 tests stayed green.\n\nTry it yourself, it takes a minute:\n\n1. Break one line on purpose.\n2. Run your tests.\n3. Still green? Then nobody is watching that line. Put it back and write the missing test.\n\nThe name for it: mutation testing. Tools can do it for you: Stryker (JavaScript, C#), mutmut (Python), PIT (Java).\n\nLater we planted four bugs in our own code. 117 tests caught three. The fourth would have answered people twice. That test is fixed now.\n\nThe rule: don't ask if your tests are green. Ask what turns them red.\n\nGood to know: a test written by an AI is not useless, and mutation testing does not prove that code is correct. It shows which lines nobody checks. We broke the code on our own computer, no viewer ever got a double answer.\n\nThe code: https://github.com/TomStoryAI/comment-agent\n\nThe animation is code, written with Claude. Voice and script are made with AI tools.\n\nUnofficial. Not affiliated with Anthropic.\n\n#Programming #AIAgents #Shorts",
+  "tags": [
+    "mutation testing",
+    "unit tests",
+    "AI coding",
+    "software testing",
+    "Claude Code",
+    "programming explained",
+    "learn to code",
+    "software engineering",
+    "AI agents",
+    "test coverage",
+    "Deep Build Lab"
+  ],
+  "category": "Wissenschaft & Technik",
+  "language": "Englisch",
+  "madeForKids": false,
+  "paidPromotion": false,
+  "alteredContent": true,
+  "visibility": "public",
+  "channelId": "UCldBCb1S99qVu0XgFY_UTcQ",
+  "video": "final.mp4"
+}

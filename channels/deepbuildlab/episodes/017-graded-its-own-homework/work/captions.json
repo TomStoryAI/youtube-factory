@@ -1,0 +1,718 @@
+[
+  {
+    "text": "Your AI wrote the",
+    "startMs": 0,
+    "endMs": 928,
+    "tokens": [
+      {
+        "text": "Your",
+        "startMs": 0,
+        "endMs": 128
+      },
+      {
+        "text": "AI",
+        "startMs": 208,
+        "endMs": 608
+      },
+      {
+        "text": "wrote",
+        "startMs": 648,
+        "endMs": 848
+      },
+      {
+        "text": "the",
+        "startMs": 888,
+        "endMs": 928
+      }
+    ]
+  },
+  {
+    "text": "code.",
+    "startMs": 1008,
+    "endMs": 1568,
+    "tokens": [
+      {
+        "text": "code.",
+        "startMs": 1008,
+        "endMs": 1568
+      }
+    ]
+  },
+  {
+    "text": "Then it graded",
+    "startMs": 1808,
+    "endMs": 2688,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 1808,
+        "endMs": 2048
+      },
+      {
+        "text": "it",
+        "startMs": 2288,
+        "endMs": 2368
+      },
+      {
+        "text": "graded",
+        "startMs": 2448,
+        "endMs": 2688
+      }
+    ]
+  },
+  {
+    "text": "itself.",
+    "startMs": 2768,
+    "endMs": 3488,
+    "tokens": [
+      {
+        "text": "itself.",
+        "startMs": 2768,
+        "endMs": 3488
+      }
+    ]
+  },
+  {
+    "text": "So we sawed off",
+    "startMs": 3958,
+    "endMs": 4998,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 3958,
+        "endMs": 4198
+      },
+      {
+        "text": "we",
+        "startMs": 4278,
+        "endMs": 4518
+      },
+      {
+        "text": "sawed",
+        "startMs": 4558,
+        "endMs": 4758
+      },
+      {
+        "text": "off",
+        "startMs": 4838,
+        "endMs": 4998
+      }
+    ]
+  },
+  {
+    "text": "most of a safety",
+    "startMs": 5118,
+    "endMs": 5798,
+    "tokens": [
+      {
+        "text": "most",
+        "startMs": 5118,
+        "endMs": 5238
+      },
+      {
+        "text": "of",
+        "startMs": 5278,
+        "endMs": 5318
+      },
+      {
+        "text": "a",
+        "startMs": 5358,
+        "endMs": 5398
+      },
+      {
+        "text": "safety",
+        "startMs": 5478,
+        "endMs": 5798
+      }
+    ]
+  },
+  {
+    "text": "rule.",
+    "startMs": 5878,
+    "endMs": 6358,
+    "tokens": [
+      {
+        "text": "rule.",
+        "startMs": 5878,
+        "endMs": 6358
+      }
+    ]
+  },
+  {
+    "text": "All thirteen",
+    "startMs": 6848,
+    "endMs": 7328,
+    "tokens": [
+      {
+        "text": "All",
+        "startMs": 6848,
+        "endMs": 7008
+      },
+      {
+        "text": "thirteen",
+        "startMs": 7048,
+        "endMs": 7328
+      }
+    ]
+  },
+  {
+    "text": "tests?",
+    "startMs": 7408,
+    "endMs": 8008,
+    "tokens": [
+      {
+        "text": "tests?",
+        "startMs": 7408,
+        "endMs": 8008
+      }
+    ]
+  },
+  {
+    "text": "Still green.",
+    "startMs": 8208,
+    "endMs": 8968,
+    "tokens": [
+      {
+        "text": "Still",
+        "startMs": 8208,
+        "endMs": 8368
+      },
+      {
+        "text": "green.",
+        "startMs": 8448,
+        "endMs": 8968
+      }
+    ]
+  },
+  {
+    "text": "The same AI wrote",
+    "startMs": 9851,
+    "endMs": 10758,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 9851,
+        "endMs": 9878
+      },
+      {
+        "text": "same",
+        "startMs": 9958,
+        "endMs": 10198
+      },
+      {
+        "text": "AI",
+        "startMs": 10278,
+        "endMs": 10598
+      },
+      {
+        "text": "wrote",
+        "startMs": 10638,
+        "endMs": 10758
+      }
+    ]
+  },
+  {
+    "text": "the tests.",
+    "startMs": 10838,
+    "endMs": 11598,
+    "tokens": [
+      {
+        "text": "the",
+        "startMs": 10838,
+        "endMs": 10918
+      },
+      {
+        "text": "tests.",
+        "startMs": 11158,
+        "endMs": 11598
+      }
+    ]
+  },
+  {
+    "text": "Same blind spot.",
+    "startMs": 11798,
+    "endMs": 12798,
+    "tokens": [
+      {
+        "text": "Same",
+        "startMs": 11798,
+        "endMs": 11958
+      },
+      {
+        "text": "blind",
+        "startMs": 12038,
+        "endMs": 12198
+      },
+      {
+        "text": "spot.",
+        "startMs": 12278,
+        "endMs": 12798
+      }
+    ]
+  },
+  {
+    "text": "Try this.",
+    "startMs": 13378,
+    "endMs": 14338,
+    "tokens": [
+      {
+        "text": "Try",
+        "startMs": 13378,
+        "endMs": 13618
+      },
+      {
+        "text": "this.",
+        "startMs": 13698,
+        "endMs": 14338
+      }
+    ]
+  },
+  {
+    "text": "Break one line on",
+    "startMs": 14578,
+    "endMs": 15778,
+    "tokens": [
+      {
+        "text": "Break",
+        "startMs": 14578,
+        "endMs": 14898
+      },
+      {
+        "text": "one",
+        "startMs": 15058,
+        "endMs": 15218
+      },
+      {
+        "text": "line",
+        "startMs": 15298,
+        "endMs": 15538
+      },
+      {
+        "text": "on",
+        "startMs": 15618,
+        "endMs": 15778
+      }
+    ]
+  },
+  {
+    "text": "purpose.",
+    "startMs": 15858,
+    "endMs": 16578,
+    "tokens": [
+      {
+        "text": "purpose.",
+        "startMs": 15858,
+        "endMs": 16578
+      }
+    ]
+  },
+  {
+    "text": "Run your tests.",
+    "startMs": 17118,
+    "endMs": 18038,
+    "tokens": [
+      {
+        "text": "Run",
+        "startMs": 17118,
+        "endMs": 17198
+      },
+      {
+        "text": "your",
+        "startMs": 17278,
+        "endMs": 17358
+      },
+      {
+        "text": "tests.",
+        "startMs": 17598,
+        "endMs": 18038
+      }
+    ]
+  },
+  {
+    "text": "Still green?",
+    "startMs": 18688,
+    "endMs": 19648,
+    "tokens": [
+      {
+        "text": "Still",
+        "startMs": 18688,
+        "endMs": 18848
+      },
+      {
+        "text": "green?",
+        "startMs": 18928,
+        "endMs": 19648
+      }
+    ]
+  },
+  {
+    "text": "Then nobody is",
+    "startMs": 20018,
+    "endMs": 20698,
+    "tokens": [
+      {
+        "text": "Then",
+        "startMs": 20018,
+        "endMs": 20138
+      },
+      {
+        "text": "nobody",
+        "startMs": 20178,
+        "endMs": 20538
+      },
+      {
+        "text": "is",
+        "startMs": 20618,
+        "endMs": 20698
+      }
+    ]
+  },
+  {
+    "text": "watching that",
+    "startMs": 20778,
+    "endMs": 21338,
+    "tokens": [
+      {
+        "text": "watching",
+        "startMs": 20778,
+        "endMs": 21098
+      },
+      {
+        "text": "that",
+        "startMs": 21178,
+        "endMs": 21338
+      }
+    ]
+  },
+  {
+    "text": "line.",
+    "startMs": 21658,
+    "endMs": 22005,
+    "tokens": [
+      {
+        "text": "line.",
+        "startMs": 21658,
+        "endMs": 22005
+      }
+    ]
+  },
+  {
+    "text": "It's called",
+    "startMs": 22481,
+    "endMs": 22748,
+    "tokens": [
+      {
+        "text": "It's",
+        "startMs": 22481,
+        "endMs": 22588
+      },
+      {
+        "text": "called",
+        "startMs": 22668,
+        "endMs": 22748
+      }
+    ]
+  },
+  {
+    "text": "mutation testing.",
+    "startMs": 22828,
+    "endMs": 24028,
+    "tokens": [
+      {
+        "text": "mutation",
+        "startMs": 22828,
+        "endMs": 23308
+      },
+      {
+        "text": "testing.",
+        "startMs": 23388,
+        "endMs": 24028
+      }
+    ]
+  },
+  {
+    "text": "We planted four",
+    "startMs": 24955,
+    "endMs": 25698,
+    "tokens": [
+      {
+        "text": "We",
+        "startMs": 24955,
+        "endMs": 24978
+      },
+      {
+        "text": "planted",
+        "startMs": 25018,
+        "endMs": 25458
+      },
+      {
+        "text": "four",
+        "startMs": 25578,
+        "endMs": 25698
+      }
+    ]
+  },
+  {
+    "text": "bugs in our own",
+    "startMs": 25778,
+    "endMs": 26578,
+    "tokens": [
+      {
+        "text": "bugs",
+        "startMs": 25778,
+        "endMs": 26018
+      },
+      {
+        "text": "in",
+        "startMs": 26098,
+        "endMs": 26138
+      },
+      {
+        "text": "our",
+        "startMs": 26178,
+        "endMs": 26338
+      },
+      {
+        "text": "own",
+        "startMs": 26418,
+        "endMs": 26578
+      }
+    ]
+  },
+  {
+    "text": "code.",
+    "startMs": 26658,
+    "endMs": 27378,
+    "tokens": [
+      {
+        "text": "code.",
+        "startMs": 26658,
+        "endMs": 27378
+      }
+    ]
+  },
+  {
+    "text": "A hundred and",
+    "startMs": 27558,
+    "endMs": 27958,
+    "tokens": [
+      {
+        "text": "A",
+        "startMs": 27558,
+        "endMs": 27585
+      },
+      {
+        "text": "hundred",
+        "startMs": 27611,
+        "endMs": 27798
+      },
+      {
+        "text": "and",
+        "startMs": 27878,
+        "endMs": 27958
+      }
+    ]
+  },
+  {
+    "text": "seventeen tests",
+    "startMs": 27998,
+    "endMs": 28918,
+    "tokens": [
+      {
+        "text": "seventeen",
+        "startMs": 27998,
+        "endMs": 28438
+      },
+      {
+        "text": "tests",
+        "startMs": 28518,
+        "endMs": 28918
+      }
+    ]
+  },
+  {
+    "text": "caught three.",
+    "startMs": 28998,
+    "endMs": 29998,
+    "tokens": [
+      {
+        "text": "caught",
+        "startMs": 28998,
+        "endMs": 29238
+      },
+      {
+        "text": "three.",
+        "startMs": 29318,
+        "endMs": 29998
+      }
+    ]
+  },
+  {
+    "text": "The fourth would",
+    "startMs": 30338,
+    "endMs": 30978,
+    "tokens": [
+      {
+        "text": "The",
+        "startMs": 30338,
+        "endMs": 30498
+      },
+      {
+        "text": "fourth",
+        "startMs": 30578,
+        "endMs": 30898
+      },
+      {
+        "text": "would",
+        "startMs": 30938,
+        "endMs": 30978
+      }
+    ]
+  },
+  {
+    "text": "have answered",
+    "startMs": 31018,
+    "endMs": 31378,
+    "tokens": [
+      {
+        "text": "have",
+        "startMs": 31018,
+        "endMs": 31058
+      },
+      {
+        "text": "answered",
+        "startMs": 31138,
+        "endMs": 31378
+      }
+    ]
+  },
+  {
+    "text": "people twice.",
+    "startMs": 31538,
+    "endMs": 32589,
+    "tokens": [
+      {
+        "text": "people",
+        "startMs": 31538,
+        "endMs": 31698
+      },
+      {
+        "text": "twice.",
+        "startMs": 31778,
+        "endMs": 32589
+      }
+    ]
+  },
+  {
+    "text": "So don't ask if",
+    "startMs": 33308,
+    "endMs": 34188,
+    "tokens": [
+      {
+        "text": "So",
+        "startMs": 33308,
+        "endMs": 33468
+      },
+      {
+        "text": "don't",
+        "startMs": 33548,
+        "endMs": 33788
+      },
+      {
+        "text": "ask",
+        "startMs": 33868,
+        "endMs": 34108
+      },
+      {
+        "text": "if",
+        "startMs": 34148,
+        "endMs": 34188
+      }
+    ]
+  },
+  {
+    "text": "your tests are",
+    "startMs": 34268,
+    "endMs": 34908,
+    "tokens": [
+      {
+        "text": "your",
+        "startMs": 34268,
+        "endMs": 34348
+      },
+      {
+        "text": "tests",
+        "startMs": 34428,
+        "endMs": 34748
+      },
+      {
+        "text": "are",
+        "startMs": 34828,
+        "endMs": 34908
+      }
+    ]
+  },
+  {
+    "text": "green.",
+    "startMs": 35308,
+    "endMs": 35788,
+    "tokens": [
+      {
+        "text": "green.",
+        "startMs": 35308,
+        "endMs": 35788
+      }
+    ]
+  },
+  {
+    "text": "Ask what turns",
+    "startMs": 36068,
+    "endMs": 36788,
+    "tokens": [
+      {
+        "text": "Ask",
+        "startMs": 36068,
+        "endMs": 36308
+      },
+      {
+        "text": "what",
+        "startMs": 36388,
+        "endMs": 36468
+      },
+      {
+        "text": "turns",
+        "startMs": 36548,
+        "endMs": 36788
+      }
+    ]
+  },
+  {
+    "text": "them red.",
+    "startMs": 36868,
+    "endMs": 37788,
+    "tokens": [
+      {
+        "text": "them",
+        "startMs": 36868,
+        "endMs": 37028
+      },
+      {
+        "text": "red.",
+        "startMs": 37108,
+        "endMs": 37788
+      }
+    ]
+  },
+  {
+    "text": "Because",
+    "startMs": 38078,
+    "endMs": 38878,
+    "tokens": [
+      {
+        "text": "Because",
+        "startMs": 38078,
+        "endMs": 38878
+      }
+    ]
+  }
+]

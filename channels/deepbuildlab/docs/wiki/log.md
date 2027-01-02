@@ -1,5 +1,30 @@
 # Log
 
+## 2027-01-02
+
+**Film 017** „Your AI Graded Its Own Homework“, der erste Film nach der [Formel](formel.md). Begriff: mutation testing. Stimme Marcus, vom Menschen freigegeben („record marcus and push the episode out as soon as
+its ready“), noch am selben Tag auf allen drei Plattformen. Film 016 bleibt ohne Stimme liegen.
+
+**Pausen nachträglich** Die Aufnahme war mit 34 Sekunden zu dicht für ruhige Bilder. Statt neu aufzunehmen wurden an dreizehn Satzenden 0,1 bis 0,65 Sekunden Stille eingefügt (ffmpeg, keine Credits) und die Wortzeiten
+mitgeschoben. Danach `episode:voice -- <id> --max-pause 1.2`, sonst kürzt das Werkzeug die Pausen wieder.
+
+**Merken** Jede neue Folge braucht einen Eintrag in `animation.json`. Fehlt er, meldet `episode:animate` „remotion: nothing to do here“ und zeichnet nichts.
+
+**Creation** [Formula: habit, lie, scene, try, twist](formel.md), vom Menschen bestellt. Anlass: In fast allen gemessenen Filmen gehen die meisten zwischen Sekunde 4 und 7, dort stand bisher die Erklärung.
+Erster Film danach ist 017.
+
+**Ruhiger** Der erste Entwurf von 016 war dem Menschen zu schnell. Jetzt gilt: pro Bild nur eine Sache zum Lesen, rund 135 statt 180 Wörter pro Minute, und die zweite Zeile einer Überschrift wartet auf ihr Wort
+(`second` in `stage()`). Trägt das Bild den Satz selbst, entfällt die Überschrift (`bare`). Eine Pointe muss nach der Bewegung noch gut eine Sekunde stehen, sonst liest sie niemand.
+
+**Prüfen** Ein unbeteiligter Zuschauer (Agent, sieht nur Standbilder) findet andere Fehler als der Rat: unklare Wörter, zu kurze Zeilen, Figuren ohne Ankunft. Beides machen. ChatGPT hat ein Bildlimit, das
+nach einer Runde erreicht sein kann; die Antwort sagt dann selbst, dass es den Film nicht gesehen hat.
+
+**Entwurf** Film 016 „We Attacked Our AI 42 Times. Wrong Target.“ steht als stummer Entwurf (37,7 s). Begriff: Vertrauensgrenze (trust boundary), vom Menschen gewünscht. Ein Zähler läuft von 0 auf 42,
+danach stehen „0 of 42“ und „9 of 9“ nebeneinander. Noch keine Stimme, kein Termin.
+
+**Merken** Das obere Drittel war im ersten Bild leer, weil die Überschrift erst nach dem Ereignis kommt. Dort gehört das Ding hin, das gleich passiert, riesig (hier der Piratenhut). Dunkel mit Scheinwerfer statt Türkis
+hebt den Anfang von den anderen Filmen ab.
+
 ## 2027-01-01
 
 **Neue Anfänge** 013 bis 015 beginnen jetzt mit einem Ereignis, das ohne Ton und ohne Englisch wirkt: Der Boss kracht auf den Knopf und der Taucher gegen die Scheibe (rotes Licht),

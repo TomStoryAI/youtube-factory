@@ -1,0 +1,13 @@
+{
+  "idea": "The AI that wrote the code also wrote the tests, so a broken safety rule stays green: break one line on purpose",
+  "theory": "say-it-with-a-lie",
+  "levers": [
+    "habit-with-a-lie",
+    "strong-scene",
+    "try-it-now",
+    "twist-that-hurts",
+    "perfect-loop"
+  ],
+  "fresh": "The first film built with the channel formula: a habit every developer has, something to try in one minute, then our own worst case",
+  "views24h": 2000
+}

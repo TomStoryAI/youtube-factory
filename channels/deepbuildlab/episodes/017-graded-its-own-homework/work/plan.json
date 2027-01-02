@@ -1,0 +1,465 @@
+{
+  "id": "017",
+  "title": "Your AI Graded Its Own Homework",
+  "slug": "graded-its-own-homework",
+  "sourceScript": "episodes/017-graded-its-own-homework/script.md",
+  "script": "episodes/017-graded-its-own-homework/spoken.md",
+  "targetDuration": 39,
+  "shots": [
+    {
+      "id": "01",
+      "beat": "Your AI graded itself",
+      "scriptLine": "Your AI wrote the code. Then it graded itself.",
+      "keywords": [
+        "graded"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Your AI",
+            "graded itself"
+          ],
+          "highlightIndex": 1,
+          "opening": true
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.96,
+      "sfx": [
+        {
+          "cue": "stamp",
+          "at": "+0.26",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "beat": "Safety rule: no links",
+      "scriptLine": "So we sawed off most of a safety rule.",
+      "keywords": [
+        "rule"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Safety rule:",
+            "no links"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.89,
+      "sfx": [
+        {
+          "cue": "tiles-drop",
+          "at": "+2.37",
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "beat": "13 tests. Still green.",
+      "scriptLine": "All thirteen tests? Still green.",
+      "keywords": [
+        "green"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "13 tests.",
+            "Still green."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3
+    },
+    {
+      "id": "04",
+      "beat": "Same author. Same blind spot.",
+      "scriptLine": "The same AI wrote the tests. Same blind spot.",
+      "keywords": [
+        "Same"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Same author.",
+            "Same blind spot."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.53
+    },
+    {
+      "id": "05",
+      "beat": "1. Break one line",
+      "scriptLine": "Try this. Break one line on purpose.",
+      "keywords": [
+        "Break"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "1. Break",
+            "one line"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.74
+    },
+    {
+      "id": "06",
+      "beat": "2. Run your tests",
+      "scriptLine": "Run your tests.",
+      "keywords": [
+        "tests"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "2. Run",
+            "your tests"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 1.57,
+      "sfx": [
+        {
+          "cue": "button-click",
+          "at": "+0.15",
+          "gainDb": -14
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "beat": "3. Still green? Nobody watches.",
+      "scriptLine": "Still green? Then nobody is watching that line.",
+      "keywords": [
+        "nobody"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "3. Still green?",
+            "Nobody watches."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 3.79
+    },
+    {
+      "id": "08",
+      "beat": "Mutation testing",
+      "scriptLine": "It's called mutation testing.",
+      "keywords": [
+        "mutation"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Mutation",
+            "testing"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.47
+    },
+    {
+      "id": "09",
+      "beat": "4 bugs in. 3 caught.",
+      "scriptLine": "We planted four bugs in our own code. A hundred and seventeen tests caught three.",
+      "keywords": [
+        "bugs"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "4 bugs in.",
+            "3 caught."
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 5.38,
+      "sfx": [
+        {
+          "cue": "pop",
+          "at": "+4.04",
+          "gainDb": -16
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "beat": "Bug number 4 answers twice",
+      "scriptLine": "The fourth would have answered people twice.",
+      "keywords": [
+        "twice"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Bug number 4",
+            "answers twice"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 2.97,
+      "sfx": [
+        {
+          "cue": "comment-lands",
+          "at": "+0.80",
+          "gainDb": -15
+        },
+        {
+          "cue": "comment-lands",
+          "at": "+1.44",
+          "gainDb": -15
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "beat": "The rule to copy",
+      "scriptLine": "So don't ask if your tests are green. Ask what turns them red.",
+      "keywords": [
+        "red"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "The rule",
+            "to copy"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 4.77
+    },
+    {
+      "id": "12",
+      "beat": "Because -",
+      "scriptLine": "Because",
+      "keywords": [
+        "Because"
+      ],
+      "source": "scene",
+      "scene": {
+        "kind": "story",
+        "props": {
+          "act": "terminals",
+          "items": [
+            {
+              "label": "a",
+              "value": "a",
+              "amount": 50
+            },
+            {
+              "label": "b",
+              "value": "b",
+              "amount": 50
+            }
+          ],
+          "lines": [
+            "Because",
+            "-"
+          ],
+          "highlightIndex": 1
+        }
+      },
+      "motion": "static",
+      "durationHint": 0.92
+    }
+  ],
+  "audio": {
+    "vo": "episodes/017-graded-its-own-homework/work/audio/vo/raw.mp3",
+    "music": "episodes/017-graded-its-own-homework/work/audio/music/lab-pulse.mp3",
+    "musicGainDb": -18,
+    "sfxDir": "episodes/017-graded-its-own-homework/work/audio/sfx"
+  }
+}

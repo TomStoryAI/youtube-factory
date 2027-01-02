@@ -4,5 +4,11 @@
     "claim": "A first line that names the thing we build, in words a stranger knows, keeps more people than a first line with a number.",
     "from": "The owner on 2026-12-30: the first drafts of 010 and 011 opened with numbers and nobody could tell what we are building. Until 009 our openings were numbers or claims.",
     "tests": []
+  },
+  {
+    "id": "say-it-with-a-lie",
+    "claim": "A film that shows a lie every developer trusts, and breaks it at second 4 instead of explaining, keeps more people than our average and no longer loses most of them between second 4 and 7.",
+    "from": "The owner on 2027-01-02: an own formula that hooks every developer. In nearly all measured films the biggest loss lies between second 4 and 7, where the setup is explained.",
+    "tests": []
   }
 ]
